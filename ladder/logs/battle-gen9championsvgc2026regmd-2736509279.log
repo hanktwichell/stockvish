@@ -1,0 +1,212 @@
+|t:|1798643232
+|gametype|doubles
+|player|p1|Opponent|acetrainerf|1922
+|player|p2|Stockvishy|101|2104
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798643241
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|1
+|
+|t:|1798643243
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Raichu|Fake Out|p1b: Sylveon
+|-crit|p1b: Sylveon
+|-damage|p1b: Sylveon|88/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|cant|p1b: Sylveon|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798643246
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Raichu|Encore|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Incineroar|142/202
+|
+|upkeep
+|turn|3
+|
+|t:|1798643248
+|switch|p2a: Raichu|Raichu, L50, F|167/167
+|move|p2b: Incineroar|Fake Out|p1b: Sylveon
+|-damage|p1b: Sylveon|72/100
+|move|p1a: Raichu|Encore||[still]
+|-fail|p1a: Raichu
+|cant|p1b: Sylveon|flinch
+|
+|upkeep
+|turn|4
+|
+|t:|1798643251
+|move|p2a: Raichu|Fake Out|p1b: Sylveon
+|-damage|p1b: Sylveon|63/100
+|move|p1a: Raichu|Encore|p2b: Incineroar
+|-start|p2b: Incineroar|Encore
+|move|p2b: Incineroar|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p2b: Incineroar
+|cant|p1b: Sylveon|flinch
+|
+|upkeep
+|turn|5
+|
+|t:|1798643253
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Raichu|Focus Blast|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-damage|p2b: Kingambit|113/207
+|
+|upkeep
+|turn|6
+|
+|t:|1798643255
+|switch|p2a: Incineroar|Incineroar, L50, F|142/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|move|p1a: Raichu|Encore||[still]
+|-fail|p1a: Raichu
+|move|p1b: Sylveon|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Incineroar|76/202
+|-damage|p2b: Kingambit|20/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798643256
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|7
+|
+|t:|1798643259
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Sylveon|Detect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Raichu|Fake Out|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798643261
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Basculegion|Aqua Jet|p2b: Raichu
+|-damage|p2b: Raichu|101/167
+|move|p2b: Raichu|Zap Cannon|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Basculegion|Last Respects|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|76/100
+|
+|upkeep
+|
+|t:|1798643262
+|switch|p1a: Sylveon|Sylveon, L50, F|63/100
+|turn|9
+|
+|t:|1798643264
+|move|p1a: Sylveon|Quick Attack|p2a: Basculegion
+|-damage|p2a: Basculegion|161/195
+|move|p1b: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|3/100
+|
+|upkeep
+|
+|t:|1798643265
+|switch|p2a: Incineroar|Incineroar, L50, F|76/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sylveon|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|10
+|
+|t:|1798643267
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Sylveon|Hyper Voice|p2a: Incineroar|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-damage|p2a: Incineroar|10/202
+|
+|upkeep
+|turn|11
+|
+|t:|1798643269
+|move|p1a: Sylveon|Quick Attack|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p2b: Raichu|Zap Cannon|p1a: Sylveon
+|-damage|p1a: Sylveon|18/100
+|-status|p1a: Sylveon|par
+|
+|upkeep
+|turn|12
+|
+|t:|1798643271
+|move|p2b: Raichu|Zap Cannon|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|
+|win|Stockvishy

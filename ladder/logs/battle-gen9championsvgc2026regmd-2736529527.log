@@ -1,0 +1,209 @@
+|t:|1798646366
+|gametype|doubles
+|player|p1|Opponent|266|1918
+|player|p2|StockvishMetagross|170|1938
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798646374
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798646376
+|move|p2a: Kingambit|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|58/100
+|move|p1a: Ninetales|Aurora Veil|p1a: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Heatran|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|65/207
+|move|p2b: Ceruledge|Bitter Blade|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|45/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798646379
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|31/100
+|move|p1b: Heatran|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798646380
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|3
+|
+|t:|1798646382
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2b: Ceruledge|Bitter Blade|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|11/100
+|move|p1a: Ninetales|Blizzard|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Staraptor|100/192
+|-damage|p2b: Ceruledge|158/178
+|-status|p2a: Staraptor|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798646385
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|-curestatus|p2a: Staraptor|frz|[msg]
+|move|p2a: Staraptor|Close Combat|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Ninetales
+|move|p2b: Ceruledge|Bitter Blade|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|91/100
+|-heal|p2b: Ceruledge|166/178|[from] drain|[of] p1b: Salamence
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798646386
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798646388
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Salamence
+|-damage|p1b: Salamence|71/100
+|-damage|p2a: Staraptor|88/192|[from] Recoil
+|move|p1b: Salamence|Hyper Voice|p2b: Ceruledge|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|none
+|upkeep
+|
+|t:|1798646389
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|6
+|
+|t:|1798646392
+|move|p1a: Basculegion|Aqua Jet|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|153/195
+|-damage|p1a: Basculegion|90/100|[from] item: Life Orb
+|move|p1b: Salamence|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Basculegion|72/195
+|-damage|p2b: Ceruledge|102/178
+|move|p2a: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2b: Ceruledge|Bitter Blade|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|63/100
+|-heal|p2b: Ceruledge|110/178|[from] drain|[of] p1b: Salamence
+|
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798646393
+|switch|p1a: Heatran|Heatran, L50, M|31/100
+|turn|7
+|
+|t:|1798646395
+|move|p2a: Basculegion|Aqua Jet|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|1/100
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Salamence|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Ceruledge|44/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|88/178|[from] item: Sitrus Berry
+|faint|p2a: Basculegion
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798646398
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|9
+|
+|t:|1798646400
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798646402
+|move|p2b: Ceruledge|Protect||[still]
+|-fail|p2b: Ceruledge
+|move|p1b: Salamence|Hyper Voice|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

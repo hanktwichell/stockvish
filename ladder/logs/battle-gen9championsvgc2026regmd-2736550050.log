@@ -1,0 +1,138 @@
+|t:|1798649441
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1890
+|player|p2|Opponent|101|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|teampreview|4
+|
+|t:|1798649449
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798649452
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Sneasler|Rock Slide|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Whimsicott|71/100
+|-damage|p2b: Farigiraf|79/100
+|move|p2b: Farigiraf|Psychic Noise|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|-damage|p1a: Rillaboom|145/204|[from] Recoil
+|
+|-heal|p2a: Whimsicott|77/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|157/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798649454
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|2
+|
+|t:|1798649456
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Charizard|atk|1
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Charizard|Weather Ball|p1b: Floette
+|-crit|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Whimsicott|83/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798649457
+|switch|p1b: Rillaboom|Rillaboom, L50, F|157/204
+|turn|3
+|
+|t:|1798649459
+|move|p1b: Rillaboom|Fake Out|p2b: Charizard
+|-damage|p2b: Charizard|79/100
+|cant|p2b: Charizard|flinch
+|move|p2a: Whimsicott|Moonblast|p1a: Incineroar
+|-damage|p1a: Incineroar|103/172
+|move|p1a: Incineroar|Throat Chop|p2b: Charizard
+|-damage|p2b: Charizard|17/100
+|-start|p2b: Charizard|Throat Chop|[silent]
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Whimsicott|89/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|113/172|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|169/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798649461
+|move|p2a: Whimsicott|Encore|p1b: Rillaboom
+|-start|p1b: Rillaboom|Encore
+|move|p1b: Rillaboom|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p1b: Rillaboom
+|move|p2b: Charizard|Weather Ball|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Incineroar|Flare Blitz|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|-damage|p1a: Incineroar|104/172|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Whimsicott|95/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|114/172|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798649462
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798649464
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Regidrago|Dragon Energy|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|win|Opponent

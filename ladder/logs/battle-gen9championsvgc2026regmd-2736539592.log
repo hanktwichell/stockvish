@@ -1,0 +1,196 @@
+|t:|1798647909
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1932
+|player|p2|Opponent|266|1938
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798647918
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798647921
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Gholdengo|Make It Rain|p1a: Floette|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|90/172
+|-unboost|p2a: Gholdengo|spa|2
+|move|p1b: Incineroar|Flare Blitz|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|4/100
+|-damage|p1b: Incineroar|39/172|[from] Recoil
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|82/172|[from] item: Sitrus Berry
+|
+|-heal|p2a: Gholdengo|10/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|92/172|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798647925
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Incineroar|Parting Shot|p2b: Rillaboom
+|-unboost|p2b: Rillaboom|atk|1
+|-unboost|p2b: Rillaboom|spa|1
+|
+|t:|1798647925
+|switch|p1b: Floette|Floette-Mega, L50, F|173/173|[from] Parting Shot
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Rillaboom|High Horsepower|p1b: Floette
+|-damage|p1b: Floette|126/173
+|
+|-heal|p1b: Floette|136/173|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798647929
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p1a: Sneasler|Rock Slide|p2a: Incineroar|[spread] p2a,p2b
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|67/100
+|-damage|p2b: Rillaboom|81/100
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p1b: Floette|146/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|86/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|73/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798647934
+|switch|p2b: Gholdengo|Gholdengo, L50|10/100
+|move|p1a: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Incineroar
+|move|p1b: Floette|Dazzling Gleam|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-heal|p1b: Floette|156/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798647935
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|86/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Floette|atk|1
+|turn|5
+|
+|t:|1798647937
+|switch|p1a: Incineroar|Incineroar, L50, F|92/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Incineroar
+|-damage|p1a: Incineroar|73/172
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-heal|p2a: Rillaboom|92/100|[from] Grassy Terrain
+|-heal|p1b: Floette|166/173|[from] Grassy Terrain
+|-heal|p1a: Incineroar|83/172|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798647940
+|move|p1a: Incineroar|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|79/100
+|move|p2b: Staraptor|Brave Bird|p1b: Floette
+|-damage|p1b: Floette|103/173
+|-damage|p2b: Staraptor|88/100|[from] Recoil
+|cant|p2a: Rillaboom|flinch
+|move|p1b: Floette|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|turn|7
+|
+|t:|1798647942
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|move|p2a: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|53/187
+|move|p1b: Floette|Calm Mind|p1b: Floette
+|-boost|p1b: Floette|spa|1
+|-boost|p1b: Floette|spd|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798647944
+|switch|p1a: Incineroar|Incineroar, L50, F|83/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Rillaboom|High Horsepower|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|9/172
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798647947
+|move|p1b: Floette|Dazzling Gleam|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|StockvishMetagross

@@ -1,0 +1,238 @@
+|t:|1798649319
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1898
+|player|p2|Opponent|1|1961
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Venusaur, L50, F|
+|teampreview|4
+|
+|t:|1798649389
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Venusaur|Venusaur, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798649404
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Venusaur
+|-damage|p2b: Venusaur|78/100
+|cant|p2b: Venusaur|flinch
+|move|p1b: Sneasler|Rock Slide|p2a: Charizard|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-damage|p2b: Venusaur|50/100g
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Venusaur|56/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798649420
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Venusaur|atk|1
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Venusaur|Sleep Powder|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Charizard|Heat Wave|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|103/172
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Venusaur|62/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|113/172|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798649435
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|move|p1a: Incineroar|Fake Out|p2b: Venusaur
+|-damage|p2b: Venusaur|42/100
+|cant|p2b: Venusaur|flinch
+|move|p1b: Sneasler|Dire Claw|p2a: Garchomp
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|79/100
+|-damage|p1b: Sneasler|164/187|[from] ability: Rough Skin|[of] p2a: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Venusaur|48/100|[from] Grassy Terrain
+|-heal|p1b: Sneasler|175/187|[from] Grassy Terrain
+|-heal|p2a: Garchomp|85/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|123/172|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798649450
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|166/204
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Sneasler|186/187|[from] Grassy Terrain
+|-heal|p2a: Garchomp|91/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|178/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798649465
+|move|p1a: Rillaboom|Fake Out|p2a: Garchomp
+|-damage|p2a: Garchomp|76/100
+|-damage|p1a: Rillaboom|153/204|[from] ability: Rough Skin|[of] p2a: Garchomp
+|move|p1b: Sneasler|Rock Slide|p2a: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|67/100
+|-damage|p2b: Basculegion|70/100
+|cant|p2b: Basculegion|flinch
+|cant|p2a: Garchomp|flinch
+|
+|-weather|none
+|-heal|p1b: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p2b: Basculegion|76/100|[from] Grassy Terrain
+|-heal|p2a: Garchomp|73/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|165/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798649480
+|switch|p2b: Charizard|Charizard-Mega-Y, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Garchomp|Earthquake|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-immune|p2b: Charizard
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|126/204
+|move|p1a: Rillaboom|Wood Hammer|p2a: Garchomp
+|-damage|p2a: Garchomp|10/100
+|-damage|p1a: Rillaboom|101/204|[from] ability: Rough Skin|[of] p2a: Garchomp
+|-damage|p1a: Rillaboom|56/204|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798649496
+|move|p1b: Sneasler|Rock Slide|p2b: Charizard|[spread] p2a,p2b
+|-resisted|p2a: Garchomp|1
+|-supereffective|p2b: Charizard|2
+|-damage|p2a: Garchomp|1/100
+|-damage|p2b: Charizard|13/100
+|cant|p2a: Garchomp|flinch
+|move|p2b: Charizard|Weather Ball|p1b: Sneasler
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Rillaboom|Grassy Glide|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p1a: Rillaboom|31/204|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798649511
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Venusaur|Venusaur, L50, F|48/100
+|turn|8
+|
+|t:|1798649526
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Venusaur|Sleep Powder|p1b: Kingambit
+|-status|p1b: Kingambit|slp|[from] move: Sleep Powder
+|move|p1a: Rillaboom|High Horsepower|p2a: Venusaur
+|-damage|p2a: Venusaur|3/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798649541
+|switch|p1a: Incineroar|Incineroar, L50, M|123/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Venusaur|atk|1
+|-unboost|p2b: Charizard|atk|1
+|cant|p1b: Kingambit|slp
+|move|p2a: Venusaur|Sleep Powder|p1a: Incineroar
+|-status|p1a: Incineroar|slp|[from] move: Sleep Powder
+|move|p2b: Charizard|Heat Wave|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Incineroar|54/172 slp
+|-damage|p1b: Kingambit|0 fnt
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|97/172 slp|[from] item: Sitrus Berry
+|faint|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798649542
+|switch|p1b: Rillaboom|Rillaboom, L50, F|31/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|10
+|
+|t:|1798649557
+|cant|p1a: Incineroar|slp
+|move|p1b: Rillaboom|Fake Out|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|move|p2a: Venusaur|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|none
+|-heal|p2a: Venusaur|8/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|107/172 slp|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798649558
+|switch|p2b: Basculegion|Basculegion, L50, M|76/100
+|turn|11
+|
+|t:|1798649573
+|move|p2b: Basculegion|Wave Crash|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2b: Basculegion|58/100|[from] Recoil
+|
+|win|Opponent

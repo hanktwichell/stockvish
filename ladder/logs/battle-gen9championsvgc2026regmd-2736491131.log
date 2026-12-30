@@ -1,0 +1,141 @@
+|t:|1798640188
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1954
+|player|p2|Opponent|1|1901
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Regieleki, L50|
+|teampreview|4
+|
+|t:|1798640258
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798640273
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Heatran|1
+|-damage|p2a: Sneasler|17/100
+|-damage|p2b: Heatran|67/100
+|move|p1a: Ninetales|Blizzard|p2b: Heatran|[spread] p2a,p2b
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Heatran|60/100
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798640288
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|2
+|
+|t:|1798640304
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Heatran|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|28/100
+|move|p1a: Ninetales|Blizzard|p2a: Salamence|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|20/100y
+|move|p2b: Heatran|Magma Storm|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798640304
+|switch|p1a: Ceruledge|Ceruledge, L50, M|178/178
+|turn|3
+|
+|t:|1798640319
+|move|p1b: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Heatran|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Heatran|0 fnt
+|faint|p2a: Salamence
+|faint|p2b: Heatran
+|move|p1a: Ceruledge|Bitter Blade|p2: Salamence|[notarget]
+|-fail|p1a: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798640335
+|switch|p2b: Regieleki|Regieleki, L50|100/100
+|turn|4
+|
+|t:|1798640350
+|move|p2b: Regieleki|Protect|p2b: Regieleki
+|-singleturn|p2b: Regieleki|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Regieleki
+|-activate|p2b: Regieleki|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Regieleki
+|-activate|p2b: Regieleki|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798640365
+|move|p2b: Regieleki|Protect|p2b: Regieleki
+|-singleturn|p2b: Regieleki|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Regieleki
+|-activate|p2b: Regieleki|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Regieleki
+|-activate|p2b: Regieleki|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798640380
+|move|p2b: Regieleki|Electroweb|p1b: Regidrago|[spread] p1a,p1b
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Ceruledge|138/178
+|-damage|p1b: Regidrago|236/277
+|-unboost|p1a: Ceruledge|spe|1
+|-unboost|p1b: Regidrago|spe|1
+|move|p1b: Regidrago|Dragon Energy|p2b: Regieleki
+|-enditem|p2b: Regieleki|Focus Sash
+|-damage|p2b: Regieleki|1/100
+|move|p1a: Ceruledge|Bitter Blade|p2b: Regieleki
+|-damage|p2b: Regieleki|0 fnt
+|-heal|p1a: Ceruledge|139/178|[from] drain|[of] p2b: Regieleki
+|faint|p2b: Regieleki
+|
+|win|StockvishMetagross

@@ -1,0 +1,203 @@
+|t:|1798649488
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1869
+|player|p2|Opponent|101|1705
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798649496
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-block|p1b: Rillaboom|ability: Flower Veil|[of] p1a: Floette
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798649501
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1b: Rillaboom|High Horsepower|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|37/100
+|
+|-heal|p2b: Gholdengo|43/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798649506
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-heal|p2b: Gholdengo|49/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798649509
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Gholdengo|Shadow Ball|p1a: Rillaboom
+|-damage|p1a: Rillaboom|43/204
+|-damage|p2b: Gholdengo|39/100|[from] item: Life Orb
+|
+|-heal|p2b: Gholdengo|45/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|55/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798649514
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Kingambit|Iron Head|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-heal|p2b: Gholdengo|51/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|67/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798649525
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-heal|p2b: Gholdengo|57/100|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798649525
+|switch|p1b: Rillaboom|Rillaboom, L50, M|67/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|6
+|
+|t:|1798649533
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|91/100
+|move|p1a: Basculegion|Last Respects|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|cant|p2a: Staraptor|flinch
+|
+|-heal|p2b: Gholdengo|62/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|79/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798649538
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Staraptor|100/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173
+|move|p1a: Basculegion|Last Respects|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|8/100
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-heal|p2b: Sinistcha|14/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798649548
+|switch|p1a: Rillaboom|Rillaboom, L50, M|79/204
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Staraptor|86/100|[from] Recoil
+|move|p2b: Sinistcha|Matcha Gotcha|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|-heal|p2b: Sinistcha|20/100r|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798649548
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|turn|9
+|
+|t:|1798649557
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2a: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|66/205
+|-damage|p2a: Staraptor|61/100|[from] Recoil
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Sinistcha|Matcha Gotcha|p1b: Floette|[spread] p1a,p1b
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|-heal|p2b: Sinistcha|38/100|[from] drain|[of] p1a: Basculegion
+|-damage|p1b: Floette|128/173
+|-heal|p2b: Sinistcha|52/100|[from] drain|[of] p1b: Floette
+|faint|p1a: Basculegion
+|move|p1b: Floette|Calm Mind|p1b: Floette
+|-boost|p1b: Floette|spa|1
+|-boost|p1b: Floette|spd|1
+|
+|-heal|p2b: Sinistcha|57/100|[from] Grassy Terrain
+|-heal|p1b: Floette|138/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798649566
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|turn|10
+|
+|t:|1798649573
+|move|p2a: Excadrill|Iron Head|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|win|Opponent
