@@ -128,7 +128,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 2699,
+    "games": 2700,
     "weak": [
      {
       "mon": "Volcarona",
@@ -137,15 +137,15 @@
       "pts": -7
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 150,
-      "l": 86,
-      "pts": -6
-     },
-     {
       "mon": "Tyranitar",
       "w": 194,
       "l": 133,
+      "pts": -6
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 150,
+      "l": 86,
       "pts": -6
      },
      {
@@ -711,15 +711,15 @@
       "pts": -13
      },
      {
-      "mon": "Gholdengo",
-      "w": 57,
-      "l": 58,
-      "pts": -11
-     },
-     {
       "mon": "Tyranitar",
       "w": 43,
       "l": 48,
+      "pts": -12
+     },
+     {
+      "mon": "Gholdengo",
+      "w": 57,
+      "l": 58,
       "pts": -11
      },
      {
@@ -743,15 +743,15 @@
       "pts": 8
      },
      {
-      "mon": "Heatran",
-      "w": 108,
-      "l": 63,
-      "pts": 7
-     },
-     {
       "mon": "Primarina",
       "w": 58,
       "l": 32,
+      "pts": 7
+     },
+     {
+      "mon": "Heatran",
+      "w": 108,
+      "l": 63,
       "pts": 7
      }
     ]
@@ -1133,9 +1133,9 @@
       "pts": 11
      },
      {
-      "mon": "Froslass",
-      "w": 71,
-      "l": 35,
+      "mon": "Heatran",
+      "w": 113,
+      "l": 59,
       "pts": 10
      }
     ]
@@ -1668,15 +1668,15 @@
       "pts": 8
      },
      {
-      "mon": "Basculegion",
-      "w": 136,
-      "l": 79,
-      "pts": 7
-     },
-     {
       "mon": "Raichu",
       "w": 63,
       "l": 31,
+      "pts": 7
+     },
+     {
+      "mon": "Basculegion",
+      "w": 136,
+      "l": 79,
       "pts": 7
      }
     ]
@@ -2312,19 +2312,13 @@
     }
    ],
    "foes": {
-    "games": 1630,
+    "games": 1632,
     "weak": [
      {
       "mon": "Gengar",
       "w": 15,
       "l": 27,
       "pts": -14
-     },
-     {
-      "mon": "Incineroar",
-      "w": 63,
-      "l": 72,
-      "pts": -11
      },
      {
       "mon": "Charizard",
@@ -2336,6 +2330,12 @@
       "mon": "Whimsicott",
       "w": 133,
       "l": 163,
+      "pts": -11
+     },
+     {
+      "mon": "Incineroar",
+      "w": 63,
+      "l": 72,
       "pts": -11
      }
     ],
@@ -2354,7 +2354,7 @@
      },
      {
       "mon": "Froslass",
-      "w": 185,
+      "w": 186,
       "l": 89,
       "pts": 12
      },
@@ -2677,15 +2677,15 @@
       "pts": -8
      },
      {
-      "mon": "Salamence",
-      "w": 23,
-      "l": 33,
-      "pts": -6
-     },
-     {
       "mon": "Froslass",
       "w": 24,
       "l": 30,
+      "pts": -6
+     },
+     {
+      "mon": "Salamence",
+      "w": 23,
+      "l": 33,
       "pts": -6
      },
      {
@@ -2869,7 +2869,7 @@
       "mon": "Gholdengo",
       "w": 22,
       "l": 10,
-      "pts": 6
+      "pts": 5
      }
     ]
    },
@@ -3039,7 +3039,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-29T23:45:09.000Z",
+ "trialsTo": "2026-12-29T23:55:17.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3058,7 +3058,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 916,
+    "games": 919,
     "weak": [
      {
       "mon": "Primarina",
@@ -3562,17 +3562,17 @@
    },
    "sim": null,
    "foes": {
-    "games": 2009,
+    "games": 2012,
     "weak": [
      {
       "mon": "Tatsugiri",
-      "w": 70,
+      "w": 71,
       "l": 106,
       "pts": -15
      },
      {
       "mon": "Dondozo",
-      "w": 70,
+      "w": 71,
       "l": 106,
       "pts": -15
      },
@@ -3583,9 +3583,9 @@
       "pts": -8
      },
      {
-      "mon": "Torkoal",
-      "w": 67,
-      "l": 64,
+      "mon": "Froslass",
+      "w": 166,
+      "l": 185,
       "pts": -7
      }
     ],
@@ -3909,17 +3909,17 @@
    },
    "sim": null,
    "foes": {
-    "games": 2009,
+    "games": 2012,
     "weak": [
      {
       "mon": "Tatsugiri",
-      "w": 70,
+      "w": 71,
       "l": 106,
       "pts": -15
      },
      {
       "mon": "Dondozo",
-      "w": 70,
+      "w": 71,
       "l": 106,
       "pts": -15
      },
@@ -3930,9 +3930,9 @@
       "pts": -8
      },
      {
-      "mon": "Torkoal",
-      "w": 67,
-      "l": 64,
+      "mon": "Froslass",
+      "w": 166,
+      "l": 185,
       "pts": -7
      }
     ],
@@ -4431,7 +4431,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2699,
+    "games": 2700,
     "weak": [
      {
       "mon": "Volcarona",
@@ -4440,15 +4440,15 @@
       "pts": -7
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 150,
-      "l": 86,
-      "pts": -6
-     },
-     {
       "mon": "Tyranitar",
       "w": 194,
       "l": 133,
+      "pts": -6
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 150,
+      "l": 86,
       "pts": -6
      },
      {
@@ -4608,7 +4608,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2699,
+    "games": 2700,
     "weak": [
      {
       "mon": "Volcarona",
@@ -4617,15 +4617,15 @@
       "pts": -7
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 150,
-      "l": 86,
-      "pts": -6
-     },
-     {
       "mon": "Tyranitar",
       "w": 194,
       "l": 133,
+      "pts": -6
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 150,
+      "l": 86,
       "pts": -6
      },
      {
@@ -5491,7 +5491,7 @@
       "mon": "Garchomp",
       "w": 27,
       "l": 8,
-      "pts": 14
+      "pts": 13
      },
      {
       "mon": "Charizard",
