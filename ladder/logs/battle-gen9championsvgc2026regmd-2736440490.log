@@ -1,0 +1,190 @@
+|t:|1798629752
+|gametype|doubles
+|player|p1|Opponent|1|1993
+|player|p2|StockvishMetagross|170|2080
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798629760
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798629763
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|42/277
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|move|p2a: Regidrago|Draco Meteor|p1a: Froslass|[miss]
+|-miss|p2a: Regidrago|p1a: Froslass
+|move|p1a: Froslass|Blizzard|p2a: Regidrago|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798629764
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798629767
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Froslass|Blizzard|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Basculegion|150/195
+|-damage|p2b: Staraptor|36/192
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2a: Basculegion|Last Respects|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798629767
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|turn|3
+|
+|t:|1798629770
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798629773
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Basculegion|Last Respects|p1a: Dondozo
+|-damage|p1a: Dondozo|77/100
+|move|p1a: Dondozo|Rock Slide|p2a: Basculegion|[spread] 
+|-activate|p2b: Staraptor|move: Protect
+|-miss|p1a: Dondozo|p2a: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|84/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798629775
+|move|p2b: Staraptor|Brave Bird|p1a: Dondozo
+|-damage|p1a: Dondozo|65/100
+|-damage|p2b: Staraptor|22/192|[from] Recoil
+|move|p2a: Basculegion|Last Respects|p1a: Dondozo
+|-damage|p1a: Dondozo|44/100
+|move|p1a: Dondozo|Rock Slide|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Basculegion|82/195
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|none
+|-heal|p1a: Dondozo|50/100g|[from] item: Leftovers
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798629776
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|6
+|
+|t:|1798629778
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Dondozo|Earthquake|p2a: Basculegion|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-damage|p2b: Ninetales|100/149
+|move|p2b: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|23/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|29/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798629780
+|move|p1a: Dondozo|Earthquake|p2a: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Ninetales|45/149
+|faint|p2a: Basculegion
+|move|p2b: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|3/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|9/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798629782
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Ninetales|Protect||[still]
+|-fail|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|15/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798629785
+|move|p1a: Dondozo|Rock Slide|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|win|Opponent
