@@ -1,0 +1,133 @@
+|t:|1798643631
+|gametype|doubles
+|player|p1|Opponent|1|1700
+|player|p2|StockvishMetagross|170|1896
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798643639
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798643644
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Basculegion|[spread] p1b
+|-activate|p1a: Charizard|move: Protect
+|-damage|p1b: Basculegion|17/100
+|move|p1b: Basculegion|Flip Turn|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|239/277
+|
+|t:|1798643645
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|47/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-heal|p2a: Regidrago|256/277|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|53/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798643650
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Rillaboom|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|214/277
+|cant|p2a: Regidrago|flinch
+|move|p2b: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Rillaboom
+|move|p1a: Charizard|Heat Wave|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|121/277
+|-damage|p2b: Staraptor|125/192
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Regidrago|138/277|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798643651
+|switch|p1b: Basculegion|Basculegion, L50, M|17/100
+|turn|3
+|
+|t:|1798643655
+|move|p2a: Regidrago|Dragon Energy|p1b: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Charizard|67/100
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p1a: Charizard|Heat Wave|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|37/277
+|-damage|p2b: Staraptor|62/192
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Regidrago|54/277|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798643655
+|switch|p1b: Dragapult|Dragapult, L50, F|100/100
+|turn|4
+|
+|t:|1798643658
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Dragapult|[spread] p1b
+|-activate|p1a: Charizard|move: Protect
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|63/100
+|move|p2b: Staraptor|Brave Bird|p1b: Dragapult
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|-damage|p2b: Staraptor|27/192|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Regidrago|71/277|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798643661
+|move|p2a: Regidrago|Dragon Energy|p1a: Charizard
+|-damage|p1a: Charizard|45/100
+|move|p2b: Staraptor|Brave Bird|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2b: Staraptor|2/192|[from] Recoil
+|
+|win|StockvishMetagross
