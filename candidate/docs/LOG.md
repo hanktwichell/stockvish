@@ -3176,3 +3176,14 @@ Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHI
 - **Split:** helper 1 units 1 to 5, 2: 6 to 10, 3: 11 to 15, 4: 16 to 20, 5: 21 to 25, 6: 26 to 29, 7: 30 to 33, 8: 34 to 37, machine 0: 38 to 41. Each machine starts when its own part of the ladder-steps check is done, so nothing ever runs beside a timed game; games of the check stay unread until all 81 lots are there.
 - **Clean means:** no illegal answer, no stand-in choice, no crash, no answer over 3 s, no preview over 8 s. A choice refused because of something hidden is no fault and is counted. Any fault is explained before the build is called clean. Turns mended and odd by themselves are counted from the kept error channel; every odd one is listed, legal or not.
 - **Expected:** no fault (85%); some mended turns, 0 to 2 odd ones. Read with `python3 candidate/match/clean.py DIR cleanf 41`.
+
+### 00:24 UTC, Dec 30: the check at the ladder machine's steps: 50.66 ± 0.69 [49.98, 51.35], NOT SHOWN
+
+- **Expected:** lower end above 50, odds 60%.
+- **What happened:** our build with 1,822 steps and 30 preview searches against Salamence v1.6 as on the ladder (1,623 steps, `pvgrid=1`, 45 searches), 16,200 simulator games, 81 lots, one look at 00:22: **50.66 ± 0.69 [49.98, 51.35]. Missed by two hundredths of a point. By the rule: "not shown there".** No games are added and nothing is played again.
+- **By machine** (0 to 8): 50.2, 53.3, 48.6, 50.6, 49.9, 50.7, 50.3, 50.1, 52.2, each ± 2.0 to 2.1. Differences between machines mean nothing here: everything is counted in steps.
+- **What it says:** the middle is about where the strength test's was (0.78 ± 0.68), so there is no sign that the edge goes away with fewer steps, and no proof that it stays. The program played was that of the strength test's kind without the repair (simulator, no Showdown).
+- **By the rule** nothing in the build changes. It is no lever, so the count stays 13 failed, 1 kept.
+- My watcher counted machine 0 as done at 00:15 because of an old line of the trial; I noticed it by the number of files (80), before any score was read. All 81 raw files were committed before the look (`bfd7dd707`, `e5007d7f4`).
+- Raw files, sums and output: `results/phase1/slow/`. Command: `python3 candidate/lab/rounds/final.py all candidate/results/phase1/slow 0,1,2,3,4,5,6,7,8 9 100`.
+- **Running:** clean games of `g3` on all nine machines, the last ones (here) since 00:23.

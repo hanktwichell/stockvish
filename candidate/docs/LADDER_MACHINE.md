@@ -1,4 +1,6 @@
-# Our build on a machine without AMX, such as the ladder's (plan, Dec 29; nothing played for it)
+# Our build on a machine without AMX, such as the ladder's (plan, Dec 29)
+
+**Result (Dec 30, 00:22 UTC): not shown.** 50.66 ± 0.69 [49.98, 51.35] over 16,200 simulator games at the ladder machine's number of steps. Nothing in the build changes. The plan below is as it stood before.
 
 Paper only, for the manager. The ladder machine's numbers are the integrator's counts in Salamence's log (`ebec4587f`, "v1.7, begun December 28").
 

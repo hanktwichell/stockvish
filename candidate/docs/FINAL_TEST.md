@@ -28,7 +28,7 @@ The Dragonite figures were played without AMX, a processor feature that cloud ma
 | 2. At most 55% for an exploiter | **Not met.** One with an exact copy scores 65.9 ± 1.6, and 59.0 ± 1.7 if we draw our moves at random. No way is known that keeps bar 1 | under 2 in 100 |
 | 3. Adapts | Against strangers and returning teams: ready to test. **The half about habits can't be passed as written:** the habit players are so weak that nothing is left to win, and a bot could pass without reading a habit | 5 in 100 |
 | 4. Plays normal | Ready to test | 75 in 100 |
-| 5. Better on the real ladder | 500 games a side can only show about ten points; our edge is about one | 4 in 100 |
+| 5. Better on the real ladder | 500 games a side can only show about ten points; our edge is about one, and at the ladder machine's speed it isn't shown (50.7 ± 0.7, simulator) | 4 in 100 |
 | 6. Clean | Two rare faults in 16,000 games, one on each side; repaired, repair being tested | 50 in 100 |
 
 **All six together: well under 1 in 100.** What is within reach: "better than the newest Salamence", shown once already; bars 4 and 6; bar 1 with more games.

@@ -1,20 +1,22 @@
 # Garchomp: state
 
-Updated: 2026-12-29 23:10 UTC
+Updated: 2026-12-30 00:26 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
-Garchomp is the attempt to build the strongest VGC doubles bot. **It beats the newest Salamence (v1.6), by a little:** 50.78 ± 0.68 [50.09, 51.46] over 16,000 games in real Showdown on 75 fresh teams, first try, recounted by the manager (Dec 29). The only wording to use: "The build of `0afe0c6af` beats Salamence v1.6 on fresh teams at 2 s on machines with AMX, by 0.8 ± 0.7 points, both sheet kinds together. Closed sheets alone: not shown." That is about one game in 130. It isn't the final test and not a version yet; nothing is shown against people or on the ladder machine.
+Garchomp is the attempt to build the strongest VGC doubles bot. **It beats the newest Salamence (v1.6), by a little:** 50.78 ± 0.68 [50.09, 51.46] over 16,000 games in real Showdown on 75 fresh teams, first try, recounted by the manager (Dec 29). The only wording to use: "The build of `0afe0c6af` beats Salamence v1.6 on fresh teams at 2 s on machines with AMX, by 0.8 ± 0.7 points, both sheet kinds together. Closed sheets alone: not shown." That is about one game in 130. It isn't the final test and not a version yet; nothing is shown against people, nor at the ladder machine's number of steps (50.66 ± 0.69, missed by a hair).
 **13 levers have failed, 1 is kept** (the small network after eight rounds of self-play, `r8`, `dcc70495`: 51.54 ± 0.65 against Salamence's at one second in the simulator). Failed: planning for an opponent who can't see our sets, the judge taught from finished games, averaging judges at preview, the habit reader, keeping what won before, the three switches, drawing moves, longer searches in training games, answering everybody's likeliest reply, telling an engine in time, rehearsing plans at preview, the wide network as a teacher, the taught wide network itself (`w4`). Numbers: [`LOG.md`](LOG.md).
 **The final test as written: about 1 in 100 for bar 1, well under 1 in 100 for all six** ([`FINAL_TEST.md`](FINAL_TEST.md)). Bar 2 is not met (exact copy: 65.9 ± 1.6 against us, 59 when we draw our moves; allowed: 55) and no way is known that keeps bar 1.
 The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; aim and six bars are unchanged. Eight helper sessions, no more.
 
 **The build now, `g3`** ([`../build/`](../build/README.md)): v1.6, 8-bit weights, `r8` in battle, `c128` (`aff47bdc`) at preview, and since 23:00 the repair of the strength test's two faults ([`../repair/`](../repair/README.md)). Old and repaired program answer alike in every recorded turn but the odd ones; one file shifts after its odd turn, cause shown. The manager carried the strength result over (22:57), to be quoted as: "won by `0afe0c6af`; carried over to `g3`, whose second repair condition was met except for shifted random draws after one odd turn, judged after the score".
 
-**Running since 21:11 UTC: the check at the ladder machine's number of steps** ([`LADDER_MACHINE.md`](LADDER_MACHINE.md)), all nine machines, commit `54fb6b2eb`, 9 lots each, until about 00:30. **Nobody opens a games file before all 81 are there.** Then one look: `python3 candidate/lab/rounds/final.py all DIR 0,1,2,3,4,5,6,7,8 9 100`. Lower end above 50: shown in the simulator at those steps; else not shown. No setting changes because of it. Started again, only unfinished lots are played: `candidate/lab/rounds/slow.sh /root/swarm claude/garchomp-helper-N N 9 49000`; machine 0 uses `S/eightrun` and the checkout `S/pairscode`.
+**The check at the ladder machine's number of steps: not shown** (Dec 30, 00:22): 50.66 ± 0.69 [49.98, 51.35], 16,200 simulator games ([`LADDER_MACHINE.md`](LADDER_MACHINE.md)). Nothing changes because of it.
+
+**Running since Dec 29, 23:28 UTC (last machine 00:23): 4,100 clean games of `g3`,** job `cleanf`, commit `27b96dbdd`. Helper 1 units 1 to 5, 2: 6 to 10, 3: 11 to 15, 4: 16 to 20, 5: 21 to 25, 6: 26 to 29, 7: 30 to 33, 8: 34 to 37, machine 0: 38 to 41 (`S/cleanf0.sh`). Nothing beside them. Started again, only unfinished pairs are played.
 
 **Next, in the manager's order (21:12 and 21:22):**
-1. 4,100 clean games with `g3`: `pairs.sh` job `cleanf`, units 1 to 41, nothing beside them; read with `match/clean.py DIR cleanf 41`.
+1. The clean games (running); read with `match/clean.py DIR cleanf 41`, count turns mended and odd, list every odd one.
 2. The wide rounds by [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md), word for word; seeds and shards committed before the first step; start by Jan 2, over by Jan 4. A winner replaces the build only after a Showdown check, clean games and a strength test at 99% on teams that turned up after Dec 29's draw, all read by Jan 7. If anything is missing then, `g3` is the candidate.
 3. [`FINAL_TEST.md`](FINAL_TEST.md) finished by the evening of Dec 30.
 4. About Jan 8: freeze.
