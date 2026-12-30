@@ -1,15 +1,15 @@
 # Metagross: state
 
-Updated: 2026-12-30 16:25 UTC
+Updated: 2026-12-30 17:08 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
 Metagross is a fourth engine for Champions VGC doubles (Reg M-D), written from scratch; it shares only the simulator and the match tools.
-v0.3 (opponent memory, closed sheets) plays the normal ladder and v0.2 best of three; it has not passed its final test (`FINAL_TEST.md`), so there
+v0.4 (opponent memory, ladder previews, closed sheets) plays the normal ladder and v0.2 best of three; it has not passed its final test (`FINAL_TEST.md`), so there
 is no v1.0. Opponent memory helps against Salamence v1.1, v1.2 and v1.3 (+8 to +9 points each); done.
 Memory on open sheets: not shown. A better-weighed team preview: not shown. Expecting people's choices: not shown.
 Teaching the network the search's own judgement: no gain. A larger network does not learn it either. The parts of the memory apart: nothing to change.
-Now: v0.4 waits for the integrator's checks on PR 3 (read it with `gh api`; no events arrive here). v0.3 has a rare Imprison fault (illegal answers), mended in v0.4.
+Now: v0.4 plays 250 games with Team S, to set beside v0.3's 141-109; the integrator posts the result on PR 3 (read it with `gh api`; no events arrive here). v0.3 has a rare Imprison fault (illegal answers), mended in v0.4.
 
 ## Versions
 Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd5904ca6639b4591aafac049f2ef03efc`.
@@ -18,8 +18,8 @@ Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd590
 |---|---|---|---|---|
 | v0.1 | replaced | `5950260a2` | n76 (that commit's `nets/metagross.bin`, sha256 `18508c494433755a99973e457ae4f0a5ce013b2ee6aebaf871a540ab0df0ea2c`) | first ladder test; `LOG.md` Dec 25 and Dec 26 |
 | v0.2 | in play in best of three; replaced by v0.3 on the normal ladder | `7c52c5f27` | n122, likeliest move (floor=1), 2 s a move, no memory | first round 147-103 with Team S; `LOG.md`. Has the Commander fault (below) |
-| v0.3 | in play on the normal ladder since 07:40 UTC Dec 27 | `54f7c92e6` | n122; closed sheets only: `MG_SET=belief=1:blind=0.3:past=1:own=1:recall=1`, harness `mem=FILE:bk:own:`, its own memory file, starting empty; best of three stays on v0.2 | memory results below; [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8112121566) |
-| v0.4 | posted for the integrator's checks Dec 30; not on the ladder yet | `ef59aac25` | v0.3's with `:pk=0.5` added to `MG_SET` (file `nets/picks.json`); closed sheets only; v0.3's memory file carries on | no harm shown: +0.8 [-4.4, +6.1] against v0.3 (`../results/ladder-model/README.md`); [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8227263681) |
+| v0.3 | replaced by v0.4 at 16:55 UTC Dec 30 | `54f7c92e6` | n122; closed sheets only: `MG_SET=belief=1:blind=0.3:past=1:own=1:recall=1`, harness `mem=FILE:bk:own:`, its own memory file, starting empty; best of three stays on v0.2 | memory results below; [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8112121566) |
+| v0.4 | in play on the normal ladder since 16:55 UTC Dec 30 | `ef59aac25` | v0.3's with `:pk=0.5` added to `MG_SET` (file `nets/picks.json`); closed sheets only; v0.3's memory file carries on | no harm shown: +0.8 [-4.4, +6.1] against v0.3 (`../results/ladder-model/README.md`); [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8227263681) |
 | v1.0 | does not exist | - | passing `FINAL_TEST.md`, never run | - |
 
 v0.x are ladder builds. "A candidate, not a version" in `../README.md` means the final test has not been passed.
@@ -30,7 +30,7 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test at the speed of a machine without AMX (the ladder's has none).
 
 ## Running now
-Nothing. **Learning from ladder games** is finished ([`../exp/ladder/README.md`](../exp/ladder/README.md)): `nets/ladder.bin` (what opponents choose) failed its repeat and is off; the preview model (`pk=0.5`) passed and is v0.4. Next: the integrator's answer on PR 3; then closed sheets against Salamence v1.6 (36.7%) and Tyranitar v1.13 (39.3%), v0.3's largest gaps (`versus/results/metagross9` to `14` on `main`).
+Nothing. **Learning from ladder games** is finished ([`../exp/ladder/README.md`](../exp/ladder/README.md)): `nets/ladder.bin` (what opponents choose) failed its repeat and is off; the preview model (`pk=0.5`) passed and is v0.4. Next: closed sheets against Salamence v1.6 (36.7%) and Tyranitar v1.13 (39.3%), v0.3's largest gaps (`versus/results/metagross9` to `14` on `main`).
 
 **Finished Dec 29-30:** the parts of the memory apart, nothing to change (`../results/memory/README.md`); a larger network taught the search's values, no closer to them, dropped; the network taught by the search's values, 50.3% ± 1.3, dropped (`../exp/distil/README.md`); expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
