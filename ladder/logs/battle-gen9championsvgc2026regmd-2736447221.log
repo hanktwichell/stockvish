@@ -1,0 +1,183 @@
+|t:|1798631295
+|gametype|doubles
+|player|p1|Opponent|1|2052
+|player|p2|StockvishSalamence|102|2125
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798631303
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|1
+|
+|t:|1798631305
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Sneasler|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|100/137
+|-status|p2a: Raichu|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|cant|p2b: Raichu|flinch
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-damage|p2b: Raichu|83/137 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798631308
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Golisopod|Aqua Jet|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Golisopod
+|-supereffective|p1b: Golisopod|1
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|move|p1a: Sneasler|Dire Claw|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1798631310
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|3
+|
+|t:|1798631312
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1a: Sneasler|Rock Slide|p2a: Ceruledge|[spread] p2a
+|-activate|p2b: Ninetales|move: Protect
+|-supereffective|p2a: Ceruledge|1
+|-crit|p2a: Ceruledge
+|-damage|p2a: Ceruledge|16/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|53/150|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|9/100
+|-heal|p2a: Ceruledge|124/150|[from] drain|[of] p1a: Sneasler
+|move|p1b: Primarina|Hyper Voice|p2a: Ceruledge|[spread] p2a
+|-activate|p2b: Ninetales|move: Protect
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|14/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798631314
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Sneasler|Rock Slide|p2b: Ninetales|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Ninetales|1
+|-damage|p2a: Kingambit|193/207
+|-damage|p2b: Ninetales|88/150
+|move|p2b: Ninetales|Blizzard|p1b: Primarina|[spread] p1a,p1b
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Primarina|83/100
+|-status|p1b: Primarina|frz
+|faint|p1a: Sneasler
+|cant|p1b: Primarina|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|89/100 frz|[from] item: Leftovers
+|upkeep
+|
+|t:|1798631315
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|5
+|
+|t:|1798631318
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Ninetales|Blizzard|p1a: Farigiraf|[spread] p1b
+|-activate|p1a: Farigiraf|move: Protect
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|72/100 frz
+|-curestatus|p1b: Primarina|frz|[msg]
+|move|p1b: Primarina|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|82/207
+|move|p2a: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|16/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|21/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798631320
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Ninetales|Freeze-Dry|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|12/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|37/100|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|27/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798631324
+|move|p2a: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Farigiraf|Thunderbolt|p2a: Kingambit
+|-damage|p2a: Kingambit|37/207
+|move|p2b: Ninetales|Freeze-Dry|p1a: Farigiraf
+|-damage|p1a: Farigiraf|9/100
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798631327
+|switch|p2b: Ceruledge|Ceruledge, L50, M|14/150
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798631329
+|move|p2b: Ceruledge|Shadow Sneak||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Shadow Sneak|[of] p2b: Ceruledge
+|move|p2a: Kingambit|Iron Head|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|StockvishSalamence
