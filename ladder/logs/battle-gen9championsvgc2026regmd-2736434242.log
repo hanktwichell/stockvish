@@ -1,0 +1,201 @@
+|t:|1798628241
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2004
+|player|p2|Opponent|acetrainerf|1915
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798628249
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p1b: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798628252
+|switch|p1b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Staraptor
+|-immune|p1b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798628255
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Raichu|Encore|p1a: Ninetales
+|-start|p1a: Ninetales|Encore
+|move|p1a: Ninetales|Protect||[still]
+|-fail|p1a: Ninetales
+|move|p1b: Staraptor|Close Combat|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798628255
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798628258
+|switch|p1a: Ceruledge|Ceruledge, L50, M|178/178
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Ceruledge|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|137/178
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798628260
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Basculegion
+|-damage|p2a: Basculegion|48/100
+|-damage|p1b: Staraptor|156/192|[from] Recoil
+|move|p2b: Sylveon|Hyper Beam|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|-mustrecharge|p2b: Sylveon
+|faint|p1b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798628261
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|149/149
+|turn|5
+|
+|t:|1798628265
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Ninetales|Freeze-Dry|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|cant|p2b: Sylveon|recharge
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798628269
+|move|p2a: Basculegion|Aqua Jet|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|21/178
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|65/178|[from] item: Sitrus Berry
+|move|p1b: Ninetales|Freeze-Dry|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sylveon
+|-damage|p2b: Sylveon|47/100
+|-heal|p1a: Ceruledge|115/178|[from] drain|[of] p2b: Sylveon
+|move|p2b: Sylveon|Hyper Beam|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|28/178
+|-mustrecharge|p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798628270
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|7
+|
+|t:|1798628275
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Sylveon
+|-damage|p2b: Sylveon|22/100
+|move|p1b: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a
+|-miss|p1b: Ninetales|p2b: Sylveon
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|82/100
+|cant|p2b: Sylveon|recharge
+|move|p2a: Kingambit|Iron Head|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|
+|upkeep
+|
+|t:|1798628275
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|8
+|
+|t:|1798628280
+|move|p1a: Basculegion|Aqua Jet|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p1b: Ninetales|Encore|p2a: Kingambit
+|-start|p2a: Kingambit|Encore
+|move|p2a: Kingambit|Iron Head|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|140/195
+|
+|upkeep
+|turn|9
+|
+|t:|1798628283
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|47/100
+|move|p2a: Kingambit|Iron Head|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798628285
+|move|p1b: Ninetales|Blizzard|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|25/100
+|move|p1a: Basculegion|Last Respects|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|StockvishMetagross
