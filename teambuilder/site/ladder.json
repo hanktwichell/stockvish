@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 138,
+  "up": 158,
   "at": "2026-12-30T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -2312,7 +2312,7 @@
     }
    ],
    "foes": {
-    "games": 1641,
+    "games": 1645,
     "weak": [
      {
       "mon": "Gengar",
@@ -2322,13 +2322,13 @@
      },
      {
       "mon": "Charizard",
-      "w": 140,
+      "w": 141,
       "l": 166,
       "pts": -11
      },
      {
       "mon": "Whimsicott",
-      "w": 133,
+      "w": 134,
       "l": 164,
       "pts": -11
      },
@@ -2354,13 +2354,13 @@
      },
      {
       "mon": "Froslass",
-      "w": 191,
-      "l": 91,
+      "w": 193,
+      "l": 92,
       "pts": 12
      },
      {
       "mon": "Tyranitar",
-      "w": 209,
+      "w": 210,
       "l": 78,
       "pts": 11
      }
@@ -2709,15 +2709,15 @@
       "pts": 8
      },
      {
-      "mon": "Farigiraf",
-      "w": 27,
-      "l": 14,
-      "pts": 8
-     },
-     {
       "mon": "Raichu",
       "w": 40,
       "l": 18,
+      "pts": 8
+     },
+     {
+      "mon": "Farigiraf",
+      "w": 27,
+      "l": 14,
       "pts": 8
      }
     ]
@@ -2869,7 +2869,7 @@
       "mon": "Gholdengo",
       "w": 22,
       "l": 10,
-      "pts": 5
+      "pts": 6
      }
     ]
    },
@@ -3039,7 +3039,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-30T00:16:07.000Z",
+ "trialsTo": "2026-12-30T00:26:29.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3058,7 +3058,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 928,
+    "games": 933,
     "weak": [
      {
       "mon": "Primarina",
@@ -3106,7 +3106,7 @@
      },
      {
       "mon": "Dondozo",
-      "w": 65,
+      "w": 67,
       "l": 23,
       "pts": 7
      }
@@ -3562,24 +3562,24 @@
    },
    "sim": null,
    "foes": {
-    "games": 2018,
+    "games": 2020,
     "weak": [
      {
       "mon": "Tatsugiri",
       "w": 71,
-      "l": 106,
+      "l": 107,
       "pts": -15
      },
      {
       "mon": "Dondozo",
       "w": 71,
-      "l": 106,
+      "l": 107,
       "pts": -15
      },
      {
       "mon": "Froslass",
-      "w": 167,
-      "l": 187,
+      "w": 168,
+      "l": 188,
       "pts": -8
      },
      {
@@ -3909,24 +3909,24 @@
    },
    "sim": null,
    "foes": {
-    "games": 2018,
+    "games": 2020,
     "weak": [
      {
       "mon": "Tatsugiri",
       "w": 71,
-      "l": 106,
+      "l": 107,
       "pts": -15
      },
      {
       "mon": "Dondozo",
       "w": 71,
-      "l": 106,
+      "l": 107,
       "pts": -15
      },
      {
       "mon": "Froslass",
-      "w": 167,
-      "l": 187,
+      "w": 168,
+      "l": 188,
       "pts": -8
      },
      {
@@ -4785,7 +4785,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 778,
+    "games": 780,
     "weak": [
      {
       "mon": "Floette-Eternal",
@@ -4796,8 +4796,8 @@
      {
       "mon": "Farigiraf",
       "w": 49,
-      "l": 83,
-      "pts": -14
+      "l": 84,
+      "pts": -15
      },
      {
       "mon": "Garchomp",
@@ -5491,7 +5491,7 @@
       "mon": "Garchomp",
       "w": 27,
       "l": 8,
-      "pts": 13
+      "pts": 14
      },
      {
       "mon": "Charizard",
