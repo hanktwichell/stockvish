@@ -34,9 +34,8 @@ alone (in `ship.sh`, done 22:08, it was killed for lack of memory: two fits at o
 `open.net`, `open.picks`, `ladder.picks` are fitted on everything.
 - **Best-of-three pair checked** on its newest 1,867 games (15,699 decisions; learned from the 3,467 new ones before them and older): moves `open.net`
   2.131 (first guess 35.3%) -> **1.988 ± 0.022** (39.0%); picks `open.picks` 3.756 (19.3%) -> **2.496** (38.6%).
-- **The owner's decision (about 21:40 Dec 30):** the ladder route asks for gains on real turns and the proven gain is at previews; asked, the owner
-  answered "yeah keep cooking", read by the session as: **if `cand17` passes all other tests, the team-preview gain counts as passing**; then v1.14
-  goes to the Integrator and replaces v1.13 on both ladders.
+- **Owner (about 21:40 Dec 30),** asked about gains at previews, not turns: "yeah keep cooking", read by the session as: **if `cand17` passes all other
+  tests, the preview gain counts as passing**; then v1.14 goes to the Integrator and replaces v1.13 on both ladders.
 - **`S/w17/queue.sh`** (restarted), waiting for `ship.done`, then by itself (4 to 5 h): copies the four networks into `tyranitar/data`, builds `S/cand17`,
   then **timed matches, nothing heavy beside them** (from about 22:17): 800 ladder-setup games against v1.13 (`own.sh`: 400 open, seeds 96001-96008;
   400 hidden, 96501-96508; `python3 S/w17/own.py`; `own.done`; **rule: not behind, no margin**); then 960 Salamence v1.0 and 1,000 Dragonite v1.7
@@ -48,8 +47,7 @@ alone (in `ship.sh`, done 22:08, it was killed for lack of memory: two fits at o
   outside the error**. By the rule fixed beforehand (gain at preview or turns, no judge clearly against) the refit is the candidate.
 - **Refits checked** (from games before Dec 30, on all of Dec 30's): moves `ladder.net` 2.172 -> `m4` **2.0685 ± 0.027**; picks `ladder.picks` 3.982 ->
   `p2` **2.977**. **Caution:** `cand13`'s refits gave small gains on replayed turns and none in games.
-- `tools/ladder_decisions.js` had skipped 1,229 of the 5,139 new games: it didn't know the team in `engine/data/teams_dragonite_members.txt`. Fixed
-  and pushed (`820e81097`).
+- `tools/ladder_decisions.js` had skipped 1,229 of the new games (an unknown team file); fixed (`820e81097`).
 - **Hidden sets, stopped for v1.14** (numbers in [DECISIONS.md](DECISIONS.md)): telling v1.13 the true sets gave 58.1% ± 4.4 (sets and four 60.2); no one
   part stood out; true stat points with open sheets 52.5% ± 3.5, under the 53% fixed beforehand; the fairer guesses 50.5% ± 3.5, dropped (`TYR_EVEN`
   stays, off). Speeding up is set aside too (`time4` 51.9% ± 3.3; the owner's rule).
