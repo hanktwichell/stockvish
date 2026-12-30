@@ -1,0 +1,117 @@
+|t:|1798602062
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1937
+|player|p2|Opponent|101|1840
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798602070
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798602074
+|move|p1b: Rillaboom|Fake Out|p2a: Sylveon
+|-crit|p2a: Sylveon
+|-damage|p2a: Sylveon|74/100
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|30/204
+|move|p1a: Arcanine|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|2/100
+|cant|p2a: Sylveon|flinch
+|
+|-heal|p2b: Sneasler|8/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|42/204|[from] Grassy Terrain
+|-heal|p2a: Sylveon|79/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798602078
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Arcanine|Head Smash|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|
+|-heal|p1b: Rillaboom|54/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798602078
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|turn|3
+|
+|t:|1798602081
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Rillaboom|Grassy Glide|p2a: Raichu
+|-damage|p2a: Raichu|26/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Raichu|Zap Cannon|p1a: Arcanine
+|-crit|p1a: Arcanine
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/202
+|-status|p1a: Arcanine|par
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|4/100
+|
+|-heal|p2a: Raichu|32/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|66/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|10/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|13/202 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798602085
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Arcanine|Extreme Speed|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-heal|p2a: Raichu|39/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|78/204|[from] Grassy Terrain
+|-heal|p1a: Arcanine|25/202 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798602088
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|move|p2a: Raichu|Protect||[still]
+|-fail|p2a: Raichu
+|move|p1b: Rillaboom|Grassy Glide|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|win|StockvishMetagross
