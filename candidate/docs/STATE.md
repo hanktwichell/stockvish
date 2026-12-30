@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-30 02:35 UTC
+Updated: 2026-12-30 06:20 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -18,8 +18,8 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 **Wide round 1 goes on** (Dec 30, 05:13): its network `cb68851a` scores 51.19 ± 0.64 against its parent `w4` at 48 steps a move; needed 50.5. **Running since about 05:20: wide round 2** ([`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)) on helpers 1 to 8, commit `dfaf1e213`: `LEARNER=8 candidate/lab/rounds/wideround.sh /root/swarm claude/garchomp-helper-N N 2 claude/garchomp-helper-8/wr1.bin:cb68851a`. Nobody opens `wr.2.match.N.txt` before all eight are there; then commit them raw to `results/phase1/wide2/` and look once: `python3 candidate/lab/rounds/wideround.py 2 DIR`. Lower end above 50.5, else closed.
 
 **On machine 0, meanwhile:**
-- **Strong habit players** ([`../habit/`](../habit/README.md)): built and checked; 48,000 simulator games since 02:26 UTC in `S/habitrun/full`, one look with `read.py` when its `status` says ALL DONE. Then 100 Showdown games of each chosen player, faults only.
-- **The student exploiter** ([`../student/`](../student/README.md)): rule written, built, being tuned against older Salamences on seeds 62000 to 62999. One test, 12,000 games against Metagross v0.2, seeds 63000 + run.
+- **Strong habit players** ([`../habit/`](../habit/README.md)): **stopped by the rule** (Dec 30, 06:20): only four of twelve count (1, 2, 4, 8), six were needed. Using the four is a change of the final test, the owner's choice. No Showdown games of them until then.
+- **The student exploiter** ([`../student/`](../student/README.md)): tuned and frozen; its one test (12,000 games against Metagross v0.2) runs since 06:16 in `S/student/test`, about three hours. One look: `python3 candidate/student/read.py S/student/test/student.txt S/student/test/twin.txt`, raw committed first.
 - **If helper 1 has too little disk for the learning step** (its session may not delete; the owner has been asked there): start helper 8 and then helper 1 again with `LEARNER=8` in front of the same command, from the newest commit. Tried in miniature with two makers: runs through, and helper 1 passes the network on to the others.
 - **The final test's page is with the owner**, put to them by the manager. No game of it before their own words.
 
@@ -60,7 +60,7 @@ Bar odds (Dec 29): [`FINAL_TEST.md`](FINAL_TEST.md).
 - Finished tests are in the log only, their raw files under `../results/phase1/`.
 
 ## Also owed
-- Before the final test: strong players with a habit (bar 3, by Jan 5) and the student exploiter (bar 2's E2, by Jan 6), both tried on older engines only.
+- Before the final test: the owner's word on four habit players instead of eight (bar 3), and the student exploiter (bar 2's E2, by Jan 6), tried on older engines only.
 - `store.py own:W:N clear` on every helper at the very end.
 - Jan 3: check the newest engines and count fresh teams again (`lab/fresh.py`); look at the best-of-three forecast.
 - Tell the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them (Salamence knows).

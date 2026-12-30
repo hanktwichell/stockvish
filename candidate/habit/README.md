@@ -36,3 +36,5 @@
 **Expected:** seven to nine of the twelve count; never protecting and repeating the move are the likeliest to be too weak. Gain of the told one 3 to 6 points; 65% that its lower end is above 2.5.
 
 **How it is built (Dec 30, before the 48,000 games).** `habit.patch` goes on Salamence v1.3 (`c281c1019`): `hab=K` keeps a habit, `told=K` knows the other's. `run.sh` plays, `read.py` takes the one look. Checked in small games: a player with a habit keeps it on every turn where it has the choice (all twelve); the told player never sees a choice it hadn't expected; without a habit the patched program plays the same 200 games as the plain v1.3. "Keeps it by itself" is counted on the player without a habit in the 2,000 games of the first arm.
+
+**Result (Dec 30, 06:16 UTC): four count (1, 2, 4, 8), fewer than six, so stopped.** The told one gains +7.35 ± 1.14 over the four. Table and what follows: [`../docs/LOG.md`](../docs/LOG.md), "Strong habit players".

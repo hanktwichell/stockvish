@@ -3257,3 +3257,27 @@ Against an older Salamence (the bench's, 50 steps; the student 250), 8 runs of 2
 ### Wide round 1: 51.19 ± 0.64, goes on, 05:14 UTC
 
 16,000 quick games (48 steps a move) of the new wide network `cb68851a` against its parent `w4`, read once; needed 50.5 or more. Raw: `results/phase1/wide1/`, details in [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md). Expected was +0.5, it came out at +1.2. A true gain of nothing would have gone on 7 times in 100. Round 2 is ordered on all eight helpers. **Odds now:** round 2 passes 60%, the match at one second against `r8` 30% (before: a third and 1 in 7).
+
+
+### Strong habit players: only four of twelve count, fewer than six: STOPPED by the rule, 06:16 UTC
+
+48,000 simulator games, read once. Raw: `results/phase1/habit/` (committed first, `9423579ca`); `python3 candidate/habit/read.py candidate/results/phase1/habit`.
+
+| Habit | Score v v1.3 without a habit (needed 40) | v1.3 keeps it by itself (at most 80 in 100) | Counts | Gain of the told one |
+|---|---|---|---|---|
+| 1 opens with Protect | 45.75 ± 1.88 | 23.2 | yes | +2.95 ± 2.30 |
+| 2 never protects | 44.00 ± 1.86 | 74.6 | yes | +7.35 ± 2.28 |
+| 3 attacks the left one | 35.30 ± 1.83 | 54.0 | no, too weak | +15.75 ± 2.29 |
+| 4 never switches | 44.50 ± 1.87 | 72.2 | yes | +6.55 ± 2.41 |
+| 5 switches out the hurt | 38.30 ± 1.81 | 20.1 | no, too weak | +7.80 ± 1.81 |
+| 6 repeats the move | 19.00 ± 1.56 | 25.0 | no, too weak | +8.30 ± 1.64 |
+| 7 left one protects on odd turns | 37.10 ± 1.84 | 17.4 | no, too weak | +12.45 ± 2.11 |
+| 8 attacks the weaker one | 40.70 ± 1.86 | 54.4 | yes | +12.55 ± 2.12 |
+| 10 both on the same one | 49.20 ± 1.82 | 82.9 | no, no real difference | +3.15 ± 2.40 |
+| 11 never the same one | 47.70 ± 1.81 | 83.2 | no, no real difference | +1.05 ± 2.28 |
+| 12 moves that hit both | 37.65 ± 1.89 | 27.4 | no, too weak | +8.35 ± 1.98 |
+| 14 protects beside a switch | 47.60 ± 1.74 | 83.8 | no, no real difference | +0.95 ± 2.24 |
+
+- **Expected** seven to nine that count; it was four (1, 2, 4, 8). The small trial had already hinted that 10, 11 and 14 would fall. Habit 8 passes by 0.7 points, well inside its interval.
+- **There is something to read:** the told one gains +7.35 ± 1.14 over the four, all four together; needed was a lower end above 2.5. That is about the most a reader could know, from the first turn on; one that has to learn the habit gets less.
+- **What follows:** the rule says report and stop, and no habit is changed, softened or replaced after its games. So bar 3's habit half has no eight strong players, and the 100 Showdown games a player are not played. Using the four instead of eight would be a change of the final test made after seeing these numbers; only the owner can say yes to it. The candidate and its twin have met none of them.
