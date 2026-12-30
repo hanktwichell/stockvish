@@ -510,3 +510,17 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - v1.13's settings at 4 s a move against 2 s, 800 games, seed 7611. Not a candidate.
 - If 4 s is ahead by more than the error: making the engine faster is the next v1.14 work, first measuring where the time goes. If not: speed isn't
   worth it, look for gains elsewhere (judge, hidden information, predictors).
+
+## 2026-12-30: twice the thinking is inside the error; speeding up is not next (session, by the rule fixed beforehand)
+- 4 s against 2 s a move, v1.13's settings, seed 7611: 51.9% ± 3.3 over 800 games.
+
+## 2026-12-30: v1.14 turns to hidden information (owner)
+- The owner, before the result: "start on making the engine faster if 4 s wins"; "if 4 s comes out even, start on the hidden-information side".
+  It came out inside the error, so hidden information is the v1.14 work.
+
+## 2026-12-30: measure what hidden information costs, rule fixed beforehand (session)
+- v1.13 told the truth (sb: true sets and true four; s: true sets; b: true four) against normal v1.13, hidden sheets, Showdown, 2 s, 480 games an arm,
+  seeds 140001-140012, with a private copy of the harness (`or=FLAGS`): measuring only, never shipped.
+- A ceiling, not a candidate. If sb is below about 55%, better guessing can't bring much and the owner is told; otherwise work on the part (sets or
+  back pair) worth more, then split sets into items, moves and points.
+- Checked: none of the 100 test teams is an exact six-species copy of a team in `S/book.json`.
