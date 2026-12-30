@@ -20,3 +20,12 @@ Nothing in `g3` yet. **A:** a tool (in this folder): a harness script that write
 
 ## What I expect
 A: 0.3 to 2 side-turns in 100 off, Leech Seed the largest rebuild cause, much of the rest the simulator's or luck. Odds of at least 1 in 200 from repairable causes: 1 in 2. Odds that a repair patch takes `g3`'s place: 1 in 15. B: +0 to +1.5, odds the ceiling passes: 1 in 4; that anything from B is kept: 1 in 12.
+
+## Added Dec 30 ~21:00, before the count (the builder's rule, set with the manager; stricter than the page above)
+
+The ceiling was **+1.52 ± 1.49 (95%): perfect knowledge, open sheets only, not above 0 at 99%.** Before any game of the real test:
+- **Count, no new games** (`audit/learned.rs`): the same open-sheet decisions of the audit where the foe's team has published spreads. Share of turns where a drawn spread gets who is faster or a knock-out wrong: **a**, drawn as `g3` draws; **b**, drawn from what `infer.js` (held to the sheet, `infer_open.patch`) has learned from what that side had seen up to that turn. **Recovered = 1 - b/a**, 95% interval by games. 100 draws a turn.
+- **Rule: middle of "recovered" under one half: B stops, no games. At least one half: the 4,000 games by this page** (seed 930200; if they pass, the builder's 16,000 at 99%).
+- **Ruled out**: share of turns where some foe's true stat points, sent with at least 0.1% before any evidence, are sent with under 0.1% (or not at all). 1 in 100 or more is a fault, mended before anything else.
+- `infer.js` gets: our own team, the foe's sheet (no stat points in it) and our side's log up to the decision. Test: the foe's true spreads are changed in the record and everything seen is kept; what it gives must not change by one byte.
+- Expected: recovered 0.2 to 0.4, so B stops. Odds of at least a half: 1 in 20.

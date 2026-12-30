@@ -6,6 +6,16 @@ const [H, ...FILES] = process.argv.slice(2);
 const at = f => require(path.join(path.resolve(H), f));
 const RAW = !!process.env.RAW, {Inference} = at('infer.js'), {replay} = at('lib/replay'), {Teams, dex, toID} = at('lib/sd'), {StateBuilder, baseSpeciesOf} = at('state.js'), {openSheet} = at('battle.js');
 const base = n => toID(dex.species.get(n).baseSpecies);
+// LEARN=HARNESS (with infer_open.patch): open-sheet games also get `learned`, the stat points that harness's infer.js holds likely from what this side has seen so far,
+// and `prior`, the same before any evidence. infer.js is given our own team, the foe's sheet without stat points and our side's log: nothing else. SCRAMBLE=1 changes the
+// foe's true stat points in the record, after the games are replayed as they were; `learned` must not change.
+const LEARN = process.env.LEARN && require(path.join(path.resolve(process.env.LEARN), 'infer.js'));
+const scramble = team => team.map(s => ({...s, evs: {hp: 11, atk: 11, def: 11, spa: 11, spd: 11, spe: 11}}));
+function learnedSets(it, foe) {
+  const roster = it.tracker.sideRoster(foe), out = {};
+  (it.forState() || []).forEach((x, i) => { const r = roster[i]; if (x && x.sets) out[base((r.preview || r.mon).species.replace(/-\*$/, ''))] = x.sets; });
+  return out;
+}
 
 function snap(b) {
   return {
@@ -60,11 +70,12 @@ function withTruth(state, team, brought) {
 
 for (const file of FILES) for (const line of fs.readFileSync(file, 'utf8').split('\n').filter(Boolean)) {
   const game = JSON.parse(line);
-  const builders = {}, infers = {}, teams = {};
+  const builders = {}, infers = {}, teams = {}, learners = {};
   let open = null, rows = [];
   const flush = b => { if (!open) return; const after = snap(b); for (const r of open.rows) rows.push({...r, acts: open.acts, mids: open.mids, after}); open = null; };
   const {battle} = replay(game.inputLog, (b, side, request, logs, choice) => {
     for (const s of ['p1', 'p2']) teams[s] ||= Teams.unpack(JSON.parse(game.inputLog.find(l => l.startsWith(`>player ${s} `)).slice(11)).team);
+    const truth = s => process.env.SCRAMBLE ? scramble(teams[s]) : teams[s];
     if (request.teamPreview) return;
     const foe = side === 'p1' ? 'p2' : 'p1', si = side === 'p1' ? 0 : 1;
     const sb = builders[side] ||= new StateBuilder({side, format: b.format.id, team: teams[side], oppSheet: openSheet(teams[foe]), log: () => logs.get(side)}, game.mode);
@@ -80,11 +91,18 @@ for (const file of FILES) for (const line of fs.readFileSync(file, 'utf8').split
       for (; inf.fed < lines.length; inf.fed++) inf.it.feed(lines[inf.fed]);
       sb.update(); inference = inf.it.forState(sb.tracker);
     }
+    let learned, prior;
+    if (LEARN && game.mode === 'ots') {
+      const sheet = openSheet(truth(foe)).map(({species, item, ability, moves, nature}) => ({species, item, ability, moves, nature}));
+      const l = learners[side] ||= {it: new LEARN.Inference({side, team: teams[side], sheet}), fed: 0, prior: null};
+      for (; l.fed < lines.length; l.fed++) { l.it.feed(lines[l.fed]); if (!l.prior && l.it.beliefs) l.prior = learnedSets(l.it, foe); }
+      learned = learnedSets(l.it, foe); prior = l.prior;
+    }
     const state = sb.build(request, inference);
     sb.chose(request, choice);
     if (!state) return;
     const brought = new Set(b.getSide(foe).pokemon.map(p => base(p.species.name)));
-    const rec = {game: game.game, mode: game.mode, turn: b.turn, view: si, kind, state: RAW ? state : withTruth(state, teams[foe], brought), before: snap(b)};
+    const rec = {game: game.game, mode: game.mode, turn: b.turn, view: si, kind, state: RAW ? state : withTruth(state, truth(foe), brought), before: snap(b), learned, prior};
     if (kind === 'mid') {
       rows.push(rec);
       if (open) acts(choice, request, b, side).forEach((a, slot) => { if (a && a.switchTo) open.mids.push({side: si, slot, to: a.switchTo}); });
