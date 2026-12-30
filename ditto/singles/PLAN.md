@@ -295,3 +295,20 @@ Against h5 on the held-out games: result −0.0056 ±0.0028, policy +0.0003 ±0.
 (5,066 positions): 268.7 against 289.9, −21.2 ±6.9. Engine check 0 of 10,000 off. Both judgements are better with their
 whole range and neither is worse, so by the rule h6 plays 1.5: started 10:33 UTC, `train/scripts/mh6.sh`, two runs of
 6,600 s, over about 14:15 UTC.
+
+### h6 fails its match (Dec 30, 12:23 UTC)
+
+49.2% ±2.7 over 1,188 games. Below 50%, so by the rule the second run is not played: h6 is not released and 1.5 stays. It judges
+positions better than h5 by both measures, and does not play better by it. A better figure for a position is not yet a better choice between moves.
+
+**`deeds`** (new) measures choices by whole games, not by a search's own figures (`regret`'s weakness: reference and judged share their errors).
+At one choice in eight of 1.5's games every serious move on offer is played out 96 times by the policy: guessed foe sets, the same guess, foe move and
+luck for each move. `deeds1.sh`: h5 and h6 at 6,400 lines (as on the ladder), h5 at 800; two hours, some 7,000 choices.
+
+**What it decides, written before the run** (a one-minute trial of the program, 59 choices, was seen and is not counted):
+1. The move the playouts like best (chosen by one half of the games, judged by the other), alone or mixed with the search's own figure: if any of the ten
+   mixtures `deeds.py` prints beats h5's choice by 0.3 points or more a choice, with the whole range above 0.1 (above nothing, with room for ten looks),
+   playouts know something about moves that the search does not. Then the next network learns its policy from played-out moves.
+2. If none does, playouts by this policy cannot teach choices; the next lever is the search itself or games with a search at each choice, not `quick`.
+3. h6 less h5 is for understanding only. h6 is not played again whatever it says.
+Weakness: the playouts have the policy, not the search, play the rest of the game, for both.
