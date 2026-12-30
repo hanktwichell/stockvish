@@ -1,0 +1,260 @@
+|t:|1798381151
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2192
+|player|p2|Opponent|2|2015
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798381159
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798381161
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Sneasler|Fake Out|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Kingambit|Iron Head|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798381164
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Sneasler|Gunk Shot|p1b: Staraptor
+|-damage|p1b: Staraptor|57/189
+|-status|p1b: Staraptor|psn
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Glimmora|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|13/100
+|
+|-damage|p1b: Staraptor|34/189 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798381166
+|move|p2a: Kingambit|Sucker Punch|p1a: Glimmora
+|-crit|p1a: Glimmora
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p2b: Sneasler|Close Combat|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Staraptor
+|move|p1a: Glimmora|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|22/100
+|
+|upkeep
+|
+|t:|1798381166
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798381168
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|upkeep
+|turn|5
+|
+|t:|1798381171
+|switch|p2b: Delphox|Delphox, L50, M|100/100
+|-status|p2b: Delphox|psn
+|move|p1a: Glimmora|Spiky Shield||[still]
+|-fail|p1a: Glimmora
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|-damage|p2b: Delphox|88/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798381173
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p2b: Delphox|Delphox-Mega, L50, M
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Delphox|Encore|p1b: Kingambit
+|-start|p1b: Kingambit|Encore
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|135/207
+|
+|-damage|p2b: Delphox|76/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798381175
+|switch|p1b: Glimmora|Glimmora, L50, M|1/160
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Delphox|Encore||[still]
+|-fail|p2b: Delphox
+|
+|-damage|p2b: Delphox|64/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798381177
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Delphox
+|-supereffective|p2b: Delphox|1
+|-damage|p2b: Delphox|10/100 psn
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Delphox|Psychic|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|-damage|p2b: Delphox|0 fnt|[from] psn
+|faint|p2b: Delphox
+|upkeep
+|
+|t:|1798381177
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Kingambit|Kingambit, L50, M|135/207
+|-status|p2b: Basculegion|psn
+|turn|9
+|
+|t:|1798381179
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-damage|p2b: Basculegion|87/100 psn|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1798381181
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|28/100 psn
+|move|p2a: Kingambit|Sucker Punch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|51/207
+|move|p2b: Basculegion|Liquidation|p1a: Kingambit
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-damage|p2b: Basculegion|16/100 psn|[from] psn
+|upkeep
+|turn|11
+|
+|t:|1798381184
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-damage|p2b: Basculegion|4/100 psn|[from] psn
+|upkeep
+|turn|12
+|
+|t:|1798381187
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-damage|p2b: Basculegion|0 fnt|[from] psn
+|faint|p2b: Basculegion
+|upkeep
+|
+|t:|1798381188
+|switch|p2b: Sneasler|Sneasler, L50, F|13/100
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2b: Sneasler
+|turn|13
+|
+|t:|1798381191
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|14
+|
+|t:|1798381193
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|15
+|
+|t:|1798381195
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Ceruledge|Bitter Blade|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|StockvishMetagross

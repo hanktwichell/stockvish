@@ -1,0 +1,184 @@
+|t:|1798505190
+|gametype|doubles
+|player|p1|Opponent|265|1856
+|player|p2|StockvishDragonite|102|2136
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798505200
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Primarina|atk|1
+|turn|1
+|
+|t:|1798505202
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2a: Ceruledge|Bitter Blade|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|58/178
+|-damage|p2b: Staraptor|126/192
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|102/178|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|2
+|
+|t:|1798505204
+|move|p1a: Whimsicott|Encore|p2b: Staraptor
+|-start|p2b: Staraptor|Encore
+|move|p2b: Staraptor|Tailwind||[still]
+|-fail|p2b: Staraptor
+|move|p2a: Ceruledge|Bitter Blade|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|10/100
+|-heal|p2a: Ceruledge|177/178|[from] drain|[of] p1a: Whimsicott
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798505206
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Primarina
+|-damage|p1b: Primarina|77/100
+|move|p1b: Primarina|Hyper Voice|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Ceruledge|13/178
+|-damage|p2b: Basculegion|141/195
+|
+|upkeep
+|turn|4
+|
+|t:|1798505209
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Regidrago
+|-damage|p1a: Regidrago|77/100
+|move|p1b: Primarina|Moonblast|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798505212
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Regidrago
+|-damage|p1a: Regidrago|51/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Ninetales|[spread] p2a
+|-immune|p2b: Ninetales
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p1b: Primarina|Moonblast|p2b: Ninetales
+|-damage|p2b: Ninetales|26/149
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798505212
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|126/192
+|turn|6
+|
+|t:|1798505215
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2b: Ninetales|Blizzard|p1b: Primarina|[spread] p1a,p1b
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Charizard|56/100
+|-damage|p1b: Primarina|66/100
+|-status|p1a: Charizard|frz
+|move|p1b: Primarina|Hyper Voice|p2b: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Staraptor|32/192
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798505216
+|switch|p2b: Basculegion|Basculegion, L50, M|141/195
+|turn|7
+|
+|t:|1798505218
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|cant|p1a: Charizard|frz
+|move|p2a: Staraptor|Brave Bird|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p2b: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798505218
+|switch|p1a: Whimsicott|Whimsicott, L50, F|10/100
+|switch|p1b: Regidrago|Regidrago, L50|51/100
+|turn|8
+|
+|t:|1798505220
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|11/195
+|move|p2b: Basculegion|Last Respects|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798505222
+|move|p2b: Basculegion|Aqua Jet|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|4/100
+|move|p1a: Whimsicott|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

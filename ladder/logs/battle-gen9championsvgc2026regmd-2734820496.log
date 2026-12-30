@@ -1,0 +1,131 @@
+|t:|1798321466
+|gametype|doubles
+|player|p1|Stockvishy|170|1601
+|player|p2|Opponent|266|1515
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Alakazam, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Excadrill, L50, F|
+|teampreview|4
+|
+|t:|1798321475
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|1
+|
+|t:|1798321477
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Kingambit|Iron Head|p2b: Primarina
+|-damage|p2b: Primarina|50/100g
+|move|p2b: Primarina|Moonblast|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-crit|p1b: Dragonite
+|-damage|p1b: Dragonite|68/168
+|
+|upkeep
+|turn|2
+|
+|t:|1798321480
+|move|p1b: Dragonite|Dragon Pulse|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|78/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|move|p2b: Primarina|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Kingambit|128/207
+|-damage|p1b: Dragonite|41/168
+|
+|upkeep
+|
+|t:|1798321480
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|turn|3
+|
+|t:|1798321483
+|move|p1a: Kingambit|Sucker Punch|p2a: Excadrill
+|-damage|p2a: Excadrill|40/100
+|move|p1b: Dragonite|Heat Wave|p2a: Excadrill|[spread] p2a,p2b
+|-supereffective|p2a: Excadrill|1
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Excadrill|0 fnt
+|-damage|p2b: Primarina|38/100
+|faint|p2a: Excadrill
+|move|p2b: Primarina|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|35/207
+|
+|upkeep
+|
+|t:|1798321484
+|switch|p2a: Metagross|Metagross, L50|100/100
+|turn|4
+|
+|t:|1798321486
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1b: Dragonite|Heat Wave|p2b: Primarina|[spread] p2b
+|-miss|p1b: Dragonite|p2a: Metagross
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|24/100
+|move|p2a: Metagross|Psychic Fangs|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Kingambit|Iron Head|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798321488
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798321490
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|34/100
+|move|p2a: Metagross|Psychic Fangs|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798321492
+|move|p2a: Metagross|Stomping Tantrum|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Basculegion|Liquidation|p2a: Metagross
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|win|Stockvishy

@@ -1,0 +1,160 @@
+|t:|1798509590
+|gametype|doubles
+|player|p1|Opponent|170|1755
+|player|p2|StockvishMetagross|170|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798509598
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798509601
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|1/100
+|move|p2b: Sneasler|Rock Slide|p1a: Arcanine|[spread] p1b
+|-activate|p1a: Arcanine|move: Protect
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798509601
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|turn|2
+|
+|t:|1798509605
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|49/207
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Sneasler|Close Combat|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798509608
+|move|p1a: Arcanine|Extreme Speed|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|30/207
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Staraptor|75/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798509608
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798509610
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|30/100
+|
+|upkeep
+|
+|t:|1798509611
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|turn|5
+|
+|t:|1798509613
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Basculegion|Aqua Jet|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/100
+|move|p1b: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|63/210
+|-damage|p1b: Staraptor|4/100|[from] Recoil
+|move|p1a: Arcanine|Head Smash|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Dragonite|Heat Wave|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1a: Arcanine
+|faint|p1b: Staraptor
+|
+|upkeep
+|
+|t:|1798509613
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|6
+|
+|t:|1798509616
+|move|p2a: Dragonite|Heat Wave|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|23/100
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|upkeep
+|turn|7
+|
+|t:|1798509618
+|move|p2a: Dragonite|Dragon Pulse|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|StockvishMetagross

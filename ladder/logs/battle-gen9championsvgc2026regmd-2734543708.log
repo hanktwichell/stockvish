@@ -1,0 +1,174 @@
+|t:|1798260796
+|gametype|doubles
+|player|p1|Opponent|101|1939
+|player|p2|StockvishDragonite|170|2130
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798260805
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-fail|p1a: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p1a: Kangaskhan
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798260808
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Kangaskhan|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|219/277
+|cant|p2a: Regidrago|flinch
+|move|p2b: Staraptor|Close Combat|p1a: Kangaskhan
+|-supereffective|p1a: Kangaskhan|1
+|-damage|p1a: Kangaskhan|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kangaskhan
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798260809
+|switch|p1a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|2
+|
+|t:|1798260812
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Torkoal|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|36/178
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|80/178|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798260815
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Torkoal|Earth Power|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Staraptor|[spread] p2b
+|-activate|p2a: Ceruledge|move: Protect
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|78/192
+|move|p2b: Staraptor|Brave Bird|p1b: Sylveon
+|-damage|p1b: Sylveon|47/100
+|-damage|p2b: Staraptor|43/192|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798260817
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Torkoal|Earth Power|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Ceruledge|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Ceruledge|1
+|-crit|p2b: Ceruledge
+|-damage|p2b: Ceruledge|29/178
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798260820
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Sylveon|Hyper Voice|p2a: Staraptor|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798260822
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798260825
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Farigiraf
+|-damage|p1a: Farigiraf|41/100
+|-heal|p2b: Ceruledge|95/178|[from] drain|[of] p1a: Farigiraf
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|66/100|[from] item: Sitrus Berry
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|-weather|none
+|upkeep
+|
+|t:|1798260825
+|switch|p1a: Sylveon|Sylveon, L50, M|47/100
+|turn|7
+|
+|t:|1798260837
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Torkoal
+|-damage|p1b: Torkoal|55/100
+|move|p1b: Torkoal|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|upkeep
+|
+|t:|1798260838
+|switch|p2b: Regidrago|Regidrago, L50|219/277
+|turn|8
+|
+|t:|1798260840
+|move|p2b: Regidrago|Earth Power|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|move|p2a: Kingambit|Iron Head|p1a: Sylveon
+|-supereffective|p1a: Sylveon|1
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|
+|win|StockvishDragonite

@@ -1,0 +1,183 @@
+|t:|1798528618
+|gametype|doubles
+|player|p1|Opponent|101|1720
+|player|p2|StockvishSalamence|102|1933
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798528626
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798528629
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|171/189
+|cant|p2b: Staraptor|flinch
+|move|p2a: Glimmora|Sludge Bomb|p1a: Farigiraf
+|-damage|p1a: Farigiraf|57/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798528632
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Farigiraf|Psychic|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|move|p2a: Glimmora|Sludge Bomb|p1a: Farigiraf
+|-damage|p1a: Farigiraf|13/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798528634
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Sneasler|Poison Jab|p2b: Kingambit
+|-immune|p2b: Kingambit
+|move|p1a: Farigiraf|Psychic|p2a: Ceruledge
+|-damage|p2a: Ceruledge|78/150
+|
+|upkeep
+|turn|4
+|
+|t:|1798528636
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Sneasler|Fling|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|179/207
+|-enditem|p1b: Sneasler|Iron Ball|[from] move: Fling
+|move|p2a: Kingambit|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|32/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798528638
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|171/189
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Kingambit|Low Kick|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1b: Sneasler|Poison Jab|p2a: Staraptor
+|-damage|p2a: Staraptor|120/189
+|-status|p2a: Staraptor|psn
+|
+|-damage|p2a: Staraptor|97/189 psn|[from] psn
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798528640
+|switch|p1a: Farigiraf|Farigiraf, L50, F|13/100
+|move|p2b: Ceruledge|Shadow Sneak||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Shadow Sneak|[of] p2b: Ceruledge
+|move|p2a: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Farigiraf
+|move|p1b: Sneasler|Close Combat|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|
+|-damage|p2a: Staraptor|74/189 psn|[from] psn
+|upkeep
+|
+|t:|1798528640
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1798528643
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|91/100
+|move|p2a: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Sneasler
+|
+|-damage|p2a: Staraptor|51/189 psn|[from] psn
+|upkeep
+|
+|t:|1798528643
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|8
+|
+|t:|1798528645
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|54/100
+|move|p1b: Basculegion|Aqua Jet|p2a: Staraptor
+|-damage|p2a: Staraptor|25/189 psn
+|move|p1a: Kingambit|Sucker Punch|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|2/189 psn
+|-damage|p1a: Kingambit|81/100|[from] item: Life Orb
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Kingambit
+|
+|-damage|p2a: Staraptor|0 fnt|[from] psn
+|faint|p2a: Staraptor
+|upkeep
+|
+|t:|1798528646
+|switch|p2a: Kingambit|Kingambit, L50, F|179/207
+|turn|9
+|
+|t:|1798528648
+|move|p2b: Ceruledge|Shadow Sneak|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|161/207
+|move|p1b: Basculegion|Wave Crash|p2a: Kingambit
+|-damage|p2a: Kingambit|35/207
+|-damage|p1b: Basculegion|33/100|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|StockvishSalamence

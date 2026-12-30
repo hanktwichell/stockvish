@@ -1,0 +1,136 @@
+|t:|1798548655
+|gametype|doubles
+|player|p1|StockvishSalamence|102|1946
+|player|p2|Opponent|101|1829
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798548663
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798548665
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|171/189
+|cant|p1b: Staraptor|flinch
+|move|p1a: Glimmora|Sludge Bomb|p2a: Farigiraf
+|-damage|p2a: Farigiraf|58/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798548667
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|76/160
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p2a: Farigiraf|Psychic|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|upkeep
+|
+|t:|1798548668
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|3
+|
+|t:|1798548670
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p2a: Farigiraf|Psychic|p1a: Ceruledge
+|-damage|p1a: Ceruledge|78/150
+|-unboost|p1a: Ceruledge|spd|1
+|move|p1a: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-damage|p2a: Farigiraf|2/100
+|-heal|p1a: Ceruledge|135/150|[from] drain|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798548671
+|switch|p1b: Staraptor|Staraptor-Mega, L50, F|171/189
+|turn|4
+|
+|t:|1798548673
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Sneasler|Fling|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|142/189
+|-enditem|p2b: Sneasler|Iron Ball|[from] move: Fling
+|move|p2a: Farigiraf|Psychic|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|upkeep
+|turn|5
+|
+|t:|1798548675
+|move|p2a: Farigiraf|Thunderbolt|p1b: Ceruledge
+|-damage|p1b: Ceruledge|69/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|106/150|[from] item: Sitrus Berry
+|move|p1b: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-heal|p1b: Ceruledge|109/150|[from] drain|[of] p2a: Farigiraf
+|faint|p2a: Farigiraf
+|move|p2b: Sneasler|Poison Jab|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|79/150
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798548676
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|-status|p2a: Basculegion|psn
+|turn|6
+|
+|t:|1798548678
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Basculegion|Aqua Jet|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|win|Opponent

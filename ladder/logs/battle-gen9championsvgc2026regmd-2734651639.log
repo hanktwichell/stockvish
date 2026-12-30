@@ -1,0 +1,224 @@
+|t:|1798289201
+|gametype|doubles
+|player|p1|Stockvishy|266|1874
+|player|p2|Opponent|102|1898
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798289229
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|202/202
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798289256
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Milotic|184/202
+|-damage|p1b: Dragonite|100/168
+|-status|p1a: Milotic|frz
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|cant|p1a: Milotic|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798289284
+|move|p1b: Dragonite|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|-curestatus|p1a: Milotic|frz|[from] move: Scald
+|move|p1a: Milotic|Scald|p2a: Ninetales
+|-damage|p2a: Ninetales|68/100
+|move|p2a: Ninetales|Aurora Veil|p2a: Ninetales
+|-sidestart|p2: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798289284
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798289309
+|move|p1b: Dragonite|Heat Wave|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Ninetales|28/100
+|-damage|p2b: Basculegion|88/100
+|move|p1a: Milotic|Scald|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|76/100
+|-status|p2b: Basculegion|brn
+|move|p2a: Ninetales|Blizzard|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Milotic|165/202
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p2b: Basculegion|Last Respects|p1a: Milotic
+|-damage|p1a: Milotic|106/202
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Basculegion|70/100 brn|[from] brn
+|upkeep
+|
+|t:|1798289311
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798289320
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|-damage|p1b: Rillaboom|190/207|[from] Recoil
+|move|p1a: Milotic|Icy Wind|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|202/207|[from] Grassy Terrain
+|-heal|p1a: Milotic|118/202|[from] Grassy Terrain
+|-heal|p2b: Basculegion|76/100 brn|[from] Grassy Terrain
+|-damage|p2b: Basculegion|70/100 brn|[from] brn
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798289321
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Milotic|atk|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|-unboost|p1b: Rillaboom|atk|1
+|turn|5
+|
+|t:|1798289326
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|22/202
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|72/202|[from] item: Sitrus Berry
+|move|p2b: Basculegion|Last Respects|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|move|p1b: Rillaboom|Wood Hammer|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Rillaboom|156/207|[from] Recoil
+|
+|-weather|none
+|-heal|p1b: Rillaboom|168/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798289326
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798289329
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-heal|p1b: Rillaboom|180/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798289332
+|move|p2a: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|68/207
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|63/100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|52/100
+|-damage|p1b: Rillaboom|62/207|[from] Recoil
+|
+|-heal|p1b: Rillaboom|74/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798289334
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-heal|p1b: Rillaboom|86/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798289336
+|move|p2a: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Rillaboom
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|15/100
+|
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|10
+|
+|t:|1798289338
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Basculegion|Liquidation|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798289340
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Stockvishy

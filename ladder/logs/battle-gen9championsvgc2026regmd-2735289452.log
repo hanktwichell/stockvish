@@ -1,0 +1,145 @@
+|t:|1798414476
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1909
+|player|p2|Opponent|169|1906
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798414484
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798414487
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Sneasler|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|196/207
+|move|p2b: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|122/207
+|cant|p1a: Kingambit|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798414490
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p1a: Kingambit
+|move|p2b: Regidrago|Dragon Energy|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|37/207
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798414491
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|turn|3
+|
+|t:|1798414493
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Dragonite|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2a: Farigiraf|Psychic|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|
+|upkeep
+|
+|t:|1798414494
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798414496
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Dragonite|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|51/168
+|move|p1b: Dragonite|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-crit|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Farigiraf|Thunderbolt|p1b: Dragonite
+|-damage|p1b: Dragonite|17/168
+|
+|upkeep
+|
+|t:|1798414497
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798414499
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|160/210
+|-status|p1a: Basculegion|psn
+|move|p1b: Dragonite|Heat Wave|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|78/100
+|-damage|p2b: Sneasler|56/100
+|move|p1a: Basculegion|Liquidation|p2a: Farigiraf
+|-damage|p2a: Farigiraf|16/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|41/100|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|60/210 psn
+|
+|-damage|p1a: Basculegion|34/210 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798414501
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-damage|p1a: Basculegion|8/210 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798414504
+|move|p2a: Farigiraf|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

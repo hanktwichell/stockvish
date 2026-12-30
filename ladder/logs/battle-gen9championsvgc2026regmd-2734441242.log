@@ -1,0 +1,164 @@
+|t:|1798241097
+|gametype|doubles
+|player|p1|Opponent|169|1653
+|player|p2|StockvishMetagross|265|1593
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798241104
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798241106
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p1a: Golisopod|Iron Head|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|
+|t:|1798241107
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|turn|2
+|
+|t:|1798241110
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Glimmora|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Staraptor|148/189
+|cant|p2b: Staraptor|flinch
+|move|p1a: Golisopod|Iron Head|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1a: Golisopod|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|
+|upkeep
+|turn|3
+|
+|t:|1798241113
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|54/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Earth Power|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Golisopod|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|93/189
+|
+|upkeep
+|turn|4
+|
+|t:|1798241116
+|move|p1b: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|33/189
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2a: Glimmora|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Golisopod|Iron Head|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|upkeep
+|
+|t:|1798241116
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|-status|p1b: Basculegion|psn
+|turn|5
+|
+|t:|1798241118
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p1b: Basculegion|Muddy Water|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Ninetales|92/150
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Basculegion|87/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798241120
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p2b: Staraptor|Close Combat|p1a: Pelipper
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|72/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Encore||[still]
+|-fail|p2a: Ninetales
+|move|p1b: Basculegion|Muddy Water|p2a: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Ninetales|8/150
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1b: Basculegion|75/100 psn|[from] psn
+|upkeep
+|
+|t:|1798241121
+|switch|p2b: Glimmora|Glimmora, L50, F|1/160
+|turn|7
+|
+|t:|1798241123
+|move|p2a: Ninetales|Freeze-Dry|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|6/100 psn
+|move|p1b: Basculegion|Shadow Ball|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|move|p1a: Pelipper|Weather Ball|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|win|Opponent

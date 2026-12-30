@@ -1,0 +1,131 @@
+|t:|1798242597
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1658
+|player|p2|Opponent|1|1580
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Pyroar, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Kommo-o, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798242612
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Gardevoir|Gardevoir, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798242619
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Indeedee|Helping Hand|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Helping Hand|[of] p2a: Indeedee
+|move|p2b: Gardevoir|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Kingambit|69/207
+|-damage|p1b: Farigiraf|106/224
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|162/224|[from] item: Sitrus Berry
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|3/100
+|-damage|p1a: Kingambit|35/207|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798242636
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Kingambit|Iron Head|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1a: Kingambit|1/207|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|move|p1b: Farigiraf|Psychic|p2b: Gardevoir
+|-resisted|p2b: Gardevoir|1
+|-damage|p2b: Gardevoir|77/100
+|move|p2b: Gardevoir|Hyper Voice|p1b: Farigiraf|[spread] p1a,p1b
+|-crit|p1b: Farigiraf
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Farigiraf|44/224
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798242641
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798242645
+|move|p1b: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|46/100
+|move|p1a: Basculegion|Last Respects|p2b: Gardevoir
+|-supereffective|p2b: Gardevoir|1
+|-damage|p2b: Gardevoir|0 fnt
+|faint|p2b: Gardevoir
+|move|p2a: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|
+|upkeep
+|
+|t:|1798242648
+|switch|p2b: Pyroar|Pyroar, L50, M|100/100
+|-ability|p2b: Pyroar|Unnerve
+|turn|4
+|
+|t:|1798242652
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Basculegion|Liquidation|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Pyroar|Heat Wave|p1a: Basculegion|[spread] p1b
+|-miss|p2b: Pyroar|p1a: Basculegion
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798242652
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|turn|5
+|
+|t:|1798242656
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Basculegion|Liquidation|p2b: Pyroar
+|-supereffective|p2b: Pyroar|1
+|-damage|p2b: Pyroar|0 fnt
+|faint|p2b: Pyroar
+|move|p2a: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Dragonite|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|StockvishMetagross

@@ -47,4 +47,9 @@ The method and all numbers: [app/docs/BENCHMARKS.md](../app/docs/BENCHMARKS.md#f
 ## Licence
 
 [GNU AGPL, version 3](../LICENSE). Anyone may use, change and share it. If you change it and let others use your version, over a network too, give
-them its source: point the "Source code" link in `web/index.html` to yours. The fonts and the packages it uses keep their own licences.
+them its source: point the "Source code" link in `web/index.html` to yours.
+
+One file is different: the Showdown plugin, `showdown/stockvish-fairplay.ts`, is under the MIT licence. It becomes part of somebody else's server, and
+using it shouldn't change what they may do with that server.
+
+The fonts and the packages it uses keep their own licences.

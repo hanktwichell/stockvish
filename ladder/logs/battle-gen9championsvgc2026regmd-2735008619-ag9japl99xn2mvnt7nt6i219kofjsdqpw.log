@@ -1,0 +1,154 @@
+|t:|1798359713
+|gametype|doubles
+|player|p1|Opponent|cynthia-gen4|1575
+|player|p2|Stockvishy|170|1557
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Venusaur, L50, M|
+|poke|p1|Primarina, L50, M, shiny|
+|poke|p1|Regidrago, L50|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Incineroar, L50, M, shiny|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798359742
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798359755
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Farigiraf|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|106/207
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|16/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|41/100|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1798359757
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798359770
+|move|p1b: Farigiraf|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Basculegion|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|3/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|45/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798359782
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|move|p1a: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|91/155
+|-damage|p2b: Basculegion|141/210
+|move|p2b: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Farigiraf|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|45/210
+|-status|p2b: Basculegion|par
+|
+|upkeep
+|
+|t:|1798359795
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1798359802
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Sneasler|Rock Slide|p1a: Charizard|[spread] 
+|-activate|p1a: Charizard|move: Protect
+|-miss|p2a: Sneasler|p1b: Farigiraf
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|5
+|
+|t:|1798359814
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Charizard
+|-damage|p1a: Charizard|28/100
+|move|p1b: Farigiraf|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1a: Charizard|Heat Wave|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798359815
+|switch|p2b: Kingambit|Kingambit, L50, F|3/207
+|turn|6
+|
+|t:|1798359830
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Farigiraf|Psychic|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798359833
+|switch|p1a: Venusaur|Venusaur, L50, M|100/100
+|turn|7
+|
+|t:|1798359837
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p1a: Venusaur|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

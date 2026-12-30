@@ -1,0 +1,143 @@
+|t:|1798253583
+|gametype|doubles
+|player|p1|Opponent|169|1767
+|player|p2|StockvishMetagross|265|1857
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798253590
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798253592
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Basculegion|Muddy Water|p2b: Arcanine|[spread] p2b
+|-activate|p2a: Annihilape|move: Protect
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|-unboost|p2b: Arcanine|accuracy|1
+|-damage|p1b: Basculegion|90/100|[from] item: Life Orb
+|move|p1a: Pelipper|Weather Ball|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798253592
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1798253595
+|move|p1b: Basculegion|Muddy Water|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Annihilape|96/187
+|-damage|p2b: Kingambit|97/207
+|-unboost|p2b: Kingambit|accuracy|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|-damage|p1b: Basculegion|80/100|[from] item: Life Orb
+|move|p1a: Pelipper|Weather Ball|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Annihilape|Rage Fist|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798253596
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|3
+|
+|t:|1798253599
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|move|p1b: Archaludon|Flash Cannon|p2a: Annihilape
+|-damage|p2a: Annihilape|38/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|84/187|[from] item: Sitrus Berry
+|move|p2a: Annihilape|Drain Punch|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|41/100
+|-heal|p2a: Annihilape|142/187|[from] drain|[of] p1b: Archaludon
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798253599
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Archaludon|65/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|turn|4
+|
+|t:|1798253601
+|move|p2b: Raichu|Zap Cannon|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|43/100
+|-status|p1b: Archaludon|par
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Annihilape|Rage Fist|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|-damage|p2a: Annihilape|111/187|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|faint|p1a: Sinistcha
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Raichu
+|-resisted|p2b: Raichu|1
+|-damage|p2b: Raichu|78/137
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798253602
+|move|p2b: Raichu|Zap Cannon|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|20/100y par
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Annihilape|Drain Punch|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-heal|p2a: Annihilape|131/187|[from] drain|[of] p1b: Archaludon
+|faint|p1b: Archaludon
+|
+|win|StockvishMetagross

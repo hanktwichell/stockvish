@@ -1,0 +1,333 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734452494",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-25T23:59:07.000Z",
+ "version": "tyranitar-1.9",
+ "arm": "ace2",
+ "result": "win",
+ "turns": 7,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734452494",
+ "us": {
+  "name": "StockvishTyranitar",
+  "side": "p1",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1980,
+  "ratingAfter": 1995,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Farigiraf",
+   "Sneasler",
+   "Kingambit"
+  ],
+  "leads": [
+   "Farigiraf",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Psychic",
+     "Trick Room",
+     "Protect"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Rock Slide",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Low Kick",
+     "Kowtow Cleave",
+     "Iron Head"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1876,
+  "preview": [
+   "Regidrago",
+   "Kingambit",
+   "Sneasler",
+   "Basculegion",
+   "Froslass",
+   "Heatran"
+  ],
+  "brought": [
+   "Sneasler",
+   "Froslass",
+   "Regidrago",
+   "Kingambit"
+  ],
+  "leads": [
+   "Sneasler",
+   "Froslass"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Froslass",
+    "moves": [
+     "Aurora Veil",
+     "Blizzard",
+     "Protect"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave"
+    ],
+    "item": "Chople Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7500:ad:mem=mem-tyranitar-v1.8.json:mw=0.9/4:own:op:tp:path=tyranitar-v1.9/tyranitar-engine",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2613",
+   "engine": true,
+   "info": [
+    "playouts 6 value 0.505 met 13 results 1"
+   ],
+   "policy": [
+    {
+     "choice": "team 1236",
+     "p": 0.147
+    },
+    {
+     "choice": "team 2613",
+     "p": 0.853
+    }
+   ],
+   "memory": 108
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1, move 2",
+   "engine": true,
+   "info": [
+    "sims 207812 nodes 1212 worlds 8 depth 2.7 value 0.700 trust 0.85 ladder 0.65"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 1, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.857",
+    "sims 192584 nodes 1100 worlds 8 depth 2.6 value 0.651 trust 0.86 ladder 0.50"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2, switch 3",
+   "engine": true,
+   "info": [
+    "belief 0.933",
+    "sims 243152 nodes 1496 worlds 8 depth 2.8 value 0.734 trust 0.93 ladder 0.59"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 4, move 4 1",
+   "engine": true,
+   "info": [
+    "belief 0.926",
+    "sims 204659 nodes 1139 worlds 8 depth 2.7 value 0.801 trust 0.93 ladder 0.51"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 4 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 1 2, move 4 1",
+   "engine": true,
+   "info": [
+    "belief 0.921",
+    "sims 273134 nodes 1808 worlds 8 depth 2.8 value 0.961 trust 0.92 ladder 0.44"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 4 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 1 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.921",
+    "sims 303962 nodes 16418 worlds 8 depth 2.7 value 1.000 trust 0.92 ladder 0.44"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 7,
+   "preview": false,
+   "choice": "move 4, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.927",
+    "sims 196348 nodes 9046 worlds 8 depth 2.1 value 1.000 trust 0.93 ladder 0.45"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 1 2",
+     "p": 0.083
+    },
+    {
+     "choice": "move 2, move 2 2",
+     "p": 0.083
+    },
+    {
+     "choice": "move 4, move 1 2",
+     "p": 0.083
+    },
+    {
+     "choice": "move 4, move 2 2",
+     "p": 0.083
+    },
+    {
+     "choice": "move 1 2, move 1 2",
+     "p": 0.083
+    },
+    {
+     "choice": "move 1 2, move 2 2",
+     "p": 0.083
+    },
+    {
+     "choice": "move 3 -2, move 1 2",
+     "p": 0.083
+    },
+    {
+     "choice": "move 3 -2, move 2 2",
+     "p": 0.083
+    },
+    {
+     "choice": "switch 3, move 1 2",
+     "p": 0.083
+    },
+    {
+     "choice": "switch 3, move 2 2",
+     "p": 0.083
+    },
+    {
+     "choice": "switch 4, move 1 2",
+     "p": 0.083
+    },
+    {
+     "choice": "switch 4, move 2 2",
+     "p": 0.083
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

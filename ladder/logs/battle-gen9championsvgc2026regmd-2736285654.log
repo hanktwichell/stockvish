@@ -1,0 +1,263 @@
+|t:|1798595415
+|gametype|doubles
+|player|p1|Opponent|1|2065
+|player|p2|StockvishTyranitar|265|2111
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798595423
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|177/177
+|switch|p2b: Dragapult|Dragapult, L50, F|163/163
+|turn|1
+|
+|t:|1798595425
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2b: Dragapult|Shadow Ball|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798595428
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|move|p2a: Rillaboom|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|94/100
+|move|p2b: Dragapult|Shadow Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|34/100
+|-damage|p2b: Dragapult|147/163|[from] item: Life Orb
+|cant|p1a: Kingambit|flinch
+|
+|-heal|p2b: Dragapult|157/163|[from] Grassy Terrain
+|-heal|p1b: Sneasler|40/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798595431
+|switch|p2a: Sneasler|Sneasler, L50, F|177/177
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Dragapult|Will-O-Wisp|p1a: Kingambit
+|-status|p1a: Kingambit|brn
+|move|p1b: Sneasler|Dire Claw|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|137/177
+|-status|p2a: Sneasler|slp
+|move|p1a: Kingambit|Iron Head|p2b: Dragapult
+|-damage|p2b: Dragapult|87/163
+|-damage|p1a: Kingambit|90/100 brn|[from] item: Life Orb
+|
+|-heal|p2a: Sneasler|148/177 slp|[from] Grassy Terrain
+|-heal|p2b: Dragapult|97/163|[from] Grassy Terrain
+|-heal|p1b: Sneasler|45/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|96/100 brn|[from] Grassy Terrain
+|-damage|p1a: Kingambit|90/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798595434
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|cant|p2a: Sneasler|slp
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Sneasler
+|-status|p1b: Sneasler|brn
+|move|p1b: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|117/177 slp
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|
+|-heal|p2a: Sneasler|128/177 slp|[from] Grassy Terrain
+|-heal|p2b: Dragapult|107/163|[from] Grassy Terrain
+|-heal|p1b: Sneasler|51/100 brn|[from] Grassy Terrain
+|-heal|p1a: Kingambit|96/100 brn|[from] Grassy Terrain
+|-damage|p1b: Sneasler|45/100 brn|[from] brn
+|-damage|p1a: Kingambit|90/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798595437
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|-curestatus|p2a: Sneasler|slp|[msg]
+|move|p2a: Sneasler|Rock Slide|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Sneasler|1
+|-damage|p1a: Kingambit|83/100 brn
+|-damage|p1b: Sneasler|20/100y brn
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Sneasler|[miss]
+|-miss|p2b: Dragapult|p1b: Sneasler
+|move|p1b: Sneasler|Dire Claw|p2b: Dragapult
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|83/163
+|
+|-heal|p2a: Sneasler|139/177|[from] Grassy Terrain
+|-heal|p2b: Dragapult|93/163|[from] Grassy Terrain
+|-heal|p1b: Sneasler|26/100 brn|[from] Grassy Terrain
+|-heal|p1a: Kingambit|88/100 brn|[from] Grassy Terrain
+|-damage|p1b: Sneasler|20/100y brn|[from] brn
+|-damage|p1a: Kingambit|83/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798595439
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Sneasler|Rock Slide|p1b: Dondozo|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|75/100 brn
+|-damage|p1b: Dondozo|85/100
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Dondozo
+|-status|p1b: Dondozo|brn
+|
+|-heal|p1b: Dondozo|92/100 brn|[from] item: Leftovers
+|-damage|p1b: Dondozo|85/100 brn|[from] brn
+|-damage|p1a: Kingambit|70/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798595442
+|switch|p2b: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Sneasler|Rock Slide|p1b: Dondozo|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|61/100 brn
+|-damage|p1b: Dondozo|70/100 brn
+|move|p1b: Dondozo|Earthquake|p2b: Rillaboom|[spread] p1a,p2a,p2b
+|-supereffective|p1a: Kingambit|1
+|-supereffective|p2a: Sneasler|1
+|-resisted|p2b: Rillaboom|1
+|-damage|p1a: Kingambit|55/100 brn
+|-damage|p2a: Sneasler|115/177
+|-damage|p2b: Rillaboom|171/175
+|
+|-heal|p2a: Sneasler|126/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|175/175|[from] Grassy Terrain
+|-heal|p1b: Dondozo|76/100 brn|[from] Grassy Terrain
+|-heal|p1b: Dondozo|82/100 brn|[from] item: Leftovers
+|-heal|p1a: Kingambit|61/100 brn|[from] Grassy Terrain
+|-damage|p1b: Dondozo|76/100 brn|[from] brn
+|-damage|p1a: Kingambit|55/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1798595444
+|switch|p1b: Sneasler|Sneasler, L50, F|20/100y brn
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-resisted|p1b: Sneasler|1
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2a: Sneasler|137/177|[from] Grassy Terrain
+|-heal|p1a: Kingambit|61/100 brn|[from] Grassy Terrain
+|-damage|p1a: Kingambit|55/100 brn|[from] brn
+|upkeep
+|
+|t:|1798595445
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|turn|9
+|
+|t:|1798595447
+|switch|p1a: Dondozo|Dondozo, L50, M|76/100 brn
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2a: Sneasler|Rock Slide|p1b: Froslass|[spread] p1a,p1b
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Dondozo|61/100 brn
+|-damage|p1b: Froslass|60/100
+|move|p1b: Froslass|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|64/177
+|-damage|p2b: Rillaboom|79/175
+|move|p2b: Rillaboom|Wood Hammer|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-damage|p2b: Rillaboom|44/175|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|75/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|54/175|[from] Grassy Terrain
+|-heal|p1a: Dondozo|67/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|74/100 brn|[from] item: Leftovers
+|-damage|p1a: Dondozo|67/100 brn|[from] brn
+|upkeep
+|
+|t:|1798595447
+|switch|p1b: Kingambit|Kingambit, L50, F|55/100 brn
+|turn|10
+|
+|t:|1798595450
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|86/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|64/175|[from] Grassy Terrain
+|-heal|p1a: Dondozo|74/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|80/100 brn|[from] item: Leftovers
+|-heal|p1b: Kingambit|61/100 brn|[from] Grassy Terrain
+|-damage|p1a: Dondozo|74/100 brn|[from] brn
+|-damage|p1b: Kingambit|55/100 brn|[from] brn
+|upkeep
+|turn|11
+|
+|t:|1798595452
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p2b: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|-damage|p2b: Rillaboom|9/175|[from] Recoil
+|
+|win|StockvishTyranitar

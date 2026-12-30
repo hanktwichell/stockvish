@@ -1,0 +1,226 @@
+|t:|1798309171
+|gametype|doubles
+|player|p1|Opponent|169|1504
+|player|p2|Stockvishy|266|1683
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latias, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798309180
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798309182
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Raichu|Fake Out|p2b: Dragonite
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p2b: Dragonite|161/168
+|move|p1a: Ninetales|Blizzard|p2a: Indeedee|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|2
+|-damage|p2a: Indeedee|138/177
+|-damage|p2b: Dragonite|5/168
+|cant|p2b: Dragonite|flinch
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798309187
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2a: Indeedee|Psychic|p1a: Ninetales
+|-damage|p1a: Ninetales|71/100
+|move|p2b: Dragonite|Heat Wave|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Ninetales|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Ninetales|5/100
+|-damage|p1b: Rillaboom|62/100
+|-status|p1b: Rillaboom|brn
+|move|p1a: Ninetales|Aurora Veil|p1a: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Indeedee|149/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|68/100 brn|[from] Grassy Terrain
+|-heal|p1a: Ninetales|11/100|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|62/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798309193
+|switch|p1a: Latias|Latias, L50, F|100/100
+|move|p2a: Indeedee|Psychic|p1a: Latias
+|-resisted|p1a: Latias|1
+|-damage|p1a: Latias|91/100
+|move|p1b: Rillaboom|Wood Hammer|p2b: Dragonite
+|-resisted|p2b: Dragonite|2
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-damage|p1b: Rillaboom|61/100 brn|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Indeedee|160/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|67/100 brn|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|61/100 brn|[from] brn
+|upkeep
+|
+|t:|1798309196
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798309204
+|move|p1a: Latias|Protect|p1a: Latias
+|-singleturn|p1a: Latias|Protect
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Rillaboom|Wood Hammer|p2a: Indeedee
+|-damage|p2a: Indeedee|93/177
+|-damage|p1b: Rillaboom|45/100 brn|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|-damage|p1b: Rillaboom|34/100 brn|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1a: Latias
+|-activate|p1a: Latias|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Indeedee|104/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|40/100 brn|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|34/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798309212
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Rillaboom|Grassy Glide|p2a: Indeedee
+|-damage|p2a: Indeedee|74/177
+|-damage|p1b: Rillaboom|18/100 brn|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|move|p2b: Basculegion|Last Respects|p1a: Latias
+|-supereffective|p1a: Latias|1
+|-damage|p1a: Latias|12/100
+|-enditem|p1a: Latias|Sitrus Berry|[eat]
+|-heal|p1a: Latias|36/100|[from] item: Sitrus Berry
+|move|p1a: Latias|Tailwind|p1a: Latias
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|none
+|-heal|p2a: Indeedee|85/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|23/100 brn|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|18/100 brn|[from] brn
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798309220
+|move|p1a: Latias|Protect|p1a: Latias
+|-singleturn|p1a: Latias|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Indeedee
+|-damage|p2a: Indeedee|19/177
+|-damage|p1b: Rillaboom|1/100 brn|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|-heal|p2a: Indeedee|30/177|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798309223
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|100/100
+|turn|7
+|
+|t:|1798309232
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|11/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|move|p2b: Basculegion|Last Respects|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|-status|p2b: Basculegion|par
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|14/210 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798309232
+|switch|p1a: Latias|Latias, L50, F|36/100
+|turn|8
+|
+|t:|1798309240
+|move|p1a: Latias|Protect|p1a: Latias
+|-singleturn|p1a: Latias|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Latias
+|-activate|p1a: Latias|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|-damage|p2a: Rillaboom|153/207|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|27/210 par|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|165/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798309243
+|move|p1a: Latias|Protect|p1a: Latias
+|-singleturn|p1a: Latias|Protect
+|move|p2b: Basculegion|Liquidation|p1a: Latias
+|-activate|p1a: Latias|move: Protect
+|move|p2a: Rillaboom|U-turn|p1a: Latias
+|-activate|p1a: Latias|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|40/210 par|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|177/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|10
+|
+|t:|1798309245
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Latias|Protect||[still]
+|-fail|p1a: Latias
+|move|p2a: Rillaboom|U-turn|p1a: Latias
+|-supereffective|p1a: Latias|1
+|-damage|p1a: Latias|0 fnt
+|faint|p1a: Latias
+|
+|win|Stockvishy

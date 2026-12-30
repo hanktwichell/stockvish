@@ -1,0 +1,159 @@
+|t:|1798381433
+|gametype|doubles
+|player|p1|Stockvishy|170|1638
+|player|p2|Opponent|101|1769
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798381442
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|1
+|
+|t:|1798381448
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Raichu|Fake Out|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798381451
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Sneasler|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/202
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Raichu|Zap Cannon|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-crit|p2b: Whimsicott
+|-damage|p2b: Whimsicott|16/100
+|-status|p2b: Whimsicott|par
+|move|p1b: Arcanine|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|1/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798381455
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Arcanine|Extreme Speed|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Whimsicott|Moonblast|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|upkeep
+|
+|t:|1798381457
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798381460
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Whimsicott|Encore|p1a: Raichu
+|-start|p1a: Raichu|Encore
+|move|p1b: Rillaboom|Grassy Glide|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-heal|p2a: Sneasler|7/100|[from] Grassy Terrain
+|-heal|p2b: Whimsicott|21/100 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798381463
+|move|p2a: Sneasler|Protect||[still]
+|-fail|p2a: Sneasler
+|move|p2b: Whimsicott|Encore|p1b: Rillaboom
+|-start|p1b: Rillaboom|Encore
+|move|p1b: Rillaboom|Grassy Glide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1a: Raichu|Zap Cannon|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798381463
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|6
+|
+|t:|1798381466
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1b: Rillaboom|Grassy Glide|p2b: Floette
+|-damage|p2b: Floette|45/100
+|move|p1a: Raichu|Zap Cannon|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798381466
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|turn|7
+|
+|t:|1798381468
+|move|p1b: Rillaboom|Grassy Glide|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|86/100
+|move|p1a: Annihilape|Drain Punch|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-crit|p2a: Kingambit
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Stockvishy

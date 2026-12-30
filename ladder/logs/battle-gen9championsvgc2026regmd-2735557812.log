@@ -1,0 +1,140 @@
+|t:|1798470973
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1942
+|player|p2|Opponent|170|1732
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798470981
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798470985
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p2a: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1b
+|-miss|p2a: Sneasler|p1a: Basculegion
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|135/168
+|cant|p1b: Dragonite|flinch
+|move|p1a: Basculegion|Last Respects|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|48/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798470988
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2b: Froslass|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|move|p2a: Sneasler|Rock Slide|p1b: Dragonite|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798470991
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798470995
+|move|p1a: Kingambit|Sucker Punch|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Dragonite|Dragon Pulse|p2a: Sneasler
+|-damage|p2a: Sneasler|53/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798470996
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798470999
+|move|p2a: Sneasler|Rock Slide|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Sneasler|125/155
+|-damage|p1b: Dragonite|69/168
+|move|p1a: Sneasler|Rock Slide|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|38/100
+|-damage|p2b: Basculegion|75/100
+|-damage|p1a: Sneasler|110/155|[from] item: Life Orb
+|move|p1b: Dragonite|Dragon Pulse|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Basculegion|Wave Crash|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Basculegion|56/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798470999
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|turn|5
+|
+|t:|1798471001
+|move|p2b: Basculegion|Aqua Jet|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|46/168
+|move|p1b: Dragonite|Dragon Pulse|p2a: Archaludon
+|-damage|p2a: Archaludon|68/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Dragon Pulse|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|win|Opponent

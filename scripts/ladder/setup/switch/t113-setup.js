@@ -1,0 +1,15 @@
+// Tyranitar v1.13 (a network of its own chooses the moves its search looks at) takes over from v1.12 on both ladders. The owner, Dec 29, 00:03 UTC: "you should always be replacing the previous version on ladder every time a new version comes out"; at once, also in the middle of a round.
+//   node t113-setup.js b|n ENGINE_COMMIT [VERSIONS_JSON] [QUEUE_JSON]     b: best of three has moved (now); n: the normal ladder is stopped and moves with the next ace-next.js. Either may come first.
+const fs=require('fs'),S=__dirname,[,,k,commit,VF,QF]=process.argv,vf=VF||'/home/user/vgc-engine/ladder/versions.json',qf=QF||S+'/ace-queue.json',now=new Date().toISOString().slice(0,19)+'Z';
+if(!/^[0-9a-f]{7,}$/.test(commit||''))throw Error('commit');
+const w=(f,x,e='')=>{fs.writeFileSync(f+'.tmp',JSON.stringify(x,null,1)+e);fs.renameSync(f+'.tmp',f)},d=JSON.parse(fs.readFileSync(vf)),o=d.versions.find(v=>v.version==='tyranitar-1.12'),i=d.versions.indexOf(o);
+const NOTES='Took over from v1.12 on Dec 30 on both ladders, as the owner asked, with its memory of opponents.';
+if(!d.versions.some(v=>v.version==='tyranitar-1.13')){d.versions.splice(i+1,0,{version:'tyranitar-1.13',kind:'tyranitar',label:'Stockvish Tyranitar v1.13',start:now,end:null,accounts:['StockvishTyranitar'],engine:commit.slice(0,7),
+  player:'v1.12 with a network of its own that chooses which moves the search looks at',team:o.team,settings:o.settings,
+  evidence:'It beat v1.12 865-735 (54.1 ± 2.4%) over 1,600 Showdown games at 2 s a move: 53.1% with open team sheets and 55.0% with closed ones. On the same games as v1.12 it scored 10.0 ± 4.0 points more against Salamence v1.0 and 2.3 ± 3.8 more against Dragonite v1.7.',notes:NOTES})}
+if(k==='b'){o.notes+=' Best of three went to v1.13 on Dec 30.';d.rotation.push({date:now,takes_effect:'now',change:'Tyranitar v1.13 takes over best of three on StockvishTyranitar, as the owner asked, with Team S and Tyranitar’s own spreads.'});w(vf,d,'\n')}
+else if(k==='n'){const q=JSON.parse(fs.readFileSync(qf)),Q=q.stockvishtyranitar;if(Q.next||Q.version!=='tyranitar-1.12')throw Error('already set');
+ const g=f=>{const x=Q.queue.find(x=>x.file===f);if(!x)throw Error('queue changed');return x},A=g('t-00.txt'),B=g('t-garchompz-floette.txt'),C=g('team-01.txt'),D=g('t-03.txt'),R=Q.queue.filter(x=>![A,B,C,D].includes(x));
+ o.notes+=' It had not finished its round with Mega Floette + Mega Garchomp-Z when v1.13 took over.';w(vf,d,'\n');
+ Q.next={version:'tyranitar-1.13',from:'Tyranitar v1.13 takes over from v1.12, as the owner asked. ',notes:NOTES,queue:[{...A,pinned:true,why:'v1.12 went 159-92 with this team, its best finished round, so the two versions can be compared'},{...B,pinned:true,why:'the team v1.12 was playing when v1.13 took over, with 85% of 800 games against simulated ladder opponents'},{...C,why:'v1.12 went 155-95 with this team, so the versions can be compared'},{...D,why:'v1.12 went 130-120 with this team, so the versions can be compared'},...R]};w(qf,q)}
+else throw Error('b or n');console.log('ok',k);

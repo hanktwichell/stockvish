@@ -1,0 +1,168 @@
+|t:|1798249484
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1796
+|player|p2|Opponent|102|1748
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798249491
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|1
+|
+|t:|1798249493
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p2b: Charizard|Heat Wave|p1b: Dragonite|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Farigiraf|109/224
+|-damage|p1b: Dragonite|143/168
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|165/224|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Psychic|p2b: Charizard
+|-damage|p2b: Charizard|69/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798249496
+|switch|p2a: Metagross|Metagross, L50|100/100
+|move|p1b: Dragonite|Dragon Pulse|p2a: Metagross
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|66/100
+|move|p2b: Charizard|Heat Wave|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Farigiraf|51/224
+|-damage|p1b: Dragonite|95/168
+|move|p1a: Farigiraf|Psychic|p2b: Charizard
+|-damage|p2b: Charizard|39/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798249498
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1b: Dragonite|Heat Wave|p2b: Indeedee|[spread] p2a,p2b
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|-damage|p2b: Indeedee|60/100
+|faint|p2a: Metagross
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798249498
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798249500
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Regidrago|Dragon Energy|p1b: Kingambit|[spread] p1b
+|-activate|p1a: Farigiraf|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|110/207
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798249502
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Protect
+|move|p1a: Farigiraf|Psychic|p2a: Regidrago
+|-damage|p2a: Regidrago|38/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Kingambit|72/207
+|faint|p1a: Farigiraf
+|-damage|p2a: Regidrago|29/100|[from] item: Life Orb
+|
+|-weather|none
+|upkeep
+|
+|t:|1798249502
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798249504
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Kingambit|38/207|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|move|p1a: Basculegion|Liquidation|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798249505
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, M|39/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|turn|7
+|
+|t:|1798249506
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1a: Basculegion|Liquidation|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|8
+|
+|t:|1798249508
+|move|p1b: Kingambit|Sucker Punch|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|win|StockvishMetagross

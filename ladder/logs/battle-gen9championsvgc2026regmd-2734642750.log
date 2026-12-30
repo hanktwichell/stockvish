@@ -1,0 +1,152 @@
+|t:|1798287023
+|gametype|doubles
+|player|p1|Stockvishy|266|1823
+|player|p2|Opponent|102|1826
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798287032
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798287048
+|detailschange|p2a: Heatran|Heatran-Mega, L50, M
+|-mega|p2a: Heatran|Heatran|Heatranite
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Heatran|Flash Cannon|p1a: Ninetales
+|-supereffective|p1a: Ninetales|2
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Glimmora|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798287050
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798287064
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Whimsicott|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|138/207
+|move|p1b: Glimmora|Sludge Bomb|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798287079
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|57/100
+|move|p2b: Whimsicott|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|71/207
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Glimmora|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|16/207
+|-damage|p2a: Regidrago|47/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798287087
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Whimsicott|Encore|p1b: Glimmora
+|-start|p1b: Glimmora|Encore
+|move|p1b: Glimmora|Spiky Shield||[still]
+|-fail|p1b: Glimmora
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798287090
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|move|p1a: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|7/100
+|move|p2b: Whimsicott|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2a: Regidrago|Draco Meteor|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Staraptor
+|-damage|p2a: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2a: Regidrago
+|
+|-weather|none
+|upkeep
+|
+|t:|1798287091
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|turn|6
+|
+|t:|1798287093
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798287097
+|move|p2b: Whimsicott|Moonblast|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|127/160
+|move|p1a: Glimmora|Earth Power|p2a: Basculegion
+|-damage|p2a: Basculegion|70/100
+|move|p2a: Basculegion|Last Respects|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|win|Opponent

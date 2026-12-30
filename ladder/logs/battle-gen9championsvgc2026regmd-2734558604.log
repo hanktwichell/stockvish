@@ -1,0 +1,135 @@
+|t:|1798264113
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1957
+|player|p2|Opponent|170|2247
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Registeel, L50|
+|teampreview|4
+|
+|t:|1798264138
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|turn|1
+|
+|t:|1798264143
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Kingambit|134/207
+|-damage|p1b: Dragonite|65/168
+|move|p2b: Metagross|Iron Head|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|12/100
+|
+|upkeep
+|
+|t:|1798264146
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|turn|2
+|
+|t:|1798264148
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-enditem|p2a: Indeedee|Psychic Seed
+|-boost|p2a: Indeedee|spd|1|[from] item: Psychic Seed
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Metagross|Psychic Fangs|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|
+|upkeep
+|
+|t:|1798264149
+|switch|p2a: Registeel|Registeel, L50|100/100
+|turn|3
+|
+|t:|1798264152
+|move|p2b: Metagross|Psychic Fangs|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Registeel|Iron Defense|p2a: Registeel
+|-boost|p2a: Registeel|def|2
+|move|p1a: Kingambit|Low Kick|p2a: Registeel
+|-supereffective|p2a: Registeel|1
+|-damage|p2a: Registeel|74/100
+|
+|-heal|p2a: Registeel|80/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798264152
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798264154
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Registeel
+|-damage|p2a: Registeel|51/100
+|move|p2a: Registeel|Body Press|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-heal|p2a: Registeel|57/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798264156
+|move|p2b: Metagross|Psychic Fangs|p1b: Basculegion
+|-damage|p1b: Basculegion|23/210
+|move|p1b: Basculegion|Last Respects|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|move|p2a: Registeel|Iron Defense|p2a: Registeel
+|-boost|p2a: Registeel|def|2
+|
+|-heal|p2a: Registeel|63/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798264157
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1798264159
+|move|p2b: Regidrago|Dragon Pulse|p1b: Basculegion
+|-crit|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Opponent

@@ -1,0 +1,165 @@
+|t:|1798576927
+|gametype|doubles
+|player|p1|Opponent|1|2110
+|player|p2|StockvishSalamence|102|2081
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798576935
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|1
+|
+|t:|1798576937
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Golisopod|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|70/137
+|move|p2a: Raichu|Zap Cannon|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p2b: Ceruledge|Bitter Blade|p1b: Golisopod
+|-damage|p1b: Golisopod|61/100
+|
+|upkeep
+|
+|t:|1798576938
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798576941
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|38/100
+|move|p1b: Golisopod|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1a: Sneasler|Rock Slide|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|26/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|63/150|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1798576941
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|3
+|
+|t:|1798576943
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Sneasler|Rock Slide|p2a: Ninetales|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|191/207
+|move|p1b: Golisopod|Leech Life|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798576946
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Farigiraf|62/100
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798576946
+|switch|p1a: Golisopod|Golisopod-Mega, L50, F|61/100
+|turn|5
+|
+|t:|1798576949
+|move|p2a: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|46/100
+|-damage|p1b: Farigiraf|26/100
+|-status|p1b: Farigiraf|frz
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|51/100 frz|[from] item: Sitrus Berry
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p1a: Golisopod|Leech Life|p2b: Kingambit
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|49/207
+|-heal|p1a: Golisopod|85/100|[from] drain|[of] p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798576951
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Ninetales|Encore|p1a: Golisopod
+|-start|p1a: Golisopod|Encore
+|move|p1a: Golisopod|Leech Life|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|99/150
+|-heal|p1a: Golisopod|100/100|[from] drain|[of] p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798576953
+|switch|p2b: Ceruledge|Ceruledge, L50, M|63/150
+|move|p2a: Ninetales|Encore||[still]
+|-fail|p2a: Ninetales
+|move|p1a: Golisopod|Leech Life|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|49/150
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798576955
+|move|p2a: Ninetales|Freeze-Dry|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|39/150
+|move|p2b: Ceruledge|Bitter Blade|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|-heal|p2b: Ceruledge|130/150|[from] drain|[of] p1a: Golisopod
+|faint|p1a: Golisopod
+|
+|win|StockvishSalamence

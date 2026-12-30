@@ -1,0 +1,137 @@
+|t:|1798281721
+|gametype|doubles
+|player|p1|Stockvishy|266|1798
+|player|p2|Opponent|1|1768
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798281729
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Glimmora|Glimmora, L50, F|100/100
+|turn|1
+|
+|t:|1798281733
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Glimmora
+|-damage|p2b: Glimmora|25/100
+|move|p2b: Glimmora|Power Gem|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-crit|p1a: Dragonite
+|-damage|p1a: Dragonite|60/168
+|
+|upkeep
+|turn|2
+|
+|t:|1798281737
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Glimmora|Power Gem|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|move|p1b: Sneasler|Dire Claw|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|2
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798281739
+|switch|p2a: Metagross|Metagross, L50|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798281742
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Metagross|Psychic Fangs|p1a: Basculegion
+|-damage|p1a: Basculegion|53/210
+|move|p2b: Glimmora|Power Gem|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1798281742
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|turn|4
+|
+|t:|1798281745
+|move|p2b: Glimmora|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Metagross|Psychic Fangs|p1a: Milotic
+|-damage|p1a: Milotic|82/202
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|132/202|[from] item: Sitrus Berry
+|move|p1a: Milotic|Scald|p2a: Metagross
+|-damage|p2a: Metagross|69/100
+|-status|p2a: Metagross|brn
+|
+|-damage|p2a: Metagross|63/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798281747
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2a: Metagross|Stomping Tantrum|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|move|p2b: Glimmora|Sludge Bomb|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|-damage|p2a: Metagross|57/100 brn|[from] brn
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798281749
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|move|p2b: Glimmora|Sludge Bomb|p1a: Milotic
+|-damage|p1a: Milotic|53/202
+|move|p1a: Milotic|Scald|p2a: Garchomp
+|-damage|p2a: Garchomp|62/100
+|-status|p2a: Garchomp|brn
+|
+|-damage|p2a: Garchomp|56/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798281752
+|switch|p2a: Metagross|Metagross-Mega, L50|57/100 brn
+|move|p2b: Glimmora|Sludge Bomb|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|win|Opponent

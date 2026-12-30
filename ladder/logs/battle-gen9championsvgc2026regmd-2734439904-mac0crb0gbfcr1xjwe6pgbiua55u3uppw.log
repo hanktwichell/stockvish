@@ -1,0 +1,178 @@
+|t:|1798240855
+|gametype|doubles
+|player|p1|Opponent|102|1496
+|player|p2|StockvishMetagross|265|1654
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798240862
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|turn|1
+|
+|t:|1798240865
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Sneasler|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|133/150
+|move|p1b: Garchomp|Dragon Pulse|p2b: Staraptor
+|-damage|p2b: Staraptor|84/189
+|move|p2b: Staraptor|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|42/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798240868
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Garchomp|Dragon Pulse|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Garchomp|1
+|-damage|p1a: Sneasler|48/100
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|move|p1a: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798240869
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|3
+|
+|t:|1798240871
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2a: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Farigiraf|Psychic|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798240872
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|4
+|
+|t:|1798240875
+|move|p1b: Farigiraf|Helping Hand|p1a: Heatran
+|-singleturn|p1a: Heatran|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Farigiraf
+|-damage|p1b: Farigiraf|55/100
+|move|p1a: Heatran|Heat Wave|p2b: Kingambit|[spread] 
+|-activate|p2b: Kingambit|move: Protect
+|-start|p2a: Ceruledge|ability: Flash Fire
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798240877
+|move|p1b: Farigiraf|Helping Hand|p1a: Heatran
+|-singleturn|p1a: Heatran|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Ceruledge|Bitter Blade|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|53/100
+|move|p1a: Heatran|Heat Wave|p2a: Ceruledge|[spread] p2b
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|none
+|-heal|p1a: Heatran|59/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798240880
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Heatran|Protect||[still]
+|-fail|p1a: Heatran
+|
+|-heal|p1a: Heatran|65/100|[from] item: Leftovers
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798240881
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|move|p1a: Heatran|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|50/150
+|-unboost|p2a: Ceruledge|spd|1
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|87/150|[from] item: Sitrus Berry
+|
+|-heal|p1a: Heatran|71/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798240883
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Heatran|Earth Power|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-heal|p1a: Heatran|77/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798240884
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Heatran
+|-damage|p1a: Heatran|59/100
+|move|p1a: Heatran|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Opponent

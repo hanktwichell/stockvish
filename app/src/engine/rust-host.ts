@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { priorFromPolicy, type EnginePosition } from './position-log.ts';
 import type { RustEngine } from './rust-search.ts';
+import { SPREADS } from './spreads-worker.ts';
 
 /** The ops a built worker answers besides its review (read from its source: `op === 'best'`, ...), and `plays` if `best` can be asked about given plays. */
 export function workerOps(workerSource: string): string[] {
@@ -20,7 +21,7 @@ export class RustHost implements RustEngine {
   /** `dist`: the engine build to load (worker.js + vgc.wasm); default VGC_ENGINE_DIST or site/engine. */
   constructor(dist?: string) {
     const script = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../scripts/rust-host.cjs');
-    this.proc = spawn(process.execPath, [script], { stdio: ['pipe', 'pipe', 'inherit'], env: dist ? { ...process.env, VGC_ENGINE_DIST: dist } : process.env });
+    this.proc = spawn(process.execPath, [script], { stdio: ['pipe', 'pipe', 'inherit'], env: { ...process.env, VGC_WORKER_WRAP: JSON.stringify(SPREADS), ...(dist ? { VGC_ENGINE_DIST: dist } : {}) } });
     createInterface({ input: this.proc.stdout! }).on('line', line => {
       const m = JSON.parse(line);
       this.waiting.get(m.id)?.(m);

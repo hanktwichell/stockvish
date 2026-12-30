@@ -1,0 +1,124 @@
+|t:|1798333431
+|gametype|doubles
+|player|p1|Opponent|1|1902
+|player|p2|Stockvishy|170|1994
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798333439
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|1
+|
+|t:|1798333445
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2a: Metagross|Psychic Fangs|p1b: Dondozo
+|-damage|p1b: Dondozo|78/100
+|move|p2b: Regidrago|Dragon Energy|p1b: Dondozo
+|-damage|p1b: Dondozo|15/100
+|-damage|p2b: Regidrago|250/277|[from] item: Life Orb
+|move|p1b: Dondozo|Earthquake|p2a: Metagross|[spread] p2a,p2b
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|2/155
+|-damage|p2b: Regidrago|47/277
+|-damage|p1b: Dondozo|6/100|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798333448
+|move|p2a: Metagross|Stomping Tantrum|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|move|p2b: Regidrago|Draco Meteor|p1a: Tatsugiri
+|-supereffective|p1a: Tatsugiri|1
+|-damage|p1a: Tatsugiri|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Tatsugiri
+|-damage|p2b: Regidrago|20/277|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798333449
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|3
+|
+|t:|1798333454
+|move|p2a: Metagross|Stomping Tantrum|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|43/100
+|move|p2b: Regidrago|Draco Meteor|p1b: Torkoal
+|-damage|p1b: Torkoal|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Torkoal
+|-damage|p2b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2b: Regidrago
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798333456
+|switch|p2b: Charizard|Charizard, L50, F|155/155
+|turn|4
+|
+|t:|1798333458
+|move|p1a: Farigiraf|Thunderbolt|p2b: Charizard
+|-supereffective|p2b: Charizard|1
+|-damage|p2b: Charizard|63/155
+|move|p2b: Charizard|Weather Ball|p1a: Farigiraf
+|-damage|p1a: Farigiraf|18/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|42/100|[from] item: Sitrus Berry
+|move|p2a: Metagross|Iron Head|p1a: Farigiraf
+|-damage|p1a: Farigiraf|1/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798333460
+|move|p1a: Farigiraf|Thunderbolt|p2a: Metagross
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|move|p2b: Charizard|Solar Beam||[still]
+|-prepare|p2b: Charizard|Solar Beam
+|-anim|p2b: Charizard|Solar Beam|p1a: Farigiraf
+|-crit|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|Stockvishy

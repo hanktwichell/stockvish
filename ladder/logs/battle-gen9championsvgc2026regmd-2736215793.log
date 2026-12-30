@@ -1,0 +1,152 @@
+|t:|1798583795
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2009
+|player|p2|Opponent|169|1952
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798583807
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|1
+|
+|t:|1798583813
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|64/100
+|-status|p2a: Regidrago|par
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p2b: Heatran|Heat Wave|p1b: Raichu|[spread] p1a,p1b
+|-damage|p1a: Annihilape|126/187
+|-damage|p1b: Raichu|50/137
+|move|p2a: Regidrago|Dragon Pulse|p1a: Annihilape
+|-damage|p1a: Annihilape|27/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|73/187|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|2
+|
+|t:|1798583820
+|move|p1b: Raichu|Zap Cannon|p2b: Heatran
+|-damage|p2b: Heatran|34/100
+|-status|p2b: Heatran|par
+|move|p1a: Annihilape|Rage Fist|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p2b: Heatran|Heat Wave|p1a: Annihilape|[spread] p1b
+|-miss|p2b: Heatran|p1a: Annihilape
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798583820
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798583827
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Annihilape|Rage Fist|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-heal|p1a: Annihilape|84/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798583828
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798583833
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|180/204
+|move|p2a: Basculegion|Last Respects|p1a: Annihilape
+|-activate|p1a: Annihilape|move: Protect
+|cant|p1b: Rillaboom|flinch
+|
+|-heal|p1a: Annihilape|95/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|192/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798583838
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|40/204
+|move|p2a: Basculegion|Last Respects|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1b: Rillaboom|52/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798583839
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798583841
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-heal|p1b: Rillaboom|64/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798583843
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|move|p2a: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|
+|win|StockvishMetagross

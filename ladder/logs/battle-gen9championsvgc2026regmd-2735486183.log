@@ -1,0 +1,126 @@
+|t:|1798456575
+|gametype|doubles
+|player|p1|Opponent|169|2011
+|player|p2|StockvishDragonite|102|2222
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798456627
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798456630
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|39/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|63/100|[from] item: Sitrus Berry
+|move|p1a: Whimsicott|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|106/192
+|move|p2a: Kingambit|Iron Head|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798456633
+|move|p1b: Farigiraf|Helping Hand|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Staraptor|Close Combat|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Whimsicott
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798456634
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|3
+|
+|t:|1798456636
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|move|p1b: Tyranitar|Rock Slide|p2a: Kingambit|[spread] p2a
+|-miss|p1b: Tyranitar|p2b: Staraptor
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|183/207
+|move|p2a: Kingambit|Iron Head|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|38/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|94/192|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798456638
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|82/192|[from] Sandstorm
+|-damage|p2a: Basculegion|183/195|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798456640
+|move|p2b: Staraptor|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2a: Basculegion|Liquidation|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|win|StockvishDragonite

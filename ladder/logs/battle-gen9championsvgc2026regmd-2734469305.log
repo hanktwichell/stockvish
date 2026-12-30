@@ -1,0 +1,173 @@
+|t:|1798246358
+|gametype|doubles
+|player|p1|Opponent|101|1816
+|player|p2|StockvishDragonite|170|2007
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798246367
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798246376
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Kangaskhan|Fake Out|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|30/100
+|-damage|p2b: Rillaboom|155/204|[from] Recoil
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p2b: Rillaboom|167/204|[from] Grassy Terrain
+|-heal|p1a: Kangaskhan|36/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798246385
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Kangaskhan|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|move|p1b: Farigiraf|Psychic Noise|p2a: Floette
+|-damage|p2a: Floette|134/173
+|-start|p2a: Floette|move: Heal Block
+|move|p1a: Kangaskhan|Double-Edge|p2a: Floette
+|-damage|p2a: Floette|52/173
+|-damage|p2a: Floette|31/173
+|-hitcount|p2a: Floette|2
+|-damage|p1a: Kangaskhan|20/100y|[from] Recoil
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p1a: Kangaskhan|26/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798246394
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|move|p2b: Incineroar|Throat Chop|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|0 fnt
+|faint|p1a: Kangaskhan
+|move|p2a: Floette|Moonblast|p1b: Sylveon
+|-damage|p1b: Sylveon|18/100
+|
+|-heal|p1b: Sylveon|24/100|[from] Grassy Terrain
+|-end|p2a: Floette|move: Heal Block
+|upkeep
+|
+|t:|1798246394
+|switch|p1a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|4
+|
+|t:|1798246403
+|switch|p2b: Rillaboom|Rillaboom, L50, M|167/204
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Torkoal|Earth Power|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|137/204
+|-unboost|p2b: Rillaboom|spd|1
+|move|p1b: Sylveon|Hyper Voice|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-damage|p2b: Rillaboom|13/204
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Sylveon|30/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|25/204|[from] Grassy Terrain
+|-heal|p2a: Floette|41/173|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798246408
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Rillaboom|Grassy Glide||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2b: Rillaboom
+|move|p1b: Sylveon|Hyper Voice|p2a: Floette|[spread] p2a,p2b
+|-damage|p2a: Floette|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Floette
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Sylveon|36/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798246410
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Garchomp|Garchomp, L50, F|183/183
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|turn|6
+|
+|t:|1798246417
+|move|p2b: Garchomp|Earth Power|p1a: Farigiraf
+|-crit|p1a: Farigiraf
+|-damage|p1a: Farigiraf|51/100
+|move|p2a: Incineroar|Flare Blitz|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2a: Incineroar|134/172|[from] Recoil
+|move|p1b: Sylveon|Hyper Voice|p2a: Incineroar|[spread] p2a,p2b
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Incineroar|50/172
+|-damage|p2b: Garchomp|3/183
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798246418
+|switch|p1a: Torkoal|Torkoal, L50, M|100/100
+|turn|7
+|
+|t:|1798246423
+|move|p1b: Sylveon|Quick Attack|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1b: Sylveon|24/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|move|p2a: Incineroar|Flare Blitz|p1a: Torkoal
+|-resisted|p1a: Torkoal|1
+|-damage|p1a: Torkoal|63/100
+|-damage|p2a: Incineroar|29/172|[from] Recoil
+|move|p1a: Torkoal|Weather Ball|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Opponent

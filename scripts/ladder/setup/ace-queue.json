@@ -1,0 +1,201 @@
+{
+ "stockvishtyranitar": {
+  "account": "StockvishTyranitar",
+  "version": "tyranitar-1.13",
+  "queue": [
+   {
+    "file": "t-00.txt",
+    "style": "mixed",
+    "why": "v1.12 went 159-92 with this team, its best finished round, so the two versions can be compared",
+    "pinned": true
+   },
+   {
+    "file": "t-garchompz-floette.txt",
+    "style": "mixed",
+    "why": "the team v1.12 was playing when v1.13 took over, with 85% of 800 games against simulated ladder opponents",
+    "pinned": true
+   },
+   {
+    "file": "team-01.txt",
+    "style": "mixed",
+    "why": "v1.12 went 155-95 with this team, so the versions can be compared"
+   },
+   {
+    "file": "t-03.txt",
+    "style": "mixed",
+    "why": "v1.12 went 130-120 with this team, so the versions can be compared",
+    "pinned": true
+   },
+   {
+    "file": "t-forge-floette-kingambit.txt",
+    "style": "mixed",
+    "why": "86% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-02.txt",
+    "style": "mixed",
+    "why": "81% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-08.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-04.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-05.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-06.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-07.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-10.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-martyrs.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-perish-gengar.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-09.txt",
+    "style": "mixed",
+    "why": "with Tyranitar’s spreads, its best team against simulated ladder opponents: 92% of 800 games"
+   }
+  ]
+ },
+ "stockvishdragonite": {
+  "account": "StockvishDragonite",
+  "version": "1.14.1",
+  "queue": [
+   {
+    "file": "n-team-s-basculegion-regidrago.txt",
+    "style": "cautious",
+    "pinned": true,
+    "why": "v1.9, v1.12 and v1.13 have played the same team, so the four versions can be compared"
+   }
+  ],
+  "next": {
+   "version": "1.15",
+   "keep": true,
+   "from": "Dragonite v1.15 takes over from v1.14.1, which goes on in best of three. ",
+   "notes": "Takes v1.14.1’s place on the normal ladder, as the owner asked of every new version, first with the same team. v1.14.1 goes on in best of three, as v1.15 was tested with closed team sheets only.",
+   "queue": [
+    {
+     "file": "n-team-s-basculegion-regidrago.txt",
+     "style": "cautious",
+     "pinned": true,
+     "why": "v1.9, v1.12, v1.13 and v1.14.1 have played the same team, so the versions can be compared"
+    },
+    {
+     "file": "d-00.txt",
+     "style": "cautious",
+     "pinned": true,
+     "why": "v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared"
+    },
+    {
+     "file": "x-garchompz-floette.txt",
+     "style": "greedy",
+     "why": "123-74 on the ladder, and the best of v1.5's six away from our most common opponents"
+    },
+    {
+     "file": "x-team-a-fake-out.txt",
+     "style": "greedy",
+     "pinned": true,
+     "why": "a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams"
+    },
+    {
+     "file": "team-01.txt",
+     "style": "greedy",
+     "why": "149-50 on the ladder, our best record"
+    }
+   ]
+  }
+ },
+ "stockvishsalamence": {
+  "account": "StockvishSalamence",
+  "version": "salamence-1.6",
+  "queue": [
+   {
+    "file": "team-00.txt",
+    "style": "its own",
+    "why": "v1.4 went 158-92 with this team and v1.3 155-96, so the versions can be compared"
+   },
+   {
+    "file": "x-team-a-fake-out.txt",
+    "style": "its own",
+    "why": "v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110"
+   },
+   {
+    "file": "team-08.txt",
+    "style": "its own",
+    "why": "59% of v1.1’s 300 closed-sheet games with it against Dragonite v1.8 and Tyranitar v1.9"
+   },
+   {
+    "file": "team-06.txt",
+    "style": "its own",
+    "why": "55% of v1.1’s 300 closed-sheet games with it"
+   },
+   {
+    "file": "team-10.txt",
+    "style": "its own",
+    "why": "55% of v1.1’s 300 closed-sheet games with it"
+   },
+   {
+    "file": "x-forge-floette-kingambit.txt",
+    "style": "its own",
+    "why": "52% of v1.1’s 300 closed-sheet games with it"
+   }
+  ]
+ },
+ "stockvishmetagross": {
+  "account": "StockvishMetagross",
+  "version": "metagross-0.3",
+  "queue": [
+   {
+    "file": "team-00.txt",
+    "style": "its own",
+    "why": "v0.2 went 147-103 with this team, so the two versions can be compared"
+   },
+   {
+    "file": "x-team-a-fake-out.txt",
+    "style": "its own",
+    "why": "v0.2 went 134-116 with it"
+   },
+   {
+    "file": "team-08.txt",
+    "style": "its own",
+    "why": "Salamence v1.0 went 139-111 with it"
+   },
+   {
+    "file": "team-01.txt",
+    "style": "its own",
+    "why": "Dragonite v1.8 went 177-73 with it"
+   },
+   {
+    "file": "team-09.txt",
+    "style": "its own",
+    "why": "Tyranitar v1.8 went 161-89 with this six and Salamence v1.0 150-100"
+   }
+  ]
+ }
+}

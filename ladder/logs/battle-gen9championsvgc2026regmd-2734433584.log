@@ -1,0 +1,138 @@
+|t:|1798239758
+|gametype|doubles
+|player|p1|Opponent|101|1738
+|player|p2|StockvishMetagross|265|1760
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798239765
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798239773
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Kangaskhan|Fake Out|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|144/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|cant|p2b: Glimmora|flinch
+|move|p1b: Farigiraf|Psychic Noise|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|16/160
+|-start|p2b: Glimmora|move: Heal Block
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798239782
+|move|p1a: Kangaskhan|Sucker Punch|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|move|p2a: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1a,p1b
+|-crit|p1b: Farigiraf
+|-damage|p1a: Kangaskhan|65/100
+|-damage|p1b: Farigiraf|44/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|68/100|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798239783
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798239791
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-status|p1b: Torkoal|tox
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Kangaskhan|Hammer Arm|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Kangaskhan|[spread] p1a
+|-miss|p2a: Ninetales|p1b: Torkoal
+|-crit|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|16/100
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Torkoal|93/100 tox|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798239797
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Torkoal
+|-damage|p1b: Torkoal|55/100 tox
+|move|p1b: Torkoal|Eruption|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Kangaskhan|Hammer Arm|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Torkoal|43/100 tox|[from] psn
+|upkeep
+|
+|t:|1798239798
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kangaskhan|atk|1
+|-unboost|p1b: Torkoal|atk|1
+|turn|5
+|
+|t:|1798239801
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Ninetales|Protect||[still]
+|-fail|p2a: Ninetales
+|move|p1b: Torkoal|Eruption|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Staraptor|101/189
+|faint|p2a: Ninetales
+|move|p1a: Kangaskhan|Double-Edge|p2b: Staraptor
+|-damage|p2b: Staraptor|14/189
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-hitcount|p2: Staraptor|2
+|-damage|p1a: Kangaskhan|1/100|[from] Recoil
+|
+|win|Opponent

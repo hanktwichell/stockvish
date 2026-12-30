@@ -1,0 +1,140 @@
+|t:|1798458183
+|gametype|doubles
+|player|p1|Opponent|169|1943
+|player|p2|StockvishMetagross|170|2021
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798458192
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798458194
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Milotic|Hypnosis|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798458197
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|move|p1a: Whimsicott|Moonblast|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|131/164
+|move|p1b: Regidrago|Dragon Energy|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|40/164
+|-damage|p2b: Milotic|101/202
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Milotic|Hypnosis|p1b: Regidrago
+|-status|p1b: Regidrago|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|113/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798458199
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|cant|p1b: Regidrago|slp
+|move|p2a: Gholdengo|Shadow Ball|p1b: Regidrago
+|-damage|p1b: Regidrago|17/100 slp
+|-damage|p2a: Gholdengo|24/164|[from] item: Life Orb
+|move|p2b: Milotic|Muddy Water|p1a: Whimsicott|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|4/100 slp
+|
+|-heal|p2b: Milotic|125/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798458203
+|move|p1a: Whimsicott|Moonblast|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-curestatus|p1b: Regidrago|slp|[msg]
+|move|p1b: Regidrago|Draco Meteor|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Milotic
+|-damage|p1b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1b: Regidrago
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798458204
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-fail|p1b: Metagross|unboost|[from] ability: Clear Body|[of] p1b: Metagross
+|turn|5
+|
+|t:|1798458208
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Whimsicott|Moonblast|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1b: Metagross|Stomping Tantrum|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/172
+|move|p2b: Arcanine|Flare Blitz|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-crit|p1a: Whimsicott
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|upkeep
+|turn|6
+|
+|t:|1798458210
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p1a: Whimsicott|Moonblast|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|win|Opponent

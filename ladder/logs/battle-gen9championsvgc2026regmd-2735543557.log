@@ -1,0 +1,129 @@
+|t:|1798468586
+|gametype|doubles
+|player|p1|Opponent|2|1897
+|player|p2|StockvishDragonite|102|2191
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798468595
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Tyranitar|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|1
+|
+|t:|1798468597
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Tyranitar|[spread] p1a
+|-activate|p1b: Tyranitar|move: Protect
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2b: Staraptor|Close Combat|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Regidrago|260/277|[from] Sandstorm
+|-damage|p2b: Staraptor|180/192|[from] Sandstorm
+|upkeep
+|
+|t:|1798468598
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1798468601
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Tyranitar|Protect||[still]
+|-fail|p1b: Tyranitar
+|move|p2a: Regidrago|Dragon Energy|p1b: Tyranitar|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|68/100
+|-damage|p1b: Tyranitar|63/100
+|move|p2b: Staraptor|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|33/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Golisopod|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|102/192
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Regidrago|243/277|[from] Sandstorm
+|-damage|p2b: Staraptor|90/192|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798468603
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Golisopod
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|78/192|[from] Sandstorm
+|upkeep
+|
+|t:|1798468603
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798468606
+|move|p1a: Sneasler|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|65/192
+|cant|p2b: Staraptor|flinch
+|move|p1b: Tyranitar|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|55/207
+|move|p2a: Kingambit|Iron Head|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|94/100|[from] Sandstorm
+|-damage|p2b: Staraptor|53/192|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798468608
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p1a: Sneasler|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Staraptor|5/192|[from] Recoil
+|
+|win|StockvishDragonite

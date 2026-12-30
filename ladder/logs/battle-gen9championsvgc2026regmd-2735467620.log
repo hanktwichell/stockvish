@@ -1,0 +1,187 @@
+|t:|1798451953
+|gametype|doubles
+|player|p1|StockvishSalamence|102|1990
+|player|p2|Opponent|265|1945
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798451962
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798451979
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Sneasler|atk|1
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Incineroar
+|-damage|p2a: Incineroar|90/100
+|move|p1a: Dragonite|Dragon Pulse|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798452000
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Incineroar|Fake Out|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|move|p1b: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|7/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|32/100|[from] item: Sitrus Berry
+|move|p2b: Regidrago|Dragon Energy|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Dragonite|move: Protect
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798452001
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798452025
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Dragonite|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|move|p1a: Dragonite|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1b: Basculegion|Liquidation|p2a: Staraptor
+|-damage|p2a: Staraptor|55/100
+|
+|upkeep
+|
+|t:|1798452026
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|4
+|
+|t:|1798452035
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1a: Dragonite
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|144/168
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishSalamence|move: Tailwind
+|move|p1b: Basculegion|Last Respects|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|3/100
+|move|p2b: Gholdengo|Make It Rain|p1a: Dragonite|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Dragonite|59/168
+|-damage|p1b: Basculegion|147/210
+|-unboost|p2b: Gholdengo|spa|2
+|
+|upkeep
+|turn|5
+|
+|t:|1798452041
+|move|p1a: Dragonite|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|18/100
+|move|p1b: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Gholdengo|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|55/210
+|
+|upkeep
+|
+|t:|1798452042
+|switch|p2a: Incineroar|Incineroar, L50, F|32/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Dragonite|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|6
+|
+|t:|1798452045
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|move|p2a: Incineroar|Fake Out||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Fake Out|[of] p2a: Incineroar
+|move|p1a: Dragonite|Dragon Pulse|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p2b: Gholdengo|Make It Rain|p1a: Dragonite|[spread] p1a,p1b
+|-damage|p1a: Dragonite|16/168
+|-damage|p1b: Farigiraf|178/224
+|-unboost|p2b: Gholdengo|spa|2
+|
+|upkeep
+|turn|7
+|
+|t:|1798452047
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p1b: Farigiraf|Psychic|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|-sideend|p1: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798452049
+|switch|p1a: Basculegion|Basculegion, L50, M|55/210
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Farigiraf|Psychic|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798452051
+|move|p2b: Gholdengo|Protect||[still]
+|-fail|p2b: Gholdengo
+|move|p1a: Basculegion|Last Respects|p1b: Farigiraf
+|-immune|p1b: Farigiraf
+|move|p1b: Farigiraf|Psychic|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|win|StockvishSalamence

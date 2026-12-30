@@ -1,0 +1,200 @@
+|t:|1798245557
+|gametype|doubles
+|player|p1|Stockvishy|266|1841
+|player|p2|Opponent|266|1846
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798245565
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798245567
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Annihilape|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-damage|p1b: Annihilape|55/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|101/187|[from] item: Sitrus Berry
+|move|p1b: Annihilape|Rage Fist|p2a: Regidrago
+|-crit|p2a: Regidrago
+|-damage|p2a: Regidrago|12/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798245569
+|move|p2b: Sneasler|Dire Claw|p1a: Salamence
+|-damage|p1a: Salamence|118/172
+|-status|p1a: Salamence|slp
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|80/172 slp
+|-damage|p1b: Annihilape|85/187
+|cant|p1a: Salamence|slp
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798245573
+|move|p2b: Sneasler|Dire Claw|p1b: Annihilape
+|-resisted|p1b: Annihilape|1
+|-damage|p1b: Annihilape|58/187
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|42/172 slp
+|-damage|p1b: Annihilape|43/187
+|cant|p1a: Salamence|slp
+|move|p1b: Annihilape|Rage Fist|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798245573
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798245576
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1a
+|-activate|p1b: Annihilape|move: Protect
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|6/172 slp
+|-curestatus|p1a: Salamence|slp|[msg]
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|5
+|
+|t:|1798245579
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Kingambit|Sucker Punch|p1b: Annihilape
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|move|p1a: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Basculegion|55/100
+|-damage|p2b: Kingambit|79/100
+|
+|upkeep
+|
+|t:|1798245581
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|6
+|
+|t:|1798245583
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|107/204
+|
+|-heal|p1b: Rillaboom|119/204|[from] Grassy Terrain
+|-heal|p2a: Basculegion|61/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|85/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798245585
+|switch|p2a: Regidrago|Regidrago, L50|12/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1a: Kingambit|Brick Break|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|31/100
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|31/204
+|
+|-heal|p1b: Rillaboom|43/204|[from] Grassy Terrain
+|-heal|p1a: Kingambit|199/207|[from] Grassy Terrain
+|-heal|p2b: Kingambit|37/100|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798245586
+|switch|p2a: Basculegion|Basculegion, L50, M|61/100
+|turn|8
+|
+|t:|1798245588
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Kingambit|Brick Break|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1a: Kingambit|179/207|[from] item: Life Orb
+|
+|-heal|p2a: Basculegion|68/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|191/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798245588
+|switch|p1b: Salamence|Salamence-Mega, L50, F|6/172
+|turn|9
+|
+|t:|1798245590
+|move|p2a: Basculegion|Aqua Jet|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Kingambit|171/207|[from] item: Life Orb
+|
+|win|Stockvishy

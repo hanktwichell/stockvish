@@ -1,0 +1,92 @@
+{
+ "intro": "Pick your lead from their team. Against many teams, Kingambit and Ceruledge in front cover each other's weaknesses, and Basculegion's Last Respects and Mega Staraptor finish. Against rain or Archaludon, lead Regidrago instead. Look up the opponent in the table below before you settle on either.",
+ "plan": [
+  "Plan A: Kingambit + Ceruledge in front, Basculegion + Mega Staraptor in the back. Never against rain or Archaludon. Kingambit hates Fighting and Fire moves, and Ceruledge is immune to both. So switch or Ally Switch Ceruledge into the attack aimed at Kingambit, and let Kingambit hit back.",
+  "Early knockouts against you are not a disaster. Each fainted teammate makes Basculegion's Last Respects stronger: 50 power at first, 100 after one, 150 after two. Bring it in then, with Focus Sash and Aqua Jet, to finish the game.",
+  "Mega Staraptor comes in when you need Speed or when Sneasler or Kingambit must go. Set Tailwind if Kingambit or Ceruledge is still standing to use it.",
+  "Plan B: Regidrago in front with Mega Staraptor or Kingambit. Dragon Energy hits both opponents, and with Choice Scarf almost nothing is faster: Regieleki, and Sneasler once Unburden is active. It has 150 power at full HP and gets weaker with every hit Regidrago takes, so attack before it is touched. Use it where the table says so.",
+  "Finish with priority: Sucker Punch, Aqua Jet and Shadow Sneak clean up what is weakened. Psychic Terrain (Indeedee) blocks all three on Pokémon that touch the ground, so knock out Indeedee or wait the terrain out."
+ ],
+ "opening": {
+  "lead": [
+   "Kingambit",
+   "Ceruledge"
+  ],
+  "back": [
+   "Basculegion",
+   "Staraptor"
+  ]
+ },
+ "openingNote": "Two tests disagree about how good this opening is as a habit. Against the 16 teams below, weighted by how common each is, it won 79% and Dragonite v1.9's own choices 72% (256 games each, both ± 3). Against 36 other tournament teams, using it every time did 9 points worse (± 4.5) than letting the newer Dragonite v1.12 choose by opponent. v1.12 mostly led Mega Staraptor with Ceruledge or Regidrago, with Basculegion and Kingambit in the back. Both tests agree that it is bad against rain and Archaludon: 5 wins in 16 here. So use it where the table says so, not every game. It is still the best of the four single openings we compared, so it is the one to fall back on when you can't place a team without rain or Archaludon. On the ladder our bot mostly led Regidrago, with Kingambit (60–33) or Mega Staraptor (51–25). Practice both plans before the tournament.",
+ "pokemon": {
+  "Regidrago": {
+   "role": "The first strike of plan B",
+   "where": "Bring it where the table says so, above all against rain and Trick Room. Lead it, or bring it in after one of your own faints, so that it enters at full HP.",
+   "tips": [
+    "Full HP and two targets: Dragon Energy. One target you must remove: Draco Meteor, then switch out, because it lowers Special Attack two stages.",
+    "Fairy types take nothing from its Dragon moves. If Mega Floette is on the field or likely to switch in, make sure Kingambit is ready for it.",
+    "Earth Power is for Heatran and Kingambit when you expect them to stay in. Choice Scarf locks you into the first move you pick, so think about the next turn too.",
+    "Below about half HP, Dragon Pulse is stronger than Dragon Energy against a single target.",
+    "Sneasler with White Herb or Psychic Seed doubles its Speed when the item is used up, and then it moves before Regidrago. Tailwind on your side gets you ahead again."
+   ]
+  },
+  "Kingambit": {
+   "role": "Fairy killer and closer",
+   "where": "Lead it next to Ceruledge where the table says so. Against rain and Archaludon, keep it in the back.",
+   "tips": [
+    "Iron Head for Fairy types, Kowtow Cleave when they may Protect or switch, because it never misses and doesn't need them to attack.",
+    "Sucker Punch works only if the target attacks this turn. In the last turns, mix in Kowtow Cleave so they can't simply use a status move.",
+    "Defiant: switch it into Intimidate or Parting Shot for +2 Attack.",
+    "Fighting moves are its danger, Sneasler's Close Combat above all. Protect while the partner removes Sneasler."
+   ]
+  },
+  "Staraptor": {
+   "role": "Mega, Tailwind and Intimidate",
+   "where": "In the back in plan A: bring it in after a knockout, or for a slower partner that needs Tailwind. In plan B, lead it next to Regidrago.",
+   "tips": [
+    "Mega Evolve on the first turn it is on the field. Its Mega Ability, Contrary, turns Close Combat's defense drops into rises, so each one makes it harder to knock out.",
+    "Intimidate works once as it enters, before it Mega Evolves. It gives an opposing Kingambit +2 Attack and Milotic +2 Special Attack, so enter while they are off the field, or be ready to knock out Kingambit with Close Combat.",
+    "After Mega Evolving, an opponent's Intimidate raises its Attack.",
+    "Set Tailwind if Kingambit, Ceruledge or Basculegion fights beside it: they need it more than Regidrago does. Attack at once if a Brave Bird or Close Combat takes a knockout.",
+    "Brave Bird hurts it too. Use Close Combat when both would do."
+   ]
+  },
+  "Basculegion": {
+   "role": "Late-game finisher",
+   "where": "Keep it in the back. Its best entry is after two of your Pokémon have fainted.",
+   "tips": [
+    "Last Respects has 50 power, plus 50 for each fainted teammate. Normal types are immune to it and Dark types resist it.",
+    "Focus Sash means it always gets one attack from full HP. Don't switch it into an attack, and watch for sand, which breaks the sash. Fake Out doesn't affect it.",
+    "Liquidation is the attack for Heatran, Arcanine-Hisui, Volcarona and Camerupt from the start of the game.",
+    "Aqua Jet goes first in Trick Room and Tailwind, but not into Psychic Terrain."
+   ]
+  },
+  "Ninetales-Alola": {
+   "role": "Answer to Dragon and Flying types",
+   "where": "Lead or bring it against Mega Salamence, Garchomp, Regidrago and Dragon-heavy teams. Leave it home against Heatran, Metagross and Gholdengo.",
+   "tips": [
+    "Snow makes Blizzard hit always, and Blizzard hits both opponents. Bring Ninetales in after another weather, because the last one to enter wins.",
+    "Mega Charizard-Y and Tyranitar change the weather when they Mega Evolve or enter. Blizzard can miss after that.",
+    "Encore punishes Protect, Tailwind and Fake Out: the target repeats that move for the next turns.",
+    "Freeze-Dry is strong against Water types too: Primarina, Milotic, Pelipper, Dondozo."
+   ]
+  },
+  "Ceruledge": {
+   "role": "Kingambit's bodyguard",
+   "where": "Lead it next to Kingambit where the table says so. Leave it home against rain and Archaludon.",
+   "tips": [
+    "Flash Fire makes it immune to Fire: switch it in on Heat Wave, Flare Blitz or Magma Storm, and its own Fire moves get stronger.",
+    "Fighting moves don't touch it either: with Ally Switch, a Close Combat aimed at Kingambit lands on Ceruledge and does nothing. Fake Out still goes before Ally Switch.",
+    "Ally Switch swaps places with the partner. Use it once when their target is obvious; it often fails if you repeat it.",
+    "Bitter Blade heals half the damage it deals, which with Sitrus Berry keeps it on the field for a long time."
+   ]
+  }
+ },
+ "rules": [
+  "At team preview, look for four things: rain or Archaludon (lead Regidrago and Mega Staraptor, leave Ceruledge home), a Fairy type (Kingambit must come), Indeedee (your priority moves are blocked), and Trick Room (Farigiraf, Gardevoir). Against Trick Room, attack its setter with both Pokémon on turn 1.",
+  "Delphox and Metagross teams were the hardest on the ladder: 41–35 and 23–18. Tyranitar, Gholdengo and Froslass + Staraptor teams were the easiest: 9–1, 10–1 and 12–2.",
+  "Expect Fake Out on Regidrago or Staraptor on turn 1 from Incineroar, Rillaboom and Sneasler. It breaks your fastest turn, so have the partner do something useful that turn.",
+  "With open team sheets they know about the Choice Scarf. They will Protect one Pokémon and switch in a Fairy type against Dragon Energy. When you see that pattern, use the partner to hit the switch.",
+  "Count their Tailwind turns. If they are faster for three more turns, Protect and switch instead of trading."
+ ]
+}

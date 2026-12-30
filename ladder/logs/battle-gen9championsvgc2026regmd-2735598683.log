@@ -1,0 +1,176 @@
+|t:|1798477301
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1942
+|player|p2|Opponent|170|1884
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798477310
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Archaludon|Archaludon, L50, F|100/100
+|turn|1
+|
+|t:|1798477313
+|move|p1a: Raichu|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|86/100
+|cant|p2a: Sneasler|flinch
+|move|p2b: Archaludon|Dragon Pulse|p1a: Raichu
+|-damage|p1a: Raichu|56/137
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798477317
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Archaludon|Dragon Pulse|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798477320
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|23/100
+|-status|p2a: Sneasler|par
+|move|p2b: Archaludon|Dragon Pulse|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|move|p2a: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|133/202
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|-heal|p1b: Milotic|145/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798477321
+|switch|p1a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Archaludon|atk|1
+|turn|4
+|
+|t:|1798477324
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Sneasler
+|move|p2b: Archaludon|Dragon Pulse|p1a: Staraptor
+|-damage|p1a: Staraptor|114/162
+|move|p1b: Milotic|Hypnosis|p2b: Archaludon
+|-status|p2b: Archaludon|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|157/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798477325
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798477328
+|move|p1a: Staraptor|Close Combat|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|4/100 slp
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-enditem|p2b: Archaludon|Sitrus Berry|[eat]
+|-heal|p2b: Archaludon|29/100 slp|[from] item: Sitrus Berry
+|move|p2a: Basculegion|Wave Crash|p1a: Staraptor
+|-damage|p1a: Staraptor|38/162
+|-damage|p2a: Basculegion|87/100|[from] Recoil
+|cant|p2b: Archaludon|slp
+|move|p1b: Milotic|Hypnosis|p2a: Basculegion
+|-status|p2a: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|169/202|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798477331
+|cant|p2b: Archaludon|slp
+|move|p1a: Staraptor|Close Combat|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Archaludon
+|cant|p2a: Basculegion|slp
+|move|p1b: Milotic|Muddy Water|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|68/100 slp
+|
+|-heal|p1b: Milotic|181/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798477332
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|7
+|
+|t:|1798477336
+|move|p1a: Staraptor|Brave Bird|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|move|p1b: Milotic|Hypnosis|p2b: Kingambit
+|-status|p2b: Kingambit|slp|[from] move: Hypnosis
+|cant|p2b: Kingambit|slp
+|
+|-heal|p1b: Milotic|193/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798477336
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|8
+|
+|t:|1798477339
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|StockvishMetagross

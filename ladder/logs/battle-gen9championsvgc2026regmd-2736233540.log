@@ -1,0 +1,286 @@
+|t:|1798586626
+|gametype|doubles
+|player|p1|Stockvishy|101|1983
+|player|p2|Opponent|169|1827
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798586635
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|215/215
+|switch|p1b: Kingambit|Kingambit, L50, F|183/183
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798586638
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Annihilape|Rage Fist|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|49/100
+|-damage|p1b: Kingambit|165/183|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798586645
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798586648
+|switch|p1b: Salamence|Salamence, L50, F|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Froslass|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2a: Sneasler|Close Combat|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|107/172
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Froslass|Blizzard|p1a: Annihilape|[spread] p1a,p1b
+|-supereffective|p1b: Salamence|2
+|-damage|p1a: Annihilape|155/215
+|-damage|p1b: Salamence|0 fnt
+|-status|p1a: Annihilape|frz
+|faint|p1b: Salamence
+|cant|p1a: Annihilape|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798586648
+|switch|p1b: Kingambit|Kingambit, L50, F|165/183
+|turn|4
+|
+|t:|1798586654
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Froslass|Shadow Ball|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|27/215 frz
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|80/215 frz|[from] item: Sitrus Berry
+|-curestatus|p1a: Annihilape|frz|[msg]
+|move|p1a: Annihilape|Drain Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|14/100
+|-heal|p1a: Annihilape|107/215|[from] drain|[of] p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798586658
+|switch|p1a: Rillaboom|Rillaboom, L50, M|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Kingambit|147/183|[from] item: Life Orb
+|move|p2b: Froslass|Blizzard|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Rillaboom|79/199
+|-damage|p1b: Kingambit|112/183
+|
+|-weather|none
+|-heal|p1a: Rillaboom|91/199|[from] Grassy Terrain
+|-heal|p1b: Kingambit|123/183|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798586659
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798586664
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|-heal|p1a: Rillaboom|103/199|[from] Grassy Terrain
+|-heal|p1b: Kingambit|134/183|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1798586671
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|78/100
+|move|p2b: Regidrago|Earth Power|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Basculegion|Wave Crash|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-heal|p2b: Regidrago|84/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|115/199|[from] Grassy Terrain
+|-heal|p1b: Kingambit|145/183|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798586676
+|switch|p1b: Annihilape|Annihilape, L50, M|107/215
+|move|p2a: Basculegion|Aqua Jet|p1b: Annihilape
+|-damage|p1b: Annihilape|59/215
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|move|p2b: Regidrago|Earth Power|p1b: Annihilape
+|-damage|p1b: Annihilape|20/215
+|
+|-heal|p2b: Regidrago|90/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p1b: Annihilape|33/215|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|127/199|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798586682
+|switch|p1a: Kingambit|Kingambit, L50, F|145/183
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p2b: Regidrago|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|53/183
+|
+|-heal|p2b: Regidrago|96/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|12/100|[from] Grassy Terrain
+|-heal|p1b: Annihilape|46/215|[from] Grassy Terrain
+|-heal|p1a: Kingambit|64/183|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798586685
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Regidrago|Earth Power|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Basculegion|Last Respects|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|
+|upkeep
+|
+|t:|1798586685
+|switch|p1b: Rillaboom|Rillaboom, L50, M|127/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|11
+|
+|t:|1798586689
+|move|p1b: Rillaboom|Fake Out|p2b: Regidrago
+|-damage|p2b: Regidrago|81/100
+|move|p2a: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|24/183
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|cant|p2b: Regidrago|flinch
+|
+|-heal|p2b: Regidrago|87/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|18/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|139/199|[from] Grassy Terrain
+|-heal|p1a: Kingambit|35/183|[from] Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1798586691
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Regidrago|Earth Power|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-heal|p2b: Regidrago|93/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|151/199|[from] Grassy Terrain
+|-heal|p1a: Kingambit|46/183|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798586692
+|switch|p2a: Froslass|Froslass-Mega, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|turn|13
+|
+|t:|1798586694
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Regidrago|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Regidrago|99/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|163/199|[from] Grassy Terrain
+|upkeep
+|turn|14
+|
+|t:|1798586697
+|move|p2b: Regidrago|Earth Power|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|143/199
+|move|p2a: Froslass|Blizzard|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Opponent

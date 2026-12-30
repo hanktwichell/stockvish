@@ -1,0 +1,173 @@
+|t:|1798242819
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1735
+|player|p2|Opponent|101|1641
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798242826
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|1
+|
+|t:|1798242830
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Kangaskhan|Fake Out|p1b: Dragonite
+|-damage|p1b: Dragonite|125/168
+|-damage|p1b: Dragonite|116/168
+|-hitcount|p1b: Dragonite|2
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|25/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|49/100|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798242834
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Kingambit|Iron Head|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|62/100
+|move|p2a: Kangaskhan|Hammer Arm|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|91/207
+|-unboost|p2a: Kangaskhan|spe|1
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|35/207
+|-unboost|p2a: Kangaskhan|spe|1
+|-hitcount|p1a: Kingambit|2
+|move|p1b: Dragonite|Heat Wave|p2a: Kangaskhan|[spread] p2a,p2b
+|-damage|p2a: Kangaskhan|40/100
+|-damage|p2b: Sylveon|78/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798242838
+|switch|p2a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798242839
+|switch|p2b: Farigiraf|Farigiraf, L50, F|49/100
+|turn|4
+|
+|t:|1798242843
+|move|p1b: Dragonite|Protect||[still]
+|-fail|p1b: Dragonite
+|move|p2a: Torkoal|Eruption|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Dragonite|36/168
+|faint|p1a: Kingambit
+|move|p2b: Farigiraf|Psychic Noise|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798242844
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|5
+|
+|t:|1798242848
+|switch|p2a: Kangaskhan|Kangaskhan-Mega, L50, F|40/100
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Farigiraf|Thunderbolt|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798242852
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p2a: Kangaskhan|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|97/155
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|75/155
+|-hitcount|p1b: Sneasler|2
+|move|p1a: Basculegion|Liquidation|p2a: Kangaskhan
+|-crit|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|4/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798242856
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Kangaskhan|Sucker Punch||[still]
+|-fail|p2a: Kangaskhan
+|move|p2b: Farigiraf|Psychic Noise|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798242859
+|move|p2a: Kangaskhan|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|92/210
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|64/210
+|-hitcount|p1a: Basculegion|2
+|move|p2b: Farigiraf|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

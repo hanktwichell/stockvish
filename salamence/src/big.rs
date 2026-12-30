@@ -144,6 +144,9 @@ fn norm(w: &[f32], b: &[f32], n: usize, x: &[f32], out: &mut [f32]) {
     }
 }
 /// One position's attention in one layer: `q` holds each token's queries, keys and values (d each), `bias[head · n + to][from]`.
+/// a * b + c. WebAssembly has no fused multiply-add: `mul_add` there is a slow library call for every number.
+#[inline(always)]
+fn fused(a: f32, b: f32, c: f32) -> f32 { if cfg!(target_arch = "wasm32") { c + a * b } else { a.mul_add(b, c) } }
 #[inline(always)]
 fn attend(n: usize, d: usize, hd: usize, q: &[f32], bias: &[[f32; 16]], out: &mut [f32]) {
     const W: usize = 32;
@@ -158,7 +161,7 @@ fn attend(n: usize, d: usize, hd: usize, q: &[f32], bias: &[[f32; 16]], out: &mu
             let mut p = [0f32; 16];
             // four sums at once, since each addition waits for the one before
             let mut a = [[0f32; 16]; 4];
-            for c in 0..W / 4 { for u in 0..4 { let (r, v) = (&kt[c * 4 + u], qi[c * 4 + u]); for j in 0..16 { a[u][j] = v.mul_add(r[j], a[u][j]) } } }
+            for c in 0..W / 4 { for u in 0..4 { let (r, v) = (&kt[c * 4 + u], qi[c * 4 + u]); for j in 0..16 { a[u][j] = fused(v, r[j], a[u][j]) } } }
             for j in 0..16 { p[j] = (a[0][j] + a[1][j]) + (a[2][j] + a[3][j]) }
             for j in 0..n { p[j] += bias[h * n + i][j] }
             for j in n..16 { p[j] = -1e9 }
@@ -167,7 +170,7 @@ fn attend(n: usize, d: usize, hd: usize, q: &[f32], bias: &[[f32; 16]], out: &mu
             for j in n..16 { p[j] = 0.0 }
             let t = 1.0 / fold(p);
             let mut o = [0f32; W];
-            for j in 0..n { let c = p[j] * t; for q in 0..W { o[q] = c.mul_add(vs[j][q], o[q]) } }
+            for j in 0..n { let c = p[j] * t; for q in 0..W { o[q] = fused(c, vs[j][q], o[q]) } }
             out[i * d + h * W..i * d + h * W + W].copy_from_slice(&o);
         }
     }

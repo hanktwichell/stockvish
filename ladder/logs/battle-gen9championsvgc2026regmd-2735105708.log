@@ -1,0 +1,165 @@
+|t:|1798383896
+|gametype|doubles
+|player|p1|Opponent|2|2112
+|player|p2|StockvishDragonite|102|1988
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798383908
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|switch|p2b: Kingambit|Kingambit, L50, M|193/193
+|turn|1
+|
+|t:|1798383912
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Basculegion|Liquidation|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2a: Heatran|[spread] p2b
+|-activate|p2a: Heatran|move: Protect
+|-damage|p2b: Kingambit|115/193
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798383916
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|90/198
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Heatran|Flash Cannon|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798383918
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Kingambit|[spread] 
+|-activate|p2a: Heatran|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798383921
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|move|p1a: Basculegion|Aqua Jet|p2b: Kingambit
+|-damage|p2b: Kingambit|73/193
+|move|p1b: Sylveon|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Basculegion|121/227
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798383925
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|turn|5
+|
+|t:|1798383928
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1b: Sylveon
+|-resisted|p1b: Sylveon|1
+|-damage|p1b: Sylveon|69/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Sylveon|Hyper Voice|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|31/189
+|
+|upkeep
+|
+|t:|1798383928
+|switch|p2a: Heatran|Heatran, L50, F|90/198
+|turn|6
+|
+|t:|1798383930
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Staraptor|30/189|[from] Recoil
+|move|p2a: Heatran|Flash Cannon|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|1/100
+|move|p1b: Sylveon|Hyper Voice|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Heatran|71/198
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798383931
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|7
+|
+|t:|1798383933
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Sylveon|Quick Attack|p1a: Sneasler
+|-damage|p1a: Sneasler|84/100
+|move|p1a: Sneasler|Close Combat|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798383935
+|move|p1b: Sylveon|Quick Attack|p1a: Sneasler
+|-damage|p1a: Sneasler|70/100
+|move|p1a: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-crit|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Heatran
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|win|Opponent

@@ -1,0 +1,108 @@
+|t:|1798518715
+|gametype|doubles
+|player|p1|Opponent|101|1893
+|player|p2|StockvishSalamence|102|1968
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798518723
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798518725
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1a: Indeedee|Psychic|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798518728
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Sneasler|Rock Tomb|p2a: Staraptor
+|-damage|p2a: Staraptor|136/162
+|-boost|p2a: Staraptor|spe|1
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Gholdengo|Make It Rain|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Indeedee
+|faint|p1b: Sneasler
+|-damage|p2b: Gholdengo|148/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798518728
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798518730
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2a: Staraptor|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|30/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Gholdengo|Shadow Ball|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|-damage|p2b: Gholdengo|132/164|[from] item: Life Orb
+|move|p1a: Regidrago|Dragon Energy|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Staraptor|100/162
+|-damage|p2b: Gholdengo|105/164
+|-damage|p1a: Regidrago|20/100y|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1798518733
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|move|p2a: Staraptor|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Regidrago
+|
+|win|StockvishSalamence

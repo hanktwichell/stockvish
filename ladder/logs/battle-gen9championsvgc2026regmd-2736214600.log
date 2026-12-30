@@ -1,0 +1,177 @@
+|t:|1798583608
+|gametype|doubles
+|player|p1|Opponent|169|1844
+|player|p2|StockvishDragonite|102|2041
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798583616
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798583622
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|move|p1a: Sneasler|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|231/277
+|cant|p2a: Regidrago|flinch
+|move|p1b: Heatran|Heat Wave|p2a: Regidrago|[spread] p2a
+|-miss|p1b: Heatran|p2b: Basculegion
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|174/277
+|
+|upkeep
+|turn|2
+|
+|t:|1798583627
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Regidrago|Dragon Pulse|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Basculegion|Liquidation|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|71/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798583632
+|move|p2a: Regidrago|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|145/195
+|-status|p2b: Basculegion|psn
+|move|p2b: Basculegion|Liquidation|p1a: Sneasler
+|-damage|p1a: Sneasler|12/100
+|-unboost|p1a: Sneasler|def|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|-damage|p2b: Basculegion|121/195 psn|[from] psn
+|upkeep
+|
+|t:|1798583633
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|4
+|
+|t:|1798583638
+|move|p1a: Sneasler|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Regidrago
+|move|p2b: Basculegion|Liquidation|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|11/100
+|move|p1b: Heatran|Heat Wave|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|65/195 psn
+|
+|-damage|p2b: Basculegion|41/195 psn|[from] psn
+|upkeep
+|
+|t:|1798583639
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|5
+|
+|t:|1798583643
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2b: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|
+|-damage|p2b: Basculegion|17/195 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798583649
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798583654
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Basculegion|Protect||[still]
+|-fail|p1b: Basculegion
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Staraptor|191/192|[from] Recoil
+|
+|upkeep
+|
+|t:|1798583655
+|switch|p1b: Heatran|Heatran, L50, M|11/100
+|turn|8
+|
+|t:|1798583657
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798583659
+|move|p2b: Kingambit|Sucker Punch|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|144/192
+|move|p2a: Staraptor|Brave Bird|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2a: Staraptor|137/192|[from] Recoil
+|
+|win|StockvishDragonite

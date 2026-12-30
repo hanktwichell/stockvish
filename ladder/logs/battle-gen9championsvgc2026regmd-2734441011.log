@@ -1,0 +1,191 @@
+|t:|1798241054
+|gametype|doubles
+|player|p1|Opponent|170|1920
+|player|p2|StockvishSalamence|1|1916
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798241075
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798241103
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Incineroar|Fake Out|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798241131
+|move|p2b: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|1/100
+|move|p1a: Raichu|Zap Cannon|p2a: Glimmora
+|-damage|p2a: Glimmora|37/160
+|-status|p2a: Glimmora|par
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|63/207
+|-damage|p1b: Incineroar|76/100|[from] Recoil
+|move|p2a: Glimmora|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|13/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|38/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1798241157
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1b: Incineroar|Flare Blitz|p2b: Ceruledge
+|-start|p2b: Ceruledge|ability: Flash Fire
+|move|p2a: Glimmora|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|upkeep
+|
+|t:|1798241158
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|turn|4
+|
+|t:|1798241163
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1b: Floette|Moonblast|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|upkeep
+|
+|t:|1798241164
+|switch|p2a: Kingambit|Kingambit, L50, F|63/207
+|turn|5
+|
+|t:|1798241170
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|1/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Floette|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798241172
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Floette|atk|1
+|turn|6
+|
+|t:|1798241174
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Staraptor
+|-damage|p2a: Staraptor|79/189
+|-damage|p1a: Basculegion|81/100|[from] Recoil
+|move|p2a: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|22/100
+|-damage|p2a: Staraptor|41/189|[from] Recoil
+|move|p1b: Floette|Dazzling Gleam|p2a: Staraptor|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|turn|7
+|
+|t:|1798241176
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Floette|Calm Mind|p1b: Floette
+|-boost|p1b: Floette|spa|1
+|-boost|p1b: Floette|spd|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798241178
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798241180
+|move|p1b: Floette|Calm Mind|p1b: Floette
+|-boost|p1b: Floette|spa|1
+|-boost|p1b: Floette|spd|1
+|move|p2b: Ceruledge|Bitter Blade|p1b: Floette
+|-damage|p1b: Floette|10/100
+|
+|upkeep
+|turn|10
+|
+|t:|1798241183
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798241185
+|move|p1b: Floette|Protect||[still]
+|-fail|p1b: Floette
+|move|p2b: Ceruledge|Bitter Blade|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|win|StockvishSalamence

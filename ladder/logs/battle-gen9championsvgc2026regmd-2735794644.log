@@ -1,0 +1,194 @@
+|t:|1798507005
+|gametype|doubles
+|player|p1|Opponent|101|1790
+|player|p2|StockvishSalamence|102|2079
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798507013
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798507021
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Gholdengo|Shadow Ball|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|152/162|[from] Sandstorm
+|-damage|p1a: Staraptor|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798507025
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Gholdengo|Make It Rain|p1b: Gholdengo|[spread] p1a,p1b
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Staraptor|23/100
+|-damage|p1b: Gholdengo|70/100
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|148/164|[from] item: Life Orb
+|move|p1a: Staraptor|Brave Bird|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|112/172
+|-damage|p1a: Staraptor|12/100|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|6/100|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798507033
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Arcanine|Head Smash|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|move|p2b: Gholdengo|Make It Rain|p1a: Excadrill|[spread] p1a
+|-activate|p1b: Gholdengo|move: Protect
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|77/100
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|132/164|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798507041
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2a: Arcanine|Flare Blitz|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|move|p1b: Gholdengo|Shadow Ball|p2b: Rillaboom
+|-damage|p2b: Rillaboom|90/207
+|-damage|p1b: Gholdengo|61/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Rillaboom|78/207|[from] Sandstorm
+|-heal|p2a: Arcanine|122/172|[from] Grassy Terrain
+|-heal|p1a: Excadrill|82/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|90/207|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|67/100|[from] Grassy Terrain
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798507051
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|72/100
+|cant|p1a: Excadrill|flinch
+|move|p2a: Arcanine|Flare Blitz|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|-weather|none
+|-heal|p2a: Arcanine|132/172|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|73/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|102/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798507052
+|switch|p1a: Staraptor|Staraptor-Mega, L50, F|6/100
+|turn|6
+|
+|t:|1798507059
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p2a: Arcanine|Flare Blitz|p1b: Tyranitar
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|73/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|1/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|90/207|[from] Sandstorm
+|-heal|p2a: Arcanine|142/172|[from] Grassy Terrain
+|-heal|p1b: Tyranitar|79/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|102/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798507064
+|switch|p1a: Gholdengo|Gholdengo, L50|73/100
+|move|p2a: Arcanine|Extreme Speed|p1a: Gholdengo
+|-immune|p1a: Gholdengo
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|move|p2b: Rillaboom|Wood Hammer|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|-damage|p2b: Rillaboom|52/207|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Rillaboom|40/207|[from] Sandstorm
+|-heal|p2a: Arcanine|152/172|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|78/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|52/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798507069
+|switch|p1b: Staraptor|Staraptor-Mega, L50, F|1/100
+|turn|8
+|
+|t:|1798507075
+|move|p2b: Rillaboom|Grassy Glide|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2a: Arcanine|Flare Blitz|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|win|StockvishSalamence

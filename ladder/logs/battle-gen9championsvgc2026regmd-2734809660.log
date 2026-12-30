@@ -1,0 +1,150 @@
+|t:|1798319635
+|gametype|doubles
+|player|p1|Stockvishy|170|1608
+|player|p2|Opponent|170|1482
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Volcarona, L50, F|
+|teampreview|4
+|
+|t:|1798319651
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798319663
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|39/160
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Glimmora|Power Gem|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|25/100
+|move|p1b: Ceruledge|Bitter Blade|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798319667
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|-status|p2a: Basculegion|psn
+|turn|2
+|
+|t:|1798319674
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|move|p2a: Basculegion|Last Respects|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Basculegion|87/100 psn|[from] psn
+|upkeep
+|
+|t:|1798319676
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|3
+|
+|t:|1798319683
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|135/189
+|-status|p1a: Staraptor|psn
+|move|p1a: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Staraptor|83/189 psn|[from] Recoil
+|move|p2a: Basculegion|Wave Crash|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2a: Basculegion|74/100 psn|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Basculegion|61/100 psn|[from] psn
+|upkeep
+|
+|t:|1798319686
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2b: Volcarona|Volcarona, L50, F|100/100
+|-status|p2b: Volcarona|tox
+|turn|4
+|
+|t:|1798319692
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Volcarona|Overheat|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Volcarona|93/100 tox|[from] psn
+|-damage|p2a: Basculegion|49/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798319696
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|12/100 psn
+|move|p1b: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Volcarona|Overheat|p1b: Kingambit|[miss]
+|-miss|p2b: Volcarona|p1b: Kingambit
+|
+|-weather|none
+|-damage|p2b: Volcarona|81/100 tox|[from] psn
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

@@ -1,0 +1,208 @@
+|t:|1798521531
+|gametype|doubles
+|player|p1|Opponent|102|1758
+|player|p2|StockvishSalamence|102|2036
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798521539
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798521542
+|switch|p2a: Milotic|Milotic, L50, M|202/202
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Delphox|Psychic|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p1b: Sneasler|Close Combat|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798521545
+|move|p2b: Arcanine|Extreme Speed|p1a: Delphox
+|-crit|p1a: Delphox
+|-damage|p1a: Delphox|33/100
+|move|p1a: Delphox|Psychic|p2b: Arcanine
+|-damage|p2b: Arcanine|58/172
+|-unboost|p2b: Arcanine|spd|1
+|move|p1b: Sneasler|Close Combat|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Arcanine
+|move|p2a: Milotic|Muddy Water|p1a: Delphox|[spread] p1b
+|-miss|p2a: Milotic|p1a: Delphox
+|-damage|p1b: Sneasler|54/100
+|
+|upkeep
+|
+|t:|1798521545
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798521548
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Delphox
+|-activate|p1a: Delphox|move: Protect
+|move|p2a: Milotic|Muddy Water|p1a: Delphox|[spread] p1b
+|-activate|p1a: Delphox|move: Protect
+|-damage|p1b: Garchomp|71/100
+|-unboost|p1b: Garchomp|accuracy|1
+|
+|-heal|p1b: Garchomp|77/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798521550
+|move|p2b: Rillaboom|Grassy Glide|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|move|p1b: Garchomp|Dragon Claw|p2b: Rillaboom
+|-damage|p2b: Rillaboom|86/207
+|-damage|p1b: Garchomp|67/100|[from] item: Life Orb
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-heal|p1b: Garchomp|73/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|98/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798521551
+|switch|p1a: Sneasler|Sneasler, L50, F|54/100
+|turn|5
+|
+|t:|1798521553
+|move|p2b: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|12/100
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Garchomp|Dragon Claw|p2a: Milotic
+|-damage|p2a: Milotic|111/202
+|-damage|p1b: Garchomp|63/100|[from] item: Life Orb
+|move|p2a: Milotic|Muddy Water|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Garchomp|35/100
+|-unboost|p1b: Garchomp|accuracy|1
+|faint|p1a: Sneasler
+|
+|-heal|p1b: Garchomp|41/100|[from] Grassy Terrain
+|-heal|p2a: Milotic|123/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|135/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798521554
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|turn|6
+|
+|t:|1798521556
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|142/162|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|move|p1a: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|32/162
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-heal|p2a: Milotic|147/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|159/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798521558
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-heal|p2a: Milotic|171/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|183/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798521560
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2a: Milotic|Hypnosis|p1a: Basculegion
+|-status|p1a: Basculegion|slp|[from] move: Hypnosis
+|cant|p1a: Basculegion|slp
+|
+|-heal|p2a: Milotic|195/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798521562
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Milotic|Muddy Water|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|74/100 slp
+|cant|p1a: Basculegion|slp
+|
+|-heal|p2a: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798521565
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|
+|win|StockvishSalamence

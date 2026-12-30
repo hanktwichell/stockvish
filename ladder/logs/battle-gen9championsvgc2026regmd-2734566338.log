@@ -1,0 +1,181 @@
+|t:|1798266023
+|gametype|doubles
+|player|p1|Opponent|170|2138
+|player|p2|StockvishTyranitar|170|2046
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Metagross, L50|
+|poke|p1|Sinistcha-Masterpiece, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798266034
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798266037
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1b: Metagross|Bullet Punch|p2b: Dragonite
+|-damage|p2b: Dragonite|140/168
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|134/207
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|15/100
+|
+|upkeep
+|
+|t:|1798266038
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|2
+|
+|t:|1798266040
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Metagross|Bullet Punch|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|60/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|43/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798266042
+|switch|p1b: Sinistcha|Sinistcha-Masterpiece, L50|100/100
+|-heal|p1a: Regidrago|68/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|27/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|42/207
+|-damage|p2b: Sneasler|115/155
+|move|p2b: Sneasler|Close Combat|p1b: Sinistcha
+|-immune|p1b: Sinistcha
+|
+|upkeep
+|turn|4
+|
+|t:|1798266045
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2b: Sneasler|Close Combat|p1b: Sinistcha
+|-immune|p1b: Sinistcha
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Sneasler|[spread] p2a
+|-miss|p1b: Sinistcha|p2b: Sneasler
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|18/207
+|-status|p2a: Kingambit|brn
+|
+|-damage|p2a: Kingambit|6/207 brn|[from] brn
+|upkeep
+|
+|t:|1798266046
+|switch|p1a: Metagross|Metagross-Mega, L50|15/100
+|turn|5
+|
+|t:|1798266048
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p1a: Metagross|Psychic Fangs|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798266050
+|switch|p2b: Kingambit|Kingambit, L50, F|6/207 brn
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p1a: Metagross|Psychic Fangs|p2b: Kingambit
+|-immune|p2b: Kingambit
+|move|p2a: Basculegion|Last Respects|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|7/100
+|-enditem|p1b: Sinistcha|Sitrus Berry|[eat]
+|-heal|p1b: Sinistcha|32/100|[from] item: Sitrus Berry
+|
+|-damage|p2b: Kingambit|0 fnt|[from] brn
+|faint|p2b: Kingambit
+|upkeep
+|
+|t:|1798266051
+|switch|p2b: Sneasler|Sneasler, L50, M|115/155
+|turn|7
+|
+|t:|1798266053
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Kingambit
+|-immune|p1b: Kingambit
+|move|p2a: Basculegion|Last Respects|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798266055
+|move|p1a: Metagross|Bullet Punch|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|169/210
+|move|p2a: Basculegion|Aqua Jet|p1a: Metagross
+|-crit|p1a: Metagross
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|-damage|p2b: Sneasler|100/155|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798266055
+|switch|p1b: Sinistcha|Sinistcha-Masterpiece, L50|32/100
+|turn|9
+|
+|t:|1798266057
+|move|p2b: Sneasler|Dire Claw|p1b: Sinistcha
+|-damage|p1b: Sinistcha|0 fnt
+|faint|p1b: Sinistcha
+|-damage|p2b: Sneasler|85/155|[from] item: Life Orb
+|
+|win|StockvishTyranitar

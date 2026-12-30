@@ -1,0 +1,161 @@
+|t:|1798378710
+|gametype|doubles
+|player|p1|Opponent|101|1592
+|player|p2|Stockvishy|170|1795
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798378719
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798378727
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Basculegion|Liquidation|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p2a: Kingambit|Low Kick|p1a: Sinistcha
+|-immune|p1a: Sinistcha
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Basculegion|197/210|[from] Sandstorm
+|-damage|p1a: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798378733
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p1b: Excadrill|High Horsepower|p2a: Dragonite
+|-immune|p2a: Dragonite
+|move|p2b: Basculegion|Last Respects|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|34/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragonite|158/168|[from] Sandstorm
+|-damage|p2b: Basculegion|184/210|[from] Sandstorm
+|-damage|p1a: Sinistcha|29/100|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798378739
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Excadrill|Rock Slide|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Dragonite|92/168
+|-damage|p2b: Kingambit|190/207
+|move|p2a: Dragonite|Heat Wave|p1a: Tyranitar|[spread] p1a
+|-miss|p2a: Dragonite|p1b: Excadrill
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|91/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragonite|82/168|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798378744
+|move|p1b: Excadrill|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|14/207
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Kingambit|Low Kick|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragonite|72/168|[from] Sandstorm
+|upkeep
+|
+|t:|1798378747
+|switch|p1a: Sinistcha|Sinistcha, L50|29/100
+|turn|5
+|
+|t:|1798378752
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Dragonite|Heat Wave|p1b: Excadrill|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-supereffective|p1b: Excadrill|1
+|-damage|p1a: Sinistcha|0 fnt
+|-damage|p1b: Excadrill|13/100
+|faint|p1a: Sinistcha
+|move|p1b: Excadrill|Rock Slide|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Dragonite
+|faint|p2b: Kingambit
+|
+|-weather|none
+|upkeep
+|
+|t:|1798378755
+|switch|p2a: Basculegion|Basculegion, L50, M|184/210
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|turn|6
+|
+|t:|1798378758
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Excadrill
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|move|p2b: Indeedee|Psychic|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798378760
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Basculegion|Liquidation|p1a: Staraptor
+|-damage|p1a: Staraptor|61/100
+|move|p2b: Indeedee|Psychic|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|win|Stockvishy

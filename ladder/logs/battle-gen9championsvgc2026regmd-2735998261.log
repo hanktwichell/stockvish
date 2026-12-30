@@ -1,0 +1,145 @@
+|t:|1798550772
+|gametype|doubles
+|player|p1|Opponent|169|1953
+|player|p2|StockvishTyranitar|265|2023
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798550781
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798550786
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Kingambit|Sucker Punch|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|15/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Basculegion|Wave Crash|p1b: Metagross
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|-damage|p2a: Basculegion|186/195|[from] Recoil
+|move|p1a: Charizard|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Basculegion|113/195
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798550788
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F|201/201
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|turn|2
+|
+|t:|1798550792
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2b: Incineroar|Fake Out|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Psychic Terrain
+|move|p1b: Indeedee|Psychic|p2a: Floette
+|-damage|p2a: Floette|129/181
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798550797
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Sneasler|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Incineroar
+|move|p2a: Floette|Dazzling Gleam|p1b: Indeedee|[spread] p1a,p1b
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|9/100
+|-damage|p1b: Indeedee|53/100
+|move|p1b: Indeedee|Psychic|p2a: Floette
+|-damage|p2a: Floette|77/181
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798550797
+|switch|p2b: Basculegion|Basculegion, L50, M|113/195
+|turn|4
+|
+|t:|1798550801
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Rock Slide|p2a: Floette|[spread] p2a,p2b
+|-damage|p2a: Floette|43/181
+|-damage|p2b: Basculegion|62/195
+|move|p2b: Basculegion|Last Respects|p1b: Indeedee
+|-immune|p1b: Indeedee
+|move|p2a: Floette|Moonblast|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798550802
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, M|100/100
+|turn|5
+|
+|t:|1798550804
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Sneasler|Gunk Shot|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1b: Charizard|Heat Wave|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798550806
+|move|p1a: Sneasler|Close Combat|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Floette
+|
+|win|Opponent

@@ -1,0 +1,180 @@
+|t:|1798364278
+|gametype|doubles
+|player|p1|Opponent|101|1696
+|player|p2|Stockvishy|170|1833
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798364287
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Charizard|Charizard, L50, M|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798364293
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1b: Excadrill|Rock Slide|p2a: Sneasler|[spread] p2a
+|-activate|p2b: Indeedee|move: Protect
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|124/155
+|move|p1a: Tyranitar|Rock Slide|p2b: Indeedee|[spread] p2a
+|-activate|p2b: Indeedee|move: Protect
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|89/155
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|80/155|[from] Sandstorm
+|-damage|p2b: Indeedee|166/177|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798364304
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|move|p2a: Sneasler|Close Combat|p1a: Gholdengo
+|-immune|p1a: Gholdengo
+|move|p1b: Excadrill|Rock Slide|p2a: Sneasler|[spread] p2b
+|-miss|p1b: Excadrill|p2a: Sneasler
+|-damage|p2b: Regidrago|211/277
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|71/155|[from] Sandstorm
+|-damage|p2b: Regidrago|194/277|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798364311
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Excadrill|Rock Slide|p2b: Regidrago|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Regidrago|129/277
+|move|p2b: Regidrago|Dragon Energy|p1b: Excadrill|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-resisted|p1b: Excadrill|1
+|-damage|p1a: Gholdengo|79/100
+|-damage|p1b: Excadrill|70/100
+|-damage|p2b: Regidrago|102/277|[from] item: Life Orb
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|62/155|[from] Sandstorm
+|-damage|p2b: Regidrago|85/277|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798364318
+|move|p2a: Sneasler|Close Combat|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Excadrill
+|move|p2b: Regidrago|Earth Power|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|13/100
+|-damage|p2b: Regidrago|58/277|[from] item: Life Orb
+|move|p1a: Gholdengo|Make It Rain|p2b: Regidrago|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Regidrago|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Sneasler
+|faint|p2b: Regidrago
+|-damage|p1a: Gholdengo|3/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798364320
+|switch|p2a: Charizard|Charizard, L50, M|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|166/177
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|turn|5
+|
+|t:|1798364325
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p2b: Indeedee|Psychic|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798364325
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|6
+|
+|t:|1798364328
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Tyranitar|Rock Slide|p2b: Indeedee|[spread] p2a
+|-activate|p2b: Indeedee|move: Protect
+|-supereffective|p2a: Charizard|2
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Staraptor|94/100|[from] Sandstorm
+|-damage|p2b: Indeedee|155/177|[from] Sandstorm
+|upkeep
+|turn|7
+|
+|t:|1798364330
+|move|p1b: Staraptor|Brave Bird|p2b: Indeedee
+|-damage|p2b: Indeedee|65/177
+|-damage|p1b: Staraptor|77/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-damage|p1b: Staraptor|61/100|[from] Recoil
+|move|p1a: Tyranitar|Knock Off|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Tyranitar|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-enditem|p2b: Indeedee|Rocky Helmet|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2b: Indeedee
+|
+|win|Opponent

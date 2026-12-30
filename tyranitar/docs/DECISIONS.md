@@ -1,0 +1,442 @@
+# Tyranitar: decisions
+
+Added to at the end; an overturned decision gets a new entry that names it. "Recorded 2026-12-27" means the date it was made is not recorded.
+Evidence for the versions is in [PLAYER.md](PLAYER.md).
+
+## Recorded 2026-12-27: a second engine, Tyranitar (owner)
+- What: build it from scratch; its strength to come from team-building spreads tuned to the ever-changing meta; stronger than Dragonite. The owner named it.
+- Why: the owner's brief; reason not given beyond it.
+
+## Recorded 2026-12-27: keep improving; a near-even version may go on the ladder (owner)
+- What: keep improving. A version close to even within the error may go on the ladder anyway (said for v1.5).
+- Why: reason not given.
+
+## 2026-12-25: judge positions with a larger network, taught largely by Salamence's (v1.9, session)
+- Why and evidence: Salamence's judged winners much better; v1.9 beat the build before it 899-701. Overturned by the next entry.
+
+## 2026-12-26: teach the judge by results, not by another engine's opinion (v1.10, session; replaces the entry above)
+- Evidence: smaller error against played-out win chances; 849-751 against v1.9 at 2 s a move.
+- Rejected: several changes that won at 0.5 s a move and not at 2 s. Lesson: test at the time it will play with.
+
+## 2026-12-27: always the likeliest action; predictions inside a turn only on the ladder; a larger judge (v1.11, session)
+- Why: better judges alone came out even. Playing the favourite was the gain (+4.6 ± 2.5 points a game). Predictions in a turn's search hurt a
+  little against engines and are worth about +1.0 points a turn on the ladder, so `TYR_TURN` is a ladder setting (0.95 there, unset otherwise).
+- Evidence: 888-712 against v1.10; no better on real ladder turns.
+- Rejected: drawing from the mix in a turn; real dice in the first turn's game; a Protect bonus; a wider first game.
+
+## Recorded 2026-12-27: run v1.12, v1.13 and v1.14 as a chain without asking in between (owner)
+- What: each is sent to the Integrator session when it passes, put on both ladders when the Integrator merges it, then the next is started.
+  Nothing after v1.14 is authorised.
+- Why: reason not given.
+
+## 2026-12-27: pass rule for these versions (session, told to the owner)
+Against the previous version:
+1. Beats it at 2 s a move over open and hidden games together and isn't behind in either: up to 3,200 fresh games, half open and half hidden,
+   scored only at 1,600 (needs z >= 2.80, about 53.5%) and at 3,200 (z >= 1.977, about 51.75%).
+   For v1.12 a second way to pass this point, announced before any results: win chance on real ladder turns up by more than the error margin with
+   no judge clearly against it, **and** not behind v1.11 in games with the exact ladder setup.
+2. No worse than the previous version against Salamence v1.0 and Dragonite v1.7 on the same games.
+3. Unit tests and ladder safety checks: no errors, illegal moves, fallbacks or slow moves over 420 games.
+
+If it fails it is not sent, and the owner is told why. Why this rule: reason not given.
+
+## 2026-12-27: refit both predictors with every version and weigh the newest games more (session)
+- Why: the ladder changes; the picks predictor fitted on 7,439 older games had gone stale (surprise 4.09; refitted 3.12; even guessing 4.41).
+
+## 2026-12-27: don't tell the turn predictor who the opponent is or its exact team (session)
+- Why: surprise 1.880 against 1.895, not worth it, although 90% of ladder games are against ten opponents.
+- Not tried: averaging several predictors.
+
+## 2026-12-27: a best-of-three predictor only if clearly better on the newest best-of-three games (session)
+- Why: that ladder has open team sheets and the predictors never learned from it. Rule set before fitting.
+
+## 2026-12-27: add `press`, a 0.05 bonus for winning sooner, to the v1.12 candidate (session)
+- Why: v1.11 dawdles in won games. Against a random player: mean turns 5.13 to 4.58, games over ten turns 14 to 3 of 600, lost 4 to 1.
+- State: in the candidate only (not pushed); it stands or falls with v1.12.
+
+## Recorded 2026-12-27: leave the live opponent memory files alone for now (who decided: not recorded)
+- Why: whether to correct them after an old memory bug is a question waiting for the owner, via the Integrator.
+
+## 2026-12-27: a pair of predictors for each ladder, chosen by `TYR_LADDER=open` (v1.12 candidate, session)
+- Why: each ladder does best with its own. A joint picks predictor scored 3.28 against 3.12 on the normal ladder (surprise, lower is better).
+- The best-of-three pair is fitted on both ladders' games with best of three weighted more. On the newest 1,749 games: turns 2.134 to 1.924, picks
+  3.776 to 2.724; on 5,396 turns +1.01 ± 0.34, +0.67 ± 0.30, +1.23 ± 0.43 points a turn over v1.11's settings (three judges). This meets the
+  entry "a best-of-three predictor only if clearly better".
+- Rejected: one joint pair for both ladders.
+
+## 2026-12-27: v1.12 counts on the ladder's predictors from the start: `TYR_TRUST=0.9/0.02/0.05/0.95` (session)
+- Replaces v1.11's starting trusts for this candidate (normal 0.65/0.05/0.2, best of three 0.3/0.05/0.5); `TYR_TURN=0.95` stays.
+- Why: on 12,493 unseen turns 0.9 was even or slightly better than 0.65 (+0.12 ± 0.13, +0.13 ± 0.13, +0.01 ± 0.19 points a turn), meeting the
+  rule set before the run.
+
+## 2026-12-27: ship networks refitted on everything, the test games included (session)
+- Why: predictors go stale within days. Consequence: scores on those games no longer count for the shipped files.
+
+## 2026-12-27: the v1.12 candidate is frozen and its pass checks started (session)
+- Same pass rule as above. Its first half by the second route (gain on real ladder turns, no judge against) is met on both ladders; games against
+  v1.11 with the ladder setup, against Salamence and Dragonite, safety checks and unit tests are still to come.
+
+## 2026-12-27: v1.12.0 passes and is sent, with the lean against Salamence disclosed (session)
+- Why: every part of the rule set beforehand is met. Salamence is -3.6 ± 4.1 over 960 games, inside the margin fixed beforehand; Dragonite
+  +0.6 ± 4.0; against v1.11 422-378 of 800 (not behind); no errors in the safety games; tests pass.
+- Not claimed: stronger against engines, or proven ahead in games. The gain is on replayed real ladder turns.
+- Handed over as `fb5280ef8` with `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95` on both ladders and `TYR_LADDER=open` on best of three only.
+
+## 2026-12-27: v1.13 starts by checking the Salamence loss (session)
+- What: once v1.12 is on both ladders, first find out on fresh games (v1.12 against v1.11) whether the loss is real, and whether `press` or the
+  new `ladder.net` causes it. Then refit the four ladder networks, habits of individual opponents in memory, and so on.
+- Why: both halves of the Salamence games lean the same way, only just inside the margin.
+
+## 2026-12-27: recheck the Salamence loss at once, then test its cause (session; moves the step before it earlier)
+- What: the check planned as v1.13's first item was run before v1.12 reached the ladders. New games (960 each): -2.1 ± 3.8 (open -5.2 ± 5.7,
+  hidden +1.0 ± 4.8); with the first 960, -2.9 ± 2.8. Read as: a small loss likely, in open sheets; not proven by the new games alone.
+- Cause test: v1.12 without `press`, and v1.12 with v1.11's `ladder.picks`, open sheets. Why the picks and not `ladder.net`: with `TYR_TURN` unset
+  only preview predictions act. This corrects the previous entry, which named `ladder.net`.
+- Why run it now: reason not given.
+
+## 2026-12-27: engine matches play v1.12 with the same settings as v1.11 (session, asked of Versus)
+- What: `TYR_TRUST=0.65/0.05/0.2/0.95`, `TYR_TURN` and `TYR_LADDER` unset; not the ladder's new trust.
+- Why: with `TYR_TURN` unset the trust acts only at preview, and the comparison should be like for like.
+
+## 2026-12-27: open sheets against engines is a theme for v1.13 (session)
+- Why: the likely Salamence loss is in open sheets, and Versus found v1.10 behind Metagross v0.2 with open sheets (45.7% ± 2.1) but ahead hidden
+  (57.0% ± 2.2).
+
+## 2026-12-27: v1.13 starts, with this plan (owner authorised the version; plan by the session)
+- Authorisation: send it to the Integrator when it passes, both ladders when merged, then v1.14; nothing after that (as in the chain entry above).
+- Plan: (1) finish the cause test and repair the open-sheet Salamence loss if a cause shows; (2) refit all four ladder networks on the newest
+  games; (3) individual opponents' habits in memory; (4) the likeliest pick at preview on best of three; (5) open sheets against engines.
+- Why: ladder networks go stale in days; Metagross beat v1.10 with open sheets. Reason not given for (3) and (4).
+- Pass rules: as before, unless others are announced before the first result.
+
+## 2026-12-27: make the load-sensitive test robust without weakening it (session)
+- Why: `a_long_game` (300 ms of clock time) failed twice for the Integrator at lowest priority on a crowded machine and passed at normal priority.
+
+## 2026-12-27: don't chase v1.12's Salamence loss further with small tests (session)
+- Evidence: open sheets, the same 960 games: v1.11 47.3%, v1.12 42.7% (-4.6 ± 4.0); without `press` +1.9 ± 3.9 over v1.12, with v1.11's
+  `ladder.picks` +2.9 ± 4.1. No single culprit shown.
+- What: Versus's 2,000-game v1.12 matches will measure the size. This closes item 1 of the v1.13 plan without a repair.
+- Rejected: more small cause tests.
+
+## 2026-12-27: screen the likeliest pick and no predictions at team preview (session)
+- Why: in the best-of-three preview replay the likeliest pick was worth +1.13 ± 0.47 points a game when nothing is predicted (875 games), only
+  about +0.2 when predicted.
+- Rule, set beforehand: a screen only; a winner must be confirmed on fresh games. Known risk: a fixed pick can be exploited by an opponent that
+  remembers ours.
+
+## 2026-12-27: give `a_long_game` 3 s instead of 300 ms (session)
+- Carries out the entry on the load-sensitive test; the checks are unchanged. In the v1.13 working copy only, not pushed.
+
+## 2026-12-27: likeliest pick and no predictions at preview, only for open sheets against engines, if confirmed (session)
+- Screen (v1.12 against Salamence, 480 paired games a cell): likeliest pick open +5.0 ± 5.7, hidden -3.1 ± 5.6; no predictions open +5.6 ± 5.5,
+  hidden -1.7 ± 5.7; both open +8.1 ± 5.6, hidden -3.8 ± 5.7.
+- What: both together go into v1.13 for open-sheet matches against engines, and only if they gain more than the 95% error on 960 fresh games. Rule
+  fixed before the results. Hidden sheets stay as they are.
+- Why the caution: best of six comparisons, and the baseline was unusually low in that set.
+
+## 2026-12-27: drop the likeliest pick with no predictions at preview (session; closes the previous entry)
+- Evidence: 960 fresh open-sheet games each against Salamence v1.0: v1.12 50.5%, the change 49.9%, -0.6 ± 3.9. The screen had shown +8.1 ± 5.6.
+- What: preview stays as in v1.12.
+
+## 2026-12-27: stop hunting small gains against Salamence v1.0; measure where there is room on the ladder (session)
+- Why: 480-game sets swing a lot (v1.12 open 41.2% on one set, 50.5% on another), so small screens mislead. This also makes v1.12's supposed
+  open-sheet loss less certain; Versus's matches decide it.
+- What: for v1.13, measure with `replies` on real ladder turns where there is room left (thinking time, foreseeing), then refit the four ladder
+  networks on the newest games.
+
+## 2026-12-27: v1.13 drops individual opponents' habits and longer thinking; effort to the judge, then teams and spreads (session)
+- Replaces items (3) and part of the measuring step in the v1.13 plan above.
+- Evidence, 3,080 unseen ladder turns, points of win chance a turn: 200 to 1000 ms a choice -0.1 to +0.2 (nothing outside the error); memory of
+  earlier games 0.0; knowing the exact action +7.0 to +8.5, not reachable, as the busiest accounts repeat a first-turn action only 15-38% of the time.
+- Predictors get only their standing refit: on 1,642 newer games they hold well (moves 1.920, picks 2.934).
+
+## 2026-12-27: delete the self-play positions `S/op/tr*.pos` (session)
+- Why: disk space. They were listed as costly to make again; `S/v11/g` and `S/v11/vs` are kept.
+
+## 2026-12-27: a judge of `jE`'s kind goes into v1.13, `jD`'s doesn't (session)
+- Rule, set before looking: only the two neutral judges count (the first engine's, played out); in if their average is above zero and neither is
+  clearly negative.
+- Evidence (9,228 unseen turns, over v1.12's settings): `jE` +0.11 ± 0.15 and +0.16 ± 0.23 points a turn; `jD` -0.08 and -0.07.
+- Not proven: it only makes a candidate. Final recipe (`jS`): `--teach judge.net --init judge.net --share 0.5 --lr 0.0002 --epochs 3` on the ladder,
+  newest (twice), best-of-three and `n5` (three times) positions.
+
+## 2026-12-27: the v1.13 candidate is frozen; its pass rule is v1.12's, announced to the user before results (session)
+- Candidate: new `judge.net`, four refitted ladder networks, `a_long_game` at 3 s. No search code changed; same ladder settings as v1.12.
+- Rule: (1) beats v1.12 at 2 s a move (1,600 games at z >= 2.80, 3,200 at z >= 1.977, not behind in open or hidden), or gains on ladder turns after
+  19:21 UTC Dec 27 by more than the error with no judge clearly against and isn't behind in 800 ladder-setup games; (2) no worse against Salamence
+  and Dragonite on the same games; (3) tests and ladder safety.
+
+## 2026-12-27: v1.13's ladder-turn route is closed for `cand13`; it can pass only by winning the direct match (session)
+- Result: against v1.12 in 800 ladder-setup games 385-415, 48.1% ± 3.5 (open 51.2 ± 4.9, hidden 45.0 ± 4.9), 0 errors. Within the error.
+- Why closed: the rule announced beforehand said "without falling behind v1.12 in the ladder setup" and gave no error margin. It fell behind.
+- Rejected: adding a margin after the result.
+- What is left: beat v1.12 in the 2 s match `m13` (1,600 games at z >= 2.80, else 3,200 at z >= 1.977; not behind in open or hidden), plus
+  conditions 2 and 3 of the rule above. The replay on newer ladder turns is only information.
+- If it fails: not sent, the owner is told why, and work goes on with a new candidate.
+
+## 2026-12-28: `cand13` failed and is not sent; the extension to 3,200 games is not run (session)
+- Result against v1.12: 798-802 of 1,600 at 2 s a move (49.9% ± 2.4, z -0.10, open 50.0, hidden 49.8). Condition 2 was met (Salamence -1.1 ± 3.9,
+  Dragonite -1.5 ± 3.9), condition 1 was not.
+- Why stopped at 1,600: passing would have needed about 53.6% in the next 1,600. Stopping early can only make passing harder, not easier.
+- What: the queue and safety games are stopped; v1.12 stays in play; the number v1.13 goes to the next candidate that passes.
+- Lesson: the refitted judge and predictors showed small gains on replayed ladder turns and none in games.
+
+## 2026-12-28: next, hidden sheets against Salamence v1.4, not another judge refit (session)
+- Why: it is the clearest weakness (v1.12: 44.8% ± 2.2 hidden, 48.4% ± 2.2 open); the judge refit gained nothing in games.
+- First step: a test of how much knowing the sheets would gain.
+
+## 2026-12-28: screen a repair of the guessed sets, and the ceiling of knowing the sheets (session)
+- Why: the first step on hidden sheets against Salamence. Arms against Salamence v1.5, which never sees our sheet: v1.12; v1.12 with Salamence's
+  repair of the guessed sets (`mend`); v1.12 seeing their sheet (a ceiling, not a candidate). 960 games each, the same games.
+- Rule, fixed beforehand: a screen, not a pass check. `mend` goes to a fresh confirmation (new seeds) only if ahead of v1.12, and into a candidate
+  only if that holds. If seeing the sheet is not clearly ahead, work on set guesses is dropped.
+
+## 2026-12-28: drop the set repair and work on hidden-set guesses (session, by the rule fixed beforehand)
+- Evidence, 960 games an arm against Salamence v1.5: v1.12 45.7%; with the repair 44.9% (-0.8 ± 4.0); seeing their sheet 48.6% (+2.9 ± 4.0).
+- Why: the repair is not ahead, and even seeing the sheet is not clearly ahead.
+
+## 2026-12-28: next, teams and stat-point spreads for the current ladder field (session)
+- Why: it is the owner's original brief.
+- First step: find which of our teams do worst against what the ladder brings now. The test and its pass rule are fixed and told to the owner
+  before any result.
+
+## 2026-12-28: how a new team is chosen and passed, fixed before any Showdown result (session)
+- Field: teams our bots met. Tune and choose on those up to Dec 27 06:00 UTC, test only on those after it.
+- Screen: Team S and five candidates (`N1`-`N5`), v1.12 at 0.5 s, 480 games each on the same games against Dragonite v1.7 with the test teams,
+  hidden. Only the best goes on, and only if ahead of Team S.
+- Pass: the same 1,600 new games (new seeds) as Team S, ahead by more than the 95% error, no errors.
+- The engine's play stays v1.12's, so v1.13 would then be a team update; the owner is to be told.
+- Caution: Milotic in Team S gained in the same kind of test and showed nothing on the ladder; the ladder has the last word.
+
+## 2026-12-28: `N2` goes to confirmation; the other four candidates are dropped (session, by the rule set beforehand)
+- Screen, 480 games each on the same games, Team S 59.6%: `N1` +1.2 ± 6.2, `N2` +8.5 ± 5.8, `N3` +1.0 ± 5.9, `N4` +4.2 ± 6.1, `N5` -7.9 ± 6.3.
+  `N2`'s lead is inflated by being picked as best of five.
+- `N2`: Heatran (Shuca Berry), Floette-Eternal (Floettite), Sneasler (Grassy Seed), Rillaboom (Assault Vest), Basculegion (Focus Sash), Salamence
+  (Salamencite); sets in [STATE.md](STATE.md).
+- Confirmation: `N2` and Team S, the same 1,600 new games each (seeds 9101-9140); passes if ahead by more than the 95% error, with no errors. If it
+  passes, v1.13 is this team with v1.12's play; if not, the owner is told and it is not sent.
+
+## 2026-12-28: a passing `N2` is v1.12 with a new team, not v1.13 (suggested by the Integrator, agreed by the session, 09:35 UTC)
+- Replaces the "v1.13 is this team" and "v1.13 would then be a team update" parts of the two entries above about `N2` and new teams.
+- Why: the engine is unchanged, and the site compares versions and teams separately. No version bump; v1.13, and the owner's approval for it on both
+  ladders, stays reserved for the next engine version that passes.
+- If `N2` passes: add it to `teams/ours.txt` and the docs, tests and a short safety run, push, send the Integrator commit, team file, spreads and
+  result. The Integrator chooses teams for normal-ladder rounds (it says the owner left that to it). Best of three with a new team needs the owner's
+  yes first. If it fails: send the Integrator the result; no ladder.
+- On the ladder, compare its round with v1.12's Team S round (158-92), as only the team differs.
+
+## 2026-12-28: v1.13 starts by finding why test gains don't show on the ladder (session)
+- Why: over 500 ladder games v1.12 isn't shown ahead of v1.9 to v1.11 (with Team S, minus v1.9 = -76 ± 96; with Team A-Volcarona, minus v1.11 =
+  -17 ± 75), and it is clearly behind Salamence v1.4 with Team S Snow (-156 ± 88), though self-play and simulation showed gains.
+- What: do this before training anything else.
+
+## 2026-12-28: measure the next engine work against Salamence v1.5 (session)
+- Why: in Versus's matches v1.12 scored 43.8% ± 2.3 open and 42.5% ± 2.2 hidden against it; it is the strongest engine we have been matched with.
+  Against Dragonite v1.13: 49.6% ± 2.3 open, 47.7% ± 2.0 hidden.
+- Replaces Salamence v1.0 as the Salamence to measure against in new work. Rules already fixed for running tests are not changed.
+
+## 2026-12-28: `N2` failed its confirmation and is not sent (session, by the rule set beforehand)
+- Evidence: the same 1,600 new games each, Team S 62.6%, `N2` 63.4%, +0.9 ± 3.3, 0 errors.
+- What: not in `teams/ours.txt`, no ladder; the Integrator was told.
+- Lesson: the screen's +8.5 ± 5.8 was mostly picking the best of five; quick-game gains didn't carry over to Showdown.
+
+## 2026-12-28: v1.13 is engine work, starting with a diagnostic on the judge (session)
+- Why the engine and not teams: with the same team on both sides Salamence v1.5 beats v1.12 95-55 with hidden sheets; the team change showed nothing.
+- What: put Salamence's published network in as the judge inside our search and play v1.12 and Salamence v1.5. Clearly stronger: our judge is the
+  limit, and we train our own on much more self-play. Not: the limit is search or predictions. The swapped engine is not a release candidate.
+- This puts the diagnostic ahead of the earlier "first find out why test gains don't show on the ladder", which stays open.
+- To do before the run: record the reading rule and command.
+
+## 2026-12-28: compare the judges directly instead of swapping Salamence's into our search (session; replaces the plan above)
+- Evidence, log loss on real ladder positions, difference from ours (0.4192 best of one, 0.4594 best of three): Salamence `v15-battle` +0.0010 ± 0.0056
+  and -0.0104 ± 0.0078; `v15-preview` -0.0066 ± 0.0061 and -0.0140 ± 0.0076; averages with ours -0.0043 to -0.0137.
+- What: ours is about as good on best of one and a little behind on best of three, so the judge doesn't look like most of the gap. The swap is not run.
+- Why the direct comparison was preferred: reason not given.
+
+## 2026-12-28: split the gap to Salamence v1.5 into preview, moves and speed (session)
+- What: 800 games an arm in Salamence's arena, open sheets: same random fours at equal time; the same with Salamence at a quarter of the time; own
+  previews. No pass mark.
+- Reading, set beforehand: moves near 50% but whole clearly below means preview; moves clearly below means moves; fast much better than moves means
+  search speed matters.
+
+## 2026-12-28: our moves are not the gap at 0.5 s; test Salamence's real preview and longer thinking (session)
+- Evidence, 800 games each, open sheets: same random fours 49.2% ± 2.9; Salamence at a quarter of the time 52.5% ± 3.1; own previews (its battle
+  network) 47.9% ± 3.0. Versus had 43.8% with open sheets.
+- What: (1) own previews with Salamence's wide preview network and 8 s; (2) same random fours at 2 s a move. No pass mark.
+- Reading, set beforehand: the first clearly below 47.9% means work on our preview; the second clearly below 49.2% means work on our search at 2 s;
+  neither means memory or the harness, to be checked next.
+
+## 2026-12-28: Salamence's wide preview network isn't shown to be the cause (session, by the reading set beforehand)
+- Evidence: 800 games with own previews, its wide preview network and 8 s: v1.12 46.8% ± 3.0, not clearly below 47.9% ± 3.0 with its battle network.
+- What next: the 2 s arm. If it isn't clearly below 49.2% either, check memory of earlier games in a match and the harness setup.
+
+## 2026-12-28: thinking time and memory aren't the cause; test Versus's teams in the arena (session)
+- Evidence: 2 s a move 46.7% ± 3.5 over 600 games, not clearly below 49.2%; the four equal-time arms pooled after the fact 47.7% ± 1.6 (3,000 games)
+  against Versus's 43.8% ± 2.3; Versus's first games of a set already 298-377 (44.1%).
+- What: 1,600 arena games on Versus's 15 teams. No pass mark. Reading, set beforehand: near 44% the gap comes with the teams (find what we play
+  badly); near 48% something is lost between the harness and our engine (look for a fault).
+
+## 2026-12-28: another retrained judge is not the first choice for v1.13 (session)
+- Why: earlier better judges (three v1.11 candidates, `cand13`) came out even in matches.
+
+## 2026-12-28: the gap to Salamence is looked for on the harness side, not in the teams (session, by the reading set beforehand)
+- Evidence: in the simulator on Versus's 15 teams v1.12 scores 48.9% ± 2.3 over 1,600 games, against 43.8% ± 2.3 in Versus's open match (which was at
+  2 s with memory and other trust settings, a caveat).
+- What: test through the harness with 8, 3 and 1 guesses of the hidden sets, and with the true stat points (800 games an arm).
+- Reading, set beforehand: true stats near 48% or more with 8 guesses near 44% means the loss is from guessing; true stats also near 44% means a fault
+  in how positions reach the engine. A lead for 1 or 3 guesses is a pick from a screen, to be confirmed at 2 s, open and hidden, by the v1.13 pass rule.
+
+## 2026-12-28: stop the guesses test early and test the back pair (session)
+- Stopped at 520 of 800 games an arm, after looking, so it is a diagnosis and not a pass check: `open_w8` 44.4 ± 4.3, `open_w1` 43.8, `open_w3` 44.0,
+  `truth_w1` 44.6. Neither the number of guesses nor unknown stat points explains the gap at 0.5 s.
+- Flaw found: `truth_w1` showed only stat points, while the simulator's engines also know the other's two back Pokémon.
+- What: the same games with stat points and back pair shown; the rest of parts 14-20; the simulator with Salamence's full match settings.
+- Reading, fixed beforehand: full near 48-49% means the back pair; full near 44% and simulator near 44% means Salamence's people and habit settings;
+  full near 44% and simulator near 49% means a fault between the harness and our engine.
+
+## 2026-12-28: correction on Versus's match settings (session)
+- `TYR_TRUST=0.3/0.05/0.5/0.95` is what Versus's open match (`tyranitar23`) used; `0.65/0.05/0.2/0.95` is its hidden one. Corrects the entries and notes
+  that gave 0.65 as Versus's setting for both.
+
+## 2026-12-28: team preview is not the main cause; compare choices position by position (session)
+- Evidence: showing both engines everything (stat points and back pair) gave 46.0% ± 3.5 over 800 games, between the two readings, so not decisive.
+  Over Versus's 4,275 games the positions right after the leads give us 46.6% to 49.1% by Salamence's networks against 43.8 / 42.5 won, so about 4 to
+  5 points are lost in the turns after preview.
+- What: a scratch tool (`leaks`) plays out each choice of both engines, and of other settings of ours, in the same positions. It leans toward
+  Salamence, whose policy does the playing out.
+- Rule, set beforehand: a setting is of interest only if ahead on the even games and on the odd ones; then matches at 2 s by the v1.13 pass rule.
+
+## 2026-12-28: hidden information and Salamence's settings don't explain the deficit (session)
+- Against Salamence v1.5, 0.5 s, open sheets. Harness: normal 44.2% ± 3.4, their stat points told 46.4 ± 3.5, stat points and back pair 46.0 ± 3.5
+  (800 games each). Simulator with Salamence's full match settings: 47.9 ± 2.3 over 1,600 games against 48.9 ± 2.3 without.
+- Hidden information is at most a couple of points, unproven. The simulator-harness gap is within the error: no harness fault shown, none ruled out.
+- Next: use the turn-by-turn comparison (`leaks1`, reading rule above) to choose the v1.13 candidate.
+
+## 2026-12-29: every new version replaces the previous one on both ladders (owner)
+- The owner, about 00:00 UTC, word for word: "you should always be replacing the previous version on ladder every time a new version comes out".
+- Read as (session): each new Tyranitar version that passes and is merged by the Integrator replaces the previous one on both ladders right away,
+  without waiting for a 250-game round to finish and without a separate yes; versions after v1.14 too. The pass rule is unchanged. Building versions
+  after v1.14 has not been separately asked for. Where earlier entries ask for another yes before a new version goes on a ladder, this replaces them.
+- The Integrator has been told, and asked to check with the owner before applying it to other engines.
+
+## 2026-12-29: how leaks1 picks the v1.13 candidate; time it on the ladder machine (session)
+- If `trust=1.5` is still ahead on both the even and the odd games when leaks1 finishes, it is built as the v1.13 candidate and played against v1.12
+  at 2 s a move by the pass rule; otherwise early Mega Evolution turns are looked at. (At 1,916 rows: +0.31 ± 0.31, even +0.22, odd +0.41.)
+- Before v1.13 is called ready it is timed on the ladder machine, through the Integrator: per Dragonite's notes that machine has no AMX, so
+  Salamence's networks run slower there.
+
+## 2026-12-29: second v1.13 candidate, cand14: search trust 1.5; pass rule fixed before the match (session)
+- What: v1.12 with one change, the move search's trust 0.5 -> 1.5 (`src/player.rs`, `choose_worlds` only; preview and replacements unchanged).
+- Why: the turn-by-turn comparison: +0.34 ± 0.29 a decision at 2,194 rows (even games +0.25 ± 0.43, odd +0.43 ± 0.40). Best of eight settings
+  tried, so likely flattered. It is built only if ahead on both halves when the comparison finishes.
+- Rule: 1,600 games against v1.12 at 2 s, half open and half hidden sheets, 100 tournament teams. Part 1 passes at z >= 2.80 (else extended to
+  3,200, z >= 1.977) and not behind in either open or hidden; then part 2 (no worse against Salamence and Dragonite on the same games) and part 3
+  (tests, safety).
+
+## 2026-12-29: the Integrator confirms ladder replacement, after its checks (Integrator, 00:07 UTC)
+- Each new version that passes ours and its checks (tests, timing on the ladder machine without AMX, practice games) replaces the previous one on
+  both ladders once merged. It says the owner told the Dragonite and Salamence sessions the same.
+
+## 2026-12-29: leaks1 finished, the gate held, cand14 goes to its match (session)
+- 2,800 rows: trust=1.5 +0.29 ± 0.27 a decision against v1.12 (even games +0.18 ± 0.38, odd +0.40 ± 0.38), ahead on both halves, so built and
+  matched; rule unchanged. No other setting is shown to differ; Salamence v1.5 itself +0.17 ± 0.38.
+- Read: no large general fault in our choices; what there is sits on turns 2-3 (+1.18 ± 0.83, one of many categories, provisional).
+- If cand14 fails, the next lead is turns 2-3.
+
+## 2026-12-29: v1.12's third normal-ladder round, and a check on regular opponents (Integrator's figures; session's checks)
+- Team A (run5 built-02): 155-95, no fault. Integrator's fit (allows for opponents): -114 ± 96 against v1.10 with the same team (152-99), -105 ± 72
+  against v1.12's own Team S round (158-92). Three rounds, none shows v1.12 ahead of v1.9 or v1.10; this one points the other way.
+- The session's quick fit on the same games: -37 against v1.10 (no error). Few different opponents (15 and 17), so such fits lean on few accounts.
+- No sign that regular opponents learn to beat us since v1.11 always plays the likeliest move (won minus expected, by times met).
+- Next round, started by the Integrator: `t-forge-floette-kingambit` with our spreads, 250 games.
+
+## 2026-12-29: cand14 failed; leaks settings are read only at 2 s from now on (session)
+- m14, against v1.12 at 2 s: 763-837, 47.7% ± 2.4, z -1.85; open 46.5 ± 3.5, hidden 48.9 ± 3.5; no errors. Dropped, not sent; not extended to 3,200.
+- Again a gain measured at 0.5 s that did not hold at 2 s, so from now on the leaks tool's settings are only read at 2 s.
+
+## 2026-12-29: swap test of preview and moves, rule fixed before it starts (session)
+- In the simulator, open information, against v1.12 whole, 1,600 games each: (a) Salamence v1.5's team preview with our moves; (b) our preview with
+  Salamence v1.5's moves.
+- Why: Dragonite's session found Salamence's preview alone worth 561-439 there, while our own look at starting positions pointed at the turns.
+- Rule: the half whose swap is clearly above 50% is what v1.13 rebuilds; if both are, the larger one first; if neither, both halves are about level in
+  the simulator and the gap has to be looked for in the harness.
+
+## 2026-12-29: why cand14 was not extended (session)
+- At 763 of 1,600 it would have needed about 893 of the next 1,600 (55.8%) to reach the bar at 3,200, and it was behind on both open and hidden sheets.
+
+## 2026-12-29: the swap test's second arm changed before it ran (session)
+- Arm (b) is Salamence v1.5's moves against ours, both at 2 s, from the same random fours and leads (1,200 games), instead of our preview with their
+  moves. Why: the same question with less noise. The reading rule is unchanged.
+
+## 2026-12-29: v1.13 does not rebuild team preview (session, by the rule fixed beforehand)
+- swap_pv: Salamence v1.5's preview (8 s, wide network) with our moves at 0.5 s against our own preview (7.5 s) with the same moves, everything known,
+  Versus's 15 teams: 49.7% ± 2.4 for the Salamence-preview side over 1,600 games, no errors. Salamence is not clearly ahead at preview.
+- Limits: open information only, moves at 0.5 s; a gap under about 2 points can't be excluded.
+- Next, by the same rule: if the moves swap (swap_mv) shows Salamence clearly above 50%, v1.13 rebuilds the move search/judge; if not, the gap is
+  looked for in the harness and the real match setup.
+
+## 2026-12-29: v1.13 rebuilds how we choose moves (session, by the rule fixed beforehand)
+- swap_mv: Salamence v1.5's moves against ours, both 2 s, same random fours, everything known, 1,200 games: Salamence 53.9% ± 2.5 (2234 against 2053 ms
+  a turn), no errors. At 0.5 s the same comparison was even (ours 49.2 ± 2.9), so the gap shows only with longer thinking.
+- So v1.13 rebuilds the search and/or judge; team preview stays.
+
+## 2026-12-29: swap_oj decides between search and judge; reading fixed beforehand (session)
+- Salamence's search and move-choosing network with our judge, against our whole engine, 2 s, the same games as swap_mv (seed 7402), 1,200 games.
+- Clearly above 50%: their search/menus (policy) are better than ours; v1.13 rebuilds the search around a learned move-choosing network. Not above 50%
+  and clearly below swap_mv on the same games: their judge is what gains; v1.13 rebuilds the judge. In between: undecided, more games before choosing.
+
+## 2026-12-29: v1.13 rebuilds the search, not the judge (session, by the rule fixed beforehand)
+- swap_oj: Salamence's search and move-choosing network with our judge against our whole engine, 2 s, 1,200 games: 55.1% ± 2.5; full Salamence on the
+  same games minus this is -1.2 ± 3.5. So our judge is fine; v1.13 rebuilds what is looked at and how.
+- Mean depth is about the same at 2 s (1.9 against 1.8), so depth isn't the difference; line-picking, move choice and the simulator are left.
+
+## 2026-12-29: how swap3 is read, fixed beforehand (session)
+- (a) swap_om: their search with our judge and our move-choosing. Clearly below swap_oj on the same games and about even with us: their learned
+  move-choosing is what gains, v1.13 trains our own small move-choosing network. Still clearly above 50%: structure or simulator.
+- (b) stray1: our search picking lines their way against v1.12's. Clearly above 50%: line-picking gains and becomes the v1.13 candidate, to be
+  confirmed by the normal pass rule on fresh games.
+
+## 2026-12-29: the gap is which moves are considered (session, by the rule fixed beforehand)
+- swap_om: Salamence's search with our judge and our move-choosing (3.4 s against 2 s, to equalise looks), 800 games: 49.6% ± 3.1 against our whole
+  engine; swap_oj on the same games had 55.9%, difference 6.2 ± 4.3. Their simulator and the rest of their search give nothing measurable.
+- stray1 (our search with their line-picking) was stopped at 29 of 800 games to free the machine, since swap_om already says the structure isn't the
+  gap. No result; nothing tried and failed.
+
+## 2026-12-29: v1.13 = our own move-choosing network (session)
+- A network of our own picks the actions the search considers (`see` below the root, `first` at it; 0 = v1.12's way), warm-started from the value
+  network. First teacher: Salamence v1.5's published policy (1.09 million positions with 5-25% random moves); later our own searches can teach it.
+- Order: train p1, check speed, screen see=6 and see=6 + first=24 against v1.12 at 2 s (same random fours, 800 games each), then the normal pass rule
+  on fresh games.
+
+## 2026-12-29: how the screens of the network p1 are read, fixed beforehand (session)
+- pol_b (see=6, first=24) and pol_a (see=6) against v1.12's search, 2 s, same random fours, everything known, 800 games each, seed 7411.
+- The better one goes on if clearly above 50%, then the normal pass rule on fresh games in Showdown. If neither is above 50%, first improve the network
+  (bigger, or taught by searches), not the settings.
+
+## 2026-12-29: first screen of the move network in; the pass rule's seeds (session)
+- pol_b (see=6, first=24) against v1.12's search: 53.5% ± 3.1 over 800 games. A screen, not the pass rule: no strength claim.
+- The better of pol_b and pol_a (compared on the same games) goes on to the full pass rule on fresh Showdown games, seeds from 135000.
+
+## 2026-12-29: the move network is in the repository, switched off (session)
+- `c9c32516a`: the code, `data/moves.net` (= p1), the trainer and `tools/salamence.patch`. v1.12's way is unchanged unless `see` / `first` are set; the
+  network is loaded only through `TYR_POLICY` for now. Reason not given.
+- The release candidate (network embedded, see=6, first=24; first may change after pol_a) is built apart and is not yet tested.
+
+## 2026-12-29: cand15 frozen, by the screen rule fixed beforehand (session)
+- Screens against v1.12, 800 games on the same games: pol_b (see=6, first=24) 53.5% ± 3.1, pol_a (see=6) 51.1% ± 3.2, difference 2.4 ± 4.3. pol_b
+  goes on: `S/cand15`, `moves.net` embedded, see=6, first=24, plain release build.
+- Pass rule: 1,600 fresh Showdown games against v1.12 at 2 s (seeds 135000 / 136000); z >= 2.80 passes, else 3,200 with z >= 1.977; not behind in open
+  or hidden. Then no worse than v1.12 against Salamence and Dragonite on the same games, the safety run, and no-AMX timing through the Integrator.
+
+## 2026-12-29: cand15 met part 1 of the pass rule; next checks (session, by the rule fixed beforehand)
+- 23:52 UTC: 865-735 (54.1% ± 2.4, z 3.25, rule 2.80) against v1.12 over 1,600 fresh games at 2 s; open 53.1 ± 3.5, hidden 55.0 ± 3.4. One logged
+  choice error, a Protect refused under an opponent's Imprison: harmless, earlier versions had it.
+- Next: no worse within the error against Salamence v1.0 and Dragonite v1.7 on the same games as v1.12; then the v1.13.0 release build on the branch,
+  unit tests, safety run, no-AMX timing through the Integrator, and hand over.
+
+## 2026-12-30: cand15 met part 2 of the pass rule; v1.13.0 code is on the branch, not released (session)
+- Same games as v1.12, no errors: Salamence v1.0 open 480, 44.2 -> 55.4% (+11.2 ± 5.8); hidden 480, 47.1 -> 55.8% (+8.8 ± 5.6); both +10.0 ± 4.0.
+  Dragonite v1.7 hidden 1,000, 61.4 -> 63.7% (+2.3 ± 3.8).
+- The branch carries v1.13.0 (`moves.net` embedded, see=6, first=24; `c0820cbce`), `origin/main` merged in (`24b036164`); the docs say not released.
+- Still to do before hand-over: unit tests and the 420-game safety run on the final build `S/te41`; then PLAYER.md and README, hand over to the
+  Integrator with a request for no-AMX timing, tell Versus; then v1.14.

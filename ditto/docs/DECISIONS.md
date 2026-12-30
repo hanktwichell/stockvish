@@ -1,0 +1,96 @@
+# Ditto: decisions
+
+Added to at the end; an entry that is overturned gets a new one that names it. "Owner" or "session" says who decided. Evidence is in [LOG.md](LOG.md) (doubles) and [../singles/PLAN.md](../singles/PLAN.md) (singles).
+
+## Owner
+- **Dec 24, 2026, owner.** A player of its own for random doubles, apart from the Reg M-D engines. (README)
+- **Dec 25, owner.** Two engines under Ditto, singles (`gen9randombattle`) and doubles (`gen9championsrandomdoublesbattle`), developed side by side.
+- **Dec 25, owner.** Goal: 2700 on the random battles ladder (nobody there has it: singles first place 2478 on Dec 27).
+- **Date not recorded, owner.** A helper session for doubles tests.
+- **Date not recorded, owner.** Singles ladder games go on without limit.
+- **Dec 27, owner.** New versions that passed their tests replace the one playing without asking each time, with the present account and settings.
+  Still needing the owner's yes: more cores, longer moves, other accounts, shared memory, anything that costs money.
+- **Dec 27, owner.** The name "Ditto singles v1.0".
+
+## How matches are read and versions numbered
+- **Session.** The rule for reading a match is written down before its games, and no games are added after. Reason: so the result cannot steer the rule.
+- **Session (under the repository's version rule).** A number is given only after passing: +0.1 for an improvement, the next whole number for a new design.
+- **Dec 26-27, session.** Networks and versions are judged by games, not held-out loss; networks are compared on a large set of positions none learned from (`judge.py`),
+  because a first held-out set of some 500 games doubled the gain.
+
+## Doubles
+- **Dec 25, session.** v1.1's network learns from people's games, then self-play, value target `--td 0.8`. Evidence: 56.9% against 0.25 over 2,000 games; v1.1 119-81 against v1.0.
+- **Dec 25, session.** Dropped: larger network (50.3% at 1 s); other menu sizes, exploration and samples (nothing showed).
+- **Dec 26, session.** Habits of people in the search are not shipped (first 1.2 dropped): +0.83 ±1.47 against the human-like player, 83-117 against v1.1.
+- **Dec 26, session.** No second core: 49.8% [44.9, 54.6] in 400 games.
+- **Dec 26, session.** Eight guesses stay: 4 and 16 passed neither way (49.2%, 52.2%).
+- **Dec 27, session.** 1.2 is v1.1 plus the two mends only. Why: the first candidate also carried new damage estimates the network was never trained on (other answers than v1.1 in 70 of 157 positions; 188-212).
+  Identity of answers under fixed seed and steps replaced the score in the rule. Rejected: shipping that candidate, though its rule allowed it. Evidence: same output in 157 of 157 and 253 of 253 positions; 200 games without a fault.
+
+## Singles
+- **Dec 26, session.** `pikapro` 0.3.0 is the simulator, copied to `vendor/`: all 1,169 battles with equal teams matched Showdown to the last line.
+- **Dec 26, session.** Dropped, no gain shown: people's habits expected in the search; `own`, more guesses, `read` and `veil` for hidden sets; teaching the small network from the larger one; the larger and the wide (1,024) networks.
+- **Dec 27, session.** r3 is kept: `k2` did not pass its deciding match (51.2% ±2.3).
+- **Dec 27, session.** The network is given damage and speed facts, because better trained networks of the old kind brought no better play.
+- **Dec 27, session.** Singles 1.1 is the network with damage and speed facts (f2). Why: better trained networks of the old kind brought nothing, the facts did. Evidence: 53.1% +-2.6 over 1,088 games
+  against 1.0 as it plays, then a clean run on a local server. The key fault mended with it cost nothing that shows (50.0% +-2.9, 1,038 games), so the gain is the network's.
+- **Dec 27, session.** Singles round 5: self-play of 1.1's network, then a network trained on from f2; 1.2 only if it beats 1.1 at equal time over about 1,000 games with the whole 95% interval above 50%.
+- **Dec 27, session.** A fresh singles engine reads its 40,000 dealt teams from a file kept beside the program, and sends `default`, not a random move, if no answer comes twice over. It goes with 1.1 without a new match,
+  as what it plays is unchanged. Why: after dropped connections on a busy machine, fresh engines of 1.0 gave no answer in time (4 moves in 2 games, one lost). Evidence: 0.14 s instead of 2.8 s; 378 moves under load, none refused or left to chance.
+- **Dec 27, session.** Doubles round 5's network is not taken on and 1.2 stays: 52.9% ±3.2 over 800 games ([49.7, 56.0]), where the rule set before asked for the whole interval above 50%. No Showdown match, no added games.
+- **Dec 27, session (plan; not started, waits for the owner's yes).** Doubles round 6: round 5's network plays itself with the corrected damage estimates of aea586db0 and is trained on those games, as the estimates come back only with a
+  network trained on them. They are part of the program, so the arena cannot hold both sides: judged in Showdown against 1.2 over 1,000 games, whole 95% interval above 50% and no fault.
+- **Dec 27, owner.** Doubles development is on hold for a week, until Jan 3, 2027: round 6 is not started. Doubles 1.2 stays on the ladder and singles goes on.
+- **Dec 27, session.** Singles 1.1 stays: round 5's network `f3b` scored 51.3% ±2.8 against it over 1,064 games ([48.5, 54.1]), where the rule asked for the whole interval above 50%. No added games.
+- **Dec 27, session.** Held-out losses in `train.py` count each position once. Why: the short last batch counted as a full one, which made the figures on `g5-8` some 0.024 too high.
+- **Dec 27, session.** No more work on speed for now (a cheaper look at a position). Why: a look is about 45% of the time, so at most 1.4 times as fast, worth under one point by the 55.6% that eight times the thinking gave.
+- **Dec 27, session (rule set before the training).** Before a new round of self-play, `f3c` and `f3d` (lam 0.1 and 0) are tried on round 5's games, because the search's own win chance teaches better than game results.
+  The best of `f3b`, `f3c`, `f3d` plays 1.1 only if its result loss on `g5-8` is below `f2`'s with the whole 95% range; else round 6 comes first.
+- **Dec 27, session.** `f3c` and `f3d` do not play 1.1: their result loss on `g5-8` is not below `f2`'s (+0.0025 ±0.0044, +0.0055 ±0.0055). Less weight on the game's result does not help the judgement of positions.
+- **Dec 27, session.** Singles round 6 is 36,000 games of `f3b` against itself at 400 lines, not fewer deeper ones, because the judgement of positions learns from different games. A network from it plays 1.1 only if its result loss
+  on `g5-8` and `g6-24` together is below `f2`'s with the whole 95% range; 1.2 if the whole interval of that match is above 50% and the local server run is clean.
+- **Dec 27, session.** Singles 1.1 stays: round 6's network `f4` scored 48.6% ±2.8 against it over 1,110 games ([45.8, 51.4]), though it qualified on held-out positions. No games added.
+- **Dec 27, session.** No round 7 of self-play of the same kind: twice it gave better held-out figures and no better play.
+- **Dec 27, session.** Next is the guessing of the foe's hidden sets (damage seen, who moved first), measured first with `f2` to say where to work. Why: the guesses go by what the log names only, and since 1.1 the network sees damage worked out from them.
+- **Dec 27, session.** The foe's sets are read from turns gone by: each is replayed in the simulator with each set the Pokemon may have (`again=T` in `src/replay.rs`), so that damage seen and move order weigh the guesses. Why replaying: all rules of the game
+  count. Evidence: fewer bits lost on the true set and its item (`read_check`). Not yet shown to play better.
+- **Dec 27, session (rule set before its games).** `read=1:again=1` becomes 1.2 only if (a) at 400 lines the whole 95% interval is above 50%, (b) at 0.15 s it is above 50% and both together have the whole interval above 50%, and the local server run is clean.
+  Two stages, because a gain of a point or so cannot be shown by 1,000 games. No added games.
+- **Dec 27, session.** `read=1:again=1` does not become 1.2 on its first test: stage (a) 51.4% ±0.9, stage (b) 49.2% ±2.8, where the rule asked for (b) above 50% in itself, though both together are 51.2% ±0.9. No games added.
+- **Dec 27, session (rule set before its games).** A new test with its own games: does the gain hold with longer thinking? 1,600 lines, two runs of 6,000 s, read once when both are done; 1.2 if the whole 95% interval is above 50% and the local server run
+  is clean, else the reading stays off and is not tried again without a change. Why: the first rule was a poor one, as a thousand games fail it one time in six even if the gain is real.
+- **Dec 28, session.** Singles 1.2 is 1.1 with the foe's sets read from turns gone by (`read=1:again=1`), by the rule of the second test: 51.3% ±0.8 over 12,440 games at 1,600 lines ([50.5, 52.1]), then a clean run on a local server. The network is unchanged.
+- **Dec 27, session.** Search settings are looked for with `regret` (what each setting's choices give away against a much longer search), as it is sharper than matches; it only suggests candidates, and a setting is released only by a match with its own rule.
+- **Dec 27, session.** No training on people's results: on 60,000 positions of their ladder games no kind of position is seen to be misjudged (a coarse test).
+- **Dec 28, session.** From the first `regret` run only the policy's pull (`steer`) is followed: 0.5 gave away 0.065 ±0.055 points a choice less than 0.25, which was settled with much poorer policies. More guesses and `fine=2` showed nothing and are not followed.
+- **Dec 28, session (rule set before the run).** The `steer` that gives away least at 32,000 lines in `regret2` plays 1.2 only if it is not 0.25 and its 95% range less 0.25's is below nothing; else `steer` stays.
+- **Dec 28, session.** `steer` stays at 0.25 by the rule set before `regret2`: no setting's range was wholly below it. No more work on the search's settings: at most about 0.04 points a choice was to be had.
+- **Dec 28, session (rule set before the training).** Next is a larger network with the damage and speed facts (`h1`): 4,000 lines choose almost as well as 32,000, so a dearer network that judges better is affordable. The engine learns to read it only if its
+  result loss on `g5-8` and `g6-24` is below `f4`'s with the whole 95% range; then matches at equal time with their own rule.
+- **Dec 28, session.** `h1` goes on to matches: it passed the judge on `g5-8` and `g6-24` (result loss less `f4` -0.0101 ±0.0036), as the rule set before its training asked.
+- **Dec 28, session (rule set before its games).** `h1` against `f2`, both with `read=1:again=1`, at equal time, 0.3 s a choice, two runs of 6,600 s. A first run below 50% fails it; else both read together, the whole 95% interval above 50% and a clean local
+  server run at 2 s a move: 1.3. No added games. Why 0.3 s and not the ladder's 2 s: for the number of games; that the dearer network loses least by more time is expected, not measured.
+- **Dec 28, session.** `h1` passed its match by the rule set before: both runs together 53.3% ±1.9 over 2,364 games ([51.5, 55.2]) against `f2` at 0.3 s. It is the 1.3 candidate and is now `ditto/singles/data/net.bin`; `VERSION` stays 1.2 and 1.3 is handed
+  over only after a clean run on the local server at 2 s a move.
+- **Dec 28, session.** Singles 1.3 is 1.2 with the larger network `h1`, by the rule set before its match: 53.3% ±1.9 over 2,364 games, then a clean local server run (18 games, 1,786 choices, none refused or `default`).
+- **Dec 28, session.** Next: a faster look at a position for the larger network (same figures), then self-play round 7 by `h1` and a network trained on it. This takes up speed work again, dropped on Dec 27 for the small network, and self-play again: the Dec 27 entry ruled out
+  only another round of the same kind, and the games are now by a different, larger network.
+- **Dec 28, session.** AVX-512 for the larger network's products was tried and taken out: same figures (0 of 10,000 positions off), 268 ms a choice against 264 (260 with the weights on cache lines). The faster look named above as next work is not pursued this way.
+- **Dec 28, session (rule set before the training).** `h2` (128 wide, 3 layers; `h1`'s games and recipe) is tried before round 7. It goes on only if its result loss on `g5-8` and `g6-24` is below `h1`'s with the whole 95% range, then a match at equal time
+  with its own rule. If not, size is not the lever with these games and round 7 by `h1` is next.
+- **Dec 28, session.** The next version reads the foe's choices with `read=0.3`, not `read=1`; `again=1` stays. Why: on 19,545 people's replays trust 0.3 is best (-0.0067 ±0.0019 bits) and trust 1 worse than none (+0.0106 ±0.0066); self-play favours 1 by its nature, so people's games
+  settle it, not a match. The next version's match is played with it, so that its cost against ourselves is counted. The effect is small.
+- **Dec 28, session (plan; on the integrator's suggestion).** 1.3 against 1.1 at 2 s a move after `h2` is judged; its size and rule are written before it. Why: 1.2 ran 55 ±52 below 1.1 on the ladder.
+- **Dec 28, session.** `h2` is not taken on, by the rule set before: result loss less `h1` -0.0001 ±0.0023 (policy -0.0113 ±0.0007) at some twice the cost. Size is not the lever with these games; round 7, games by `h1`, is next.
+- **Dec 28, session (rule set before its games; replaces the plan of 2 s a move).** 1.3 against 1.1 at 0.9 s a choice, which here gives about the lines of the ladder's machine in 2 s, two runs of 6,600 s read together: the whole 95% interval below 50% puts 1.1 back on the ladder, else 1.3 stays.
+- **Dec 28, session.** 1.3 stays on the ladder, by the rule set before: against 1.1 at 0.9 s a choice 53.5% ±3.2 over 828 games ([50.3, 56.7]), not wholly below 50%.
+- **Dec 28, session.** Round 7 is self-play of `h1` at 400 lines, after which `h1` is trained on with the games at about 40 files. The training's way and rule are to be written before it.
+- **Dec 29, session.** Singles 1.4 is network `h3` with `read=0.3`, by the rule set before its match: against 1.3 at 0.3 s 52.1% ±1.8 over 2,366 games ([50.2, 53.9]), a narrow pass, then a clean local server run.
+- **Dec 29, session (rule set before any of its games).** Round 8 is `h3` against itself, 40 files; `h4` is `h3` trained on over rounds 7 and 8. It goes on only if its result loss on the four held-out files is below `h3`'s with the whole 95% range, then the same match and server run as `h3`'s, against 1.4's exact spec.
+- **Dec 29, session.** `h4` is not taken on, by the rule set before round 8: result loss less `h3` -0.0006 ±0.0019. No match; 1.4 stays.
+- **Dec 29, session.** No more self-play of the same kind until it is known whether the network's judgement of positions has room left, measured by `truth` (distance from the true win chance, luck taken out). Why: the policy still improves on new games, the judgement
+  no longer does, and a held-out loss cannot say how much is left, as most of it is luck. How the figures are read was written before the run.
+- **Dec 29, session.** The network learns from the search's figures, not from more games of the same kind, by the reading written before `truth`: distance from the true win chance 17.1 points for `h3` alone against 13.8 for a 400-line search (squared, search less network -103 ±21).
+- **Dec 29, session (rule set before any of its positions).** `h5` is `h3` trained on positions round about games, each judged by a 100-line search with the sets known (`around`), with rounds 7 and 8. It goes to a match only if the result loss on held-out games or the distance on `truth`'s positions is better with its whole range and neither worse;
+  1.5 only if the match's whole 95% interval is above 50% and the local server run and `cargo test` are clean.
+- **Dec 29, session.** `h5` goes to its match: by the rule set before its positions, both the result loss (-0.0031 ±0.0016 less `h3`) and the distance from the true win chance (-13.4 ±7.7 squared points) are better with their whole range, and neither is worse.

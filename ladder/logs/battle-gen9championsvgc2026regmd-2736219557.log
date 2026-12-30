@@ -1,0 +1,175 @@
+|t:|1798584390
+|gametype|doubles
+|player|p1|Opponent|170|1832
+|player|p2|StockvishTyranitar|265|2051
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798584398
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Dragapult|Dragapult, L50, F|163/163
+|turn|1
+|
+|t:|1798584402
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Dragapult|Shadow Ball|p1a: Arcanine
+|-damage|p1a: Arcanine|33/100
+|-damage|p2b: Dragapult|147/163|[from] item: Life Orb
+|move|p1a: Arcanine|Flare Blitz|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798584406
+|switch|p2a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Arcanine|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|move|p2b: Dragapult|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2b: Dragapult|131/163|[from] item: Life Orb
+|move|p1a: Arcanine|Flare Blitz|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|168/202
+|
+|upkeep
+|
+|t:|1798584406
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|turn|3
+|
+|t:|1798584409
+|switch|p2a: Floette|Floette-Mega, L50, F|181/181
+|-ability|p2a: Floette|Fairy Aura
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Staraptor
+|-status|p1b: Staraptor|brn
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Arcanine|Head Smash|p2a: Floette
+|-damage|p2a: Floette|87/181
+|
+|-damage|p1b: Staraptor|94/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798584413
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Arcanine|Flare Blitz|p2b: Dragapult
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|92/163
+|move|p2b: Dragapult|Shadow Ball|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|-damage|p2b: Dragapult|76/163|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798584413
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|94/100 brn
+|turn|5
+|
+|t:|1798584415
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Kingambit
+|-status|p1b: Kingambit|brn
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|59/181
+|move|p2a: Floette|Dazzling Gleam|p1a: Staraptor|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-damage|p1b: Kingambit|50/100g brn
+|
+|-damage|p1a: Staraptor|88/100 brn|[from] brn
+|-damage|p1b: Kingambit|44/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1798584418
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Floette
+|-damage|p2a: Floette|8/181
+|-damage|p1a: Staraptor|79/100 brn|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-damage|p1a: Staraptor|73/100 brn|[from] brn
+|-damage|p1b: Kingambit|39/100 brn|[from] brn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798584420
+|switch|p2a: Rillaboom|Rillaboom, L50, F|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|7
+|
+|t:|1798584422
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Dragapult|Draco Meteor|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1a: Staraptor
+|-damage|p2b: Dragapult|60/163|[from] item: Life Orb
+|
+|-heal|p2b: Dragapult|70/163|[from] Grassy Terrain
+|-heal|p1b: Kingambit|44/100 brn|[from] Grassy Terrain
+|-damage|p1b: Kingambit|39/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1798584425
+|switch|p2b: Incineroar|Incineroar, L50, F|168/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p2a: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|StockvishTyranitar

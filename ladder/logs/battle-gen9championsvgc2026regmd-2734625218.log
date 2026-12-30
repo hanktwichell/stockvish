@@ -1,0 +1,136 @@
+|t:|1798282370
+|gametype|doubles
+|player|p1|Opponent|169|1629
+|player|p2|Stockvishy|266|1764
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798282397
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Delphox|Delphox, L50, M|160/160
+|switch|p2b: Farigiraf|Farigiraf, L50, F|226/226
+|turn|1
+|
+|t:|1798282407
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Delphox|Heat Wave|p1a: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-resisted|p1b: Charizard|1
+|-damage|p1a: Regidrago|66/100
+|-damage|p1b: Charizard|69/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Farigiraf|[spread] p2a
+|-activate|p2b: Farigiraf|move: Protect
+|-damage|p2a: Delphox|84/160
+|move|p1b: Charizard|Heat Wave|p2a: Delphox|[spread] p2a
+|-activate|p2b: Farigiraf|move: Protect
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|34/160
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798282417
+|move|p2b: Farigiraf|Helping Hand|p2a: Delphox
+|-singleturn|p2a: Delphox|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Delphox|Psyshock|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Charizard|Heat Wave|p2b: Farigiraf|[spread] p2b
+|-miss|p1b: Charizard|p2a: Delphox
+|-damage|p2b: Farigiraf|93/226
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|149/226|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798282418
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798282428
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1b: Charizard|Weather Ball|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|move|p1a: Sneasler|Close Combat|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798282431
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798282441
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|49/100
+|-status|p1b: Charizard|psn|[from] ability: Poison Touch|[of] p2b: Sneasler
+|move|p2a: Delphox|Psyshock|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|cant|p1b: Charizard|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Charizard|37/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798282451
+|move|p2a: Delphox|Psyshock|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Sneasler|Poison Jab|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|none
+|upkeep
+|
+|t:|1798282452
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|6
+|
+|t:|1798282462
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|win|Stockvishy

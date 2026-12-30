@@ -1,0 +1,138 @@
+|t:|1798275579
+|gametype|doubles
+|player|p1|Opponent|101|1808
+|player|p2|Stockvishy|266|1851
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798275588
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Salamence|Intimidate|boost
+|-fail|p1a: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p1a: Kangaskhan
+|-unboost|p1b: Farigiraf|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798275594
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1b: Farigiraf|Helping Hand|p1a: Kangaskhan
+|-singleturn|p1a: Kangaskhan|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Salamence|Hyper Voice|p1b: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Kangaskhan|68/100
+|-damage|p1b: Farigiraf|57/100
+|move|p1a: Kangaskhan|Double-Edge|p2b: Rillaboom
+|-damage|p2b: Rillaboom|11/204
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-hitcount|p2: Rillaboom|2
+|-damage|p1a: Kangaskhan|37/100|[from] Recoil
+|
+|-heal|p1a: Kangaskhan|43/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|63/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798275596
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1798275601
+|move|p2a: Salamence|Draco Meteor|p1a: Kangaskhan|[miss]
+|-miss|p2a: Salamence|p1a: Kangaskhan
+|move|p1a: Kangaskhan|Hammer Arm|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Kangaskhan|spe|1
+|faint|p2b: Kingambit
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p1b: Farigiraf|69/100|[from] Grassy Terrain
+|-heal|p1a: Kangaskhan|49/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798275601
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|3
+|
+|t:|1798275606
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|move|p1a: Kangaskhan|Hammer Arm|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|42/202
+|-unboost|p1a: Kangaskhan|spe|1
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|6/202
+|-unboost|p1a: Kangaskhan|spe|1
+|-hitcount|p2b: Arcanine|2
+|move|p2b: Arcanine|Flare Blitz|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|0 fnt
+|faint|p1a: Kangaskhan
+|move|p2a: Salamence|Hyper Voice|p1b: Sylveon
+|-damage|p1b: Sylveon|60/100
+|
+|-heal|p1b: Sylveon|66/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|18/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798275607
+|switch|p1a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|4
+|
+|t:|1798275610
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Torkoal|Eruption|p2a: Salamence|[spread] 
+|-activate|p2a: Salamence|move: Protect
+|-activate|p2b: Arcanine|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2a: Salamence|[spread] 
+|-activate|p2a: Salamence|move: Protect
+|-activate|p2b: Arcanine|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Sylveon|72/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|30/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798275612
+|move|p1a: Torkoal|Eruption|p2a: Salamence|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-resisted|p2b: Arcanine|2
+|-damage|p2a: Salamence|67/172
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p1b: Sylveon|Hyper Voice|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|win|Opponent

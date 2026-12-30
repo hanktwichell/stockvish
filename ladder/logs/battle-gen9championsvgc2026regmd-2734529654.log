@@ -1,0 +1,212 @@
+|t:|1798257879
+|gametype|doubles
+|player|p1|Opponent|102|2114
+|player|p2|StockvishTyranitar|170|2028
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798257887
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|turn|1
+|
+|t:|1798257889
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Delphox|Encore|p2a: Kingambit
+|-start|p2a: Kingambit|Encore
+|move|p1b: Sylveon|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Kingambit|111/207
+|-damage|p2b: Farigiraf|151/224
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798257892
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Sylveon
+|-resisted|p1b: Sylveon|1
+|-damage|p1b: Sylveon|79/100
+|move|p2b: Farigiraf|Psychic|p1b: Sylveon
+|-damage|p1b: Sylveon|49/100
+|-unboost|p1b: Sylveon|spd|1
+|move|p1b: Sylveon|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Kingambit|24/207
+|-damage|p2b: Farigiraf|75/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|131/224|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1798257894
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|80/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldend|move: Trick Room
+|
+|upkeep
+|
+|t:|1798257895
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|turn|4
+|
+|t:|1798257897
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Farigiraf|Helping Hand|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1a: Kingambit
+|faint|p1b: Sylveon
+|
+|upkeep
+|
+|t:|1798257897
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798257899
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1a: Delphox|Encore|p2b: Farigiraf
+|-start|p2b: Farigiraf|Encore
+|move|p2b: Farigiraf|Helping Hand|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Dragonite|Dragon Pulse|p1b: Basculegion
+|-damage|p1b: Basculegion|9/100
+|move|p1b: Basculegion|Last Respects|p2a: Dragonite
+|-damage|p2a: Dragonite|87/168
+|
+|upkeep
+|turn|6
+|
+|t:|1798257902
+|move|p2b: Farigiraf|Helping Hand|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p1a: Delphox|Psychic|p2b: Farigiraf
+|-resisted|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|92/224
+|move|p2a: Dragonite|Dragon Pulse|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798257904
+|move|p2b: Farigiraf|Helping Hand|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Basculegion|Aqua Jet||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Aqua Jet|[of] p1b: Basculegion
+|move|p1a: Delphox|Psychic|p2a: Dragonite
+|-damage|p2a: Dragonite|11/168
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|-end|p2b: Farigiraf|Encore
+|upkeep
+|turn|8
+|
+|t:|1798257906
+|move|p2a: Dragonite|Dragon Pulse|p1a: Delphox
+|-damage|p1a: Delphox|52/100
+|move|p1a: Delphox|Encore|p2b: Farigiraf
+|-start|p2b: Farigiraf|Encore
+|move|p2b: Farigiraf|Helping Hand||[still]
+|-fail|p2b: Farigiraf
+|move|p1b: Basculegion|Liquidation|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|upkeep
+|
+|t:|1798257906
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|9
+|
+|t:|1798257908
+|move|p2b: Farigiraf|Helping Hand|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|turn|10
+|
+|t:|1798257910
+|move|p2b: Farigiraf|Helping Hand|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p2a: Basculegion|Liquidation|p1a: Delphox
+|-activate|p1a: Delphox|move: Protect
+|
+|-end|p2b: Farigiraf|Encore
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798257913
+|move|p2b: Farigiraf|Helping Hand|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p2a: Basculegion|Liquidation|p1a: Delphox
+|-activate|p1a: Delphox|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798257915
+|move|p2b: Farigiraf|Helping Hand|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Delphox|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|99/210
+|move|p2a: Basculegion|Liquidation|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|
+|win|StockvishTyranitar

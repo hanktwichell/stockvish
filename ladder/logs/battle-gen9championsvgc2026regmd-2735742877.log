@@ -1,0 +1,161 @@
+|t:|1798498520
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1829
+|player|p2|Opponent|169|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798498528
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|1
+|
+|t:|1798498531
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Regidrago|Dragon Energy|p1a: Dragonite|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|41/168
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Dragonite|Dragon Pulse|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798498532
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1798498535
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2a: Golisopod|Sucker Punch||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2a: Golisopod
+|move|p1a: Dragonite|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Golisopod|2
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Golisopod|3/100
+|-damage|p2b: Basculegion|82/100
+|move|p2b: Basculegion|Last Respects|p1b: Farigiraf
+|-immune|p1b: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798498537
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Farigiraf|Psychic|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|84/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798498539
+|switch|p2b: Golisopod|Golisopod-Mega, L50, M|3/100
+|move|p1a: Dragonite|Dragon Pulse|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|move|p2a: Heatran|Heat Wave|p1a: Dragonite|[spread] p1a,p1b
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|10/168
+|-damage|p1b: Farigiraf|161/224
+|move|p1b: Farigiraf|Psychic|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|69/100
+|
+|upkeep
+|
+|t:|1798498539
+|switch|p2b: Basculegion|Basculegion, L50, M|82/100
+|turn|5
+|
+|t:|1798498543
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p2a: Heatran|Heat Wave|p1a: Dragonite|[spread] 
+|-activate|p1b: Farigiraf|move: Protect
+|-miss|p2a: Heatran|p1a: Dragonite
+|
+|upkeep
+|turn|6
+|
+|t:|1798498545
+|move|p1b: Farigiraf|Helping Hand|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Heatran|Heat Wave|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|-damage|p1b: Farigiraf|91/224
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|147/224|[from] item: Sitrus Berry
+|faint|p1a: Dragonite
+|
+|upkeep
+|
+|t:|1798498545
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|7
+|
+|t:|1798498547
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|turn|8
+|
+|t:|1798498549
+|move|p1b: Farigiraf|Protect||[still]
+|-fail|p1b: Farigiraf
+|move|p1a: Basculegion|Last Respects|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|StockvishTyranitar

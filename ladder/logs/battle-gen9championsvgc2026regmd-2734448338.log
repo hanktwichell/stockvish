@@ -1,0 +1,223 @@
+|t:|1798242379
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1970
+|player|p2|Opponent|266|2068
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798242387
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|1
+|
+|t:|1798242402
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Raichu|Fake Out|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|96/100
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Glimmora|Power Gem|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|34/100
+|cant|p2b: Heatran|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798242416
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Froslass|Blizzard|p1b: Raichu|[spread] 
+|-activate|p1a: Glimmora|move: Protect
+|-activate|p1b: Raichu|move: Protect
+|move|p2b: Heatran|Earth Power|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798242430
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p1a: Glimmora|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|62/100
+|move|p2b: Heatran|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798242431
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|turn|4
+|
+|t:|1798242445
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Heatran|Earth Power|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|move|p2a: Primarina|Hyper Voice|p1a: Glimmora|[spread] 
+|-activate|p1a: Glimmora|move: Protect
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798242460
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Glimmora|Sludge Bomb|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|50/100g
+|move|p1b: Ceruledge|Bitter Blade|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|29/100
+|move|p2a: Primarina|Hyper Voice|p1b: Ceruledge|[spread] p1a,p1b
+|-supereffective|p1a: Glimmora|1
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1a: Glimmora|8/160
+|-damage|p1b: Ceruledge|24/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|61/150|[from] item: Sitrus Berry
+|
+|-weather|none
+|-heal|p1a: Glimmora|18/160|[from] Grassy Terrain
+|-heal|p1b: Ceruledge|70/150|[from] Grassy Terrain
+|-heal|p2a: Primarina|35/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|41/100|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798242474
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|7/100
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2b: Rillaboom
+|move|p2b: Rillaboom|High Horsepower|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-heal|p1a: Glimmora|28/160|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|13/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|47/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|52/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798242475
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Primarina|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|7
+|
+|t:|1798242489
+|switch|p2a: Heatran|Heatran, L50, F|62/100
+|move|p1a: Glimmora|Spiky Shield||[still]
+|-fail|p1a: Glimmora
+|move|p2b: Rillaboom|Grassy Glide|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|move|p1b: Staraptor|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Staraptor|180/189|[from] Recoil
+|
+|-heal|p2a: Heatran|68/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798242490
+|switch|p2b: Primarina|Primarina, L50, M|52/100
+|-status|p2b: Primarina|psn
+|turn|8
+|
+|t:|1798242499
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Heatran|Flash Cannon|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2b: Primarina|Moonblast|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-heal|p2a: Heatran|74/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|58/100 psn|[from] Grassy Terrain
+|-heal|p2b: Primarina|64/100 psn|[from] item: Leftovers
+|-damage|p2b: Primarina|52/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798242513
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Heatran|Flash Cannon|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2b: Primarina|Hyper Voice|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-heal|p2a: Heatran|80/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|58/100 psn|[from] Grassy Terrain
+|-heal|p2b: Primarina|64/100 psn|[from] item: Leftovers
+|-damage|p2b: Primarina|51/100 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798242527
+|move|p1b: Staraptor|Protect||[still]
+|-fail|p1b: Staraptor
+|move|p2a: Heatran|Flash Cannon|p1b: Staraptor
+|-damage|p1b: Staraptor|59/189
+|move|p2b: Primarina|Moonblast|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|win|Opponent

@@ -1,0 +1,203 @@
+|t:|1798523725
+|gametype|doubles
+|player|p1|Opponent|170|1840
+|player|p2|StockvishSalamence|102|2066
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798523733
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|turn|1
+|
+|t:|1798523736
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Arcanine|Flare Blitz|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Milotic|Muddy Water|p2b: Milotic|[spread] p2a,p2b
+|-supereffective|p2a: Arcanine|2
+|-resisted|p2b: Milotic|1
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/172
+|-damage|p2b: Milotic|188/202
+|-unboost|p2a: Arcanine|accuracy|1
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2b: Milotic|200/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798523739
+|move|p1b: Kingambit|Sucker Punch|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p1a: Milotic|Hypnosis|p2b: Milotic|[miss]
+|-miss|p1a: Milotic|p2b: Milotic
+|move|p2b: Milotic|Hypnosis|p1b: Kingambit|[miss]
+|-miss|p2b: Milotic|p1b: Kingambit
+|
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798523739
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Milotic|atk|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|3
+|
+|t:|1798523743
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Milotic|Ice Beam|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Milotic|Hypnosis|p1a: Milotic
+|-status|p1a: Milotic|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|4
+|
+|t:|1798523745
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|44/100 slp
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|69/100 slp|[from] item: Sitrus Berry
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|cant|p1a: Milotic|slp
+|move|p2b: Milotic|Muddy Water|p1b: Gholdengo|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|61/100 slp
+|-damage|p1b: Gholdengo|70/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798523748
+|move|p2a: Staraptor|Close Combat|p1a: Milotic
+|-crit|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Milotic
+|move|p1b: Gholdengo|Make It Rain|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Staraptor|41/162
+|-damage|p2b: Milotic|132/202
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|60/100|[from] item: Life Orb
+|move|p2b: Milotic|Muddy Water|p1b: Gholdengo
+|-damage|p1b: Gholdengo|20/100y
+|-unboost|p1b: Gholdengo|accuracy|1
+|
+|-heal|p2b: Milotic|144/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798523748
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-boost|p2a: Staraptor|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|turn|6
+|
+|t:|1798523750
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Gholdengo|Make It Rain|p2b: Milotic|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|109/202
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|10/100|[from] item: Life Orb
+|move|p2b: Milotic|Hypnosis|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-heal|p2b: Milotic|121/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798523752
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Staraptor|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p2b: Milotic|Muddy Water|p1b: Kingambit
+|-damage|p1b: Kingambit|34/100
+|
+|-heal|p2b: Milotic|133/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798523753
+|switch|p1a: Gholdengo|Gholdengo, L50|10/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|turn|8
+|
+|t:|1798523755
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Raichu|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|31/100
+|move|p2b: Milotic|Muddy Water|p1b: Kingambit|[spread] p1b
+|-activate|p1a: Gholdengo|move: Protect
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-heal|p2b: Milotic|145/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798523757
+|move|p2a: Raichu|Focus Blast|p2b: Milotic|[miss]
+|-miss|p2a: Raichu|p2b: Milotic
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|move|p2b: Milotic|Muddy Water|p1a: Gholdengo
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|win|StockvishSalamence

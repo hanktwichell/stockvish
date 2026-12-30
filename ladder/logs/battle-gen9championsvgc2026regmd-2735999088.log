@@ -1,0 +1,278 @@
+|t:|1798550936
+|gametype|doubles
+|player|p1|Opponent|169|1991
+|player|p2|StockvishSalamence|102|1988
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Registeel, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798550944
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798550946
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Raichu|Fake Out|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Regidrago|Draco Meteor|p2a: Ninetales
+|-immune|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798550948
+|switch|p1b: Registeel|Registeel, L50|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|20/100y
+|move|p1a: Raichu|Zap Cannon|p2a: Ninetales
+|-damage|p2a: Ninetales|42/150
+|-status|p2a: Ninetales|par
+|move|p2a: Ninetales|Blizzard|p1b: Registeel|[spread] p1a,p1b
+|-crit|p1a: Raichu
+|-resisted|p1b: Registeel|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Registeel|88/100
+|faint|p1a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Registeel|94/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798550948
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798550950
+|move|p1a: Basculegion|Last Respects|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-crit|p1a: Basculegion
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|move|p1b: Registeel|Body Press|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|3/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Registeel|100/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798550951
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|4
+|
+|t:|1798550953
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p1b: Registeel|Iron Defense|p1b: Registeel
+|-boost|p1b: Registeel|def|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798550956
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Basculegion|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|61/137
+|move|p2a: Raichu|Zap Cannon|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Registeel|Body Press|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|
+|-weather|none
+|upkeep
+|
+|t:|1798550956
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1798550958
+|move|p1a: Regidrago|Dragon Energy|p2b: Ceruledge|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Ceruledge|42/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|79/150|[from] item: Sitrus Berry
+|faint|p2a: Raichu
+|move|p2b: Ceruledge|Bitter Blade|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|57/100
+|-heal|p2b: Ceruledge|139/150|[from] drain|[of] p1a: Regidrago
+|move|p1b: Registeel|Thunderbolt|p2b: Ceruledge
+|-damage|p2b: Ceruledge|113/150
+|
+|upkeep
+|
+|t:|1798550959
+|switch|p2a: Kingambit|Kingambit, L50, M|3/207
+|turn|7
+|
+|t:|1798550961
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|2/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Ceruledge|110/150
+|faint|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|73/100
+|-heal|p2b: Ceruledge|135/150|[from] drain|[of] p1b: Registeel
+|move|p1b: Registeel|Iron Defense|p1b: Registeel
+|-boost|p1b: Registeel|def|2
+|
+|-heal|p1b: Registeel|79/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798550963
+|move|p1a: Regidrago|Dragon Energy|p2b: Ceruledge
+|-damage|p2b: Ceruledge|131/150
+|move|p2b: Ceruledge|Bitter Blade|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|59/100
+|-heal|p2b: Ceruledge|149/150|[from] drain|[of] p1b: Registeel
+|move|p1b: Registeel|Thunderbolt|p2b: Ceruledge
+|-damage|p2b: Ceruledge|122/150
+|
+|-heal|p1b: Registeel|65/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798550965
+|move|p1a: Regidrago|Dragon Energy|p2b: Ceruledge
+|-damage|p2b: Ceruledge|118/150
+|move|p2b: Ceruledge|Bitter Blade|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|48/100
+|-heal|p2b: Ceruledge|134/150|[from] drain|[of] p1b: Registeel
+|move|p1b: Registeel|Thunderbolt|p2b: Ceruledge
+|-damage|p2b: Ceruledge|108/150
+|
+|-heal|p1b: Registeel|54/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798550967
+|move|p1a: Regidrago|Dragon Energy|p2b: Ceruledge
+|-damage|p2b: Ceruledge|104/150
+|move|p2b: Ceruledge|Bitter Blade|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|35/100
+|-heal|p2b: Ceruledge|122/150|[from] drain|[of] p1b: Registeel
+|move|p1b: Registeel|Thunderbolt|p2b: Ceruledge
+|-crit|p2b: Ceruledge
+|-damage|p2b: Ceruledge|85/150
+|-status|p2b: Ceruledge|par
+|
+|-heal|p1b: Registeel|41/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798550969
+|move|p1a: Regidrago|Dragon Energy|p2b: Ceruledge
+|-damage|p2b: Ceruledge|81/150 par
+|move|p1b: Registeel|Thunderbolt|p2b: Ceruledge
+|-damage|p2b: Ceruledge|54/150 par
+|move|p2b: Ceruledge|Bitter Blade|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|24/100
+|-heal|p2b: Ceruledge|70/150 par|[from] drain|[of] p1b: Registeel
+|
+|-heal|p1b: Registeel|29/100|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798550972
+|move|p1a: Regidrago|Dragon Energy|p2b: Ceruledge
+|-damage|p2b: Ceruledge|66/150 par
+|move|p1b: Registeel|Thunderbolt|p2b: Ceruledge
+|-damage|p2b: Ceruledge|40/150 par
+|move|p2b: Ceruledge|Bitter Blade|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|12/100
+|-heal|p2b: Ceruledge|56/150 par|[from] drain|[of] p1b: Registeel
+|
+|-heal|p1b: Registeel|18/100|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798550974
+|move|p1a: Regidrago|Dragon Energy|p2b: Ceruledge
+|-damage|p2b: Ceruledge|52/150 par
+|move|p1b: Registeel|Thunderbolt|p2b: Ceruledge
+|-damage|p2b: Ceruledge|27/150 par
+|cant|p2b: Ceruledge|par
+|
+|-heal|p1b: Registeel|24/100|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798550976
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Registeel|Thunderbolt|p2b: Ceruledge
+|-damage|p2b: Ceruledge|3/150 par
+|
+|-heal|p1b: Registeel|30/100|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798550978
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|
+|-heal|p1b: Registeel|36/100|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1798550980
+|move|p1b: Registeel|Thunderbolt|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

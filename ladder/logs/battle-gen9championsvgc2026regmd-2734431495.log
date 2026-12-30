@@ -1,0 +1,209 @@
+|t:|1798239404
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1884
+|player|p2|Opponent|170|1841
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Kommo-o, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798239425
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798239452
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|87/100
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798239480
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Incineroar|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|132/150
+|cant|p1a: Ninetales|flinch
+|move|p2a: Primarina|Hyper Voice|p1a: Ninetales|[spread] p1a,p1b
+|-damage|p1a: Ninetales|53/150
+|-damage|p1b: Kingambit|107/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798239497
+|move|p2b: Incineroar|Helping Hand|p2a: Primarina
+|-singleturn|p2a: Primarina|Helping Hand|[of] p2b: Incineroar
+|move|p1b: Kingambit|Sucker Punch|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|74/100
+|move|p1a: Ninetales|Blizzard|p2a: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Primarina|1
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Primarina|63/100
+|-damage|p2b: Incineroar|72/100
+|move|p2a: Primarina|Hyper Voice|p1b: Kingambit|[spread] p1a,p1b
+|-crit|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Ninetales
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798239499
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Primarina|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|turn|4
+|
+|t:|1798239504
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Brave Bird|p2a: Primarina
+|-damage|p2a: Primarina|6/100
+|-damage|p1a: Staraptor|156/189|[from] Recoil
+|move|p1b: Ceruledge|Bitter Blade|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|move|p2b: Incineroar|Parting Shot|p1b: Ceruledge
+|-unboost|p1b: Ceruledge|atk|1
+|-unboost|p1b: Ceruledge|spa|1
+|
+|t:|1798239505
+|switch|p2b: Gengar|Gengar, L50, F|100/100|[from] Parting Shot
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798239507
+|switch|p2a: Incineroar|Incineroar, L50, F|72/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-boost|p1a: Staraptor|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|turn|5
+|
+|t:|1798239511
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Incineroar|Fake Out|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|70/100
+|move|p2b: Gengar|Perish Song|p2b: Gengar
+|-start|p1a: Staraptor|perish3|[silent]
+|-start|p1b: Ceruledge|perish3|[silent]
+|-start|p2a: Incineroar|perish3|[silent]
+|-start|p2b: Gengar|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|
+|-weather|none
+|-start|p1a: Staraptor|perish3
+|-start|p2b: Gengar|perish3
+|-start|p1b: Ceruledge|perish3
+|-start|p2a: Incineroar|perish3
+|upkeep
+|turn|6
+|
+|t:|1798239515
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|move|p1a: Staraptor|Brave Bird|p2b: Raichu
+|-resisted|p2b: Raichu|1
+|-damage|p2b: Raichu|38/100
+|-damage|p1a: Staraptor|123/189|[from] Recoil
+|move|p1b: Ceruledge|Bitter Blade|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Incineroar|Parting Shot|p1b: Ceruledge
+|-unboost|p1b: Ceruledge|atk|1
+|-unboost|p1b: Ceruledge|spa|1
+|
+|t:|1798239516
+|switch|p2a: Gengar|Gengar-Mega, L50, F|70/100|[from] Parting Shot
+|
+|-start|p1a: Staraptor|perish2
+|-start|p1b: Ceruledge|perish2
+|upkeep
+|
+|t:|1798239517
+|switch|p2b: Incineroar|Incineroar, L50, F|72/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-boost|p1a: Staraptor|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|turn|7
+|
+|t:|1798239520
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|105/189
+|cant|p1a: Staraptor|flinch
+|move|p1b: Ceruledge|Bitter Blade|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|
+|-start|p1a: Staraptor|perish1
+|-start|p1b: Ceruledge|perish1
+|upkeep
+|turn|8
+|
+|t:|1798239522
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|50/100g
+|move|p1a: Staraptor|Brave Bird|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1a: Staraptor|57/189|[from] Recoil
+|move|p2a: Gengar|Shadow Ball|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|16/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|53/150|[from] item: Sitrus Berry
+|
+|-start|p1a: Staraptor|perish0
+|-start|p1b: Ceruledge|perish0
+|upkeep
+|faint|p1a: Staraptor
+|faint|p1b: Ceruledge
+|
+|win|Opponent

@@ -1,0 +1,279 @@
+|t:|1798281362
+|gametype|doubles
+|player|p1|StockvishMetagross|265|2085
+|player|p2|Opponent|170|2268
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Charizard, L50, F|
+|teampreview|4
+|
+|t:|1798281370
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Charizard|atk|1
+|turn|1
+|
+|t:|1798281373
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Regidrago|Dragon Energy|p1b: Staraptor|[spread] p1a,p1b
+|-damage|p1a: Ceruledge|41/150
+|-damage|p1b: Staraptor|39/189
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|78/150|[from] item: Sitrus Berry
+|move|p1b: Staraptor|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|34/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Charizard|Scorching Sands|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|10/150
+|move|p1a: Ceruledge|Bitter Blade|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|70/100
+|-heal|p1a: Ceruledge|35/150|[from] drain|[of] p2b: Charizard
+|
+|upkeep
+|turn|2
+|
+|t:|1798281376
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Ceruledge|[spread] p1b
+|-activate|p1a: Ceruledge|move: Protect
+|-damage|p1b: Staraptor|6/189
+|move|p1b: Staraptor|Close Combat|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|38/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Charizard|Heat Wave|p1a: Ceruledge|[spread] p1b
+|-activate|p1a: Ceruledge|move: Protect
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|upkeep
+|
+|t:|1798281376
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|3
+|
+|t:|1798281379
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Regidrago
+|-damage|p2a: Regidrago|10/100
+|move|p2a: Regidrago|Dragon Energy|p1b: Ninetales|[spread] p1a
+|-activate|p1b: Ninetales|move: Protect
+|-damage|p1a: Ceruledge|23/150
+|move|p2b: Charizard|Heat Wave|p1a: Ceruledge|[spread] 
+|-activate|p1b: Ninetales|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798281381
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Ceruledge|[spread] p1a
+|-immune|p1b: Ninetales
+|-damage|p1a: Ceruledge|11/150
+|move|p1b: Ninetales|Freeze-Dry|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798281383
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Ninetales|[spread] 
+|-activate|p1a: Ceruledge|move: Protect
+|-immune|p1b: Ninetales
+|move|p1b: Ninetales|Encore|p2b: Charizard
+|-start|p2b: Charizard|Encore
+|move|p2b: Charizard|Protect||[still]
+|-fail|p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798281386
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a
+|-immune|p1b: Ninetales
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|199/207
+|move|p1b: Ninetales|Freeze-Dry|p2b: Farigiraf
+|-damage|p2b: Farigiraf|70/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798281388
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Ninetales|[spread] p1a
+|-immune|p1b: Ninetales
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|191/207
+|move|p1b: Ninetales|Blizzard|p2b: Farigiraf|[spread] 
+|-activate|p2b: Farigiraf|move: Protect
+|-miss|p1b: Ninetales|p2a: Regidrago
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798281390
+|switch|p2b: Charizard|Charizard-Mega-Y, L50, F|38/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Regidrago|Dragon Energy|p1b: Ninetales|[spread] p1a
+|-immune|p1b: Ninetales
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|184/207
+|move|p1b: Ninetales|Blizzard|p2a: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Charizard|1/100
+|faint|p2a: Regidrago
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798281391
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|70/100
+|turn|9
+|
+|t:|1798281393
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798281395
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|move|p1b: Ninetales|Encore|p2b: Sneasler
+|-start|p2b: Sneasler|Encore
+|move|p2a: Farigiraf|Psychic|p1b: Ninetales
+|-damage|p1b: Ninetales|86/150
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798281396
+|switch|p1a: Ceruledge|Ceruledge, L50, F|11/150
+|turn|11
+|
+|t:|1798281398
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sneasler
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/100
+|-heal|p1a: Ceruledge|89/150|[from] drain|[of] p2b: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1798281401
+|move|p2b: Sneasler|Close Combat|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p1b: Ninetales|Blizzard|p2b: Sneasler|[spread] p2a
+|-miss|p1b: Ninetales|p2b: Sneasler
+|-damage|p2a: Farigiraf|34/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|59/100|[from] item: Sitrus Berry
+|move|p1a: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-damage|p2a: Farigiraf|1/100
+|-heal|p1a: Ceruledge|150/150|[from] drain|[of] p2a: Farigiraf
+|move|p2a: Farigiraf|Psychic|p1a: Ceruledge
+|-damage|p1a: Ceruledge|98/150
+|
+|-weather|none
+|upkeep
+|turn|13
+|
+|t:|1798281403
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-heal|p1a: Ceruledge|99/150|[from] drain|[of] p2b: Sneasler
+|faint|p2b: Sneasler
+|move|p2a: Farigiraf|Psychic|p1a: Ceruledge
+|-damage|p1a: Ceruledge|45/150
+|
+|upkeep
+|turn|14
+|
+|t:|1798281405
+|move|p1b: Ninetales|Protect||[still]
+|-fail|p1b: Ninetales
+|move|p1a: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-heal|p1a: Ceruledge|46/150|[from] drain|[of] p2a: Farigiraf
+|faint|p2a: Farigiraf
+|
+|win|StockvishMetagross

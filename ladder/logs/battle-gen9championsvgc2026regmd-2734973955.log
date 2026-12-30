@@ -1,0 +1,326 @@
+|t:|1798350577
+|gametype|doubles
+|player|p1|Opponent|169|1694
+|player|p2|Stockvishy|170|1844
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798350585
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|-ability|p1a: Incineroar|Intimidate|boost
+|-fail|p2a: Metagross|unboost|[from] ability: Clear Body|[of] p2a: Metagross
+|-unboost|p2b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798350588
+|switch|p2b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1b: Garchomp|Dragon Claw|p2b: Whimsicott
+|-immune|p2b: Whimsicott
+|move|p2a: Metagross|Stomping Tantrum|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|19/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798350590
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Whimsicott|Moonblast|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p2a: Metagross|Iron Head|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-crit|p1a: Gholdengo
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|upkeep
+|
+|t:|1798350591
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Metagross|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|turn|3
+|
+|t:|1798350593
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|move|p2b: Whimsicott|Encore||[still]
+|-fail|p2b: Whimsicott
+|move|p2a: Metagross|Stomping Tantrum|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|61/100
+|move|p1a: Incineroar|Flare Blitz|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/137
+|-damage|p1a: Incineroar|39/100|[from] Recoil
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|63/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|4
+|
+|t:|1798350596
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Metagross|Iron Head|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p1a: Incineroar|Parting Shot|p2a: Metagross
+|-unboost|p2a: Metagross|atk|1
+|-unboost|p2a: Metagross|spa|1
+|
+|t:|1798350597
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100|[from] Parting Shot
+|
+|upkeep
+|turn|5
+|
+|t:|1798350599
+|switch|p1b: Incineroar|Incineroar, L50, M|63/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Metagross|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|move|p2a: Metagross|Iron Head|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|54/100
+|
+|upkeep
+|turn|6
+|
+|t:|1798350602
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|move|p2b: Whimsicott|Encore||[still]
+|-fail|p2b: Whimsicott
+|move|p1b: Incineroar|Parting Shot|p2b: Whimsicott
+|-unboost|p2b: Whimsicott|atk|1
+|-unboost|p2b: Whimsicott|spa|1
+|
+|t:|1798350602
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100|[from] Parting Shot
+|
+|upkeep
+|turn|7
+|
+|t:|1798350605
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Garchomp|[spread] 
+|-activate|p1b: Garchomp|move: Protect
+|-immune|p1a: Floette
+|move|p1a: Floette|Moonblast|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798350607
+|switch|p2a: Metagross|Metagross-Mega, L50|155/155
+|turn|8
+|
+|t:|1798350609
+|switch|p1a: Incineroar|Incineroar, L50, M|54/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Metagross|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|move|p2b: Whimsicott|Encore|p1b: Garchomp
+|-start|p1b: Garchomp|Encore
+|move|p1b: Garchomp|Protect||[still]
+|-fail|p1b: Garchomp
+|move|p2a: Metagross|Iron Head|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|40/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798350612
+|switch|p1a: Floette|Floette-Mega, L50, F|100/100
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Metagross|Stomping Tantrum|p1a: Floette
+|-damage|p1a: Floette|65/100
+|
+|upkeep
+|turn|10
+|
+|t:|1798350614
+|switch|p1a: Incineroar|Incineroar, L50, M|40/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Metagross|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|move|p1b: Garchomp|Protect||[still]
+|-fail|p1b: Garchomp
+|move|p2b: Whimsicott|Moonblast|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|43/100
+|move|p2a: Metagross|Iron Head|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|29/100
+|
+|-end|p1b: Garchomp|Encore
+|upkeep
+|turn|11
+|
+|t:|1798350616
+|switch|p1b: Floette|Floette-Mega, L50, F|65/100
+|-ability|p1b: Floette|Fairy Aura
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798350620
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Charizard|Heat Wave|p1b: Floette|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|12/100
+|-damage|p1b: Floette|37/100
+|move|p1b: Floette|Dazzling Gleam|p2a: Charizard|[spread] p2a,p2b
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|103/155
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p1a: Incineroar|Parting Shot|p2a: Charizard
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2a: Charizard|spa|1
+|
+|t:|1798350620
+|switch|p1a: Garchomp|Garchomp, L50, M|43/100|[from] Parting Shot
+|
+|upkeep
+|
+|t:|1798350621
+|switch|p2b: Metagross|Metagross-Mega, L50|155/155
+|turn|13
+|
+|t:|1798350623
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2b: Metagross|Psychic Fangs|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|move|p2a: Charizard|Heat Wave|p1b: Floette|[spread] p1b
+|-activate|p1a: Garchomp|move: Protect
+|-damage|p1b: Floette|16/100
+|-status|p1b: Floette|brn
+|move|p1b: Floette|Moonblast|p2b: Metagross
+|-resisted|p2b: Metagross|1
+|-damage|p2b: Metagross|89/155
+|
+|-damage|p1b: Floette|10/100 brn|[from] brn
+|upkeep
+|turn|14
+|
+|t:|1798350626
+|switch|p1a: Incineroar|Incineroar, L50, M|12/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Metagross|atk|1
+|move|p2b: Metagross|Psychic Fangs|p1a: Incineroar
+|-immune|p1a: Incineroar
+|move|p2a: Charizard|Heat Wave|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|3/100
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|upkeep
+|
+|t:|1798350626
+|switch|p1b: Garchomp|Garchomp, L50, M|43/100
+|turn|15
+|
+|t:|1798350630
+|move|p1a: Incineroar|Fake Out|p2b: Metagross
+|-resisted|p2b: Metagross|1
+|-damage|p2b: Metagross|83/155
+|cant|p2b: Metagross|flinch
+|move|p2a: Charizard|Heat Wave|p1b: Garchomp|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-resisted|p1b: Garchomp|1
+|-damage|p1a: Incineroar|0 fnt
+|-damage|p1b: Garchomp|30/100
+|-status|p1b: Garchomp|brn
+|faint|p1a: Incineroar
+|move|p1b: Garchomp|Rock Slide|p2b: Metagross|[spread] p2a,p2b
+|-supereffective|p2a: Charizard|2
+|-resisted|p2b: Metagross|1
+|-damage|p2a: Charizard|2/155
+|-damage|p2b: Metagross|77/155
+|-damage|p1b: Garchomp|21/100 brn|[from] item: Life Orb
+|
+|-damage|p1b: Garchomp|15/100 brn|[from] brn
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|16
+|
+|t:|1798350632
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Metagross|Stomping Tantrum|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|
+|-damage|p1b: Garchomp|9/100 brn|[from] brn
+|upkeep
+|turn|17
+|
+|t:|1798350634
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Charizard
+|-immune|p2a: Charizard
+|move|p2a: Charizard|Solar Beam|p1b: Garchomp|[from] lockedmove
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|win|Stockvishy

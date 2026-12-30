@@ -24,11 +24,15 @@ current.
 | `versus/` (matches between our engines and versions) | Stockvish Versus agent | `claude/optimistic-fermi-8y2jab` |
 | `fairplay/` (the fair play check as a service for tournaments and battle sites, in the making) | Stockvish Fair Play agent | `claude/fair-play-product` |
 | `README.md`, `index.html`, `docs/`, `scripts/`, `review/`, `teams/`, `ladder/` (live Showdown ladder record) | Integrator | `claude/gifted-goldberg-pftqj9` |
+| Pages built from the ladder games: team ratings (`teambuilder/site/`), `versus/elo/elo.json`, the tournament count on the ladder page (`scripts/refresh-site.sh`) | Site refresher, which runs the script every minute and pushes to `main` itself, as the owner asked on Dec 26 | `claude/peaceful-gauss-da8bmx` |
 
 - **Edit only your own folder.** If you need a change in someone else's folder, message its owner with what and why,
   or send a patch for them to apply. Don't commit into their folder yourself.
 - **Read across folders freely.** Depend on another project through its documented interface (below), not through its
   internals.
+
+**Handing over:** every project keeps `docs/STATE.md` and `docs/DECISIONS.md` in its folder, so that a new session or account can
+continue at any time. [`HANDOFF.md`](HANDOFF.md) has the list, the rules and how to take over.
 
 ## Version numbers
 
@@ -124,7 +128,7 @@ Whatever is committed on `main` is live within a minute or two.
 | `/review/` | Game review in the browser | `review/`, built from `engine/web/` by `scripts/build-review.sh` | Engine (source), integrator (rebuild) |
 | `/teams/` → `/teambuilder/site/` | Team ratings | `teambuilder/site/index.html` (`npm run site`) | Teams |
 | `/app/` → `/app/site/` (live) | The app in the browser | static build in `app/site/` (`app/scripts/build-web.sh`), `app/index.html` redirects to it | App |
-| `/ladder/` | The engine's live ladder games | `ladder/index.html`, `ladder/games.json` (`ladder/record.js`) | Integrator |
+| `/ladder/`, `/ladder/bo3/`, `/ladder/random/`, `/ladder/random-singles/` | The engines' live ladder results, one page per battle type: best of one, best of three, random doubles, random singles | `ladder/index.html`, `ladder/bo3/`, `ladder/random/`, `ladder/random-singles/`, with `ladder/games.json`, `bo3.json`, `random.json`, `random-singles.json` (`ladder/record.js`) and the shared `random.js`, `ladder.css`, `common.js` | Integrator |
 | `/versus/` → the newest match, now `/versus/salamence3/` | Matches between our engines and versions, each page with links to the others and to the Elo ratings at `/versus/elo/` | `versus/*/` (`versus/viz/export.py`), `versus/elo/` (`versus/elo.py`) | Versus |
 
 - Pages use relative URLs only: the site lives under `/stockvish/`.
