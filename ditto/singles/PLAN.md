@@ -329,3 +329,12 @@ Speed here at four at once (as on the ladder machine): 6,400 lines or some 700 g
 **Match, its rule before any of its games** (`mr1.sh`): 1.5's exact spec with `roll=1:short=0.3` against 1.5's exact spec, both 0.6 s a choice, three runs of 6,600 s on four free cores
 (seeds 11001-11004, 11101-11104, 11201-11204), the second and third only if the first is not below 50%, read together: the whole 95% interval above 50%. Then a clean local server run at 2 s and `cargo test`: 1.6.
 At 2 s it has more than three times the games on, the plain search only more lines, which bring nothing; so 0.6 s is the harder test for it. No added games.
+
+### `roll` fails its match, and what `deeds` is worth (Dec 30, 16:23 UTC)
+
+`roll=1:short=0.3` against 1.5 at 0.6 s: **40.4% ±3.3 (676 games)**. Below 50%, so no further runs; `roll` is out and 1.5 stays.
+Looked for a fault: `deeds` on `roll` itself gives -0.24 ±0.39 a choice between turns (444 choices) and +0.47 ±0.28 for who comes in after a faint (543, `FORCED=1`): no sign of one in either half. The +0.31 of the first run is spread over all its parts.
+So **games played on by the policy misjudge moves**, though their results come near the searched games' truth for a position as a whole (`truth3`). Likely they reward what works only against a foe that does not search. Consequences:
+- `deeds`' reading "neither the better judge nor more lines helps" is not to be relied on either; only searched games and matches are.
+- `quick` games teach whole positions, not moves: no second round of them. It fits that `h6` judged better and played no better.
+- Next: the network learns from games with a search at each choice, and those must become cheaper. First, where the time of a line goes.

@@ -1,6 +1,6 @@
 //! `deeds SECONDS THREADS SEED EACH TIMES NET PLAY SPEC...`: what do players' choices bring, by whole games and not by a search's own figures? Games of PLAY against itself; at one choice in EACH (between turns, more than
 //! one on offer) every choice on offer is played out 2 x TIMES times: the foe's sets as the side to choose may guess them, the foe's move of this turn drawn from NET's policy (it knows its set), the rest of the game by the policy for both.
-//! Guess, foe's move and luck's seed are the same for all choices, so differences between them are sharper than the figures. A line for each: game, step, choices on offer; each SPEC's choice (its number);
+//! With FORCED=1 only choices the foe has no part in (who comes in after a faint). Guess, foe's move and luck's seed are the same for all choices, so differences between them are sharper than the figures. A line for each: game, step, choices on offer; each SPEC's choice (its number);
 //! Only choices the policy gives 3% or more, or that a SPEC took, are played out (the others: -1). Then for each choice: the policy's share, the first SPEC's share and win chance, wins in the first and in the second TIMES games. `train/scripts/deeds.py` adds up.
 use pikapro::*;
 use singles::{feat::feat, game::*, guess, net::Net, player::*, search::key, *};
@@ -14,11 +14,11 @@ fn step(b: &mut Battle, net: &Net, r: &mut BattleRng) {
 }
 fn main() {
     let a: Vec<String> = std::env::args().collect(); let n = |i: usize| a[i].parse::<u64>().unwrap(); let (most, th, seed, each, times) = (n(1), n(2), n(3), n(4), n(5) as usize); let net = Net::read(&a[6]).unwrap(); let play = Player::new(&a[7]); let ps: Vec<Player> = a[8..].iter().map(|s| Player::new(s)).collect();
-    guess::pool(); let t0 = std::time::Instant::now(); let next = AtomicU64::new(0); let out = Mutex::new(()); let mut guesser = play.clone(); guesser.worlds = 2 * times; guesser.open = false;
+    let forced = std::env::var("FORCED").is_ok(); guess::pool(); let t0 = std::time::Instant::now(); let next = AtomicU64::new(0); let out = Mutex::new(()); let mut guesser = play.clone(); guesser.worlds = 2 * times; guesser.open = false;
     std::thread::scope(|sc| for _ in 0..th { sc.spawn(|| { let base = battle(1, 2, 3); while t0.elapsed().as_secs() < most {
         let g = next.fetch_add(1, Ordering::Relaxed); let z = mix(seed ^ g << 16); let mut x = Game::new(mix(z), mix(z + 1), z + 2); let mut turn = 0u64;
         while !x.b.is_over() { turn += 1;
-            for me in SideId::BOTH { let y = mix(z ^ turn << 8 ^ me.index() as u64); if !x.asked(me) || !x.asked(me.foe()) || x.b.legal_actions(me).slot(0).len() < 2 || mix(y ^ 0x5a) % each != 0 || t0.elapsed().as_secs() >= most { continue }
+            for me in SideId::BOTH { let y = mix(z ^ turn << 8 ^ me.index() as u64); if !x.asked(me) || x.asked(me.foe()) == forced || x.b.legal_actions(me).slot(0).len() < 2 || mix(y ^ 0x5a) % each != 0 || t0.elapsed().as_secs() >= most { continue }
                 let k = &x.known[me.index()]; let truth = || x.truth(me); let found: Vec<_> = ps.iter().enumerate().map(|(i, p)| p.think(k, &truth, &x.b, &base, mix(y ^ (i as u64 + 2) << 7))).collect();
                 let l = *x.b.legal_actions(me); let acts: Vec<(SlotAction, u32)> = l.slot(0).iter().map(|a| (*a, key(&x.b, me, *a))).collect(); let mut won = vec![[0f32; 2]; acts.len()]; let mut pol = vec![0f32; acts.len()]; let mut r = BattleRng::new(Seed::fast(mix(y ^ 0xdeed)));
                 let ws = guesser.worlds(k, &truth, &base, mix(y ^ 0x33)); let mut worth = vec![0f32; acts.len()];
