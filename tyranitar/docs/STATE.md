@@ -35,8 +35,12 @@ everything including Dec 30. Log `S/w17/ship.log`, marker `ship.done`.
 - **The owner's decision (about 21:40 Dec 30):** the ladder route asks for gains on real turns and the proven gain is at previews; asked, the owner
   answered "yeah keep cooking", read by the session as: **if `cand17` passes all other tests, the team-preview gain counts as passing**; then v1.14
   goes to the Integrator and replaces v1.13 on both ladders.
-- **Next:** build `cand17`; 800 ladder-setup games against v1.13 (must not be behind: as for `cand13`, no margin); 960 Salamence and 1,000 Dragonite
-  games, the same games as v1.13's; unit tests; safety run.
+- **`S/w17/queue.sh`, waiting for `ship.done`, then runs by itself** (about 4 to 5 h): copies the four networks into `tyranitar/data`, builds
+  `S/cand17` from the branch, then **timed matches, nothing heavy beside them**:
+  800 ladder-setup games against v1.13 (`own.sh`: 400 open, seeds 96001-96008; 400 hidden, 96501-96508; read `python3 S/w17/own.py`; `own.done`; **rule:
+  not behind, no margin**); then 960 Salamence v1.0 and 1,000 Dragonite v1.7 games on v1.13's games (`crit.done`; read
+  `python3 S/w17/pass.py C17 cand17`; **rule: no worse within the error**).
+- **After that:** v1.14.0 build, unit tests, safety run, docs, Integrator and Versus.
 - **Real-game check, done 21:05** (`real.sh`: `br.txt`, `rep.txt`; Dec 30 games, networks that never saw them): previews, 1,523 games, refitted
   against current picks, both at 86% with memory: **+1.09 points a game** (95% +0.70 to +1.48). Turns, 9,208 of 1,519 games, `m4` over `ladder.net`:
   own judge +0.13 (-0.05 to +0.31), the first engine's +0.09 (-0.08 to +0.27), played out +0.08 (-0.17 to +0.33) points a turn: all ahead, **none
@@ -109,7 +113,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 |---|---|---|
 | `S/exp13`, `S/exp14`: **not pushed**, the failed `cand13`'s and `cand14`'s source and builds (`cand14`: `trust: 1.5` in `choose_worlds`); `exp13/head`: `replies_h` | 25 MB for `exp13` when last measured | source only by writing it again |
 | `S/exp15/tyranitar`: `cand15`'s source (now on the branch); build `S/cand15`; `S/v11/go15.sh`, `S/v13/match15.py`, `q15.sh`, `pass.py`, `final.sh`; `S/te41` | size not measured | from `c9c32516a`: embed `moves.net`, `see: 6, first: 24` |
-| `S/w17`: ladder rows for the refit check (made from public ladder games; may hold players' names, never commit) | size not measured | `go*.sh`, `fit*.sh`, `real.sh`, `ship.sh`, `b3/` (replays, holds players' names) and the new networks, with `S/tgt12`'s `decisions` and `picks` |
+| `S/w17`: ladder rows for the refit check (made from public ladder games; may hold players' names, never commit) | size not measured | `go*.sh`, `fit*.sh`, `real.sh`, `ship.sh`, `queue.sh`, `own.sh`, `b3/` (replays, holds players' names) and the new networks, with `S/tgt12`'s `decisions` and `picks` |
 | `S/w16`: private harness copy, `patch.py`, `p2.py`, `run*.sh`, `read.py`, `guess*.js`, `prior.js`, outputs `m/`; `S/tz1e` | size not measured | `patch.py` and small edits on a copy of `engine/harness`; `tz1e` from `804102837` |
 | `S/w15`: lesson rows `s1.rows`, networks `b1.net`, `q1.net`, `big.py`, `gen.sh`, `ceil.sh`, copies of `moves` and `regret`, `r1.sh`, `r2.sh`, `m1.sh`, `m2.sh` and outputs; `S/exp16`: their build | about 0.4 GB | rows: about 1 h with `src/bin/moves.rs` (seed 101) |
 | `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py`, `swap*.sh` with their patched arena (the `:other` and `stray` work; `panel15`, `panel16`, `pol/`) | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |

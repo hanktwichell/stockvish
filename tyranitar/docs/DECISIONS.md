@@ -610,3 +610,7 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Team S, 250 games, done 21:32: 148-102, mean opponent 1957, performance 2025, peak 2159, no crashes. Rating difference -22 ± 90 to v1.12 with the
   same team (159-92), -68 ± 95 to v1.9 (176-75), -123 ± 81 to Dragonite v1.14.1's unfinished Team S round on its own spreads (93-34). No ladder gain
   shown; the rounds were at different times. Round 2 (Floette + Garchomp-Z) has started.
+
+## 2026-12-30: order and rules of cand17's remaining tests (session)
+- 800 ladder-setup games against v1.13 (400 open, 400 hidden): not behind, no margin. Then 960 Salamence v1.0 and 1,000 Dragonite v1.7 games on v1.13's
+  games: no worse within the error. Then the v1.14.0 build, unit tests, safety run, docs, Integrator and Versus.
