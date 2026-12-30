@@ -1095,3 +1095,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Bar 1's opponents** (builder's report, clean rerun to be committed): all seven programs rebuilt from the releases' commits come out bit for bit the same, and every file they open is byte for byte the release's.
 - **Dragonite v1.14.1** starts its own preview program only with a setting `book=` (checked by me in its code). None of its published matches had it, nor does ours. On the ladder it may be a little stronger than in any of our matches. To be said beside its open-sheet result.
 - **Second copy of bar 2** may train before the freeze if no score is read and no track loses a machine; trained again if another build is frozen.
+
+## 2026-12-30 13:10: Track 5 is closed; the first of the six is out
+- **Rule 1 (draw among the good moves) loses 1.82 ± 0.73 points** in 12,000 simulator games, recounted by me from the raw file; it had to cost at most 0.7. Rule 2 went out at 10:14 (8.2 in 100 choices, 10 needed). Track 5 is closed, no new form. What an opponent gains by reading rule 1 wasn't measured.
+- **Bar 1's and bar 3's opponents:** clean rerun committed (75c34e10b): every file opened is the release's, and all settings are those of the published matches. That condition for the final test is met.
+- **Clean games of g3:** no fault in the latest units; closed sheets are running now. One look when complete.
+- **Track 5's machine** goes to track 3's repair match, or until then to the student's entry test.
