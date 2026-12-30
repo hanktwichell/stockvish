@@ -308,3 +308,9 @@ entry that overturns one names it.
 - Why asked: v1.6's first round (170-80) shows no gain over v1.4; `ladder_fit.py` says -173 ± 106, equal-rating bands say level (-0.0 ± 10.1 points); neither weaker nor equal is shown. The rounds were on different days against different opponents. It puts an old version back for a time, against D58's rule.
 - As it stands: no answer yet; v1.6 goes on with Team A Fake Out. The question of stopping at v1.6 (D64) is also still open.
 - Decided: owner's to decide.
+
+## D66. v1.4 and v1.6 run side by side on the ladder (Dec 30). Answers D65
+- What: the owner's words: "yes, run v1.4 and v1.6 side by side". Normal ladder, Team S Snow, 250 new games each, taking turns on one account, the same memory of opponents for both; earlier rounds don't count. A time-limited exception to D58. Best of three stays with v1.6. The integrator has been asked, not confirmed yet.
+- Rule, set before any game: one look when both have 250, no early stop on the score. `ladder_fit.py --cmp` between the two arms: v1.6 below v1.4 with the whole 95% interval under 0, the owner is told and v1.4 recommended back; otherwise v1.6 stays.
+- D64 (stop at v1.6 or not) stays open until this test is read.
+- Decided: owner (the test); session (the rule).

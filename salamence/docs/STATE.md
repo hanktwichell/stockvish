@@ -1,13 +1,13 @@
 # Salamence: state
 
-Updated: 2026-12-29 23:04 UTC
+Updated: 2026-12-30 01:30 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. **v1.6 (`8b0896f8a`, for machines without AMX only, `pvgrid=1`) is on the ladder since 07:07 Dec 29** in v1.4's place; v1.5 is too slow at preview there.
 **v1.6 also plays best of three, since 07:46 Dec 29,** in v1.2's place (it passed its second match against v1.2). **Nothing is running on this machine.**
 There is no v1.7: no untried candidate of our own has a measured reason to expect a gain. v1.6 (without AMX) and v1.5 (with) are the newest. v1.6's first ladder round showed no gain over v1.4 (neither weaker nor equal shown).
-**Open with the owner:** a side-by-side ladder test of v1.4 and v1.6, and whether to stop at v1.6 (Open questions).
+**The owner approved a side-by-side ladder test of v1.4 and v1.6** (Running now; start not confirmed). Still open: whether to stop at v1.6, until that test is read.
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
 same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+ paired games each on teams never trained or tuned on. **No version has met it.**
@@ -39,7 +39,13 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-Nothing on this machine (23:03 Dec 29).
+Nothing on this machine (01:30 Dec 30).
+
+### Waiting to start on the ladder machine: v1.4 and v1.6 side by side (owner, Dec 30: "yes, run v1.4 and v1.6 side by side")
+The integrator has been asked and has not confirmed a start. Normal ladder, Team S Snow, 250 new games each, taking turns on one account, the same memory of opponents for both; earlier rounds don't count.
+A time-limited exception to always replacing the old version. v1.6's round with Team A Fake Out may wait for it; best of three stays with v1.6.
+- **Rule, set before any game:** one look when both have 250, no early stop on the score. Main number: `ladder_fit.py --cmp` between the two arms of this test. v1.6 below v1.4 with the whole 95% interval under 0: tell the owner
+  and recommend v1.4 back; otherwise v1.6 stays. With 250 each only a fairly large difference can show.
 
 ### Finished (LOG.md has each)
 - **Best of three, v1.6 against v1.2** (Dec 29): first match not passed (seed `bo3a`, 52.4% ± 3.0, 419 of 800 sets; stays reported so), second passed by itself (seed `bo3b`, 52.8% ± 1.9, 1,057 of 2,000; lower end 50.9);
@@ -84,15 +90,15 @@ Nothing on this machine (23:03 Dec 29).
   Salamence only after their strength test, by January 7 at the latest, so that they don't measure against themselves. If their test in eight parts fails, they tell us.
 
 ## Next steps
-1. Follow v1.6's ladder results (normal and best of three) and report them to the owner.
+1. Get the integrator's confirmation that the side-by-side test has started; read it by its rule when both have 250. Report v1.6's ladder results (normal and best of three) to the owner.
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
-4. **v1.7:** waits for the owner's answer (Open questions). If work goes on, the best hope is Garchomp's networks, after their strength test or January 7 at the latest.
+4. **v1.7:** waits for the owner's answer on stopping at v1.6 (open until the side-by-side test is read). If work goes on, the best hope is Garchomp's networks, after their strength test or January 7 at the latest.
 5. Late rounds against Tyranitar v1.10: not seen in our own `final2` matches; nothing changed for it.
 
 ## Open questions and known faults
-- **With the owner, not decided: a side-by-side ladder test,** v1.4 and v1.6 taking turns over the same hours with Team S Snow, 250 games each. It would settle the ladder question; it puts an old version back for a time.
-- **With the owner since about 20:40 Dec 29:** stop at v1.6 and leave new gains to Garchomp (the session's recommendation), or keep working toward v1.7. Garchomp's STATE says "there will be no Salamence v1.7"; the owner
+- **The side-by-side result** (Running now) will say whether v1.4 is to be recommended back.
+- **With the owner since about 20:40 Dec 29, open until the side-by-side test is read:** stop at v1.6 and leave new gains to Garchomp (the session's recommendation), or keep working toward v1.7. Garchomp's STATE says "there will be no Salamence v1.7"; the owner
   hasn't said so in this session, and the standing request "through v1.10" holds until they answer. Garchomp's wide network showed no gain (50.35% ± 0.65 in battle, 50.43% ± 0.69 at preview; their tests).
 - **v1.6, two rare faults** (Garchomp's session, one on each side in their 16,000 games; not reproduced here): with only Struggle left after Pressure cost uses `tracker.js` didn't count, it plays without the request and says
   `move 1 1` for `move 1` (harmless there); Encore on Gigaton Hammer after a turn of Struggle gives an illegal answer (a stand-in is played). Also Pressure's extra use isn't counted for benched Pokémon or theirs.
