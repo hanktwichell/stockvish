@@ -51,7 +51,7 @@ games are played that way, and open sheets change who wins (Salamence does 6 to 
 
 ## Tyranitar v1.13 and Metagross v0.3 against the newest versions, without AMX
 
-Running since December 30, 2026: Tyranitar v1.13 (`b259b8a7`) and Metagross v0.3 (`54f7c92e`) against each other, against Dragonite (v1.14.1, `669ed34f`, with open sheets and v1.15, `30ceec1c`, with closed ones) and against
+Played December 30, 2026: Tyranitar v1.13 (`b259b8a7`) and Metagross v0.3 (`54f7c92e`) against each other, against Dragonite (v1.14.1, `669ed34f`, with open sheets and v1.15, `30ceec1c`, with closed ones) and against
 Salamence v1.6 (`8b0896f8`): 2,025 games in sets of three with open sheets and 2,250 games with closed sheets for each pair.
 
 All of it is played without AMX, which the ladder's machine lacks: `SAL_NOTILES` and `MG_NOTILES` turn it off, and Salamence's program stops a preview at 35 searches.
@@ -67,6 +67,7 @@ Metagross v0.3 is v0.2 with a memory of returning opponents, for closed sheets o
 - **Tyranitar v1.13 beat Metagross v0.3 1,365-885 (Metagross 39.3% ± 2.1) with closed sheets.** See `results/metagross14/RESULTS.md`.
 - **Dragonite v1.15 and Metagross v0.3 are about level with closed sheets: 1,157-1,093 (Dragonite 51.4% ± 2.4).** Dragonite won 47.6% of rounds 1 to 5 and 55.2% of rounds 6 to 10. See `results/metagross10/RESULTS.md`.
 - **Salamence v1.6 did slightly better than Tyranitar v1.13 with closed sheets: 1,174-1,076 (52.2% ± 2.1).** See `results/tyranitar31/RESULTS.md`.
+- **Tyranitar v1.13 beat Dragonite v1.15 1,309-941 (Dragonite 41.8% ± 2.1) with closed sheets.** Tyranitar did 3.8 points better (± 3.0) than v1.12 did. See `results/tyranitar33/RESULTS.md`.
 
 ## Dragonite v1.15 against Salamence v1.6 and Tyranitar v1.12, without AMX
 
