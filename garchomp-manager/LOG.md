@@ -1136,3 +1136,6 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence:** raw 53efbb0e3, before the look 3c25d347f. Own script: 2,000 complete pairs, swapped, no fault. **+1.52 ± 1.49 [+0.03, +3.02]**, open sheets, 1 s, seed 930100. At 99% it is not above 0.
 - **Decision:** passes, so the real test may follow. This is perfect knowledge; only a part is reachable, and only with open sheets. At a true +0.5 a 16,000-game match at 99% keeps it about 1 time in 8.
 - **Added before any data of the real test:** first count offline, on the audit's recorded open-sheet games, how much of the turns that go wrong through stat points `infer.js` puts right at the same decision. Under one third (the middle): stop, no match. The page's own bar (upper end under +1) lets a zero through about 3 times in 4, so it can't do that job.
+
+## 2026-12-30 20:50: track 3 part B, the bar for the count is one half
+- The builder had set the same count with a stricter bar before my message arrived. Its bar holds: under one half of the wrong turns recovered, B stops. No count has been made yet.
