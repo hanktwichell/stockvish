@@ -15,7 +15,7 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **4,100 clean games of `g3`: no fault** (Dec 30, 02:08), no turn mended or odd, slowest move 2,448 ms, preview 6,966 ms. Raw: `results/phase1/clean3/`.
 
-**The wide rounds are closed** (Dec 30, 08:20, [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)): round 1 51.19 ± 0.64, round 2 50.52 ± 0.64 [49.89, 51.16] against their start `w4`, needed a lower end above 50.5. No match at one second, no second strength test: **`g3` is the candidate.** The eight helpers are idle and wait for the manager.
+**The wide rounds are closed** (Dec 30, 08:20, [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)): round 1 51.19 ± 0.64, round 2 50.52 ± 0.64 [49.89, 51.16] against their start `w4`, needed a lower end above 50.5. No match at one second, no second strength test: **`g3` is the candidate.** **Running since 08:22: 16,000 more clean games of `g3`** (job `cleanf`, units 42 to 201, 20 a helper, commit `27b96dbdd`; rule in the log), over about 16:00 UTC; then `python3 candidate/match/clean.py DIR cleanf 201` with the 41 old units beside them.
 
 **On machine 0, meanwhile:**
 - **Strong habit players** ([`../habit/`](../habit/README.md)): **stopped by the rule** (Dec 30, 06:20): only four of twelve count (1, 2, 4, 8), six were needed. Using the four is a change of the final test, the owner's choice. No Showdown games of them until then.
@@ -26,7 +26,9 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 1. The clean games: done.
 2. The wide rounds: closed on Dec 30.
 3. [`FINAL_TEST.md`](FINAL_TEST.md) finished by the evening of Dec 30.
-4. About Jan 8: freeze.
+4. Half a page on memory of a returning opponent, after the student's look; nothing played for it before the manager's go.
+5. Salamence gets `r8` as soon as the owner has answered the final-test question, on Jan 7 at the latest (told on Dec 30).
+6. About Jan 8: freeze.
 
 The 100 teams of the final test are locked away (only on this machine, `S/draw1/reserved.txt`, and with the owner).
 
