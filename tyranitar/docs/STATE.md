@@ -43,18 +43,9 @@ Dec 30 games, which neither learned from. `brought` (previews; way `10` = the cu
 - **Next:** `replies` and `brought` (built from v1.13's code, `S/exp15/rel/release`) on the Dec 30 games, current against refitted, with networks that
   never saw those games; then a candidate whose shipped networks are refitted on all games, and the usual pass rule against v1.13. **Caution:**
   `cand13`'s refits gave small gains on replayed turns and none in games.
-- **Done 19:49, open sheets:** v1.13 told their true stat points against v1.13, 800 games, 2 s: **52.5% ± 3.5**, no errors (`read.py op`). Below the 53%
-  fixed beforehand, so **no stat-point inference is built and v1.14's work on hidden sets stops**: the estimate is 2.5 points (95% up to about 6) with
-  perfect knowledge, and real inference would get only a share of it.
-- **Done 18:26, one part of the set at a time** (hidden, 480 games each, same seeds; `read.py s i m p`): true items 50.2% ± 4.5 (1 logged error), moves
-  53.3 ± 4.5, nature and stat points 53.3 ± 4.5, the whole set 58.1 ± 4.4. No part stood out.
-- **Done 15:50, the fairer guesses, dropped** (`TYR_EVEN=1`, `sets=64`, `G_BG=0.1`): 50.5% ± 3.5 over 800 hidden games, 52% was needed. `TYR_EVEN`
-  stays in the code, off (`804102837`).
-- **What hidden information costs** (done 14:19, `S/w16/run.sh`; v1.13 told the truth against normal v1.13, hidden, 480 games an arm; `read.py sb s b`):
-  true sets and four **60.2% ± 4.4**, true sets only **58.1% ± 4.4**, true four only **52.3% ± 4.5** (1 logged error in that arm). **Sets are the
-  work, not the back pair.**
-- Why the guesses are off (overconfident: only the 8 likeliest whole sets are passed) and the prior's settings (near best): DECISIONS.md and
-  `S/w16/guess*.js`, `prior.js`. Speeding up is set aside too (`time4` 51.9% ± 3.3; the owner's rule).
+- **Hidden sets, stopped for v1.14** (numbers in [DECISIONS.md](DECISIONS.md)): telling v1.13 the true sets gave 58.1% ± 4.4 (sets and four 60.2); no one
+  part stood out; true stat points with open sheets 52.5% ± 3.5, under the 53% fixed beforehand; the fairer guesses 50.5% ± 3.5, dropped (`TYR_EVEN`
+  stays, off). Speeding up is set aside too (`time4` 51.9% ± 3.3; the owner's rule).
 
 **Earlier v1.14 work on move choice** (none became a candidate; numbers in [DECISIONS.md](DECISIONS.md)): lessons from our own searches alone don't close
 the gap; a one-turn look on the shortlist dropped; `see=8` 50.2% ± 3.2 against six, so six stays; late widening (off, `00caae275`) gave more nodes, no
