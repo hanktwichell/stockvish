@@ -1,5 +1,5 @@
 # v0.5: where we lose to the newest engines, and which part of us it is
-Started Dec 30, 22:15 UTC. Measuring only: Salamence's networks are a yardstick here and nothing of them goes into Metagross.
+Started Dec 30, 21:59 UTC. Measuring only: Salamence's networks are a yardstick here and nothing of them goes into Metagross.
 
 ## From Versus's records of v0.3 (`loss.py CHECKOUT/versus/results`)
 The mean of both engines' win chances, turn by turn, against the result. Points of win chance lost, 95% range by game:

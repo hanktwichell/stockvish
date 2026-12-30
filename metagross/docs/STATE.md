@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2026-12-30 17:08 UTC
+Updated: 2026-12-30 22:00 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -30,7 +30,10 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test at the speed of a machine without AMX (the ladder's has none).
 
 ## Running now
-Nothing. **Learning from ladder games** is finished ([`../exp/ladder/README.md`](../exp/ladder/README.md)): `nets/ladder.bin` (what opponents choose) failed its repeat and is off; the preview model (`pk=0.5`) passed and is v0.4. Next: closed sheets against Salamence v1.6 (36.7%) and Tyranitar v1.13 (39.3%), v0.3's largest gaps (`versus/results/metagross9` to `14` on `main`).
+**v0.5** (user, Dec 30: go on after v0.4): what the newest engines beat us with, [`../exp/swap/README.md`](../exp/swap/README.md) (records, plan, rule). Running since 21:59 UTC: `exp/swap/run.sh 6900` in the background, about 105 minutes; the same command goes on after a stop; it needs `/home/user/w/swap`
+(main's `engine` and `salamence` at `8b0896f8` with a copy of `metagross/`, `panel` built). Then `python3 exp/swap/score.py`.
+
+**Learning from ladder games** is finished ([`../exp/ladder/README.md`](../exp/ladder/README.md)): `nets/ladder.bin` failed its repeat and is off; the preview model (`pk=0.5`) is v0.4.
 
 **Finished Dec 29-30:** the parts of the memory apart, nothing to change (`../results/memory/README.md`); a larger network taught the search's values, no closer to them, dropped; the network taught by the search's values, 50.3% ± 1.3, dropped (`../exp/distil/README.md`); expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
