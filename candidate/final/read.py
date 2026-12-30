@@ -9,7 +9,7 @@ FROZEN = dict(sal='8b0896f8ad117529aa256e08ba48906280168b40', dra_open='669ed34f
 UNITS1 = {'sal-open': 100, 'sal-closed': 100, 'dra-open': 100, 'dra-closed': 10, 'tyr-open': 10, 'tyr-closed': 10, 'met-open': 10, 'met-closed': 10}      # of 200 games
 UNITS2 = {'ret': 6, 'hab': 408, 'str': 120, 'nor': 60}
 GAMES2 = {'ret': 200, 'hab': 50, 'str': 100, 'nor': 50}
-TEAMS = 'f781c77b'; bad = collections.defaultdict(collections.Counter); slow = collections.Counter(); late = []; seeds = set(); runners = set(); moves = 0
+TEAMS = 'f781c77b'; bad = collections.defaultdict(collections.Counter); slow = collections.Counter(); late = []; seeds = set(); runners = set(); moves = quick = 0
 def ci(x): n = len(x); m = sum(x) / n; return 100 * m, 196 * math.sqrt(sum((a - m) ** 2 for a in x) / (n - 1) / n)
 def show(name, m, e): print(f'{name}: {m:+.2f} ± {e:.2f} [{m - e:.2f}, {m + e:.2f}]' if BAR != '1' else f'{name}: {m:.2f} ± {e:.2f} [{m - e:.2f}, {m + e:.2f}]')
 def unit(job, u):
@@ -21,7 +21,7 @@ def check(job, u, m):
     assert TRY or (m['teams'] == TEAMS and m['seed'] == f'final-1-{job}-{u}'), (job, u, 'teams or seed')
 def clean(job, u, x, z, k):
     """our side only: z its index in the pairs of numbers, k its name in trouble"""
-    global moves; bad[k].update(x['trouble'][k]); moves += x['moves'][z]; slow['move'] = max(slow['move'], x['slow'][z]); slow['preview'] = max(slow['preview'], x['slowPv'][z])
+    global moves, quick; quick += x['quick'][z]; bad[k].update(x['trouble'][k]); moves += x['moves'][z]; slow['move'] = max(slow['move'], x['slow'][z]); slow['preview'] = max(slow['preview'], x['slowPv'][z])
     if x['slow'][z] > 3000 or x['slowPv'][z] >= 8000: late.append((job, u, x.get('pair'), x['g'], x['slow'][z], x['slowPv'][z]))
 def have(job, n): return sorted(int(re.search(r'\.(\d+)\.txz$', f).group(1)) for f in glob.glob(f'{D}/f1.trial.{job}.*.txz')) if TRY else range(1, n + 1)
 def verdict(lo, hi, line=0.0): return 'PASS' if lo > line else 'FAIL' if hi < line else 'NOT SHOWN'
@@ -35,11 +35,12 @@ if BAR == '1':
             assert sorted(p) == [(a, c) for a in range(m['pairs']) for c in (0, 1)] and (TRY or m['pairs'] == 100), (job, u, len(p)); q = [(p[a, 0] + p[a, 1]) / 2 for a in range(m['pairs'])]; P += q
             B += [sum(v) / len(v) for h in (0, 1) for v in [q[h::2]] if v]      # one memory for each half of a unit's pairs
         if TRY or not P: print(f'{job}: {len(us)} units read'); continue
-        a, e = ci(P); c, f = ci(B); v = verdict(a - e, a + e, 50); show(f'{job}, {2 * len(P):,} games', a, e); print(f'   by memories ± {f:.2f}' + ('' if verdict(c - f, c + f, 50) == v else f': {verdict(c - f, c + f, 50)}, which belongs in the same sentence') + f'; {v}' + ('; reaches the goal of 60' if a >= 60 else '')); out.append(v)
+        a, e = ci(P); c, f = ci(B); v = verdict(a - e, a + e, 50); show(f'{job}, {2 * len(P):,} games', a, e)
         # teams: a pair (i, j) shares i and j with others; variance of the mean with pairs that share a team counted together (two-way cluster on a symmetric pair)
         K = list(T); r = {k: sum(x - a / 100 for x in T[k]) for k in K}; N = sum(len(T[k]) for k in K); at = collections.defaultdict(float)
         for k in K: [at.__setitem__(i, at[i] + r[k]) for i in set(k)]
-        var = (sum(x * x for x in at.values()) - sum(x * x for x in r.values())) / N ** 2; print(f'   allowing for teams ± {196 * math.sqrt(max(var, (e / 196) ** 2)):.2f}')
+        h = 196 * math.sqrt(max((sum(x * x for x in at.values()) - sum(x * x for x in r.values())) / N ** 2, (e / 196) ** 2)); low = [n for n, x in (('memories', c - f), ('teams', a - h)) if x <= 50]
+        print(f'   by memories ± {f:.2f}, by teams ± {h:.2f}; {v}' + (f' BY PAIRS, BUT NOT SHOWN BY {" OR ".join(low).upper()}: never to be called a plain pass' if v == 'PASS' and low else '') + ('; reaches the goal of 60' if a >= 60 else '')); out.append(v + (f' by pairs, not by {" or ".join(low)}' if v == 'PASS' and low else ''))
 else:
     def arms(job, one, two):
         """[(unit's match.json, [one arm's result minus the other's, game by game])]"""
@@ -72,6 +73,8 @@ else:
             m, e = wide('rule-based and human-like players, ours minus the best engine', flat(R), blocks(R, 50)); out.append(verdict(m - e, m + e, -3)); print('  ', out[-1], '(lower end above -3)')
             for k in ('rules', 'human'): x = [y for y in R if y[0]['foe'] == k]; print(f'   {k}: {ci(flat(x))[0]:+.2f} ± {ci(blocks(x, 50))[1]:.2f}; ours wins {100 * sum(sum(y[2]) for y in x) / sum(len(y[2]) for y in x):.1f}')
 assert len(runners) <= 1, 'units differ in the runner'
-F = {k: v for s in bad.values() for k, v in s.items() if v}; hard = {k: v for k, v in F.items() if k != 'trapped'}
-print(f'bar 6, our side: {moves:,} moves; trouble {F or "none"}; slowest move {slow["move"]} ms, preview {slow["preview"]} ms; over 3 s or 8 s: {late or "none"}: ' + ('CLEAN' if not hard and not late else 'NOT CLEAN'))
-if not TRY: print(f'BAR {BAR}:', 'PASS' if out and all(v == 'PASS' for v in out) else 'FAIL' if 'FAIL' in out else 'NOT SHOWN', out)
+F = {k: v for s in bad.values() for k, v in s.items() if v}; hidden = F.get('trapped', 0); hard = sum(v for k, v in F.items() if k != 'trapped')
+print(f'bar 6, our side: {moves:,} moves; faults {hard} without and {hard + hidden} with choices refused for something no player could see (which of the two counts: the owner, else with them); {F or "no trouble"}')
+print(f'   slowest move {slow["move"]} ms, preview {slow["preview"]} ms; over 3 s or 8 s: {late or "none"}; answers under 1 s: {quick:,} of {moves:,}')
+print('   ' + ('NOT CLEAN' if hard or late else 'clean but for hidden refusals' if hidden else 'clean') + (', but for the answers under 1 s, if "1 to 3 seconds" is read word for word' if quick else ''))
+if not TRY: print(f'BAR {BAR}:', 'PASS' if out and all(v == 'PASS' for v in out) else 'FAIL' if 'FAIL' in out else 'NOT SHOWN' if 'NOT SHOWN' in out or not out else 'PASS WITH A RESERVATION', out)

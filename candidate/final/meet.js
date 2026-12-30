@@ -44,7 +44,7 @@ const pick = s => { const r = rng(hashSeed(s)), i = r.int(teams.length); let j =
     const res = await runBattle({seed: `${E.SEED}:${g}`, p1: side(o[0]), p2: side(o[1]), keepLog: !!E.LOGS}), w = {p1: o[0], p2: o[1]}[res.winner];
     if (E.LOGS) fs.appendFileSync(path.join(E.OUT, `logs.${K}.jsonl`), JSON.stringify({pair: K, g, log: res.log || res.logs || null}) + '\n');
     fs.appendFileSync(file, JSON.stringify({arm: K, pair: K, g, names: s, teams: [teams[us].name, teams[them].name], p1: o[0] ? 'them' : 'us', winner: w === undefined ? null : w ? 'them' : 'us', turns: res.turns, seconds: Math.round((Date.now() - t0) / 100) / 10,
-      slow, slowPv, moves: took.map(x => x.length), mean: took.map(x => Math.round(x.reduce((a, y) => a + y, 0) / Math.max(1, x.length))),
+      slow, slowPv, moves: took.map(x => x.length), quick: took.map(x => x.filter(t => t < 1000).length), mean: took.map(x => Math.round(x.reduce((a, y) => a + y, 0) / Math.max(1, x.length))),
       trouble: Object.fromEntries(['us', 'them'].map((k, z) => [k, Object.fromEntries(['fallbacks', 'rejected', 'trapped', 'illegal', 'corrected', 'errors', 'timeouts', 'crashes', 'restarts'].map(q => [q, ((players[z].stats || {})[q] || 0) - (before[z][q] || 0)]).filter(y => y[1]))])),
       why: memo.flatMap((m, z) => ((m && m.thinking) || []).filter(t => t.why).map(t => `${z ? 'them' : 'us'} turn ${t.turn}: ${t.why}`))}) + '\n');
   }
