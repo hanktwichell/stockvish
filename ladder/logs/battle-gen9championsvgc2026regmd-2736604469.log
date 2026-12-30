@@ -1,0 +1,169 @@
+|t:|1798657257
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2012
+|player|p2|Opponent|acetrainerf|1936
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798657265
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|turn|1
+|
+|t:|1798657267
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Kingambit|Sucker Punch|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|14/100
+|move|p2a: Salamence|Hyper Voice|p1a: Raichu
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|90/137
+|
+|upkeep
+|
+|t:|1798657268
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|2
+|
+|t:|1798657275
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Ninetales|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Sylveon|73/100
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798657279
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|3
+|
+|t:|1798657283
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Raichu|Focus Blast|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Sylveon|Hyper Voice|p1a: Kingambit|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798657287
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Ninetales|Blizzard|p2a: Sylveon|[spread] p2a,p2b
+|-damage|p2a: Sylveon|46/100
+|-damage|p2b: Raichu|56/100
+|move|p2b: Raichu|Encore|p1b: Ninetales
+|-start|p1b: Ninetales|Encore
+|move|p2a: Sylveon|Hyper Voice|p1b: Ninetales|[spread] p1a,p1b
+|-crit|p1b: Ninetales
+|-damage|p1a: Kingambit|117/207
+|-damage|p1b: Ninetales|26/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798657292
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Ninetales|Blizzard|p2a: Sylveon|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-damage|p2a: Sylveon|15/100
+|move|p2a: Sylveon|Hyper Voice|p1b: Ninetales|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798657292
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|90/137
+|turn|6
+|
+|t:|1798657294
+|switch|p2a: Salamence|Salamence-Mega, L50, F|100/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Raichu|Focus Blast|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|none
+|upkeep
+|
+|t:|1798657296
+|switch|p2b: Sylveon|Sylveon, L50, F|15/100
+|turn|7
+|
+|t:|1798657300
+|move|p1b: Raichu|Focus Blast|p2b: Sylveon
+|-resisted|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p2a: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Raichu|1
+|-damage|p1a: Kingambit|82/207
+|-damage|p1b: Raichu|55/137
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Salamence
+|-damage|p2a: Salamence|46/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798657302
+|move|p1b: Raichu|Zap Cannon|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|win|StockvishMetagross

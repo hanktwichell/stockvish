@@ -1,0 +1,182 @@
+|t:|1798657870
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2057
+|player|p2|Opponent|acetrainerf|1944
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798657879
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|turn|1
+|
+|t:|1798657881
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Sylveon|Detect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Raichu|Fake Out|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|103/137
+|-damage|p1b: Ceruledge|105/150
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798657883
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Salamence|Double-Edge|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Ceruledge|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|72/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|109/150|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1798657885
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Raichu
+|-ability|p2a: Raichu|Lightning Rod|boost
+|-boost|p2a: Raichu|spa|1
+|move|p2b: Sylveon|Hyper Voice|p1a: Ceruledge|[spread] p1b
+|-activate|p1a: Ceruledge|move: Protect
+|-damage|p1b: Raichu|7/137
+|
+|upkeep
+|turn|4
+|
+|t:|1798657887
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Sylveon|Quick Attack|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|94/150
+|move|p1a: Raichu|Focus Blast|p2a: Raichu
+|-damage|p2a: Raichu|42/100
+|move|p2a: Raichu|Encore|p1a: Raichu
+|-start|p1a: Raichu|Encore
+|
+|upkeep
+|turn|5
+|
+|t:|1798657890
+|move|p2b: Sylveon|Quick Attack|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Raichu|Encore|p1b: Ceruledge
+|-start|p1b: Ceruledge|Encore
+|move|p1b: Ceruledge|Ally Switch||[still]
+|-fail|p1b: Ceruledge|move: Ally Switch
+|
+|upkeep
+|
+|t:|1798657890
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|6
+|
+|t:|1798657893
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Ninetales|Encore|p2b: Sylveon
+|-start|p2b: Sylveon|Encore
+|move|p2b: Sylveon|Quick Attack|p1a: Ninetales
+|-damage|p1a: Ninetales|129/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798657895
+|switch|p2b: Raichu|Raichu, L50, F|42/100
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798657896
+|switch|p1b: Ceruledge|Ceruledge, L50, M|94/150
+|turn|8
+|
+|t:|1798657898
+|move|p2a: Kingambit|Sucker Punch|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Ninetales|Encore|p2a: Kingambit
+|-start|p2a: Kingambit|Encore
+|move|p2b: Raichu|Encore||[still]
+|-fail|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798657900
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Ninetales|Blizzard|p2b: Raichu|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-damage|p2a: Sylveon|72/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798657902
+|move|p1a: Ninetales|Blizzard|p2a: Sylveon|[spread] p2a,p2b
+|-damage|p2a: Sylveon|44/100
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Sylveon|Hyper Beam|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|-mustrecharge|p2a: Sylveon
+|faint|p1a: Ninetales
+|
+|win|Opponent
