@@ -839,3 +839,8 @@ Rule 3's match started at 01:22 UTC: v1.6 from `823bb98dc` (sha256 `d46da8404d72
 - **Plan:** after the battle network's test, a build with these repairs and Garchomp's two is made whatever that test says, with the network only if it passes. Its rule for a number is set before its Showdown match.
 
 **The repaired build is made** (11:20 UTC, Dec 30): v1.6's play with Dragonite's two repairs of the shared position code (`c9e44f272`, `87560e141`, taken over as they are) and Garchomp's `open_moves.patch` (credited: two rare illegal answers). All 10 of our crate's tests pass, the 10 of the position code, and the harness's tracker, state, engine player and battle tests (one skipped by itself). No games yet; it has no number. The battle network's test goes on beside it: it counts steps, not time.
+
+**Versus on v1.6 against Tyranitar v1.13 and Metagross v0.3** (11:47 UTC, Dec 30; `versus/results/tyranitar30`, `tyranitar31`, `metagross11`, `metagross12`, their `829e27a6f`; not recounted here), without AMX, no trouble:
+- Tyranitar v1.13: closed 1,174-1,076 (**52.2% +- 2.1**), open 1,037-988 (51.2% +- 2.3, not shown ahead; first games of a set 54.5%, second and third 49.6%).
+- Metagross v0.3: closed 1,424-826 (**63.3% +- 2.0**), open 1,132-893 (**55.9% +- 2.0**).
+- Elo 1946 +- 23. Previews by the battle network only: 24 games of the closed Metagross match, 6 of the closed Tyranitar match. With Dragonite v1.15 (61.6 closed) v1.6 is ahead of every newest engine with closed sheets, against Tyranitar by a little; the brief's 65% isn't met against any.
