@@ -29,7 +29,7 @@ const SIDE_DURATION = {tailwind: 4, reflect: 5, lightscreen: 5, auroraveil: 5, s
 const FIELD_DURATION = {trickroom: 5, gravity: 5, magicroom: 5, wonderroom: 5, mudsport: 5, watersport: 5};
 // volatiles with fixed durations (Showdown condition.duration); others are tracked as present/absent
 const VOLATILE_DURATION = {taunt: 3, encore: 3, yawn: 2, healblock: 5, throatchop: 2, magnetrise: 5,
-  telekinesis: 3, embargo: 5, laserfocus: 2, charge: 2, slowstart: 5, tarshot: 0, disable: 4, torment: 0};
+  telekinesis: 3, embargo: 5, laserfocus: 2, charge: 2, partiallytrapped: 5, slowstart: 5, tarshot: 0, disable: 4, torment: 0};
 // moves that lock the user in for 2-3 turns (Showdown's 'lockedmove' volatile)
 const RAMPAGE_MOVES = new Set(['outrage', 'petaldance', 'ragingfury', 'thrash']);
 
@@ -38,9 +38,13 @@ const SINGLE_TURN = new Set(['protect', 'detect', 'spikyshield', 'kingsshield', 
   'roost', 'focuspunch', 'beakblast', 'shelltrap', 'magiccoat', 'snatch', 'quickguard', 'wideguard',
   'craftyshield', 'matblock', 'flinch', 'electrify', 'powder', 'instruct', 'shelltrapcharge']);
 
+// moves that bind their target for 4-5 turns ('partiallytrapped')
+const BINDING_MOVES = new Set(['bind', 'clamp', 'firespin', 'infestation', 'magmastorm', 'sandtomb', 'snaptrap', 'thundercage',
+  'whirlpool', 'wrap']);
+
 const BATON_PASSED = ['substitute', 'confusion', 'leechseed', 'perishsong', 'focusenergy', 'magnetrise', 'aquaring',
   'ingrain', 'curse', 'embargo', 'gastroacid', 'healblock', 'laserfocus', 'lockon', 'powertrick', 'telekinesis',
-  'powershift'];
+  'powershift', 'partiallytrapped'];
 
 function parseIdent(s) {
   // "p2a: Garchomp" | "p2: Garchomp" | "p2a" (empty slot)
@@ -351,6 +355,7 @@ class Tracker {
         if (!m || m.fainted) continue;
         for (const [k, v] of Object.entries(m.volatiles)) {
           if (k === 'confusion') v.turns++; // elapsed, the real duration is random (2-5)
+          else if (k === 'partiallytrapped') v.turns = Math.max(1, v.turns - 1); // 5 or 6, hidden: still on after five, it ends next
           else if (typeof v.turns === 'number' && v.turns > 0 && VOLATILE_DURATION[k]) v.turns--;
         }
         if (m.status === 'tox') m.statusTurns++;
@@ -429,7 +434,7 @@ class Tracker {
     const from = kw.from ? String(kw.from) : '';
     let passed = null;
     if (prev && prev !== m && /Baton Pass/i.test(from)) {
-      passed = {boosts: {...prev.boosts}, volatiles: {}};
+      passed = {boosts: {...prev.boosts}, volatiles: {}, protectCount: prev.protectCount};
       for (const k of BATON_PASSED) if (prev.volatiles[k]) passed.volatiles[k] = {...prev.volatiles[k]};
     } else if (prev && prev !== m && /Shed Tail/i.test(from) && prev.volatiles.substitute) {
       passed = {boosts: {}, volatiles: {substitute: {...prev.volatiles.substitute}}};
@@ -453,7 +458,7 @@ class Tracker {
     if (m.status === 'tox') m.statusTurns = 0;
     m.illusionStart = {hp: m.hp, maxhp: m.maxhp, exact: m.exact, movesKnown: m.moves.length};
     m.shownAs = own ? parseIdent(shown).name : null;
-    if (passed) { m.boosts = passed.boosts; Object.assign(m.volatiles, passed.volatiles); }
+    if (passed) { m.boosts = passed.boosts; Object.assign(m.volatiles, passed.volatiles); m.protectCount = passed.protectCount || 0; }
     this.setHP(m, args[2]);
     this.events.push({type: isDrag ? 'drag' : 'switch', turn: this.turn, side: id.side, slot: id.slot,
       mon: m.name, species: m.species, index: this.moveIndex++});
@@ -657,6 +662,8 @@ class Tracker {
     const rid = effectId(reason);
     if (rid === 'slp' || rid === 'frz') m.statusTurns++;   // both have a last turn (Champions: freeze thaws by the third)
     delete m.volatiles.twoturnmove;   // Showdown's onMoveAborted
+    delete m.volatiles.glaiverush;
+    delete m.volatiles.destinybond;
     if (rid === 'recharge') delete m.volatiles.mustrecharge;
     m.moveActions++;
     m.actedThisTurn = true;
@@ -678,6 +685,8 @@ class Tracker {
     const action = !from || locked || /Dancer|Instruct/i.test(from);
     if (own) this.revealMove(m, move, true);
     if (action) {
+      delete m.volatiles.glaiverush;   // both last until the user's next move
+      delete m.volatiles.destinybond;
       m.moveActions++;
       m.itemIsNew = false;
       m.lastMove = move;
@@ -835,6 +844,11 @@ class Tracker {
     if (id === 'encore') v.move = m.lastMove;
     if (id === 'disable' && args[2]) v.move = toID(args[2]);
     if (id === 'substitute') v.hp = m.exact ? Math.floor(m.maxhp / 4) : null;
+    if (id === 'leechseed') {
+      // whoever stands in the planter's slot gets the HP: that slot, and whether it is on the seeded one's own side
+      const by = this.lastMoveEvent, src = by && this.sides[by.side].mons.find(x => x.name === by.mon);
+      if (src && src.slot !== null) { v.slot = src.slot; v.ally = by.side === m.side; }
+    }
     m.volatiles[id] = v;
   }
   on__end(args, kw) {
@@ -845,8 +859,13 @@ class Tracker {
     // a move that breaks a Substitute prints -end with no -activate|[damage]; it still counts as hitting
     const mv = this.lastMoveEvent;
     if (id === 'substitute' && mv && (mv.side !== m.side || mv.mon !== m.name)) mv.subHit = true;
-    delete m.volatiles[id];
+    delete m.volatiles[kw.partiallytrapped && id !== 'octolock' ? 'partiallytrapped' : id];
     if (kw.from) this.revealFrom(kw.from, kw.of ? this.mon(kw.of) : m);
+  }
+  on__singlemove(args) {
+    // Glaive Rush (hit for double, never missed) and Destiny Bond
+    const m = this.mon(args[0]), id = effectId(args[1]);
+    if (m && (id === 'glaiverush' || id === 'destinybond')) m.volatiles[id] = {};
   }
   on__singleturn(args, kw) {
     const m = this.mon(args[0]);
@@ -869,6 +888,10 @@ class Tracker {
       // the two swap items: each -item line that follows shows what the other one came with, unless that was known
       const o = this.mon(kw.of);
       this.swapped = o ? new Map([[m, o], [o, m]].map(([to, giver]) => [to, giver.itemKnown ? null : giver])) : null;
+    }
+    if (m && BINDING_MOVES.has(effectId(eff)) && kw.of) {
+      const o = this.mon(kw.of);
+      m.volatiles.partiallytrapped = {turns: o && this.itemOf(o) === 'gripclaw' ? 8 : 5, slot: o ? o.slot : null};
     }
     if (m && effectId(eff) === 'commander' && kw.of) {
       // Commander: the Tatsugiri is inside its Dondozo until the Dondozo faints or switches out
@@ -1097,6 +1120,8 @@ class Tracker {
       else if (k === 'confusion') out.push(`confusion:${v.turns}`);
       else if (k === 'typechange') out.push(`typechange:${toID(v.value || '')}`);
       else if (k === 'twoturnmove') out.push(`twoturnmove:${v.move}`);
+      else if (k === 'leechseed') out.push(v.slot === undefined ? k : `leechseed:${v.slot}${v.ally ? ':ally' : ''}`);
+      else if (k === 'partiallytrapped') out.push(`${k}:${v.turns}${v.slot === null ? '' : `:${v.slot}`}`);
       else if (k === 'lockedmove') out.push(`lockedmove:${v.move}:${v.uses}`);
       else if (typeof v.turns === 'number') out.push(`${k}:${v.turns}`);
       else out.push(k);
