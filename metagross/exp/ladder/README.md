@@ -81,3 +81,5 @@ By the rule below, step 3 tests `pk=0.5` alone (`run_full.sh`'s second arm chang
 `run_full.sh`: v0.3's settings against the candidate `people=ladder:plean=0.4:pk=0.5` added to them, Salamence v1.3, 2 s and 8 s, 300 pairs an arm on the 100 development teams, seed `v04`, our matrix tiles off as on the ladder's machine.
 Passed if the candidate's difference on the same pairs is not worse than -3 points and no illegal, late or fallback move is counted. With about ±5 of noise this catches harm of 8 points or more, not of 3.
 If step 2's repeat fails, only `pk=0.5` is tested.
+
+**A slip (15:10 UTC):** `run_full.sh` prints games, not pairs; 500 and 460 were taken for finished arms and the scores were read at 250 and 230 pairs, against the rule. Nothing was changed after it and the match goes on to 300 pairs an arm; the rule is applied to the full match only.

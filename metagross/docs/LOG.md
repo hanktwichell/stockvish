@@ -286,3 +286,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 09:33 UTC: leaning on the preview model with share 0.5 is worth +2.2 ± 1.2 points on later ladder games and +1.4 ± 0.3 on new opponents (our own network's judgement); passes its rule, joins the candidate.
 - 10:00 UTC: leaning on `nets/ladder.bin` in the simulator, 12,000 games: share 0.4 +3.8 ± 2.4 against ladder-like opponents, -0.5 ± 2.4 against strong ones; 0.2 +3.3 ± 2.3 and +0.3 ± 2.4. By the rule 0.4 is repeated alone on seed 612.
 - 11:24 UTC: the repeat (seed 612, 8,000 new games): share 0.4 +2.1 ± 1.7 loose, -2.9 ± 1.7 strict; fails the -2 limit, so the choice network stays out. Step 3 starts with the preview model alone (`pk=0.5`).
+- 15:10 UTC: step 3 scores read early by mistake (games taken for pairs, 250 and 230 of 300); match goes on unchanged. One v0.3 game had two illegal answers, probably an Imprison ending; reproduction in `exp/seal/play.js`, not run yet.
