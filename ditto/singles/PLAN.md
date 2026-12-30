@@ -288,3 +288,10 @@ at 1,000 games. (An honest estimate does not show that better play was not there
 - **`truth_net.py` now takes all three sets of `truth`**, 5,066 positions, searched games with hidden sets only. `h5` less `h3` there -13.1 ±4.5, as on the first set.
 - **`h6`, its rule before any of its positions** (`then6.sh`, runs by itself from 06:03 UTC Dec 30): 32 files of `quick` (some 3 million positions, 12 million results, about four hours); `h5` trained on with them, `around`'s 1.8 million and rounds 7 and 8, two passes at 1e-3. Judged beside `h5` as `h5` was beside `h3` (result loss on `g8-40`, `g7-40`, `g6-24`, `g5-8`; distance on `truth`'s positions): one better with its whole range, neither worse with its whole range.
   Then the match (`mh6.sh`): 1.5's exact spec with either network, 0.3 s, two runs of 6,600 s (seeds 9901-9904, 10001-10004), the second only if the first is not below 50%, read together: the whole 95% interval above 50%, a clean local server run and `cargo test`: 1.6. No added games.
+
+### h6 judged (Dec 30, 10:33 UTC)
+
+Against h5 on the held-out games: result −0.0056 ±0.0028, policy +0.0003 ±0.0004 (unchanged). Distance from the truth
+(5,066 positions): 268.7 against 289.9, −21.2 ±6.9. Engine check 0 of 10,000 off. Both judgements are better with their
+whole range and neither is worse, so by the rule h6 plays 1.5: started 10:33 UTC, `train/scripts/mh6.sh`, two runs of
+6,600 s, over about 14:15 UTC.
