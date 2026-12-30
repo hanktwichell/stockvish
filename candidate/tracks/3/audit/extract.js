@@ -1,10 +1,10 @@
 'use strict';
 // extract.js HARNESS GAMES.jsonl... > turns.jsonl: for every turn and each side's view, the state g3's harness builds at the turn's start, with the true sets filled in, both real choices,
-// and what Showdown then did. kind: "move" (a turn), "replace" (replacements after a turn), "mid" (a switch in mid-turn: the state only).
+// and what Showdown then did. RAW=1: the state as the player sends it (closed sheets with infer.js). kind: "move" (a turn), "replace" (replacements after a turn), "mid" (a switch in mid-turn: the state only).
 const fs = require('fs'), path = require('path');
 const [H, ...FILES] = process.argv.slice(2);
 const at = f => require(path.join(path.resolve(H), f));
-const {replay} = at('lib/replay'), {Teams, dex, toID} = at('lib/sd'), {StateBuilder, baseSpeciesOf} = at('state.js'), {openSheet} = at('battle.js');
+const RAW = !!process.env.RAW, {Inference} = at('infer.js'), {replay} = at('lib/replay'), {Teams, dex, toID} = at('lib/sd'), {StateBuilder, baseSpeciesOf} = at('state.js'), {openSheet} = at('battle.js');
 const base = n => toID(dex.species.get(n).baseSpecies);
 
 function snap(b) {
@@ -60,7 +60,7 @@ function withTruth(state, team, brought) {
 
 for (const file of FILES) for (const line of fs.readFileSync(file, 'utf8').split('\n').filter(Boolean)) {
   const game = JSON.parse(line);
-  const builders = {}, teams = {};
+  const builders = {}, infers = {}, teams = {};
   let open = null, rows = [];
   const flush = b => { if (!open) return; const after = snap(b); for (const r of open.rows) rows.push({...r, acts: open.acts, mids: open.mids, after}); open = null; };
   const {battle} = replay(game.inputLog, (b, side, request, logs, choice) => {
@@ -74,11 +74,17 @@ for (const file of FILES) for (const line of fs.readFileSync(file, 'utf8').split
     const kind = !request.forceSwitch ? 'move' : mid ? 'mid' : 'replace';
     const key = `${b.turn}:${kind}`;
     if (kind !== 'mid' && open && open.key !== key) flush(b);
-    const state = sb.build(request, null);
+    let inference = null;
+    if (RAW && game.mode === 'cts') {   // as the player does: what damage and turn order say of the foe's sets
+      const inf = infers[side] ||= {it: new Inference({side, team: teams[side]}), fed: 0};
+      for (; inf.fed < lines.length; inf.fed++) inf.it.feed(lines[inf.fed]);
+      sb.update(); inference = inf.it.forState(sb.tracker);
+    }
+    const state = sb.build(request, inference);
     sb.chose(request, choice);
     if (!state) return;
     const brought = new Set(b.getSide(foe).pokemon.map(p => base(p.species.name)));
-    const rec = {game: game.game, mode: game.mode, turn: b.turn, view: si, kind, state: withTruth(state, teams[foe], brought), before: snap(b)};
+    const rec = {game: game.game, mode: game.mode, turn: b.turn, view: si, kind, state: RAW ? state : withTruth(state, teams[foe], brought), before: snap(b)};
     if (kind === 'mid') {
       rows.push(rec);
       if (open) acts(choice, request, b, side).forEach((a, slot) => { if (a && a.switchTo) open.mids.push({side: si, slot, to: a.switchTo}); });

@@ -190,7 +190,9 @@ fn main() {
         let mut r = Xoshiro::new(5);
         let (st, mut off) = match from_json_sampled(&v["state"], Some(&mut r)) {
             Err(e) => (vec![], vec![format!("rebuild {e}")]),
-            Ok(p) => (static_diff(&p.battle, &v["before"]), vec![]),
+            Ok(p) => {
+                if std::env::var("DUMP").is_ok() { for s in 0..2 { for i in 0..p.battle.sides[s].n as usize { let m = &p.battle.sides[s].mons[i]; eprintln!("{s} {} base {} ab {} hp {}/{} active {}", dex().sp(m.species).name, dex().sp(m.base_species).name, dex().ability(m.ability).name, m.hp, m.maxhp, p.battle.sides[s].active.contains(&(i as u8))); } } }
+                (static_diff(&p.battle, &v["before"]), vec![]) }
         };
         if off.is_empty() && v["kind"] != "mid" {
             let run = |n| std::panic::catch_unwind(|| play(&v, n)).unwrap_or(Err("panic".into())).unwrap_or_else(|e| vec![e]);

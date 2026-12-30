@@ -1,0 +1,488 @@
+From 9912b22f327885b9a2cdc8ec9253a9f6d2794122 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 30 Dec 2026 10:14:12 +0000
+Subject: [PATCH 1/4] Dragonite c9e44f272: Leech Seed, Glaive Rush, binding
+ moves, Curse, Destiny Bond
+
+---
+ engine/harness/test/tracker.test.js | 110 ++++++++++++++++++++++++++++
+ engine/harness/tracker.js           |  35 +++++++--
+ engine/src/position.rs              |  57 +++++++++++++-
+ 3 files changed, 195 insertions(+), 7 deletions(-)
+
+diff --git a/engine/harness/test/tracker.test.js b/engine/harness/test/tracker.test.js
+index 24e048079..32df7ba1c 100644
+--- a/engine/harness/test/tracker.test.js
++++ b/engine/harness/test/tracker.test.js
+@@ -70,6 +70,16 @@ function compare(battle, tracker, sideId) {
+       // (Showdown drops the lock of an item given away only at the next turn's start)
+       if (p.volatiles.choicelock && side.id === sideId && /^choice/.test(p.item)) eq(`${who} choicelock`, m.choiceLock, p.volatiles.choicelock.move);
+       if (/^choice/.test(p.item) && !p.volatiles.choicelock && m.lastMove && m.itemKnown) eq(`${who} new item`, m.itemIsNew, true);
++      const ls = p.volatiles.leechseed, src = ls && ls.sourceSlot;   // 'p2a'
++      eq(`${who} leechseed`, tracker.volatileStrings(m).find(x => x.startsWith('leechseed')),
++        ls ? `leechseed:${src.charCodeAt(2) - 97}${src.slice(0, 2) === side.id ? ':ally' : ''}` : undefined);
++      for (const k of ['glaiverush', 'destinybond', 'curse']) eq(`${who} ${k}`, !!m.volatiles[k], !!p.volatiles[k]);
++      const pt = p.volatiles.partiallytrapped, mt = m.volatiles.partiallytrapped;
++      eq(`${who} bound`, !!mt, !!pt);
++      if (pt && mt) {
++        if (![mt.turns, mt.turns + 1].includes(pt.duration)) errs.push(`t${turn} ${who} bound turns: ${mt.turns} vs ${pt.duration}`);
++        if (pt.source.isActive && pt.source.side !== side) eq(`${who} bound by`, mt.slot, pt.source.position);
++      }
+       if (p.volatiles.perishsong) {
+         eq(`${who} perish`, m.volatiles.perishsong ? m.volatiles.perishsong.turns : 0, p.volatiles.perishsong.duration);
+       }
+@@ -395,3 +405,103 @@ test('a disguised Zoroark and the Pokémon it looks like stay apart when both ar
+     assert.deepStrictEqual([t.sides.p2.active[0], a.lastMove, t.sides.p2.mons.length], [a, 'bittermalice', 3], who);
+   }
+ });
++
++const SEED_TEAM = `Whimsicott @ Leftovers
++Ability: Prankster
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Leech Seed
++- U-turn
++- Substitute
++- Protect
++
++Venusaur @ Sitrus Berry
++Ability: Overgrow
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Leech Seed
++- Sludge Bomb
++- Protect
++- Amnesia
++
++Espeon @ Lum Berry
++Ability: Magic Bounce
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Baton Pass
++- Substitute
++- Psychic
++- Protect
++
++Hatterene @ Focus Sash
++Ability: Magic Bounce
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Psychic
++- Protect
++- Calm Mind
++- Dazzling Gleam
++
++Trevenant @ Mental Herb
++Ability: Natural Cure
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Leech Seed
++- Protect
++- Will-O-Wisp
++- Horn Leech
++
++Meganium @ White Herb
++Ability: Overgrow
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Leech Seed
++- Protect
++- Light Screen
++- Petal Dance`;
++
++test('Leech Seed and the slot it was planted from (U-turn, Baton Pass, Magic Bounce)', async () => {
++  const errs = await check(24, randomPlayer, randomPlayer, 4000, () => [SDTeams.import(SEED_TEAM), SDTeams.import(SEED_TEAM)]);
++  assert.deepStrictEqual(errs.slice(0, 20), []);
++});
++
++const BIND_TEAM = `Baxcalibur @ Leftovers
++Ability: Thermal Exchange
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Glaive Rush
++- Protect
++- Ice Shard
++- Substitute
++
++Gengar @ Focus Sash
++Ability: Cursed Body
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Destiny Bond
++- Curse
++- Protect
++- Shadow Ball
++
++Politoed @ Sitrus Berry
++Ability: Drizzle
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Whirlpool
++- Protect
++- Perish Song
++- Ice Beam
++
++Houndoom @ Lum Berry
++Ability: Flash Fire
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Fire Spin
++- Destiny Bond
++- Protect
++- Snarl`;
++
++test('Glaive Rush, Destiny Bond, Curse and binding moves', async () => {
++  const errs = await check(40, randomPlayer, randomPlayer, 4500, () => [SDTeams.import(BIND_TEAM), SDTeams.import(BIND_TEAM)]);
++  assert.deepStrictEqual(errs.slice(0, 20), []);
++});
+diff --git a/engine/harness/tracker.js b/engine/harness/tracker.js
+index e204230cc..75657abbf 100644
+--- a/engine/harness/tracker.js
++++ b/engine/harness/tracker.js
+@@ -29,7 +29,7 @@ const SIDE_DURATION = {tailwind: 4, reflect: 5, lightscreen: 5, auroraveil: 5, s
+ const FIELD_DURATION = {trickroom: 5, gravity: 5, magicroom: 5, wonderroom: 5, mudsport: 5, watersport: 5};
+ // volatiles with fixed durations (Showdown condition.duration); others are tracked as present/absent
+ const VOLATILE_DURATION = {taunt: 3, encore: 3, yawn: 2, healblock: 5, throatchop: 2, magnetrise: 5,
+-  telekinesis: 3, embargo: 5, laserfocus: 2, charge: 2, slowstart: 5, tarshot: 0, disable: 4, torment: 0};
++  telekinesis: 3, embargo: 5, laserfocus: 2, charge: 2, partiallytrapped: 5, slowstart: 5, tarshot: 0, disable: 4, torment: 0};
+ // moves that lock the user in for 2-3 turns (Showdown's 'lockedmove' volatile)
+ const RAMPAGE_MOVES = new Set(['outrage', 'petaldance', 'ragingfury', 'thrash']);
+ 
+@@ -38,9 +38,13 @@ const SINGLE_TURN = new Set(['protect', 'detect', 'spikyshield', 'kingsshield',
+   'roost', 'focuspunch', 'beakblast', 'shelltrap', 'magiccoat', 'snatch', 'quickguard', 'wideguard',
+   'craftyshield', 'matblock', 'flinch', 'electrify', 'powder', 'instruct', 'shelltrapcharge']);
+ 
++// moves that bind their target for 4-5 turns ('partiallytrapped')
++const BINDING_MOVES = new Set(['bind', 'clamp', 'firespin', 'infestation', 'magmastorm', 'sandtomb', 'snaptrap', 'thundercage',
++  'whirlpool', 'wrap']);
++
+ const BATON_PASSED = ['substitute', 'confusion', 'leechseed', 'perishsong', 'focusenergy', 'magnetrise', 'aquaring',
+   'ingrain', 'curse', 'embargo', 'gastroacid', 'healblock', 'laserfocus', 'lockon', 'powertrick', 'telekinesis',
+-  'powershift'];
++  'powershift', 'partiallytrapped'];
+ 
+ function parseIdent(s) {
+   // "p2a: Garchomp" | "p2: Garchomp" | "p2a" (empty slot)
+@@ -351,6 +355,7 @@ class Tracker {
+         if (!m || m.fainted) continue;
+         for (const [k, v] of Object.entries(m.volatiles)) {
+           if (k === 'confusion') v.turns++; // elapsed, the real duration is random (2-5)
++          else if (k === 'partiallytrapped') v.turns = Math.max(1, v.turns - 1); // 5 or 6, hidden: still on after five, it ends next
+           else if (typeof v.turns === 'number' && v.turns > 0 && VOLATILE_DURATION[k]) v.turns--;
+         }
+         if (m.status === 'tox') m.statusTurns++;
+@@ -429,7 +434,7 @@ class Tracker {
+     const from = kw.from ? String(kw.from) : '';
+     let passed = null;
+     if (prev && prev !== m && /Baton Pass/i.test(from)) {
+-      passed = {boosts: {...prev.boosts}, volatiles: {}};
++      passed = {boosts: {...prev.boosts}, volatiles: {}, protectCount: prev.protectCount};
+       for (const k of BATON_PASSED) if (prev.volatiles[k]) passed.volatiles[k] = {...prev.volatiles[k]};
+     } else if (prev && prev !== m && /Shed Tail/i.test(from) && prev.volatiles.substitute) {
+       passed = {boosts: {}, volatiles: {substitute: {...prev.volatiles.substitute}}};
+@@ -453,7 +458,7 @@ class Tracker {
+     if (m.status === 'tox') m.statusTurns = 0;
+     m.illusionStart = {hp: m.hp, maxhp: m.maxhp, exact: m.exact, movesKnown: m.moves.length};
+     m.shownAs = own ? parseIdent(shown).name : null;
+-    if (passed) { m.boosts = passed.boosts; Object.assign(m.volatiles, passed.volatiles); }
++    if (passed) { m.boosts = passed.boosts; Object.assign(m.volatiles, passed.volatiles); m.protectCount = passed.protectCount || 0; }
+     this.setHP(m, args[2]);
+     this.events.push({type: isDrag ? 'drag' : 'switch', turn: this.turn, side: id.side, slot: id.slot,
+       mon: m.name, species: m.species, index: this.moveIndex++});
+@@ -657,6 +662,8 @@ class Tracker {
+     const rid = effectId(reason);
+     if (rid === 'slp' || rid === 'frz') m.statusTurns++;   // both have a last turn (Champions: freeze thaws by the third)
+     delete m.volatiles.twoturnmove;   // Showdown's onMoveAborted
++    delete m.volatiles.glaiverush;
++    delete m.volatiles.destinybond;
+     if (rid === 'recharge') delete m.volatiles.mustrecharge;
+     m.moveActions++;
+     m.actedThisTurn = true;
+@@ -678,6 +685,8 @@ class Tracker {
+     const action = !from || locked || /Dancer|Instruct/i.test(from);
+     if (own) this.revealMove(m, move, true);
+     if (action) {
++      delete m.volatiles.glaiverush;   // both last until the user's next move
++      delete m.volatiles.destinybond;
+       m.moveActions++;
+       m.itemIsNew = false;
+       m.lastMove = move;
+@@ -835,6 +844,11 @@ class Tracker {
+     if (id === 'encore') v.move = m.lastMove;
+     if (id === 'disable' && args[2]) v.move = toID(args[2]);
+     if (id === 'substitute') v.hp = m.exact ? Math.floor(m.maxhp / 4) : null;
++    if (id === 'leechseed') {
++      // whoever stands in the planter's slot gets the HP: that slot, and whether it is on the seeded one's own side
++      const by = this.lastMoveEvent, src = by && this.sides[by.side].mons.find(x => x.name === by.mon);
++      if (src && src.slot !== null) { v.slot = src.slot; v.ally = by.side === m.side; }
++    }
+     m.volatiles[id] = v;
+   }
+   on__end(args, kw) {
+@@ -845,9 +859,14 @@ class Tracker {
+     // a move that breaks a Substitute prints -end with no -activate|[damage]; it still counts as hitting
+     const mv = this.lastMoveEvent;
+     if (id === 'substitute' && mv && (mv.side !== m.side || mv.mon !== m.name)) mv.subHit = true;
+-    delete m.volatiles[id];
++    delete m.volatiles[kw.partiallytrapped && id !== 'octolock' ? 'partiallytrapped' : id];
+     if (kw.from) this.revealFrom(kw.from, kw.of ? this.mon(kw.of) : m);
+   }
++  on__singlemove(args) {
++    // Glaive Rush (hit for double, never missed) and Destiny Bond
++    const m = this.mon(args[0]), id = effectId(args[1]);
++    if (m && (id === 'glaiverush' || id === 'destinybond')) m.volatiles[id] = {};
++  }
+   on__singleturn(args, kw) {
+     const m = this.mon(args[0]);
+     if (!m) return;
+@@ -870,6 +889,10 @@ class Tracker {
+       const o = this.mon(kw.of);
+       this.swapped = o ? new Map([[m, o], [o, m]].map(([to, giver]) => [to, giver.itemKnown ? null : giver])) : null;
+     }
++    if (m && BINDING_MOVES.has(effectId(eff)) && kw.of) {
++      const o = this.mon(kw.of);
++      m.volatiles.partiallytrapped = {turns: o && this.itemOf(o) === 'gripclaw' ? 8 : 5, slot: o ? o.slot : null};
++    }
+     if (m && effectId(eff) === 'commander' && kw.of) {
+       // Commander: the Tatsugiri is inside its Dondozo until the Dondozo faints or switches out
+       const ally = this.mon(kw.of);
+@@ -1097,6 +1120,8 @@ class Tracker {
+       else if (k === 'confusion') out.push(`confusion:${v.turns}`);
+       else if (k === 'typechange') out.push(`typechange:${toID(v.value || '')}`);
+       else if (k === 'twoturnmove') out.push(`twoturnmove:${v.move}`);
++      else if (k === 'leechseed') out.push(v.slot === undefined ? k : `leechseed:${v.slot}${v.ally ? ':ally' : ''}`);
++      else if (k === 'partiallytrapped') out.push(`${k}:${v.turns}${v.slot === null ? '' : `:${v.slot}`}`);
+       else if (k === 'lockedmove') out.push(`lockedmove:${v.move}:${v.uses}`);
+       else if (typeof v.turns === 'number') out.push(`${k}:${v.turns}`);
+       else out.push(k);
+diff --git a/engine/src/position.rs b/engine/src/position.rs
+index 0b52c8fb5..2741fbd2c 100644
+--- a/engine/src/position.rs
++++ b/engine/src/position.rs
+@@ -345,10 +345,18 @@ fn apply_volatile(m: &mut Mon, v: &str) {
+         "throatchop" => m.vol.throat_chop = num(a).max(1) as u8,
+         "healblock" => m.vol.heal_block = num(a).max(1) as u8,
+         "saltcure" => m.vol.salt_cure = true,
+-        "leechseed" => m.vol.leech_seed = None,
++        // "leechseed:SLOT", the slot it was planted from (":ally": on its own side). The sides are filled in by `link_sources`:
++        // here 0 = the other side, 1 = its own; an unknown slot is u8::MAX
++        "leechseed" => m.vol.leech_seed = Some(((b == Some("ally")) as u8, a.and_then(|x| x.parse().ok()).filter(|&x| x < 2).unwrap_or(u8::MAX))),
+         "focusenergy" => m.vol.focus_energy = true,
+         "substitute_hp" => m.vol.substitute = num(a) as u16,
+-        "partiallytrapped" => m.vol.partial_trap = num(a).max(1) as u8,
++        // "partiallytrapped:TURNS:SLOT", the slot of the one that bound it (`link_sources` fills in who that is)
++        "partiallytrapped" => {
++            m.vol.partial_trap = num(a).max(1) as u8;
++            m.vol.ptrap_source = Some((0, b.and_then(|x| x.parse().ok()).filter(|&x| x < 2).unwrap_or(u8::MAX)));
++        }
++        "curse" => m.vol.curse = true,
++        "destinybond" => m.vol.destiny_bond = true,
+         "aquaring" => m.vol.aqua_ring = true,
+         "ingrain" => m.vol.ingrain = true,
+         "torment" => m.vol.torment = true,
+@@ -453,6 +461,24 @@ fn link_commander(b: &mut Battle) {
+     }
+ }
+ 
++/// Who planted a Leech Seed or bound a Pokémon (Whirlpool...), once both sides are built: a slot the state's sender
++/// doesn't know is the first one with a living Pokémon in it.
++fn link_sources(b: &mut Battle) {
++    for s in 0..2 {
++        for i in 0..b.sides[s].n as usize {
++            let at = |from: usize, slot: u8| if slot < 2 { slot } else { (0..2).find(|&k| b.is_active_alive(Pos::new(from, k))).unwrap_or(0) as u8 };
++            let vol = &b.sides[s].mons[i].vol;
++            let seed = vol.leech_seed.map(|(own, slot)| {
++                let from = if own == 1 { s } else { 1 - s };
++                (from as u8, at(from, slot))
++            });
++            let bound = vol.ptrap_source.map(|(_, slot)| (1 - s as u8, b.sides[1 - s].active[at(1 - s, slot) as usize])).filter(|x| x.1 != NONE);
++            let vol = &mut b.sides[s].mons[i].vol;
++            (vol.leech_seed, vol.ptrap_source) = (seed, bound);
++        }
++    }
++}
++
+ /// Weather, terrain and screens set by a Pokémon whose item isn't known (`setters`: {effect: [side, index in its list]}):
+ /// 3 turns more where this guess gives it the item that makes them last 8 turns.
+ fn longer_effects(b: &mut Battle, v: &Value, src: &[Vec<usize>; 2]) {
+@@ -711,6 +737,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
+         side_ref.order = [0, 1, 2, 3, 4, 5];
+     }
+     link_commander(&mut b);
++    link_sources(&mut b);
+     longer_effects(&mut b, v, &src);
+     b.request = match request {
+         "teampreview" => RequestKind::TeamPreview,
+@@ -950,6 +977,32 @@ mod tests {
+         v
+     }
+ 
++    /// A seeded Pokémon stays seeded, by the slot the log names, on either side.
++    #[test]
++    fn leech_seed_is_kept() {
++        let of = |vol: &str, foe0: u32| {
++            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
++                {"pokemon": [mon("Lopunny", "", &["protect"], Some(0), serde_json::json!({"volatiles": [vol]})), mon("Garchomp", "", &["protect"], Some(1), serde_json::json!({}))]},
++                {"pokemon": [mon("Whimsicott", "", &["leechseed"], Some(0), serde_json::json!({"hpPercent": foe0, "fainted": foe0 == 0})), mon("Kingambit", "", &["protect"], Some(1), serde_json::json!({"volatiles": [vol]}))]}]});
++            let b = from_json(&v).unwrap().battle;
++            [b.m(Pos::new(0, 0)).vol.leech_seed, b.m(Pos::new(1, 1)).vol.leech_seed]
++        };
++        assert_eq!(of("leechseed:1", 100), [Some((1, 1)), Some((0, 1))]);
++        assert_eq!(of("leechseed:0:ally", 100), [Some((0, 0)), Some((1, 0))]);
++        assert_eq!(of("leechseed", 100), [Some((1, 0)), Some((0, 0))]);
++        assert_eq!(of("leechseed", 0), [Some((1, 1)), Some((0, 0))]);
++        assert_eq!(of("yawn", 100), [None, None]);
++        // bound by the foe's second slot: stuck until that one leaves
++        let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
++            {"pokemon": [mon("Lopunny", "", &["protect"], Some(0), serde_json::json!({"volatiles": ["partiallytrapped:3:1", "curse"]})), mon("Garchomp", "", &["protect"], Some(1), serde_json::json!({})), mon("Sneasler", "", &["protect"], None, serde_json::json!({}))]},
++            {"pokemon": [mon("Whimsicott", "", &["leechseed"], Some(0), serde_json::json!({"volatiles": ["glaiverush", "destinybond"]})), mon("Kingambit", "", &["protect"], Some(1), serde_json::json!({}))]}]});
++        let b = from_json(&v).unwrap().battle;
++        let (l, w) = (&b.m(Pos::new(0, 0)).vol, &b.m(Pos::new(1, 0)).vol);
++        assert_eq!((l.partial_trap, l.ptrap_source, l.curse, w.glaive_rush, w.destiny_bond), (3, Some((1, b.sides[1].active[1])), true, 1, true));
++        assert!(!b.slot_options(0, 0, false).iter().any(|o| matches!(o, crate::sim::choice::SlotChoice::Switch(_))));
++        assert!(b.slot_options(0, 1, false).iter().any(|o| matches!(o, crate::sim::choice::SlotChoice::Switch(_))));
++    }
++
+     /// Last Resort can be chosen once the log has shown every other move used since switching in.
+     #[test]
+     fn last_resort_after_the_others() {
+-- 
+2.43.0
+
+
+From 27ef68d371e4d2b5f4a35eb936878cf2bde567d4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 30 Dec 2026 10:14:25 +0000
+Subject: [PATCH 2/4] In-battle formes (Palafin-Hero, Mimikyu-Busted,
+ Aegislash-Blade) are kept by the rebuild
+
+Claude-Session: https://claude.ai/code/session_012Cc21VU5t4kdaYSJ9KzsBK
+---
+ engine/src/position.rs | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/engine/src/position.rs b/engine/src/position.rs
+index 2741fbd2c..482fc1882 100644
+--- a/engine/src/position.rs
++++ b/engine/src/position.rs
+@@ -633,7 +633,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
+                     }
+                     m.weight_hg = sp.weight_hg;
+                     m.can_mega = None;
+-                } else if cid != m.species && !d.sp(cid).is_mega && d.sp(cid).base_species == d.sp(m.species).name {
++                } else if cid != m.species && !d.sp(cid).is_mega && d.sp(cid).base_species == to_id(&d.sp(m.species).name) {
+                     // an in-battle forme of this Pokémon (Palafin-Hero, Mimikyu-Busted, Aegislash-Blade,
+                     // Morpeko-Hangry, Castform's weathers): the set is built from the out-of-battle species
+                     let sp = d.sp(cid);
+@@ -1098,4 +1098,18 @@ mod tests {
+         let (moves, hit, rain) = after(&state(None, true));
+         assert!(moves.iter().all(|&n| n == 0) && hit == 0 && rain.iter().all(|&t| t == 3));
+     }
++    fn one(mine: Value) -> Battle {
++        let foe = serde_json::json!({"species": "Kingambit", "active": 0, "hpPercent": 100, "moves": ["protect"]});
++        from_json(&serde_json::json!({"request": "move", "side": 0, "turn": 3, "sides": [{"pokemon": [mine]}, {"pokemon": [foe]}]})).unwrap().battle
++    }
++
++    /// The dex keeps `base_species` as an id: comparing it with a name lost every in-battle forme.
++    #[test]
++    fn an_in_battle_forme_is_kept() {
++        for (base, now) in [("Palafin", "Palafin-Hero"), ("Mimikyu", "Mimikyu-Busted"), ("Aegislash", "Aegislash-Blade")] {
++            let b = one(serde_json::json!({"species": to_id(now), "baseSpecies": to_id(base), "active": 0, "hpPercent": 100, "moves": ["protect"]}));
++            assert_eq!(dex().sp(b.sides[0].mons[0].species).name, now);
++        }
++    }
++
+ }
+-- 
+2.43.0
+
+
+From 02b3db3e608a49e68db4e53cb1e5f850e14791f9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 30 Dec 2026 10:14:25 +0000
+Subject: [PATCH 3/4] A shown percentage is rebuilt as the middle of its range,
+ not the bottom
+
+Claude-Session: https://claude.ai/code/session_012Cc21VU5t4kdaYSJ9KzsBK
+---
+ engine/src/position.rs | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/engine/src/position.rs b/engine/src/position.rs
+index 482fc1882..6032b2eed 100644
+--- a/engine/src/position.rs
++++ b/engine/src/position.rs
+@@ -660,7 +660,11 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
+             if let Some(hp) = p.get("hp").and_then(|x| x.as_i64()).filter(|_| p.get("hpPercent").is_none()) {
+                 m.hp = hp.clamp(0, m.maxhp as i64) as u16;
+             } else if let Some(pct) = p.get("hpPercent").and_then(|x| x.as_f64()) {
+-                let hp = (pct / 100.0 * m.maxhp as f64).round() as i64;
++                // Showdown shows floor(100 * hp / maxhp): the middle of the values that show as this (not the lowest, which
++                // ate a Sitrus Berry at "50%" and knocked out what had survived)
++                let max = m.maxhp as f64;
++                let (lo, hi) = ((pct * max / 100.0).ceil(), (((pct + 1.0) * max / 100.0).ceil() - 1.0).min(max));
++                let hp = ((lo + hi.max(lo)) / 2.0).round() as i64;
+                 m.hp = if pct > 0.0 { hp.clamp(1, m.maxhp as i64) as u16 } else { 0 };
+             }
+             m.fainted = p.get("fainted").and_then(|x| x.as_bool()).unwrap_or(false) || m.hp == 0;
+@@ -1112,4 +1116,17 @@ mod tests {
+         }
+     }
+ 
++    /// A percentage is the floor of the real share: 113 of 224 shows as 50, and must not be rebuilt at half or under.
++    #[test]
++    fn a_percentage_is_the_middle_of_its_range() {
++        for (pct, max, ok) in [(50.0f64, 224u32, 113..=114u32), (100.0, 224, 224..=224), (1.0, 189, 2..=3), (99.0, 150, 149..=149)] {
++            let lo = (pct * max as f64 / 100.0).ceil();
++            let hi = (((pct + 1.0) * max as f64 / 100.0).ceil() - 1.0).min(max as f64);
++            assert!(ok.contains(&(((lo + hi.max(lo)) / 2.0).round() as u32)), "{pct} of {max}");
++        }
++        let b = one(serde_json::json!({"species": "Farigiraf", "active": 0, "hpPercent": 50, "moves": ["protect"]}));
++        let m = &b.sides[0].mons[0];
++        assert!(m.hp * 2 > m.maxhp && m.hp * 100 / m.maxhp == 50, "{} of {}", m.hp, m.maxhp);
++    }
++
+ }
+-- 
+2.43.0
+
+
+From 1a78b1342767d4df7d5faf0f8a88d7536ca1e5b1 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 30 Dec 2026 10:14:25 +0000
+Subject: [PATCH 4/4] A Mega with Trace keeps what it copied
+
+Claude-Session: https://claude.ai/code/session_012Cc21VU5t4kdaYSJ9KzsBK
+---
+ engine/src/position.rs | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/engine/src/position.rs b/engine/src/position.rs
+index 6032b2eed..bda312cea 100644
+--- a/engine/src/position.rs
++++ b/engine/src/position.rs
+@@ -625,7 +625,8 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
+                     // Intimidate on switch-in, then Mega Salamence's Aerilate)
+                     let ab = d
+                         .ability_id(s(p, "ability"))
+-                        .filter(|a| sp.abilities.contains(a))
++                        // a Mega with Trace: what it copied, if that isn't the ability it had before
++                        .filter(|a| sp.abilities.contains(a) || (sp.abilities.first() == d.ability_id("trace").as_ref() && !d.sp(m.species).abilities.contains(a)))
+                         .or(sp.abilities.first().copied());
+                     if let Some(ab) = ab {
+                         m.ability = ab;
+@@ -1129,4 +1130,11 @@ mod tests {
+         assert!(m.hp * 2 > m.maxhp && m.hp * 100 / m.maxhp == 50, "{} of {}", m.hp, m.maxhp);
+     }
+ 
++    /// Mega Alakazam's Trace copies an ability; the rebuild must keep the copy.
++    #[test]
++    fn a_traced_ability_stays_on_a_mega() {
++        let b = one(serde_json::json!({"species": "alakazammega", "baseSpecies": "alakazam", "ability": "psychicsurge", "active": 0, "hpPercent": 100, "moves": ["protect"]}));
++        assert_eq!(dex().ability(b.sides[0].mons[0].ability).name, "Psychic Surge");
++    }
++
+ }
+-- 
+2.43.0
+
