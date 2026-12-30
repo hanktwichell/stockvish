@@ -338,3 +338,12 @@ entry that overturns one names it.
 - What: Dragonite's `c9e44f272` and `87560e141` and Garchomp's `open_moves.patch` go into the next build (made 11:20, tests pass, no games, no number). `r8` goes in only if it passes D70's test. Then a Showdown match, its rule set before it, decides on the number 1.7.
 - Why: v1.6 has these faults in real games (opponents' HP about 1 too low, Leech Seed and rare effects lost, two rare illegal answers); the simulator doesn't use that code, so only Showdown can show what the repair is worth.
 - Decided: session.
+
+## D72. Work on v1.7 goes on (Dec 30, about 21:50). Answers D64
+- What: the owner said "keep cooking"; work does not stop at v1.6.
+- Decided: owner.
+
+## D73. v1.7's rule and locked teams (Dec 30, 22:05, set before any of its games and before any score of the `r8` test was read). Follows D71
+- What: candidate = the repaired build `222b3263c`, with `r8` at 8 bits only if D70's test passes. It and v1.6 each play 600 pairs against Dragonite v1.15 and against Tyranitar v1.13 on `teams/final4.txt` (210 teams), real Showdown, closed sheets, no tiles, 1 s a move and 4 s preview. Pass: at least as many wins as v1.6 and no fault of its own; one look at the end; the difference reported with its interval.
+- Why: 1 s and 4 s are nearer to what the ladder machine gives (this one is two to four times as fast) and buy twice the games. "At least as many" doesn't show it is stronger.
+- Decided: session.
