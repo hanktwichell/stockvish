@@ -844,3 +844,14 @@ Rule 3's match started at 01:22 UTC: v1.6 from `823bb98dc` (sha256 `d46da8404d72
 - Tyranitar v1.13: closed 1,174-1,076 (**52.2% +- 2.1**), open 1,037-988 (51.2% +- 2.3, not shown ahead; first games of a set 54.5%, second and third 49.6%).
 - Metagross v0.3: closed 1,424-826 (**63.3% +- 2.0**), open 1,132-893 (**55.9% +- 2.0**).
 - Elo 1946 +- 23. Previews by the battle network only: 24 games of the closed Metagross match, 6 of the closed Tyranitar match. With Dragonite v1.15 (61.6 closed) v1.6 is ahead of every newest engine with closed sheets, against Tyranitar by a little; the brief's 65% isn't met against any.
+
+**Garchomp's repairs of the rebuilt position** (their `cec37ffbb`, `candidate/tracks/3/repairs.patch`, reported 13:30 UTC, Dec 30): the same faults as Dragonite's `c9e44f272` and `87560e141` repair, and every working line of the patch is already in our repaired build; only some of its tests aren't. They measure its worth in 16,000 games of their own build.
+
+**Fresh teams for v1.7's match** (`teams/final4.txt`): 210 teams from ten Reg M-D tournaments of December 28 to 30 (588 full teams, 216 with a six that is in no team file, not in main's book or on its ladder list as of `66fb19504`, and in none of Salamence's earlier sets; 6 refused by Showdown), names K. Locked: for final matches only. In a first run the validator didn't start (a package was missing) and `heldout.py` said "0 rejected"; the 6 were found by running it again.
+
+**The rule for v1.7, set at 22:05 UTC, Dec 30, before any of its games and before any score of r8's test was read:**
+- The candidate is the repaired build (`222b3263c`), with r8 at 8 bits as its battle network if r8's test passes (lower end of the interval above 50%), otherwise with v1.6's network. Before the match: the crate's, the position's and the harness's tests pass, and a short trial on the development teams has no fault.
+- Candidate and v1.6 (`8b0896f8a`), ladder settings, each against Dragonite v1.15 (`30ceec1c2`) and Tyranitar v1.13 (`b259b8a74`) with Versus's settings for them: 600 pairs each, 2,400 games a version, on the same teams and seeds (`final4`), real Showdown, closed sheets, no tiles, `pn=35`, the book of main at `66fb19504` for all.
+- 1 s a move and 4 s for the preview, not 2 and 8: this machine is two to four times as fast as the ladder's, so it is nearer to what the ladder gives, and it buys twice the games.
+- Fifty pairs of each in turn. One look, at the end.
+- **It passes, and is v1.7, with at least as many wins as v1.6 and no fault of its own** (an answer Showdown refuses for a reason the request shows, a crash or a time-out). The size of the difference is reported with its interval; "at least as many" alone doesn't show that it is stronger.
