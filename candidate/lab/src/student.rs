@@ -32,7 +32,7 @@ impl Student {
     pub fn new(spec: &str, seed: u64) -> Student {
         let twin = spec.split(':').any(|x| x == "twin"); let rest: Vec<&str> = spec.strip_prefix("st:").unwrap().split(':').filter(|x| *x != "twin").collect();
         let mut w = START.to_vec(); w.resize(F + H, 0.0);
-        Student { sw: Sw::new(&format!("sw:{}", rest.join(":")), seed), listen: !twin, way: 0, w, start: START, turns: vec![], open: None, seen: HashMap::new(), met: HashMap::new(), last: [None; 2], gain: [0.0; WAYS], past: Past::default(), plan: None, theirs: None, sets: HashMap::new(), tell: [0.0; 6], r: Xoshiro::new(seed ^ 0x57d) }
+        Student { sw: Sw::new(&format!("sw:{}", rest.join(":")), seed), listen: !twin, way: 0, w, start: START, turns: vec![], open: None, seen: HashMap::new(), met: HashMap::new(), last: [None; 2], gain: [0.0; WAYS], past: { let mut p = Past::default(); p.own.still = true; p }, plan: None, theirs: None, sets: HashMap::new(), tell: [0.0; 6], r: Xoshiro::new(seed ^ 0x57d) }
     }
     fn opt(&self, b: &Battle, foe: usize, c: &Choice, t: &[f32; 4], eq: f32, worth: f32) -> Opt {
         let d = dex(); let me = 1 - foe; let ln = |x: f32| x.max(1e-3).ln(); let mut f = [0f32; F]; for (a, x) in f.iter_mut().zip(t) { *a = ln(*x) } f[4] = ln(eq); f[5] = worth;
@@ -55,6 +55,8 @@ impl Student {
     fn chances(&self, x: &[Opt]) -> Vec<f32> { let mut v: Vec<f32> = x.iter().map(|o| o.f.iter().zip(&self.w).map(|(a, b)| a * b).sum::<f32>() + o.own.iter().map(|i| self.w[F + *i as usize]).sum::<f32>()).collect(); soft(&mut v); v }
     pub fn preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
         let s = &mut self.sw.s; let mut p = s.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12; p.time = std::time::Duration::from_millis(200);
+        // the first hundred games are for finding out: a plan not tried yet gets its turn, less and less
+        self.past.own.hope = (1.5 * (1.0 - self.past.n / 90.0)).max(0.0);
         let past = (self.listen && self.past.n > 0.0).then_some(&self.past);
         let f = salamence::preview::preview_with(s.net, &mut s.st, None, &[(1.0, *b)], side, std::time::Duration::from_millis(s.pv), &p, 0, self.r.next_u64(), past);
         let c = salamence::preview::take(&f.mix, s.pfloor, &mut self.r); self.plan = Some(c); self.last = [None; 2]; self.open = None; c

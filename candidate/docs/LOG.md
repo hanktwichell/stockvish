@@ -3231,3 +3231,14 @@ Patch, scripts and checks: `candidate/habit/`. In a trial of 200 games of plain 
 ### The manager's answer, 02:35 UTC
 
 No objection to the numbers of the habit players or the student. The student's extra condition (learning must be what helps) is now on the final test's page, marked as added after the page went to the owner; if it reaches 55 without that, it is reported as a deeper player that beats Metagross v0.2. **Helper 8 does the learning step of wide round 1** in any case; helper 1 deletes nothing. Orders sent to both; same shards, steps, seed and start (`w4`, checked by its checksum).
+
+
+### Student exploiter, first tuning run: a lead at most, 03:18 UTC
+
+Against an older Salamence (the bench's, 50 steps; the student 250), 8 runs of 200 games and its twin on the same teams, seed 62010. Tuning, decides nothing. Raw: `results/phase1/student/`.
+
+- Games 101 to 200: student 59.8 ± 12.5, twin 55.1 ± 11.2, **learning +4.6 ± 13.9: not shown.** Open +1.3 ± 14.6, closed +8.0 ± 20.1.
+- Its guess at the reply did get better: log chance -2.43 to -2.05 a turn, first guess right 29% to 36%.
+- **The runs differ by far more than their games' luck:** learning ran from -14 to +27 points, spread 17, where luck alone gives 7. Most of it is which four are brought, so a student that settles early on a bad plan stays there.
+- **So changed:** in the first hundred games, which don't count, plans not tried yet get their turn; results of old games no longer fade (the opponent doesn't change); it trusts what the opponent brought before up to 95% instead of 75%.
+- **Power:** at this spread 30 runs show learning only to within ± 6. I look at it again after the second tuning run (16 runs, seed 62020) and, if needed, raise the number of runs before the test, never after.

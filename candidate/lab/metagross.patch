@@ -1,3 +1,70 @@
+diff --git a/engine/src/search/preview.rs b/engine/src/search/preview.rs
+index 3ba5088a2..21d9dfbb3 100644
+--- a/engine/src/search/preview.rs
++++ b/engine/src/search/preview.rs
+@@ -207,6 +207,8 @@ thread_local! {
+ pub struct OwnResults {
+     pub games: Vec<([u8; 2], Vec<u8>, f32)>,
+     pub hope: f32,
++    /// The bench's student: an opponent that doesn't change, so an old game counts as much as a new one.
++    pub still: bool,
+ }
+ 
+ impl OwnResults {
+@@ -222,6 +224,7 @@ impl OwnResults {
+ 
+     /// What the results say each plan is worth beyond its value; 0 for one like none played (or with no games).
+     pub fn bonus(&self, opts: &[TeamChoice]) -> Vec<f32> {
++        let keep = if self.still { 1.0 } else { Self::KEEP };
+         let n = self.games.len();
+         if n == 0 {
+             return vec![0.0; opts.len()];
+@@ -234,7 +237,7 @@ impl OwnResults {
+         for i in 0..n {
+             for j in 0..=i {
+                 let (a, b) = (&self.games[i], &self.games[j]);
+-                let mut k = Self::PAIRING.powi(2) + like(&a.0, &a.1, &b.0, &b.1) * Self::KEEP.powi((i - j) as i32);
++                let mut k = Self::PAIRING.powi(2) + like(&a.0, &a.1, &b.0, &b.1) * keep.powi((i - j) as i32);
+                 if i == j {
+                     k += Self::GAME.powi(2);
+                 }
+@@ -253,7 +256,7 @@ impl OwnResults {
+         let whole = Self::LEAD.powi(2) + Self::FOUR.powi(2);
+         opts.iter()
+             .map(|t| {
+-                let mut k: Vec<f64> = self.games.iter().enumerate().map(|(j, g)| like(&t.0[..2], &t.0, &g.0, &g.1) * Self::KEEP.powi((n - j) as i32)).collect();
++                let mut k: Vec<f64> = self.games.iter().enumerate().map(|(j, g)| like(&t.0[..2], &t.0, &g.0, &g.1) * keep.powi((n - j) as i32)).collect();
+                 solve(&mut k);
+                 let mean: f64 = k.iter().zip(&y).map(|(a, b)| a * b).sum();
+                 let left = (whole - k.iter().map(|x| x * x).sum::<f64>()).max(0.0).sqrt();
+@@ -693,12 +696,12 @@ mod own_tests {
+         // 0+1 lost six in a row, 2+3 won three of three
+         let mut games: Vec<_> = (0..6).map(|_| game([1, 0], [2, 3], 0.0)).collect();
+         games.extend((0..3).map(|_| game([2, 3], [4, 5], 1.0)));
+-        let b = OwnResults { games: games.clone(), hope: 0.0 }.bonus(&opts);
++        let b = OwnResults { games: games.clone(), hope: 0.0, still: false }.bonus(&opts);
+         let (lost, won, other) = (b[at([0, 1], [2, 3])], b[at([2, 3], [4, 5])], b[at([0, 4], [1, 5])]);
+         assert!(lost < -0.05 && lost > -0.3, "{lost}");
+         assert!(won > 0.03 && won < 0.3 && lost < other && other < won, "{lost} {other} {won}");
+         // hope counts against what is known, never for more than nothing is
+-        let h = OwnResults { games, hope: 0.5 }.bonus(&opts);
++        let h = OwnResults { games, hope: 0.5, still: false }.bonus(&opts);
+         assert!(h.iter().zip(&b).all(|(h, b)| h <= b) && b[at([0, 1], [2, 3])] - h[at([0, 1], [2, 3])] > b[at([0, 4], [1, 5])] - h[at([0, 4], [1, 5])]);
+     }
+ }
+diff --git a/engine/src/serve.rs b/engine/src/serve.rs
+index 610338ef5..fef2d8b58 100644
+--- a/engine/src/serve.rs
++++ b/engine/src/serve.rs
+@@ -310,7 +310,7 @@ fn own_results(v: Option<&Value>) -> Option<crate::search::preview::OwnResults>
+         let l = ids(g.get(0)?)?;
+         Some(([*l.first()?, *l.get(1)?], ids(g.get(1)?)?, g.get(2)?.as_f64()? as f32))
+     });
+-    Some(crate::search::preview::OwnResults { games: games.collect(), hope: o.get("hope").and_then(|x| x.as_f64()).unwrap_or(0.0) as f32 })
++    Some(crate::search::preview::OwnResults { games: games.collect(), hope: o.get("hope").and_then(|x| x.as_f64()).unwrap_or(0.0) as f32, still: false })
+ }
+ 
+ /// Weight of the human policy in the opponent's play when `go` doesn't give one (`go ... human X`; docs/ENGINE.md,
 diff --git a/metagross/src/player.rs b/metagross/src/player.rs
 index 75864352e..b0053a9bf 100644
 --- a/metagross/src/player.rs
@@ -139,6 +206,19 @@ index 4d967d3c7..313a6b6c4 100644
  pub mod big;
  pub mod net;
  pub mod past;
+diff --git a/salamence/src/past.rs b/salamence/src/past.rs
+index 4b65eb963..b3c1e4e4c 100644
+--- a/salamence/src/past.rs
++++ b/salamence/src/past.rs
+@@ -28,7 +28,7 @@ impl Past {
+         p
+     }
+     /// How far to expect what they did before rather than their best answer.
+-    pub fn trust(&self) -> f32 { (self.n / (self.n + TRUST)).min(0.75) }
++    pub fn trust(&self) -> f32 { if self.own.still { return (self.n / (self.n + 6.0)).min(0.95); } (self.n / (self.n + TRUST)).min(0.75) }
+     /// How likely each of their options is, `base` being our idea without the earlier games.
+     pub fn theirs(&self, opts: &[TeamChoice], base: &[f32]) -> Vec<f32> {
+         let same = |c: &TeamChoice, l: &[u8; 2]| c.0[..2].contains(&l[0]) && c.0[..2].contains(&l[1]);
 diff --git a/salamence/src/player.rs b/salamence/src/player.rs
 index 2bef91bde..af0c0d075 100644
 --- a/salamence/src/player.rs
