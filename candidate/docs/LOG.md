@@ -3437,3 +3437,17 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - repair1: track 5's machine 24 of 24 units; helpers 4, 5, 7 and 8 done, the others on their last unit. No score read.
 - The student's entry test failed to compile on helpers 4, 5, 7 and 8, before any game. Cause: the helpers' measuring bench still had a metagross.patch older than Dec 30, 03:18, and bar2/setup.sh accepted any bench it found. My fault: tried only on machine 0, where the bench was current. No result is touched: the program doesn't compile with an older bench.
 - Repair: setup.sh compares the contents of all 11 changed files with today's and makes the bench again if they differ, or stops. Tried on a bench with the old patch: made again, equal to machine 0's in every file; a second run skips; a made-up change is found and repaired. The program and the runs' settings are unchanged. This breaks my own "bar2 is not changed tonight"; only setup.sh changed.
+
+## Dec 30, 19:58 UTC: repair1 read once: g4 passes "no harm"; no gain shown
+
+- 16,000 Showdown games, development teams, one second: **g4 scores 50.29 ± 0.69 [49.60, 50.98] against g3.** Rule: 95% lower end above 49. Passed, so g4 goes on. A gain is not shown (it needed the lower end above 50). Expected 50.2.
+- Described only: closed sheets 49.93 ± 1.00, open 50.66 ± 0.95. Faults: refusals for a hidden trap, 2 a side, nothing else; slowest move 1,588 ms, preview 7,013 ms; no pair begun again. Raw bf8909b4f, committed before reading; output `results/phase1/repair1.txt`.
+- I had said "all 160 units are in" at 19:52 from a watcher that had only reached its time limit, with 131 of the helpers' 136. Nothing was read then; the look came after all 160 were there and matched their hashes.
+- **Next for g4:** 4,000 clean games (job `cleang`, read once with `clean.py DIR cleang 40`): units 1 to 20 on track 4's machine now; helpers after the student's test, helper K = 1 to 4 units 21 + 3(K - 1) to 23 + 3(K - 1), K = 5 to 8 units 33 + 2(K - 5) to 34 + 2(K - 5). Condition as for g3: no illegal move, fallback, timeout or crash; refusals for something hidden are listed. Then the strength test against Salamence v1.6 at 99% on new teams, by the rule for new teams of Jan 3. Until both are passed, g3 is the candidate.
+- `pairs.sh` now makes the folder `W/nets` itself (it was missing on fresh machines); nothing else in it changed.
+
+## Dec 30, 19:58 UTC: track 4 (moves never considered, endgames, dice, inner lists): dropped at its ceiling
+
+- 600 positions, points a game for one side: cut moves +0.24 ± 0.40, endgames -0.12 ± 0.29, dice and time +0.42 ± 0.46, inner lists +0.18 ± 0.24; all together +0.72 ± 0.46. Rule: a cause's middle at least 1.0 with the lower end above 0. None. Nothing was built. Whole lists at 2 s come out worse than ours (-0.99 ± 0.82): the cut stays.
+- Its own fault, told by itself: a 60 s limit made the widest searches about half as long as planned, so "all together" and the inner lists may be understated. Not run again; the rule was set beforehand. (track branch 7f5d0dc91)
+- Closed so far: 14 levers, and tracks 2, 4 and 5. Kept: 1 lever. Still open: tracks 1, 3 (part B) and 6.

@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-30 15:56 UTC
+Updated: 2026-12-30 20:02 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -19,7 +19,11 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **Dec 30, 09:04: the owner accepted the final test without the ladder part** ("yes. i approve everything", [`DECISIONS.md`](DECISIONS.md)). Not frozen yet: Tyranitar v1.13 came out before the owner was asked, and which version counts is with him. **09:05: "mega swarm development"**: up to eight more helpers (the manager's number), one idea each. **Six track sessions run since 09:43** ("Garchomp track 1" to "6", branches `claude/garchomp-track-N`, rules in [`../tracks/`](../tracks/README.md), ranking in [`MEGA_SWARM.md`](MEGA_SWARM.md)); each has committed its page and drop rule; ceilings are due Dec 31, 18:00 UTC; deciding matches start by Jan 4. `g3` stays the candidate unless something beats it in 16,000 games (99%). **The final test's runners and readers** ([`../final/`](../final/)) are all written, bar 2's too ([`../final/bar2/`](../final/bar2/README.md)). The miniature of bars 1, 3 and 4 ran without a fault on our side (11:01). All seven opponent programs, rebuilt from their commits, are bit for bit the ones we play. **Two older opponents of bar 3 had been set below their strength on closed sheets** (Metagross v0.2, Salamence v1.3; ours, found by the manager's check, no counted game touched): repaired and played again without a fault (13:10). Details in [`FINAL_TEST_DETAILS.md`](FINAL_TEST_DETAILS.md).
 
-**`g4` = `g3` and track 3's six repairs of what the search believes** (`PATCH=g4.patch bash build/build.sh DIR`). Its match against `g3` (job `repair1`, 16,000 Showdown games at 1 s, 160 units) runs since 13:32 on track 5's machine (units 1 to 24, files on `claude/garchomp-track-5`, `candidate/tracks/5/raw/repair1/`) and from about 15:50 on the helpers (25 to 160). One look: `python3 candidate/match/pairs.py DIR repair1 160`; 95% lower end above 49, else `g3` stays. Then clean games (`cleang`) and the strength test at 99% on new teams. Tracks 5 and 2 are closed (dropped by their rules).
+**`g4` = `g3` and track 3's six repairs of what the search believes** (`PATCH=g4.patch bash build/build.sh DIR`). **It passed its match against `g3`** (Dec 30, 19:57): 50.29 ± 0.69 [49.60, 50.98], 16,000 Showdown games at 1 s on development teams, needed a lower end above 49: no harm, no gain shown. Still to come: 4,000 clean games (`cleang`, 40 units: 1 to 20 on track 4's machine since the evening of Dec 30, 21 to 40 on the helpers after the student's test; `clean.py DIR cleang 40`), then the strength test against v1.6 at 99% on new teams, by Jan 7. Until both are passed `g3` is the candidate.
+
+**Tracks 2, 4 and 5 are closed** (dropped by their rules). Tracks 1, 3 (part B) and 6 still measure their ceilings.
+
+**On the helpers since 19:53: the student exploiter's entry test** (`final/bar2/play.sh ... student`, runs 0 to 29, about 5 to 6 hours, files `swarm/b2.student.FROM.txt.xz`; read once: `python3 candidate/final/bar2/read.py student DIR`). **On track 5's machine: the copy's six settings** (`tune.sh`, about 12 hours; `read.py tune DIR`).
 
 **On machine 0 until Dec 31, 13:31: E1b's training** (`S/learnrun/r`, W = `S/sw`, output `S/learnrun/out.txt`; start again with the same command after a stop: `cd S/learnrun/r; bash candidate/final/bar2/learn.sh S/sw none 24`). **Nobody reads its scores.**
 
