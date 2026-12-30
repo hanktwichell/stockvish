@@ -1,0 +1,14 @@
+sal:nets/salamence.bin:steps=100:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:watch=1 vs sal:nets/salamence.bin:steps=100:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:hab=8: 59.3% ± 1.9 over 2000 games, 8.7 turns, 51/52 ms a turn
+habit 1: a choice on 1753 turns, kept 377
+habit 2: a choice on 15389 turns, kept 11546
+habit 3: a choice on 15134 turns, kept 8195
+habit 4: a choice on 12602 turns, kept 8951
+habit 5: a choice on 4121 turns, kept 734
+habit 6: a choice on 14167 turns, kept 3326
+habit 7: a choice on 6020 turns, kept 1118
+habit 8: a choice on 10879 turns, kept 5916
+habit 10: a choice on 12818 turns, kept 10507
+habit 11: a choice on 14296 turns, kept 11745
+habit 12: a choice on 10315 turns, kept 2975
+habit 14: a choice on 11336 turns, kept 9534
+   38700 of their choices: mean log chance under person -2.54, engine -2.34, strong -2.41, best play -2.87, the running mix -2.38; mean odds 0.47 0.13 0.08 0.32

@@ -1,0 +1,3 @@
+sal:nets/salamence.bin:steps=100:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:told=12 vs sal:nets/salamence.bin:steps=100:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:hab=12: 70.7% ± 1.8 over 2000 games, 7.3 turns, 46/45 ms a turn
+habit 0: a choice on 14553 turns, kept 14553
+   32082 of their choices: mean log chance under person -2.06, engine -1.79, strong -1.95, best play -2.24, the running mix -1.85; mean odds 0.46 0.11 0.06 0.37
