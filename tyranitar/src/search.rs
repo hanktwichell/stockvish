@@ -159,7 +159,17 @@ impl<'a, J: Judge> Search<'a, J> {
         if depth > 0 || (x.since >= 6 && !self.shared) { x.since = 0; let x = &self.nodes[id]; let (p, v) = if depth == 0 { self.settle(&x.val, n, m, 150) } else { nash(&x.val, n, m, 40) }; let x = &mut self.nodes[id]; x.p = p; x.v = v; }
         d
     }
-    pub fn run(mut self, b: &Battle) -> Found {
+    /// The search, and what it teaches `policy.rs`: of each side's actions in the root's game, half its mix and half how close each comes to
+    /// the best answer (`soft` of win chance is a factor of e)
+    pub fn lesson(mut self, b: &Battle, soft: f32) -> (Found, [Vec<(Joint, f32)>; 2]) {
+        let f = self.think(b); let x = &self.nodes[0]; let (n, m) = (x.js[0].len(), x.js[1].len()); if n == 0 { return (f, [vec![], vec![]]); }
+        let l = [0, 1].map(|s| { let (len, sg) = if s == 0 { (n, 1.0) } else { (m, -1.0) };
+            let v: Vec<f32> = (0..len).map(|i| sg * if s == 0 { (0..m).map(|k| x.val[i * m + k] * x.p[1][k]).sum::<f32>() } else { (0..n).map(|k| x.val[k * m + i] * x.p[0][k]).sum::<f32>() }).collect();
+            let top = v.iter().cloned().fold(f32::MIN, f32::max); let w: Vec<f32> = v.iter().map(|v| ((v - top) / soft).exp()).collect(); let t: f32 = w.iter().sum();
+            x.js[s].iter().enumerate().map(|(i, j)| (*j, 0.5 * w[i] / t + 0.5 * f.mix[s].iter().find(|q| q.0 == *j).map_or(0.0, |q| q.1))).collect() }); (f, l)
+    }
+    pub fn run(mut self, b: &Battle) -> Found { self.think(b) }
+    fn think(&mut self, b: &Battle) -> Found {
         let t0 = Instant::now(); let mut g = *b; g.dice = Dice::Fixed(0.5); self.grow(g, true); let mut total = 0u64; let mut walks = 0u64;
         if self.nodes[0].val.len() > 1 { while self.nodes.len() < self.lim.nodes && t0.elapsed() < self.lim.time { let d = self.walk(0, 0); walks += 1; total += d as u64; self.deepest = self.deepest.max(d); if walks > 2 * self.lim.nodes as u64 { break; } } }
         let x = &self.nodes[0]; let (n, m) = (x.js[0].len(), x.js[1].len()); let (p, value) = if n > 0 { self.settle(&x.val, n, m, 1000) } else { (x.p.clone(), x.v) };
