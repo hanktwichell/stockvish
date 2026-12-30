@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-30 05:03 UTC
+Updated: 2026-12-30 05:52 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -27,16 +27,16 @@ Network files in `tyranitar/data/` as of v1.13.0, start of each sha256 (`moves.n
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17, `moves.net` 2c72c70def1c.
 
 ## Running now
-**v1.14, `S/w15/r2.sh`, running** detached since 05:02 UTC Dec 30, about 50 minutes: `regret` on new positions (seed 12), a 20 s reference that
-chooses 12 actions **without the network** (`old=12`, `1cd020e3c`). Arms `see=6` (v1.13), v1.12's way, `see=8`, `8:start=4`, `10`, `10:start=4`,
-`12:start=4`, `8:widen=1`, `8:trust=1`. Output `r2.txt`, marker `r2.done`.
-- **Then:** the best one, if better than v1.13 in both `r1` and `r2`, plays 800 simulator games against v1.13 at 2 s. The tool alone decides nothing.
-- **`r1` done** (303 positions, 2 s, 16 s reference with `see=10`; win-chance points the mix gives away, minus v1.13's; lower is better): v1.12's way
-  +0.42 ± 0.30 (against the best answer +1.23 ± 0.68), so **the tool agrees with the matches there**; `see=6:first=0` -0.16 ± 0.28 (can't tell);
-  `see=6:start=3` +0.08 ± 0.25, `start=2` +0.04 ± 0.20; `see=8:start=3` -0.31 ± 0.20; `see=4` +0.19 ± 0.22; `see=8` -0.40 ± 0.19 (best answer
-  -0.87 ± 0.39). Caveat: the reference used ten of the network's actions, which may favour wide menus.
-- **Late widening** (`Limits::start` / `back` in `src/search.rs`, off by default: a position starts with `start` actions a side, the rest of `see` on its
-  second visit; `00caae275`): at 6 it gives many more nodes (4,694 -> 7,573) but no better choices.
+**v1.14, `S/w15/m1.sh`, running** detached since about 05:51 UTC Dec 30, due about 08:10: `see=8:first=24` against v1.13's `see=6:first=24`, 800
+simulator games, everything known, 2 s, seed 7511, binary `S/w14/panel16`. Output `S/w15/see8.txt`, marker `see8.done`.
+- **Rule:** clearly above 50% (by more than the error) goes to the full pass rule against v1.13; otherwise not.
+- **Why `see=8`:** both regret references had it better than `see=6` (-0.40 ± 0.19 and -0.22 ± 0.20 win-chance points given away by the mix).
+- **The `regret` tool fails its check:** in `r2` (303 new positions, 20 s reference choosing 12 actions without the network) v1.12's way came out -0.71 ±
+  0.30, i.e. **better** than v1.13, against what 1,600 games say. A reference favours the arm that chooses actions as it does: **don't use it to compare
+  kinds of menu, nor alone for anything**. `r1` (reference with the network, `see=10`) had ranked v1.12 worst (+0.42 ± 0.30).
+- **Next, built while the match runs** (no heavy jobs beside it): a menu joining the network's actions with a few chosen by the glance (`brief.net`),
+  since each kind finds what the other misses.
+- **Late widening** (`Limits::start` / `back`, off; `00caae275`): at 6, many more nodes but no better choices.
 - **One-turn look on the network's shortlist: dropped**, no matches played. Best six held 0.61-0.65 of a 1,500-node search's mix (best: `judge.net`,
   24 wide, 4 foes, weight 0.04: 0.647), against 0.589 for the network's six and 0.668 for simply its eight.
 - **Lessons alone don't close the gap** (batch 1, 81,205 positions, `S/w15/s1.rows`; lessons from our own 400-node searches): fine-tuning `moves.net`
@@ -85,7 +85,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read `r2`; screen what passes in the simulator, then the pass rule against v1.13.
+1. Read `see8` by the rule above; try the joined menu.
 2. Read Versus's v1.13 results; follow v1.13 on the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
@@ -103,7 +103,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 |---|---|---|
 | `S/exp13`, `S/exp14`: **not pushed**, the failed `cand13`'s and `cand14`'s source and builds (`cand14`: `trust: 1.5` in `choose_worlds`); `exp13/head`: `replies_h` | 25 MB for `exp13` when last measured | source only by writing it again |
 | `S/exp15/tyranitar`: `cand15`'s source (now on the branch); build `S/cand15`; `S/v11/go15.sh`, `S/v13/match15.py`, `q15.sh`, `pass.py`, `final.sh`; `S/te41` | size not measured | from `c9c32516a`: embed `moves.net`, `see: 6, first: 24` |
-| `S/w15`: lesson rows `s1.rows`, networks `b1.net`, `q1.net`, `big.py`, `gen.sh`, `ceil.sh`, copies of `moves` and `regret`, `r1.sh`, `r2.sh` and outputs; `S/exp16`: their build | about 0.4 GB | rows: about 1 h with `src/bin/moves.rs` (seed 101) |
+| `S/w15`: lesson rows `s1.rows`, networks `b1.net`, `q1.net`, `big.py`, `gen.sh`, `ceil.sh`, copies of `moves` and `regret`, `r1.sh`, `r2.sh`, `m1.sh` and outputs; `S/exp16`: their build | about 0.4 GB | rows: about 1 h with `src/bin/moves.rs` (seed 101) |
 | `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py`, `swap*.sh` with their patched arena (the `:other` and `stray` work; `panel15`, `panel16`, `pol/`) | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |
 | `S/w13`: team fields, the dropped candidate teams, screen and confirmation scripts and results; `root/tyranitar` holds the dropped `mend.rs` | size not measured | `w13/tm.sh`, `run3.sh`, `read3.py`; `mend.rs` only by writing it again |
 | `S/v13`: newest games' rows (`new`, `rows`), judge positions, judges `j*.net`, match scripts | over 665 MB | games from public ladder logs; time to remake not recorded |

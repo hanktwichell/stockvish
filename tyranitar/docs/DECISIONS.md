@@ -491,3 +491,14 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   -0.40 ± 0.19. Late widening at 6 gives more nodes (4,694 -> 7,573) but no better choices.
 - Caveat: the reference used ten of the network's actions, which may favour wide menus. So r2: new positions, a 20 s reference choosing 12 actions
   without the network. The best arm, if better in both, plays 800 simulator games against v1.13 at 2 s.
+
+## 2026-12-30: the regret tool fails its check (session)
+- r2 (303 new positions, 20 s reference choosing 12 actions without the network): v1.12's way -0.71 ± 0.30 against v1.13's see=6, i.e. better, against
+  what 1,600 games say. A reference favours whichever arm chooses actions as it does. Don't use the tool to compare kinds of menu, nor alone for anything.
+- Others against see=6: see=8 -0.22 ± 0.20, 8:start=4 -0.14 ± 0.19, 10 -0.21 ± 0.20, 10:start=4 -0.06 ± 0.23, 12:start=4 -0.23 ± 0.24, 8:widen=1
+  -0.29 ± 0.20, 8:trust=1 -0.25 ± 0.20.
+
+## 2026-12-30: match see=8 against see=6, rule fixed beforehand (session)
+- `see=8:first=24` against v1.13's `see=6:first=24`, 800 simulator games, everything known, 2 s, seed 7511. Why: both references agree see=8 beats
+  see=6 (-0.40 and -0.22).
+- Clearly above 50%, by more than the error: on to the full pass rule against v1.13; otherwise not.
