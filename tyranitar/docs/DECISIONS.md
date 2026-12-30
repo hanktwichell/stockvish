@@ -575,3 +575,10 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - A refit is worth making a candidate only if on the held-out games it lowers the surprise of moves or of picks by more than the error; then `replies`
   on real turns, then the usual pass rule, including the 800 ladder-setup games against v1.13. Caution: cand13's refits gained on replayed turns and not
   in games.
+
+## 2026-12-30: the refit of the ladder predictors met its first rule (session)
+- On 957 of the Dec 30 games, learned only from earlier ones: picks surprise 3.84 -> 3.05 (first guess 11.1 -> 32.1%); moves 2.189 -> 2.13 ± 0.035
+  (34.6 -> 35.8%). The predictors go stale within three days.
+- `tools/ladder_decisions.js` skipped 1,229 of the 5,139 new games for not knowing one team file; fixed (`820e81097`), and the fits are redone on all.
+- Next: `replies` and `brought` on the Dec 30 games, current against refitted (neither saw those games); then a candidate with networks refitted on all
+  games, and the usual pass rule against v1.13.
