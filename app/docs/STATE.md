@@ -1,17 +1,19 @@
 # App: state
 
-Updated: 2026-12-27 14:39 UTC
+Updated: 2026-12-30 12:28 UTC
 Branch: `claude/nice-fermi-jbh448` · Folder: `app/` · Session: title not recorded (https://claude.ai/code/session_012Cc21Y7yzYrXVikmiCUeFj)
 
 ## In short
 Stockvish is the web and desktop-hosted app for Pokémon VGC: Team Finder, Battle Assistant (team preview, best move), Coach, Meta, Watch (a video with an eval bar),
 Fair Play and Play. TypeScript run by `tsx`, Showdown's simulator, WebAssembly engines; the static build `app/site` is served by GitHub Pages at
 https://hanktwichell.github.io/stockvish/app/site/. The release `5221aa053` (Play and the tuned sets) is merged to `main` and live, and the
-owner's tasks are done. **Work on the app has stopped: only fixes, no new features, unless the owner asks.**
+owner's tasks are done. **Only fixes, no new features, unless the owner asks.** One fix, `a220cdcb2`, is pushed and waits
+for the integrator to merge it.
 
 ## Versions
 | What | State | Commit | Evidence |
 |---|---|---|---|
+| Fix: "Next game" clears the last team preview at the click (`web/app.js`, `afterLog`), so it can't pass for the new one. `app/site` rebuilt, `origin/main` merged in first (`07fbf8572`) | pushed, **not merged** | `a220cdcb2` | `test/ui.cjs` checks it and passes locally and with `--site` |
 | Guided review of a Showdown or watched match, a whole best-of-three at once | live | `1c87d711b` | live check passed for both |
 | Release: Play, "How to play this team", "Why this lead" with learned points, tournament lists to Dec 26, tuned sets and stat points | live | `5221aa053` | on `origin/main`; all 216 files of `app/site` on the website equal it; live `play`, `points` and `guide` tests pass; timed tests (below); units and browser tests passed on the two commits it contains |
 
@@ -27,10 +29,12 @@ Trainer and Pokémon sprites are loaded by address (Showdown, PokeAPI Platinum; 
 7 min, `scripts/tune-spreads.ts --since`); lists: 61 events, 6,133 teams up to December 26.
 
 ## Running now
-Nothing. No test, build, rating games or helper session.
+Nothing of the app's that changes files or results: no build, rating games or helper session recorded.
 
 ## Next steps
-None planned: fixes only. [ROADMAP.md](ROADMAP.md) items wait until the owner asks.
+1. The integrator merges `a220cdcb2` (waits on the integrator).
+
+Nothing else planned: fixes only. [ROADMAP.md](ROADMAP.md) items wait until the owner asks.
 
 **Waits on the owner:** testing Watch and its guided review on a real recording of theirs; whether "Built-in search" is a good name for the older TypeScript engine (keep it unless they say otherwise).
 
@@ -38,6 +42,9 @@ None planned: fixes only. [ROADMAP.md](ROADMAP.md) items wait until the owner as
 work with the other sessions; no pull requests unless asked; fixes only.
 
 ## Open questions and known faults
+- `test/watch.cjs`: the 20 s wait for a puzzle after `#coach-mine` failed 1 of 6 runs for the site refresher on a busy machine. Not reproduced in 9
+  loaded runs here (puzzle within 2.1 s each time). Cause unknown; the limit is left as it was. 2 of those 9 failed elsewhere: one because the test's
+  video couldn't be recorded on the overloaded machine, one waiting for a result after a forfeit (also after the video was recorded again; cause not proven).
 - Not fixed: when the first Best move answer takes longer than the thinking time (slow computer), the card arrives already finished and never shows a
   Stop button. `test/think.cjs` then fails on a very busy machine.
 - Metagross 0.3 has no build: it is listed as 0.2 plus an opponent memory that the app doesn't use.
