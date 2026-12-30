@@ -49,6 +49,15 @@ Commit messages from before that day use other numbers for some versions; the li
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
 games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
 
+## Metagross v0.3 against the newest three, and Salamence v1.6 against Tyranitar v1.12, without AMX
+
+Running since December 30, 2026: Metagross v0.3 (`54f7c92e`) against Dragonite (v1.14.1, `669ed34f`, with open sheets and v1.15, `30ceec1c`, with closed ones), Salamence v1.6 (`8b0896f8`) and Tyranitar v1.12
+(`fb5280ef`), and Salamence v1.6 against Tyranitar v1.12: 2,025 games in sets of three with open sheets and 2,250 games with closed sheets for each pair.
+
+These are the last pairs of current versions that hadn't met. All of it is played without AMX, which the ladder's machine lacks: `SAL_NOTILES` and `MG_NOTILES` turn it off, and Salamence's program stops a preview at 35 searches.
+Metagross's preview has no such limit and takes its full 8 s, and these machines are faster than the ladder's. Metagross v0.3 is v0.2 with a memory of returning opponents, for closed sheets only. With open sheets, where the ladder still
+has v0.2, v0.3 plays without any memory, and its project hasn't tested it there.
+
 ## Dragonite v1.15 against Salamence v1.6 and Tyranitar v1.12, without AMX
 
 Played December 29, 2026: Dragonite v1.15 (`30ceec1c`) against Salamence v1.6 (`8b0896f8`) and Tyranitar v1.12 (`fb5280ef`), 2,250 games with closed sheets for each pair, played like the round below.
