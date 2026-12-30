@@ -30,7 +30,7 @@ if BAR == '1':
     for job, n in UNITS1.items():
         P, B, T = [], [], collections.defaultdict(list); us = have(job, n)
         for u in us:
-            m, g, b = unit(job, u); check(job, u, m); e, s = job.split('-'); assert m['sheets'] == s and m['opponent'] == FROZEN.get(e) or m['opponent'] == FROZEN.get(f'{e}_{s}'), (job, u, m['opponent']); p = {}
+            m, g, b = unit(job, u); check(job, u, m); e, s = job.split('-'); assert m['sheets'] == s and m['opponent'] == (FROZEN.get(e) or FROZEN.get(f'{e}_{s}')), (job, u, m['opponent']); p = {}
             for x in g: k = x['pair'], x['g']; assert k not in p, (job, u, k); p[k] = .5 if x['winner'] is None else float(x['winner'] == 'new'); clean(job, u, x, 0, 'new'); T[tuple(sorted(x['teams']))].append(p[k])
             assert sorted(p) == [(a, c) for a in range(m['pairs']) for c in (0, 1)] and (TRY or m['pairs'] == 100), (job, u, len(p)); q = [(p[a, 0] + p[a, 1]) / 2 for a in range(m['pairs'])]; P += q
             B += [sum(v) / len(v) for h in (0, 1) for v in [q[h::2]] if v]      # one memory for each half of a unit's pairs

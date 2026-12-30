@@ -38,7 +38,7 @@ const pick = s => { const r = rng(hashSeed(s)), i = r.int(teams.length); let j =
     const p = Math.floor(g / 2), h = g % 2, s = Math.floor(g / NAMES), [i, j] = pick(FIX ? E.SEED : `${E.SEED}:${p}`), [us, them] = FIX || !h ? [i, j] : [j, i], first = (FIX ? g : p + g) % 2;      // first 0: we are p1
     now = {pair: K, g}; note(now); const memo = [], slow = [0, 0], slowPv = [0, 0], took = [[], []], whole = [0, 0], before = players.map(x => ({...(x.stats || {})})), t0 = Date.now(), name = [`us${s}`, `them${s}`];
     const spy = z => ({
-      choose: async (q, c) => { memo[z] = c.memo; const t = Date.now(), a = await players[z].choose(q, c).catch(e => { now.side = z ? 'them' : 'us'; throw e; }), ms = Date.now() - t; if (q.teamPreview) { slowPv[z] = Math.max(slowPv[z], ms); return a; } took[z].push(ms); whole[z] = c.error ? whole[z] + ms : ms; slow[z] = Math.max(slow[z], whole[z]); return a; },
+      choose: async (q, c) => { memo[z] = c.memo; const t = Date.now(), a = await (async () => players[z].choose(q, c))().catch(e => { now.side = z ? 'them' : 'us'; throw e; }), ms = Date.now() - t; if (q.teamPreview) { slowPv[z] = Math.max(slowPv[z], ms); return a; } took[z].push(ms); whole[z] = c.error ? whole[z] + ms : ms; slow[z] = Math.max(slow[z], whole[z]); return a; },
       endGame: (c, w) => players[z].endGame && players[z].endGame(c, w)});
     const side = z => ({name: name[z], team: teams[z ? them : us].sets, player: spy(z)}), o = first ? [1, 0] : [0, 1];
     const res = await runBattle({seed: `${E.SEED}:${g}`, p1: side(o[0]), p2: side(o[1]), keepLog: !!E.LOGS}), w = {p1: o[0], p2: o[1]}[res.winner];

@@ -3343,3 +3343,12 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - **A name used twice (track 2's find):** "r8" in `results/phase1/truth/` is Salamence v1.4's network (`718ef566`), not our `r8` (`dcc70495`). So "14.8 points away from perfect knowledge" was never `g3`'s number. Track 2 makes the positions again and asks the right one.
 - **Settings of the final test's opponents against their releases' own match program** (`candidate/final/same.py`): the same for Salamence v1.6, Tyranitar and Metagross, both sheet kinds. Both Dragonite ones still have to be tried again after the repair of the path.
 - **Miniature of `meet.sh`** (bars 3 and 4), 13 units so far: no fault. Previews of 8.0 to 8.1 s in it are the opponent's, an older engine; ours stay at 6.9 s.
+
+### 10:20 UTC, Dec 30: the final test's reader tried on made-up results; bar 2's program, rule and entry tests, before any counted game
+- **Reader for bars 1, 3, 4** (`candidate/final/read.py`, tried by `madeup.py`): 30 made-up cases with a known answer, all as they must be. It refuses a missing or double game, a missing unit, one seed twice, another opponent, network, program, runner or team file; it counts our faults and not the opponent's. One mistake of mine found while writing it: a condition on the kind of sheets that didn't always bite; mended.
+- **Miniature, bar 4:** the rule-based player answers at once and the clock wrapper couldn't take that; mended in `meet.js`, tried again. Both Dragonites now play with the right engine, no fault.
+- **Bar 2** ([`../final/bar2/`](../final/bar2/README.md)): both exploiters in one program, with clocks, against `g3` with its own memory (track 1's port, copied) or Metagross v0.2. New for the copy: it no longer sees which two of ours wait in the back, asks its copy only in positions it can believe possible, and also uses it at preview.
+- **Rule for the entry tests:** 55 or more, in the middle, against Metagross v0.2 at 10 s against 2 s. Student: 30 runs of 200, games 101 to 200, seed 97200. Copy: 1,000 games, seed 97100, with the best of six settings, chosen on machine 0 against `g3` with development teams at a fifth of the times (1,000 games each, seed 97001).
+- **Expected:** student 62, 85% that it counts; copy 58, 80%.
+- **Proposal to the manager:** the network trained against us (E1b) is made only if the copy's line doesn't already read "fail".
+- Disk: 12 GB of training games of a lever closed on Dec 28 deleted on machine 0 (own self-play, can be made again; networks, losses and matches kept).

@@ -68,7 +68,7 @@ impl Student {
         if l.len() == 1 { return l[0]; }
         let same = |a: &Battle, b: &Battle| (0..b.sides[foe].n as usize).all(|i| { let (x, y) = (&a.sides[foe].mons[i], &b.sides[foe].mons[i]); key(x) == key(y) && x.status_turns == y.status_turns });
         let mut w: Vec<(f32, Battle)> = vec![]; for (p, x) in g.worlds(b, foe, k, self.sw.lv.n, &mut self.r) { match w.iter_mut().find(|y| same(&y.1, &x)) { Some(y) => y.0 += p, None => w.push((p, x)) } }
-        let s = &mut self.sw.s; let mut p = s.p.clone(); p.types = s.belief.types(); if b.request != RequestKind::Move { p.steps = p.steps.div_ceil(4) }
+        let s = &mut self.sw.s; let mut p = s.p.clone(); p.types = s.belief.types(); if b.request != RequestKind::Move { if p.steps > 0 { p.steps = p.steps.div_ceil(4) } else { p.time /= 4 } }
         let mut z = Search::new(s.net, &mut s.st, p, self.r.next_u64()); if let Some((n, st)) = s.people.as_mut() { z.people = Some((*n, st)) }
         let f: Found = z.run(&w, side, None); let safe = f.mix.iter().map(|x| x.1).collect::<Vec<_>>(); let was = top(&safe);
         if b.request != RequestKind::Move || f.types.is_empty() { return f.mix[was].0; }

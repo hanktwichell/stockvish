@@ -1,0 +1,82 @@
+"""madeup.py DIR: tries read.py on made-up results whose true answer is known, before any real result exists. No game is played and none is read.
+It writes full sets of units (bar 1: 88,000 games, bars 3 and 4 as the rules say) into DIR/NAME, runs read.py on each and compares its last line and exit code with what must come out. Then it damages a set in one place at a time: read.py must refuse, or count the fault."""
+import sys, os, io, json, tarfile, random, subprocess, re
+HERE = os.path.dirname(os.path.abspath(__file__)); D = sys.argv[1]; os.makedirs(D, exist_ok=True)
+src = open(HERE + '/read.py').read(); cut = lambda name: eval(re.search(rf'^{name} = (.*?)(?:      #.*)?$', src, re.M).group(1), dict(dict=dict))
+UNITS1, UNITS2, GAMES2, FROZEN, BASIC, TEAMS = (cut('UNITS1'), cut('UNITS2'), cut('GAMES2'), cut('FROZEN'), cut('BASIC'), re.search(r"^TEAMS = '(\w+)'", src, re.M).group(1))
+names = [f'T{i:02d}' for i in range(100)]
+def put(d, job, u, m, files):
+    with tarfile.open(f'{d}/f1.{job}.{u}.txz', 'w') as t:
+        for n, s in [('match.json', json.dumps(m)), *files]: b = s.encode(); i = tarfile.TarInfo(f'{u}/{n}'); i.size = len(b); t.addfile(i, io.BytesIO(b))
+def lines(x): return ''.join(json.dumps(y) + '\n' for y in x)
+def game(**k): return dict(turns=8, slow=[2100, 2100], slowPv=[6900, 6900], moves=[9, 9], quick=[0, 0], mean=[1900, 1900], why=[], **k)
+def base(job, u, **k): return dict(job=job, unit=u, seed=f'final-1-{job}-{u}', net='dcc70495', set=BASIC + ':w8=1', teams=TEAMS, runner='r', **k)
+def bar1(d, truth, luck=0.0, team=0.0, memory=0.0, seed=1):
+    """truth: our chance in points, for all matches or by name; team, memory: how much it swings with the team's name and the unit's half"""
+    r = random.Random(seed); os.makedirs(d, exist_ok=True)
+    for job, n in UNITS1.items():
+        e, s = job.split('-'); p = truth.get(job, truth['*']) if isinstance(truth, dict) else truth; good = {x: r.gauss(0, team) for x in names}
+        for u in range(1, n + 1):
+            half = [r.gauss(0, memory), r.gauss(0, memory)]; g = []
+            for a in range(100):
+                i, j = r.sample(names, 2); q = p + half[a % 2] + good[i] + good[j]      # which two teams it is changes how our engine does against theirs
+                for c in (0, 1): g.append(game(pair=a, g=c, teams=[i, j] if c == 0 else [j, i], p1='new', winner='new' if r.random() * 100 < q else 'old', trouble=dict(new={}, old={})))
+            put(d, job, u, base(job, u, sheets=s, pairs=100, program='f1a46446', opponent=FROZEN.get(e) or FROZEN[f'{e}_{s}']), [('games.0.jsonl', lines(g)), ('begun.0.jsonl', '')])
+def bars(d, gain, linked=0.0, seed=1):
+    """gain: our arm's gain over the other in points, by job (hab: with a habit, hab0: without); linked: how much the gain swings from run to run"""
+    r = random.Random(seed); os.makedirs(d, exist_ok=True)
+    for job, n in UNITS2.items():
+        other = 'best' if job == 'nor' else 'twin'
+        for u in range(1, n + 1):
+            foe = {'ret': 'd18', 'str': 's13', 'nor': 'rules' if u % 2 else 'human', 'hab': ['hab1', 'hab2', 'hab4', 'hab8', 'hab0', 'hab0', 'hab0', 'hab0'][(u - 1) // 51]}[job]; w = gain['hab0' if foe == 'hab0' else job] + r.gauss(0, linked); f = []
+            rows = {a: [] for a in ('cand', other)}
+            for g in range(GAMES2[job]):
+                t = r.sample(names, 2)
+                for a in rows: rows[a].append(game(arm=a, pair=a, g=g, names=0, teams=t, p1='us', winner='us' if r.random() * 100 < 60 + (w if a == 'cand' else 0) else 'them', trouble=dict(us={}, them={})))
+            put(d, job, u, base(job, u, sheets='open', games=GAMES2[job], foe=foe, programs='f1a46446 x', arms={a: '' for a in rows}), [(f'{k}.{a}.jsonl', lines(rows[a]) if k == 'games' else '') for a in rows for k in ('games', 'begun')])
+def read(d, bar):
+    x = subprocess.run([sys.executable, HERE + '/read.py', d, bar], capture_output=True, text=True); return x.returncode, x.stdout, x.stderr
+bad = 0
+def want(name, d, bar, ok, show=True):
+    """ok: a pattern the output must have, or None: must refuse without a verdict"""
+    global bad; c, o, e = read(d, bar); last = o.strip().splitlines()[-1] if o.strip() else ''; good = (c != 0 and 'BAR ' not in o) if ok is None else (c == 0 and re.search(ok, o, re.S) is not None); bad += not good
+    print(('as it must   ' if good else 'WRONG        ') + f'{name}: ' + (last if c == 0 else 'refused: ' + e.strip().splitlines()[-1])[:230]); 
+    if not good: print(o[-3000:], e[-1500:])
+def damage(d, job, u, change):
+    """a copy of the unit with one thing changed; put back afterwards by the caller"""
+    p = f'{d}/f1.{job}.{u}.txz'; old = open(p, 'rb').read()
+    with tarfile.open(p) as t: x = {n.split('/', 1)[1]: t.extractfile(n).read().decode() for n in t.getnames()}
+    m = json.loads(x.pop('match.json')); k = next(n for n in x if n.startswith('games')); g = [json.loads(l) for l in x[k].splitlines()]; change(m, g); x[k] = lines(g); put(d, job, u, m, x.items()); return p, old
+def hurt(name, d, bar, job, u, change, ok):
+    p, old = damage(d, job, u, change); want(name, d, bar, ok); open(p, 'wb').write(old)
+E1, E3 = D + '/one', D + '/two'
+bar1(E1, 54); want('bar 1, truth 54 everywhere', E1, '1', r'BAR 1: PASS \[')
+hurt('one game missing', E1, '1', 'met-open', 3, lambda m, g: g.pop(), None)
+hurt('one game twice', E1, '1', 'met-open', 3, lambda m, g: g.append(dict(g[0])), None)
+hurt('two units, one seed', E1, '1', 'met-open', 3, lambda m, g: m.update(seed='final-1-met-open-2'), None)
+hurt('another opponent', E1, '1', 'tyr-open', 3, lambda m, g: m.update(opponent='0' * 40), None)
+hurt("closed sheets' unit under open", E1, '1', 'dra-open', 3, lambda m, g: m.update(sheets='closed'), None)
+hurt('another network of ours', E1, '1', 'sal-open', 3, lambda m, g: m.update(net='46a47ab6'), None)
+hurt('another program of ours', E1, '1', 'sal-open', 3, lambda m, g: m.update(program='00000000'), None)
+hurt('development teams', E1, '1', 'sal-open', 3, lambda m, g: m.update(teams='b99b4aa1'), None)
+hurt('another runner', E1, '1', 'sal-open', 3, lambda m, g: m.update(runner='q'), None)
+hurt('one illegal answer of ours', E1, '1', 'sal-open', 3, lambda m, g: g[0]['trouble']['new'].update(illegal=1), r'faults 1 without and 1 with.*NOT CLEAN')
+hurt('one illegal answer of theirs', E1, '1', 'sal-open', 3, lambda m, g: g[0]['trouble']['old'].update(illegal=1), r'faults 0 without and 0 with.*   clean')
+hurt('one hidden refusal of ours', E1, '1', 'sal-open', 3, lambda m, g: g[0]['trouble']['new'].update(trapped=1), r'faults 0 without and 1 with.*clean but for hidden')
+hurt('one move of 3.2 s', E1, '1', 'sal-open', 3, lambda m, g: g[0].update(slow=[3200, 0]), r'NOT CLEAN')
+hurt('one preview of 8.0 s', E1, '1', 'sal-open', 3, lambda m, g: g[0].update(slowPv=[8000, 0]), r'NOT CLEAN')
+hurt('one quick answer', E1, '1', 'sal-open', 3, lambda m, g: g[0].update(quick=[1, 0]), r'under 1 s: 1 of.*if "1 to 3 seconds"')
+x = [f'{E1}/f1.met-closed.7.txz']; os.rename(x[0], x[0] + '.away'); want('one unit missing', E1, '1', None); os.rename(x[0] + '.away', x[0])
+bar1(E1, {'*': 54, 'sal-open': 50}, seed=2); want('bar 1, 54, but 50 against Salamence open', E1, '1', r'BAR 1: (NOT SHOWN|FAIL)')
+bar1(E1, {'*': 54, 'tyr-closed': 45}, seed=3); want('bar 1, 54, but 45 against Tyranitar closed', E1, '1', r'BAR 1: FAIL')
+bar1(E1, {'*': 60, 'sal-open': 51, 'sal-closed': 51}, team=9, seed=4); want('bar 1, 51 against Salamence, swinging by 9 with each team', E1, '1', r'by teams')
+bar1(E1, {'*': 60, 'met-open': 52.6}, memory=12, seed=5); want('bar 1, swinging by 12 with each memory', E1, '1', r'by memories')
+full = dict(ret=8, hab=6, hab0=0, str=0, nor=6)
+bars(E3, full); want('bar 3, all true', E3, '3', r'BAR 3: PASS'); want('bar 4, six points better (one point is less than 3,000 games can show here)', E3, '4', r'BAR 4: PASS')
+hurt('arms with other teams', E3, '3', 'str', 3, lambda m, g: g[0].update(teams=['T98', 'T99']), None)
+hurt('an arm one game short', E3, '3', 'hab', 3, lambda m, g: g.pop(), None)
+hurt('a habit under another number', E3, '3', 'hab', 3, lambda m, g: m.update(foe='hab4'), None)
+bars(E3, dict(full, hab0=6), seed=2); want('bar 3, gains as much without a habit', E3, '3', r'BAR 3: (NOT SHOWN|FAIL)')
+bars(E3, dict(full, str=-6, nor=-9), seed=3); want('bar 3, loses 6 to strangers', E3, '3', r'BAR 3: FAIL'); want('bar 4, 9 points worse', E3, '4', r'BAR 4: FAIL')
+bars(E3, dict(full, ret=0), seed=4); want('bar 3, no gain against returning opponents', E3, '3', r'BAR 3: (NOT SHOWN|FAIL)')
+print('ALL AS IT MUST' if not bad else f'{bad} WRONG')
