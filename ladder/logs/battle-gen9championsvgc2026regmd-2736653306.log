@@ -1,0 +1,179 @@
+|t:|1798664289
+|gametype|doubles
+|player|p1|Opponent|101|2031
+|player|p2|StockvishTyranitar|265|1976
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798664297
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|184/184
+|switch|p2b: Raichu|Raichu, L50, F|151/151
+|turn|1
+|
+|t:|1798664300
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Glimmora|Power Gem|p1a: Whimsicott
+|-damage|p1a: Whimsicott|41/100
+|
+|upkeep
+|
+|t:|1798664302
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|2
+|
+|t:|1798664304
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Whimsicott|Encore|p2a: Glimmora
+|-start|p2a: Glimmora|Encore
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p2a: Glimmora|Power Gem|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|72/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798664306
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Whimsicott|Moonblast|p2b: Glimmora
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|141/184
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Glimmora
+|-damage|p2b: Glimmora|32/184
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Glimmora|Power Gem|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|upkeep
+|
+|t:|1798664306
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|-status|p1a: Farigiraf|psn
+|turn|4
+|
+|t:|1798664309
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Kingambit|Iron Head|p2b: Ninetales
+|-supereffective|p2b: Ninetales|2
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Farigiraf|87/100 psn|[from] psn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798664309
+|switch|p2b: Glimmora|Glimmora, L50, M|32/184
+|turn|5
+|
+|t:|1798664311
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Farigiraf|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|122/182
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Farigiraf|75/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798664313
+|move|p2a: Glimmora|Spiky Shield||[still]
+|-fail|p2a: Glimmora
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Farigiraf|Psychic|p2a: Ceruledge
+|-damage|p2a: Ceruledge|61/182
+|-unboost|p2a: Ceruledge|spd|1
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|106/182|[from] item: Sitrus Berry
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Farigiraf|62/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798664315
+|move|p2a: Ceruledge|Ally Switch||[still]
+|-fail|p2a: Ceruledge|move: Ally Switch
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Farigiraf|Psychic|p2a: Ceruledge
+|-damage|p2a: Ceruledge|12/182
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Farigiraf|50/100g psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798664318
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-weather|none
+|-damage|p1a: Farigiraf|38/100 psn|[from] psn
+|-fieldend|move: Trick Room
+|upkeep
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|62/100 psn|[from] item: Sitrus Berry
+|turn|9
+|
+|t:|1798664320
+|move|p1b: Kingambit|Sucker Punch|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Opponent
