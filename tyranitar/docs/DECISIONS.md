@@ -567,3 +567,11 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - v1.13 told their true stat points, open sheets, against v1.13, 800 games at 2 s: 52.5% ± 3.5, no errors; 53% was needed.
 - Why: even perfect knowledge of one part is worth little (estimate 2.5 points, 95% up to about 6), and real inference would get only a share of it.
 - Next: choose another part of the engine; by the rule, the owner is told.
+
+## 2026-12-30: v1.14's next step is a check of the ladder predictors; rule fixed beforehand (session, not the owner)
+- Why: hidden sets are stopped; knowing the opponent's action was worth +7 to +8.5 points a turn on ladder turns; 5,139 ladder games have been played
+  since the v1.12 networks were fitted.
+- Learn also from games 24315-27930 (Dec 27 19:21 to Dec 29), hold out games 27931 on (Dec 30, 1,523) from old and new fits.
+- A refit is worth making a candidate only if on the held-out games it lowers the surprise of moves or of picks by more than the error; then `replies`
+  on real turns, then the usual pass rule, including the 800 ladder-setup games against v1.13. Caution: cand13's refits gained on replayed turns and not
+  in games.
