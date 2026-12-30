@@ -466,3 +466,11 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Decision: lessons of 400 nodes. Why: more positions beat longer searches (about 90,000 an hour).
 - Plan: 6 batches of 11,000 games; after batch 1 train from `data/moves.net` and go on while it improves; screen against v1.13 at 2 s, and only clearly
   above 50% goes on to the full pass rule.
+
+## 2026-12-30: lessons alone don't close the move-choice gap; try a one-turn look (session)
+- Batch 1 (81,205 positions): fine-tuning `moves.net` moved the held-out share its six likeliest hold from 61.5% to 62.4% (loss 3.08 -> 2.74, nearly all
+  calibration); a bigger network (P=256, E=32, two more layers, judge's trunk) reached 60.7%. Training loss is about held-out loss in both, so neither
+  more lessons nor a wider head of this kind closes the gap to an independent 400-node search (0.78 against 0.58, choices of 20 or more).
+- So the lesson run was stopped after batch 1. Reading: what is missing is a look at what each action leads to.
+- Next: measure a network shortlist plus a one-turn look with `brief.net` or `judge.net`; if it holds clearly more, put it into `Search::grow` below the
+  root and screen against v1.13 at 2 s. This replaces the plan of six batches.
