@@ -3456,3 +3456,9 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 
 - The manager recounted repair1 (same numbers; "no gain shown" is always said with it), accepted track 4's end, and asks for proof before the student's look that `aad78ad6` and `fc15473b` are the same source and play the same fixed-step game.
 - `final/bar2/src/bin/samegame.rs`: the student against Metagross v0.2 and against g3, 60 games, 662 turns, fixed steps, learning on; checksum of every move. Machine 0 twice: the same, `e8af004493aa4d5b`. `bar2` built beside it is still `aad78ad6`. Helper 3 and helper 1 run it after their runs, because the test has a clock. If they differ, the test isn't read before the manager has decided.
+
+## Dec 30, 20:49 UTC: track 3, part B: knowing the opponent's stat points is worth +1.52 [+0.03, +3.02] at most; a count comes before the games
+
+- `g3` told the true stat points against `g3`, open sheets, 1 s, 4,000 games (seed 930100, track commit 3c25d347f), no fault. Its rule: stop if the upper end is under +2. Passed, narrowly. Expected 0 to +1.5.
+- A real inference gets part of it (the track's guess: +0.5). To be kept in 16,000 games at 99% it needs a true gain of about 0.9 for an even chance.
+- **Added before anything is built, stricter only:** count on the recorded open-sheet turns how much of the wrong "who moves first / is it a knockout" the inference recovers. Middle under one half: stopped without games. Otherwise the 4,000 games of its page.
