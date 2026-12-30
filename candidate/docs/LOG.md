@@ -3379,3 +3379,9 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - **Corrected:** Dragonite v1.14.1's own program doesn't start "when its book knows the six". It needs a setting `book=`, for the ladder's own teams, which none of its published matches has. It never runs in a match; its moves and previews come from its patched Salamence, which is checked.
 - **The copy's settings match** was stopped after a minute, unread, and goes to six helpers, one setting each. **E1b:** trainer written (`bar2/learn.sh`), rule in `bar2/README.md`, not tried yet.
 - **Track 3's** patch must first meet the manager's conditions (a failing test for each repair, a new audit on a new seed); expected about 13:15, then its 16,000 games go first.
+
+## 12:52 UTC: the opponents' files and settings, clean rerun
+- `loaded.py files`, run afresh for all eight matches of bar 1 and the older engines of bar 3: **every file opened is the release's** (14 of 14). Not from a commit are only the book (hash written down in `versus/setup.sh`) and the built programs (rebuilt this morning, bit for bit the same). Output: `results/phase1/final_trial/loaded.txt`.
+- `same.py`, now with the older engines of bar 3: **all eight and all four older engines, open and closed, and the habit players carry the settings of their own published matches** (`same.txt`). Tried on made-up faults: without `bk`, without `MG_SET`, with another network it says DIFFERENT each time.
+- Repaired cells tried again so far: strangers against all four older engines, open and closed, and habit players 1, 2 and 0, 44 games, no fault. Our slowest move 2.30 s, preview 6.92 s. (The status line prints the slower of both sides: 8.12 s is an older opponent, set to 8.0.)
+- The four habit players were chosen (06:16) while they played closed sheets without `bk`; the manager let the choice stand. They are played again on closed sheets now, for faults and habit counts only.

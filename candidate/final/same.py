@@ -57,7 +57,7 @@ same_as = lambda k: 's13' if k.startswith('hab') else k
 for (foe, sheets), (f, m) in sorted(seen.items()):
     match, side = OLD[same_as(foe), sheets]
     run = subprocess.run(['git', 'show', f'{MAIN}:versus/results/{match}/run.sh'], capture_output=True, text=True, check=True).stdout
-    strip = lambda x: re.sub(r'^path=.*/', 'path=', re.sub(r'V/(s13|s12|d18|d19|t18|m02)/', 'V/', norm(x)))
+    strip = lambda x: re.sub(r'^path=.*/', 'path=', re.sub(r'V/(s13|s12|d18|d19|t18|m02)/', 'V/', norm(x)).replace('=V/engine/data/candidates/', '=data/candidates/'))      # an engine reads data/... from its own engine folder
     a = [strip(x) for x in m['foe_spec'].split(':')]; b = [strip(x) for x in re.search(rf'\b{side}_SPEC="?([^"\s;]+)', run)[1].split(':')]
     diff = [(x, y) for x, y in zip(a, b) if x != y and not x.startswith('path=')] + ([(len(a), 'settings for', len(b))] if len(a) != len(b) else [])
     if foe in ('s13', 'm02') or foe.startswith('hab'):      # what the program gets from its environment stands in the script that starts it
