@@ -541,3 +541,13 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   evenly; `804102837`, off by default).
 - 800 hidden games at 2 s against v1.13, seeds 145001-145020: 52% or more goes on to the full pass test, else not. `engine/harness` is not our folder:
   if it passes, the change is asked of the Engine session or done inside our binary.
+
+## 2026-12-30: the fairer guesses are dropped (session, by the rule fixed beforehand)
+- `TYR_EVEN=1` with `sets=64` and `G_BG=0.1` against v1.13, hidden, 2 s, 800 games: 50.5% ± 3.5, 1 logged error; 52% was needed. `TYR_EVEN` stays in the
+  code, off. No request to the Engine session for `sets=`.
+
+## 2026-12-30: measure which part of a set matters; reading rule fixed beforehand (session)
+- v1.13 told only the true items, only the true moves, or only the true natures and stat points; 480 games each, seeds 140001-140012, compared game for
+  game with the all-sets arm (58.1% ± 4.4).
+- The part with the largest gain is predicted better next; if none stands out by more than the error, say so and choose by what can still be learned
+  about it.

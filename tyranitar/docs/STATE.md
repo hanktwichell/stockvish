@@ -1,12 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-30 14:27 UTC
+Updated: 2026-12-30 15:51 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. **v1.13.0 is on both ladders since 2026-12-30 02:18 UTC** (our own move-choosing network),
-merged to `main`. Now: **v1.14**, on **hidden information** (guessing their sets better; a fix is in its first match).
+merged to `main`. Now: **v1.14**, on **hidden information** (guessing their sets better; the first fix was dropped, now measuring which part
+of a set matters most).
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -27,12 +28,14 @@ Network files in `tyranitar/data/` as of v1.13.0, start of each sha256 (`moves.n
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17, `moves.net` 2c72c70def1c.
 
 ## Running now
-**v1.14, `S/w16/run2.sh`, running** since about 14:26 UTC Dec 30, due about 15:55: arm `d` = `S/tz1e` (`TYR_EVEN=1`) with `sets=64` against v1.13
-(`S/te41`), hidden sheets, 800 games, 2 s, seeds 145001-145020. Read `python3 S/w16/read.py d`; marker `S/w16/d.done`. **A timed match: nothing heavy.**
-- **Rule, fixed beforehand:** 52% or more goes on to the full pass test against v1.13; otherwise not.
-- **The fix, off by default:** (a) harness option `sets=64` with `G_BG=0.1` (a fair sample from the whole belief, `drawSets`), only in the **private copy**
-  `S/w16/engine` (made by `patch.py`, `p2.py`, small edits). `engine/harness` is not our folder: if it passes, ask the Engine session, or do it from the
-  marginals inside our binary. (b) `TYR_EVEN=1` (`ladder/src/main.rs`, `spread_out`: the 8 worlds share sets out evenly, few doubled items; `804102837`).
+**v1.14, `S/w16/run3.sh`, running** since about 15:51 UTC Dec 30, about 2.5 hours: which part of a set matters. v1.13 told only their true items (`i`),
+only their true moves (`m`), or only their true natures and stat points (`p`), 480 games each against normal v1.13, hidden, 2 s, seeds 140001-140012 as
+the all-sets arm `s` (58.1% ± 4.4), so compared game for game. Read `python3 S/w16/read.py s i m p`; marker `S/w16/imp.done`. **A timed match: nothing
+heavy.**
+- **Rule:** the part with the largest gain is predicted better next; if none stands above the others by more than the error, say so and choose by what
+  can still be learned about it.
+- **Done 15:50, arm `d`, dropped:** the fairer guesses (`TYR_EVEN=1`, `sets=64`, `G_BG=0.1`) against v1.13, hidden, 2 s, 800 games: **50.5% ± 3.5**
+  (1 logged error), under the 52% fixed beforehand. `TYR_EVEN` stays in the code, off (`804102837`); no request to the Engine session for `sets=`.
 - **What hidden information costs** (done 14:19, `S/w16/run.sh`; v1.13 told the truth against normal v1.13, hidden, 480 games an arm; `read.py sb s b`):
   true sets and four **60.2% ± 4.4**, true sets only **58.1% ± 4.4**, true four only **52.3% ± 4.5** (1 logged error in that arm). **Sets are the
   work, not the back pair.**
@@ -83,7 +86,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read arm `d` by the rule above.
+1. Read `run3.sh` by the rule above.
 2. Follow v1.13 on the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
