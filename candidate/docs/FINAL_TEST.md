@@ -1,6 +1,6 @@
 # The final test: the page for the owner
 
-**Accepted by the owner on Dec 30, 09:04 UTC, without the ladder part** ("yes. i approve everything"; what was asked: [`DECISIONS.md`](DECISIONS.md)). **Not frozen yet: two points wait for the owner's word** (marked *open* below). Frozen on Jan 8, run once.
+**Accepted by the owner on Dec 30, 09:04 UTC, without the ladder part** ("yes. i approve everything"; what was asked: [`DECISIONS.md`](DECISIONS.md)). **Not frozen yet: four points wait for the owner's word** (marked *open* below). Frozen on Jan 8, run once.
 
 **What this run can't say, whatever comes out.** The brief has six bars. **Five are played. Bar 5, the real ladder, isn't, and best of three is played nowhere.** Bar 2 is played in our simulator, not in Showdown. So no result of it may be called "all six bars" or "passed the final test" without that sentence beside it.
 
@@ -23,10 +23,12 @@
 | Tyranitar v1.13 (*open*) | 2,000 (68 in 100) or 8,000 (*open*) | 2,000 (87) or 8,000 |
 | Metagross v0.3 | 2,000, likely (95) | 2,000, nearly safe |
 
-**The two open points**
+**The four open points**
 1. **Tyranitar v1.13 instead of v1.12.** The owner was asked with v1.12; v1.13 had been out for seven hours by then, overlooked by the builder. It is the newer and the harder one (54.1 ± 2.4 against v1.12). Recommended with 8,000 games instead of 2,000 in both its matches, pass line unchanged. The runners stand on v1.13.
 2. **Bar 2 in the simulator.** Neither exploiter exists for Showdown.
-Two readings of bar 6 were put to the owner too. Until answered, both are read word for word: "1 to 3 seconds" (we answer sooner when only one choice is left, so word for word **this fails for certain**; how often is printed), and a move refused for something no player could see (a hidden trapping ability) counts as illegal. Both counts are printed.
+Until the last two are answered, both are read word for word, and both counts are printed either way:
+3. **Bar 6, "1 to 3 seconds".** Proposed: any answer up to 3 s is fine. We answer sooner when only one choice is left, so word for word **this fails for certain**.
+4. **Bar 6, refusals.** Proposed: a move refused for something no player could see (a hidden trapping ability) is listed, not counted as illegal.
 
 **What the owner accepted that differs from the brief**
 1. More games against the closest opponents; the pass line stays.
@@ -42,7 +44,7 @@ Two readings of bar 6 were put to the owner too. Until answered, both are read w
 - The copy is told our hidden sets with closed sheets, and exploiters think 10 s against our 2 s.
 - "Our best engine" in bar 4 is Salamence v1.6. Rule-based and human-like players count together, open and closed sheets half each.
 - Bar 3, returning: six opponents, one pair of teams each. The result speaks for these six pairings.
-- Bar 3, habits: they sit on Salamence v1.3, an ancestor of ours.
+- Bar 3, habits: they sit on Salamence v1.3, an ancestor of ours. The four were chosen (Dec 30) while it played closed sheets without its book of sets (our mistake, repaired since); the choice stands.
 - Bar 6 covers bars 1, 3 and 4 only; the simulator games of bar 2 have no Showdown to refuse a move.
 - A new build from the present development takes g3's place only if its Showdown check, clean games and a strength test at 99% on new teams are all read by Jan 7. Otherwise `g3` plays.
 - Dragonite v1.14.1 (open sheets) plays with the settings of its published matches. On the ladder it also has a book of pages for its own teams, which isn't tested here. This stands beside its result too.
