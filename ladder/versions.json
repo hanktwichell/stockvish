@@ -694,8 +694,16 @@
       "team": "Team S + Basculegion + Regidrago; Dragonite members",
       "style": "cautious",
       "start": "2026-12-29T06:30:39Z",
-      "end": null,
+      "end": "2026-12-30T10:25:00Z",
       "why": "v1.9, v1.12 and v1.13 have played the same team, so the four versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team S (ladder Snow); Dragonite spreads",
+      "style": "cautious",
+      "start": "2026-12-30T10:25:00Z",
+      "end": null,
+      "why": "v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared"
      }
     ]
    },
@@ -2165,6 +2173,11 @@
    "date": "2026-12-30T07:55:23Z",
    "takes_effect": "now",
    "change": "StockvishMetagross, round 6: Team S + Basculegion + Regidrago; Dragonite members, its own, for 250 games (Dragonite v1.13 went 183-67 with this team, our best finished round, and four Dragonite versions have played it)."
+  },
+  {
+   "date": "2026-12-30T10:25:00Z",
+   "takes_effect": "now",
+   "change": "StockvishDragonite, round 2: Team S (ladder Snow); Dragonite spreads, cautious, for 250 games (v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared)."
   }
  ]
 }
