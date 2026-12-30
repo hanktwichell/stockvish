@@ -1212,8 +1212,16 @@
       "team": "Team S (ladder Snow); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-30T02:18:38Z",
-      "end": null,
+      "end": "2026-12-30T21:30:54Z",
       "why": "v1.12 went 159-92 with this team, its best finished round, so the two versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-30T21:30:54Z",
+      "end": null,
+      "why": "the team v1.12 was playing when v1.13 took over, with 85% of 800 games against simulated ladder opponents"
      }
     ]
    }
@@ -2239,6 +2247,11 @@
    "date": "2026-12-30T20:26:23Z",
    "takes_effect": "now",
    "change": "Stockvish Bot, round 2: Team S (ladder Snow); Dragonite spreads, cautious, for 250 games (v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared)."
+  },
+  {
+   "date": "2026-12-30T21:30:54Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 2: Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads, mixed, for 250 games (the team v1.12 was playing when v1.13 took over, with 85% of 800 games against simulated ladder opponents)."
   }
  ]
 }

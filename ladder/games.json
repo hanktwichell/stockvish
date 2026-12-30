@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T21:30:13.126Z",
+ "updated": "2026-12-30T21:31:53.993Z",
  "versions": [
   {
    "version": "1.0",
@@ -1212,8 +1212,16 @@
       "team": "Team S (ladder Snow); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-30T02:18:38Z",
-      "end": null,
+      "end": "2026-12-30T21:30:54Z",
       "why": "v1.12 went 159-92 with this team, its best finished round, so the two versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-30T21:30:54Z",
+      "end": null,
+      "why": "the team v1.12 was playing when v1.13 took over, with 85% of 800 games against simulated ladder opponents"
      }
     ]
    }
@@ -1705,6 +1713,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2736666079",
+   "date": "2026-12-30T21:29:09.000Z",
+   "result": "loss",
+   "turns": 10,
+   "version": "1.14.1",
+   "arm": "vishy2",
+   "bot": "Stockvishy",
+   "team": "Team A (run5 built-02)",
+   "teamId": "engine/recommended/A",
+   "rating": 2012,
+   "ratingAfter": 1995,
+   "oppRating": 2062,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Farigiraf",
+    "Dragonite",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Tatsugiri",
+    "Dondozo",
+    "Regidrago",
+    "Sneasler",
+    "Kingambit",
+    "Froslass"
+   ],
+   "oppBrought": [
+    "Froslass",
+    "Sneasler",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "archetype": "Mega Delphox / Dondozo / Kingambit / Sneasler",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2736666079",
+   "file": "replays/battle-gen9championsvgc2026regmd-2736666079.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2736666079.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2736665820",
    "date": "2026-12-30T21:28:33.000Z",
