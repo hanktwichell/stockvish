@@ -1,24 +1,24 @@
-# Salamence v1.6 against Tyranitar v1.12, and Metagross v0.3 against the newest three, open and closed sheets, without AMX:
+# Tyranitar v1.13 and Metagross v0.3 against the newest three and each other, open and closed sheets, without AMX:
 # each run.sh is put together from the lines of the earlier matches (Dragonite, Salamence, Tyranitar unchanged) and Metagross's settings
 import re,os,json
-H={'d115':'30ceec1c2c858c2c729b51198ab9971f480eed33','d1141':'669ed34fa3804d9d5fa88f9a904460c2aae04f43','s16':'8b0896f8ad117529aa256e08ba48906280168b40','t112':'fb5280ef8c84b9f03cd882c9067837fdb8edb90e','m03':'54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c'}
-NAME={'d115':'Dragonite v1.15','d1141':'Dragonite v1.14.1','s16':'Salamence v1.6','t112':'Tyranitar v1.12','m03':'Metagross v0.3'}
+H={'d115':'30ceec1c2c858c2c729b51198ab9971f480eed33','d1141':'669ed34fa3804d9d5fa88f9a904460c2aae04f43','s16':'8b0896f8ad117529aa256e08ba48906280168b40','t113':'b259b8a74de990c1cee66cba4e1f930a700ec943','m03':'54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c'}
+NAME={'d115':'Dragonite v1.15','d1141':'Dragonite v1.14.1','s16':'Salamence v1.6','t113':'Tyranitar v1.13','m03':'Metagross v0.3'}
 P=lambda c,f:f"+{H[c]}:engine/patches/salamence_v16_{f}.patch"
 SETUP={'d115':f"d115={H['d115']} s16e={H['s16']}"+P('d115','look')+P('d115','preview_time'),'d1141':f"d1141={H['d1141']} s16d={H['s16']}"+P('d1141','look')}
 line=lambda f,start:[l for l in open(f'results/{f}/run.sh') if l.startswith(start)]
 def spec(f,start):
     x=line(f,'export '+start+'_SPEC='); assert len(x)==1; return x[0].split('=',1)[1].strip()
 # (spec, comments and variables) of each side; closed, open
-SP={('d115',0):spec('tyranitar29','A'),('d1141',1):spec('tyranitar27','A'),('s16',0):spec('salamence31','B'),('s16',1):spec('salamence29','B'),('t112',0):spec('tyranitar29','B'),('t112',1):spec('tyranitar27','B'),
+SP={('d115',0):spec('tyranitar29','A'),('d1141',1):spec('tyranitar27','A'),('s16',0):spec('salamence31','B'),('s16',1):spec('salamence29','B'),('t113',0):spec('tyranitar29','B').replace('t112','t113'),('t113',1):spec('tyranitar27','B').replace('t112','t113'),
     ('m03',0):'"eng:2000:cts:pv=8000:ad:mem=MEM:bk:own:tp=$W/book/book.json:path=$W/metagross.sh"',('m03',1):'"eng:2000:ots:pv=8000:ad:path=$W/m03/metagross/target/release/metagross-engine"'}
 X={'d115':line('tyranitar29','# Dragonite v1.15 has'),'d1141':line('tyranitar27','# Dragonite v1.14.1 is'),
-   's16':line('salamence31','export SAL_SET='),'t112':line('tyranitar29','# Nothing sets TYR_TURN')+line('tyranitar29','unset TYR_TURN')}
+   's16':line('salamence31','export SAL_SET='),'t113':[line('tyranitar29','# Nothing sets TYR_TURN')[0].replace('v1.12','v1.13')]+line('tyranitar29','unset TYR_TURN')}
 MGW=r"""# Metagross takes its settings from the environment: a wrapper gives them to its program alone. Its book is the match's, without our 15 teams.
 printf '#!/bin/bash\nexport MG_SET=belief=1:blind=0.3:past=1:own=1:recall=1 MG_BOOK=%s\nexec %s "$@"\n' "$W/book/book.json" "$W/m03/metagross/target/release/metagross-engine" > "$W/metagross.sh"; chmod +x "$W/metagross.sh"
 """
 KEY={'d':'dragonite','s':'salamence','t':'tyranitar','m':'metagross'}
 SIDE={'d':('Dragonite','#f6a53c','Orange'),'s':('Salamence','#5fa3d6','Blue'),'t':('Tyranitar','#7fa65a','Green'),'m':('Metagross','#a98fd8','Violet')}
-for n,a,b,ots in [('metagross9','d1141','m03',1),('metagross10','d115','m03',0),('metagross11','s16','m03',1),('metagross12','s16','m03',0),('metagross13','m03','t112',1),('metagross14','m03','t112',0),('tyranitar30','s16','t112',1),('tyranitar31','s16','t112',0)]:
+for n,a,b,ots in [('metagross9','d1141','m03',1),('metagross10','d115','m03',0),('metagross11','s16','m03',1),('metagross12','s16','m03',0),('metagross13','m03','t113',1),('metagross14','m03','t113',0),('tyranitar30','s16','t113',1),('tyranitar31','s16','t113',0),('tyranitar32','d1141','t113',1),('tyranitar33','d115','t113',0)]:
     v=(a,b); has=lambda k:any(x[0]==k for x in v); st=' '.join(SETUP.get(x,f'{x}={H[x]}') for x in v)
     KA,KB=(KEY[x[0]] for x in v); A,B=(SIDE[x[0]][0] for x in v)
     cond=['SAL_NOTILES'] if has('s') or has('d') else []
