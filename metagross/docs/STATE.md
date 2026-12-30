@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2026-12-30 00:20 UTC
+Updated: 2026-12-30 02:42 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -8,7 +8,7 @@ Metagross is a fourth engine for Champions VGC doubles (Reg M-D), written from s
 v0.3 (opponent memory, closed sheets) plays the normal ladder and v0.2 best of three; it has not passed its final test (`FINAL_TEST.md`), so there
 is no v1.0. Opponent memory helps against Salamence v1.1, v1.2 and v1.3 (+8 to +9 points each); done.
 Memory on open sheets: not shown. A better-weighed team preview: not shown. Expecting people's choices: not shown.
-Teaching the network the search's own judgement: no gain. A larger network does not learn it either. Now: the parts of the memory apart.
+Teaching the network the search's own judgement: no gain. A larger network does not learn it either. The parts of the memory apart: nothing to change.
 
 ## Versions
 Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd5904ca6639b4591aafac049f2ef03efc`.
@@ -28,13 +28,12 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test at the speed of a machine without AMX (the ladder's has none).
 
 ## Running now
-**The parts of the memory apart**, fast, against Salamence v1.3; arms and rule in [`../results/memory/README.md`](../results/memory/README.md), last section.
-From `metagross/`: `results/memory/run_apart.sh` (started 00:20 UTC Dec 30, about 4 hours in all; stops itself after 112 minutes, run it again until each arm has 300 pairs; nothing else on the machine). Output `/home/user/w/apart-s13`, this machine only.
+Nothing.
 
-**Finished Dec 29-30:** a larger network taught the search's values, no closer to them, dropped; the network taught by the search's values, 50.3% ± 1.3, dropped (`../exp/distil/README.md`); expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
+**Finished Dec 29-30:** the parts of the memory apart, nothing to change (`../results/memory/README.md`); a larger network taught the search's values, no closer to them, dropped; the network taught by the search's values, 50.3% ± 1.3, dropped (`../exp/distil/README.md`); expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
 ## Next steps
-1. The match above and its rule. Search time and search settings gave nothing: these engines are limited by their networks.
+1. Something the self-play has not seen: real ladder games of our own engines, to model what ladder opponents bring and choose (not on this machine; the integrator has them). Search time and search settings gave nothing: these engines are limited by their networks.
 2. Smaller: a longer match against Salamence v1.3 (does it catch up as it learns us?); re-measure `blind=0.3` at full time (the integrator's suggestion).
 
 Waiting on others: the Commander patch (the owner of `engine/`); the exploiter limit (below, the owner).

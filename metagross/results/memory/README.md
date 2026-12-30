@@ -87,3 +87,14 @@ the same pairs. Arms: `all` (as on the ladder: `past=1:own=1`), `nopast`, `noown
 No score is read before all four are full.
 - `nopast`, `noown`: information, what each part is worth; nothing is switched off unless its arm beats `all` with its whole 95% range above 0.
 - `own2`: goes on to full time (300 pairs an arm, new seed) only if it beats `all` by 2 points or more. This stage only picks; the full-time match decides.
+
+**Result (Dec 30, 02:39 UTC; 300 pairs an arm, clean; records `apart-s13-*/`): nothing changes.**
+
+| Arm | Score | Against `all`, same pairs | By thirds of the match |
+|---|---|---|---|
+| `all` (as on the ladder) | 49.3% [45.4, 53.2] | | 51.0 / 54.5 / 42.5 |
+| `nopast` | 46.7% [43.0, 50.3] | -2.7 [-7.8, +2.5] | 49.0 / 49.0 / 42.0 |
+| `noown` | 49.0% [45.4, 52.6] | -0.3 [-5.5, +4.8] | 51.5 / 48.5 / 47.0 |
+| `own2` | 46.3% [42.7, 50.0] | -3.0 [-8.3, +2.3] | 48.0 / 44.5 / 46.5 |
+
+Neither part is shown to matter by itself; the match can't see less than about 5 points. `own2` is not 2 points ahead: dropped. There was no arm without any memory, so this says nothing new about the whole.

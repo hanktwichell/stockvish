@@ -278,3 +278,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 ## Dec 30
 - 00:17 UTC: a 128-wide, 4-layer network taught the same search values stays further from them than n122 (0.1075 against 0.0994). **Dropped** (`exp/distil/README.md`).
 - 00:20 UTC: the parts of the memory apart, fast, against Salamence v1.3: four arms, rule set beforehand (`results/memory/README.md`).
+- 02:39 UTC: parts of the memory apart (fast, Salamence v1.3, 300 pairs an arm): against the shipped memory, without `past` -2.7 [-7.8, +2.5], without `own` -0.3 [-5.5, +4.8], `own=2` -3.0 [-8.3, +2.3]. Nothing changes (`results/memory/README.md`).
