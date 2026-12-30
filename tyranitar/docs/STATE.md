@@ -48,14 +48,8 @@ on (Dec 30, 1,523 games) held out from old and new fits.
 - **What hidden information costs** (done 14:19, `S/w16/run.sh`; v1.13 told the truth against normal v1.13, hidden, 480 games an arm; `read.py sb s b`):
   true sets and four **60.2% ± 4.4**, true sets only **58.1% ± 4.4**, true four only **52.3% ± 4.5** (1 logged error in that arm). **Sets are the
   work, not the back pair.**
-- **Why the guesses are off:** overconfident by construction. `infer.js` passes only the 8 likeliest whole sets (3 move sets an item), rescaled to 100%,
-  and `determinizations` always makes the first of the 8 worlds the likeliest set. On 100 logged games (`guess.js`, `guess2.js`; surprise at the truth,
-  lower better), list against whole belief: items turn 1 1.136 / 0.96; moves turn 1 0.539 / 0.49-0.50, turn 6 0.688 / 0.626. Stat points: the whole
-  belief is worse from turn 3 (speed 0.332 against 0.287) as unlisted spreads count too much; counted 0.1 it gives 0.390 / 0.289 / 0.233 on turns
-  1 / 3 / 6 (list 0.443 / 0.287 / 0.248).
-- **The prior's own settings** (`prior.js`: 100 test teams and 384 best-of-three teams with true sheets) are near best already: no clear gain from
-  shared weight, fallback, blend, moves or thin. Team book against usage alone, items: 0.733 / 0.972 on ladder teams.
-- No test team is an exact six-species copy of a team in `S/book.json`. Speeding up is set aside (`time4` 51.9% ± 3.3; the owner's rule).
+- Why the guesses are off (overconfident: only the 8 likeliest whole sets are passed) and the prior's settings (near best): DECISIONS.md and
+  `S/w16/guess*.js`, `prior.js`. Speeding up is set aside too (`time4` 51.9% ± 3.3; the owner's rule).
 
 **Earlier v1.14 work on move choice** (none became a candidate; numbers in [DECISIONS.md](DECISIONS.md)): lessons from our own searches alone don't close
 the gap; a one-turn look on the shortlist dropped; `see=8` 50.2% ± 3.2 against six, so six stays; late widening (off, `00caae275`) gave more nodes, no
