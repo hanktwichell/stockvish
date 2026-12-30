@@ -15,7 +15,12 @@
 |---|---|---|
 | Ceiling and all tuning | Metagross's search with n76 (`242be4308`; search of the bench tree `5e12f1177`) | n76 is the network before n122, the search nearly v0.2's: close to Metagross v0.3 |
 | | Salamence's search with a64 (`5a3d13118`), v1.3's settings | nearly our own search: close to Salamence v1.6, and to Dragonite v1.14.1 and v1.15, which play Salamence's moves |
-| Deciding match only, not met before | Dragonite v1.8 (`47d7aeb9`), Tyranitar v1.8 (`dd989051`) | forerunners of the fixed Dragonites and Tyranitars |
+| Deciding match only, not met before | **Dragonite v1.12** (`c4dcef458b26f68b84c15c54fca088e4c74f5567`), **Tyranitar v1.10** (`c1970a17d1890a5bf64061f40e3d8431628a3ad0`, through the harness of v1.9, `a47ea9f045a007ec1902784da81d9dc81350bfe3`) | forerunners of the fixed ones, see below |
+
+*Second list changed on Dec 30, 10:50 UTC, at the manager's word, while the ceiling runs and with no score read. Before: Dragonite and Tyranitar v1.8, which are among bar 3's returning opponents. No game is played against the new two before the deciding match.*
+- **Why these.** Dragonite v1.12 is the last that chooses its own moves; v1.13 plays Salamence v1.4's. Tyranitar v1.11 has exactly the match settings of v1.12, a fixed opponent, so it would be nearly that opponent; v1.10 has an older judge and lost to v1.11 712-888.
+- **Not quite untouched:** no match of ours has used either. But our log has quoted results of Versus against Tyranitar v1.10, and counted from recorded games how often it repeats its first action (53 ± 8%). Nothing was fitted on it.
+- **Settings, from their own matches on main (`69d7349aa`):** `versus/results/salamence23/run.sh` (Dragonite v1.12, open; `A_SPEC`) and `salamence24/run.sh` (closed; `A_SPEC`); `salamence20/run.sh` (Tyranitar v1.10, open; `B_SPEC`, `TYR_TRUST=0.3/0.05/0.5/0.95`) and `salamence22/run.sh` (closed; `B_SPEC`, `TYR_TRUST=0.65/0.05/0.2/0.95`). Whether they build and start in our runner is tried after the ceiling's games are over.
 
 **The ceiling test.** Fixed steps, **1,800** a move on both sides (written as 1,200 at first; raised after the trial for speed, before the first counted game and with no score read: see the log), development teams, own previews, half the runs open, half closed sheets, runs of 100 games. The opponents remember nothing. Command: `ceiling.sh PROGRAM NETS OUT`; read once by `read.py OUT` when everything is there and committed.
 
