@@ -3187,3 +3187,9 @@ Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHI
 - My watcher counted machine 0 as done at 00:15 because of an old line of the trial; I noticed it by the number of files (80), before any score was read. All 81 raw files were committed before the look (`bfd7dd707`, `e5007d7f4`).
 - Raw files, sums and output: `results/phase1/slow/`. Command: `python3 candidate/lab/rounds/final.py all candidate/results/phase1/slow 0,1,2,3,4,5,6,7,8 9 100`.
 - **Running:** clean games of `g3` on all nine machines, the last ones (here) since 00:23.
+
+### 00:26 UTC, Dec 30: the odds of bar 1 can be recomputed (`match/odds.py`); the engines are the same as yesterday
+
+- The manager recounted the ladder-steps check: the same numbers, not shown, no games added. It wants to be able to recompute the odds on the final test's page. The first calculation's script wasn't kept (my omission); `match/odds.py` is written anew with every assumption in one table: 0.8 in 100 as written, 16 with 20,000 games a sheet kind against Salamence, 34 with 20,000 against Dragonite open as well (the draft said 1, 16 and 33).
+- Two of its inputs are guesses, not measurements: Salamence v1.6 is as good as v1.5 against Tyranitar, give or take 1; Metagross v0.3 against v0.2 and Salamence v1.4 to v1.5 together +2, give or take 3. Neither decides anything: those four cells pass in 95 worlds of 100 or more.
+- Newest engines on main at 00:30: unchanged (Dragonite v1.14.1 and v1.15, Tyranitar v1.12, Salamence v1.6; Metagross's branch has no commit since Dec 26).
