@@ -1,0 +1,248 @@
+|t:|1798615945
+|gametype|doubles
+|player|p1|Opponent|266|1886
+|player|p2|StockvishMetagross|170|1939
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798615956
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798615961
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|move|p2a: Raichu|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|93/100
+|cant|p1a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Ninetales|99/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798615965
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Ninetales|Aurora Veil|p1a: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Rillaboom|High Horsepower|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Ninetales|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798615970
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|move|p1a: Ninetales|Encore|p2b: Annihilape
+|-start|p2b: Annihilape|Encore
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798615973
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2b: Annihilape
+|-damage|p2b: Annihilape|87/187
+|-status|p2b: Annihilape|par
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|133/187 par|[from] item: Sitrus Berry
+|move|p1a: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-crit|p2b: Annihilape
+|-damage|p2a: Kingambit|180/207
+|-damage|p2b: Annihilape|75/187 par
+|move|p2a: Kingambit|Brick Break|p1b: Raichu
+|-sideend|p1: Opponent|move: Aurora Veil
+|-damage|p1b: Raichu|44/100
+|-damage|p2a: Kingambit|160/207|[from] item: Life Orb
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Raichu|50/100g|[from] Grassy Terrain
+|-heal|p2a: Kingambit|172/207|[from] Grassy Terrain
+|-heal|p2b: Annihilape|86/187 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798615978
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Ninetales|Aurora Veil|p1a: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|-weather|none
+|-heal|p1b: Raichu|56/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|184/207|[from] Grassy Terrain
+|-heal|p2b: Annihilape|97/187 par|[from] Grassy Terrain
+|-end|p2b: Annihilape|Encore
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798615983
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|6/100
+|-damage|p2a: Kingambit|164/207|[from] item: Life Orb
+|move|p1b: Raichu|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1a: Ninetales|Encore|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|
+|upkeep
+|
+|t:|1798615983
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|turn|7
+|
+|t:|1798615987
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Raichu|Fake Out|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p1b: Raichu|Focus Blast|p2a: Raichu
+|-damage|p2a: Raichu|50/137
+|move|p2b: Annihilape|Drain Punch|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798615992
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Raichu|Focus Blast|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Ninetales|Blizzard|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-crit|p2b: Annihilape
+|-damage|p2b: Annihilape|36/187 par
+|move|p2b: Annihilape|Drain Punch|p1a: Ninetales
+|-damage|p1a: Ninetales|6/100
+|-heal|p2b: Annihilape|119/187 par|[from] drain|[of] p1a: Ninetales
+|
+|upkeep
+|turn|9
+|
+|t:|1798615998
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Raichu
+|-activate|p2a: Raichu|ability: Lightning Rod
+|-ability|p2a: Raichu|Lightning Rod|boost
+|-boost|p2a: Raichu|spa|1
+|move|p2a: Raichu|Focus Blast|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|upkeep
+|
+|t:|1798615999
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|10
+|
+|t:|1798616004
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|-damage|p1a: Basculegion|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798616004
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|11
+|
+|t:|1798616007
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Basculegion|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1a: Basculegion|80/100|[from] item: Life Orb
+|move|p1b: Raichu|Focus Blast|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|20/202
+|move|p2b: Arcanine|Flare Blitz|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798616008
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|12
+|
+|t:|1798616011
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|-heal|p1a: Basculegion|86/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|32/202|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|13
+|
+|t:|1798616013
+|move|p1b: Rillaboom|Grassy Glide|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|win|Opponent
