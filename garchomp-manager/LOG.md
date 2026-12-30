@@ -1069,3 +1069,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision: GO, six new sessions (14 in all).** Track 1 reopens a closed lever because of new evidence, with its own deciding match against engines never met before, a twin with g3's memory, and a check that it isn't easier to fool.
 - **Repairs that change ordinary turns** come in only as one build: 16,000 games against g3 with a lower end above 49, clean games, strength test.
 - **Teams for a second strength test:** 30 or more new ones on Jan 3, otherwise the first 75 with new seeds, said openly. Fixed now.
+
+## 2026-12-30 10:05: Six tracks have their rules; two runner faults; a correction to the 14.8
+- **Rules read** (pages of tracks 1, 3, 4, 5 in full, 2 and 6 by the builder's summary), all committed before the first counted game. By the tracks' own odds about 1 in 4 that anything is kept.
+- **Refused:** Dragonite v1.8 and Tyranitar v1.8 as track 1's deciding engines. Both are returning opponents in bar 3 of the final test, and v1.8 stands in earlier match scripts of ours. Two others are to be named before the ceiling is read.
+- **Runners of the final test, tried in miniature:** two faults found by the builder that would have weakened opponents quietly (a wrong network name for Salamence v1.6, a broken path for Dragonite). No counted game touched. Checked by me: the strength test's records name the right network of v1.6 (`46a47ab6`). Asked: the same check for the earlier Showdown match, and a proof that each opponent plays as released.
+- **Correction:** the "14.8 points off" of the ceiling report (Dec 27) was measured on Salamence v1.4's network, not on the one `g3` uses. It never was a number about Garchomp.
