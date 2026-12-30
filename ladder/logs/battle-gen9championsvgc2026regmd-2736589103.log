@@ -1,0 +1,210 @@
+|t:|1798655058
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2018
+|player|p2|Opponent|101|1934
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|teampreview|4
+|
+|t:|1798655066
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|184/184
+|switch|p1b: Raichu|Raichu, L50, F|151/151
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|1
+|
+|t:|1798655069
+|switch|p1b: Ceruledge|Ceruledge, L50, M|182/182
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Glimmora|Sludge Bomb|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798655072
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Charizard|Scorching Sands|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798655075
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Whimsicott|Encore|p1b: Ceruledge
+|-start|p1b: Ceruledge|Encore
+|move|p2b: Charizard|Scorching Sands|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|17/207
+|move|p1b: Ceruledge|Bitter Blade|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|54/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798655077
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798655080
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Charizard
+|-damage|p2b: Charizard|1/100
+|move|p2b: Charizard|Scorching Sands|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|72/182
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|117/182|[from] item: Sitrus Berry
+|move|p1b: Ceruledge|Bitter Blade|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p1b: Ceruledge|Encore
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798655082
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|move|p1a: Kingambit|Sucker Punch|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798655082
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|7
+|
+|t:|1798655085
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2a: Regidrago|Dragon Energy|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|none
+|upkeep
+|
+|t:|1798655087
+|switch|p1a: Raichu|Raichu, L50, F|151/151
+|turn|8
+|
+|t:|1798655090
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Raichu|Fake Out|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Ceruledge|Bitter Blade|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|10/100
+|-heal|p1b: Ceruledge|182/182|[from] drain|[of] p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798655090
+|switch|p1a: Glimmora|Glimmora, L50, M|184/184
+|turn|9
+|
+|t:|1798655092
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Regidrago|Earth Power|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/184
+|move|p1a: Glimmora|Sludge Bomb|p2a: Regidrago
+|-damage|p2a: Regidrago|46/100
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798655095
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Regidrago
+|-damage|p2a: Regidrago|29/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Regidrago|Draco Meteor|p1b: Ceruledge|[miss]
+|-miss|p2a: Regidrago|p1b: Ceruledge
+|
+|upkeep
+|turn|11
+|
+|t:|1798655098
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Regidrago
+|-damage|p2a: Regidrago|14/100
+|move|p2b: Kingambit|Sucker Punch|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|move|p2a: Regidrago|Draco Meteor|p1b: Ceruledge
+|-damage|p1b: Ceruledge|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Ceruledge
+|
+|win|Opponent
