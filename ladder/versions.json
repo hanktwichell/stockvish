@@ -1392,6 +1392,25 @@
       "why": "v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110"
      }
     ]
+   },
+   "trial": {
+    "start": "2026-12-30T01:34:43Z",
+    "per": 250,
+    "teams": [
+     "Recommended S (ladder Snow)"
+    ],
+    "sides": [
+     {
+      "name": "Salamence v1.6",
+      "version": "salamence-1.6",
+      "arm": "side"
+     },
+     {
+      "name": "Salamence v1.4",
+      "version": "salamence-1.4",
+      "arm": "side"
+     }
+    ]
    }
   },
   {
@@ -2068,6 +2087,11 @@
    "date": "2026-12-29T22:56:28Z",
    "takes_effect": "now",
    "change": "StockvishSalamence, round 2: Team A Fake Out (forge), its own, for 250 games (v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110)."
+  },
+  {
+   "date": "2026-12-30T01:34:43Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence plays Salamence v1.4 and v1.6 side by side with Recommended S (ladder Snow), shuffled together, 250 games each, as the owner asked. v1.6’s round with Team A Fake Out goes on afterwards."
   }
  ]
 }
