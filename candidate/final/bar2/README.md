@@ -9,7 +9,7 @@
 - **E2, the student** ([`../../student/`](../../student/README.md)): no copy, learns over 200 games in a row. Same code as in its one test; only the clock is new.
 
 ## Settings of the copy
-Six are tried against `g3` on development teams, at a fifth of all times: 3 questions of 2 s, 6 of 1 s or 4 of 1 s, each with trust 0.75 and 1; 1,000 games each, half with closed sheets, the same seed 97001 for all. The one with the highest middle is taken, for the entry test and the final test. (The page allows 30 settings.) `tune.sh`, read once with `read.py tune`.
+Six are tried against `g3` on development teams, at a fifth of all times: 3 questions of 2 s, 6 of 1 s or 4 of 1 s, each with trust 0.75 and 1; 1,000 games each, half with closed sheets, the same seed 97001 for all. The one with the highest middle is taken, for the entry test and the final test. (The page allows 30 settings.) `tune.sh`, read once with `read.py tune`. (Dec 30, 12:10, before any of these games was read: one setting on each of six machines instead of one after the other on one; same seed, games and rule. The first machine had begun and was stopped after a minute, unread.)
 
 ## Entry tests, against Metagross v0.2, development teams
 An exploiter counts only if it scores **55% or more, in the middle**, against Metagross v0.2, which always plays its likeliest move.
@@ -21,4 +21,4 @@ An exploiter counts only if it scores **55% or more, in the middle**, against Me
 
 ## In the final test
 On the 100 locked teams. E1: 20 runs of 100 games, half with closed sheets, interval from the 1,000 pairs. E2: 30 runs of 200 games, games 101 to 200 count, interval from the 30 runs. For each: **pass** if the upper end is at most 55, **fail** if the lower end is above 55, else **not shown**; for E1 neither half, open or closed, may score above 55 for a pass.
-**E1b,** the network trained for 24 hours against the frozen candidate: made and played only if E1a's line doesn't already read "fail". A second exploiter can't turn a fail into anything else, so this changes no verdict and saves about 30 machine-hours. (Builder's proposal of Dec 30, with the manager.)
+**E1b,** the network trained for 24 hours against the frozen candidate, is made and played, last of all, whatever E1a's line reads. (The builder proposed on Dec 30 to skip it if E1a already reads "fail"; the manager refused: it is part of the page the owner accepted.) As accepted: the better of E1a and E1b, by 1,000 games each against the frozen candidate on development teams (higher middle), plays E1's line in the final test. Its trainer isn't written yet; it has to be, and tried on an older network, before the freeze.

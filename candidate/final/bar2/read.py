@@ -30,9 +30,9 @@ def student(files):
 def verdict(m, e, halves=()): return 'FAIL' if m - e > 55 else 'PASS' if m + e <= 55 and all(h <= 55 for h in halves) else 'NOT SHOWN'
 if J == 'tune':
     best = []
-    for f in sorted(glob.glob(f'{D}/tune.*.txt')):
-        r = load([f], 10, 100); m, e = ci([(pts(v[g]) + pts(v[g + 1])) / 2 for v in r.values() for g in range(0, 100, 2)]) if not TRY else (0, 0); best.append((m, f)); TRY or line(f.split('/')[-1][5:-4], m, e)
-    assert TRY or len(best) == 6, len(best); print('taken:' if not TRY else 'read:', len(best) if TRY else max(best)[1].split('/')[-1][5:-4])
+    for f in sorted(glob.glob(f'{D}/tune.*.txt.xz')):
+        r = load([f], 10, 100); m, e = ci([(pts(v[g]) + pts(v[g + 1])) / 2 for v in r.values() for g in range(0, 100, 2)]) if not TRY else (0, 0); best.append((m, f)); TRY or line(f.split('/')[-1][5:-7], m, e)
+    assert TRY or len(best) == 6, len(best); print('taken:' if not TRY else 'read:', len(best) if TRY else max(best)[1].split('/')[-1][5:-7])
 else:
     F = glob.glob(f'{D}/b2.{"try." if TRY else ""}{J}.*.txt.xz')
     if 'copy' in J: x = copy(F, 20 if J.startswith('final') else 10)

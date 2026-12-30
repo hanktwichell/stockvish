@@ -47,7 +47,7 @@ All of it as in [`../final/bar2/README.md`](../final/bar2/README.md), pushed bef
 - **E2, the student:** no copy; 30 runs of 200 games in a row, half closed, learning after each game. Games 101 to 200 count; the interval comes from the 30 runs.
 - For each: **pass** if the upper end is at most 55, **fail** if the lower end is above 55, else **not shown**.
 - **Entry tests against Metagross v0.2:** each must score 55 or more in the middle, else its line reads "not shown". E2 must also have beaten its twin that never learns: done on Dec 30, +6.13 ± 3.93.
-- A second copy, a network trained for 24 hours against the frozen candidate, is part of the accepted page. Proposal, with the manager: make it only if E1's line doesn't already read "fail", since it couldn't change that verdict.
+- **The second copy:** a network trained by results for 24 hours of a 4-core machine against the frozen candidate, made after the freeze. The better of the two copies, by 1,000 games each on development teams, plays E1's line, last of all.
 
 ## 3. Adapts (247 machine-hours, on Showdown, `meet.sh`)
 The candidate against its twin, the same program and networks without memory and adaptation: same opponents, teams, sides and dice, at the same time on the same machine. The difference counts. Two intervals are made, by games and by linked games; the wider decides.
