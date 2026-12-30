@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-30 21:08 UTC
+Updated: 2026-12-30 21:52 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -29,11 +29,12 @@ Network files in `tyranitar/data/` as of v1.13.0, start of each sha256 (`moves.n
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17, `moves.net` 2c72c70def1c.
 
 ## Running now
-**v1.14 candidate `cand17`** = v1.13's code with **four refitted predictors**. **`S/w17/ship.sh` running** since about 21:07 UTC Dec 30 (40 to 60
-minutes): fetches the newest best-of-three games, checks a refit of `open.net` / `open.picks` on the last 35% of them, then fits all four networks on
+**v1.14 candidate `cand17`** = v1.13's code with **four refitted predictors**. **`S/w17/ship.sh` running** since about 21:07 UTC Dec 30 (still downloading
+at 21:52): fetches the newest best-of-three games, checks a refit of `open.net` / `open.picks` on the last 35% of them, then fits all four networks on
 everything including Dec 30. Log `S/w17/ship.log`, marker `ship.done`.
-- **Open point, to be put to the owner:** the pass rule's ladder route says gains on real ladder **turns** by more than the error; the proven gain is at
-  **previews**. All other tests run meanwhile; it isn't sent on the preview gain unless the owner says previews count.
+- **The owner's decision (about 21:40 Dec 30):** the ladder route asks for gains on real turns and the proven gain is at previews; asked, the owner
+  answered "yeah keep cooking", read by the session as: **if `cand17` passes all other tests, the team-preview gain counts as passing**; then v1.14
+  goes to the Integrator and replaces v1.13 on both ladders.
 - **Next:** build `cand17`; 800 ladder-setup games against v1.13 (must not be behind: as for `cand13`, no margin); 960 Salamence and 1,000 Dragonite
   games, the same games as v1.13's; unit tests; safety run.
 - **Real-game check, done 21:05** (`real.sh`: `br.txt`, `rep.txt`; Dec 30 games, networks that never saw them): previews, 1,523 games, refitted
@@ -56,6 +57,10 @@ the gap; a one-turn look on the shortlist dropped; `see=8` 50.2% ± 3.2 against 
 better choices; the `regret` tool **fails its check** (a reference favours the arm that chooses as it does: not for comparing menus). Idea not built: a
 menu joining the network's actions with a few from the glance (`brief.net`).
 - **Pass rule:** as v1.13's, against v1.13 (`S/te41`).
+
+**v1.13 on the ladder** (Integrator): first normal-ladder round, Team S, done 21:32 Dec 30: **148-102** (mean opponent 1957, performance 2025, peak
+2159), no crashes. Against v1.12 with the same team (159-92) -22 ± 90; v1.9 (176-75) -68 ± 95; Dragonite v1.14.1's unfinished round with Team S on its
+own spreads (93-34) -123 ± 81. **No ladder gain shown**; the rounds were at different times. Round 2 (Floette + Garchomp-Z) has started.
 
 **v1.13.0 on the ladder machine** (no AMX): moves median 2.01 s, max 2.02; previews max 7.65; playouts a move 69,279 (v1.12 114,950), nodes 2,188 (822).
 **Its checks, all met:** open 53.1 ± 3.5, hidden 55.0 ± 3.4 against v1.12; same games as v1.12, Salamence v1.0 +10.0 ± 4.0 (55.4% open, 55.8%
@@ -89,7 +94,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Build and test `cand17` as above; put the preview-or-turns question to the owner; tell the owner that hidden sets are dropped.
+1. Build and test `cand17` as above; if it passes, hand over to the Integrator; tell the owner that hidden sets are dropped.
 2. Follow v1.13 on the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.

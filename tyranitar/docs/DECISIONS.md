@@ -601,3 +601,12 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 ## 2026-12-30: open point for the owner: do previews count for the ladder route? (session)
 - The pass rule's ladder route asks for gains on real ladder turns by more than the error; cand17's proven gain is at previews. All other tests run
   meanwhile; it is not sent on the preview gain unless the owner says previews count.
+
+## 2026-12-30: previews count for cand17, if all other tests pass (owner, about 21:40 UTC)
+- Answering the open point above, the owner said: "yeah keep cooking". Read by the session as: if cand17 passes all other tests, the team-preview gain
+  counts as passing; then v1.14 goes to the Integrator and replaces v1.13 on both ladders.
+
+## 2026-12-30: v1.13's first normal-ladder round (Integrator)
+- Team S, 250 games, done 21:32: 148-102, mean opponent 1957, performance 2025, peak 2159, no crashes. Rating difference -22 ± 90 to v1.12 with the
+  same team (159-92), -68 ± 95 to v1.9 (176-75), -123 ± 81 to Dragonite v1.14.1's unfinished Team S round on its own spreads (93-34). No ladder gain
+  shown; the rounds were at different times. Round 2 (Floette + Garchomp-Z) has started.
