@@ -1,0 +1,210 @@
+|t:|1798577300
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1908
+|player|p2|Opponent|169|1916
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798577309
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798577312
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Annihilape|Drain Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|67/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798577316
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p2a: Sneasler|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/202
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Annihilape|Rage Fist|p2a: Sneasler
+|-damage|p2a: Sneasler|39/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798577323
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Arcanine|Extreme Speed|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Froslass|Blizzard|p1b: Arcanine|[spread] p1a,p1b
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Annihilape|124/187
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|move|p1a: Annihilape|Rage Fist|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|26/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798577324
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798577332
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Annihilape|Rage Fist|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798577332
+|switch|p2a: Froslass|Froslass-Mega, L50, F|26/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|5
+|
+|t:|1798577336
+|move|p1b: Rillaboom|Fake Out|p2b: Regidrago
+|-damage|p2b: Regidrago|88/100
+|cant|p2b: Regidrago|flinch
+|move|p2a: Froslass|Shadow Ball|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|4/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|50/187|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Drain Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|60/100
+|-heal|p1a: Annihilape|89/187|[from] drain|[of] p2b: Regidrago
+|
+|-weather|none
+|-heal|p2b: Regidrago|66/100|[from] Grassy Terrain
+|-heal|p2a: Froslass|32/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|100/187|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798577339
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|94/100
+|move|p2b: Regidrago|Draco Meteor|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Annihilape
+|
+|-heal|p2b: Regidrago|73/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|100/100|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1798577341
+|move|p2b: Regidrago|Draco Meteor|p1b: Rillaboom
+|-damage|p1b: Rillaboom|125/204
+|-unboost|p2b: Regidrago|spa|2
+|move|p1b: Rillaboom|High Horsepower|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|36/100
+|move|p2a: Heatran|Flash Cannon|p1b: Rillaboom
+|-damage|p1b: Rillaboom|55/204
+|
+|-heal|p2b: Regidrago|79/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|67/204|[from] Grassy Terrain
+|-heal|p2a: Heatran|42/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798577343
+|move|p2b: Regidrago|Draco Meteor|p1b: Rillaboom|[miss]
+|-miss|p2b: Regidrago|p1b: Rillaboom
+|move|p1b: Rillaboom|High Horsepower|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-heal|p2b: Regidrago|85/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|79/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798577344
+|switch|p2a: Froslass|Froslass-Mega, L50, F|32/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|turn|9
+|
+|t:|1798577347
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p2b: Regidrago|Draco Meteor|p1b: Rillaboom
+|-damage|p1b: Rillaboom|30/204
+|-unboost|p2b: Regidrago|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Regidrago|91/100|[from] Grassy Terrain
+|-heal|p2a: Froslass|38/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|42/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798577349
+|move|p2b: Regidrago|Draco Meteor|p1b: Rillaboom
+|-damage|p1b: Rillaboom|6/204
+|move|p2a: Froslass|Shadow Ball|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Opponent

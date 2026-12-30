@@ -1,0 +1,167 @@
+|t:|1798577663
+|gametype|doubles
+|player|p1|Opponent|1|2032
+|player|p2|StockvishSalamence|102|2093
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798577671
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798577674
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Glimmora|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|14/100
+|move|p1a: Kingambit|Iron Head|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798577677
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2a: Glimmora|Sludge Bomb|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798577678
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|turn|3
+|
+|t:|1798577681
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|move|p2a: Glimmora|Sludge Bomb|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|upkeep
+|
+|t:|1798577682
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|turn|4
+|
+|t:|1798577684
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|81/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Sludge Bomb|p1b: Dondozo
+|-damage|p1b: Dondozo|62/100
+|-status|p1b: Dondozo|psn
+|move|p1b: Dondozo|Order Up|p2b: Staraptor
+|-damage|p2b: Staraptor|120/189
+|-boost|p1b: Dondozo|atk|1
+|
+|-heal|p1b: Dondozo|68/100 psn|[from] item: Leftovers
+|-damage|p1b: Dondozo|56/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798577686
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Glimmora|Sludge Bomb|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|62/100 psn|[from] item: Leftovers
+|-damage|p1b: Dondozo|50/100g psn|[from] psn
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798577688
+|move|p1b: Dondozo|Rock Slide|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Glimmora|109/160
+|-damage|p2b: Staraptor|62/189
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2a: Glimmora|Power Gem|p1b: Dondozo
+|-damage|p1b: Dondozo|31/100 psn
+|
+|-heal|p1b: Dondozo|37/100 psn|[from] item: Leftovers
+|-damage|p1b: Dondozo|25/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798577691
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|3/100 psn
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Earth Power|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|
+|upkeep
+|turn|8
+|
+|t:|1798577693
+|detailschange|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|move|p2b: Staraptor|Close Combat|p1a: Tatsugiri
+|-crit|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Tatsugiri
+|
+|win|StockvishSalamence

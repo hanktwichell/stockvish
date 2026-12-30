@@ -1,0 +1,212 @@
+|t:|1798591640
+|gametype|doubles
+|player|p1|Opponent|265|1782
+|player|p2|StockvishSalamence|102|1963
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798591648
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798591650
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1a: Sneasler|Dire Claw|p2b: Indeedee
+|-damage|p2b: Indeedee|102/177
+|-damage|p1a: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|43/100
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798591652
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|move|p2b: Indeedee|Psychic|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|90/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Heatran|96/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798591655
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|33/100
+|-enditem|p1b: Indeedee|Sitrus Berry|[eat]
+|-heal|p1b: Indeedee|58/100|[from] item: Sitrus Berry
+|move|p1a: Heatran|Magma Storm|p2b: Indeedee
+|-damage|p2b: Indeedee|17/177
+|-activate|p2b: Indeedee|move: Magma Storm|[of] p1a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Heatran|100/100|[from] item: Leftovers
+|-damage|p2b: Indeedee|0 fnt|[from] move: Magma Storm|[partiallytrapped]
+|faint|p2b: Indeedee
+|upkeep
+|
+|t:|1798591657
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798591659
+|switch|p1b: Sneasler|Sneasler, L50, F|83/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|70/100
+|move|p1a: Heatran|Magma Storm|p2a: Kingambit|[miss]
+|-miss|p1a: Heatran|p2a: Kingambit
+|move|p2b: Basculegion|Liquidation|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|1/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Heatran|7/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798591661
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Sneasler
+|-damage|p1b: Sneasler|13/100
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|-weather|none
+|-heal|p1a: Heatran|13/100|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798591661
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|turn|6
+|
+|t:|1798591664
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|176/224
+|-damage|p2b: Basculegion|162/210
+|move|p2b: Basculegion|Liquidation|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-heal|p1a: Heatran|20/100y|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798591666
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Farigiraf|Psychic|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Heatran|Earth Power|p2b: Basculegion
+|-damage|p2b: Basculegion|92/210
+|move|p2b: Basculegion|Last Respects|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|upkeep
+|
+|t:|1798591666
+|switch|p1a: Indeedee|Indeedee-F, L50, F|58/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|8
+|
+|t:|1798591669
+|move|p2a: Farigiraf|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Indeedee|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|8/210
+|move|p2b: Basculegion|Liquidation|p1a: Indeedee
+|-damage|p1a: Indeedee|3/100
+|-unboost|p1a: Indeedee|def|1
+|
+|upkeep
+|
+|t:|1798591669
+|switch|p1b: Froslass|Froslass-Mega, L50, F|43/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|turn|9
+|
+|t:|1798591672
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Farigiraf|Psychic|p1a: Indeedee
+|-resisted|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|move|p2b: Basculegion|Liquidation|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798591674
+|move|p1b: Froslass|Protect||[still]
+|-fail|p1b: Froslass
+|move|p2a: Farigiraf|Psychic|p1b: Froslass
+|-damage|p1b: Froslass|1/100
+|move|p2b: Basculegion|Last Respects|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|win|StockvishSalamence

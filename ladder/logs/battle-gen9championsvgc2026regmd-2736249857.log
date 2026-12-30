@@ -1,0 +1,143 @@
+|t:|1798589317
+|gametype|doubles
+|player|p1|Opponent|169|1879
+|player|p2|StockvishDragonite|102|2167
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798589328
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798589331
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|move|p1a: Sneasler|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|237/277
+|cant|p2a: Regidrago|flinch
+|move|p1b: Heatran|Heat Wave|p2b: Ceruledge|[spread] p2a
+|-start|p2b: Ceruledge|ability: Flash Fire
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|178/277
+|
+|upkeep
+|turn|2
+|
+|t:|1798589336
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p2a: Regidrago|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|54/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|41/100
+|move|p1b: Heatran|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|66/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|110/178|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1798589339
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Regidrago
+|-damage|p1a: Regidrago|16/100
+|move|p2a: Regidrago|Earth Power|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Regidrago|Draco Meteor|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Ceruledge
+|
+|upkeep
+|
+|t:|1798589340
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798589345
+|move|p2a: Regidrago|Earth Power|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2b: Basculegion|Liquidation|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|upkeep
+|
+|t:|1798589345
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798589348
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Regidrago|Earth Power|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Froslass|Blizzard|p2a: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Basculegion|150/195
+|-status|p2b: Basculegion|frz
+|faint|p2a: Regidrago
+|cant|p2b: Basculegion|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798589348
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798589351
+|move|p2a: Kingambit|Sucker Punch|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|11/100
+|move|p1a: Froslass|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|win|Opponent

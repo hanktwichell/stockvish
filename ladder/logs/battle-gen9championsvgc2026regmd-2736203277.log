@@ -1,0 +1,115 @@
+|t:|1798581876
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1938
+|player|p2|Opponent|1|1996
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|teampreview|4
+|
+|t:|1798581884
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|1
+|
+|t:|1798581887
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p1b: Arcanine|Head Smash|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798581889
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Charizard|Heat Wave|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Arcanine|2
+|-crit|p1b: Arcanine
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Arcanine|148/202
+|faint|p1a: Raichu
+|move|p1b: Arcanine|Head Smash|p2b: Charizard|[miss]
+|-miss|p1b: Arcanine|p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798581890
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798581892
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Charizard|Scorching Sands|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798581892
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798581894
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1b: Rillaboom|Fake Out||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Fake Out|[of] p1b: Rillaboom
+|move|p2b: Charizard|Heat Wave|p1b: Rillaboom|[spread] p1b
+|-miss|p2b: Charizard|p1a: Kingambit
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Charizard
+|-damage|p2b: Charizard|17/100
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798581896
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|move|p2b: Charizard|Heat Wave|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

@@ -1,0 +1,194 @@
+|t:|1798586674
+|gametype|doubles
+|player|p1|Opponent|1|2031
+|player|p2|StockvishMetagross|170|1979
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798586682
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798586685
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Rillaboom|Fake Out||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Fake Out|[of] p2b: Rillaboom
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1b: Golisopod|Leech Life|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|upkeep
+|
+|t:|1798586685
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|2
+|
+|t:|1798586688
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Golisopod|Aqua Jet|p2b: Kingambit
+|-damage|p2b: Kingambit|173/207
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1a: Farigiraf|Psychic|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|85/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|131/187|[from] item: Sitrus Berry
+|
+|-heal|p2a: Annihilape|142/187|[from] Grassy Terrain
+|-heal|p2b: Kingambit|185/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798586690
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2b: Kingambit|165/207|[from] item: Life Orb
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-heal|p2a: Annihilape|153/187|[from] Grassy Terrain
+|-heal|p2b: Kingambit|177/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798586691
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798586693
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|37/100
+|-damage|p2b: Kingambit|157/207|[from] item: Life Orb
+|move|p1a: Regidrago|Draco Meteor|p2a: Annihilape
+|-damage|p2a: Annihilape|3/187
+|-unboost|p1a: Regidrago|spa|2
+|move|p2a: Annihilape|Drain Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|-heal|p2a: Annihilape|56/187|[from] drain|[of] p1a: Regidrago
+|faint|p1a: Regidrago
+|move|p1b: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-heal|p2a: Annihilape|67/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798586693
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|5
+|
+|t:|1798586695
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Sneasler|Fake Out|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-heal|p2a: Annihilape|78/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798586698
+|move|p1b: Golisopod|Aqua Jet|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|move|p1a: Sneasler|Rock Slide|p2b: Arcanine|[spread] p2a,p2b
+|-resisted|p2a: Annihilape|1
+|-supereffective|p2b: Arcanine|1
+|-damage|p2a: Annihilape|70/187
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Annihilape|Rage Fist|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|upkeep
+|turn|7
+|
+|t:|1798586700
+|move|p1a: Sneasler|Dire Claw|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|52/187
+|-status|p2a: Annihilape|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|move|p2a: Annihilape|Drain Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|13/100
+|-heal|p2a: Annihilape|120/187 psn|[from] drain|[of] p1a: Sneasler
+|
+|-damage|p2a: Annihilape|97/187 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798586702
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Sneasler|Rock Slide|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|-damage|p2a: Annihilape|74/187 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798586704
+|move|p1a: Sneasler|Rock Slide|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|63/187 psn
+|cant|p2a: Annihilape|flinch
+|
+|-damage|p2a: Annihilape|40/187 psn|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1798586706
+|move|p1a: Sneasler|Dire Claw|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|23/187 psn
+|move|p2a: Annihilape|Rage Fist|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|StockvishMetagross

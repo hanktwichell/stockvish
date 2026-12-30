@@ -1,0 +1,151 @@
+|t:|1798616917
+|gametype|doubles
+|player|p1|Opponent|266|1974
+|player|p2|StockvishDragonite|102|2152
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798616987
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|turn|1
+|
+|t:|1798617002
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Regieleki|Electroweb|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|235/277
+|-damage|p2b: Kingambit|156/207
+|-unboost|p2a: Regidrago|spe|1
+|-unboost|p2b: Kingambit|spe|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p1a: Salamence|Hyper Voice|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Regidrago|114/277
+|-damage|p2b: Kingambit|115/207
+|move|p2a: Regidrago|Dragon Energy|p1b: Regieleki|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|32/100
+|-damage|p1b: Regieleki|36/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798617018
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Basculegion|113/195
+|-damage|p2b: Kingambit|76/207
+|
+|upkeep
+|turn|3
+|
+|t:|1798617033
+|move|p2b: Kingambit|Sucker Punch|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p2a: Basculegion|Liquidation|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|3/100
+|move|p1b: Heatran|Substitute|p1b: Heatran
+|-fail|p1b: Heatran|move: Substitute|[weak]
+|
+|upkeep
+|
+|t:|1798617048
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1798617063
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p1b: Heatran|9/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|88/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798617064
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p1a: Regieleki|Regieleki, L50|36/100
+|turn|5
+|
+|t:|1798617079
+|move|p1a: Regieleki|Protect|p1a: Regieleki
+|-singleturn|p1a: Regieleki|Protect
+|move|p1b: Heatran|Protect||[still]
+|-fail|p1b: Heatran
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-heal|p1a: Regieleki|42/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|100/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798617094
+|switch|p2b: Regidrago|Regidrago, L50|114/277
+|move|p1a: Regieleki|Protect|p1a: Regieleki
+|-singleturn|p1a: Regieleki|Protect
+|move|p2a: Ceruledge|Bitter Blade|p1a: Regieleki
+|-activate|p1a: Regieleki|move: Protect
+|
+|-heal|p1a: Regieleki|48/100|[from] Grassy Terrain
+|-heal|p2b: Regidrago|131/277|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798617109
+|switch|p2a: Kingambit|Kingambit, L50, F|100/207
+|move|p1a: Regieleki|Thunderbolt|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|42/277
+|move|p2b: Regidrago|Dragon Pulse|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|
+|win|StockvishDragonite

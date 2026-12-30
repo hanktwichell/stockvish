@@ -1,0 +1,222 @@
+|t:|1798588643
+|gametype|doubles
+|player|p1|Stockvishy|101|1963
+|player|p2|Opponent|1|2061
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798588653
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|215/215
+|switch|p1b: Raichu|Raichu, L50, M|161/161
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798588656
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p2a: Regidrago|Reflect|p2a: Regidrago
+|-sidestart|p2: Opponent|Reflect
+|
+|upkeep
+|turn|2
+|
+|t:|1798588658
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Close Combat|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|124/172
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1a: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|79/100
+|move|p2a: Regidrago|Dragon Energy|p1b: Salamence|[spread] p1a,p1b
+|-supereffective|p1b: Salamence|1
+|-damage|p1a: Annihilape|107/215
+|-damage|p1b: Salamence|0 fnt
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|160/215|[from] item: Sitrus Berry
+|faint|p1b: Salamence
+|
+|upkeep
+|
+|t:|1798588659
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|161/161
+|turn|3
+|
+|t:|1798588661
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|58/100
+|-heal|p1a: Annihilape|190/215|[from] drain|[of] p2a: Regidrago
+|move|p2a: Regidrago|Draco Meteor|p1a: Annihilape
+|-crit|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Annihilape
+|
+|upkeep
+|
+|t:|1798588662
+|switch|p1a: Rillaboom|Rillaboom, L50, M|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1798588664
+|move|p1a: Rillaboom|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|50/100g
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/100
+|-status|p2b: Sneasler|par
+|move|p2b: Sneasler|Close Combat|p1b: Raichu
+|-damage|p1b: Raichu|41/161
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|cant|p2a: Regidrago|flinch
+|
+|-heal|p1b: Raichu|51/161|[from] Grassy Terrain
+|-heal|p2b: Sneasler|6/100 par|[from] Grassy Terrain
+|-heal|p2a: Regidrago|56/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798588667
+|switch|p2b: Dondozo|Dondozo, L50, F|100/100
+|move|p1b: Raichu|Focus Blast|p2a: Regidrago
+|-damage|p2a: Regidrago|9/100
+|move|p1a: Rillaboom|Wood Hammer|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|-damage|p1a: Rillaboom|190/199|[from] Recoil
+|
+|-heal|p1b: Raichu|61/161|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|199/199|[from] Grassy Terrain
+|-sideend|p2: Opponent|Reflect
+|upkeep
+|
+|t:|1798588668
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|turn|6
+|
+|t:|1798588670
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Froslass
+|-damage|p2a: Froslass|38/100
+|-status|p2a: Froslass|par
+|move|p1a: Rillaboom|Wood Hammer|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|-damage|p1a: Rillaboom|176/199|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Raichu|71/161|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|188/199|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798588670
+|switch|p2a: Sneasler|Sneasler, L50, M|6/100 par
+|turn|7
+|
+|t:|1798588673
+|move|p2a: Sneasler|Fake Out|p1b: Raichu
+|-crit|p1b: Raichu
+|-damage|p1b: Raichu|17/161
+|cant|p1b: Raichu|flinch
+|move|p1a: Rillaboom|Wood Hammer|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Rillaboom|185/199|[from] Recoil
+|move|p2b: Dondozo|Order Up|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|197/199|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798588675
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|199/199|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798588677
+|move|p1a: Rillaboom|Wood Hammer|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|6/100
+|-damage|p1a: Rillaboom|129/199|[from] Recoil
+|move|p2b: Dondozo|Order Up|p1a: Rillaboom
+|-damage|p1a: Rillaboom|90/199
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|12/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798588679
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-weather|none
+|-heal|p2b: Dondozo|18/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798588681
+|move|p1a: Rillaboom|Wood Hammer|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|-damage|p1a: Rillaboom|76/199|[from] Recoil
+|
+|win|Stockvishy

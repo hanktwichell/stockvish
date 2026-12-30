@@ -2,12 +2,12 @@
  "version": "salamence-1.6",
  "per": 250,
  "spec": {
-  "ace1": "eng:2000:cts:pv=7200:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/shared/mem-shared.json:by=salamence:mw=0.9/8@0.8:own:op:bk:tp=/tmp/claude-0/s/101101452924/scratchpad/ladder/salamence-v1.6/engine/data/teams_md.json:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/salamence-v1.6/engine.sh"
+  "ace2": "eng:2000:cts:pv=7200:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/shared/mem-shared.json:by=salamence:mw=0.9/8@0.8:own:op:bk:tp=/tmp/claude-0/s/101101452924/scratchpad/ladder/salamence-v1.6/engine/data/teams_md.json:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/salamence-v1.6/engine.sh"
  },
  "combos": [
   {
-   "file": "team-00.txt",
-   "arm": "ace1"
+   "file": "x-team-a-fake-out.txt",
+   "arm": "ace2"
   }
  ]
 }

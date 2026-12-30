@@ -255,6 +255,16 @@ test('mv=: another engine chooses the moves, this one team preview and any move 
   assert.strictEqual(mo.moved, 2);
   assert.deepStrictEqual(seen(states), ['teampreview', 'teampreview']);
   assert.ok(seen(mine).length > 0 && !seen(mine).includes('teampreview'));
+  // rf: both choose a turn's moves, this engine second and told of the other's move; its failure leaves the other's
+  for (const fault of ['', 'crash', 'illegal']) {
+    for (const f of [mine, states]) fs.rmSync(f, {force: true});
+    sh(main, `STUB_STATES=${mine} STUB_FAULT=${fault} STUB_FAULT_AT=4`);
+    const rf = (await match(`eng:50:slack=600:path=${main}:mv=${run}:mb:rf=0.02/64`, 'random', 2, 'mover-rf' + fault)).statsA;
+    assert.strictEqual(rf.fallbacks + (rf.moverFailed || 0), 0, JSON.stringify(rf));
+    assert.ok(rf.refereed > 0 && seen(mine).length >= rf.refereed && !seen(mine).includes('teampreview'), JSON.stringify(rf));
+    if (fault === 'crash') assert.ok(rf.refereeFailed > 0, JSON.stringify(rf));
+    if (!fault) assert.strictEqual(rf.refereeFailed || 0, 0, JSON.stringify(rf));
+  }
   fs.rmSync(dir, {recursive: true});
 });
 

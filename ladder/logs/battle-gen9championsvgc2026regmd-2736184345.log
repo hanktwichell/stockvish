@@ -1,0 +1,219 @@
+|t:|1798579067
+|gametype|doubles
+|player|p1|Opponent|169|1799
+|player|p2|Stockvishy|101|1999
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798579076
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|184/184
+|switch|p2b: Kingambit|Kingambit, L50, F|183/183
+|turn|1
+|
+|t:|1798579079
+|switch|p2a: Rillaboom|Rillaboom, L50, M|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|2
+|
+|t:|1798579083
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p1b: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Rillaboom|73/199
+|-damage|p2b: Kingambit|101/183
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|move|p2a: Rillaboom|High Horsepower|p1b: Regidrago
+|-damage|p1b: Regidrago|52/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2b: Kingambit|83/183|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798579084
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1798579086
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|184/184
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Kingambit|Sucker Punch|p1b: Charizard
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1b: Charizard|45/100
+|-damage|p2b: Kingambit|65/183|[from] item: Life Orb
+|move|p1b: Charizard|Scorching Sands|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/184
+|move|p1a: Indeedee|Psychic|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798579086
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|4
+|
+|t:|1798579089
+|switch|p2b: Rillaboom|Rillaboom, L50, M|73/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Indeedee|Psychic|p2a: Salamence
+|-damage|p2a: Salamence|118/172
+|move|p2a: Salamence|Hyper Voice|p1b: Charizard|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-damage|p1a: Indeedee|62/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Indeedee|68/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|85/199|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798579092
+|move|p2b: Rillaboom|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|28/100
+|move|p2a: Salamence|Hyper Voice|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|35/100
+|-damage|p1b: Charizard|0 fnt
+|-enditem|p1a: Indeedee|Sitrus Berry|[eat]
+|-heal|p1a: Indeedee|60/100|[from] item: Sitrus Berry
+|faint|p1b: Charizard
+|move|p1a: Indeedee|Psychic|p2a: Salamence
+|-damage|p2a: Salamence|61/172
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Rillaboom|97/199|[from] Grassy Terrain
+|-heal|p1a: Indeedee|66/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798579093
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|6
+|
+|t:|1798579095
+|move|p1b: Whimsicott|Encore|p2b: Rillaboom
+|-start|p2b: Rillaboom|Encore
+|move|p2b: Rillaboom|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p2b: Rillaboom
+|move|p2a: Salamence|Hyper Voice|p1a: Indeedee|[spread] p1a,p1b
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Indeedee|32/100
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|move|p1a: Indeedee|Psychic|p2a: Salamence
+|-damage|p2a: Salamence|7/172
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|109/199|[from] Grassy Terrain
+|-heal|p1a: Indeedee|38/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798579097
+|switch|p2b: Kingambit|Kingambit, L50, F|65/183
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Indeedee|Psychic|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|-weather|none
+|-heal|p1b: Whimsicott|12/100|[from] Grassy Terrain
+|-heal|p1a: Indeedee|44/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|76/183|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798579097
+|switch|p2a: Rillaboom|Rillaboom, L50, M|109/199
+|turn|8
+|
+|t:|1798579100
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|
+|-heal|p1b: Whimsicott|18/100|[from] Grassy Terrain
+|-heal|p1a: Indeedee|50/100g|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|121/199|[from] Grassy Terrain
+|-heal|p2b: Kingambit|87/183|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798579102
+|move|p1b: Whimsicott|Protect||[still]
+|-fail|p1b: Whimsicott
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Indeedee|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|79/199
+|move|p2a: Rillaboom|Wood Hammer|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|-damage|p2a: Rillaboom|49/199|[from] Recoil
+|
+|upkeep
+|turn|10
+|
+|t:|1798579104
+|move|p1b: Whimsicott|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Kingambit|Brick Break|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|-damage|p2b: Kingambit|69/183|[from] item: Life Orb
+|
+|win|Stockvishy

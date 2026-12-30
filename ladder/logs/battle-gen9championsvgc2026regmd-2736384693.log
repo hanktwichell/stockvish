@@ -1,0 +1,262 @@
+|t:|1798615770
+|gametype|doubles
+|player|p1|Stockvish Bot|169|1888
+|player|p2|Opponent|2|1925
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Camerupt, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|teampreview|4
+|
+|t:|1798615780
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798615784
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1a: Ninetales
+|-damage|p1a: Ninetales|46/149
+|-status|p1a: Ninetales|par
+|move|p1a: Ninetales|Freeze-Dry|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|51/100
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|57/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798615790
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Raichu|Focus Blast|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Ninetales|Blizzard|p2b: Primarina|[spread] p2a,p2b
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Raichu|50/100g
+|-damage|p2b: Primarina|47/100
+|move|p2b: Primarina|Hyper Voice|p1b: Kingambit|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|52/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798615792
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798615796
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-enditem|p2a: Incineroar|Mirror Herb
+|-boost|p2a: Incineroar|atk|2|[from] item: Mirror Herb
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Basculegion|Last Respects|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|58/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798615799
+|move|p2b: Primarina|Protect||[still]
+|-fail|p2b: Primarina
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Basculegion|Liquidation|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|44/100
+|move|p2a: Incineroar|Darkest Lariat|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/195
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|64/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798615802
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Basculegion|Liquidation|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|82/100
+|move|p1b: Kingambit|Iron Head|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-weather|none
+|-heal|p1a: Basculegion|13/195|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|87/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|70/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|76/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798615806
+|move|p2a: Rillaboom|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|197/207
+|move|p1a: Basculegion|Last Respects|p2b: Primarina
+|-damage|p2b: Primarina|35/100
+|cant|p1b: Kingambit|flinch
+|move|p2b: Primarina|Moonblast|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-heal|p2a: Rillaboom|93/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|41/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|207/207|[from] Grassy Terrain
+|-heal|p2b: Primarina|47/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798615806
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|turn|7
+|
+|t:|1798615813
+|switch|p2a: Incineroar|Incineroar, L50, M|44/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Regidrago|Earth Power|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-heal|p2a: Incineroar|50/100g|[from] Grassy Terrain
+|-heal|p2b: Primarina|53/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|59/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798615817
+|move|p2a: Incineroar|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|199/207
+|move|p1a: Regidrago|Earth Power|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|2/100
+|cant|p1b: Kingambit|flinch
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-heal|p2a: Incineroar|8/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|65/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|207/207|[from] Grassy Terrain
+|-heal|p2b: Primarina|71/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798615823
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Regidrago|Earth Power|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p1b: Kingambit|Iron Head|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-heal|p2b: Primarina|77/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|82/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798615823
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|50/100g
+|turn|10
+|
+|t:|1798615827
+|move|p2a: Raichu|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|200/207
+|move|p1a: Regidrago|Earth Power|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Primarina|Moonblast|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|cant|p1b: Kingambit|flinch
+|
+|-heal|p2b: Primarina|88/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798615828
+|switch|p2a: Rillaboom|Rillaboom, L50, M|93/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|11
+|
+|t:|1798615830
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Primarina|Moonblast|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-heal|p2a: Rillaboom|99/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|94/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|207/207|[from] Grassy Terrain
+|-heal|p2b: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798615832
+|move|p2a: Rillaboom|Wood Hammer|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|151/207
+|-damage|p2a: Rillaboom|90/100|[from] Recoil
+|move|p1b: Kingambit|Iron Head|p2b: Primarina
+|-damage|p2b: Primarina|18/100
+|move|p2b: Primarina|Hyper Voice|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Opponent

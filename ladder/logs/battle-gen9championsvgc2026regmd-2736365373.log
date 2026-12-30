@@ -1,0 +1,167 @@
+|t:|1798610987
+|gametype|doubles
+|player|p1|Opponent|1|1860
+|player|p2|StockvishMetagross|170|1908
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798610996
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798610998
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|158/172
+|-status|p2a: Salamence|psn|[from] ability: Poison Touch|[of] p1b: Sneasler
+|cant|p2a: Salamence|flinch
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-damage|p2a: Salamence|137/172 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798611001
+|move|p1b: Sneasler|Poison Jab|p2a: Salamence
+|-damage|p2a: Salamence|88/172 psn
+|move|p1a: Farigiraf|Psychic|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Annihilape|Drain Punch|p1a: Farigiraf
+|-damage|p1a: Farigiraf|35/100
+|
+|upkeep
+|
+|t:|1798611002
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798611004
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Sneasler|Poison Jab|p2b: Annihilape
+|-resisted|p2b: Annihilape|1
+|-damage|p2b: Annihilape|163/187
+|-status|p2b: Annihilape|psn
+|move|p1a: Farigiraf|Psychic|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|13/187 psn
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|59/187 psn|[from] item: Sitrus Berry
+|move|p2b: Annihilape|Drain Punch|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-heal|p2b: Annihilape|96/187 psn|[from] drain|[of] p1a: Farigiraf
+|faint|p1a: Farigiraf
+|
+|-damage|p2b: Annihilape|73/187 psn|[from] psn
+|upkeep
+|
+|t:|1798611004
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1798611007
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|-damage|p2b: Annihilape|50/187 psn|[from] psn
+|upkeep
+|
+|t:|1798611007
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|5
+|
+|t:|1798611009
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1a: Kingambit|Iron Head|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|move|p2a: Arcanine|Head Smash|p1b: Basculegion
+|-damage|p1b: Basculegion|25/100
+|
+|-damage|p2b: Annihilape|27/187 psn|[from] psn
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798611011
+|move|p1b: Basculegion|Aqua Jet|p2b: Annihilape
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|move|p1a: Kingambit|Sucker Punch|p2a: Arcanine
+|-damage|p2a: Arcanine|95/202
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|move|p2a: Arcanine|Head Smash|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798611012
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|7
+|
+|t:|1798611014
+|move|p2a: Arcanine|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Sneasler|Poison Jab|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-crit|p2a: Arcanine
+|-damage|p2a: Arcanine|26/202
+|-status|p2a: Arcanine|psn
+|
+|-damage|p2a: Arcanine|1/202 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798611016
+|move|p2a: Arcanine|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|22/100
+|move|p1b: Sneasler|Poison Jab|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|win|Opponent

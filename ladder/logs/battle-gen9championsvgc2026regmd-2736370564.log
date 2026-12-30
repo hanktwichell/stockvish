@@ -1,0 +1,161 @@
+|t:|1798612248
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1923
+|player|p2|Opponent|2|1928
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Camerupt, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|teampreview|4
+|
+|t:|1798612256
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Annihilape|atk|1
+|-ability|p1a: Annihilape|Defiant|boost
+|-boost|p1a: Annihilape|atk|2
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-enditem|p2a: Incineroar|Mirror Herb
+|-boost|p2a: Incineroar|atk|4|[from] item: Mirror Herb
+|turn|1
+|
+|t:|1798612258
+|move|p2a: Incineroar|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|184/207
+|move|p1a: Annihilape|Drain Punch|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-crit|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|cant|p1b: Kingambit|flinch
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798612259
+|switch|p2a: Camerupt|Camerupt, L50, M|100/100
+|turn|2
+|
+|t:|1798612262
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|detailschange|p2a: Camerupt|Camerupt-Mega, L50, M
+|-mega|p2a: Camerupt|Camerupt|Cameruptite
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p2a: Camerupt|Earth Power|p1a: Annihilape
+|-activate|p1a: Annihilape|move: Protect
+|move|p2b: Farigiraf|Psychic|p1a: Annihilape
+|-activate|p1a: Annihilape|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798612266
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Camerupt|Earth Power|p1a: Annihilape
+|-damage|p1a: Annihilape|72/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|118/187|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Psychic|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-crit|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|move|p1b: Raichu|Focus Blast|p2a: Camerupt
+|-damage|p2a: Camerupt|54/100
+|
+|upkeep
+|
+|t:|1798612266
+|switch|p1a: Kingambit|Kingambit, L50, F|184/207
+|turn|4
+|
+|t:|1798612269
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Camerupt|Heat Wave|p1b: Raichu|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Raichu|move: Protect
+|move|p2b: Farigiraf|Psychic|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798612272
+|move|p2b: Farigiraf|Helping Hand|p2a: Camerupt
+|-singleturn|p2a: Camerupt|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Raichu|Protect||[still]
+|-fail|p1b: Raichu
+|move|p2a: Camerupt|Heat Wave|p1b: Raichu|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Raichu|0 fnt
+|faint|p1a: Kingambit
+|faint|p1b: Raichu
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798612274
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798612276
+|move|p1a: Rillaboom|Wood Hammer|p2a: Camerupt
+|-damage|p2a: Camerupt|0 fnt
+|faint|p2a: Camerupt
+|-damage|p1a: Rillaboom|172/204|[from] Recoil
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-heal|p1a: Rillaboom|184/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798612276
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|turn|7
+|
+|t:|1798612278
+|move|p2a: Primarina|Moonblast|p1a: Rillaboom
+|-damage|p1a: Rillaboom|108/204
+|move|p2b: Farigiraf|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|57/204
+|move|p1a: Rillaboom|Wood Hammer|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|-damage|p1a: Rillaboom|0 fnt|[from] Recoil
+|faint|p1a: Rillaboom
+|
+|win|Opponent

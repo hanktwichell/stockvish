@@ -1,0 +1,146 @@
+|t:|1798596404
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1988
+|player|p2|Opponent|1|2029
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798596412
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798596415
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|157/172
+|cant|p1a: Salamence|flinch
+|move|p1b: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|70/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Annihilape|81/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|127/187|[from] item: Sitrus Berry
+|faint|p1a: Salamence
+|
+|upkeep
+|
+|t:|1798596415
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1798596417
+|move|p1a: Rillaboom|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|59/100
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|94/204
+|move|p1b: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|29/100
+|-heal|p1b: Annihilape|168/187|[from] drain|[of] p2a: Regidrago
+|cant|p2a: Regidrago|flinch
+|
+|-heal|p1b: Annihilape|179/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|106/204|[from] Grassy Terrain
+|-heal|p2a: Regidrago|36/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798596420
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|21/100
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2a: Regidrago|Draco Meteor|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|
+|-heal|p1b: Annihilape|187/187|[from] Grassy Terrain
+|-heal|p2a: Regidrago|27/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798596421
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798596423
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Annihilape
+|-resisted|p1b: Annihilape|1
+|-crit|p1b: Annihilape
+|-damage|p1b: Annihilape|112/187
+|-status|p1b: Annihilape|psn
+|move|p1b: Annihilape|Rage Fist|p2b: Sneasler
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/100
+|move|p2a: Regidrago|Reflect|p2a: Regidrago
+|-sidestart|p2: Opponent|Reflect
+|
+|-heal|p2b: Sneasler|6/100|[from] Grassy Terrain
+|-heal|p1b: Annihilape|123/187 psn|[from] Grassy Terrain
+|-heal|p2a: Regidrago|33/100|[from] Grassy Terrain
+|-damage|p1b: Annihilape|100/187 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798596425
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|12/100
+|-heal|p1b: Annihilape|129/187 psn|[from] drain|[of] p2a: Regidrago
+|move|p2a: Regidrago|Draco Meteor|p1b: Annihilape
+|-damage|p1b: Annihilape|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Annihilape
+|
+|-heal|p2b: Sneasler|12/100|[from] Grassy Terrain
+|-heal|p2a: Regidrago|18/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798596427
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|win|Opponent

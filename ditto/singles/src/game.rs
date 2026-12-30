@@ -4,6 +4,7 @@ use pikapro::*;
 use pikapro_teams::random_battle::{self as rb, RandomSet};
 use pikapro_view::{OwnOverlay, PlayerView};
 
+#[derive(Clone)]
 pub struct Game { pub b: Battle, pub known: [Known; 2], pub sets: [Vec<RandomSet>; 2] }
 impl Game {
     pub fn new(a: u64, b: u64, seed: u64) -> Game {

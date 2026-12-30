@@ -1,33 +1,35 @@
 {
  "stockvishtyranitar": {
   "account": "StockvishTyranitar",
-  "version": "tyranitar-1.12",
+  "version": "tyranitar-1.13",
   "queue": [
-   {
-    "file": "t-03.txt",
-    "style": "mixed",
-    "why": "the team v1.11 was playing when v1.12 took over, so the two versions can be compared",
-    "pinned": true
-   },
    {
     "file": "t-00.txt",
     "style": "mixed",
-    "why": "v1.9 went 175-75 with this team, a performance of 2067 ± 48, so the versions can be compared"
+    "why": "v1.12 went 159-92 with this team, its best finished round, so the two versions can be compared",
+    "pinned": true
+   },
+   {
+    "file": "t-garchompz-floette.txt",
+    "style": "mixed",
+    "why": "the team v1.12 was playing when v1.13 took over, with 85% of 800 games against simulated ladder opponents",
+    "pinned": true
    },
    {
     "file": "team-01.txt",
     "style": "mixed",
-    "why": "89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse"
+    "why": "v1.12 went 155-95 with this team, so the versions can be compared"
+   },
+   {
+    "file": "t-03.txt",
+    "style": "mixed",
+    "why": "v1.12 went 130-120 with this team, so the versions can be compared",
+    "pinned": true
    },
    {
     "file": "t-forge-floette-kingambit.txt",
     "style": "mixed",
     "why": "86% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
-   },
-   {
-    "file": "t-garchompz-floette.txt",
-    "style": "mixed",
-    "why": "85% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
    },
    {
     "file": "t-02.txt",
@@ -90,44 +92,26 @@
     "style": "cautious",
     "pinned": true,
     "why": "v1.9, v1.12 and v1.13 have played the same team, so the four versions can be compared"
+   },
+   {
+    "file": "d-00.txt",
+    "style": "cautious",
+    "pinned": true,
+    "why": "v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared"
+   },
+   {
+    "file": "x-garchompz-floette.txt",
+    "style": "cautious",
+    "why": "123-74 on the ladder, and the best of v1.5's six away from our most common opponents",
+    "pinned": true
+   },
+   {
+    "file": "x-team-a-fake-out.txt",
+    "style": "cautious",
+    "pinned": true,
+    "why": "a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams"
    }
-  ],
-  "next": {
-   "version": "1.15",
-   "keep": true,
-   "from": "Dragonite v1.15 takes over from v1.14.1, which goes on in best of three. ",
-   "notes": "Takes v1.14.1’s place on the normal ladder, as the owner asked of every new version, first with the same team. v1.14.1 goes on in best of three, as v1.15 was tested with closed team sheets only.",
-   "queue": [
-    {
-     "file": "n-team-s-basculegion-regidrago.txt",
-     "style": "cautious",
-     "pinned": true,
-     "why": "v1.9, v1.12, v1.13 and v1.14.1 have played the same team, so the versions can be compared"
-    },
-    {
-     "file": "d-00.txt",
-     "style": "cautious",
-     "pinned": true,
-     "why": "v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared"
-    },
-    {
-     "file": "x-garchompz-floette.txt",
-     "style": "greedy",
-     "why": "123-74 on the ladder, and the best of v1.5's six away from our most common opponents"
-    },
-    {
-     "file": "x-team-a-fake-out.txt",
-     "style": "greedy",
-     "pinned": true,
-     "why": "a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams"
-    },
-    {
-     "file": "team-01.txt",
-     "style": "greedy",
-     "why": "149-50 on the ladder, our best record"
-    }
-   ]
-  }
+  ]
  },
  "stockvishsalamence": {
   "account": "StockvishSalamence",
@@ -193,6 +177,67 @@
     "file": "team-09.txt",
     "style": "its own",
     "why": "Tyranitar v1.8 went 161-89 with this six and Salamence v1.0 150-100"
+   },
+   {
+    "file": "n-team-s-basculegion-regidrago.txt",
+    "style": "its own",
+    "why": "Dragonite v1.13 went 183-67 with this team, our best finished round, and four Dragonite versions have played it"
+   },
+   {
+    "file": "x-forge-floette-kingambit.txt",
+    "style": "its own",
+    "why": "Tyranitar v1.12 went 169-82 with this six on its own spreads"
+   },
+   {
+    "file": "x-garchompz-floette.txt",
+    "style": "its own",
+    "why": "Tyranitar v1.12 stood at 87-34 with this six on its own spreads when v1.13 took over"
+   },
+   {
+    "file": "team-10.txt",
+    "style": "its own",
+    "why": "Salamence v1.0 went 153-97 with it"
+   },
+   {
+    "file": "team-03.txt",
+    "style": "its own",
+    "why": "Tyranitar v1.12 went 130-120 with this six on its own spreads"
+   }
+  ]
+ },
+ "stockvishbot": {
+  "account": "Stockvish Bot",
+  "version": "1.15",
+  "queue": [
+   {
+    "file": "n-team-s-basculegion-regidrago.txt",
+    "style": "cautious",
+    "pinned": true,
+    "why": "v1.9, v1.12, v1.13 and v1.14.1 have played the same team, so the versions can be compared"
+   },
+   {
+    "file": "d-00.txt",
+    "style": "cautious",
+    "pinned": true,
+    "why": "v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared"
+   },
+   {
+    "file": "x-garchompz-floette.txt",
+    "style": "cautious",
+    "why": "123-74 on the ladder, and the best of v1.5's six away from our most common opponents",
+    "pinned": true
+   },
+   {
+    "file": "x-team-a-fake-out.txt",
+    "style": "cautious",
+    "pinned": true,
+    "why": "a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams"
+   },
+   {
+    "file": "team-01.txt",
+    "style": "cautious",
+    "why": "149-50 on the ladder, our best record",
+    "pinned": true
    }
   ]
  }
