@@ -849,7 +849,7 @@ Rule 3's match started at 01:22 UTC: v1.6 from `823bb98dc` (sha256 `d46da8404d72
 
 **Fresh teams for v1.7's match** (`teams/final4.txt`): 210 teams from ten Reg M-D tournaments of December 28 to 30 (588 full teams, 216 with a six that is in no team file, not in main's book or on its ladder list as of `66fb19504`, and in none of Salamence's earlier sets; 6 refused by Showdown), names K. Locked: for final matches only. In a first run the validator didn't start (a package was missing) and `heldout.py` said "0 rejected"; the 6 were found by running it again.
 
-**The rule for v1.7, set at 22:05 UTC, Dec 30, before any of its games and before any score of r8's test was read:**
+**The rule for v1.7, set at 22:00 UTC, Dec 30, before any of its games and before any score of r8's test was read:**
 - The candidate is the repaired build (`222b3263c`), with r8 at 8 bits as its battle network if r8's test passes (lower end of the interval above 50%), otherwise with v1.6's network. Before the match: the crate's, the position's and the harness's tests pass, and a short trial on the development teams has no fault.
 - Candidate and v1.6 (`8b0896f8a`), ladder settings, each against Dragonite v1.15 (`30ceec1c2`) and Tyranitar v1.13 (`b259b8a74`) with Versus's settings for them: 600 pairs each, 2,400 games a version, on the same teams and seeds (`final4`), real Showdown, closed sheets, no tiles, `pn=35`, the book of main at `66fb19504` for all.
 - 1 s a move and 4 s for the preview, not 2 and 8: this machine is two to four times as fast as the ladder's, so it is nearer to what the ladder gives, and it buys twice the games.

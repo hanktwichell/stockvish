@@ -3,8 +3,9 @@
 # (their release settings: ref.sh, and versus/results/tyranitar3/run.sh for dragonite17 and tyranitar16, versus/results/salamence17 and 18 for dragonite19 and tyranitar110). W as in ref.sh. $BIN: salamence-engine; $SAL_NET, $SAL_SET: its network and settings.
 # From dragonite17 and tyranitar16 on they play as on the ladder and remember Salamence for the whole match, one memory for each PART.
 # TP: the book of teams all of them know (Dragonite v1.5's). dragonite115's preview is Salamence v1.6's with two patches of its own, built as W/s16e (versus/results/salamence31).
+# ENG: the engine folder whose harness Salamence plays through (default: this checkout).
 # SHEETS (cts): cts closed, ots open team sheets. MS (2000): time a move; PV (8000): team preview; both sides' (Tyranitar's own preview setting is 7500 at most).
-SHEETS=${SHEETS:-cts}; W=$1; N=$W/v15/engine/data/candidates; H=$(cd "$(dirname "$0")" && pwd); E=$(cd "$H/../../engine" && pwd); TP=${TP:-$W/v15/engine/data/teams_md.json}; MS=${MS:-2000}; PV=${PV:-8000}; PT=$((PV<7500?PV:7500))
+SHEETS=${SHEETS:-cts}; W=$1; N=$W/v15/engine/data/candidates; H=$(cd "$(dirname "$0")" && pwd); E=${ENG:-$(cd "$H/../../engine" && pwd)}; TP=${TP:-$W/v15/engine/data/teams_md.json}; MS=${MS:-2000}; PV=${PV:-8000}; PT=$((PV<7500?PV:7500))
 export SHOWDOWN_DIR=$W/sd/pokemon-showdown A=$E A_KEY=${KEY:-salamence} B_KEY=$2 TEAMS=${TEAMS:-$H/../teams/dev.txt} PAIRS=$3 OUT=$4 SEED=${SEED:-dev}
 export A_SPEC="eng:$MS:$SHEETS:pv=$PV:ad:${SAL_SPEC:-}tp=$TP:path=$BIN"
 case $2 in
