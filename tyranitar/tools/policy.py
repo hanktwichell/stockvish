@@ -61,6 +61,7 @@ def test():
             top = v.topk(6, 2).indices; k6.append((w * (ix[..., None] == top[:, :, None]).any(3)).sum(2)[use])
     net.train(); L, ent, c, k6 = map(torch.cat, (L, ent, c, k6)); return f"loss {L.mean():.4f} (least possible {ent.mean():.4f}), same first choice {100 * c.mean():.1f}%, its six likeliest hold {100 * k6.mean():.1f}% of the chance"
 o = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-4); steps = epochs * (n // bs); sch = torch.optim.lr_scheduler.OneCycleLR(o, lr, total_steps=steps + 1, pct_start=0.08); t0 = time.time(); rng = np.random.default_rng(1); print(f"{n} positions, {len(H)} held out", flush=True)
+if init: print(f"to begin with: held out {test()}", flush=True)
 for e in range(epochs):
     ix = rng.permutation(n); tot = 0.0
     for k in range(n // bs):
