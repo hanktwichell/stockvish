@@ -20,3 +20,5 @@ If either fails, E2's line in the final test reads "not shown", never "pass", as
 **What this can't say:** steps are not seconds. If it counts here, it still has to meet the 55 at 2 s against 10 s before bar 2 is played, as the page asks.
 
 **Expected:** 54.5 (51 to 58), its twin 53. Learning +1.5 (0 to 3). Odds: 55 or more 45%, learning shown 35%, both 25%. Our earlier tests say that reading an opponent's habits is worth little against a strong engine.
+
+**How it is built (Dec 30).** `../lab/src/student.rs` (the student), `../lab/src/bin/student.rs` (runs of games in a row), `build.sh`. Two things it can also learn are the opponent's fours and leads at team preview, and what it did before with the same four Pokémon on the field: with both sixes fixed for a run, openings come back often. In a first trial against an older Salamence (4 runs of 60 games, seed 62001, faults only) its guess at the reply got better in all four runs.

@@ -248,7 +248,7 @@ index 6b8a5dc95..98da386e1 100644
      // answer an opponent who is partly inexact rather than exactly at the game's solution
      if p.plean > 0.0 {
 diff --git a/salamence/src/search.rs b/salamence/src/search.rs
-index 3122dc1bc..6f26ed218 100644
+index 3122dc1bc..36c923844 100644
 --- a/salamence/src/search.rs
 +++ b/salamence/src/search.rs
 @@ -45,19 +45,22 @@ pub struct Params {
@@ -286,7 +286,12 @@ index 3122dc1bc..6f26ed218 100644
  }
  
  pub struct Found {
-@@ -209,12 +214,13 @@ pub struct Found {
+@@ -206,15 +211,18 @@ pub struct Found {
+     pub types: Vec<Vec<(Choice, [f32; 4])>>,
+     /// The first world's game as it stood at the end: win chance of the searching side, our choices by theirs.
+     pub game: Vec<f32>,
++    /// The same for every world.
++    pub games: Vec<Vec<f32>>,
  }
  
  impl<'a> Search<'a> {
@@ -302,7 +307,7 @@ index 3122dc1bc..6f26ed218 100644
      fn sample(&mut self, b: &Battle, c: [Choice; 2], seed: u64) -> (Battle, f32) {
          let mut t = *b;
          let mut g = Xoshiro::new(seed);
-@@ -243,7 +249,7 @@ impl<'a> Search<'a> {
+@@ -243,7 +251,7 @@ impl<'a> Search<'a> {
          let seeds: Vec<u64> = (0..base).map(|_| self.r.next_u64()).collect();
          let mut cells = Vec::with_capacity(n[0] * n[1]);
          if self.judge.is_some() {
@@ -311,7 +316,7 @@ index 3122dc1bc..6f26ed218 100644
          } else {
              // the network looks at a row's outcomes together
              let mut out: Vec<Battle> = Vec::with_capacity(n[1] * base);
-@@ -251,15 +257,15 @@ impl<'a> Search<'a> {
+@@ -251,15 +259,15 @@ impl<'a> Search<'a> {
                  out.clear();
                  for j in 0..n[1] { for &seed in &seeds { let mut t = b; t.choose(&mut Ctx::new(&mut Xoshiro::new(seed)), [a[0][i], a[1][j]]); out.push(t); } }
                  self.sims += out.len() as u64;
@@ -331,7 +336,7 @@ index 3122dc1bc..6f26ed218 100644
      }
      fn expand(&mut self, b: Battle) -> u32 {
          let k = self.p.inner;
-@@ -278,14 +284,14 @@ impl<'a> Search<'a> {
+@@ -278,14 +286,14 @@ impl<'a> Search<'a> {
          (go(0, o0), go(1, o1))
      }
      /// One growth step in a cell; returns its new mean and how deep it went.
@@ -348,7 +353,7 @@ index 3122dc1bc..6f26ed218 100644
          }
          {
              let i = (0..cell.len()).min_by_key(|&i| cell[i].n).unwrap();
-@@ -296,6 +302,18 @@ impl<'a> Search<'a> {
+@@ -296,6 +304,18 @@ impl<'a> Search<'a> {
                  if !t.ended && depth < self.p.depth { let n = self.expand(t); cell[i].node = n; cell[i].v = self.nodes[n as usize].v; deep = 1; }
              } else { deep = 1 + self.grow(cell[i].node, depth + 1); cell[i].v = self.nodes[cell[i].node as usize].v; }
          }
@@ -367,7 +372,7 @@ index 3122dc1bc..6f26ed218 100644
          (cell.iter().map(|s| s.v).sum::<f32>() / cell.len() as f32, deep)
      }
      fn grow(&mut self, n: u32, depth: usize) -> usize {
-@@ -304,11 +322,11 @@ impl<'a> Search<'a> {
+@@ -304,11 +324,11 @@ impl<'a> Search<'a> {
          let (i, j) = self.pick(&mix, &prior);
          let k = self.nodes[n].g.n[1]; let q = i * k + j;
          let b = self.nodes[n].b; let c = [self.nodes[n].a[0][i], self.nodes[n].a[1][j]];
@@ -382,7 +387,7 @@ index 3122dc1bc..6f26ed218 100644
          for s in 0..2 { for r in nd.g.reg[s].iter_mut() { *r *= 0.5 } }
          nd.v = solve(&mut nd.g, it);
          d
-@@ -383,10 +401,10 @@ impl<'a> Search<'a> {
+@@ -383,10 +403,10 @@ impl<'a> Search<'a> {
              let (i, j) = { let (m, p) = (w[z].1.g.mix.clone(), w[z].1.prior.clone()); self.pick(&m, &p) };
              let nd = &mut w[z].1;
              let q = i * nd.g.n[1] + j; let c = [nd.a[0][i], nd.a[1][j]]; let b = nd.b;
@@ -396,3 +401,13 @@ index 3122dc1bc..6f26ed218 100644
              if steps % 16 == 0 {
                  for r in reg.iter_mut() { *r *= 0.5 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.5 } }
                  model = blend(&w);
+@@ -397,7 +417,8 @@ impl<'a> Search<'a> {
+         let each = (0..n).map(|i| { let mut u = 0.0; for (p, nd) in &w { let k = nd.g.n[1 - me]; for j in 0..k { u += p * nd.g.mix[1 - me][j] * if me == 0 { nd.g.m[i * k + j] } else { 1.0 - nd.g.m[j * n + i] } } } u }).collect();
+         let types = if known { let e = engine(&w); w.iter().enumerate().map(|(q, (_, nd))| nd.a[1 - me].iter().enumerate().map(|(j, c)| (*c, [person[q][j], e[q][j], strong[q][j], nd.best[j]])).collect()).collect() } else { vec![] };
+         let game = { let g = &w[0].1.g; let k = g.n[1 - me]; (0..n).flat_map(|i| (0..k).map(move |j| (i, j))).map(|(i, j)| if me == 0 { g.m[i * k + j] } else { 1.0 - g.m[j * n + i] }).collect() };
+-        let out = Found { game, types, mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: w.iter().map(|(_, nd)| nd.a[1 - me].iter().copied().zip(nd.g.mix[1 - me].iter().copied()).collect()).collect(), value: if me == 0 { v } else { 1.0 - v }, each, sims: self.sims, steps, depth: deep as f32 / steps.max(1) as f32 };
++        let games = w.iter().map(|(_, nd)| { let g = &nd.g; let k = g.n[1 - me]; (0..n).flat_map(|i| (0..k).map(move |j| (i, j))).map(|(i, j)| if me == 0 { g.m[i * k + j] } else { 1.0 - g.m[j * n + i] }).collect() }).collect();
++        let out = Found { game, games, types, mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: w.iter().map(|(_, nd)| nd.a[1 - me].iter().copied().zip(nd.g.mix[1 - me].iter().copied()).collect()).collect(), value: if me == 0 { v } else { 1.0 - v }, each, sims: self.sims, steps, depth: deep as f32 / steps.max(1) as f32 };
+         self.nodes.clear();
+         out
+     }

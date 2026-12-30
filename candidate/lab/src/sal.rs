@@ -52,6 +52,8 @@ impl Sw {
         self.t[4] += 1.0; self.t[5] += f.refined as f64;
         salamence::preview::take(&f.mix, self.s.pfloor, &mut self.r)
     }
+    /// For `student`: the types of a search it ran itself.
+    pub fn watch(&mut self, w: &[(f32, Battle)], types: &[Vec<(Choice, [f32; 4])>]) { self.seen = w.iter().map(|x| x.0).zip(types.iter().cloned()).collect() }
     pub fn observe(&mut self, c: Choice) { let m = std::mem::take(&mut self.seen); if !m.is_empty() { self.s.belief.saw(&m.iter().map(|x| (x.0, &x.1)).collect::<Vec<_>>(), |x| *x == c) } }
 }
 

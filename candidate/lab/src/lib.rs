@@ -6,6 +6,7 @@
 pub mod fixed;
 pub mod pg;
 pub mod sal;
+pub mod student;
 pub mod view;
 use std::collections::HashMap;
 use vgc::dex::*;
