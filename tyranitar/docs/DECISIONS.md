@@ -433,3 +433,10 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   choice error, a Protect refused under an opponent's Imprison: harmless, earlier versions had it.
 - Next: no worse within the error against Salamence v1.0 and Dragonite v1.7 on the same games as v1.12; then the v1.13.0 release build on the branch,
   unit tests, safety run, no-AMX timing through the Integrator, and hand over.
+
+## 2026-12-30: cand15 met part 2 of the pass rule; v1.13.0 code is on the branch, not released (session)
+- Same games as v1.12, no errors: Salamence v1.0 open 480, 44.2 -> 55.4% (+11.2 ± 5.8); hidden 480, 47.1 -> 55.8% (+8.8 ± 5.6); both +10.0 ± 4.0.
+  Dragonite v1.7 hidden 1,000, 61.4 -> 63.7% (+2.3 ± 3.8).
+- The branch carries v1.13.0 (`moves.net` embedded, see=6, first=24; `c0820cbce`), `origin/main` merged in (`24b036164`); the docs say not released.
+- Still to do before hand-over: unit tests and the 420-game safety run on the final build `S/te41`; then PLAYER.md and README, hand over to the
+  Integrator with a request for no-AMX timing, tell Versus; then v1.14.
