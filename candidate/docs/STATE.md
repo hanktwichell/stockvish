@@ -1,13 +1,13 @@
 # Garchomp: state
 
-Updated: 2026-12-30 08:22 UTC
+Updated: 2026-12-30 09:25 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
 Garchomp is the attempt to build the strongest VGC doubles bot. **It beats the newest Salamence (v1.6), by a little:** 50.78 ± 0.68 [50.09, 51.46] over 16,000 games in real Showdown on 75 fresh teams, first try, recounted by the manager (Dec 29). The only wording to use: "The build of `0afe0c6af` beats Salamence v1.6 on fresh teams at 2 s on machines with AMX, by 0.8 ± 0.7 points, both sheet kinds together. Closed sheets alone: not shown." That is about one game in 130. It isn't the final test and not a version yet; nothing is shown against people, nor at the ladder machine's number of steps (50.66 ± 0.69, missed by a hair).
 **14 levers have failed, 1 is kept** (the small network after eight rounds of self-play, `r8`, `dcc70495`: 51.54 ± 0.65 against Salamence's at one second in the simulator). Failed: planning for an opponent who can't see our sets, the judge taught from finished games, averaging judges at preview, the habit reader, keeping what won before, the three switches, drawing moves, longer searches in training games, answering everybody's likeliest reply, telling an engine in time, rehearsing plans at preview, the wide network as a teacher, the taught wide network itself (`w4`), the wide network's own practice games. Numbers: [`LOG.md`](LOG.md).
 **The final test as written: about 1 in 100 for bar 1, well under 1 in 100 for all six** ([`FINAL_TEST.md`](FINAL_TEST.md)). Bar 2 is not met (exact copy: 65.9 ± 1.6 against us, 59 when we draw our moves; allowed: 55) and no way is known that keeps bar 1.
-The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; aim and six bars are unchanged. Eight helper sessions, no more.
+The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; aim and six bars are unchanged. Eight helper sessions; up to eight more since Dec 30.
 
 **The build now, `g3`** ([`../build/`](../build/README.md)): v1.6, 8-bit weights, `r8` in battle, `c128` (`aff47bdc`) at preview, and since 23:00 the repair of the strength test's two faults ([`../repair/`](../repair/README.md)). Old and repaired program answer alike in every recorded turn but the odd ones; one file shifts after its odd turn, cause shown. The manager carried the strength result over (22:57), to be quoted as: "won by `0afe0c6af`; carried over to `g3`, whose second repair condition was met except for shifted random draws after one odd turn, judged after the score".
 
@@ -17,10 +17,11 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **The wide rounds are closed** (Dec 30, 08:20, [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)): round 1 51.19 ± 0.64, round 2 50.52 ± 0.64 [49.89, 51.16] against their start `w4`, needed a lower end above 50.5. No match at one second, no second strength test: **`g3` is the candidate.** **Running since 08:22: 16,000 more clean games of `g3`** (job `cleanf`, units 42 to 201, 20 a helper, commit `27b96dbdd`; rule in the log), over about 16:00 UTC; then `python3 candidate/match/clean.py DIR cleanf 201` with the 41 old units beside them.
 
+**Dec 30, 09:04: the owner accepted the final test without the ladder part** ("yes. i approve everything", [`DECISIONS.md`](DECISIONS.md)). Not frozen yet: Tyranitar v1.13 came out before he was asked, and which version counts is with him. **09:05: "mega swarm development"**: up to eight more helpers (the manager's number), one idea each. Eight independent proposals are due 10:20, then the page `MEGA_SWARM.md` goes to the manager, then sessions start. `g3` stays the candidate unless something beats it in 16,000 games (99%). Runners and reader of the final test: [`../final/`](../final/).
+
 **On machine 0, meanwhile:**
 - **Strong habit players** ([`../habit/`](../habit/README.md)): **stopped by the rule** (Dec 30, 06:20): only four of twelve count (1, 2, 4, 8), six were needed. Using the four is a change of the final test, the owner's choice. No Showdown games of them until then.
 - **The student exploiter** ([`../student/`](../student/README.md)): tuned and frozen; its one test (12,000 games against Metagross v0.2) runs since 06:16 in `S/student/test`, about three hours. One look: `python3 candidate/student/read.py S/student/test/student.txt S/student/test/twin.txt`, raw committed first.
-- **The final test's page is with the owner**, put to them by the manager. No game of it before their own words.
 
 **Next, in the manager's order (21:12 and 21:22):**
 1. The clean games: done.
@@ -70,7 +71,7 @@ Bar odds (Dec 29): [`FINAL_TEST.md`](FINAL_TEST.md).
 **Usage allowance is shared by all sessions:** one or two reading agents at a time, no fan-out while helpers run.
 
 **Waiting on the owner**
-- Accept or change [`FINAL_TEST.md`](FINAL_TEST.md); needed by Jan 7, the manager asks.
+- Tyranitar v1.13 or v1.12, 8,000 games in both its matches, bar 2 in the simulator (the manager asks). The ladder part.
 - Copies of our older engines inside the bot (builder's advice: no). A measurement against about ten strong players. The engine's name.
 - Not allowed without a new word from the owner: money, rented hardware, more ladder play, pull requests, merging.
 

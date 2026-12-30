@@ -3302,3 +3302,11 @@ Against an older Salamence (the bench's, 50 steps; the student 250), 8 runs of 2
 - **What it can say:** no fault in all 20,100 games means fewer than about one in 6,700 games (95%).
 - **Expected:** no fault 70%. One look when all 160 are there: `python3 candidate/match/clean.py DIR cleanf 201`, with the 41 old units in the same folder.
 - **Why:** the manager's order (08:21). The wide rounds are closed, so `g3` is what will be frozen.
+
+### 09:19 UTC, Dec 30: "mega swarm development": independent proposals ordered; what else changed this morning
+- **The owner's words** (09:05, in the manager's session, read there by the builder): "mega swarm development". The manager reads it as more hands on development, extra helper sessions included, and set the number at up to eight more. Money, ladder, pull requests and the test's rules aren't covered.
+- **Order:** independent proposals first ([`PROPOSALS_BRIEF.md`](PROPOSALS_BRIEF.md)): the eight present helpers, one area each, reading only, due 10:20. Then one page `MEGA_SWARM.md` with 6 to 10 ranked tracks. No new session before the manager has it.
+- **Against luck** (manager, 09:05): a screening look only chooses what goes on. Kept is only what wins a second match on new seeds: 16,000 games at one second against `g3`, one look, lower end of the 99% interval above 50. A ceiling of at least one point comes before any building. Winners are tested together, not added up. Last start of a deciding match Jan 4; Showdown check, clean games and strength test read by Jan 7, else `g3` plays the final test.
+- **Tyranitar v1.13** came out at 01:42, after the engines were last looked at (00:30) and before the owner was asked. Builder's omission. The owner is asked which version counts; until then the rules aren't frozen.
+- **Strangers and habits of bar 3 are played on Showdown** (manager, 09:10): strangers with 12,000 games a side and margin -2, not the easier 3,000 and -4 the details allowed.
+- **Runners and reader for bars 1, 3 and 4 are written** ([`../final/`](../final/)), not run yet.
