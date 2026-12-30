@@ -1049,3 +1049,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **No early freeze:** development until Jan 7, freeze Jan 8. `g3` stays the candidate unless something beats it.
 - **Against luck with many tracks:** ceiling test first (at least 1 point possible, or no building); screening only chooses; kept only by a second match, 16,000 games at one second against `g3`, new seeds, 99% interval above 50, started by Jan 4; winners tested together; then Showdown check, 4,000 clean games and a strength test at 99% on new teams by Jan 7.
 - **Asked:** one page with 6 to 10 tracks, helpers proposing independently first, before a new helper builds anything.
+
+## 2026-12-30 09:10: The approved list held an old Tyranitar; the rules aren't frozen yet
+- **Found by the builder, confirmed by me on main:** Tyranitar v1.13 (`b259b8a7`) came out at 01:42 today, seven hours before the owner's yes. The question said "today's versions" and named v1.12. Neither the builder nor I had checked again.
+- **Asked of the owner:** v1.13 (the harder one, and what "newest" means), 8,000 games instead of 2,000 in its two matches, and bar 2's exploiters in the simulator (the details said so, his question didn't).
+- **Odds of bar 1, recomputed by me:** v1.13 with 2,000 games 22 down to 7 in 100 (3 if both assumptions are wrong); with 8,000 games 29 down to 11 (5).
+- **Ruled by me, closer to the brief than what was approved:** habits and strangers on real Showdown; strangers keep the margin of -2 points with 12,000 games a side, not -4 with 3,000.
