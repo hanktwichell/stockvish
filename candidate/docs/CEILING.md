@@ -51,7 +51,7 @@ All six together: far below 1 in 1,000.
 
 **More machines: not now.** They would show small gains sooner (1 point takes 17,500 games, 66 hours here), but they don't create any.
 
-**Closed since the first version (the night of Dec 26): one network taught by several.** Its check said no without a single match: averaged across engines, our networks are 16 to 18% nearer to how strong games end, and I had asked for 25%. The same check showed that every network we have is about 14 points off, against perfect knowledge. That isn't room we know how to use: every known way takes a small slice of it.
+**Closed since the first version (the night of Dec 26): one network taught by several.** Its check said no without a single match: averaged across engines, our networks are 16 to 18% nearer to how strong games end, and I had asked for 25%. The same check showed that every network we had then is about 14 points off, against perfect knowledge (its "r8", 14.8 points, is Salamence v1.4's network, not the `r8` that `g3` plays with, which was never measured; corrected Dec 30). That isn't room we know how to use: every known way takes a small slice of it.
 
 ## What would change my mind
 - **Up:** idea 1 or Salamence's next version beats v1.4 at one second a move or more with the lower end above 50, and a second step then does it again.

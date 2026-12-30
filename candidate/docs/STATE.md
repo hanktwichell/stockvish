@@ -85,7 +85,7 @@ Bar odds (Dec 29): [`FINAL_TEST.md`](FINAL_TEST.md).
 ## Open questions and known faults
 - Both known illegal answers (own disguised Zoroark in v1.5, guessed Imprison in v1.6's candidate) are repaired in v1.6, our base.
 - How far off the move we play is from the best one was never measured; the proposal for it was withdrawn (it failed on made-up data). `lab/src/bin/arms.rs`, `arms.py` are unused.
-- Anything against strong people is untested. Every network is about 14 points off perfect knowledge on who wins; that isn't known to be reachable.
+- Anything against strong people is untested. The networks measured on Dec 26 (Salamence v1.4's 14.8, Metagross's 14.1) are about 14 points off perfect knowledge on who wins; that isn't known to be reachable, and our `r8` was never measured (track 2 does it).
 - Two rare faults of the strength test (one a side in 16,000 games) are repaired in `g3`; 4,100 games since then without a fault. Our count of uses left out what Pressure takes; for benched and enemy Pokémon it still does (Salamence knows).
 - `lab/src/bin/many.rs` and `many.py` were changed on Dec 27 and have run on no real games.
 

@@ -624,6 +624,7 @@ A match of 1,800 games sees 3 points four times in five. For ideas worth 1 point
 | r8 with n122 | 13.6 | **-16%** [-20, -11] | -14% [-19, -11] |
 | r8, n122 and `J0` | 13.4 | **-18%** [-22, -14] | -16% [-20, -13] |
 
+- **Correction of Dec 30: the "r8" of this check is Salamence v1.4's network (`718ef566`), not our `r8` (`dcc70495`), which is what `g3` plays with and which didn't exist yet. The number was never `g3`'s.**
 - The rule wanted 25% and twice `J0.5`'s gain (22%). Neither average reaches either, on all games or on Salamence's alone. **Teaching one network by several is closed.** No match was played, so by the manager's word it isn't a third failed lever.
 - Averaging across families does help the judge (clear of zero everywhere), more than any one network. Measured by what `J0.5` was worth (11% less error, +1.1 ± 2.0 points in games) it could give one or two points at best.
 - Expected: 10 to 15% better, 2 in 3 to close. It was 16 to 18% and closed.
@@ -1309,7 +1310,7 @@ owner's prompt asks for ("measure how close that is, and tell me what is still
 open").
 
 **What is missing.** We know how far our judges are from the truth about a
-*position* (r8 14.8 points, 10.1 after a second of search). A bot doesn't choose
+*position* (Salamence v1.4's network, called r8 then: 14.8 points, 10.1 after a second of search; ours was never measured). A bot doesn't choose
 positions, it chooses moves. A judge that is 10 points too high on every move of
 a turn plays perfectly; one that is 2 points off between two moves loses a game
 now and then. So the number that decides strength was never measured, and it may
@@ -3352,3 +3353,10 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - **Expected:** student 62, 85% that it counts; copy 58, 80%.
 - **Proposal to the manager:** the network trained against us (E1b) is made only if the copy's line doesn't already read "fail".
 - Disk: 12 GB of training games of a lever closed on Dec 28 deleted on machine 0 (own self-play, can be made again; networks, losses and matches kept).
+
+### 10:48 UTC, Dec 30: manager's answer to the six pages; opponents of our earlier Showdown decisions checked
+- **Pages accepted** (10:05), the four changes too. One correction: track 1's two unmet engines can't be Dragonite v1.8 and Tyranitar v1.8, both are returning opponents of bar 3. Track 1 names two others (Dragonite v1.9 to v1.13, Tyranitar v1.9 to v1.11) before it reads its ceiling. No rule changes now, no games are added to a result near its line.
+- **Was the wrong network file of the runner ever in a match that decided something? No.** All 40 units of `r8` against v1.6 (51.08) and all 80 of the strength test name `46a47ab6`, Salamence v1.6's battle network.
+- **The number 14.8** is corrected where it stands (this log, `CEILING.md`, `STATE.md`).
+- **Before the final test each opponent has to be shown whole** (manager). Way chosen: `candidate/final/whole.py` starts the release's own match program and ours and compares the opponents' live processes: program file, arguments, folder, environment. Same program, same input, same rules is stronger than 200 games, which would only show a loss of seven points or more.
+- **Habit players on Showdown, 12 games each, read from the battle logs:** 1 opened with Protect in 11 of 12, 2 never protected, 4 never switched by itself (the player without a habit did 28 times).
