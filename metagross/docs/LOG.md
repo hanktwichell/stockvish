@@ -283,3 +283,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 08:22 UTC: started learning ladder opponents' choices from them (`exp/ladder/README.md`, rule set beforehand).
 - 08:48 UTC: a network of ladder opponents' choices, `nets/ladder.bin`: choice loss 0.977 on later games and 1.137 on opponents never seen, n122 1.176 and 1.230, `human.bin` 1.229 and 1.286. Step 1 passed; the simulator match runs (`exp/ladder/run.sh`).
 - 09:16 UTC: `nets/picks.json` and `src/picks.rs`, what ladder opponents lead and bring (keys `picks=`, `pk=`; off by default): log chance of what was seen -3.19 on later games, -4.06 on new opponents, blind -4.43 and -4.36. Its worth is being measured (`bin/pickval`, rule in `exp/ladder/README.md`).
+- 09:33 UTC: leaning on the preview model with share 0.5 is worth +2.2 ± 1.2 points on later ladder games and +1.4 ± 0.3 on new opponents (our own network's judgement); passes its rule, joins the candidate.

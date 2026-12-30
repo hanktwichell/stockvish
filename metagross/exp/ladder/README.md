@@ -38,3 +38,12 @@ blind -4.43 / -2.71 on `late`, -4.36 / -2.71 on `new`; the model **-3.19 / -1.91
 *Worth* (`bin/pickval` on 500 games of each set, `pairs.js`): our plan with the lean against what they did bring, judged by our own network's 24-step search. Shares 0.3, 0.5, 0.7, 0.85.
 The share with the largest mean gain of the two sets that gives up no more than 2 points against best play is taken, if its 95% range is above 0 on both sets. Else no lean.
 It then joins the candidate at step 3 (full time, no harm); steps 1 and 2 judge the choice network alone, since `same` fours skip the preview.
+
+**Result (09:33 UTC): share 0.5 taken.** Points of win chance more than without the lean, 95% range by opponent; judged by our own network, so a reason to try it, not a result.
+
+| Share | `late` (500 games, 21 opponents) | `new` (500 games, 26 opponents) | Against best play (`late` / `new`) |
+|---|---|---|---|
+| 0.3 | +1.34 ± 0.61 | +0.85 ± 0.23 | -0.30 / -0.24 |
+| **0.5** | **+2.21 ± 1.15** | **+1.44 ± 0.31** | -1.07 / -0.76 |
+| 0.7 | +2.93 ± 0.99 | +2.00 ± 0.94 | -2.89 / -2.62: over the limit |
+| 0.85 | +3.38 ± 1.09 | +2.48 ± 1.32 | -5.09 / -4.89: over the limit |
