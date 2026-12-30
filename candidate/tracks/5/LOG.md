@@ -9,3 +9,4 @@
   - **It loses 1.82 [1.09, 2.55] points.** Over the 0.7 line: **stopped.** Rule 1's exploiter is not run, and there is no real test. It had two candidates on 70% of its choices and left the likeliest move on 30%.
   - Nothing new for bar 2: this is plain drawing from shares of 0.15 and more, and it costs about what drawing on four kinds of turn did (1.71 ± 0.41). **What reading would gain against rule 1 is not measured.**
 - Now: the number beside it, the copy at equal search (100 steps each, 4,000 pairs, seed 950400).
+- Dec 30 13:31 UTC: **the copy at equal search is unfinished**, 1309 of 4,000 pairs (`raw/equal.partial.xz`), stopped and not read. The builder passed on that the manager closed the track and this machine now plays track 3's match (`repair1`, units 1 to 24), with nothing else computing. It had about 70 minutes left. The run can be resumed: same command, the pairs already there are skipped.
