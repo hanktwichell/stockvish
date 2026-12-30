@@ -1,0 +1,150 @@
+|t:|1798649925
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1879
+|player|p2|Opponent|acetrainerf|1804
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798649933
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|1
+|
+|t:|1798649936
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|13/100
+|move|p1a: Ninetales|Blizzard|p2a: Sylveon|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Sylveon|69/100
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798649938
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|2
+|
+|t:|1798649940
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Ninetales|Blizzard|p2b: Raichu|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-damage|p2a: Sylveon|37/100
+|-status|p2a: Sylveon|frz
+|-curestatus|p2a: Sylveon|frz|[msg]
+|move|p2a: Sylveon|Hyper Voice|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Ninetales|74/150
+|-damage|p1b: Ceruledge|117/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798649943
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|move|p2b: Raichu|Zap Cannon|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Ceruledge|Bitter Blade|p2b: Raichu
+|-damage|p2b: Raichu|45/100
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798649944
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798649946
+|move|p2b: Raichu|Encore||[still]
+|-fail|p2b: Raichu
+|move|p2a: Salamence|Double-Edge|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p1b: Ceruledge|Bitter Blade|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Salamence
+|-damage|p2a: Salamence|28/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798649946
+|switch|p2b: Sylveon|Sylveon, L50, M|37/100
+|turn|5
+|
+|t:|1798649948
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|137/137
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Sylveon|Hyper Beam|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-mustrecharge|p2b: Sylveon
+|faint|p1a: Raichu
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sylveon
+|-damage|p2b: Sylveon|1/100
+|
+|-weather|none
+|upkeep
+|
+|t:|1798649949
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798649954
+|move|p2a: Salamence|Double-Edge|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|178/207
+|-damage|p2a: Salamence|23/100|[from] Recoil
+|cant|p2b: Sylveon|recharge
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p1a: Kingambit|Iron Head|p2a: Salamence
+|-crit|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|win|StockvishMetagross
