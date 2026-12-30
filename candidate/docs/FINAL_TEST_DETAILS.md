@@ -16,8 +16,8 @@ It runs **once**, on one frozen commit with one settings line for every part. No
 | Tyranitar v1.13 (*open*, asked was v1.12 `fb5280ef`) | `b259b8a74de990c1cee66cba4e1f930a700ec943` | open and closed |
 | Metagross v0.3 | `54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c` | open and closed |
 
-  Settings that only slow them down to the ladder's machine are left out. Later releases don't count. The four are partly one engine: Dragonite v1.14.1 plays Salamence v1.6's moves behind its own preview, so three of the eight matches are against Salamence's kind of play.
-- **Shown whole before the first game** by [`../final/whole.py`](../final/whole.py): each release's own match script and our runner are started, and the opponent's live processes must have the same program file, arguments, folder and environment.
+  Settings that only slow them down to the ladder's machine are left out. Later releases don't count. The four are partly one engine: Dragonite v1.14.1 plays Salamence v1.6's moves behind its own preview, so three of the eight matches are against Salamence's kind of play. On the ladder v1.14.1 also has a preview book for its own teams; no match of ours or of its project has it, since a book is of no use with other teams, so its own program never runs here and all moves come from its patched Salamence.
+- **Shown whole before the first game** by [`../final/whole.py`](../final/whole.py): each release's own match script and our runner are started, and the opponent's live processes must have the same program file, arguments, folder and environment. And by [`../final/loaded.py`](../final/loaded.py): every program is built again from its release's commit and must come out the same bit for bit, and every file the opponents open in a game must be the one in that commit.
 - **Nothing is trained or tuned against these versions.** What the candidate shares with them: it descends from Salamence v1.6; its networks start from Salamence's, and `r8` learned on by playing copies of itself. The strength test of Dec 29 was played against exactly this Salamence; it chose nothing and nothing was tuned on it, but its result decided that this build goes on. Older versions of the others share networks with the newer ones.
 - **Showdown** `6b6a5c7b17d1d401c508083951078cb94c6a60ee`. **Seeds** `final-1-<job>-<unit>`; bar 2: 98100 and 98200.
 - **Book of known teams:** `f96b90e9`, made by `versus/setup.sh`, without the final teams.
@@ -47,7 +47,7 @@ All of it as in [`../final/bar2/README.md`](../final/bar2/README.md), pushed bef
 - **E2, the student:** no copy; 30 runs of 200 games in a row, half closed, learning after each game. Games 101 to 200 count; the interval comes from the 30 runs.
 - For each: **pass** if the upper end is at most 55, **fail** if the lower end is above 55, else **not shown**.
 - **Entry tests against Metagross v0.2:** each must score 55 or more in the middle, else its line reads "not shown". E2 must also have beaten its twin that never learns: done on Dec 30, +6.13 ± 3.93.
-- **The second copy:** a network trained by results for 24 hours of a 4-core machine against the frozen candidate, made after the freeze. The better of the two copies, by 1,000 games each on development teams, plays E1's line, last of all.
+- **The second copy:** a network trained by results for 24 hours of a 4-core machine against the frozen candidate, trained before the freeze if `g3` stays the candidate, again after it if not. The better of the two copies, by 1,000 games each on development teams, plays E1's line, last of all.
 
 ## 3. Adapts (247 machine-hours, on Showdown, `meet.sh`)
 The candidate against its twin, the same program and networks without memory and adaptation: same opponents, teams, sides and dice, at the same time on the same machine. The difference counts. Two intervals are made, by games and by linked games; the wider decides.

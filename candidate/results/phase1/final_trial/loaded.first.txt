@@ -1,0 +1,62 @@
+Wed Dec 30 11:53:14 UTC 2026
+v16: built anew from 8b0896f8a, the same program; ours 229d9cb6, anew 229d9cb6; cargo build -q --release --manifest-path salamence/Cargo.toml; flags -C target-cpu=native; no cargo settings outside the tree
+d1141: built anew from 669ed34fa, the same program; ours 2a7079c7, anew 2a7079c7; cd engine && cargo build -q --release; flags none; no cargo settings outside the tree
+s16d: built anew from 8b0896f8a, the same program; ours 366a52ac, anew 366a52ac; cargo build -q --release --manifest-path salamence/Cargo.toml; flags -C target-cpu=native; no cargo settings outside the tree
+d115: built anew from 30ceec1c2, the same program; ours f0b8c220, anew f0b8c220; cd engine && cargo build -q --release; flags none; no cargo settings outside the tree
+s16e: built anew from 8b0896f8a, the same program; ours af0fec96, anew af0fec96; cargo build -q --release --manifest-path salamence/Cargo.toml; flags -C target-cpu=native; no cargo settings outside the tree
+t113: built anew from b259b8a74, the same program; ours c647d75d, anew c647d75d; cargo build -q --release --manifest-path tyranitar/ladder/Cargo.toml; flags none; no cargo settings outside the tree
+m03: built anew from 54f7c92e6, the same program; ours 1f1e9b2a, anew 1f1e9b2a; cd metagross && cargo build -q --release; flags -C target-cpu=native -C target-feature=-prefer-256-bit; no cargo settings outside the tree
+ALL PROGRAMS THE RELEASES' OWN
+Wed Dec 30 12:07:22 UTC 2026
+sal-open: NOT SHOWN; 16 files opened in v16, 13 byte for byte as in its commit; 26 library files of node_modules (npm ci, by the lock file in the commit)
+      v16/.git 689eb280 not in the commit
+      /book/book.json: f96b90e93154, not from a commit; written down in release:versus/setup.sh
+      v16/engine/data/usage.json: 08abf3ab3320, the commit has the same; written down in release:app/site/engines/dragonite-1.0/build.json
+      v16/salamence/nets/ladder.bin: 851586849386, the commit has the same; written down in release:salamence/docs/HANDOFF.md
+      v16/salamence/nets/v15-battle.bin: 46a47ab693b5, the commit has the same; written down in release:salamence/docs/HANDOFF.md
+      v16/salamence/nets/v15-preview.bin: aff47bdcae88, the commit has the same; written down in release:salamence/docs/HANDOFF.md
+sal-closed: NOT SHOWN; 22 files opened in v16, 19 byte for byte as in its commit; 26 library files of node_modules (npm ci, by the lock file in the commit)
+      v16/.git 689eb280 not in the commit
+      v16/engine/data/dex.json: 2c38e639fc54, the commit has the same; written down in release:app/site/engines/dragonite-1.0/build.json
+      v16/engine/data/synth_sets.json: 6b99d51a0df1, the commit has the same; written down in release:app/site/engines/dragonite-1.0/build.json
+      v16/salamence/nets/habit.json: 71f3b2e9907c, the commit has the same; written down in release:salamence/docs/HANDOFF.md
+dra-open: NOT SHOWN; 20 files opened in d1141/s16d, 16 byte for byte as in its commit; 26 library files of node_modules (npm ci, by the lock file in the commit)
+      d1141/.git d640cf9c not in the commit
+      d1141/engine/data/candidates/look_v114.bin: 43880537c1a5, the commit has the same; no hash written down
+      d1141/engine/data/usage.json: 08abf3ab3320, the commit has the same; written down in main:app/site/engines/dragonite-1.0/build.json
+      s16d/salamence/nets/habit.json: 71f3b2e9907c, the commit has the same; written down in release:salamence/docs/HANDOFF.md
+      s16d/salamence/nets/ladder.bin: 851586849386, the commit has the same; written down in release:salamence/docs/HANDOFF.md
+      s16d/salamence/nets/v15-battle.bin: 46a47ab693b5, the commit has the same; written down in release:salamence/docs/HANDOFF.md
+      s16d/salamence/nets/v15-preview.bin: aff47bdcae88, the commit has the same; written down in release:salamence/docs/HANDOFF.md
+dra-closed: NOT SHOWN; 28 files opened in d115/s16e, 24 byte for byte as in its commit; 26 library files of node_modules (npm ci, by the lock file in the commit)
+      d115/.git 5903d61c not in the commit
+      d115/engine/data/candidates/human_policy_v16.json: 572db7915790, the commit has the same; written down in release:engine/docs/STATE.md
+      d115/engine/data/candidates/look_v114.bin: 43880537c1a5, the commit has the same; no hash written down
+      d115/engine/data/candidates/reply_v17.json: 465da912f76a, the commit has the same; written down in release:engine/docs/STATE.md
+      d115/engine/data/candidates/salamence_net.bin: 718ef566b22b, the commit has the same; written down in release:engine/docs/STATE.md
+      d115/engine/data/candidates/vnet_v16.json: da48a0769028, the commit has the same; written down in release:engine/docs/STATE.md
+      d115/engine/data/dex.json: 2c38e639fc54, the commit has the same; written down in main:app/site/engines/dragonite-1.0/build.json
+      d115/engine/data/synth_sets.json: 6b99d51a0df1, the commit has the same; written down in main:app/site/engines/dragonite-1.0/build.json
+      d115/engine/data/usage.json: 08abf3ab3320, the commit has the same; written down in main:app/site/engines/dragonite-1.0/build.json
+      s16e/salamence/nets/habit.json: 71f3b2e9907c, the commit has the same; written down in release:salamence/docs/HANDOFF.md
+      s16e/salamence/nets/ladder.bin: 851586849386, the commit has the same; written down in release:salamence/docs/HANDOFF.md
+      s16e/salamence/nets/v15-battle.bin: 46a47ab693b5, the commit has the same; written down in release:salamence/docs/HANDOFF.md
+      s16e/salamence/nets/v15-preview.bin: aff47bdcae88, the commit has the same; written down in release:salamence/docs/HANDOFF.md
+tyr-open: NOT SHOWN; 14 files opened in t113, 11 byte for byte as in its commit; 26 library files of node_modules (npm ci, by the lock file in the commit)
+      t113/.git 52995253 not in the commit
+      t113/engine/data/usage.json: 08abf3ab3320, the commit has the same; written down in release:app/site/engines/dragonite-1.0/build.json
+tyr-closed: NOT SHOWN; 18 files opened in t113, 15 byte for byte as in its commit; 26 library files of node_modules (npm ci, by the lock file in the commit)
+      t113/.git 52995253 not in the commit
+      t113/engine/data/dex.json: 2c38e639fc54, the commit has the same; written down in release:app/site/engines/dragonite-1.0/build.json
+      t113/engine/data/synth_sets.json: 6b99d51a0df1, the commit has the same; written down in release:app/site/engines/dragonite-1.0/build.json
+met-open: NOT SHOWN; 14 files opened in m03, 11 byte for byte as in its commit; 24 library files of node_modules (npm ci, by the lock file in the commit)
+      m03/.git 2729df23 not in the commit
+      m03/engine/data/human_policy.json: f0efc27f23f8, the commit has the same; written down in main:app/site/engines/dragonite-1.0/build.json
+      m03/engine/data/usage.json: 08abf3ab3320, the commit has the same; written down in main:app/site/engines/dragonite-1.0/build.json
+      m03/metagross/nets/metagross.bin: 7995213d4e32, the commit has the same; written down in main:versus/docs/STATE.md
+met-closed: NOT SHOWN; 20 files opened in m03, 17 byte for byte as in its commit; 25 library files of node_modules (npm ci, by the lock file in the commit)
+      m03/.git 2729df23 not in the commit
+      m03/engine/data/dex.json: 2c38e639fc54, the commit has the same; written down in main:app/site/engines/dragonite-1.0/build.json
+      m03/engine/data/synth_sets.json: 6b99d51a0df1, the commit has the same; written down in main:app/site/engines/dragonite-1.0/build.json
+8 NOT SHOWN
+Wed Dec 30 12:18:24 UTC 2026

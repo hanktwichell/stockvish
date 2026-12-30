@@ -20,6 +20,7 @@ unset SAL_NET SAL_SET SAL_NOTILES MG_NOTILES MG_SET MG_NET MG_BOOK TYR_TURN TYR_
 export NEW_NET=$W/nets/r8.bin NEW_SET=$BASIC:w8=1 NEW_BIN=$V/g3/salamence/target/release/salamence-engine OLD_NET=$V/v16/salamence/nets/v15-battle.bin OLD_SET=$BASIC OLD_BIN=$V/v16/salamence/target/release/salamence-engine
 [ "$(sha256sum $OLD_NET | cut -c1-8)" = 46a47ab6 ] || die "Salamence's network"
 printf '#!/bin/bash\nexport SAL_SET=%s\nunset SAL_NET\nexec %s "$@"\n' $OLDER $V/s13/salamence/target/release/salamence-engine > $G/s13.sh
+printf '#!/bin/bash\nexport MG_SET=belief=1:blind=0.3 MG_BOOK=%s\nexec %s "$@"\n' $BOOK $V/m02/metagross/target/release/metagross-engine > $G/m02.sh      # Metagross v0.2 with closed sheets, as in versus/results/metagross8
 for k in 0 1 2 4 8; do printf '#!/bin/bash\nexport SAL_SET=%s:hab=%s\nunset SAL_NET\nexec %s "$@"\n' $OLDER $k $V/s13h/salamence/target/release/salamence-engine > $G/hab$k.sh; done; chmod +x $G/*.sh
 arm() { # ARM SHEETS -> folder|spec
   local m=0.9/8@0.8 c=":bk:tp=$BOOK" t=":tp=$BOOK"; [ $2 = ots ] && m=0.9/8/0.35@0.8 c= t=
@@ -30,9 +31,9 @@ foe() { # NAME SHEETS -> folder|spec|program; older engines at the settings of t
   case $1 in
     d18) [ $2 = ots ] && t=; echo "$V/d18/engine|eng:$MS:$2:pv=8000:rc=6:rh=$N/human_policy_v14.json:mr=4/0.5/1:mw=$w:w=$N/vnet_v16.json:h=$N/human_policy_v16.json:ad:mem=MEM:pick=max:style=greedy:te=5:path=$V/d18/engine/target/release/engine:op:hb$t:own:rp=$N/reply_v17.json:ag=1|$V/d18/engine/target/release/engine";;
     t18) echo "$V/t18/engine|eng:$MS:$2:pv=7500:ad:mem=MEM:mw=$w:own:op:tp=$BOOK:path=$V/t18/tyranitar/ladder/target/release/tyranitar-engine|$V/t18/tyranitar/ladder/target/release/tyranitar-engine";;
-    s13) [ $2 = ots ] && t=; echo "$V/s13/engine|eng:$MS:$2:pv=8000:ad:mem=MEM:mw=$w:own:op$t:path=$G/s13.sh|$V/s13/salamence/target/release/salamence-engine";;
-    hab*) [ $2 = ots ] && t=; echo "$V/s13/engine|eng:$MS:$2:pv=8000:ad:mem=MEM:mw=$w:own:op$t:path=$G/$1.sh|$V/s13h/salamence/target/release/salamence-engine";;
-    m02) echo "$V/m02/engine|eng:$MS:$2:pv=8000:ad:tp=$BOOK:path=$V/m02/metagross/target/release/metagross-engine|$V/m02/metagross/target/release/metagross-engine";;
+    s13) [ $2 = ots ] && t= || t=":bk$t"; echo "$V/s13/engine|eng:$MS:$2:pv=8000:ad:mem=MEM:mw=$w:own:op$t:path=$G/s13.sh|$V/s13/salamence/target/release/salamence-engine";;
+    hab*) [ $2 = ots ] && t= || t=":bk$t"; echo "$V/s13/engine|eng:$MS:$2:pv=8000:ad:mem=MEM:mw=$w:own:op$t:path=$G/$1.sh|$V/s13h/salamence/target/release/salamence-engine";;
+    m02) [ $2 = ots ] && t="path=$V/m02/metagross/target/release/metagross-engine" || t="tp=$BOOK:path=$G/m02.sh"; echo "$V/m02/engine|eng:$MS:$2:pv=8000:ad:$t|$V/m02/metagross/target/release/metagross-engine";;
     human) echo "$V/m02/engine|eng:$MS:$2:pv=8000:path=$V/m02/metagross/panel2/target/release/hl_engine|$V/m02/metagross/panel2/target/release/hl_engine";;
     rules) echo "$V/m02/engine|heuristic$([ $2 = cts ] && echo -cts)|$V/m02/engine/harness/players.js";; esac; }
 sum() { sha256sum "$@" | cut -c1-8 | tr '\n' ' ' | sed 's/ $//'; }; s2k() { [ $1 = cts ] && echo closed || echo open; }

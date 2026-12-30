@@ -5,13 +5,14 @@ build: makes each opponent's source tree anew from its commit (and the patches i
 import sys, os, re, subprocess, hashlib, collections, shutil
 W = os.path.abspath(sys.argv[1]); MODE = sys.argv[2]; ONLY = sys.argv[3:]; H = os.path.dirname(os.path.abspath(__file__)); R = os.environ.get('HUBREPO') or subprocess.run(['git', '-C', H, 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
 V = W + '/vs'; MAIN = '4f2a78ff51dd751952f5756660249712ab318d86'; S16, D1141, D115, T113, M03 = '8b0896f8ad117529aa256e08ba48906280168b40', '669ed34fa3804d9d5fa88f9a904460c2aae04f43', '30ceec1c2c858c2c729b51198ab9971f480eed33', 'b259b8a74de990c1cee66cba4e1f930a700ec943', '54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c'
-P = 'engine/patches/salamence_v16_'; COMMIT = dict(v16=S16, d1141=D1141, s16d=S16, d115=D115, s16e=S16, t113=T113, m03=M03); PATCH = dict(s16d=[(D1141, P + 'look.patch')], s16e=[(D115, P + 'look.patch'), (D115, P + 'preview_time.patch')])
-JOBS = {'sal-open': ['v16'], 'sal-closed': ['v16'], 'dra-open': ['d1141', 's16d'], 'dra-closed': ['d115', 's16e'], 'tyr-open': ['t113'], 'tyr-closed': ['t113'], 'met-open': ['m03'], 'met-closed': ['m03']}
+P = 'engine/patches/salamence_v16_'; OLDER = dict(d18='47d7aeb9d6e9f3bd6d0701ad46b700f07f3ea6a4', t18='dd98905115b9f663da342480fec3a6573dbe7c02', s13='c281c101944afd7d0ad973a315e079b50c87b5c4', s13h='c281c101944afd7d0ad973a315e079b50c87b5c4', m02='7c52c5f27a45ffd695d1154cf33d42232298de5c'); COMMIT = dict(v16=S16, d1141=D1141, s16d=S16, d115=D115, s16e=S16, t113=T113, m03=M03); PATCH = dict(s16d=[(D1141, P + 'look.patch')], s16e=[(D115, P + 'look.patch'), (D115, P + 'preview_time.patch')])
+JOBS = {'sal-open': ['v16'], 'sal-closed': ['v16'], 'dra-open': ['d1141', 's16d'], 'dra-closed': ['d115', 's16e'], 'tyr-open': ['t113'], 'tyr-closed': ['t113'], 'met-open': ['m03'], 'met-closed': ['m03'],
+        'ret.1': ['d18'], 'str.62': ['t18'], 'str.3': ['s13'], 'ret.4': ['m02'], 'hab.1': ['s13h'], 'ret.5': ['m02']}      # and the older engines of bar 3, played by meet.sh; m02 holds the human-like player too
 git = lambda *a: subprocess.run(['git', '-C', R, *a], capture_output=True); sha = lambda b: hashlib.sha256(b).hexdigest(); bad = 0
 if MODE == 'files':
     def noted(h, d):
         """where a project wrote this hash down: the release's own commit first, then the main branch"""
-        for c, n in ((COMMIT.get(d, MAIN), 'release'), (MAIN, 'main')):
+        for c, n in (({**COMMIT, **OLDER}.get(d, MAIN), 'release'), (MAIN, 'main')):
             for k in (12, 8):
                 x = git('grep', '-l', h[:k], c, '--', '*.md', '*.sh', '*.json').stdout.decode().split()
                 if x: return f'written down in {n}:{x[0].split(":", 1)[1]}'
@@ -19,9 +20,9 @@ if MODE == 'files':
     seen = {}
     for job, ds in JOBS.items():
         if ONLY and job not in ONLY: continue
-        log = f'{W}/loaded.{job}.strace'; keep = f'{W}/keep/f1.trial.{job}.8.txz'; os.path.exists(keep) and os.remove(keep); shutil.rmtree(f'{W}/final1.trial/{job}/8', ignore_errors=True)
-        env = {**os.environ, 'PAIRS': '2', 'HUBREPO': R}; [env.pop(k, None) for k in ('FINAL_TEST', 'TEAMS')]
-        out = subprocess.run(['strace', '-f', '-qq', '-s', '600', '-e', 'trace=openat,open,execve,chdir', '-o', log, 'bash', H + '/play.sh', W, 'none', job, '8', '8'], env=env, capture_output=True, text=True).stdout; done = 'ALL DONE' in out
+        old = '.' in job; j, u = job.split('.') if old else (job, '8'); log = f'{W}/loaded.{job}.strace'; keep = f'{W}/keep/f1.trial.{j}.{u}.txz'; os.path.exists(keep) and os.remove(keep); shutil.rmtree(f'{W}/final1.trial/{j}/{u}', ignore_errors=True)
+        env = {**os.environ, 'PAIRS': '2', 'GAMES': '2', 'HUBREPO': R}; [env.pop(k, None) for k in ('FINAL_TEST', 'TEAMS')]
+        out = subprocess.run(['strace', '-f', '-qq', '-s', '600', '-e', 'trace=openat,open,execve,chdir', '-o', log, 'bash', H + ('/meet.sh' if old else '/play.sh'), W, 'none', j, u, u], env=env, capture_output=True, text=True).stdout; done = 'ALL DONE' in out
         cwd, prog, files = {}, {}, collections.defaultdict(set)
         for l in open(log, errors='replace'):
             m = re.match(r'(\d+) +(\w+)\((.*)\) += (-?\d+)', l)
@@ -36,12 +37,13 @@ if MODE == 'files':
             d = next((x for x in ds if f.startswith(f'{V}/{x}/')), None)
             if not d and not f.startswith(V + '/book/'): continue
             if not os.path.isfile(f): continue
+            if f.endswith('/.git'): continue      # git's own pointer of a worktree
             if '/node_modules/' in f: mods += 1; continue
-            b = open(f, 'rb').read(); h = sha(b); n += 1; p = os.path.relpath(f, f'{V}/{d}') if d else os.path.relpath(f, V); g = git('show', f'{COMMIT[d]}:{p}') if d else None; ok = bool(g) and g.returncode == 0 and sha(g.stdout) == h; same += ok
+            b = open(f, 'rb').read(); h = sha(b); n += 1; p = os.path.relpath(f, f'{V}/{d}') if d else os.path.relpath(f, V); g = git('show', f'{(COMMIT | OLDER)[d]}:{p}') if d else None; ok = bool(g) and g.returncode == 0 and sha(g.stdout) == h; same += ok
             if not ok and not (not d and h.startswith('f96b90e9')): other.append(f'{d}/{p} {h[:8]}' + (' DIFFERENT FROM THE COMMIT' if g and g.returncode == 0 else ' not in the commit'))
             if p.endswith(('.bin', '.json', '.gz', '.txt')) and 'package' not in p: nets.append(f'      {(d or "") + "/" + p}: {h[:12]}, {"the commit has the same" if ok else "not from a commit"}; {noted(h, d)}')
         progs = [x for x in other if '/target/release/' in x]; rest = [x for x in other if x not in progs]; good = done and not rest and n > 0; bad += not good
-        print(f'{job}: {"all from the release" if good else "NOT SHOWN"}; {n} files opened in {"/".join(ds)}, {same} byte for byte as in its commit; {mods} library files of node_modules (npm ci, by the lock file in the commit){"" if done else "; THE GAMES DID NOT END"}'); [print('      ' + x) for x in rest]; [print(x) for x in nets if x not in seen and not seen.setdefault(x, 1) is None]; sys.stdout.flush(); os.remove(log); shutil.rmtree(f'{W}/final1.trial/{job}/8', ignore_errors=True); os.path.exists(keep) and os.remove(keep)
+        print(f'{job}: {"all from the release" if good else "NOT SHOWN"}; {n} files opened in {"/".join(ds)}, {same} byte for byte as in its commit; {mods} library files of node_modules (npm ci, by the lock file in the commit){"" if done else "; THE GAMES DID NOT END"}'); [print('      ' + x) for x in rest]; [print(x) for x in nets if x not in seen and not seen.setdefault(x, 1) is None]; sys.stdout.flush(); os.remove(log); shutil.rmtree(f'{W}/final1.trial/{j}/{u}', ignore_errors=True); os.path.exists(keep) and os.remove(keep)
 else:
     BUILD = dict(s=("cargo build -q --release --manifest-path $D/salamence/Cargo.toml", '-C target-cpu=native', 'salamence/target/release/salamence-engine'), t=("cargo build -q --release --manifest-path $D/tyranitar/ladder/Cargo.toml", None, 'tyranitar/ladder/target/release/tyranitar-engine'), m=("cd $D/metagross && cargo build -q --release", '-C target-cpu=native -C target-feature=-prefer-256-bit', 'metagross/target/release/metagross-engine'), d=("cd $D/engine && cargo build -q --release", None, 'engine/target/release/engine')); BUILD['v'] = BUILD['s']
     text = git('show', f'{MAIN}:versus/setup.sh').stdout.decode(); assert all(x in text for x in ('cargo build -q --release --manifest-path "$W/$n/tyranitar/ladder/Cargo.toml"', 'RUSTFLAGS="-C target-cpu=native" cargo build -q --release --manifest-path "$W/$n/salamence/Cargo.toml"', 'RUSTFLAGS="-C target-cpu=native -C target-feature=-prefer-256-bit" cargo build -q --release)', '(cd "$W/$n/engine" && cargo build -q --release)')), 'versus/setup.sh builds otherwise'
