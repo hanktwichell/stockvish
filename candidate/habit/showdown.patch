@@ -1,0 +1,14 @@
+diff --git a/salamence/src/main.rs b/salamence/src/main.rs
+index cec51b8d4..184eba29e 100644
+--- a/salamence/src/main.rs
++++ b/salamence/src/main.rs
+@@ -125,6 +125,9 @@ impl Table {
+         let open: Vec<Choice> = legal.iter().filter(|c| fits(c)).copied().collect();
+         let odd = open.is_empty();
+         let open = if odd { legal } else { open };
++        // Garchomp, candidate/habit: with `hab=K` only the choices that keep the habit, where there are any (as in player.rs). Habits that need the last turn (6) don't work here.
++        let free = open.len(); let open = salamence::habit::only(self.s.hab, &[None; 2], &b, me, &open);
++        if self.s.hab > 0 && free > open.len() { eprintln!("habit {} turn {}: {} of {free} choices", self.s.hab, b.turn, open.len()) }
+         if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), text))); }
+         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
+         let mut p = self.s.p.clone(); p.steps = 0;
