@@ -1,0 +1,157 @@
+|t:|1798646614
+|gametype|doubles
+|player|p1|Opponent|266|1987
+|player|p2|Stockvishy|101|2140
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798646623
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|184/184
+|switch|p2b: Kingambit|Kingambit, L50, F|183/183
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798646626
+|switch|p2a: Rillaboom|Rillaboom, L50, F|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798646630
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2a: Rillaboom|Fake Out|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Psychic Terrain
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Rillaboom|70/199
+|-damage|p2b: Kingambit|110/183
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|18/100
+|-damage|p2b: Kingambit|92/183|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798646635
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|move|p1a: Regidrago|Draco Meteor|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2a: Rillaboom
+|-damage|p1a: Regidrago|9/100|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|49/100
+|-damage|p2b: Kingambit|74/183|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798646636
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|184/184
+|turn|4
+|
+|t:|1798646641
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|17/183
+|move|p1a: Regidrago|Earth Power|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|-damage|p2b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798646642
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|turn|5
+|
+|t:|1798646645
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Indeedee|[spread] p1a
+|-activate|p1b: Indeedee|move: Protect
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2a: Arcanine|Flare Blitz|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|
+|upkeep
+|
+|t:|1798646646
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|6
+|
+|t:|1798646648
+|move|p1a: Sneasler|Rock Slide|p2b: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Arcanine|1
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Arcanine|104/184
+|-damage|p2b: Salamence|112/172
+|move|p2b: Salamence|Hyper Voice|p1b: Indeedee|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|35/100
+|-damage|p1b: Indeedee|62/100
+|move|p2a: Arcanine|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Indeedee|Psychic|p2a: Arcanine
+|-damage|p2a: Arcanine|23/184
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|7
+|
+|t:|1798646650
+|move|p2b: Salamence|Draco Meteor|p1b: Indeedee
+|-damage|p1b: Indeedee|7/100
+|-unboost|p2b: Salamence|spa|2
+|-enditem|p1b: Indeedee|Sitrus Berry|[eat]
+|-heal|p1b: Indeedee|32/100|[from] item: Sitrus Berry
+|move|p2a: Arcanine|Flare Blitz|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|
+|win|Stockvishy
