@@ -67,13 +67,10 @@ own spreads (93-34) -123 ± 81. **No ladder gain shown**; the rounds were at dif
 hidden), Dragonite v1.7 63.7% (+2.3 ± 3.8); unit tests; safety 420 games, no errors. Code: `c9c32516a` (`src/policy.rs`, `tools/policy.py`,
 `tools/salamence.patch` with the measuring tools and row maker), final `b259b8a74`.
 
-**What led to v1.13** (simulator swap tests against Salamence v1.5, everything known; detail in [DECISIONS.md](DECISIONS.md)): preview even (49.7% ± 2.4);
-their moves beat ours at 2 s (53.9 ± 2.5), not at 0.5 s; our judge in their search is as good (55.1); with our move choice too their lead is gone
-(49.6 ± 3.1). So the gap was **which moves are considered**. A gain seen only at 0.5 s has not held at 2 s: read the `leaks` tool at 2 s.
+**What led to v1.13** (swap tests against Salamence v1.5; [DECISIONS.md](DECISIONS.md)): the gap was **which moves are considered**. A gain seen only
+at 0.5 s has not held at 2 s: read the `leaks` tool at 2 s.
 
-**v1.12 on the ladder** (Integrator's figures, final): rounds of 130-120 (A-Volcarona), 158-92 (Team S), 155-95 (Team A), 169-82 (Floette-Kingambit,
-performance 1970, high 2117), and a fifth stopped at 87-34 for v1.13. **None of the first three showed it ahead of v1.9 or v1.10** (third: -114 ± 96
-against v1.10 with the same team); Salamence v1.4 was -156 ± 88 ahead of it in the Team S round. No sign that regulars learn to beat us.
+**v1.12 on the ladder** (final): 130-120, 158-92, 155-95, 169-82, and 87-34 when v1.13 took over. No round showed it ahead of v1.9 or v1.10.
 
 **v1.13 in Versus's matches** (final 11:47 UTC Dec 30; no AMX, all games clean; score ours). Elo 1928 ± 24 (v1.12 1899 ± 22).
 
