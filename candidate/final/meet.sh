@@ -14,9 +14,11 @@ mkdir -p $G $W/logs $W/keep; exec 9> $W/lock; flock -w 30 9 || { echo "already r
 grep -q amx_tile /proc/cpuinfo && grep -q avx512_vnni /proc/cpuinfo || die "another processor: no AMX or no VNNI"
 BASIC=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own; OLDER=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5; BOOK=$V/book/book.json
 echo "f96b90e93154e84b85842cfc282e4ac9c28a0ea5cabfdb1397f9bf851f0d752e  $BOOK" | sha256sum -c - > /dev/null 2>&1 || die "book is another one"
+whole() { local f; for f in $(echo "$1" | tr ':,@' '\n\n\n' | sed -n 's/^\(path\|mv\|look\|tp\|w\|h\|rp\|rh\)=//p; s#^lk=[0-9.]*/##p; /^data\//p; /^\/.*\.\(bin\|json\)$/p'); do [ -e "$f" ] || [ -e "$2/engine/$f" ] || die "a file of the spec is missing: $f"; done; }      # every file a spec names is there (an engine that isn't is replaced by a stand-in without a word)
 net() { [ "$(sha256sum $W/nets/$1 2>/dev/null | cut -c1-8)" = $2 ] || timeout 900 python3 $H/../lab/swarm/hub.py $W $ROOT $ME $ME get claude/garchomp-helper-1 $1 $W/nets/$1; [ "$(sha256sum $W/nets/$1 | cut -c1-8)" = $2 ] || die "network $1"; }; net r8.bin dcc70495
 unset SAL_NET SAL_SET SAL_NOTILES MG_NOTILES MG_SET MG_NET MG_BOOK TYR_TURN TYR_LADDER TYR_TRUST; export SHOWDOWN_DIR=$V/sd/pokemon-showdown REF=$V/m02/engine TEAMS LOGS=1 ENGINE_DEBUG=1 ENGINE_STDERR=1 HL_NET=$V/m02/metagross/panel2/nets/human.bin NAMES FIX
-export NEW_NET=$W/nets/r8.bin NEW_SET=$BASIC:w8=1 NEW_BIN=$V/g3/salamence/target/release/salamence-engine OLD_NET=$V/v16/salamence/nets/salamence.bin OLD_SET=$BASIC OLD_BIN=$V/v16/salamence/target/release/salamence-engine
+export NEW_NET=$W/nets/r8.bin NEW_SET=$BASIC:w8=1 NEW_BIN=$V/g3/salamence/target/release/salamence-engine OLD_NET=$V/v16/salamence/nets/v15-battle.bin OLD_SET=$BASIC OLD_BIN=$V/v16/salamence/target/release/salamence-engine
+[ "$(sha256sum $OLD_NET | cut -c1-8)" = 46a47ab6 ] || die "Salamence's network"
 printf '#!/bin/bash\nexport SAL_SET=%s\nunset SAL_NET\nexec %s "$@"\n' $OLDER $V/s13/salamence/target/release/salamence-engine > $G/s13.sh
 for k in 0 1 2 4 8; do printf '#!/bin/bash\nexport SAL_SET=%s:hab=%s\nunset SAL_NET\nexec %s "$@"\n' $OLDER $k $V/s13h/salamence/target/release/salamence-engine > $G/hab$k.sh; done; chmod +x $G/*.sh
 arm() { # ARM SHEETS -> folder|spec
@@ -42,7 +44,7 @@ for u in $(seq $FROM $TO); do n=f1.$T$JOB.$u; [ -s $W/keep/$n.txz ] && continue;
     str) l=(d18 t18 s13 m02 human); f=${l[$(((u - 1) % 5))]}; s=$([ $u -le 60 ] && echo cts || echo ots);;
     nor) f=$([ $((u % 2)) = 1 ] && echo rules || echo human); s=$([ $u -le 30 ] && echo cts || echo ots);; esac
   [ -n "$f" ] || die "no unit $u"; IFS='|' read -r B B_SPEC bin <<< "$(foe $f $s)"; [ -e "$bin" ] || die "not built: $f"; export B B_SPEC TYR_TRUST=$([ $s = ots ] && echo 0.3/0.05/0.5/0.95 || echo 0.65/0.05/0.2/0.95)
-  specs=; for a in $ARMS; do specs="$specs$a=$(arm $a $s) "; done
+  specs=; for a in $ARMS; do x=$(arm $a $s); whole "${x#*|}" "${x%%/engine|*}"; specs="$specs$a=$x "; done; whole "$B_SPEC" "${B%/engine}"
   python3 - $o/match.json $JOB $u "$SEED-$u" $L $NAMES $FIX $f $s "$(sum $bin)" "$(sum $NEW_NET)" "$(sum $NEW_BIN) $(sum $OLD_BIN)" "$(sha256sum $TEAMS | cut -c1-8)" "$(cat $H/meet.js $H/meet.sh $M/netof.sh $M/warm.txt | sha256sum | cut -c1-8)" "$V" "$specs" "$B_SPEC" "$NEW_SET" "$OLD_SET" <<'P' || die "match.json"
 import sys, json
 f, job, u, seed, games, names, fix, foe, s, fb, net, progs, teams, run, V, specs, b, st, old = sys.argv[1:]

@@ -10,13 +10,14 @@ grep -q amx_tile /proc/cpuinfo && grep -q avx512_vnni /proc/cpuinfo || die "anot
 BASIC=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own; BOOK=$V/book/book.json; N=data/candidates; TYR=${TYR:-t113}
 MOVER=${BASIC//:/,},pvgrid=1
 echo "f96b90e93154e84b85842cfc282e4ac9c28a0ea5cabfdb1397f9bf851f0d752e  $BOOK" | sha256sum -c - > /dev/null 2>&1 || die "book is another one"
+whole() { local f; for f in $(echo "$1" | tr ':,@' '\n\n\n' | sed -n 's/^\(path\|mv\|look\|tp\|w\|h\|rp\|rh\)=//p; s#^lk=[0-9.]*/##p; /^data\//p; /^\/.*\.\(bin\|json\)$/p'); do [ -e "$f" ] || [ -e "$2/engine/$f" ] || die "a file of the spec is missing: $f"; done; }      # every file a spec names is there (an engine that isn't is replaced by a stand-in without a word)
 net() { [ "$(sha256sum $W/nets/$1 2>/dev/null | cut -c1-8)" = $2 ] || timeout 900 python3 $H/../lab/swarm/hub.py $W $ROOT $ME $ME get claude/garchomp-helper-1 $1 $W/nets/$1; [ "$(sha256sum $W/nets/$1 | cut -c1-8)" = $2 ] || die "network $1"; }
 net r8.bin dcc70495; k=${JOB#*-}; case $k in closed) s=cts;; open) s=ots;; *) die "no job";; esac
 # ours: as in the strength test and the clean games
 export NEW_NET=$W/nets/r8.bin NEW_SET=$BASIC:w8=1 NEW_BIN=$V/g3/salamence/target/release/salamence-engine
 [ $s = cts ] && A_SPEC=eng:$MS:cts:pv=6800:ad:mem=MEM:mw=0.9/8@0.8:own:op:bk:tp=$BOOK:again=700:path=$M/new.sh || A_SPEC=eng:$MS:ots:pv=6800:ad:mem=MEM:mw=0.9/8/0.35@0.8:own:op:again=700:path=$M/new.sh
 # theirs
-drago() { echo "eng:$MS:$s:pv=8000:rc=3:pm=0,0,1@$N/salamence_net.bin:lk=0.3/$N/look_v111.bin:mr=4/0.5/1:mw=$1:w=$N/vnet_v16.json:h=$N/human_policy_v16.json:ad:mem=MEM:pick=max:style=$2:te=5:path=ENGINE:op:hb:bk:tp=$BOOK:own:rp=$N/reply_v17.json:ag=1:$3:mv=$V/$4/salamence/target/release/salamence-engine:ms=$MOVER,look=$V/$5/engine/$N/look_v114.bin,lshare=0.3"; }
+drago() { echo "eng:$MS:$s:pv=8000:rc=3:pm=0,0,1@$N/salamence_net.bin:lk=0.3/$N/look_v111.bin:mr=4/0.5/1:mw=$1:w=$N/vnet_v16.json:h=$N/human_policy_v16.json:ad:mem=MEM:pick=max:style=$2:te=5:path=$V/$5/engine/target/release/engine:op:hb:bk:tp=$BOOK:own:rp=$N/reply_v17.json:ag=1:$3:mv=$V/$4/salamence/target/release/salamence-engine:ms=$MOVER,look=$V/$5/engine/$N/look_v114.bin,lshare=0.3"; }
 case $JOB in
   sal-closed) D=v16; B_SPEC=eng:$MS:cts:pv=8000:ad:mem=MEM:mw=0.9/8@0.8:own:op:bk:tp=$BOOK:path=$M/old.sh;;
   sal-open) D=v16; B_SPEC=eng:$MS:ots:pv=8000:ad:mem=MEM:mw=0.9/4/0.35:own:op:path=$M/old.sh;;
@@ -27,11 +28,11 @@ case $JOB in
   met-closed) D=m03; B_SPEC=eng:$MS:cts:pv=8000:ad:mem=MEM:bk:own:tp=$BOOK:path=$G/metagross.sh; printf '#!/bin/bash\nexport MG_SET=belief=1:blind=0.3:past=1:own=1:recall=1 MG_BOOK=%s\nexec %s "$@"\n' $BOOK $V/m03/metagross/target/release/metagross-engine > $G/metagross.sh; chmod +x $G/metagross.sh;;
   met-open) D=m03; B_SPEC=eng:$MS:ots:pv=8000:ad:path=$V/m03/metagross/target/release/metagross-engine;;
   *) die "no job";; esac
-unset SAL_NET SAL_SET SAL_NOTILES MG_NOTILES MG_SET MG_NET MG_BOOK TYR_TURN TYR_LADDER; c64=$V/v16/salamence/nets/salamence.bin; [ "$(sha256sum $c64 | cut -c1-8)" = 46a47ab6 ] || die "Salamence's network"
+unset SAL_NET SAL_SET SAL_NOTILES MG_NOTILES MG_SET MG_NET MG_BOOK TYR_TURN TYR_LADDER; c64=$V/v16/salamence/nets/v15-battle.bin; [ "$(sha256sum $c64 | cut -c1-8)" = 46a47ab6 ] || die "Salamence's network"
 export OLD_NET=$c64 OLD_SET=$BASIC OLD_BIN=$V/v16/salamence/target/release/salamence-engine
 export A=$V/g3/engine B=$V/$D/engine REF=$V/m02/engine A_KEY=new B_KEY=old A_SPEC B_SPEC SHOWDOWN_DIR=$V/sd/pokemon-showdown TEAMS PAIRS=$P BLOCK=50 LOGS=1 ENGINE_DEBUG=1 ENGINE_STDERR=1
 case $D in v16) bins="$OLD_BIN";; d1141|d115) bins="$V/$D/engine/target/release/engine $V/$([ $D = d115 ] && echo s16e || echo s16d)/salamence/target/release/salamence-engine";; t1*) bins=$V/$D/tyranitar/ladder/target/release/tyranitar-engine;; m03) bins=$V/m03/metagross/target/release/metagross-engine;; esac
-for f in $NEW_BIN $bins; do [ -x $f ] || die "not built: $f"; done; sum() { sha256sum "$@" | cut -c1-8 | tr '\n' ' ' | sed 's/ $//'; }
+for f in $NEW_BIN $bins; do [ -x $f ] || die "not built: $f"; done; whole "$A_SPEC" $V/g3; whole "$B_SPEC" $V/$D; sum() { sha256sum "$@" | cut -c1-8 | tr '\n' ' ' | sed 's/ $//'; }
 head=$(git -C $V/$D rev-parse HEAD); hub status "final $T$JOB: starts, units $FROM to $TO, ours $(sum $NEW_BIN), $D ${head:0:9} $(sum $bins)"
 for u in $(seq $FROM $TO); do n=f1.$T$JOB.$u; [ -s $W/keep/$n.txz ] && continue; o=$G/$u; mkdir -p $o
   python3 - $o/match.json "$JOB" $u $k "$SEED-$u" $P "$(sum $NEW_NET)" "$(sum $NEW_BIN)" "$NEW_SET" "$head" "$(sum $bins)" "$(sha256sum $TEAMS | cut -c1-8)" "$(cat $M/pairs.js $H/play.sh $M/netof.sh $M/warm.txt | sha256sum | cut -c1-8)" <<'P' || die "match.json"
