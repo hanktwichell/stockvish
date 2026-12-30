@@ -461,6 +461,21 @@ fn link_commander(b: &mut Battle) {
     }
 }
 
+/// The HP behind a percentage. Showdown (Champions) shows floor(100 * hp / maxhp): the middle of the HPs shown as `pct`.
+/// The lowest of them ate a Sitrus Berry at a "50%" above half. `exact`: Showdown marked it as no more than `pct`.
+fn hp_shown_as(pct: f64, maxhp: u16, exact: bool) -> u16 {
+    let max = maxhp as f64;
+    if exact || pct.fract() != 0.0 {
+        return (pct * max / 100.0).round() as u16;
+    }
+    // (whole numbers throughout: 7 * 100 / 100 in floating point can land a hair above 7)
+    let (p, m) = (pct.clamp(0.0, 100.0) as u32, maxhp as u32);
+    // (1% also stands for anything under it)
+    let lo = if p <= 1 { p } else { (p * m).div_ceil(100) };
+    let hi = (((p + 1) * m).div_ceil(100).max(1) - 1).min(m);
+    ((lo + hi.max(lo) + 1) / 2) as u16
+}
+
 /// Who planted a Leech Seed or bound a Pokémon (Whirlpool...), once both sides are built: a slot the state's sender
 /// doesn't know is the first one with a living Pokémon in it.
 fn link_sources(b: &mut Battle) {
@@ -617,15 +632,17 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
             if let Some(cid) = d.species_id(cur) {
                 if cid != m.species && d.sp(cid).is_mega {
                     let sp = d.sp(cid);
+                    let before = d.sp(m.species);
                     m.species = cid;
                     m.types = sp.types;
                     let st = calc_stats_at(sp, &m.sp, &d.natures[m.nature as usize], m.level);
                     m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
                     // the Mega's own ability: the state's may be the one revealed before it Mega Evolved (an
-                    // Intimidate on switch-in, then Mega Salamence's Aerilate)
+                    // Intimidate on switch-in, then Mega Salamence's Aerilate). One with Trace keeps what it copied.
+                    let trace = sp.abilities.first().is_some_and(|&a| d.ability(a).name == "Trace");
                     let ab = d
                         .ability_id(s(p, "ability"))
-                        .filter(|a| sp.abilities.contains(a))
+                        .filter(|a| sp.abilities.contains(a) || (trace && !before.abilities.contains(a)))
                         .or(sp.abilities.first().copied());
                     if let Some(ab) = ab {
                         m.ability = ab;
@@ -633,7 +650,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                     }
                     m.weight_hg = sp.weight_hg;
                     m.can_mega = None;
-                } else if cid != m.species && !d.sp(cid).is_mega && d.sp(cid).base_species == d.sp(m.species).name {
+                } else if cid != m.species && !d.sp(cid).is_mega && d.sp(cid).base_species == to_id(&d.sp(m.species).name) {
                     // an in-battle forme of this Pokémon (Palafin-Hero, Mimikyu-Busted, Aegislash-Blade,
                     // Morpeko-Hangry, Castform's weathers): the set is built from the out-of-battle species
                     let sp = d.sp(cid);
@@ -660,7 +677,8 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
             if let Some(hp) = p.get("hp").and_then(|x| x.as_i64()).filter(|_| p.get("hpPercent").is_none()) {
                 m.hp = hp.clamp(0, m.maxhp as i64) as u16;
             } else if let Some(pct) = p.get("hpPercent").and_then(|x| x.as_f64()) {
-                let hp = (pct / 100.0 * m.maxhp as f64).round() as i64;
+                let exact = p.get("hpExact").and_then(|x| x.as_bool()).unwrap_or(false);
+                let hp = hp_shown_as(pct, m.maxhp, exact) as i64;
                 m.hp = if pct > 0.0 { hp.clamp(1, m.maxhp as i64) as u16 } else { 0 };
             }
             m.fainted = p.get("fainted").and_then(|x| x.as_bool()).unwrap_or(false) || m.hp == 0;
@@ -1001,6 +1019,42 @@ mod tests {
         assert_eq!((l.partial_trap, l.ptrap_source, l.curse, w.glaive_rush, w.destiny_bond), (3, Some((1, b.sides[1].active[1])), true, 1, true));
         assert!(!b.slot_options(0, 0, false).iter().any(|o| matches!(o, crate::sim::choice::SlotChoice::Switch(_))));
         assert!(b.slot_options(0, 1, false).iter().any(|o| matches!(o, crate::sim::choice::SlotChoice::Switch(_))));
+    }
+
+    /// Every percentage comes back as an HP shown as that percentage, and above half unless marked as exactly half.
+    #[test]
+    fn a_percentage_is_the_middle_of_its_range() {
+        for max in 60..=260u32 {
+            for hp in 1..=max {
+                let pct = (100 * hp / max).max(1);
+                let got = hp_shown_as(pct as f64, max as u16, false) as u32;
+                assert!((100 * got / max).max(1) == pct || max < 100, "{hp}/{max} {pct}% -> {got}");
+                assert!(got.abs_diff(hp) <= 2, "{hp}/{max} -> {got}");
+                assert_eq!(got == max, hp == max || max < 100 && got == max);
+            }
+            if max > 100 {
+                assert!(hp_shown_as(50.0, max as u16, false) as u32 * 2 > max);
+            }
+            assert_eq!(hp_shown_as(50.0, max as u16, true) as u32, (max + 1) / 2);
+        }
+    }
+
+    /// In-battle formes and a Mega's Trace survive the rebuild.
+    #[test]
+    fn formes_and_trace_are_kept() {
+        let of = |now: &str, base: &str, ab: &str| {
+            let me = mon(base, "", &["protect"], Some(0), serde_json::json!({"species": to_id(now), "baseSpecies": to_id(base), "ability": ab}));
+            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [{"pokemon": [me]}, {"pokemon": [mon("Kingambit", "", &["protect"], Some(0), serde_json::json!({}))]}]});
+            let b = from_json(&v).unwrap().battle;
+            let m = &b.sides[0].mons[0];
+            (dex().sp(m.species).name.clone(), dex().ability(m.ability).name.clone())
+        };
+        for (base, now) in [("Palafin", "Palafin-Hero"), ("Mimikyu", "Mimikyu-Busted"), ("Aegislash", "Aegislash-Blade"), ("Morpeko", "Morpeko-Hangry")] {
+            assert_eq!(of(now, base, "").0, now);
+        }
+        assert_eq!(of("Alakazam-Mega", "Alakazam", "psychicsurge").1, "Psychic Surge");
+        assert_eq!(of("Alakazam-Mega", "Alakazam", "magicguard").1, "Trace");
+        assert_eq!(of("Salamence-Mega", "Salamence", "intimidate").1, "Aerilate");
     }
 
     /// Last Resort can be chosen once the log has shown every other move used since switching in.
