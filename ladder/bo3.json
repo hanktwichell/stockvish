@@ -1,7 +1,89 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-30T07:45:15.539Z",
+ "updated": "2026-12-30T07:46:17.880Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2736388102",
+   "date": "2026-12-30T07:43:44.000Z",
+   "result": "loss",
+   "wins": 1,
+   "losses": 2,
+   "version": "salamence-1.6",
+   "arm": "bo3-2",
+   "bot": "StockvishSalamence",
+   "team": "Mega Tyranitar Sand",
+   "rating": 1500,
+   "ratingAfter": 1468,
+   "oppRating": 1255,
+   "opp": "0c35f53e90",
+   "oppBot": null,
+   "oppTeam": [
+    "Archaludon",
+    "Basculegion",
+    "Gardevoir",
+    "Golisopod",
+    "Indeedee-F",
+    "Politoed"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 6,
+     "ourBrought": [
+      "Excadrill",
+      "Gholdengo",
+      "Tyranitar",
+      "Salamence"
+     ],
+     "oppBrought": [
+      "Basculegion",
+      "Politoed",
+      "Golisopod",
+      "Archaludon"
+     ],
+     "openSheets": true,
+     "replay": null
+    },
+    {
+     "result": "win",
+     "turns": 8,
+     "ourBrought": [
+      "Excadrill",
+      "Gholdengo",
+      "Tyranitar",
+      "Salamence"
+     ],
+     "oppBrought": [
+      "Archaludon",
+      "Indeedee-F",
+      "Golisopod",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": null
+    },
+    {
+     "result": "loss",
+     "turns": 7,
+     "ourBrought": [
+      "Excadrill",
+      "Gholdengo",
+      "Tyranitar",
+      "Salamence"
+     ],
+     "oppBrought": [
+      "Basculegion",
+      "Politoed",
+      "Golisopod",
+      "Archaludon"
+     ],
+     "openSheets": true,
+     "replay": null
+    }
+   ],
+   "archetype": "Mega Golisopod / Mega Alakazam / Basculegion / Gardevoir"
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2736387806",
    "date": "2026-12-30T07:42:32.000Z",
