@@ -7,7 +7,7 @@ BASIC = 'floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=l
 OURS = {'f1a46446', '27b2fca6', 'a5beeec7'}      # the program files of g3 on our machines, all three played the clean games
 FROZEN = dict(sal='8b0896f8ad117529aa256e08ba48906280168b40', dra_open='669ed34fa3804d9d5fa88f9a904460c2aae04f43', dra_closed='30ceec1c2c858c2c729b51198ab9971f480eed33', tyr='b259b8a74de990c1cee66cba4e1f930a700ec943', met='54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c')
 UNITS1 = {'sal-open': 100, 'sal-closed': 100, 'dra-open': 100, 'dra-closed': 10, 'tyr-open': 10, 'tyr-closed': 10, 'met-open': 10, 'met-closed': 10}      # of 200 games
-UNITS2 = {'ret': 6, 'hab': 408, 'str': 30, 'nor': 60}
+UNITS2 = {'ret': 6, 'hab': 408, 'str': 120, 'nor': 60}
 GAMES2 = {'ret': 200, 'hab': 50, 'str': 100, 'nor': 50}
 TEAMS = 'f781c77b'; bad = collections.defaultdict(collections.Counter); slow = collections.Counter(); late = []; seeds = set(); runners = set(); moves = 0
 def ci(x): n = len(x); m = sum(x) / n; return 100 * m, 196 * math.sqrt(sum((a - m) ** 2 for a in x) / (n - 1) / n)
@@ -64,7 +64,7 @@ else:
             m, e = wide('returning opponents, gain over the twin', flat(A), blocks(A, 25)); out.append(verdict(m - e, m + e)); print('  ', out[-1]); [print(f'   {x[0]["foe"]} {x[0]["sheets"]}: {ci(x[1])[0]:+.1f} ± {ci(x[1])[1]:.1f}') for x in A]
             on, off = [x for x in Hb if x[0]['foe'] != 'hab0'], [x for x in Hb if x[0]['foe'] == 'hab0']; m, e = wide('players with a habit, gain over the twin', flat(on), blocks(on, 50)); v = verdict(m - e, m + e); print('  ', v); n, f = wide('the same player without a habit', flat(off), blocks(off, 50)); d, h = m - n, math.hypot(e, f); show('gain against habits minus gain without', d, h); w = verdict(d - h, d + h); print('  ', w); out += [v, w]
             for k in ('hab1', 'hab2', 'hab4', 'hab8'): x = [y for y in on if y[0]['foe'] == k]; print(f'   {k}: {ci(flat(x))[0]:+.1f} ± {ci(blocks(x, 50))[1]:.1f}')
-            m, e = wide('strangers, difference to the twin', flat(S), blocks(S, 2)); out.append(verdict(m - e, m + e, -4)); print('  ', out[-1], '(lower end above -4)')
+            m, e = wide('strangers, difference to the twin', flat(S), blocks(S, 2)); out.append(verdict(m - e, m + e, -2)); print('  ', out[-1], '(lower end above -2)')
     if BAR == '4':
         R = arms('nor', 'cand', 'best')
         if TRY: print('units read:', len(R))

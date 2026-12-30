@@ -2,7 +2,7 @@
 # meet.sh W MYBRANCH JOB FROM TO: bars 3 and 4 of the final test (../docs/FINAL_TEST_DETAILS.md): units FROM to TO of a job in real Showdown through meet.js. A unit is played by two arms at the same time, with the same teams, sides and dice; nothing else beside it.
 #   ret  units 1 to 6: returning opponents. 200 games in a row against one opponent, both sides with one team throughout. Arms cand, twin.
 #   hab  units 1 to 408: strong players with a habit. 50 games in a row against one player with a new name each unit, teams change every two games. 1-51 habit 1, 52-102 habit 2, 103-153 habit 4, 154-204 habit 8, 205-408 the same player without a habit. Odd units closed, even open. Arms cand, twin.
-#   str  units 1 to 30: strangers, a new name in every game, 100 games. Five opponents in turn; units 1 to 15 closed, 16 to 30 open. Arms cand, twin.
+#   str  units 1 to 120: strangers, a new name in every game, 100 games. Five opponents in turn; units 1 to 60 closed, 61 to 120 open. Arms cand, twin.
 #   nor  units 1 to 60: normal play. 50 games against the rule-based player (odd units) or the human-like one (even); units 1 to 30 closed, 31 to 60 open. Arms cand, best (Salamence v1.6).
 # cand: our candidate as in play.sh. twin: the same program and networks without its memory and adaptation (no ad, mem, mw, own, op, bk).
 # FINAL_TEST=1 and TEAMS as in play.sh, else a trial (GAMES may be smaller, seeds "trial-..."). A unit goes to the branch as f1.JOB.U.txz. The status never shows a score. Start it again after a stop.
@@ -39,7 +39,7 @@ for u in $(seq $FROM $TO); do n=f1.$T$JOB.$u; [ -s $W/keep/$n.txz ] && continue;
   case $JOB in
     ret) l=(x d18 t18 s13 m02 human human); k=(x cts ots ots cts cts ots); f=${l[$u]}; s=${k[$u]};;
     hab) [ $u -le 51 ] && f=hab1 || { [ $u -le 102 ] && f=hab2 || { [ $u -le 153 ] && f=hab4 || { [ $u -le 204 ] && f=hab8 || f=hab0; }; }; };;
-    str) l=(d18 t18 s13 m02 human); f=${l[$(((u - 1) % 5))]}; s=$([ $u -le 15 ] && echo cts || echo ots);;
+    str) l=(d18 t18 s13 m02 human); f=${l[$(((u - 1) % 5))]}; s=$([ $u -le 60 ] && echo cts || echo ots);;
     nor) f=$([ $((u % 2)) = 1 ] && echo rules || echo human); s=$([ $u -le 30 ] && echo cts || echo ots);; esac
   [ -n "$f" ] || die "no unit $u"; IFS='|' read -r B B_SPEC bin <<< "$(foe $f $s)"; [ -e "$bin" ] || die "not built: $f"; export B B_SPEC TYR_TRUST=$([ $s = ots ] && echo 0.3/0.05/0.5/0.95 || echo 0.65/0.05/0.2/0.95)
   specs=; for a in $ARMS; do specs="$specs$a=$(arm $a $s) "; done
