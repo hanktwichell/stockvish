@@ -1,15 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-30 01:30 UTC
+Updated: 2026-12-30 01:42 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC. The first v1.13 candidate
-(`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen, and the new team `N2` failed its confirmation. Now: engine work for v1.13. Simulator swap tests say: not team preview, not the judge; the gap to Salamence v1.5 at 2 s is **which moves are considered**. So **v1.13 = our own
-move-choosing network**, trained (`p1`) and screened; the candidate
-`cand15` **met parts 1 and 2 of the pass rule**; the v1.13.0 build's tests and safety run are running.
-**Not released yet.** The second candidate, `cand14`, **failed**.
+(`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen, and the new team `N2` failed its confirmation. **v1.13.0 is final** (our own move-choosing network),
+passed every part of the pass rule and was sent to the Integrator and Versus about 01:45 UTC Dec 30; not yet on the ladder. v1.14 is being planned.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -18,28 +16,28 @@ move-choosing network**, trained (`p1`) and screened; the candidate
 | v1.11.0 | replaced by v1.12; still the baseline in the matches below | `61d36946a` | [PLAYER.md](PLAYER.md) | 888-712 (55.5% ± 2.4) against v1.10 |
 | `cand13` | **failed and dropped**, not sent; the number v1.13 goes to the next engine version that passes | none (not pushed) | see [DECISIONS.md](DECISIONS.md) | 798-802 against v1.12 at 2 s a move |
 | `cand14` | second v1.13 candidate, **failed and dropped** (03:13 Dec 29), not sent | none (not pushed) | v1.12 with the move search's trust 0.5 -> 1.5 | 763-837 (47.7% ± 2.4) against v1.12 at 2 s |
-| v1.13.0 (`cand15`) | on the branch, **not released**: parts 1 and 2 passed; tests, safety run, timing to do | `c0820cbce` (branch, with `origin/main` merged in `24b036164`) | v1.12 with `moves.net` embedded, `see=6`, `first=24` | 865-735 (54.1% ± 2.4, z 3.25) against v1.12 at 2 s; rivals below |
+| v1.13.0 | **final, handed over** about 01:45 Dec 30; merge, no-AMX timing and ladder open. The baseline from now on (`S/te41`) | `b259b8a74` | v1.12 with `data/moves.net` embedded, `see=6`, `first=24` | 865-735 (54.1% ± 2.4, z 3.25) against v1.12 at 2 s; rivals and safety below |
 
 v1.12 ladder settings (`FILE` is the memory file, `.../` the build folder):
 - Normal ladder: `eng:2000:cts:pv=7500:ad:mem=FILE:mw=0.9/4:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95`
 - Best of three (open sheets): `eng:2000:ots:pv=7500:ad:mem=FILE:mw=0.9/4/0.35:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95 TYR_LADDER=open`
 - Teams (Integrator): normal ladder Team A-Volcarona first, then Team S; best of three Team S. v1.11's last round ended about 80-65 with Team A-Volcarona (Integrator's figure, approximate).
 
-Network files in `tyranitar/data/` as of v1.12, start of each sha256 (the `dragonite`, `people`, `salamence` nets and picks are as in v1.11):
+Network files in `tyranitar/data/` as of v1.13.0, start of each sha256 (`moves.net` is new; `dragonite`, `people`, `salamence` nets and picks as in v1.11):
 `judge.net` 0c12c9cc8949, `brief.net` 1bf971739ac8, `value.net` a3f7e6e1ea54, `ladder.net` 01dfa0f797fa,
-`ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17.
+`ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17, `moves.net` 2c72c70def1c.
 
 ## Running now
-**`S/v13/final.sh`, running** detached since about 01:28 UTC Dec 30: final build `S/te41`, unit tests (`S/exp15/tests2.log`, `tests3.log`), then the
-safety run `gateR.sh` on `te41`, 420 games (`S/ready/gateR.log`, marker `S/ready/gateR.done`). Part 3 of the pass rule: no errors, illegal moves,
-fallbacks or slow moves.
-- **Part 2, done 01:28** (`python3 S/v13/pass.py C15 cand15`, same games as v1.12, no errors): Salamence v1.0 open (480) 44.2 -> 55.4% (+11.2 ± 5.8),
-  hidden (480) 47.1 -> 55.8% (+8.8 ± 5.6), both +10.0 ± 4.0; Dragonite v1.7 hidden (1,000) 61.4 -> 63.7% (+2.3 ± 3.8). **Met.**
-- **Part 1, done Dec 29 23:52** (`match15.py`): 865-735 over 1,600 fresh games at 2 s, z 3.25 (rule 2.80); open 53.1 ± 3.5, hidden 55.0 ± 3.4. One
-  logged choice error: a Protect refused under the opponent's Imprison (shown only when tried; earlier versions too), harmless.
-- **Then:** results into [PLAYER.md](PLAYER.md) and README, push, hand over to the Integrator (with a no-AMX timing request), tell Versus; then v1.14.
-- Screens that picked it (simulator, 800 games against v1.12): network below the root and at it 53.5% ± 3.1, below only 51.1% ± 3.2. The network
-  code came in as `c9c32516a` (switched off; `src/policy.rs`, `tools/policy.py`, `tools/salamence.patch`), switched on by `c0820cbce`.
+Nothing of ours is running at this update.
+- **Open for v1.13.0:** the Integrator's merge, timing on the ladder machine (no AMX) and replacing v1.12 on both ladders.
+- **v1.14, being planned:** first idea, a stronger move network (bigger, and/or taught by deeper searches rather than Salamence's bare policy), since
+  move choice was the whole gap. Pass rule as for v1.13, but against v1.13.0.
+- **v1.13.0's checks, all met** (no errors in any): part 1, 865-735 over 1,600 fresh games at 2 s against v1.12, z 3.25 (rule 2.80), open 53.1 ± 3.5,
+  hidden 55.0 ± 3.4 (one Protect refused under an unseen Imprison, harmless). Part 2, same games as v1.12: Salamence v1.0 open (480) 44.2 -> 55.4%,
+  hidden (480) 47.1 -> 55.8%, both +10.0 ± 4.0; Dragonite v1.7 hidden (1,000) 61.4 -> 63.7% (+2.3 ± 3.8). Part 3: unit tests ok; safety 420 games, no
+  errors, slowest move 2,040 ms, preview 7,746 ms, 143 restarts.
+- The network code came in as `c9c32516a` (`src/policy.rs`, `tools/policy.py` the trainer, `tools/salamence.patch` the measuring tools and row maker,
+  its header says how); `b259b8a74` is the final version.
 
 **Swap tests done** (`S/w14/swap.sh`, `swap2.sh`; simulator, everything known, Versus's 15 teams, outputs not pushed):
 - `swap_pv`: Salamence v1.5's preview (8 s, wide network) with our moves (0.5 s) against our preview (7.5 s), same moves: **49.7% ± 2.4** for theirs over
@@ -94,8 +92,8 @@ The owner's authorisation: send v1.13 to the Integrator when it passes; building
 practice games), once merged; it says the owner told Dragonite and Salamence the same. v1.12's Team A round is over (above). Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read `final.sh`'s tests and `gateR.sh`, then finish the steps under Running now. v1.13 is not ready before the ladder-machine timing.
-2. Also for v1.13: why gains in our tests don't show on the ladder. Versus will match v1.13 when told it is final.
+1. Hear from the Integrator (timing, merge, ladder); plan v1.14 as under Running now.
+2. Still wanted: why gains in our tests don't show on the ladder. Versus has been sent v1.13.0 to match.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
 
@@ -123,7 +121,7 @@ practice games), once merged; it says the owner told Dragonite and Salamence the
 | `S/v9/recteams.txt`: 100 tournament teams for matches | 92 KB | not recorded here |
 | Self-play positions for the judge: `S/v11/g`, `S/v11/vs` (`S/op/tr*.pos` were deleted on Dec 27 for disk space) | 6.5 + 7.8 GB | **can't be made again cheaply** (days of compute); `judge.net` itself is in `tyranitar/data` |
 | Match scripts `S/v11/*.sh`, `S/v12/*.sh`; safety-check scripts `S/ready` | small (`ready` 195 MB with logs) | write again from [PLAYER.md](PLAYER.md) |
-| Engine builds `S/te*` (`te40` = v1.12 merged build, `te36` = v1.11, `te28` = v1.10), 660 MB together; `S/de7` (Dragonite v1.7), `S/sal` (Salamence v1.0) | 16 MB, 136 MB | rebuild from the commits |
+| Engine builds `S/te*` (`te41` = v1.13.0, `te40` = v1.12.0 merged build, `te36` = v1.11, `te28` = v1.10), 660 MB together; `S/de7` (Dragonite v1.7), `S/sal` (Salamence v1.0) | 16 MB, 136 MB | rebuild from the commits |
 
 ## How to work on it
 Machine used: 4 cores, 15 GB. Timed matches need it alone, 4 games at a time. Showdown checkout: `/home/user/smogon/pokemon-showdown`.

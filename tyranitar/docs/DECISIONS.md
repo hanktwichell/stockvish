@@ -440,3 +440,12 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - The branch carries v1.13.0 (`moves.net` embedded, see=6, first=24; `c0820cbce`), `origin/main` merged in (`24b036164`); the docs say not released.
 - Still to do before hand-over: unit tests and the 420-game safety run on the final build `S/te41`; then PLAYER.md and README, hand over to the
   Integrator with a request for no-AMX timing, tell Versus; then v1.14.
+
+## 2026-12-30: v1.13.0 is final and handed over (session, by the rule fixed beforehand)
+- `b259b8a74`, sent to the Integrator (merge, timing on the ladder machine, replace v1.12 on both ladders) and to Versus about 01:45 UTC.
+- All parts of the pass rule met: unit tests ok; safety run 420 games, no errors, slowest move 2,040 ms, preview 7,746 ms, 143 restarts.
+- The frozen engine `S/te41` is the baseline from now on (`te40` = v1.12.0). Open: the Integrator's no-AMX timing, merge, ladder.
+
+## 2026-12-30: first idea for v1.14, a stronger move network (session; being planned)
+- Bigger and/or taught by deeper searches rather than Salamence's bare policy. Why: move choice was the whole gap. Pass rule as for v1.13, but against
+  v1.13.0.
