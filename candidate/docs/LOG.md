@@ -3219,3 +3219,10 @@ Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHI
 ### Strong habit players: built, 48,000 games start, 02:26 UTC
 
 Patch, scripts and checks: `candidate/habit/`. In a trial of 200 games of plain v1.3 on other seeds, habits 10, 11 and 14 were ones it keeps by itself 82 to 85 times in 100, so they will probably not count; the first eight all looked different enough, so it hangs on their strength. A trial of 50 to 100 games says nothing about that. The rule stays as written. Helper 1 couldn't free disk space (its session's safety check refused the deletion; Hank has been asked there). If there is no answer when its shards are sent, a helper with more room does the learning step instead; nothing gets deleted.
+
+
+### Student exploiter built; another helper can do the learning step, 02:35 UTC
+
+- **Student** (`candidate/student/`, rule at `117dfae31`): its model refits after every game in well under a second. First trial against an older Salamence, 4 runs of 60 games at 100 steps against 40, seed 62001, for faults only: none seen; the guess at the reply got better in all four runs. Tuning goes on, never against Metagross v0.2.
+- **`LEARNER=8`** in `wideround.sh`: tried in miniature (2 makers, 4 shards of 40 games, 4 steps), runs through. Used only if helper 1's disk isn't cleared by its owner's yes.
+- My message to the manager about the habit players carried the wrong time (02:40); it was 02:27.

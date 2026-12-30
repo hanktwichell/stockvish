@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-30 02:20 UTC
+Updated: 2026-12-30 02:35 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -16,6 +16,12 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 **4,100 clean games of `g3`: no fault** (Dec 30, 02:08), no turn mended or odd, slowest move 2,448 ms, preview 6,966 ms. Raw: `results/phase1/clean3/`.
 
 **Running since 02:10 UTC, Dec 30: wide round 1** ([`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)) on helpers 1 to 8, commit `22b98eaa6`: `candidate/lab/rounds/wideround.sh /root/swarm claude/garchomp-helper-N N 1 claude/garchomp-helper-5/w4.bin:6d5bda3a`. Helper 1 collects all shards and trains. **Nobody opens `wr.1.match.N.txt` before all eight are there;** then commit them raw and look once: `python3 candidate/lab/rounds/wideround.py 1 DIR`. 50.5 or more: round 2, the same script with `2` and `claude/garchomp-helper-1/wr1.bin:SHA8`. Below: closed.
+
+**On machine 0, meanwhile:**
+- **Strong habit players** ([`../habit/`](../habit/README.md)): built and checked; 48,000 simulator games since 02:26 UTC in `S/habitrun/full`, one look with `read.py` when its `status` says ALL DONE. Then 100 Showdown games of each chosen player, faults only.
+- **The student exploiter** ([`../student/`](../student/README.md)): rule written, built, being tuned against older Salamences on seeds 62000 to 62999. One test, 12,000 games against Metagross v0.2, seeds 63000 + run.
+- **If helper 1 has too little disk for the learning step** (its session may not delete; the owner has been asked there): start helper 8 and then helper 1 again with `LEARNER=8` in front of the same command, from the newest commit. Tried in miniature with two makers: runs through, and helper 1 passes the network on to the others.
+- **The final test's page is with the owner**, put to them by the manager. No game of it before their own words.
 
 **Next, in the manager's order (21:12 and 21:22):**
 1. The clean games: done.
