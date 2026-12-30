@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T16:01:12.507Z",
+ "updated": "2026-12-30T16:02:36.080Z",
  "versions": [
   {
    "version": "1.0",
@@ -1622,8 +1622,16 @@
       "team": "Team S + Basculegion + Regidrago; Dragonite members",
       "style": "its own",
       "start": "2026-12-30T07:55:23Z",
-      "end": null,
+      "end": "2026-12-30T16:01:46Z",
       "why": "Dragonite v1.13 went 183-67 with this team, our best finished round, and four Dragonite versions have played it"
+     },
+     {
+      "arm": "ace7",
+      "team": "Mega Floette Goodstuff (Kingambit)",
+      "style": "its own",
+      "start": "2026-12-30T16:01:46Z",
+      "end": null,
+      "why": "Tyranitar v1.12 went 169-82 with this six on its own spreads"
      }
     ]
    }
@@ -1659,6 +1667,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2736530036",
+   "date": "2026-12-30T16:00:42.000Z",
+   "result": "loss",
+   "turns": 11,
+   "version": "1.15",
+   "arm": "ace1",
+   "bot": "Stockvish Bot",
+   "team": "Team S + Basculegion + Regidrago; Dragonite members",
+   "teamId": null,
+   "rating": 2259,
+   "ratingAfter": 2224,
+   "oppRating": 1940,
+   "opp": "9d08865348",
+   "oppBot": null,
+   "ourBrought": [
+    "Regidrago",
+    "Kingambit",
+    "Ceruledge",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Rillaboom",
+    "Ninetales-Alola",
+    "Heatran",
+    "Raichu",
+    "Basculegion",
+    "Salamence"
+   ],
+   "oppBrought": [
+    "Ninetales-Alola",
+    "Heatran",
+    "Salamence",
+    "Basculegion"
+   ],
+   "archetype": "Mega Gardevoir / Mega Salamence / Basculegion / Heatran",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2736530036",
+   "file": "replays/battle-gen9championsvgc2026regmd-2736530036.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2736530036.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2736529527",
    "date": "2026-12-30T15:59:26.000Z",
