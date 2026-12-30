@@ -1,0 +1,222 @@
+|t:|1798602186
+|gametype|doubles
+|player|p1|Opponent|266|1811
+|player|p2|StockvishTyranitar|265|2111
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Venusaur, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798602256
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Venusaur|Venusaur, L50, M|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, M|182/182
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Venusaur|atk|1
+|turn|1
+|
+|t:|1798602271
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Venusaur|Sleep Powder|p2a: Ceruledge
+|-status|p2a: Ceruledge|slp|[from] move: Sleep Powder
+|move|p1a: Charizard|Weather Ball|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|cant|p2a: Ceruledge|slp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798602287
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p1a: Charizard|Weather Ball|p2b: Ninetales
+|-resisted|p2b: Ninetales|1
+|-damage|p2b: Ninetales|139/178
+|-curestatus|p2a: Ceruledge|slp|[msg]
+|move|p2a: Ceruledge|Bitter Blade|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|80/100
+|-damage|p2a: Ceruledge|160/182|[from] ability: Rough Skin|[of] p1b: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798602302
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Charizard
+|-damage|p1a: Charizard|76/100
+|move|p1a: Charizard|Heat Wave|p2a: Ceruledge|[spread] 
+|-activate|p2b: Ninetales|move: Protect
+|-start|p2a: Ceruledge|ability: Flash Fire
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798602317
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Charizard
+|-crit|p1a: Charizard
+|-damage|p1a: Charizard|42/100
+|move|p2b: Ninetales|Blizzard|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Charizard|9/100
+|-damage|p1b: Kingambit|81/100
+|move|p1a: Charizard|Heat Wave|p2a: Ceruledge|[spread] p2b
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798602319
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|182/182
+|turn|5
+|
+|t:|1798602334
+|switch|p1a: Venusaur|Venusaur, L50, M|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798602349
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, F|9/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|turn|6
+|
+|t:|1798602364
+|switch|p1b: Garchomp|Garchomp, L50, F|80/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Venusaur|Sleep Powder|p2a: Staraptor
+|-status|p2a: Staraptor|slp|[from] move: Sleep Powder
+|cant|p2a: Staraptor|slp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798602380
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Venusaur|Earth Power|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|cant|p2a: Staraptor|slp
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798602395
+|move|p2b: Kingambit|Sucker Punch|p1b: Garchomp
+|-damage|p1b: Garchomp|38/100
+|-damage|p2b: Kingambit|182/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p1a: Venusaur|Sleep Powder|p2b: Kingambit|[miss]
+|-miss|p1a: Venusaur|p2b: Kingambit
+|-curestatus|p2a: Staraptor|slp|[msg]
+|move|p2a: Staraptor|Brave Bird|p1a: Venusaur
+|-supereffective|p1a: Venusaur|1
+|-enditem|p1a: Venusaur|Focus Sash
+|-damage|p1a: Venusaur|1/100
+|-damage|p2a: Staraptor|131/182|[from] Recoil
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|48/207
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798602410
+|move|p2b: Kingambit|Sucker Punch|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2b: Kingambit|23/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|move|p1a: Venusaur|Sleep Powder|p2a: Staraptor
+|-status|p2a: Staraptor|slp|[from] move: Sleep Powder
+|cant|p2a: Staraptor|slp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798602411
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, F|9/100
+|turn|10
+|
+|t:|1798602426
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Venusaur|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-curestatus|p2a: Staraptor|slp|[msg]
+|move|p2a: Staraptor|Close Combat|p1a: Venusaur
+|-resisted|p1a: Venusaur|1
+|-damage|p1a: Venusaur|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Venusaur
+|
+|-weather|none
+|upkeep
+|turn|11
+|
+|t:|1798602441
+|move|p2a: Staraptor|Brave Bird|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|-damage|p2a: Staraptor|125/182|[from] Recoil
+|
+|win|StockvishTyranitar

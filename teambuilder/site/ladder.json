@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 33,
+  "up": 49,
   "at": "2026-12-30T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 4144,
+    "games": 4147,
     "weak": [
      {
       "mon": "Armarouge",
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 4144,
+    "games": 4147,
     "weak": [
      {
       "mon": "Armarouge",
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 4144,
+    "games": 4147,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1127,15 +1127,15 @@
       "pts": 11
      },
      {
-      "mon": "Whimsicott",
-      "w": 53,
-      "l": 26,
-      "pts": 10
-     },
-     {
       "mon": "Froslass",
       "w": 71,
       "l": 35,
+      "pts": 10
+     },
+     {
+      "mon": "Whimsicott",
+      "w": 53,
+      "l": 26,
       "pts": 10
      }
     ]
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 4144,
+    "games": 4147,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1988,15 +1988,15 @@
       "pts": -9
      },
      {
-      "mon": "Delphox",
-      "w": 48,
-      "l": 76,
-      "pts": -7
-     },
-     {
       "mon": "Charizard",
       "w": 109,
       "l": 107,
+      "pts": -7
+     },
+     {
+      "mon": "Delphox",
+      "w": 48,
+      "l": 76,
       "pts": -7
      },
      {
@@ -2312,7 +2312,7 @@
     }
    ],
    "foes": {
-    "games": 1689,
+    "games": 1691,
     "weak": [
      {
       "mon": "Gengar",
@@ -3039,7 +3039,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-30T03:35:41.000Z",
+ "trialsTo": "2026-12-30T03:48:47.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3058,14 +3058,8 @@
    },
    "sim": null,
    "foes": {
-    "games": 955,
+    "games": 958,
     "weak": [
-     {
-      "mon": "Primarina",
-      "w": 62,
-      "l": 39,
-      "pts": -7
-     },
      {
       "mon": "Delphox",
       "w": 162,
@@ -3073,8 +3067,14 @@
       "pts": -7
      },
      {
+      "mon": "Primarina",
+      "w": 64,
+      "l": 39,
+      "pts": -6
+     },
+     {
       "mon": "Sylveon",
-      "w": 177,
+      "w": 178,
       "l": 150,
       "pts": -6
      },
@@ -3234,7 +3234,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 840,
+    "games": 841,
     "weak": [
      {
       "mon": "Arcanine-Hisui",
@@ -3732,7 +3732,7 @@
    "w": 131,
    "l": 120,
    "now": {
-    "rating": 1963,
+    "rating": 1962,
     "se": 27,
     "w": 131,
     "l": 120
@@ -4255,7 +4255,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 4144,
+    "games": 4147,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4785,7 +4785,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 784,
+    "games": 785,
     "weak": [
      {
       "mon": "Floette-Eternal",
@@ -5140,15 +5140,15 @@
     "games": 226,
     "weak": [
      {
-      "mon": "Salamence",
-      "w": 12,
-      "l": 22,
-      "pts": -6
-     },
-     {
       "mon": "Raichu",
       "w": 16,
       "l": 26,
+      "pts": -6
+     },
+     {
+      "mon": "Salamence",
+      "w": 12,
+      "l": 22,
       "pts": -6
      }
     ],
