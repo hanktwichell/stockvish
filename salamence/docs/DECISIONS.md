@@ -324,3 +324,12 @@ entry that overturns one names it.
 - What: `r8` (Garchomp's battle network) passed their strength test against v1.6: 50.78% ± 0.68 over 16,000 games (their report); at the ladder machine's steps not shown (50.66 ± 0.69). It goes into no Salamence release until they say so (after the owner answers their final-test question) or January 7 at the latest. A v1.7 with it needs its own test at the ladder machine's speed.
 - Why: otherwise their final test would partly be against their own network; for the ladder machine it isn't shown to help.
 - Decided: session, on their request.
+
+## D69. `r8` may be used (Dec 30, 09:05). Lifts D68
+- What: Garchomp's builder gave the go: the owner approved their final test, which names v1.6 as the Salamence to play.
+- Decided: Garchomp's session (the condition D68 named is met).
+
+## D70. v1.7 candidate with `r8`: first test (Dec 30, about 09:11, set before any counted game)
+- What: v1.6 with `r8` and 8 bits in battle, preview as v1.6. Simulator, given leads, development teams, the ladder machine's steps: 1,822 against `c64`'s 1,623; 16,000 games in 8 lots (seeds 9801-9808), one look when all are in. Lower end above 50%: take in the repair of two rare illegal answers, then fresh locked teams and a Showdown match with v1.6 on the same games. Otherwise no v1.7 for the ladder from `r8`.
+- Why: at those steps the gain is not shown (their 50.66 ± 0.69), so it is tested at that speed (D68). It runs under the standing request "through v1.10"; D64 (stop at v1.6?) is still open.
+- Decided: session.
