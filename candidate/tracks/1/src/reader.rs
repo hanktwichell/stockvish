@@ -94,6 +94,7 @@ impl Reader {
     pub fn preview(&mut self, b: &Battle, side: usize, open: bool) -> TeamChoice {
         let ids = |s: usize| (0..b.sides[s].n as usize).map(|i| b.sides[s].mons[i].base_species).collect::<Vec<u16>>(); self.us = ids(side); self.them = ids(1 - side);
         let past = if self.arm == Arm::Full { self.still.own.hope = (1.5 * (1.0 - self.still.n / 90.0)).max(0.0); self.still.clone() } else { self.earlier(open) };
+        if std::env::var("SHOW").is_ok() { eprintln!("preview: earlier {:.1} (trust {:.2}), leads {:?}, brought {:?}, own results {}, turn 1s {}, sets {:?} | way {} weights {}", past.n, past.trust(), past.leads, past.brought, past.own.games.len(), self.mem.get(&self.them).map_or(0, |m| m.games.iter().filter(|g| g.open.is_some()).count()), self.mem.get(&self.them).map(|m| m.sets.values().map(|x| (x.0.len(), x.1)).collect::<Vec<_>>()), self.m.way, self.m.w[..F].iter().map(|x| format!("{x:.2}")).collect::<Vec<_>>().join(" ")) }
         let s = &mut self.pv.s; let mut p = s.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12; p.time = std::time::Duration::from_millis(200);
         HABIT.set((self.arm != Arm::Full).then_some((self.habit, 0.5)));
         let f = salamence::preview::preview(s.net, &mut s.st, &[(1.0, *b)], side, std::time::Duration::from_millis(s.pv), &p, 0, self.r.next_u64(), (past.n > 0.0).then_some(&past)); HABIT.set(None);

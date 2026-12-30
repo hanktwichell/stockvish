@@ -17,7 +17,7 @@
 | | Salamence's search with a64 (`5a3d13118`), v1.3's settings | nearly our own search: close to Salamence v1.6, and to Dragonite v1.14.1 and v1.15, which play Salamence's moves |
 | Deciding match only, not met before | Dragonite v1.8 (`47d7aeb9`), Tyranitar v1.8 (`dd989051`) | forerunners of the fixed Dragonites and Tyranitars |
 
-**The ceiling test.** Fixed steps, 1,200 a move on both sides, development teams, own previews, half the runs open, half closed sheets, runs of 100 games. The opponents remember nothing. Command: `ceiling.sh PROGRAM NETS OUT`; read once by `read.py OUT` when everything is there and committed.
+**The ceiling test.** Fixed steps, **1,800** a move on both sides (written as 1,200 at first; raised after the trial for speed, before the first counted game and with no score read: see the log), development teams, own previews, half the runs open, half closed sheets, runs of 100 games. The opponents remember nothing. Command: `ceiling.sh PROGRAM NETS OUT`; read once by `read.py OUT` when everything is there and committed.
 
 | Part | Arms | Runs an arm and engine | Games | Seeds |
 |---|---|---|---|---|
@@ -36,8 +36,8 @@
 
 **The real test, if a part passes:** real Showdown, 2 s, the port, against `g3` with its own memory, first list; 4,000 games a side, new seeds. **Dropped** if the middle of the gain is under +1. **Dropped** if the lower end is below -1 against people's copy, against a player drawing from `a64`'s policy, or against one who plays like an engine for three games and then like people's copy; those three in the simulator with enough games for ± 0.7 (about 20,000 a side). Fooling: the exact-copy exploiter and the student may gain at most 2 points more against it than against `g3` (middle). The deciding match, by the builder, as the brief says.
 
-**What the ceiling can't show:** 1,200 steps are a fifth of a 2 s move, and leaning paid more with longer searches (-0.3 at 100 steps, +1.6 at 400, +4.3 at one second). So a result just under the bar is a weaker "no" than it looks; it closes the part all the same. It says nothing about people.
+**What the ceiling can't show:** 1,800 steps are under a third of a 2 s move, and leaning paid more with longer searches (-0.3 at 100 steps, +1.6 at 400, +4.3 at one second). So a result just under the bar is a weaker "no" than it looks; it closes the part all the same. It says nothing about people.
 
 **I expect:** told +2.5 (0 to 5) with changing teams; with one six +3 (-1 to 7). **Odds:** bar 1's part goes on 55%, bar 3's 45%. Kept in the end, either part: **8%**; the likeliest end is people's copy and the drawer, or two engines never met.
 
-**Cost:** about 26,000 games, 20 to 24 hours on this machine alone (AMX and VNNI both there). A trial of a few games with seed 910900 comes first, for faults and speed only. If the trial shows it can't be over by Dec 31, 14:00 UTC, the steps are lowered, before the first counted game, and it is written in the log.
+**Cost:** about 26,000 games, about 23 hours on this machine alone (AMX and VNNI both there). A trial of a few games with seed 910900 comes first, for faults and speed only. If the trial shows it can't be over by Dec 31, 14:00 UTC, the steps are lowered, before the first counted game, and it is written in the log.
