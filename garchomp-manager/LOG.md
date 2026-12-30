@@ -1055,3 +1055,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Asked of the owner:** v1.13 (the harder one, and what "newest" means), 8,000 games instead of 2,000 in its two matches, and bar 2's exploiters in the simulator (the details said so, his question didn't).
 - **Odds of bar 1, recomputed by me:** v1.13 with 2,000 games 22 down to 7 in 100 (3 if both assumptions are wrong); with 8,000 games 29 down to 11 (5).
 - **Ruled by me, closer to the brief than what was approved:** habits and strangers on real Showdown; strangers keep the margin of -2 points with 12,000 games a side, not -4 with 3,000.
+
+## 2026-12-30 09:18: Everything in which the final test's details differ from the brief
+- **Builder's list of 13, read.** Asked of the owner now, in one question: Tyranitar v1.13 with 8,000 games a match; bar 2 in the simulator; "1 to 3 seconds" read as "at most 3"; a refusal for something no player could see is listed, not counted.
+- **Ruled by me, the harder reading each time:** without a qualified student bar 2 can't pass; a cell whose wider interval reaches below 50 is never reported as a plain pass.
+- **To be said with every result:** bar 5 and best of three aren't played in this run.
+- **Cost corrected:** 700 to 790 machine-hours, 3.2 to 3.7 days on nine machines, 1.8 to 2.1 on sixteen, and half a day for breakdowns. The "two to three days" told to the owner was too low for nine.
+- **Swarm:** eight helpers write independent proposals, due 10:20.
