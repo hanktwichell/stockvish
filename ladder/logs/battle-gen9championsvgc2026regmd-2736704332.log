@@ -1,0 +1,183 @@
+|t:|1798671926
+|gametype|doubles
+|player|p1|Stockvish Bot|169|1998
+|player|p2|Opponent|101|1926
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798671934
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p1b: Raichu|Raichu, L50, F|165/165
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798671937
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Dondozo|atk|1
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Kingambit
+|-damage|p2a: Kingambit|23/100
+|-status|p2a: Kingambit|par
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|-damage|p2a: Kingambit|13/100 par|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798671939
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|149/149
+|turn|2
+|
+|t:|1798671942
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|move|p1b: Ninetales|Freeze-Dry|p2b: Froslass
+|-resisted|p2b: Froslass|1
+|-damage|p2b: Froslass|72/100
+|-start|p1b: Ninetales|Disable|Freeze-Dry|[from] ability: Cursed Body|[of] p2b: Froslass
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|137/207
+|-damage|p2a: Kingambit|3/100 par|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798671944
+|switch|p1b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Froslass|atk|1
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798671945
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|turn|4
+|
+|t:|1798671947
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|move|p2b: Dondozo|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2b: Dondozo|72/100|[from] Recoil
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Dondozo
+|-damage|p2b: Dondozo|58/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|64/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798671947
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|149/149
+|turn|5
+|
+|t:|1798671949
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Dondozo|Earthquake|p1b: Ninetales|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Ninetales|82/149
+|move|p1b: Ninetales|Freeze-Dry|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|39/100
+|
+|-weather|none
+|-heal|p2b: Dondozo|45/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798671952
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-heal|p2b: Dondozo|51/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798671954
+|move|p1a: Kingambit|Sucker Punch|p2b: Dondozo
+|-damage|p2b: Dondozo|40/100
+|move|p2b: Dondozo|Earthquake|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|17/207
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|-heal|p2b: Dondozo|47/100|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|8
+|
+|t:|1798671956
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Dondozo|Earthquake|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-heal|p2b: Dondozo|53/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798671958
+|move|p1a: Kingambit|Sucker Punch|p2b: Dondozo
+|-damage|p2b: Dondozo|34/100
+|move|p2b: Dondozo|Order Up|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent
