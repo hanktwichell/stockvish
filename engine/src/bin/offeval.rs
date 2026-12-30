@@ -39,9 +39,8 @@ use vgc::dex::dex;
 use vgc::logmatch::match_act;
 use vgc::position::{determinizations, from_json};
 use vgc::rng::{Rng, Xoshiro};
-use vgc::search::player::from_spec;
-use vgc::search::{advance, search, search_multi, value_pair, value_pair_deep, SearchParams, STALL_BONUS, TREE_PRIOR};
-use vgc::sim::Ctx;
+use vgc::search::referee::Replies;
+use vgc::search::{search, search_multi, value_pair, value_pair_deep, SearchParams, STALL_BONUS, TREE_PRIOR};
 
 use vgc::search::human::STALL_SHRINK;
 use vgc::sim::choice::{Choice, SlotChoice};
@@ -230,70 +229,7 @@ fn judge_pair(judge: &str, b: &Battle, side: usize, ours: Choice, theirs: Choice
         return 0.5;
     }
     let spec = judge.strip_prefix("play:").expect("--judge eval, deep or play:SPEC");
-    let mut rng = Xoshiro::new(seed);
-    let ch = if side == 0 { [ours, theirs] } else { [theirs, ours] };
-    let mut won = 0.0;
-    for g in 0..k {
-        let mut t = *b;
-        let mut cx = Ctx::new(&mut rng);
-        advance(&mut t, &mut cx, ch);
-        let mut pa = from_spec(spec, seed ^ (g as u64 + 1) << 8);
-        let mut pb = from_spec(spec, seed ^ (g as u64 + 1) << 8 ^ 0xABCDEF);
-        let mut steps = 0;
-        while !t.ended && steps < 200 {
-            steps += 1;
-            let c0 = pa.choose(&t, 0);
-            let c1 = pb.choose(&t, 1);
-            pa.observe(&t, 0, c1);
-            pb.observe(&t, 1, c0);
-            t.choose(&mut cx, [c0, c1]);
-        }
-        won += if t.ended {
-            match t.winner {
-                Some(w) if w as usize == side => 1.0,
-                Some(_) => 0.0,
-                None => 0.5,
-            }
-        } else {
-            let v = vgc::search::eval::evaluate(&t);
-            if side == 0 { v } else { 1.0 - v }
-        };
-    }
-    won / k as f32
-}
-
-/// What each guess's opponent may choose, by the human model.
-struct Replies(Vec<(Battle, Vec<Choice>, Vec<f32>)>);
-impl Replies {
-    fn new(boards: &[Battle], opp: usize) -> Replies {
-        let hm = vgc::search::human::model().expect("a human model");
-        Replies(boards.iter().map(|b| {
-            let c = vgc::search::reduced_candidates(b, opp);
-            let q = hm.joint_probs(b, opp, &c);
-            (*b, c, q)
-        }).collect())
-    }
-    /// Game `g`: the same board, reply and dice for every choice of ours.
-    fn game(&self, g: u32, side: usize, ours: Choice, judge: &str, seed: u64) -> f32 {
-        let s = seed ^ (g as u64 + 1) << 20;
-        let (b, c, q) = &self.0[g as usize % self.0.len()];
-        let mut x = Xoshiro::new(s ^ 0x4EF).random(1 << 20) as f32 / (1 << 20) as f32 * q.iter().sum::<f32>();
-        let k = q.iter().position(|q| { x -= q; x < 0.0 }).unwrap_or(0);
-        judge_pair(judge, b, side, ours, c[k], 1, s)
-    }
-}
-
-/// The referee's view of two choices: how much better the first does than the second, after 32, 64, 128... games.
-fn referee(rep: &Replies, side: usize, pair: [Choice; 2], games: u32, judge: &str, seed: u64) -> Vec<f32> {
-    let (mut sum, mut out) = (0.0, vec![]);
-    for g in 0..games {
-        let v = pair.map(|c| rep.game(g, side, c, judge, seed));
-        sum += v[0] - v[1];
-        if (g + 1).is_power_of_two() && g >= 31 {
-            out.push(sum / (g + 1) as f32);
-        }
-    }
-    out
+    vgc::search::referee::play_out(spec, b, side, ours, theirs, k, seed)
 }
 
 /// A race over `all`: rounds of `round` games a choice, the worse half dropped each time, `games` games in all.
@@ -303,7 +239,7 @@ fn race(rep: &Replies, side: usize, all: Vec<Choice>, games: u32, round: u32, ju
     while left.len() > 1 && used < games {
         let n = if left.len() == 2 { ((games - used) / 2).max(1) } else { round };
         for (c, sum) in &mut left {
-            *sum += (played..played + n).map(|g| rep.game(g, side, *c, judge, seed)).sum::<f32>();
+            *sum += (played..played + n).map(|g| rep.value(g, side, *c, judge, seed)).sum::<f32>();
         }
         used += n * left.len() as u32;
         played += n;
@@ -595,7 +531,7 @@ fn main() {
                                             return (pair[0], vec![]);
                                         }
                                         let boards: Vec<Battle> = determinizations(&closed[st.cl.as_deref().unwrap_or("now")], st.nd, seed).unwrap().into_iter().map(|q| q.battle).collect();
-                                        let rep = Replies::new(&boards, 1 - *s);
+                                        let rep = Replies::new(&boards, 1 - *s).expect("a human model");
                                         if st.rr > 0 {
                                             let mut all = vgc::search::reduced_candidates(b, *s);
                                             for c in pair {
@@ -605,7 +541,7 @@ fn main() {
                                             }
                                             return (race(&rep, *s, all, games, st.rr, &ref_judge, seed), vec![]);
                                         }
-                                        let d = referee(&rep, *s, pair, games, &ref_judge, seed);
+                                        let d = vgc::search::referee::compare(&rep, *s, pair, games, &ref_judge, seed);
                                         (pair[(*d.last().unwrap() < 0.0) as usize], d)
                                     });
                                     vgc::search::human::HABITS.with(|c| *c.borrow_mut() = None);

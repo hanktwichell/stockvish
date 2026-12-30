@@ -385,6 +385,8 @@ fn allowed_choices(b: &crate::state::Battle, side: usize, choices: &[crate::sim:
 /// choices the request allows, and the search's settings.
 pub type Mover = fn(&[crate::state::Battle], usize, &[crate::sim::choice::Choice], &SearchParams) -> crate::search::SearchResult;
 pub static MOVER: std::sync::OnceLock<Mover> = std::sync::OnceLock::new();
+/// How many guesses at what is hidden the referee plays on.
+const REFEREE_GUESSES: usize = 16;
 /// How many guesses such a mover gets.
 const MOVER_GUESSES: usize = 6;
 
@@ -523,10 +525,27 @@ fn go(
             }
         }
     }
-    let pick = match crate::search::style::Style::from_env() {
+    let mut pick = match crate::search::style::Style::from_env() {
         Some(st) => crate::search::style::pick(st, b, p.side, &r, rng),
         None => pick_choice(&r, rng),
     };
+    // another engine's move in the state (`second`): the referee plays both on, and ours has to be better by its margin
+    if let (Some((margin, games)), Some(second)) = (crate::search::referee::from_env(), json.get("second").and_then(|x| x.as_str())) {
+        let other = legal.iter().find(|c| b.choice_string(p.side, c) == second);
+        if let Some(&other) = other.filter(|c| c.slots != pick.slots && b.request == RequestKind::Move) {
+            let guesses: Vec<crate::state::Battle> = match determinizations(json, crate::position::guesses_wanted(b, REFEREE_GUESSES), rng.next_u64()) {
+                Ok(ps) => ps.into_iter().map(|q| q.battle).filter(|q| q.request == b.request).collect(),
+                Err(_) => vec![*b],
+            };
+            if let Some(rep) = crate::search::referee::Replies::new(&guesses, 1 - p.side) {
+                let d = *crate::search::referee::compare(&rep, p.side, [pick, other], games, "play:human", rng.next_u64()).last().unwrap();
+                writeln!(out, "info referee {:+.3} {} against {}", d, b.choice_string(p.side, &pick), second).ok();
+                if d <= margin {
+                    pick = other;
+                }
+            }
+        }
+    }
     writeln!(
         out,
         "info sims {} rows {} cols {} dets {} value {:.3} time {} human {:.3}",

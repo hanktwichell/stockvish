@@ -14,6 +14,7 @@ pub mod mlp;
 pub mod nash;
 pub mod player;
 pub mod preview;
+pub mod referee;
 pub mod reply;
 pub mod salnet;
 pub mod style;
