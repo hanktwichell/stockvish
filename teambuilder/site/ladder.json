@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 88,
+  "up": 86,
   "at": "2026-12-30T18"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,7 +128,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 2779,
+    "games": 2782,
     "weak": [
      {
       "mon": "Volcarona",
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 4468,
+    "games": 4475,
     "weak": [
      {
       "mon": "Armarouge",
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 4468,
+    "games": 4475,
     "weak": [
      {
       "mon": "Armarouge",
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 4468,
+    "games": 4475,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1127,15 +1127,15 @@
       "pts": 11
      },
      {
-      "mon": "Heatran",
-      "w": 113,
-      "l": 59,
+      "mon": "Froslass",
+      "w": 71,
+      "l": 35,
       "pts": 10
      },
      {
-      "mon": "Rillaboom",
-      "w": 188,
-      "l": 86,
+      "mon": "Heatran",
+      "w": 113,
+      "l": 59,
       "pts": 10
      }
     ]
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 4468,
+    "games": 4475,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1470,15 +1470,15 @@
       "pts": -8
      },
      {
-      "mon": "Excadrill",
-      "w": 37,
-      "l": 38,
+      "mon": "Torkoal",
+      "w": 12,
+      "l": 20,
       "pts": -8
      },
      {
-      "mon": "Basculegion-F",
-      "w": 12,
-      "l": 21,
+      "mon": "Excadrill",
+      "w": 37,
+      "l": 38,
       "pts": -8
      }
     ],
@@ -2158,15 +2158,15 @@
     "games": 243,
     "weak": [
      {
-      "mon": "Froslass",
-      "w": 12,
-      "l": 24,
-      "pts": -6
-     },
-     {
       "mon": "Whimsicott",
       "w": 15,
       "l": 32,
+      "pts": -6
+     },
+     {
+      "mon": "Froslass",
+      "w": 12,
+      "l": 24,
       "pts": -6
      }
     ],
@@ -3039,7 +3039,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-30T21:40:11.000Z",
+ "trialsTo": "2026-12-30T21:50:39.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3070,7 +3070,7 @@
       "mon": "Torkoal",
       "w": 75,
       "l": 53,
-      "pts": -8
+      "pts": -9
      },
      {
       "mon": "Delphox",
@@ -3260,7 +3260,7 @@
       "mon": "Torkoal",
       "w": 62,
       "l": 9,
-      "pts": 18
+      "pts": 17
      },
      {
       "mon": "Golisopod",
@@ -3404,19 +3404,19 @@
    },
    "sim": null,
    "foes": {
-    "games": 419,
+    "games": 426,
     "weak": [
      {
       "mon": "Incineroar",
       "w": 20,
       "l": 16,
-      "pts": -7
+      "pts": -6
      },
      {
       "mon": "Froslass",
       "w": 73,
-      "l": 57,
-      "pts": -6
+      "l": 58,
+      "pts": -5
      }
     ],
     "good": [
@@ -3433,15 +3433,15 @@
       "pts": 6
      },
      {
-      "mon": "Torkoal",
-      "w": 28,
-      "l": 7,
-      "pts": 5
-     },
-     {
       "mon": "Golisopod",
       "w": 50,
       "l": 20,
+      "pts": 6
+     },
+     {
+      "mon": "Pelipper",
+      "w": 16,
+      "l": 4,
       "pts": 5
      }
     ]
@@ -3583,10 +3583,10 @@
       "pts": -14
      },
      {
-      "mon": "Froslass",
-      "w": 170,
-      "l": 191,
-      "pts": -7
+      "mon": "Gardevoir",
+      "w": 35,
+      "l": 40,
+      "pts": -8
      },
      {
       "mon": "Torkoal",
@@ -3738,7 +3738,7 @@
    "w": 131,
    "l": 120,
    "now": {
-    "rating": 1959,
+    "rating": 1960,
     "se": 27,
     "w": 131,
     "l": 120
@@ -3930,10 +3930,10 @@
       "pts": -14
      },
      {
-      "mon": "Froslass",
-      "w": 170,
-      "l": 191,
-      "pts": -7
+      "mon": "Gardevoir",
+      "w": 35,
+      "l": 40,
+      "pts": -8
      },
      {
       "mon": "Torkoal",
@@ -4261,7 +4261,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2779,
+    "games": 2782,
     "weak": [
      {
       "mon": "Volcarona",
@@ -4438,7 +4438,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 4468,
+    "games": 4475,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4614,7 +4614,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2779,
+    "games": 2782,
     "weak": [
      {
       "mon": "Volcarona",
@@ -4784,14 +4784,14 @@
    "w": 420,
    "l": 316,
    "now": {
-    "rating": 1732,
+    "rating": 1733,
     "se": 16,
     "w": 420,
     "l": 316
    },
    "sim": null,
    "foes": {
-    "games": 854,
+    "games": 857,
     "weak": [
      {
       "mon": "Floette-Eternal",
@@ -4802,8 +4802,8 @@
      {
       "mon": "Farigiraf",
       "w": 65,
-      "l": 91,
-      "pts": -12
+      "l": 93,
+      "pts": -13
      },
      {
       "mon": "Garchomp",
@@ -4814,7 +4814,7 @@
      {
       "mon": "Torkoal",
       "w": 29,
-      "l": 37,
+      "l": 38,
       "pts": -11
      }
     ],
@@ -4838,9 +4838,9 @@
       "pts": 8
      },
      {
-      "mon": "Staraptor",
-      "w": 155,
-      "l": 70,
+      "mon": "Incineroar",
+      "w": 52,
+      "l": 20,
       "pts": 8
      }
     ]
@@ -5474,15 +5474,15 @@
       "pts": -8
      },
      {
-      "mon": "Excadrill",
-      "w": 9,
-      "l": 18,
-      "pts": -6
-     },
-     {
       "mon": "Staraptor",
       "w": 21,
       "l": 39,
+      "pts": -6
+     },
+     {
+      "mon": "Excadrill",
+      "w": 9,
+      "l": 18,
       "pts": -6
      }
     ],
@@ -5503,7 +5503,7 @@
       "mon": "Whimsicott",
       "w": 19,
       "l": 17,
-      "pts": 5
+      "pts": 6
      }
     ]
    },
