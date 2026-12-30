@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-30 22:10 UTC
+Updated: 2026-12-30 22:12 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -24,23 +24,23 @@ Ladder settings, v1.13 as v1.12 (`FILE` is the memory file, `.../` the build fol
 - Best of three (open sheets): `eng:2000:ots:pv=7500:ad:mem=FILE:mw=0.9/4/0.35:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95 TYR_LADDER=open`
 - Teams (Integrator), v1.13 normal ladder, 250 games each: Team S, then Mega Floette + Mega Garchomp-Z, Team A, Team A-Volcarona; best of three Team S.
 
-Network files in `tyranitar/data/` as of v1.13.0, start of each sha256 (`moves.net` is new; `dragonite`, `people`, `salamence` nets and picks as in v1.11):
-`judge.net` 0c12c9cc8949, `brief.net` 1bf971739ac8, `value.net` a3f7e6e1ea54, `ladder.net` 01dfa0f797fa,
-`ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17, `moves.net` 2c72c70def1c.
+Network files, start of each sha256. **The branch's `tyranitar/data/` now holds `cand17`'s four refitted predictors** (`376dcc5e9`, not released);
+v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739ac8, `value.net` a3f7e6e1ea54, `ladder.net` 01dfa0f797fa,
+`ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17, `moves.net` 2c72c70def1c. `cand17`: `ladder.net` 68a03ee7a761,
+`ladder.picks` 6e12217a8683, `open.net` 63b2a643b9a5, `open.picks` d9a990dfc576, the rest as v1.13.0.
 
 ## Running now
-**v1.14 candidate `cand17`** = v1.13's code with **four refitted predictors**. **`S/w17/ship2.sh` running** since 22:09 UTC Dec 30: refits `ladder.net`
-alone (in `ship.sh`, done 22:08, it was killed for lack of memory: two fits at once need over 15 GB, so run `knows.py` alone); it writes `ship.done`.
-`open.net`, `open.picks`, `ladder.picks` are fitted on everything.
+**v1.14 candidate `cand17`** = v1.13's code with **four refitted predictors**, fitted on everything, committed (`376dcc5e9`) and built (`S/cand17`).
+**`S/w17/queue.sh` running**: the 800 ladder-setup games since 22:12 UTC Dec 30. (`ladder.net` was refitted alone: two fits at once need over 15 GB,
+so run `knows.py` alone.)
 - **Best-of-three pair checked** on its newest 1,867 games (15,699 decisions; learned from the 3,467 new ones before them and older): moves `open.net`
   2.131 (first guess 35.3%) -> **1.988 ± 0.022** (39.0%); picks `open.picks` 3.756 (19.3%) -> **2.496** (38.6%).
 - **Owner (about 21:40 Dec 30),** asked about gains at previews, not turns: "yeah keep cooking", read by the session as: **if `cand17` passes all other
   tests, the preview gain counts as passing**; then v1.14 goes to the Integrator and replaces v1.13 on both ladders.
-- **`S/w17/queue.sh`** (restarted), waiting for `ship.done`, then by itself (4 to 5 h): copies the four networks into `tyranitar/data`, builds `S/cand17`,
-  then **timed matches, nothing heavy beside them** (from about 22:17): 800 ladder-setup games against v1.13 (`own.sh`: 400 open, seeds 96001-96008;
-  400 hidden, 96501-96508; `python3 S/w17/own.py`; `own.done`; **rule: not behind, no margin**); then 960 Salamence v1.0 and 1,000 Dragonite v1.7
-  games on v1.13's games (`crit.done`; `python3 S/w17/pass.py C17 cand17`; **rule: no worse within the error**).
-  After that: v1.14.0 build, unit tests, safety run, docs, Integrator and Versus.
+- **`queue.sh`'s tests, timed matches, nothing heavy beside them** (4 to 5 h in all): 800 ladder-setup games against v1.13 (`own.sh`: 400 open, seeds
+  96001-96008; 400 hidden, 96501-96508; `python3 S/w17/own.py`; `own.done`; **rule: not behind, no margin**); then 960 Salamence v1.0 and 1,000
+  Dragonite v1.7 games on v1.13's games (`crit.done`; `python3 S/w17/pass.py C17 cand17`; **rule: no worse within the error**). After that: v1.14.0
+  build, unit tests, safety run, docs, Integrator and Versus.
 - **Real-game check, done 21:05** (`real.sh`: `br.txt`, `rep.txt`; Dec 30 games, networks that never saw them): previews, 1,523 games, refitted
   against current picks, both at 86% with memory: **+1.09 points a game** (95% +0.70 to +1.48). Turns, 9,208 of 1,519 games, `m4` over `ladder.net`:
   own judge +0.13 (-0.05 to +0.31), the first engine's +0.09 (-0.08 to +0.27), played out +0.08 (-0.17 to +0.33) points a turn: all ahead, **none

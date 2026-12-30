@@ -619,3 +619,6 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - On the newest 1,867 best-of-three games: moves open.net 2.131 -> 1.988 ± 0.022 (first guess 35.3 -> 39.0%); picks open.picks 3.756 -> 2.496 (19.3 ->
   38.6%). open.net, open.picks and ladder.picks are then fitted on everything.
 - ladder.net's fit was killed for lack of memory (two fits at once need over 15 GB), so it is refitted alone (`ship2.sh`): run `knows.py` alone.
+
+## 2026-12-30: cand17's networks are on the branch before it has passed (session)
+- `376dcc5e9` ("v1.14 candidate, not released") puts the four refitted predictors in `tyranitar/data/`; v1.13.0 is `b259b8a74`. Reason not given.
