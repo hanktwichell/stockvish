@@ -18,7 +18,7 @@ fn main() {
             let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| answer(&mut g, &pl, &f, &base, seed))); g.lines.clear();
             // whatever went wrong, the game goes on
             let c = match r { Ok(Some(c)) => c, Ok(None) => { eprintln!("no answer"); "default".into() } Err(_) => "default".into() }; writeln!(out, "{c}").unwrap(); out.flush().unwrap();
-        } else if l == ">why" { if let Some(w) = &g.last { eprintln!("value {:.3}, {} lines, {} nodes, depth {:.1}: {}", w.value, w.iters, w.nodes, w.depth, w.mix.iter().take(6).map(|m| format!("{} {:.0}% ({:.3})", format_choice(&Choice::single(m.0), 1), 100.0 * m.1, m.2)).collect::<Vec<_>>().join(", ")) } }
+        } else if l == ">why" { if let Some(w) = &g.last { eprintln!("value {:.3}, {} lines, {} games on, {} nodes, depth {:.1}: {}", w.value, w.iters, w.rolls, w.nodes, w.depth, w.mix.iter().take(6).map(|m| format!("{} {:.0}% ({:.3})", format_choice(&Choice::single(m.0), 1), 100.0 * m.1, m.2)).collect::<Vec<_>>().join(", ")) } }
         else if !l.starts_with('>') { g.lines.push(l) }
     }
 }

@@ -312,3 +312,20 @@ luck for each move. `deeds1.sh`: h5 and h6 at 6,400 lines (as on the ladder), h5
 2. If none does, playouts by this policy cannot teach choices; the next lever is the search itself or games with a search at each choice, not `quick`.
 3. h6 less h5 is for understanding only. h6 is not played again whatever it says.
 Weakness: the playouts have the policy, not the search, play the rest of the game, for both.
+
+### `deeds`: played-out moves know something the search does not (Dec 30, 14:25 UTC)
+
+5,194 choices of 650 games. Win chance a choice, in points, less h5's own choice at 6,400 lines: h6 +0.04 ±0.10; h5 at 800 lines +0.07 ±0.10; the policy's first
+choice -0.56 ±0.15. So neither the better judge nor eight times the lines changes what choices are worth: that road is at its end.
+The best by played-out games alone 0.00 ±0.16; taken only where better by 0.10: **+0.33 ±0.11**; own figure + a quarter of the played-out share **+0.31 ±0.12**, + half +0.31 ±0.13. The rule is met (0.3 or more, whole range above 0.1).
+Judged by the policy's own games, so what it brings against a searching player must be seen in a match.
+
+1.5 on the ladder at 260 games (13:36 UTC): 163-97, performance 2314 ±49, mean opponent 2208, peak 2458; level with 1.4 (2330 ±34) and 1.3 (2332 ±28).
+
+**`roll`** (`src/roll.rs`, new): since 800 lines choose as well as 6,400, the search gets a quarter of the time and the rest goes to playing its best choices on to the end
+by the policy, with worlds, foe's move and luck shared between them; a choice that falls too far behind is dropped. Figure: the search's + weight x n / (n + 48) x share won. No training.
+Speed here at four at once (as on the ladder machine): 6,400 lines or some 700 games on in 2 s.
+
+**Match, its rule before any of its games** (`mr1.sh`): 1.5's exact spec with `roll=1:short=0.3` against 1.5's exact spec, both 0.6 s a choice, three runs of 6,600 s on four free cores
+(seeds 11001-11004, 11101-11104, 11201-11204), the second and third only if the first is not below 50%, read together: the whole 95% interval above 50%. Then a clean local server run at 2 s and `cargo test`: 1.6.
+At 2 s it has more than three times the games on, the plain search only more lines, which bring nothing; so 0.6 s is the harder test for it. No added games.

@@ -62,5 +62,5 @@ pub fn run(worlds: &[(f32, Battle)], veiled: &[Vec<(u16, Battle)>], me: SideId, 
         } } }
     }
     let arms = &hands[&id(0, me, 0)]; let n: f32 = arms.iter().map(|x| x.n).sum::<f32>().max(1.0); let mut m: Vec<(SlotAction, f32, f32)> = arms.iter().map(|x| (x.a, x.n / n, x.w / x.n.max(1.0))).collect(); m.sort_by(|a, b| b.1.total_cmp(&a.1));
-    Found { value: arms.iter().map(|x| x.w).sum::<f32>() / n, mix: m, iters: done, nodes: nodes.len(), depth: deep as f32 / done.max(1) as f32 }
+    Found { value: arms.iter().map(|x| x.w).sum::<f32>() / n, mix: m, iters: done, nodes: nodes.len(), depth: deep as f32 / done.max(1) as f32, rolls: 0 }
 }
