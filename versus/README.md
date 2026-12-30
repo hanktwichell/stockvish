@@ -59,6 +59,7 @@ Metagross's preview has no such limit and takes its full 8 s, and these machines
 Metagross v0.3 is v0.2 with a memory of returning opponents, for closed sheets only. With open sheets, where the ladder still has v0.2, v0.3 plays without any memory, and its project hasn't tested it there.
 
 - **Salamence v1.6 beat Metagross v0.3 1,132-893 (55.9% ± 2.0) with open sheets**, and 392-283 in sets. See `results/metagross11/RESULTS.md`.
+- **Dragonite v1.14.1 beat Metagross v0.3 1,135-890 (56.0% ± 2.3) with open sheets**, and 389-286 in sets. See `results/metagross9/RESULTS.md`.
 
 ## Dragonite v1.15 against Salamence v1.6 and Tyranitar v1.12, without AMX
 
