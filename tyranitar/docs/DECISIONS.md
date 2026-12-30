@@ -614,3 +614,8 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 ## 2026-12-30: order and rules of cand17's remaining tests (session)
 - 800 ladder-setup games against v1.13 (400 open, 400 hidden): not behind, no margin. Then 960 Salamence v1.0 and 1,000 Dragonite v1.7 games on v1.13's
   games: no worse within the error. Then the v1.14.0 build, unit tests, safety run, docs, Integrator and Versus.
+
+## 2026-12-30: best-of-three refit checked; ladder.net refitted alone (session)
+- On the newest 1,867 best-of-three games: moves open.net 2.131 -> 1.988 ± 0.022 (first guess 35.3 -> 39.0%); picks open.picks 3.756 -> 2.496 (19.3 ->
+  38.6%). open.net, open.picks and ladder.picks are then fitted on everything.
+- ladder.net's fit was killed for lack of memory (two fits at once need over 15 GB), so it is refitted alone (`ship2.sh`): run `knows.py` alone.
