@@ -527,9 +527,14 @@ Salamence and Dragonite, no mistakes.
 | **v1.12, 2 s a move** | 1,600 | | **865-735, 54.1% ± 2.4** | |
 | the same, open sheets | 800 | | 53.1% ± 3.5 | |
 | the same, hidden | 800 | | 55.0% ± 3.4 | |
-| Salamence v1.0 and Dragonite v1.7 | 1,960 | | being measured | |
+| Salamence v1.0, open sheets, 0.7 s | 480 | 44.2% | 55.4% | +11.2 ± 5.8 |
+| the same, hidden | 480 | 47.1% | 55.8% | +8.8 ± 5.6 |
+| Salamence, both | 960 | 45.6% | 55.6% | **+10.0 ± 4.0** |
+| Dragonite v1.7, hidden, 0.5 s | 1,000 | 61.4% | 63.7% | +2.3 ± 3.8 |
 
-**Not released yet**: the checks against Salamence and Dragonite, the safety run and the timing on the ladder machine are still to come.
+Each line from Salamence on is the same games for both versions. The network was taught by Salamence's, so part of the gain against Salamence may come from knowing how it thinks.
+
+Not measured: whether it does better on the ladder, where the ladder's settings stay as v1.12's. Safety, 420 games with those settings: no errors or illegal moves; slowest move 2.0 s, slowest preview 7.7 s, with 143 restarts in the middle of games.
 
 ## Predicting people
 
