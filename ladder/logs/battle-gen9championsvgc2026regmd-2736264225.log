@@ -1,0 +1,166 @@
+|t:|1798591721
+|gametype|doubles
+|player|p1|Opponent|169|1927
+|player|p2|StockvishSalamence|102|1973
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798591734
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798591738
+|move|p1b: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|116/155
+|cant|p2b: Sneasler|flinch
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|124/207
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|43/100
+|
+|upkeep
+|
+|t:|1798591739
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798591744
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2b: Basculegion|Last Respects|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|
+|t:|1798591745
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|turn|3
+|
+|t:|1798591748
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1a: Golisopod|Leech Life|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|
+|t:|1798591748
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|turn|4
+|
+|t:|1798591758
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Sneasler
+|-damage|p1b: Sneasler|53/100
+|move|p1b: Sneasler|Gunk Shot|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|139/210
+|move|p2a: Dragonite|Heat Wave|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Golisopod|move: Protect
+|-damage|p1b: Sneasler|15/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798591762
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|move|p2b: Basculegion|Aqua Jet|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Dragonite|Heat Wave|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|83/100
+|
+|-heal|p1a: Primarina|89/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798591763
+|switch|p1b: Golisopod|Golisopod-Mega, L50, F|100/100
+|turn|6
+|
+|t:|1798591765
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2a: Dragonite|Heat Wave|p1a: Primarina|[spread] 
+|-activate|p1a: Primarina|move: Protect
+|-activate|p1b: Golisopod|move: Protect
+|
+|-heal|p1a: Primarina|95/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798591768
+|move|p2b: Basculegion|Aqua Jet|p1b: Golisopod
+|-damage|p1b: Golisopod|82/100
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Dragonite|Heat Wave|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-supereffective|p1b: Golisopod|2
+|-damage|p1a: Primarina|83/100
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-heal|p1a: Primarina|89/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798591771
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|win|StockvishSalamence

@@ -1,0 +1,186 @@
+|t:|1798577578
+|gametype|doubles
+|player|p1|Opponent|1|2032
+|player|p2|StockvishDragonite|102|1989
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798577588
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798577590
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|11/100
+|move|p1b: Primarina|Hyper Voice|p2a: Ninetales|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|50/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|94/178|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798577593
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|48/100
+|move|p1b: Primarina|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Ninetales|83/149
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|54/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798577594
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798577596
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Primarina|[spread] p1b
+|-activate|p1a: Farigiraf|move: Protect
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|40/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Ninetales|17/149
+|-damage|p2b: Kingambit|128/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|45/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798577599
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|54/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798577600
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|5
+|
+|t:|1798577602
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|7/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|32/100|[from] item: Sitrus Berry
+|move|p1a: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|62/207
+|-heal|p1a: Golisopod|73/100|[from] drain|[of] p2b: Kingambit
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798577605
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Golisopod|Swords Dance|p1a: Golisopod
+|-boost|p1a: Golisopod|atk|2
+|move|p2a: Staraptor|Close Combat|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798577607
+|move|p1a: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|-heal|p1a: Golisopod|90/100|[from] drain|[of] p2b: Kingambit
+|faint|p2b: Kingambit
+|move|p1b: Farigiraf|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|54/192
+|move|p2a: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798577607
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|17/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|8
+|
+|t:|1798577609
+|move|p1a: Golisopod|Aqua Jet|p2a: Staraptor
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Ninetales|Blizzard|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|70/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798577612
+|move|p1a: Golisopod|Aqua Jet|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|win|Opponent

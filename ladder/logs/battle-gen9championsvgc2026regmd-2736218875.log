@@ -1,0 +1,333 @@
+|t:|1798584285
+|gametype|doubles
+|player|p1|Opponent|1|1958
+|player|p2|StockvishTyranitar|265|2035
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798584293
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Rillaboom|Rillaboom, L50, F|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798584297
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Froslass|atk|1
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1b: Froslass|Blizzard|p2b: Incineroar|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|172/202
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Incineroar|184/202|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798584301
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Froslass|[spread] 
+|-activate|p1a: Sneasler|move: Protect
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Incineroar|196/202|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798584305
+|move|p1b: Froslass|Blizzard|p2b: Incineroar|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Floette|132/181
+|-damage|p2b: Incineroar|163/202
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|18/181
+|-status|p2a: Floette|psn
+|move|p2a: Floette|Dazzling Gleam|p1b: Froslass|[spread] p1a,p1b
+|-damage|p1a: Sneasler|26/100
+|-damage|p1b: Froslass|50/100g
+|move|p2b: Incineroar|Flare Blitz|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-damage|p2b: Incineroar|134/202|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|32/100|[from] Grassy Terrain
+|-heal|p2a: Floette|29/181 psn|[from] Grassy Terrain
+|-heal|p2b: Incineroar|146/202|[from] Grassy Terrain
+|-damage|p2a: Floette|7/181 psn|[from] psn
+|upkeep
+|
+|t:|1798584306
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|turn|4
+|
+|t:|1798584309
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|switch|p2a: Sneasler|Sneasler, L50, F|177/177
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Dondozo|Order Up|p2b: Incineroar
+|-damage|p2b: Incineroar|79/202
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Incineroar|Flare Blitz|p1b: Dondozo
+|-resisted|p1b: Dondozo|1
+|-damage|p1b: Dondozo|90/100
+|-damage|p2b: Incineroar|72/202|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|96/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|100/100|[from] item: Leftovers
+|-heal|p2b: Incineroar|84/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798584312
+|switch|p2b: Floette|Floette-Mega, L50, F|7/181 psn
+|-ability|p2b: Floette|Fairy Aura
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Dondozo|Order Up|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|none
+|-heal|p2b: Floette|18/181 psn|[from] Grassy Terrain
+|-damage|p2b: Floette|0 fnt|[from] psn
+|faint|p2b: Floette
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798584314
+|switch|p2b: Incineroar|Incineroar, L50, M|84/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Tatsugiri|atk|1
+|-unboost|p1b: Dondozo|atk|1
+|turn|6
+|
+|t:|1798584316
+|move|p2b: Incineroar|Fake Out|p1b: Dondozo
+|-damage|p1b: Dondozo|95/100
+|move|p2a: Sneasler|Dire Claw|p1b: Dondozo
+|-damage|p1b: Dondozo|77/100
+|cant|p1b: Dondozo|flinch
+|
+|-heal|p1b: Dondozo|84/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798584319
+|switch|p2b: Rillaboom|Rillaboom, L50, F|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Sneasler|Dire Claw|p1b: Dondozo
+|-damage|p1b: Dondozo|68/100
+|move|p1b: Dondozo|Earthquake|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-resisted|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|75/177
+|-damage|p2b: Rillaboom|160/175
+|
+|-heal|p2a: Sneasler|86/177|[from] Grassy Terrain
+|-heal|p1b: Dondozo|74/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|80/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|170/175|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798584321
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Dondozo|Earthquake|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|153/175
+|move|p2b: Rillaboom|Wood Hammer|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|16/100
+|-damage|p2b: Rillaboom|105/175|[from] Recoil
+|
+|-heal|p2a: Sneasler|97/177|[from] Grassy Terrain
+|-heal|p1b: Dondozo|22/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|28/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|115/175|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798584323
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p2a: Sneasler|108/177|[from] Grassy Terrain
+|-heal|p1b: Dondozo|34/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|40/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|125/175|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798584325
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Sneasler|Close Combat|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p2a: Sneasler|119/177|[from] Grassy Terrain
+|-heal|p1b: Dondozo|47/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|53/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|135/175|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798584327
+|move|p2a: Sneasler|Dire Claw|p1b: Dondozo
+|-damage|p1b: Dondozo|36/100
+|move|p1b: Dondozo|Rock Slide|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|86/177
+|-damage|p2b: Rillaboom|80/175
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p2a: Sneasler|97/177|[from] Grassy Terrain
+|-heal|p1b: Dondozo|42/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|48/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|90/175|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1798584329
+|switch|p2b: Incineroar|Incineroar, L50, M|84/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Tatsugiri|atk|1
+|-unboost|p1b: Dondozo|atk|1
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Dondozo|Earthquake|p2b: Incineroar|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|-heal|p1b: Dondozo|54/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798584330
+|switch|p2b: Rillaboom|Rillaboom, L50, F|90/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|13
+|
+|t:|1798584332
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Sneasler|Close Combat|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p2a: Sneasler|108/177|[from] Grassy Terrain
+|-heal|p1b: Dondozo|60/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|66/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|100/175|[from] Grassy Terrain
+|upkeep
+|turn|14
+|
+|t:|1798584334
+|move|p2a: Sneasler|Dire Claw|p1b: Dondozo
+|-damage|p1b: Dondozo|51/100
+|move|p1b: Dondozo|Order Up|p2a: Sneasler
+|-damage|p2a: Sneasler|31/177
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Rillaboom|Wood Hammer|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|-damage|p2b: Rillaboom|62/175|[from] Recoil
+|
+|-heal|p2a: Sneasler|42/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|72/175|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798584335
+|switch|p1b: Sneasler|Sneasler, L50, M|32/100
+|turn|15
+|
+|t:|1798584337
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Tatsugiri|Muddy Water|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|57/175
+|
+|-heal|p2a: Sneasler|53/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|67/175|[from] Grassy Terrain
+|upkeep
+|turn|16
+|
+|t:|1798584339
+|move|p2b: Rillaboom|Grassy Glide|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|19/100
+|move|p2a: Sneasler|Close Combat|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Tatsugiri
+|
+|win|StockvishTyranitar

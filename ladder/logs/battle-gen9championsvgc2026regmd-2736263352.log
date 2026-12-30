@@ -1,0 +1,127 @@
+|t:|1798591575
+|gametype|doubles
+|player|p1|Opponent|1|2000
+|player|p2|Stockvishy|101|2038
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798591584
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798591586
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|167/167
+|move|p2b: Sneasler|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|54/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Whimsicott|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|71/155
+|
+|upkeep
+|turn|2
+|
+|t:|1798591589
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Farigiraf|Helping Hand|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Sneasler|Gunk Shot|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|move|p2a: Raichu|Zap Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p1a: Whimsicott|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798591589
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|3
+|
+|t:|1798591591
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p2b: Incineroar|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|88/100
+|move|p1a: Whimsicott|Encore|p2a: Raichu
+|-start|p2a: Raichu|Encore
+|move|p2a: Raichu|Zap Cannon|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|upkeep
+|
+|t:|1798591592
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798591594
+|move|p1a: Kingambit|Sucker Punch|p2a: Raichu
+|-crit|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Regidrago|Dragon Energy|p2b: Incineroar
+|-damage|p2b: Incineroar|49/202
+|move|p2b: Incineroar|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2b: Incineroar|0 fnt|[from] Recoil
+|faint|p2b: Incineroar
+|
+|upkeep
+|
+|t:|1798591596
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798591598
+|move|p1b: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|83/207
+|-unboost|p2a: Kingambit|spd|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2a: Kingambit|63/207|[from] item: Life Orb
+|
+|win|Stockvishy

@@ -1,0 +1,210 @@
+|t:|1798576546
+|gametype|doubles
+|player|p1|Opponent|169|1939
+|player|p2|StockvishTyranitar|265|2125
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798576554
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798576562
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Froslass|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Sneasler|Fake Out|p2a: Floette
+|-damage|p2a: Floette|152/181
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|cant|p2a: Floette|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Floette|163/181|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798576570
+|move|p2b: Incineroar|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|87/100
+|cant|p1a: Sneasler|flinch
+|move|p1b: Froslass|Blizzard|p2a: Floette|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Floette|108/181
+|-damage|p2b: Incineroar|170/202
+|move|p2a: Floette|Dazzling Gleam|p1b: Froslass|[spread] p1a,p1b
+|-damage|p1a: Sneasler|39/100
+|-damage|p1b: Froslass|64/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|45/100|[from] Grassy Terrain
+|-heal|p1b: Froslass|70/100|[from] Grassy Terrain
+|-heal|p2a: Floette|119/181|[from] Grassy Terrain
+|-heal|p2b: Incineroar|182/202|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798576575
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Incineroar|Flare Blitz|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|50/100g|[from] Grassy Terrain
+|-heal|p2a: Floette|130/181|[from] Grassy Terrain
+|-heal|p2b: Incineroar|194/202|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798576578
+|switch|p2a: Sneasler|Sneasler, L50, F|177/177
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Sneasler|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-enditem|p2b: Incineroar|Chople Berry|[eat]
+|-enditem|p2b: Incineroar|Chople Berry|[weaken]
+|-damage|p2b: Incineroar|77/202
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p1b: Heatran|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|56/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798576579
+|switch|p2b: Floette|Floette-Mega, L50, F|130/181
+|-ability|p2b: Floette|Fairy Aura
+|turn|5
+|
+|t:|1798576586
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Heatran|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|41/177
+|
+|-weather|none
+|-heal|p1a: Sneasler|62/100|[from] Grassy Terrain
+|-heal|p2a: Sneasler|52/177|[from] Grassy Terrain
+|-heal|p2b: Floette|141/181|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798576593
+|switch|p2b: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|11/175
+|move|p2a: Sneasler|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|
+|-heal|p1a: Sneasler|68/100|[from] Grassy Terrain
+|-heal|p2a: Sneasler|63/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|21/175|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798576599
+|move|p2b: Rillaboom|Fake Out|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|9/100
+|cant|p1a: Sneasler|flinch
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Basculegion|Wave Crash|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Basculegion|89/100|[from] Recoil
+|
+|-heal|p1b: Basculegion|95/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|31/175|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798576600
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Floette|Floette-Mega, L50, F|141/181
+|-ability|p2a: Floette|Fairy Aura
+|turn|8
+|
+|t:|1798576606
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p2a: Floette|Moonblast|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Heatran|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|86/181
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Basculegion|100/100|[from] Grassy Terrain
+|-heal|p2a: Floette|97/181|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798576609
+|move|p1b: Basculegion|Aqua Jet|p2a: Floette
+|-damage|p2a: Floette|47/181
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1a: Heatran|Flash Cannon|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|win|Opponent

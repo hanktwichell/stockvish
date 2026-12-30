@@ -1,0 +1,156 @@
+|t:|1798587458
+|gametype|doubles
+|player|p1|Opponent|169|1926
+|player|p2|StockvishTyranitar|265|2160
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798587473
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Dragapult|Dragapult, L50, M|163/163
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798587476
+|switch|p2b: Rillaboom|Rillaboom, L50, M|175/175
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1b: Floette|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|93/175
+|
+|-heal|p2b: Rillaboom|103/175|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798587480
+|move|p1b: Floette|Moonblast|p2a: Floette
+|-damage|p2a: Floette|78/181
+|move|p2a: Floette|Dazzling Gleam|p1a: Rillaboom|[spread] p1a,p1b
+|-crit|p1b: Floette
+|-damage|p1a: Rillaboom|57/100
+|-damage|p1b: Floette|33/100
+|move|p1a: Rillaboom|Wood Hammer|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1a: Rillaboom|45/100|[from] Recoil
+|move|p2b: Rillaboom|Wood Hammer|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2b: Rillaboom|86/175|[from] Recoil
+|
+|-heal|p1a: Rillaboom|51/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|96/175|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798587481
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|163/163
+|turn|3
+|
+|t:|1798587485
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Rillaboom|atk|1
+|switch|p2b: Sneasler|Sneasler, L50, M|177/177
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Dragapult|Shadow Ball|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|78/100
+|-damage|p2a: Dragapult|147/163|[from] item: Life Orb
+|move|p1a: Rillaboom|High Horsepower|p2a: Dragapult
+|-damage|p2a: Dragapult|69/163
+|
+|-heal|p2a: Dragapult|79/163|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|57/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|84/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798587489
+|move|p1b: Incineroar|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|159/177
+|cant|p2b: Sneasler|flinch
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Rillaboom
+|-status|p1a: Rillaboom|brn
+|move|p1a: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|101/177
+|
+|-heal|p2b: Sneasler|112/177|[from] Grassy Terrain
+|-heal|p2a: Dragapult|89/163|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|62/100 brn|[from] Grassy Terrain
+|-heal|p1b: Incineroar|90/100|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|57/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798587494
+|move|p1a: Rillaboom|Grassy Glide|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|66/163
+|move|p2b: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Incineroar
+|move|p2a: Dragapult|Shadow Ball|p1a: Rillaboom
+|-damage|p1a: Rillaboom|17/100 brn
+|-damage|p2a: Dragapult|50/163|[from] item: Life Orb
+|
+|-heal|p2b: Sneasler|123/177|[from] Grassy Terrain
+|-heal|p2a: Dragapult|60/163|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|23/100 brn|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|17/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798587495
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|turn|6
+|
+|t:|1798587498
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2a: Dragapult|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-crit|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2a: Dragapult|44/163|[from] item: Life Orb
+|
+|win|StockvishTyranitar

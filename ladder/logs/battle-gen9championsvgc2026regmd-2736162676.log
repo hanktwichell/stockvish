@@ -1,0 +1,239 @@
+|t:|1798575902
+|gametype|doubles
+|player|p1|Opponent|1|2025
+|player|p2|Stockvishy|101|1952
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798575912
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|215/215
+|switch|p2b: Raichu|Raichu, L50, M|161/161
+|turn|1
+|
+|t:|1798575915
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|93/100
+|move|p1b: Sneasler|Close Combat|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Raichu
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|cant|p1a: Regidrago|flinch
+|
+|upkeep
+|
+|t:|1798575915
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|2
+|
+|t:|1798575918
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2b: Salamence|Draco Meteor|p1a: Dondozo|[miss]
+|-miss|p2b: Salamence|p1a: Dondozo
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798575921
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Dondozo|Order Up|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798575923
+|switch|p2b: Rillaboom|Rillaboom, L50, M|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Dondozo|Order Up|p2b: Rillaboom
+|-damage|p2b: Rillaboom|126/199
+|-boost|p1a: Dondozo|atk|1
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-heal|p2b: Rillaboom|138/199|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798575926
+|move|p2b: Rillaboom|Fake Out|p1a: Dondozo
+|-damage|p1a: Dondozo|94/100
+|cant|p1a: Dondozo|flinch
+|move|p2a: Annihilape|Drain Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|84/100
+|
+|-heal|p1a: Dondozo|90/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|96/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|150/199|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798575929
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Annihilape|Drain Punch|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|100/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|162/199|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798575932
+|move|p1a: Dondozo|Order Up|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|21/199
+|-boost|p1a: Dondozo|atk|1
+|move|p2a: Annihilape|Drain Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|89/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|25/100
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|
+|-heal|p1a: Dondozo|32/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|38/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798575932
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Dondozo|atk|1
+|-unboost|p1b: Tatsugiri|atk|1
+|turn|8
+|
+|t:|1798575934
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Dondozo|Order Up|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p2a: Annihilape|Rage Fist|p1a: Dondozo
+|-damage|p1a: Dondozo|30/100
+|
+|-heal|p1a: Dondozo|36/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|42/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798575936
+|move|p1a: Dondozo|Order Up|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|-boost|p1a: Dondozo|atk|1
+|move|p2a: Annihilape|Rage Fist|p1a: Dondozo
+|-damage|p1a: Dondozo|34/100
+|
+|-heal|p1a: Dondozo|40/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798575938
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Dondozo|Earthquake|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|-heal|p1a: Dondozo|47/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798575940
+|move|p1a: Dondozo|Order Up|p2a: Annihilape
+|-damage|p2a: Annihilape|104/215
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|157/215|[from] item: Sitrus Berry
+|-boost|p1a: Dondozo|atk|1
+|move|p2a: Annihilape|Drain Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|36/100
+|-heal|p2a: Annihilape|170/215|[from] drain|[of] p1a: Dondozo
+|
+|-heal|p1a: Dondozo|42/100|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798575942
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Dondozo|Earthquake|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|-heal|p1a: Dondozo|48/100|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798575944
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Dondozo|Order Up|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|-heal|p1a: Dondozo|54/100|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798575946
+|move|p2a: Annihilape|Protect||[still]
+|-fail|p2a: Annihilape
+|move|p1a: Dondozo|Rock Slide|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-damage|p2a: Annihilape|110/215
+|
+|-heal|p1a: Dondozo|60/100|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798575948
+|move|p1a: Dondozo|Order Up|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|win|Opponent

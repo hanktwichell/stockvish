@@ -11,8 +11,9 @@ use std::time::{Duration, Instant};
 
 /// `quick` is what the predictions of the other side see of a position. They were trained on one network's values and keep to it when `value` is another's
 pub trait Judge { fn value(&self, b: &Battle, c: &Chart) -> f32; fn quick(&self, b: &Battle, c: &Chart) -> f32 { self.value(b, c) } /// a cheap look, to choose the moves worth a better one
-    fn brief(&self, b: &Battle, c: &Chart) -> f32 { self.quick(b, c) } }
-impl<T: Judge + ?Sized> Judge for Box<T> { fn value(&self, b: &Battle, c: &Chart) -> f32 { (**self).value(b, c) } fn quick(&self, b: &Battle, c: &Chart) -> f32 { (**self).quick(b, c) } fn brief(&self, b: &Battle, c: &Chart) -> f32 { (**self).brief(b, c) } }
+    fn brief(&self, b: &Battle, c: &Chart) -> f32 { self.quick(b, c) } /// both sides' joint actions with their chances, if it knows (`policy.rs`)
+    fn moves(&self, _b: &Battle, _c: &Chart) -> Option<[Vec<(Joint, f32)>; 2]> { None } }
+impl<T: Judge + ?Sized> Judge for Box<T> { fn value(&self, b: &Battle, c: &Chart) -> f32 { (**self).value(b, c) } fn quick(&self, b: &Battle, c: &Chart) -> f32 { (**self).quick(b, c) } fn brief(&self, b: &Battle, c: &Chart) -> f32 { (**self).brief(b, c) } fn moves(&self, b: &Battle, c: &Chart) -> Option<[Vec<(Joint, f32)>; 2]> { (**self).moves(b, c) } }
 /// The fitted linear evaluation
 pub struct Linear;
 impl Judge for Linear { fn value(&self, b: &Battle, c: &Chart) -> f32 { eval(b, c, &WEIGHTS) } }
@@ -27,14 +28,16 @@ pub struct Limits { pub time: Duration, pub nodes: usize, /// actions a side in 
     pub shy: f32, /// the best few of our actions played on at the end, see `Race`
     pub race: Race, /// at preview, how slowly what the searches change spreads to plans alike; 0: not at all
     pub alike: f32, /// in a game as good as decided, what all the HP left on one side is worth, so that the winner gets on with it; 0: nothing
-    pub press: f32 }
+    pub press: f32, /// share of the walks in which one side strays from its mix; every walk then draws its line from the mixes instead of taking the cell most in need; 0: off
+    pub stray: f32, /// actions a side in the games below the root by the move-choosing network, and how many it puts forward for the root's (0: the small network of `brief` and rough scores choose)
+    pub see: usize, pub first: usize }
 /// The last `share` of a turn's time plays our `keep` best actions on against the same expected replies with the same dice: `turns` more turns
 /// as the fast pilot plays them, then the evaluation (or the result). `weight` is how far to go from the search's differences to the race's
 #[derive(Clone, Copy, Debug, PartialEq)] pub struct Race { pub share: f32, pub turns: u8, pub keep: usize, pub weight: f32 }
 pub const NO_RACE: Race = Race { share: 0.0, turns: 0, keep: 6, weight: 1.0 };
 /// so many games of a race count as much as the search does
 const DOUBT: f32 = 60.0;
-pub const LIMITS: Limits = Limits { time: Duration::from_millis(2000), nodes: usize::MAX, root: 24, one: 5, joint: 8, trust: 0.5, widen: 0.6, explore: 0.1, hold: 0, shy: 0.0, race: NO_RACE, alike: 30.0, press: 0.05 };
+pub const LIMITS: Limits = Limits { time: Duration::from_millis(2000), nodes: usize::MAX, root: 24, one: 5, joint: 8, trust: 0.5, widen: 0.6, explore: 0.1, hold: 0, shy: 0.0, race: NO_RACE, alike: 30.0, press: 0.05, stray: 0.0, see: 6, first: 24 };
 
 struct Node { b: Battle, js: [Vec<Joint>; 2], fixed: Vec<f32>, val: Vec<f32>, n: Vec<u32>, kids: Vec<Vec<u32>>, p: [Vec<f32>; 2], v: f32, visits: u32, since: u32 }
 
@@ -104,13 +107,16 @@ impl<'a, J: Judge> Search<'a, J> {
         }
         for s in 0..2 { if j[s].len() > keep { let mut o: Vec<usize> = (0..j[s].len()).collect(); let sc = |k: usize| sum[s][k] / 2.0 + 0.02 * j[s][k].1; o.sort_by(|&x, &y| sc(y).total_cmp(&sc(x))); o.truncate(keep); j[s] = o.into_iter().map(|k| j[s][k]).collect(); } }
     }
+    /// Both sides' actions for a node, best first
+    pub fn menus(&mut self, b: &Battle, root: bool, keep: usize) -> [Vec<Joint>; 2] { let mut g = *b; g.dice = Dice::Fixed(0.5); let mut j: [Vec<(Joint, f32)>; 2] = [vec![], vec![]]; for s in 0..2 { joints(&g, s, if root { 14 } else { self.lim.one }, &mut j[s]); } self.narrow(&g, &mut j, keep, !root); j.map(|l| l.into_iter().map(|x| x.0).collect()) }
     fn grow(&mut self, b: Battle, root: bool) -> u32 {
         let id = self.nodes.len() as u32;
         if root { self.until = MAX_TURNS.max(b.turn.saturating_add(20)); }      // a long game still has to be played
         if b.over() || !root && b.turn >= self.until { let v = self.score(&b); self.nodes.push(Node { b, js: [vec![], vec![]], fixed: vec![], val: vec![], n: vec![], kids: vec![], p: [vec![], vec![]], v, visits: 0, since: 0 }); return id; }
-        let mut j: [Vec<(Joint, f32)>; 2] = [vec![], vec![]]; for s in 0..2 { joints(&b, s, if root { 14 } else { self.lim.one }, &mut j[s]); }
+        let k = if root { self.lim.first } else { self.lim.see }; let told = if k > 0 { self.judge.moves(&b, self.c) } else { None }; let known = told.is_some();
+        let mut j: [Vec<(Joint, f32)>; 2] = told.unwrap_or_default(); if !known { for s in 0..2 { joints(&b, s, if root { 14 } else { self.lim.one }, &mut j[s]); } }
         if root { if let Some(ok) = self.ok { let me = self.me; if j[me].iter().any(|x| ok(&x.0)) { j[me].retain(|x| ok(&x.0)); } } }
-        self.narrow(&b, &mut j, if root { 2 * self.lim.root } else { self.lim.joint }, !root);
+        if known { for l in &mut j { crate::policy::likeliest(l, k); } } else { self.narrow(&b, &mut j, if root { 2 * self.lim.root } else { self.lim.joint }, !root); }
         if root && self.lim.hold > 0 { for s in 0..2 { if self.shared && s != self.me { continue; } let l: Vec<(Joint, f32)> = j[s].iter().filter_map(|x| plain(&x.0).map(|y| (y, x.1))).take(self.lim.hold).collect(); for x in l { if self.ok.map_or(true, |ok| s != self.me || ok(&x.0)) && !j[s].iter().any(|y| y.0 == x.0) { j[s].push(x); } } } }
         if root { if let Some(l) = &self.lean { let mut o: Vec<&(Joint, f32)> = l.mix.iter().collect(); o.sort_by(|x, y| y.1.total_cmp(&x.1)); for x in o.iter().take(12) { if !j[l.side].iter().any(|y| y.0 == x.0) { j[l.side].push((x.0, 0.0)); } } } self.expect(&j); }
         let (mut n, mut m) = (j[0].len(), j[1].len()); let mut a = vec![0.0f32; n * m];
@@ -131,7 +137,14 @@ impl<'a, J: Judge> Search<'a, J> {
         let id = id as usize; self.nodes[id].visits += 1; if self.nodes[id].val.is_empty() { return depth; }
         // the cell most in need of a look: likely under both mixes, or a good answer to the other's, and little visited
         let (n, m) = (self.nodes[id].js[0].len(), self.nodes[id].js[1].len()); let e = self.lim.explore;
-        let k = { let x = &self.nodes[id];
+        let k = if self.lim.stray > 0.0 {
+            let (u, z) = (self.r.f() as f32, self.lim.stray); let off = [u < z / 2.0, u >= z / 2.0 && u < z]; let f = [self.r.f() as f32, self.r.f() as f32]; let half = self.r.f() < 0.5; let x = &self.nodes[id];
+            let of = |w: &[f32], f: f32| -> usize { let t: f32 = w.iter().sum(); let mut f = f * t; for (i, w) in w.iter().enumerate() { f -= w; if f < 0.0 { return i; } } w.len() - 1 };
+            let go = |s: usize| -> usize { let len = if s == 0 { n } else { m }; if !off[s] { return of(&x.p[s], f[s]); } if half { return ((f[s] * len as f32) as usize).min(len - 1); }
+                let v: Vec<f32> = (0..len).map(|i| if s == 0 { (0..m).map(|k| x.val[i * m + k] * x.p[1][k]).sum::<f32>() } else { -(0..n).map(|k| x.val[k * m + i] * x.p[0][k]).sum::<f32>() }).collect();
+                let top = v.iter().cloned().fold(f32::MIN, f32::max); let w: Vec<f32> = v.iter().map(|v| ((v - top) / 0.03).exp()).collect(); of(&w, f[s]) };
+            go(0) * m + go(1)
+        } else { let x = &self.nodes[id];
             let near = |s: usize| -> Vec<f32> { let (len, sg) = if s == 0 { (n, 1.0) } else { (m, -1.0) };
                 let v: Vec<f32> = (0..len).map(|i| sg * if s == 0 { (0..m).map(|k| x.val[i * m + k] * x.p[1][k]).sum::<f32>() } else { (0..n).map(|k| x.val[k * m + i] * x.p[0][k]).sum::<f32>() }).collect();
                 let top = v.iter().cloned().fold(f32::MIN, f32::max); let w: Vec<f32> = v.iter().map(|v| ((v - top) / 0.02).exp()).collect(); let t: f32 = w.iter().sum(); w.iter().zip(&x.p[s]).map(|(w, p)| (1.0 - e) * p + e * w / t).collect() };

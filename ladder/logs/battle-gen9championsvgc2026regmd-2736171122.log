@@ -1,0 +1,140 @@
+|t:|1798577122
+|gametype|doubles
+|player|p1|Opponent|169|1913
+|player|p2|StockvishTyranitar|265|2008
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798577133
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|163/163
+|switch|p2b: Garchomp|Garchomp, L50, M|193/193
+|turn|1
+|
+|t:|1798577138
+|switch|p2b: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2a: Dragapult|Shadow Ball|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-damage|p2a: Dragapult|147/163|[from] item: Life Orb
+|move|p1a: Sneasler|Close Combat|p2b: Rillaboom
+|-damage|p2b: Rillaboom|58/175
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dragapult|157/163|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|68/175|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798577138
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798577144
+|switch|p2b: Sneasler|Sneasler, L50, M|177/177
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|126/177
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2a: Dragapult|Shadow Ball|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|137/177|[from] Grassy Terrain
+|-heal|p2a: Dragapult|163/163|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798577149
+|move|p1a: Sneasler|Dire Claw|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|117/163
+|move|p2b: Sneasler|Rock Slide|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|72/100
+|-damage|p1b: Basculegion|73/100
+|move|p2a: Dragapult|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Dragapult|101/163|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|78/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|148/177|[from] Grassy Terrain
+|-heal|p2a: Dragapult|111/163|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798577150
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798577153
+|move|p1a: Sneasler|Dire Claw|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|62/163
+|move|p2b: Sneasler|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|24/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Dragapult|Draco Meteor|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1a: Sneasler
+|-damage|p2a: Dragapult|46/163|[from] item: Life Orb
+|move|p1b: Regidrago|Dragon Energy|p2a: Dragapult|[spread] p2a,p2b
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|-damage|p2b: Sneasler|87/177
+|faint|p2a: Dragapult
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|98/177|[from] Grassy Terrain
+|-heal|p1b: Regidrago|30/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798577154
+|switch|p2a: Garchomp|Garchomp, L50, M|193/193
+|turn|5
+|
+|t:|1798577156
+|switch|p2a: Rillaboom|Rillaboom, L50, M|68/175
+|move|p2b: Sneasler|Rock Slide|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|StockvishTyranitar
