@@ -1022,3 +1022,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Wide round 1:** `cb68851a` against its parent `w4`: **51.19 ± 0.64 [50.55, 51.82]**, 16,000 quick games (48 steps). Rule: 50.5 or more goes on. Recomputed from the eight machines' printed results (committed before the look, 4ffb06b1f; single games aren't kept in this test). **GOES ON.** Not a keep: quick games, own parent. `w4` had 50.35 ± 0.65 against `r8` at one second.
 - **Round 2** runs, over about 08:30: 16,000 games against `w4`, lower end above 50.5. Builder's odds 60%, and 30% for the match at one second.
 - **Student exploiter, tuning only** (70faaf25b), against an old weak Salamence: learning +4.6 ± 13.9 (8 runs), after a change +12.9 ± 8.9 (16 runs, new teams). A lead, best of two designs. Test frozen before its first game (30 runs and the twin against Metagross v0.2).
+
+## 2026-12-30 06:17: Strong habit players: only four of twelve count; the question to the owner is amended
+- **Rule before:** 40% or more against Salamence v1.3, a real habit, eight wanted, fewer than six = stop.
+- **Happened (48,000 simulator games, raw committed before the look, 9423579ca; rerun by me from the raw pairs):** four count: opens with Protect 45.75 ± 1.88, never protects 44.00 ± 1.86, never switches 44.50 ± 1.87, attacks the weaker one 40.70 ± 1.86 (just over the line). Five are too weak, three aren't different from the plain player. **STOP by the rule; the builder had expected seven to nine.**
+- **There is something to read:** an engine told the habit gains 7.35 ± 1.14 over the four (more than 2.5 needed).
+- **Consequence:** the repair of bar 3 that was put to the owner at 02:15 can't be played as described. Builder's proposal: these four with 2,550 games each instead of eight with 1,275, same pass line. Changed after seeing the players' results, before any game with the candidate.
+- **My advice to the owner: take the four.** The likely result stays a miss (5 in 100 for bar 3): our habit reader failed before.

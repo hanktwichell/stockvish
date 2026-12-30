@@ -47,7 +47,7 @@ Calendar: strength test as soon as its conditions are met, perhaps on the night 
 ## Waiting on the owner (unanswered; don't nag)
 
 - With the final test: is a gain that comes only from remembering an opponent over 50 pairs wanted, and how is it reported? (Manager's reading: allowed, reported apart.)
-- **Asked on Dec 30:** version B of the final test (page at `40bb8f2af`). Details of the question:
+- **Asked on Dec 30:** version B of the final test (page now at `bbc803e5b` or later), with four strong habit players instead of eight in bar 3 (only four of twelve count; amended question sent after 06:17). Details of the question:
 - (a) Accept the final test (`candidate/docs/FINAL_TEST.md`) and say which Salamence version counts in it. No final candidate before that; internal versions may be built and compared. To be asked after the strength test, by Jan 7 at the latest, together with: (1) our networks start from the ones inside v1.5, (2) how to repair the habit half of bar 3, (3) bar 2 is not met, (4) 20,000 games a sheet kind against Salamence instead of at least 2,000.
 - (b) Whether wins using copies of our older engines count (treated as no).
 - (c) Three strong players playing ten sets each against Salamence v1.4.
