@@ -1,0 +1,154 @@
+|t:|1798604266
+|gametype|doubles
+|player|p1|Opponent|lass-gen4dp|1743
+|player|p2|Stockvish Bot|169|1906
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798604275
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798604277
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|19/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798604279
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|92/100
+|move|p1a: Dragonite|Heat Wave|p2b: Ceruledge|[spread] p2a
+|-start|p2b: Ceruledge|ability: Flash Fire
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|39/149
+|move|p2a: Ninetales|Blizzard|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|2
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Dragonite|28/100
+|-damage|p1b: Kingambit|75/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798604282
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Dragonite|Heat Wave|p2b: Ceruledge|[spread] 
+|-activate|p2b: Ceruledge|move: Protect
+|-miss|p1a: Dragonite|p2a: Ninetales
+|move|p2a: Ninetales|Freeze-Dry|p1a: Dragonite
+|-supereffective|p1a: Dragonite|2
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798604283
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|turn|4
+|
+|t:|1798604285
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Garchomp
+|-damage|p1a: Garchomp|76/100
+|-damage|p2b: Ceruledge|156/178|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Earthquake|p2a: Ninetales|[spread] p1b,p2a,p2b
+|-supereffective|p1b: Kingambit|1
+|-supereffective|p2b: Ceruledge|1
+|-damage|p1b: Kingambit|17/100
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2a: Ninetales
+|faint|p2b: Ceruledge
+|move|p1b: Kingambit|Kowtow Cleave|p2: Ninetales|[notarget]
+|-fail|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798604287
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|5
+|
+|t:|1798604290
+|switch|p1a: Sneasler|Sneasler, L50, F|19/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|
+|-weather|none
+|upkeep
+|
+|t:|1798604290
+|switch|p1a: Garchomp|Garchomp, L50, F|76/100
+|turn|6
+|
+|t:|1798604292
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Garchomp|Dragon Claw|p2b: Basculegion
+|-damage|p2b: Basculegion|81/195
+|move|p2b: Basculegion|Last Respects|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|win|Stockvish Bot
