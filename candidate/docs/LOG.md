@@ -3404,3 +3404,10 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - **E1b** (`final/bar2/learn.sh`, commit cbfe78218, machine 0, until Dec 31, 13:31): the exploiter's own network, by results against the candidate. `g3` and `g4` are the same bot in the simulator (the repairs concern Showdown's log only). Its scores in `W/e1b.txt` are read by the script alone; nobody looks before the final test.
 - **Track 5's machine:** `repair1` units 1 to 24. **Helpers 1 to 8:** the clean games until about 15:50, then `repair1` units 25 to 160, over about 21:30. Then the student's entry test, the copy's six settings, the copy's entry test.
 - Salamence's session has been told of the four faults its v1.6 shares; for the final test v1.6 stays as released.
+
+## 13:34 UTC: repair1, the manager's go, and what the whole path is worth, written before any result
+- **Go** (manager, 13:34) by the rule in cbfe78218. It rebuilt the patch and took out four repairs one at a time (forme line, percentage, Trace condition, `link_sources`): each time exactly its own test failed. The new audit recounted from raw: 68 against 6 of 8,694 side-turns.
+- **g4 takes `g3`'s place in about 1 case of 3 even if it is harmless or a little better.** The match passes about 4 in 5, but the strength test at 99% passes only about 4 in 10 if the true edge over v1.6 is 0.78 (standard error about 0.35). The rule stays, because the owner's page has it. It isn't loosened after the match.
+- **Correction to the rule's text above:** the formes are rare (4 in 100 teams), but the percentage repair touches about three quarters of all positions. So this is a real strength match, not a formality.
+- **If it fails,** `g3` stays with its listed faults. No single repair is picked out of the patch afterwards without a new rule and a new match.
+- **E1b against `g4`:** if `g4` is frozen, first show that `g3` and `g4` make the same moves on the same seeds in the simulator. Until that is shown, E1b's network counts for `g3` only.
