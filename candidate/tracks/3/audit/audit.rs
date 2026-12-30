@@ -188,10 +188,12 @@ fn main() {
     for line in std::io::BufReader::new(std::fs::File::open(&a[1]).unwrap()).lines() {
         let v: Value = serde_json::from_str(&line.unwrap()).unwrap();
         let mut r = Xoshiro::new(5);
+        let mut sig = String::new();
         let (st, mut off) = match from_json_sampled(&v["state"], Some(&mut r)) {
             Err(e) => (vec![], vec![format!("rebuild {e}")]),
             Ok(p) => {
                 if std::env::var("DUMP").is_ok() { for s in 0..2 { for i in 0..p.battle.sides[s].n as usize { let m = &p.battle.sides[s].mons[i]; eprintln!("{s} {} base {} ab {} hp {}/{} active {}", dex().sp(m.species).name, dex().sp(m.base_species).name, dex().ability(m.ability).name, m.hp, m.maxhp, p.battle.sides[s].active.contains(&(i as u8))); } } }
+                sig = (0..2).flat_map(|s| p.battle.sides[s].mons[..p.battle.sides[s].n as usize].iter().map(|m| format!("{} {} {} {:?};", dex().sp(m.species).name, m.hp, dex().ability(m.ability).name, volatiles(m)))).collect();
                 (static_diff(&p.battle, &v["before"]), vec![]) }
         };
         if off.is_empty() && v["kind"] != "mid" {
@@ -199,6 +201,6 @@ fn main() {
             off = run(seeds);
             if !off.is_empty() { off = run(more); }
         }
-        writeln!(out.lock(), "{}", json!({"game": v["game"], "mode": v["mode"], "turn": v["turn"], "view": v["view"], "kind": v["kind"], "off": off, "static": st})).unwrap();
+        writeln!(out.lock(), "{}", json!({"game": v["game"], "mode": v["mode"], "turn": v["turn"], "view": v["view"], "kind": v["kind"], "off": off, "static": st, "sig": sig})).unwrap();
     }
 }
