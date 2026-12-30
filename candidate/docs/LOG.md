@@ -3451,3 +3451,8 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - 600 positions, points a game for one side: cut moves +0.24 ± 0.40, endgames -0.12 ± 0.29, dice and time +0.42 ± 0.46, inner lists +0.18 ± 0.24; all together +0.72 ± 0.46. Rule: a cause's middle at least 1.0 with the lower end above 0. None. Nothing was built. Whole lists at 2 s come out worse than ours (-0.99 ± 0.82): the cut stays.
 - Its own fault, told by itself: a 60 s limit made the widest searches about half as long as planned, so "all together" and the inner lists may be understated. Not run again; the rule was set beforehand. (track branch 7f5d0dc91)
 - Closed so far: 14 levers, and tracks 2, 4 and 5. Kept: 1 lever. Still open: tracks 1, 3 (part B) and 6.
+
+## Dec 30, 20:09 UTC: a check that the student's two program files play alike
+
+- The manager recounted repair1 (same numbers; "no gain shown" is always said with it), accepted track 4's end, and asks for proof before the student's look that `aad78ad6` and `fc15473b` are the same source and play the same fixed-step game.
+- `final/bar2/src/bin/samegame.rs`: the student against Metagross v0.2 and against g3, 60 games, 662 turns, fixed steps, learning on; checksum of every move. Machine 0 twice: the same, `e8af004493aa4d5b`. `bar2` built beside it is still `aad78ad6`. Helper 3 and helper 1 run it after their runs, because the test has a clock. If they differ, the test isn't read before the manager has decided.
