@@ -22,3 +22,9 @@ If either fails, E2's line in the final test reads "not shown", never "pass", as
 **Expected:** 54.5 (51 to 58), its twin 53. Learning +1.5 (0 to 3). Odds: 55 or more 45%, learning shown 35%, both 25%. Our earlier tests say that reading an opponent's habits is worth little against a strong engine.
 
 **How it is built (Dec 30).** `../lab/src/student.rs` (the student), `../lab/src/bin/student.rs` (runs of games in a row), `build.sh`. Two things it can also learn are the opponent's fours and leads at team preview, and what it did before with the same four Pokémon on the field: with both sixes fixed for a run, openings come back often. In a first trial against an older Salamence (4 runs of 60 games, seed 62001, faults only) its guess at the reply got better in all four runs.
+
+**Frozen for the test (Dec 30, 04:50 UTC, before its first game).** The build of this commit, `test.sh`, one look with `read.py`. The student: 500 steps a move, 1 s at preview. Metagross v0.2: 100 steps, 0.2 s at preview, its likeliest move in battle and drawn plans at preview, as it shipped; with closed sheets three tenths of its weight on an opponent who can't see its sets. One seed base, 63000; run r plays the pair of teams r / 2.
+- Tuning ended after two runs against an older Salamence (150 steps against 50 in the second). In the second one, 16 runs on new teams, learning gave +12.9 ± 8.9 in games 101 to 200 and the student stood at 66.7 ± 8.1. That opponent is weak and always brings what looks best to it; Metagross draws its plans, so I expect less.
+- 24 games against Metagross v0.2 on seed 62900 were played for faults alone; the file was deleted unread. No fault.
+- 30 runs stay 30 runs: at the spread seen (17 points a run) they show learning to within about 6 points.
+- **Expected now:** student 60 (55 to 65), learning +7 (0 to 14). Odds: 55 or more 80%, learning shown 60%, both 55%.

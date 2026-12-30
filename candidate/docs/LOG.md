@@ -3242,3 +3242,13 @@ Against an older Salamence (the bench's, 50 steps; the student 250), 8 runs of 2
 - **The runs differ by far more than their games' luck:** learning ran from -14 to +27 points, spread 17, where luck alone gives 7. Most of it is which four are brought, so a student that settles early on a bad plan stays there.
 - **So changed:** in the first hundred games, which don't count, plans not tried yet get their turn; results of old games no longer fade (the opponent doesn't change); it trusts what the opponent brought before up to 95% instead of 75%.
 - **Power:** at this spread 30 runs show learning only to within ± 6. I look at it again after the second tuning run (16 runs, seed 62020) and, if needed, raise the number of runs before the test, never after.
+
+
+### Student exploiter: the second tuning run is a clear lead; its test is frozen, 04:45 UTC
+
+16 runs of 200 games against an older Salamence (150 steps against 50), new teams, seed 62020. Tuning, not the test. Raw: `results/phase1/student/t2*.xz`.
+
+- Games 101 to 200: **student 66.7 ± 8.1, twin 53.8 ± 13.3, learning +12.9 ± 8.9** (open +17.3 ± 17.5, closed +8.6 ± 9.1). In the first hundred games +7.5 ± 9.0.
+- It guesses better in all 16 runs (0.17 to 0.41 of log chance a turn) and plays another move than its own search on 36% of its turns.
+- **Bad news for us:** an opponent that studies us without any copy may take a lot, because an engine that always plays the same way against the same six can be learned. Against this weak opponent; the test says whether it holds against Metagross v0.2.
+- The test (`candidate/student/test.sh`, 12,000 games) starts when the habit players' games are over on this machine; about three hours. Size and rule unchanged.
