@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-30 10:43 UTC
+Updated: 2026-12-30 11:47 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -36,6 +36,7 @@ v1.15's (normal ladder, hidden sheets): v1.14.1's with `mo` where it has `mb`, a
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+- **Versus, final** (2026-12-30 11:47 UTC; no AMX, all games clean). v1.15, closed sheets: 941-1,309 against Tyranitar v1.13 (41.8% ±2.1), 1,157-1,093 against Metagross v0.3 (51.4% ±2.4). v1.14.1, open sheets: 1,027-998 (50.7% ±2.0) and 1,135-890 (56.0% ±2.3). Elo 1867 ±23 and 1926 ±23. Again v1.15 is the weaker one between engines.
 - **Three more rebuild faults repaired** (2026-12-30 10:43 UTC; found by Garchomp's track 3, repaired here in our own way). An opponent's HP from a percentage is now the middle of the HPs shown as it, not the bottom (Champions shows the floor), and a 50% or 20% Showdown marks as exact is passed on as `hpExact`: this touches every turn, by about 1 HP, and a Sitrus Berry was eaten too early at 50%. In-battle formes (Palafin-Hero, Aegislash-Blade, Mimikyu-Busted) were rebuilt as the base forme (none in 1,948 of our ladder games). A Mega with Trace keeps what it copied. For the next version, with its mover rebuilt on the same position.rs.
 - **Effects the engine lost between Showdown and the search, repaired** (2026-12-30 09:51 UTC; Leech Seed found by Garchomp's session, reported by Salamence's; the rest by comparing every volatile in 120 games). Leech Seed was dropped as the position was built; Glaive Rush, binding moves (Whirlpool...) and Destiny Bond were not tracked; Curse was tracked but not read; Baton Pass lost the Protect counter. The state strings are now `leechseed:SLOT[:ally]`, `partiallytrapped:TURNS:SLOT`, `glaiverush`, `destinybond`, `curse`; older engines ignore the additions. Test: `harness/test/tracker.test.js`, `leech_seed_is_kept`. Rare in our ladder games. Goes into the next version: the frozen v1.14.1 and v1.15 are left alone while they are being compared.
 - **v1.14.1 finished its round with the new Team S: 183-67** (2026-12-30 10:29 UTC; the integrator's figures: mean opponent 1964, performance about 2142). `ladder_fit`, same team, 95%: +36 ±88 on v1.13 (183-67), +61 ±91 on v1.12 (144-106), -32 ±101 on v1.9 (159-91): not told apart from any of them. It now plays d-00. v1.15 stands at 70-30 on Stockvish Bot, -99 ±97 against v1.14.1: an interim look, against weaker opponents from another account; the reading is at 250.
