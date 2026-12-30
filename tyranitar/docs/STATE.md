@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-30 18:29 UTC
+Updated: 2026-12-30 19:49 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. **v1.13.0 is on both ladders since 2026-12-30 02:18 UTC** (our own move-choosing network),
-merged to `main`. Now: **v1.14**, on **hidden information** (guessing their sets better; the first fix was dropped, now measuring what
-their stat points are worth with open sheets).
+merged to `main`. Now: **v1.14**, on **hidden information** (guessing their sets better; the first fix was dropped, work on their sets is
+stopped, and the next part of the engine is being chosen).
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -28,16 +28,14 @@ Network files in `tyranitar/data/` as of v1.13.0, start of each sha256 (`moves.n
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17, `moves.net` 2c72c70def1c.
 
 ## Running now
-**v1.14, `S/w16/run4.sh`, running** since about 18:27 UTC Dec 30, about 1.5 hours: **open sheets**, v1.13 told their true stat points (`or=p`) against
-v1.13, 800 games, 2 s, seeds 146001-146020. Read `python3 S/w16/read.py op`; marker `S/w16/op.done`. **A timed match: nothing heavy.**
-- **Rule, fixed now:** 53% or more: build stat-point inference from the battle (damage, speed order) for open-sheet games. Below that: stop work on
-  hidden sets, move to another part of the engine, and tell the owner.
-- **Done 18:26, one part of the set at a time** (hidden, 2 s, 480 games each against v1.13, same seeds; `read.py s i m p`): true items **50.2% ± 4.5**
-  (1 logged error), true moves **53.3% ± 4.5**, true nature and stat points **53.3% ± 4.5**; the whole set 58.1% ± 4.4. No part stands out by more than
-  the error; items alone look worth nothing. So chosen by what can still be learned: move guesses are already near what the team book allows, and stat
-  points are not inferred at all in open-sheet games, so **stat points next**.
-- **Done 15:50, the fairer guesses, dropped** (`TYR_EVEN=1`, `sets=64`, `G_BG=0.1`): 50.5% ± 3.5 over 800 hidden games, under the 52% fixed
-  beforehand. `TYR_EVEN` stays in the code, off (`804102837`).
+**Nothing is running** at this update; the next part of the engine for v1.14 is being chosen.
+- **Done 19:49, open sheets:** v1.13 told their true stat points against v1.13, 800 games, 2 s: **52.5% ± 3.5**, no errors (`read.py op`). Below the 53%
+  fixed beforehand, so **no stat-point inference is built and v1.14's work on hidden sets stops**: the estimate is 2.5 points (95% up to about 6) with
+  perfect knowledge, and real inference would get only a share of it.
+- **Done 18:26, one part of the set at a time** (hidden, 480 games each, same seeds; `read.py s i m p`): true items 50.2% ± 4.5 (1 logged error), moves
+  53.3 ± 4.5, nature and stat points 53.3 ± 4.5, the whole set 58.1 ± 4.4. No part stood out.
+- **Done 15:50, the fairer guesses, dropped** (`TYR_EVEN=1`, `sets=64`, `G_BG=0.1`): 50.5% ± 3.5 over 800 hidden games, 52% was needed. `TYR_EVEN`
+  stays in the code, off (`804102837`).
 - **What hidden information costs** (done 14:19, `S/w16/run.sh`; v1.13 told the truth against normal v1.13, hidden, 480 games an arm; `read.py sb s b`):
   true sets and four **60.2% ± 4.4**, true sets only **58.1% ± 4.4**, true four only **52.3% ± 4.5** (1 logged error in that arm). **Sets are the
   work, not the back pair.**
@@ -88,7 +86,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read `run4.sh` by the rule above.
+1. Choose the next part of the engine for v1.14, and tell the owner that hidden sets are dropped.
 2. Follow v1.13 on the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.

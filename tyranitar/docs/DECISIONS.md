@@ -562,3 +562,8 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - v1.13 told their true stat points against v1.13, open sheets, 800 games, 2 s, seeds 146001-146020.
 - 53% or more: build stat-point inference from the battle (damage, speed order) for open-sheet games. Below: stop work on hidden sets, move to another
   part of the engine, and tell the owner.
+
+## 2026-12-30: work on hidden sets for v1.14 stops; no stat-point inference (session, by the rule fixed beforehand)
+- v1.13 told their true stat points, open sheets, against v1.13, 800 games at 2 s: 52.5% ± 3.5, no errors; 53% was needed.
+- Why: even perfect knowledge of one part is worth little (estimate 2.5 points, 95% up to about 6), and real inference would get only a share of it.
+- Next: choose another part of the engine; by the rule, the owner is told.
