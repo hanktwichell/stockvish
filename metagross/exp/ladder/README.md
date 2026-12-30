@@ -62,6 +62,21 @@ It then joins the candidate at step 3 (full time, no harm); steps 1 and 2 judge 
 
 The repeat, 0.4 alone, seed 612, 1,000 pairs a member: `exp/ladder/run.sh 1000 612 0.4`, started 10:02 UTC.
 
+## Step 2, the repeat (11:23 UTC): failed, the choice network stays out
+Seed 612, share 0.4, 1,000 new pairs a member:
+
+| Opponent | Change |
+|---|---|
+| ladder-search | +1.6 ± 2.4 |
+| Dragonite, v1.4 networks | +2.5 ± 2.3 |
+| Salamence | -2.9 ± 2.3 |
+| Metagross | -2.9 ± 2.5 |
+| **loose group** | **+2.1 ± 1.7** |
+| **strict group** | **-2.9 ± 1.7** |
+
+The gain against ladder-like play is real but smaller, and it costs more than the 2 points allowed against strong engines. Share 0.2 has no repeat of its own and is not put in its place.
+By the rule below, step 3 tests `pk=0.5` alone (`run_full.sh`'s second arm changed before its first game).
+
 ## Step 3, fixed before it starts
 `run_full.sh`: v0.3's settings against the candidate `people=ladder:plean=0.4:pk=0.5` added to them, Salamence v1.3, 2 s and 8 s, 300 pairs an arm on the 100 development teams, seed `v04`, our matrix tiles off as on the ladder's machine.
 Passed if the candidate's difference on the same pairs is not worse than -3 points and no illegal, late or fallback move is counted. With about ±5 of noise this catches harm of 8 points or more, not of 3.
