@@ -1,5 +1,5 @@
 {
- "updated": 1798663358,
+ "updated": 1798663899,
  "ref": "d15",
  "engines": [
   {
@@ -13,7 +13,7 @@
   {
    "key": "s13",
    "name": "Salamence v1.3",
-   "elo": 1950,
+   "elo": 1949,
    "pm": 51,
    "ladder": 251,
    "matches": 0,
@@ -23,21 +23,21 @@
   {
    "key": "s14",
    "name": "Salamence v1.4",
-   "elo": 1947,
+   "elo": 1946,
    "pm": 21,
-   "ladder": 842,
+   "ladder": 846,
    "matches": 13500,
    "only": 2063,
-   "onlypm": 26
+   "onlypm": 25
   },
   {
    "key": "s16",
    "name": "Salamence v1.6",
-   "elo": 1944,
+   "elo": 1943,
    "pm": 23,
-   "ladder": 385,
+   "ladder": 389,
    "matches": 9000,
-   "only": 2051,
+   "only": 2053,
    "onlypm": 39
   },
   {
@@ -53,19 +53,19 @@
    "name": "Tyranitar v1.13",
    "elo": 1924,
    "pm": 23,
-   "ladder": 223,
+   "ladder": 232,
    "matches": 6750,
-   "only": 2027,
-   "onlypm": 48
+   "only": 2028,
+   "onlypm": 47
   },
   {
    "key": "d1141",
    "name": "Dragonite v1.14.1",
-   "elo": 1924,
+   "elo": 1923,
    "pm": 23,
-   "ladder": 691,
+   "ladder": 707,
    "matches": 4500,
-   "only": 2098,
+   "only": 2100,
    "onlypm": 28
   },
   {
@@ -129,16 +129,6 @@
    "onlypm": 34
   },
   {
-   "key": "d115",
-   "name": "Dragonite v1.15",
-   "elo": 1865,
-   "pm": 23,
-   "ladder": 253,
-   "matches": 9000,
-   "only": 2088,
-   "onlypm": 48
-  },
-  {
    "key": "t19",
    "name": "Tyranitar v1.9",
    "elo": 1865,
@@ -149,14 +139,24 @@
    "onlypm": 47
   },
   {
+   "key": "d115",
+   "name": "Dragonite v1.15",
+   "elo": 1864,
+   "pm": 22,
+   "ladder": 260,
+   "matches": 9000,
+   "only": 2085,
+   "onlypm": 47
+  },
+  {
    "key": "m04",
    "name": "Metagross v0.4",
-   "elo": 1864,
-   "pm": 74,
-   "ladder": 101,
+   "elo": 1857,
+   "pm": 72,
+   "ladder": 107,
    "matches": 0,
    "only": 2023,
-   "onlypm": 71
+   "onlypm": 69
   },
   {
    "key": "m03",
@@ -191,7 +191,7 @@
   {
    "key": "d17",
    "name": "Dragonite v1.7",
-   "elo": 1839,
+   "elo": 1840,
    "pm": 18,
    "ladder": 341,
    "matches": 7750,
