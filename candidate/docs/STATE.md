@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-30 13:33 UTC
+Updated: 2026-12-30 15:56 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -13,9 +13,9 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **The check at the ladder machine's number of steps: not shown** (Dec 30, 00:22): 50.66 ± 0.69 [49.98, 51.35], 16,200 simulator games ([`LADDER_MACHINE.md`](LADDER_MACHINE.md)). Nothing changes because of it.
 
-**4,100 clean games of `g3`: no fault** (Dec 30, 02:08), no turn mended or odd, slowest move 2,448 ms, preview 6,966 ms. Raw: `results/phase1/clean3/`.
+**20,100 clean games of `g3`: no fault** (Dec 30, 15:57): 429,135 moves, none mended or odd, slowest move 2,448 ms, preview 7,007 ms. Rarer than 1 fault in 6,700 games (95%). Raw: `results/phase1/clean3/` and `clean16/`.
 
-**The wide rounds are closed** (Dec 30, 08:20, [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)): round 1 51.19 ± 0.64, round 2 50.52 ± 0.64 [49.89, 51.16] against their start `w4`, needed a lower end above 50.5. No match at one second, no second strength test: **`g3` is the candidate.** **Running since 08:22: 16,000 more clean games of `g3`** (job `cleanf`, units 42 to 201, 20 a helper, commit `27b96dbdd`; rule in the log), over about 16:00 UTC; then `python3 candidate/match/clean.py DIR cleanf 201` with the 41 old units beside them.
+**The wide rounds are closed** (Dec 30, 08:20, [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)): round 1 51.19 ± 0.64, round 2 50.52 ± 0.64 [49.89, 51.16] against their start `w4`, needed a lower end above 50.5. No match at one second, no second strength test: **`g3` is the candidate.**
 
 **Dec 30, 09:04: the owner accepted the final test without the ladder part** ("yes. i approve everything", [`DECISIONS.md`](DECISIONS.md)). Not frozen yet: Tyranitar v1.13 came out before the owner was asked, and which version counts is with him. **09:05: "mega swarm development"**: up to eight more helpers (the manager's number), one idea each. **Six track sessions run since 09:43** ("Garchomp track 1" to "6", branches `claude/garchomp-track-N`, rules in [`../tracks/`](../tracks/README.md), ranking in [`MEGA_SWARM.md`](MEGA_SWARM.md)); each has committed its page and drop rule; ceilings are due Dec 31, 18:00 UTC; deciding matches start by Jan 4. `g3` stays the candidate unless something beats it in 16,000 games (99%). **The final test's runners and readers** ([`../final/`](../final/)) are all written, bar 2's too ([`../final/bar2/`](../final/bar2/README.md)). The miniature of bars 1, 3 and 4 ran without a fault on our side (11:01). All seven opponent programs, rebuilt from their commits, are bit for bit the ones we play. **Two older opponents of bar 3 had been set below their strength on closed sheets** (Metagross v0.2, Salamence v1.3; ours, found by the manager's check, no counted game touched): repaired and played again without a fault (13:10). Details in [`FINAL_TEST_DETAILS.md`](FINAL_TEST_DETAILS.md).
 
