@@ -1,4 +1,4 @@
-# The final test: the page for the owner (DRAFT, Dec 30, 02:00 UTC; finished this evening)
+# The final test: the page for the owner (for the manager's last look, Dec 30, 02:20 UTC)
 
 **Bad news first.** With the edge we have, the final test as the brief has it will almost surely not be passed.
 
@@ -15,7 +15,7 @@ More games don't make the bot stronger or the bar lower (lower end above 50% in 
 **How they are computed** ([`../match/odds.py`](../match/odds.py), every number changeable; the manager got the same by another method): the edge and what Salamence scored against each engine are drawn from their intervals, each match gets the error our Showdown matches had (± 1.9 with 2,000 games, ± 0.6 with 20,000), and all eight must have a lower end above 50.
 
 **The recommendation: B.** It keeps the pass line of the brief; A leaves Dragonite with open sheets as a coin toss that seven more hours can avoid; as written, a bot that really is one point better fails almost always.
-- *Price:* with bars 2 to 4 two to three days on nine machines, from the freeze on Jan 8 to about Jan 11; the ladder 2 to 4 days more. No money.
+- *Price:* more games also give a rare fault more chances to show (bar 6). With bars 2 to 4 two to three days on nine machines, from the freeze on Jan 8 to about Jan 11; the ladder 2 to 4 days more. No money.
 - *If all eight pass, this can be said:* "It beats the newest version of each of our four engines, with open and closed sheets, on 100 fresh teams at 2 s a move." By how much each cell says; against Salamence it will be about a point. Not: that it beats people, or is hard to exploit.
 - *If one doesn't:* "Not shown to beat X with these sheets", and the others keep what they showed. The older result, better than Salamence v1.6 with both sheet kinds together, stays what it is. No second run on these teams.
 
@@ -36,7 +36,7 @@ The Dragonite figures were played without AMX, a processor feature that cloud ma
 | 3. Adapts | Against strangers and returning teams: ready to test. **The half about habits can't be passed as written:** the habit players are so weak that nothing is left to win, and a bot could pass without reading a habit. Strong habit players **don't exist yet** (see 3 below) | 5 in 100 |
 | 4. Plays normal | Ready to test | 75 in 100 |
 | 5. Better on the real ladder | 500 games a side can only show about ten points; our edge is about one. **At the ladder machine's number of steps it is not shown:** 50.66 ± 0.69 [49.98, 51.35], 16,200 simulator games | 4 in 100 |
-| 6. Clean | Two rare faults in 16,000 games, one on each side; repaired, repair being tested | 50 in 100 |
+| 6. Clean | The strength test had two rare faults in 16,000 games, one on each side. Both are repaired; 4,100 games since then without any fault, slowest move 2.4 s, slowest preview 7.0 s. That can't rule out another fault as rare as those, and B's 70,000 games would find one more easily | 50 in 100 as written, about 25 with B |
 
 **All six together: well under 1 in 100.** What is within reach: "better than the newest Salamence", shown once already (by the build before the repair; the manager carried it over after the score was known); bars 4 and 6; bar 1 with more games.
 

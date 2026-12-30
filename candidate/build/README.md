@@ -13,3 +13,5 @@
 | `prove.sh DIR` | shows that the seal tests fail without the repair |
 
 Matches with it: `../match/pairs.sh`.
+
+4,100 clean games of `g3` in real Showdown (Dec 30): no fault. Raw: `../results/phase1/clean3/`.

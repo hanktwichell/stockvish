@@ -3200,3 +3200,12 @@ Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHI
 - **Recommendation on the page: B** (20,000 games in each of the two Salamence matches and in Dragonite's with open sheets), with its price and what may be said after a pass or a miss.
 - **Two things the test needs don't exist yet and the page says so:** strong players with a habit (bar 3; I build them by Jan 5) and the student exploiter (bar 2; by Jan 6). Both are tried on older engines only, never with the candidate.
 - [`FINAL_TEST_DETAILS.md`](FINAL_TEST_DETAILS.md) is rewritten to today (sixth version): opponents, candidate, teams already drawn, nine machines, hours. New there: the strength test already met Salamence v1.6, the one exception to "met only in the final test".
+
+### 02:10 UTC, Dec 30: 4,100 clean games of `g3`: no fault, no turn mended or odd; wide round 1 starts
+
+- **Expected:** no fault (85%), some mended turns, 0 to 2 odd ones. **What happened:** 41 units, 2,100 games closed and 2,000 open, 88,123 moves: **no illegal answer, no stand-in, no crash, no timeout, no refused choice; slowest move 2,448 ms, slowest preview 6,966 ms; no pair begun again.** By the rule the build is clean.
+- **Turns mended by themselves: 0. Odd: 0.** I had expected some mended ones. To be sure the zero is real I sent ten turns with a lock that is wrong on purpose through the same start script and harness: all ten lines came out on the error channel, which the runner writes to the logs kept with every unit. So the old mending and the new repair are both needed very rarely; these games say nothing about how the repair does in a real game, only the tests and the bent turns do.
+- Three program files, each with both sheet kinds: `f1a46446` (helpers 1, 2, 4, 5, 7, 8), `27b2fca6` (3, 6), `a5beeec7` (here). Raw and output: `results/phase1/clean3/`; `python3 candidate/match/clean.py candidate/results/phase1/clean3 cleanf 41`.
+- **What it can't rule out:** a fault as rare as the two of the strength test (one in 16,000 games a side) would have been missed three times in four.
+- **Fresh teams** for a possible second strength test, not drawn: 116 new sixes since Dec 24 that are neither known nor in Dec 29's draw (69 of them from Dec 29's events). Showdown rejects about a ninth, and the 21 it rejected yesterday are among them, so about 90 usable today.
+- **Wide round 1** was ordered at 02:10 on helpers 1 to 8, commit `22b98eaa6`, rule and seeds as written on Dec 29. One look when all eight matches are there.

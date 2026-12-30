@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-30 00:26 UTC
+Updated: 2026-12-30 02:20 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -13,10 +13,12 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **The check at the ladder machine's number of steps: not shown** (Dec 30, 00:22): 50.66 ± 0.69 [49.98, 51.35], 16,200 simulator games ([`LADDER_MACHINE.md`](LADDER_MACHINE.md)). Nothing changes because of it.
 
-**Running since Dec 29, 23:28 UTC (last machine 00:23): 4,100 clean games of `g3`,** job `cleanf`, commit `27b96dbdd`. Helper 1 units 1 to 5, 2: 6 to 10, 3: 11 to 15, 4: 16 to 20, 5: 21 to 25, 6: 26 to 29, 7: 30 to 33, 8: 34 to 37, machine 0: 38 to 41 (`S/cleanf0.sh`). Nothing beside them. Started again, only unfinished pairs are played.
+**4,100 clean games of `g3`: no fault** (Dec 30, 02:08), no turn mended or odd, slowest move 2,448 ms, preview 6,966 ms. Raw: `results/phase1/clean3/`.
+
+**Running since 02:10 UTC, Dec 30: wide round 1** ([`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)) on helpers 1 to 8, commit `22b98eaa6`: `candidate/lab/rounds/wideround.sh /root/swarm claude/garchomp-helper-N N 1 claude/garchomp-helper-5/w4.bin:6d5bda3a`. Helper 1 collects all shards and trains. **Nobody opens `wr.1.match.N.txt` before all eight are there;** then commit them raw and look once: `python3 candidate/lab/rounds/wideround.py 1 DIR`. 50.5 or more: round 2, the same script with `2` and `claude/garchomp-helper-1/wr1.bin:SHA8`. Below: closed.
 
 **Next, in the manager's order (21:12 and 21:22):**
-1. The clean games (running); read with `match/clean.py DIR cleanf 41`, count turns mended and odd, list every odd one.
+1. The clean games: done.
 2. The wide rounds by [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md), word for word; seeds and shards committed before the first step; start by Jan 2, over by Jan 4. A winner replaces the build only after a Showdown check, clean games and a strength test at 99% on teams that turned up after Dec 29's draw, all read by Jan 7. If anything is missing then, `g3` is the candidate.
 3. [`FINAL_TEST.md`](FINAL_TEST.md) finished by the evening of Dec 30.
 4. About Jan 8: freeze.
@@ -52,6 +54,7 @@ Bar odds (Dec 29): [`FINAL_TEST.md`](FINAL_TEST.md).
 - Finished tests are in the log only, their raw files under `../results/phase1/`.
 
 ## Also owed
+- Before the final test: strong players with a habit (bar 3, by Jan 5) and the student exploiter (bar 2's E2, by Jan 6), both tried on older engines only.
 - `store.py own:W:N clear` on every helper at the very end.
 - Jan 3: check the newest engines and count fresh teams again (`lab/fresh.py`); look at the best-of-three forecast.
 - Tell the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them (Salamence knows).
@@ -75,7 +78,7 @@ Bar odds (Dec 29): [`FINAL_TEST.md`](FINAL_TEST.md).
 - Both known illegal answers (own disguised Zoroark in v1.5, guessed Imprison in v1.6's candidate) are repaired in v1.6, our base.
 - How far off the move we play is from the best one was never measured; the proposal for it was withdrawn (it failed on made-up data). `lab/src/bin/arms.rs`, `arms.py` are unused.
 - Anything against strong people is untested. Every network is about 14 points off perfect knowledge on who wins; that isn't known to be reachable.
-- Two rare faults of the strength test (one a side in 16,000 games) are repaired in `g3`, not yet played. Our count of uses left out what Pressure takes; for benched and enemy Pokémon it still does (Salamence knows).
+- Two rare faults of the strength test (one a side in 16,000 games) are repaired in `g3`; 4,100 games since then without a fault. Our count of uses left out what Pressure takes; for benched and enemy Pokémon it still does (Salamence knows).
 - `lab/src/bin/many.rs` and `many.py` were changed on Dec 27 and have run on no real games.
 
 ## Only on this machine
