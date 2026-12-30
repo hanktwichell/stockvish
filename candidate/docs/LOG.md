@@ -3462,3 +3462,6 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - `g3` told the true stat points against `g3`, open sheets, 1 s, 4,000 games (seed 930100, track commit 3c25d347f), no fault. Its rule: stop if the upper end is under +2. Passed, narrowly. Expected 0 to +1.5.
 - A real inference gets part of it (the track's guess: +0.5). To be kept in 16,000 games at 99% it needs a true gain of about 0.9 for an even chance.
 - **Added before anything is built, stricter only:** count on the recorded open-sheet turns how much of the wrong "who moves first / is it a knockout" the inference recovers. Middle under one half: stopped without games. Otherwise the 4,000 games of its page.
+
+- **The manager's rule replaces mine for that count** (20:49, messages crossed, nothing built yet): under one third recovered: stop; one third or more: the 4,000 games (seed 930200), then 16,000 at 99%. The script is committed before the count, and it must be shown that `infer.js` never sees the true sets. The ceiling was recounted: +1.52 ± 1.49; not above 0 at 99%.
+- The student's test is read only after helpers 1 and 3 both show `e8af004493aa4d5b`; if they differ, the manager is told before any look.
