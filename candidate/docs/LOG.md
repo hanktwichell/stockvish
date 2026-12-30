@@ -3411,3 +3411,6 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - **Correction to the rule's text above:** the formes are rare (4 in 100 teams), but the percentage repair touches about three quarters of all positions. So this is a real strength match, not a formality.
 - **If it fails,** `g3` stays with its listed faults. No single repair is picked out of the patch afterwards without a new rule and a new match.
 - **E1b against `g4`:** if `g4` is frozen, first show that `g3` and `g4` make the same moves on the same seeds in the simulator. Until that is shown, E1b's network counts for `g3` only.
+
+## 13:38 UTC: repair1 on track 5's machine: a first start without a game
+- `pairs.sh` doesn't make the folder `W/nets` on a fresh machine and stopped with "a network is missing"; no game played. The folder is made by hand, the runner stays as it is, since all units must carry the same one. **`candidate/match/*` isn't to be changed until repair1 is over.** Track 5's number beside its test stays unfinished and unread (1,309 of 4,000).
