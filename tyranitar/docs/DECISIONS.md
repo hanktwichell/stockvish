@@ -484,3 +484,10 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   second visit. Why: each new position costs see x see judge evaluations and most are visited once.
 - `src/bin/regret.rs` is trusted only if it ranks v1.13 (see=6, first=24) best, see=6:first=0 between and v1.12's way worst, as the matches did.
 - A setting clearly better than v1.13's there goes to an 800-game simulator screen at 2 s; the tool alone decides nothing.
+
+## 2026-12-30: regret run r1, and a second run with a reference free of the network (session)
+- r1 (303 positions; difference to v1.13's see=6 in points given away by the mix, lower is better): v1.12's way +0.42 ± 0.30 (the tool agrees with the
+  matches there); see=6:first=0 -0.16 ± 0.28; see=6:start=3 +0.08 ± 0.25; start=2 +0.04 ± 0.20; see=8:start=3 -0.31 ± 0.20; see=4 +0.19 ± 0.22; see=8
+  -0.40 ± 0.19. Late widening at 6 gives more nodes (4,694 -> 7,573) but no better choices.
+- Caveat: the reference used ten of the network's actions, which may favour wide menus. So r2: new positions, a 20 s reference choosing 12 actions
+  without the network. The best arm, if better in both, plays 800 simulator games against v1.13 at 2 s.
