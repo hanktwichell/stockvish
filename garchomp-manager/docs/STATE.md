@@ -1,10 +1,10 @@
 # Garchomp manager: state
 
-Updated: 2026-12-29 22:57 UTC
+Updated: 2026-12-30 00:24 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
-This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. The owner wants the best bot by Jan 8 to 14, 2027, and at the least better than the newest Salamence; the aim and the six bars are unchanged. Fifteen levers (ideas for more strength) are finished, one is kept: the network after eight rounds of self-play (`dcc70495`) beats the one it replaces, `c64` (`46a47ab6`), with 51.54 ± 0.65 in the simulator and 51.08 ± 0.98 in real Showdown. **Strength test passed on Dec 29: 50.78 ± 0.68 [50.09, 51.46] over 16,000 Showdown games on fresh teams against Salamence v1.6.** Not shown: closed sheets alone (50.46 ± 0.99), machines without AMX, people. Bar 2 is not met and no way is known.
+This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. The owner wants the best bot by Jan 8 to 14, 2027, and at the least better than the newest Salamence; the aim and the six bars are unchanged. Fifteen levers (ideas for more strength) are finished, one is kept: the network after eight rounds of self-play (`dcc70495`) beats the one it replaces, `c64` (`46a47ab6`), with 51.54 ± 0.65 in the simulator and 51.08 ± 0.98 in real Showdown. **Strength test passed on Dec 29: 50.78 ± 0.68 [50.09, 51.46] over 16,000 Showdown games on fresh teams against Salamence v1.6.** Not shown: closed sheets alone (50.46 ± 0.99), the ladder machine's number of steps (50.66 ± 0.69 over 16,200 simulator games), people. Bar 2 is not met and no way is known.
 
 ## The job
 - Keep the builder moving without the owner. At each milestone and at least every two hours ask: was the rule written first? new seeds? real Showdown at full time? at least 600 paired games? a reachable gain or perfect knowledge? strength and exploitability at the same settings? what is the likeliest reason it fails and the cheapest test of that?
@@ -32,8 +32,8 @@ This machine runs only a sleep timer (about 2 hours) as a fallback wake-up: noth
 
 | Test | Where | Read | Rule |
 |---|---|---|---|
-| Check at the ladder machine's number of steps, 16,000 simulator games (`candidate/docs/LADDER_MACHINE.md`) | eight helpers, go given 21:12 Dec 29 | about three hours, once | lower end above 50 = "the gain holds at that number of steps" |
-| 4,000 clean games of `g3` (job `cleanf`) | builder and helpers, after the check above, not started | about 03:00 Dec 30 | no fault, moves and preview in time |
+| Wide rounds (`candidate/docs/WIDE_ROUNDS.md`), after the clean games | eight helpers, not started | each round once; over by Jan 4 | that page, word for word |
+| 4,000 clean games of `g3` (job `cleanf`) | builder and helpers, running since Dec 29, 23:28 | about 02:00 Dec 30 | no fault, moves and preview in time |
 
 ## Next steps
 Calendar: strength test as soon as its conditions are met, perhaps on the night of Dec 29, by Jan 7 at the latest; candidate frozen about Jan 8, final test 3.5 to 4.6 days on three machines, reserve to Jan 14.

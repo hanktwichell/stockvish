@@ -991,3 +991,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision, made after the score was known:** the result carries over. My condition 3 overlooked the shared random stream; it was meant to find other changes in play, and there are none. A shifted draw is another draw of the same kind, not another way of playing. Whoever reads the result should see this exception with it.
 - **Not shown:** the comparison with `c128` at preview (the patch doesn't touch the preview's code); why c128's previews don't always repeat.
 - **Next:** 4,000 clean games of g3 when the ladder-steps check is over.
+
+## 2026-12-30 00:24: Check at the ladder machine's number of steps: NOT SHOWN, by a hair
+- **Question:** is our build better than Salamence v1.6 at the ladder machine's steps (1,822 against 1,623)? Rule before: 16,200 simulator games, one look, lower end above 50.
+- **Happened:** **50.66 ± 0.69 [49.98, 51.35]**. Recounted by me from the 81 raw files (committed before the look, e5007d7f4; checksums right, 81 different seeds, 8,100 whole pairs): same number.
+- **Decision:** "not shown there". No games added, nothing changed in the build. Not a lever, the count of levers stays.
+- **Belief now:** the edge there is probably about the same as elsewhere, 0.7; expected odds were 60%.
+- **Running:** 4,100 clean games of `g3` (27b96dbdd), over about 02:00.
+- **Then:** the wide rounds may start. Seeds and shards were written before (9958340c7), the rule is unchanged; eight helpers instead of four change only the time.
