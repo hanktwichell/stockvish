@@ -582,3 +582,11 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - `tools/ladder_decisions.js` skipped 1,229 of the 5,139 new games for not knowing one team file; fixed (`820e81097`), and the fits are redone on all.
 - Next: `replies` and `brought` on the Dec 30 games, current against refitted (neither saw those games); then a candidate with networks refitted on all
   games, and the usual pass rule against v1.13.
+
+## 2026-12-30: m4 and p2 go on to the real-turn check; rule fixed beforehand (session)
+- On all 1,523 Dec 30 games (11,903 decisions): moves ladder.net 2.172 -> m4 2.0685 ± 0.027 (first guess 35.4 -> 37.1%); picks ladder.picks 3.982 -> p2
+  2.977 (8.0 -> 26.6%). m4 is m2's recipe plus older games and beats m2 (2.082), so it replaced m2 before any result of the check. Older games didn't
+  help the picks (p4 3.011); only recent games were worse (m3 2.121, p3 3.354).
+- The refit becomes the v1.14 candidate if it gains at preview or on turns by more than the error with no judge clearly against it. Then the shipped
+  networks are refitted with the Dec 30 games too, same recipe, and the usual pass rule follows; by the ladder-turns route also not behind v1.13 in 800
+  ladder-setup games.

@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-30 20:07 UTC
+Updated: 2026-12-30 20:26 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -29,10 +29,15 @@ Network files in `tyranitar/data/` as of v1.13.0, start of each sha256 (`moves.n
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17, `moves.net` 2c72c70def1c.
 
 ## Running now
-**v1.14, `S/w17/go2.sh` then `fit2.sh`, running** (about 20:00 UTC Dec 30 on): rows for the games the tool had skipped (marker `rows2.done`), then refits
-`p2`, `p3` (picks) and `m2`, `m3` (moves) on everything before Dec 30, scored on all Dec 30 games (marker `fit2.done`).
-- **First rule met** (first fits `p1`, `m1`; 957 of the 1,523 Dec 30 games, learned only from earlier ones): picks surprise 3.84 (`ladder.picks`, first
-  guess 11.1%) -> **3.05** (32.1%); moves 2.189 (`ladder.net`, 34.6%) -> **2.13 ± 0.035** (35.8%). So the predictors go stale within three days.
+**v1.14, `S/w17/real.sh`, running** since 20:26 UTC Dec 30, about 1 hour: v1.13's code, current against refitted networks (`m4.net`, `p2.picks`) on the
+Dec 30 games, which neither learned from. `brought` (previews; way `10` = the current picks at the ladder's 86% weight, `7297404c2`) and `replies`
+(turns, 200 ms, `play=8`). Output `S/w17/br.txt`, `rep.txt`; marker `real.done`.
+- **Rule, fixed now:** the refit becomes the v1.14 candidate if it gains at preview or on turns by more than the error with no judge clearly against it.
+  Shipped networks are then refitted with the Dec 30 games too (same recipe), and the usual pass rule follows (route by ladder turns: also not behind
+  v1.13 in 800 ladder-setup games). **Caution:** `cand13`'s refits gave small gains on replayed turns and none in games.
+- **Refits** (on games before Dec 30, scored on all 1,523 Dec 30 games, 11,903 decisions): moves `ladder.net` 2.172 (first guess 35.4%) -> `m4`
+  **2.0685 ± 0.027** (37.1%; `m2`'s recipe plus older games, `fit3.sh`; `m2` 2.082, only recent `m3` 2.121). Picks `ladder.picks` 3.982 (8.0%) -> `p2`
+  **2.977** (26.6%; with still older games `p4` 3.011, only recent `p3` 3.354). `real.sh` was restarted with `m4` in place of `m2` before any result.
 - `tools/ladder_decisions.js` had skipped 1,229 of the 5,139 new games: it didn't know the team in `engine/data/teams_dragonite_members.txt`. Fixed
   and pushed (`820e81097`).
 - **Next:** `replies` and `brought` (built from v1.13's code, `S/exp15/rel/release`) on the Dec 30 games, current against refitted, with networks that
@@ -89,7 +94,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read `fit2`, run the real-turn check, build the candidate; tell the owner that hidden sets are dropped.
+1. Read `real.sh` by the rule above; build the candidate if it passes; tell the owner that hidden sets are dropped.
 2. Follow v1.13 on the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
@@ -107,7 +112,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 |---|---|---|
 | `S/exp13`, `S/exp14`: **not pushed**, the failed `cand13`'s and `cand14`'s source and builds (`cand14`: `trust: 1.5` in `choose_worlds`); `exp13/head`: `replies_h` | 25 MB for `exp13` when last measured | source only by writing it again |
 | `S/exp15/tyranitar`: `cand15`'s source (now on the branch); build `S/cand15`; `S/v11/go15.sh`, `S/v13/match15.py`, `q15.sh`, `pass.py`, `final.sh`; `S/te41` | size not measured | from `c9c32516a`: embed `moves.net`, `see: 6, first: 24` |
-| `S/w17`: ladder rows for the refit check (made from public ladder games; may hold players' names, never commit) | size not measured | `go*.sh`, `fit*.sh`, with `S/tgt12`'s `decisions` and `picks` |
+| `S/w17`: ladder rows for the refit check (made from public ladder games; may hold players' names, never commit) | size not measured | `go*.sh`, `fit*.sh`, `real.sh` and the new networks, with `S/tgt12`'s `decisions` and `picks` |
 | `S/w16`: private harness copy, `patch.py`, `p2.py`, `run*.sh`, `read.py`, `guess*.js`, `prior.js`, outputs `m/`; `S/tz1e` | size not measured | `patch.py` and small edits on a copy of `engine/harness`; `tz1e` from `804102837` |
 | `S/w15`: lesson rows `s1.rows`, networks `b1.net`, `q1.net`, `big.py`, `gen.sh`, `ceil.sh`, copies of `moves` and `regret`, `r1.sh`, `r2.sh`, `m1.sh`, `m2.sh` and outputs; `S/exp16`: their build | about 0.4 GB | rows: about 1 h with `src/bin/moves.rs` (seed 101) |
 | `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py`, `swap*.sh` with their patched arena (the `:other` and `stray` work; `panel15`, `panel16`, `pol/`) | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |
