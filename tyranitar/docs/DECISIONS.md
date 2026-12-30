@@ -622,3 +622,12 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 
 ## 2026-12-30: cand17's networks are on the branch before it has passed (session)
 - `376dcc5e9` ("v1.14 candidate, not released") puts the four refitted predictors in `tyranitar/data/`; v1.13.0 is `b259b8a74`. Reason not given.
+
+## 2026-12-30: cand17 fails one condition; not sent; put to the owner (session, by the rule fixed beforehand)
+- 23:38 UTC: against v1.13 over 800 ladder-setup games 391-409, 48.9% ± 3.5 (open 48.8 ± 4.9, hidden 49.0 ± 4.9, no errors). The rule was at least 50%,
+  no margin. Within the error, so it doesn't show the candidate weaker either. No extra games to try to turn it.
+- Not sent to the Integrator; v1.13 stays on both ladders. The owner's "previews count" (as the session read it) was on condition that all other tests
+  pass, so it doesn't apply.
+- Whether to send it anyway is being put to the owner; until then it is not released. The refitted files (`376dcc5e9`) stay; if the owner says no,
+  restore v1.13's four from `b259b8a74`. The Salamence and Dragonite games still run and inform the decision; passing them doesn't overturn the failed
+  condition.
