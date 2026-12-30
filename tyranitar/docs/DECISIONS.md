@@ -590,3 +590,14 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - The refit becomes the v1.14 candidate if it gains at preview or on turns by more than the error with no judge clearly against it. Then the shipped
   networks are refitted with the Dec 30 games too, same recipe, and the usual pass rule follows; by the ladder-turns route also not behind v1.13 in 800
   ladder-setup games.
+
+## 2026-12-30: the refit is the v1.14 candidate, cand17 (session, by the rule fixed beforehand)
+- Previews, 1,523 Dec 30 games: refitted over current picks +1.09 points a game (95% +0.70 to +1.48). Turns, 9,208: m4 over ladder.net +0.13 (own
+  judge), +0.09 (first engine's), +0.08 (played out) points a turn, none outside the error. A gain at preview, no judge clearly against.
+- cand17 is v1.13's code with four refitted predictors, fitted on everything including Dec 30.
+- Still to do: 800 ladder-setup games against v1.13 (not behind, no margin, as for cand13), 960 Salamence and 1,000 Dragonite games on v1.13's games,
+  unit tests, safety run.
+
+## 2026-12-30: open point for the owner: do previews count for the ladder route? (session)
+- The pass rule's ladder route asks for gains on real ladder turns by more than the error; cand17's proven gain is at previews. All other tests run
+  meanwhile; it is not sent on the preview gain unless the owner says previews count.
