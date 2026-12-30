@@ -3467,3 +3467,10 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - The student's test is read only after helpers 1 and 3 both show `e8af004493aa4d5b`; if they differ, the manager is told before any look.
 
 - **Final word on the bar** (manager, 20:50, after both messages had crossed; nothing built or counted yet): **one half**, not one third. The other conditions stay.
+
+## Dec 30, 20:59 UTC: track 3, part B (working out stat points): dropped at the count
+
+- Recovered -0.13 [-0.24, -0.02], needed 0.5 (track commit e5850adef; script and rule committed before, a7ccee42d). Turns where the guess gets "who moves first" or "is it a knockout" wrong: g3's draws 15.9 in 100 [14.3, 17.6], with `infer.js` 18.0 [16.2, 19.8]; 1,318 turns, 139 games. No games are played. It saw no true spread (all changed in 5,348 records: the same output byte for byte).
+- Seen afterwards, no rule on it: `infer.js` starts from a poorer guess (29.7) and learns down to 18.0, g3 starts from usage lists and learns nothing. Evidence applied to g3's own draws is an idea for after the final test, not a second try now.
+- `cleang`: units 21 to 32 now on track 3's machine, 33 to 40 on the helpers after the student's test (replaces the division of 19:58).
+- Closed: 14 levers, tracks 2, 3 (its repairs live on in g4), 4 and 5. Open: tracks 1 and 6.

@@ -29,6 +29,8 @@ A point is one more win in 100 games. *Ceiling*: the most an idea could give, me
 **A hole in the calendar:** the strength test needs new teams, and all usable ones were drawn on Dec 29. Few tournaments are played over New Year. I count on Jan 3. If there are fewer than 30, I propose, now and not then: the 75 teams of the first try again with new seeds, and the sentence says so. The 100 locked ones stay locked.
 
 ## Ideas for after the final test
+
+- **Stat points from evidence, on top of our own draws** (track 3, Dec 30): told exactly they are worth +1.52 ± 1.49 (open sheets, 1 s; not above 0 at 99%). `infer.js` alone is worse than drawing from usage lists (18.0 against 15.9 turns in 100 wrong), but it learns a lot from a poor start (29.7). Not tried: weighting our draws by the same evidence.
 Small, unproven, and too small to show in any match there is time for before Jan 8.
 - **Show the network the evolved board** (track 2, Dec 30, "not shown" as a track): mixing `r8`'s answer to the board after a coming Mega Evolution into its answer to today's, at about 0.4, took 5.0% [+2.3, +7.6] off its squared error on 5,936 such boards. It was the best of several lines for information, so expect less. Worth about 0.3 points at equal steps by our estimate, before the second network call is paid. Files: `candidate/tracks/2/` on claude/garchomp-track-2.
 - **The first number for `g3`'s own network:** typical error 12.6 points against perfect knowledge on who wins (13,000 positions of its own games at 100 steps). A yardstick for later networks, on the same positions only.
