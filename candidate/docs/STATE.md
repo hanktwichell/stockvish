@@ -17,11 +17,11 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **The wide rounds are closed** (Dec 30, 08:20, [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)): round 1 51.19 ± 0.64, round 2 50.52 ± 0.64 [49.89, 51.16] against their start `w4`, needed a lower end above 50.5. No match at one second, no second strength test: **`g3` is the candidate.** **Running since 08:22: 16,000 more clean games of `g3`** (job `cleanf`, units 42 to 201, 20 a helper, commit `27b96dbdd`; rule in the log), over about 16:00 UTC; then `python3 candidate/match/clean.py DIR cleanf 201` with the 41 old units beside them.
 
-**Dec 30, 09:04: the owner accepted the final test without the ladder part** ("yes. i approve everything", [`DECISIONS.md`](DECISIONS.md)). Not frozen yet: Tyranitar v1.13 came out before he was asked, and which version counts is with him. **09:05: "mega swarm development"**: up to eight more helpers (the manager's number), one idea each. Eight independent proposals are due 10:20, then the page `MEGA_SWARM.md` goes to the manager, then sessions start. `g3` stays the candidate unless something beats it in 16,000 games (99%). Runners and reader of the final test: [`../final/`](../final/).
+**Dec 30, 09:04: the owner accepted the final test without the ladder part** ("yes. i approve everything", [`DECISIONS.md`](DECISIONS.md)). Not frozen yet: Tyranitar v1.13 came out before he was asked, and which version counts is with him. **09:05: "mega swarm development"**: up to eight more helpers (the manager's number), one idea each. Eight independent proposals are in; [`MEGA_SWARM.md`](MEGA_SWARM.md) ranks six tracks and waits for the manager, then sessions start. `g3` stays the candidate unless something beats it in 16,000 games (99%). Runners and reader of the final test: [`../final/`](../final/).
 
 **On machine 0, meanwhile:**
 - **Strong habit players** ([`../habit/`](../habit/README.md)): **stopped by the rule** (Dec 30, 06:20): only four of twelve count (1, 2, 4, 8), six were needed. Using the four is a change of the final test, the owner's choice. No Showdown games of them until then.
-- **The student exploiter** ([`../student/`](../student/README.md)): tuned and frozen; its one test (12,000 games against Metagross v0.2) runs since 06:16 in `S/student/test`, about three hours. One look: `python3 candidate/student/read.py S/student/test/student.txt S/student/test/twin.txt`, raw committed first.
+- **The student exploiter** ([`../student/`](../student/README.md)): **counts** (09:28): 64.6 ± 8.1, learning +6.1 ± 3.9. Bar 2's second line can be played, once it has reached 55 at 10 s against 2 s too.
 
 **Next, in the manager's order (21:12 and 21:22):**
 1. The clean games: done.

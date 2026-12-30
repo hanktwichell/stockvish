@@ -3310,3 +3310,21 @@ Against an older Salamence (the bench's, 50 steps; the student 250), 8 runs of 2
 - **Tyranitar v1.13** came out at 01:42, after the engines were last looked at (00:30) and before the owner was asked. Builder's omission. The owner is asked which version counts; until then the rules aren't frozen.
 - **Strangers and habits of bar 3 are played on Showdown** (manager, 09:10): strangers with 12,000 games a side and margin -2, not the easier 3,000 and -4 the details allowed.
 - **Runners and reader for bars 1, 3 and 4 are written** ([`../final/`](../final/)), not run yet.
+
+### 09:28 UTC, Dec 30: the student exploiter COUNTS: 64.6 ± 8.1, learning +6.1 ± 3.9 (its one look)
+Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs of 200 games each for the student and its twin against Metagross v0.2, 12,000 games, none missing. Raw committed before the look (`878a6c634`): `results/phase1/student/{student,twin}.txt.xz`. Command: `python3 candidate/student/read.py student.txt twin.txt`; counted again from the raw games by a second script, same numbers.
+
+| Games 101 to 200 | Score |
+|---|---|
+| student | **64.6 ± 8.1** (needed 55) |
+| its twin, which never learns | 58.5 ± 8.6 |
+| **learning** | **+6.1 ± 3.9** (needed: lower end above 0) |
+| learning, open / closed sheets | +5.8 ± 5.2 / +6.6 ± 6.3 |
+| learning, games 1 to 100 | +5.4 ± 3.4 |
+
+- **Expected:** student 60 (55 to 65), learning +7 (0 to 14), both conditions 55%. **Happened:** both met.
+- **It counts as an exploiter,** so bar 2's second line will be played and can end in "fail", no longer only in "not shown". Before that it has to reach 55 again at 10 s against 2 s, as the page asks.
+- **Bad news for bar 2:** an opponent without any copy of us can learn to beat an engine that always plays its likeliest move, and ours does that.
+- **What it doesn't show:** nothing about the candidate, which it never met. 58.5 of the 64.6 come from thinking five times as long. Teams were the same for 200 games, the opponent was one engine. What part is learned at preview, from sets, and from moves isn't separated.
+- **Described only:** its guess at the reply is right in 37% of the turns after learning, 31% before. It plays another move than the safe one on 31% of its turns.
+- **Use for us:** the first clear proof that learning an opponent pays in games. It becomes track 1 of [`MEGA_SWARM.md`](MEGA_SWARM.md).

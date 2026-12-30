@@ -28,3 +28,5 @@ If either fails, E2's line in the final test reads "not shown", never "pass", as
 - 24 games against Metagross v0.2 on seed 62900 were played for faults alone; the file was deleted unread. No fault.
 - 30 runs stay 30 runs: at the spread seen (17 points a run) they show learning to within about 6 points.
 - **Expected now:** student 60 (55 to 65), learning +7 (0 to 14). Odds: 55 or more 80%, learning shown 60%, both 55%.
+
+**Result (Dec 30, 09:28 UTC, one look): it COUNTS.** Student 64.6 ± 8.1, twin 58.5 ± 8.6, learning +6.1 ± 3.9 in games 101 to 200. Log, same date. Next: 55 or more at 10 s against 2 s before bar 2 is played.
