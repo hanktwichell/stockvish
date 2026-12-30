@@ -1,0 +1,175 @@
+|t:|1798625426
+|gametype|doubles
+|player|p1|Opponent|1|1951
+|player|p2|StockvishDragonite|102|2246
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798625436
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798625438
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Ceruledge|atk|1
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sylveon
+|-damage|p1b: Sylveon|55/100
+|move|p1b: Sylveon|Yawn|p2b: Ceruledge
+|-start|p2b: Ceruledge|move: Yawn|[of] p1b: Sylveon
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798625440
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Incineroar|Fake Out|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Staraptor|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Staraptor|74/192
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798625443
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Staraptor|atk|1
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Brave Bird|p1b: Sylveon
+|-damage|p1b: Sylveon|13/100
+|-damage|p2b: Staraptor|46/192|[from] Recoil
+|move|p1b: Sylveon|Hyper Beam|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-mustrecharge|p1b: Sylveon
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798625444
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|turn|4
+|
+|t:|1798625446
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|cant|p1b: Sylveon|recharge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798625448
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p1b: Sylveon|Detect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|68/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1b: Sylveon|[spread] p1a
+|-activate|p1b: Sylveon|move: Protect
+|-damage|p1a: Sneasler|20/100y
+|-status|p1a: Sneasler|frz
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798625451
+|cant|p1a: Sneasler|frz
+|move|p2b: Staraptor|Close Combat|p1b: Sylveon
+|-resisted|p1b: Sylveon|1
+|-damage|p1b: Sylveon|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Sylveon
+|move|p2a: Ninetales|Freeze-Dry|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798625451
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|switch|p1b: Salamence|Salamence-Mega, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-boost|p2b: Staraptor|atk|1
+|turn|7
+|
+|t:|1798625453
+|move|p1a: Incineroar|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|125/149
+|move|p2b: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Incineroar
+|cant|p2a: Ninetales|flinch
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|upkeep
+|turn|8
+|
+|t:|1798625456
+|move|p1b: Salamence|Draco Meteor|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2b: Staraptor
+|move|p2a: Ninetales|Freeze-Dry|p1b: Salamence
+|-supereffective|p1b: Salamence|2
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|win|StockvishDragonite
