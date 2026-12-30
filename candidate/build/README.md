@@ -15,3 +15,5 @@
 Matches with it: `../match/pairs.sh`.
 
 4,100 clean games of `g3` in real Showdown (Dec 30): no fault. Raw: `../results/phase1/clean3/`.
+
+**`g4`** (Dec 30): `PATCH=g4.patch bash build.sh DIR`: `g3` and track 3's repairs of what the search believes (Leech Seed, binding moves, Glaive Rush, Curse, Destiny Bond; formes taken in battle; the opponent's health behind a shown percentage; Trace on a Mega). Takes `g3`'s place only by the rule in `../docs/LOG.md` (job `repair1`).
