@@ -49,6 +49,14 @@ Commit messages from before that day use other numbers for some versions; the li
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
 games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
 
+## Metagross v0.4 against the newest versions, closed sheets, without AMX
+
+Running since December 30, 2026: Metagross v0.4 (`ef59aac2`) against Dragonite v1.15 (`30ceec1c`), Salamence v1.6 (`8b0896f8`) and Tyranitar v1.13 (`b259b8a7`), 2,250 games with closed sheets for each pair,
+played like the round below.
+
+Metagross v0.4 replaced v0.3 on the normal ladder that day. It is v0.3 with a team preview that expects, for half, what ladder opponents tend to bring (`pk=0.5`), and a repair for the move Imprison.
+That preview was learned from people on the ladder, so matches between engines may not show what it gains. There are no matches with open sheets: there v0.4 would play as v0.3 did, but for the repair, and the ladder still has v0.2.
+
 ## Tyranitar v1.13 and Metagross v0.3 against the newest versions, without AMX
 
 Played December 30, 2026: Tyranitar v1.13 (`b259b8a7`) and Metagross v0.3 (`54f7c92e`) against each other, against Dragonite (v1.14.1, `669ed34f`, with open sheets and v1.15, `30ceec1c`, with closed ones) and against
