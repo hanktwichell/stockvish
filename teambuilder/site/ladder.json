@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 143,
+  "up": 135,
   "at": "2026-12-30T12"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -143,15 +143,15 @@
       "pts": -6
      },
      {
-      "mon": "Tyranitar",
-      "w": 197,
-      "l": 136,
+      "mon": "Floette-Eternal",
+      "w": 150,
+      "l": 86,
       "pts": -5
      },
      {
-      "mon": "Tatsugiri",
-      "w": 111,
-      "l": 78,
+      "mon": "Tyranitar",
+      "w": 197,
+      "l": 136,
       "pts": -5
      }
     ],
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 4244,
+    "games": 4246,
     "weak": [
      {
       "mon": "Armarouge",
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 4244,
+    "games": 4246,
     "weak": [
      {
       "mon": "Armarouge",
@@ -711,15 +711,15 @@
       "pts": -13
      },
      {
-      "mon": "Tyranitar",
-      "w": 43,
-      "l": 48,
-      "pts": -11
-     },
-     {
       "mon": "Gholdengo",
       "w": 57,
       "l": 58,
+      "pts": -11
+     },
+     {
+      "mon": "Tyranitar",
+      "w": 43,
+      "l": 48,
       "pts": -11
      },
      {
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 4244,
+    "games": 4246,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1127,15 +1127,15 @@
       "pts": 11
      },
      {
+      "mon": "Rillaboom",
+      "w": 188,
+      "l": 86,
+      "pts": 11
+     },
+     {
       "mon": "Froslass",
       "w": 71,
       "l": 35,
-      "pts": 10
-     },
-     {
-      "mon": "Heatran",
-      "w": 113,
-      "l": 59,
       "pts": 10
      }
     ]
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 4244,
+    "games": 4246,
     "weak": [
      {
       "mon": "Armarouge",
@@ -3033,7 +3033,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-30T13:45:00.000Z",
+ "trialsTo": "2026-12-30T13:56:44.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3052,7 +3052,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1315,
+    "games": 1321,
     "weak": [
      {
       "mon": "Primarina",
@@ -3222,7 +3222,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 954,
+    "games": 956,
     "weak": [
      {
       "mon": "Arcanine-Hisui",
@@ -3258,7 +3258,7 @@
      },
      {
       "mon": "Golisopod",
-      "w": 111,
+      "w": 112,
       "l": 32,
       "pts": 10
      },
@@ -3398,8 +3398,14 @@
    },
    "sim": null,
    "foes": {
-    "games": 272,
+    "games": 273,
     "weak": [
+     {
+      "mon": "Incineroar",
+      "w": 11,
+      "l": 9,
+      "pts": -5
+     },
      {
       "mon": "Froslass",
       "w": 60,
@@ -4115,15 +4121,15 @@
       "pts": 9
      },
      {
-      "mon": "Rillaboom",
-      "w": 50,
-      "l": 17,
-      "pts": 6
-     },
-     {
       "mon": "Golisopod",
       "w": 37,
       "l": 15,
+      "pts": 6
+     },
+     {
+      "mon": "Rillaboom",
+      "w": 50,
+      "l": 17,
       "pts": 6
      }
     ]
@@ -4264,15 +4270,15 @@
       "pts": -6
      },
      {
-      "mon": "Tyranitar",
-      "w": 197,
-      "l": 136,
+      "mon": "Floette-Eternal",
+      "w": 150,
+      "l": 86,
       "pts": -5
      },
      {
-      "mon": "Tatsugiri",
-      "w": 111,
-      "l": 78,
+      "mon": "Tyranitar",
+      "w": 197,
+      "l": 136,
       "pts": -5
      }
     ],
@@ -4426,7 +4432,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 4244,
+    "games": 4246,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4617,15 +4623,15 @@
       "pts": -6
      },
      {
-      "mon": "Tyranitar",
-      "w": 197,
-      "l": 136,
+      "mon": "Floette-Eternal",
+      "w": 150,
+      "l": 86,
       "pts": -5
      },
      {
-      "mon": "Tatsugiri",
-      "w": 111,
-      "l": 78,
+      "mon": "Tyranitar",
+      "w": 197,
+      "l": 136,
       "pts": -5
      }
     ],
@@ -4820,8 +4826,8 @@
       "pts": 8
      },
      {
-      "mon": "Gholdengo",
-      "w": 112,
+      "mon": "Froslass",
+      "w": 85,
       "l": 42,
       "pts": 8
      },
@@ -5304,9 +5310,9 @@
       "pts": -10
      },
      {
-      "mon": "Golisopod",
-      "w": 6,
-      "l": 21,
+      "mon": "Gholdengo",
+      "w": 11,
+      "l": 23,
       "pts": -9
      }
     ],
