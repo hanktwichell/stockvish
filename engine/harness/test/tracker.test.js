@@ -373,3 +373,25 @@ test('a player who leaves the room keeps their name', () => {
   for (const l of ['|player|p1|Ann|1|', '|player|p2|Bob|2|', '|player|p1|', '|player|p2||']) t.feed(l);
   assert.deepStrictEqual([t.sides.p1.name, t.sides.p2.name], ['Ann', 'Bob']);
 });
+
+test('a disguised Zoroark and the Pokémon it looks like stay apart when both are out', () => {
+  const mon = (name, details, hp, ability) => ({ident: `p2: ${name}`, details, condition: hp, baseAbility: ability, ability, moves: [], stats: {}});
+  const request = {side: {id: 'p2', pokemon: [mon('Zoroark', 'Zoroark-Hisui, L50, M', '132/132', 'illusion'),
+    mon('Whimsicott', 'Whimsicott, L50, M', '137/137', 'prankster'), mon('Regidrago', 'Regidrago, L50', '277/277', 'dragonsmaw')]}};
+  const log = hp => ['|poke|p2|Zoroark-Hisui, L50, M|', '|poke|p2|Whimsicott, L50, M|', '|poke|p2|Regidrago, L50|',
+    `|switch|p2a: Regidrago|Regidrago, L50|${hp(132)}`, `|switch|p2b: Whimsicott|Whimsicott, L50, M|${hp(137)}`, '|turn|1',
+    '|move|p2a: Regidrago|Flamethrower|p1b: Kingambit', '|upkeep', '|turn|2', `|switch|p2b: Regidrago|Regidrago, L50|${hp(277)}`,
+    '|move|p2b: Regidrago|Dragon Pulse|p1a: Kingambit', '|move|p2a: Regidrago|Protect|p2a: Regidrago', '|-singleturn|p2a: Regidrago|Protect', '|upkeep', '|turn|3'];
+  const {Tracker} = require('../tracker');
+  const sees = {p2: new Tracker({perspective: 'p2'}), p1: new Tracker({perspective: 'p1'})};
+  sees.p2.applyRequest(request);
+  sees.p2.feedAll(log(m => `${m}/${m}`)); sees.p1.feedAll(log(() => '100/100'));
+  for (const [who, t] of Object.entries(sees)) {
+    const [a, b] = t.sides.p2.active;
+    assert.deepStrictEqual([a.name, b.name], ['Zoroark', 'Regidrago'], who);
+    assert.deepStrictEqual([a.moves, a.lastMove, a.protectCount], [['flamethrower', 'protect'], 'protect', 1], who);
+    assert.deepStrictEqual([b.moves, b.lastMove, b.protectCount], [['dragonpulse'], 'dragonpulse', 0], who);
+    t.feedAll(['|replace|p2a: Zoroark|Zoroark-Hisui, L50, M', '|move|p2a: Zoroark|Bitter Malice|p1a: Kingambit']);
+    assert.deepStrictEqual([t.sides.p2.active[0], a.lastMove, t.sides.p2.mons.length], [a, 'bittermalice', 3], who);
+  }
+});

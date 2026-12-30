@@ -1,0 +1,148 @@
+|t:|1798408892
+|gametype|doubles
+|player|p1|Opponent|2|1920
+|player|p2|StockvishDragonite|102|1908
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798408895
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798408897
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|move|p1b: Sneasler|Fake Out|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1a: Kingambit|Iron Head|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|124/178
+|
+|upkeep
+|turn|2
+|
+|t:|1798408899
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p1a: Kingambit|Sucker Punch|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p2b: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|67/100
+|-unboost|p1a: Kingambit|def|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|
+|upkeep
+|
+|t:|1798408901
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798408904
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|168/207
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|81/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Salamence
+|-damage|p1b: Salamence|51/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798408907
+|move|p2a: Kingambit|Sucker Punch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|36/100
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798408908
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|turn|5
+|
+|t:|1798408910
+|move|p1a: Sneasler|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|230/277
+|move|p1b: Salamence|Hyper Voice|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Regidrago|101/277
+|-damage|p2b: Basculegion|108/195
+|cant|p2a: Regidrago|flinch
+|move|p2b: Basculegion|Last Respects|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|upkeep
+|
+|t:|1798408911
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798408913
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Regidrago
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798408915
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

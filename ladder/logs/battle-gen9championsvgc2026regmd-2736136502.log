@@ -1,0 +1,145 @@
+|t:|1798572126
+|gametype|doubles
+|player|p1|Opponent|101|1664
+|player|p2|Stockvishy|101|1747
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798572136
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|184/184
+|switch|p2b: Rillaboom|Rillaboom, L50, M|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798572143
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Arcanine|Flare Blitz|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Garchomp
+|-damage|p1b: Garchomp|20/100y
+|-damage|p2b: Rillaboom|175/199|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-damage|p2b: Rillaboom|124/199|[from] Recoil
+|
+|-heal|p1b: Garchomp|26/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|136/199|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798572158
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2b: Rillaboom|112/199|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|move|p2a: Arcanine|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-heal|p2b: Rillaboom|124/199|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798572163
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1a: Floette|Floette-Mega, L50, F|100/100
+|-ability|p1a: Floette|Fairy Aura
+|turn|3
+|
+|t:|1798572175
+|move|p2b: Rillaboom|Grassy Glide|p1a: Floette
+|-damage|p1a: Floette|42/100
+|move|p1b: Whimsicott|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|55/199
+|move|p1a: Floette|Dazzling Gleam|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|133/184
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Arcanine|Flare Blitz|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|
+|-heal|p1b: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p1a: Floette|48/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|144/184|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798572176
+|switch|p2b: Raichu|Raichu, L50, F|161/161
+|turn|4
+|
+|t:|1798572188
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Arcanine|Extreme Speed|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-heal|p1b: Whimsicott|12/100|[from] Grassy Terrain
+|-heal|p1a: Floette|54/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|155/184|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798572196
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Floette|Moonblast|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Arcanine|Flare Blitz|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-heal|p1b: Whimsicott|18/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|166/184|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798572196
+|switch|p2b: Annihilape|Annihilape, L50, M|215/215
+|turn|6
+|
+|t:|1798572203
+|move|p1b: Whimsicott|Moonblast|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|111/215
+|move|p2a: Arcanine|Flare Blitz|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|win|Stockvishy

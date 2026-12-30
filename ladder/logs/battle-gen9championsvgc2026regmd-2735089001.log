@@ -1,0 +1,118 @@
+|t:|1798380520
+|gametype|doubles
+|player|p1|Opponent|266|1864
+|player|p2|Stockvishy|170|1820
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798380530
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Gardevoir|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798380538
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Rillaboom|Fake Out|p1b: Gardevoir
+|-damage|p1b: Gardevoir|74/100
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Salamence|Hyper Voice|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|64/100
+|-damage|p1b: Gardevoir|34/100
+|cant|p1b: Gardevoir|flinch
+|
+|-heal|p1b: Gardevoir|39/100|[from] Grassy Terrain
+|-heal|p1a: Indeedee|70/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798380544
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Rillaboom|Wood Hammer|p1a: Indeedee
+|-crit|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Rillaboom|170/204|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|-damage|p2b: Rillaboom|129/204|[from] Recoil
+|move|p1b: Gardevoir|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Rillaboom|45/204
+|faint|p2a: Salamence
+|
+|-heal|p2b: Rillaboom|57/204|[from] Grassy Terrain
+|-heal|p1b: Gardevoir|45/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798380548
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798380553
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2a: Arcanine|Head Smash|p1a: Regidrago
+|-damage|p1a: Regidrago|7/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Arcanine|186/202
+|-damage|p2b: Rillaboom|45/204
+|-damage|p1a: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1a: Regidrago
+|
+|-heal|p2a: Arcanine|198/202|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|57/204|[from] Grassy Terrain
+|-heal|p1b: Gardevoir|51/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798380554
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|4
+|
+|t:|1798380556
+|move|p1b: Gardevoir|Protect||[still]
+|-fail|p1b: Gardevoir
+|move|p2a: Arcanine|Flare Blitz|p1b: Gardevoir
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|move|p2b: Rillaboom|High Horsepower|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Stockvishy

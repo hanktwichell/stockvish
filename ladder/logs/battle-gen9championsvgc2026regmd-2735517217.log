@@ -1,0 +1,146 @@
+|t:|1798463524
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2037
+|player|p2|Opponent|169|1995
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798463533
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798463537
+|move|p1a: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|87/100
+|cant|p2b: Sneasler|flinch
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Milotic|Hypnosis|p2a: Kingambit|[miss]
+|-miss|p1b: Milotic|p2a: Kingambit
+|
+|upkeep
+|turn|2
+|
+|t:|1798463540
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-crit|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Milotic
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798463542
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798463545
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p2b: Sneasler|92/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798463547
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|50/100g
+|move|p2a: Kingambit|Sucker Punch|p1a: Arcanine
+|-damage|p1a: Arcanine|63/172
+|move|p2b: Sneasler|Gunk Shot|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-heal|p2b: Sneasler|56/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|73/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798463550
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Arcanine|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|5
+|
+|t:|1798463554
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|47/100
+|move|p1a: Arcanine|Extreme Speed|p2b: Sneasler
+|-damage|p2b: Sneasler|13/100
+|cant|p2b: Sneasler|flinch
+|move|p2a: Salamence|Draco Meteor|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1a: Arcanine
+|
+|-heal|p2b: Sneasler|19/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798463558
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Sneasler|Gunk Shot|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|-heal|p2b: Sneasler|24/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798463560
+|move|p1b: Raichu|Protect||[still]
+|-fail|p1b: Raichu
+|move|p2b: Sneasler|Gunk Shot|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|win|Opponent

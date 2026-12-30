@@ -1,0 +1,201 @@
+|t:|1798478493
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1890
+|player|p2|Opponent|170|1824
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798478501
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Golisopod|Golisopod, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798478507
+|switch|p1b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Pelipper|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2a: Pelipper|Tailwind|p2a: Pelipper
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Golisopod|Leech Life|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|108/162
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798478512
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Pelipper|Hurricane|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Milotic|Hypnosis|p2b: Archaludon
+|-status|p2b: Archaludon|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798478517
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|move|p2a: Pelipper|Weather Ball|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|138/207
+|cant|p2b: Archaludon|slp
+|move|p1a: Milotic|Hypnosis|p2a: Pelipper
+|-status|p2a: Pelipper|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Rillaboom|150/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798478523
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|cant|p2a: Pelipper|slp
+|cant|p2b: Archaludon|slp
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798478527
+|move|p1b: Raichu|Zap Cannon|p2a: Pelipper
+|-supereffective|p2a: Pelipper|2
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|-curestatus|p2b: Archaludon|slp|[msg]
+|move|p2b: Archaludon|Electro Shot||[still]
+|-activate|p1b: Raichu|ability: Lightning Rod
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Raichu
+|-ability|p1b: Raichu|Lightning Rod|boost
+|-boost|p1b: Raichu|spa|1
+|move|p1a: Milotic|Hypnosis|p2b: Archaludon
+|-status|p2b: Archaludon|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798478527
+|switch|p2a: Golisopod|Golisopod-Mega, L50, F|100/100
+|turn|6
+|
+|t:|1798478531
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|cant|p2b: Archaludon|slp
+|move|p1b: Raichu|Zap Cannon|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|53/100 slp
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1a: Milotic|Hypnosis|p2a: Golisopod
+|-status|p2a: Golisopod|slp|[from] move: Hypnosis
+|cant|p2a: Golisopod|slp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798478535
+|-curestatus|p2b: Archaludon|slp|[msg]
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Golisopod
+|-crit|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798478535
+|switch|p2a: Basculegion|Basculegion-F, L50, F|100/100
+|turn|8
+|
+|t:|1798478540
+|move|p2a: Basculegion|Muddy Water|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|177/202
+|-damage|p1b: Raichu|38/137
+|move|p1b: Raichu|Focus Blast|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|move|p1a: Milotic|Hypnosis|p2a: Basculegion
+|-status|p2a: Basculegion|slp|[from] move: Hypnosis
+|
+|-weather|none
+|-heal|p1a: Milotic|189/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798478544
+|switch|p1a: Rillaboom|Rillaboom, L50, F|150/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Raichu|Zap Cannon|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100 slp
+|cant|p2a: Basculegion|slp
+|
+|-heal|p1b: Raichu|46/137|[from] Grassy Terrain
+|-heal|p2a: Basculegion|6/100 slp|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|162/207|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798478546
+|switch|p1b: Milotic|Milotic, L50, M|189/202
+|-curestatus|p2a: Basculegion|slp|[msg]
+|move|p2a: Basculegion|Shadow Ball|p1a: Rillaboom
+|-damage|p1a: Rillaboom|74/207
+|move|p1a: Rillaboom|High Horsepower|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|StockvishMetagross

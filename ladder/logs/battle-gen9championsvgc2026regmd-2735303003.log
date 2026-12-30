@@ -1,0 +1,188 @@
+|t:|1798416824
+|gametype|doubles
+|player|p1|Opponent|169|1979
+|player|p2|StockvishMetagross|170|1831
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798416832
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798416836
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Dondozo|Order Up|p2a: Indeedee
+|-damage|p2a: Indeedee|94/177
+|-boost|p1a: Dondozo|atk|1
+|move|p2a: Indeedee|Psychic|p1a: Dondozo
+|-damage|p1a: Dondozo|78/100
+|
+|-heal|p1a: Dondozo|84/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798416839
+|move|p1a: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|62/168
+|-boost|p1a: Dondozo|atk|1
+|move|p2b: Dragonite|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|52/100
+|move|p2a: Indeedee|Psychic|p1a: Dondozo
+|-damage|p1a: Dondozo|31/100
+|-unboost|p1a: Dondozo|spd|1
+|
+|-heal|p1a: Dondozo|37/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798416841
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Dondozo|Order Up|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|-boost|p1a: Dondozo|atk|1
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|
+|-heal|p1a: Dondozo|44/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798416843
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798416846
+|move|p2a: Sneasler|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|18/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2b: Dragonite|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|upkeep
+|
+|t:|1798416846
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798416849
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Sneasler|Fake Out|p2b: Dragonite
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-activate|p2b: Dragonite|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|59/100
+|-status|p1a: Sneasler|slp
+|move|p1b: Tatsugiri|Draco Meteor|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|-unboost|p1b: Tatsugiri|spa|2
+|faint|p2a: Sneasler
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798416850
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798416852
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|cant|p1a: Sneasler|slp
+|move|p2b: Dragonite|Dragon Pulse|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Basculegion|Last Respects|p1b: Golisopod
+|-damage|p1b: Golisopod|12/100
+|-activate|p1b: Golisopod|ability: Emergency Exit
+|
+|t:|1798416853
+|switch|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F|100/100
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798416853
+|switch|p1a: Golisopod|Golisopod, L50, M|12/100
+|turn|7
+|
+|t:|1798416857
+|move|p1a: Golisopod|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|82/210
+|move|p1b: Tatsugiri|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|
+|upkeep
+|turn|8
+|
+|t:|1798416859
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Tatsugiri|Dragon Pulse|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p1a: Golisopod|Iron Head|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798416862
+|move|p2b: Dragonite|Dragon Pulse|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|2/100
+|move|p1b: Tatsugiri|Dragon Pulse|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|win|Opponent

@@ -1,0 +1,130 @@
+|t:|1798432259
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2067
+|player|p2|Opponent|2|1939
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798432268
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Delphox|Delphox, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|turn|1
+|
+|t:|1798432271
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p1b: Sneasler|Fake Out|p2b: Sylveon
+|-damage|p2b: Sylveon|85/100
+|move|p2a: Delphox|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|cant|p2b: Sylveon|flinch
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798432272
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1798432274
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p2a: Delphox|Heat Wave|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Basculegion|171/210
+|-damage|p1b: Kingambit|45/207
+|
+|upkeep
+|
+|t:|1798432274
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798432276
+|move|p1b: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|move|p1a: Basculegion|Liquidation|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p2b: Basculegion|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798432277
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798432279
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|move|p1a: Basculegion|Liquidation|p2a: Kingambit
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|18/100
+|-unboost|p2a: Kingambit|def|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|
+|upkeep
+|turn|5
+|
+|t:|1798432281
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Farigiraf|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798432283
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Basculegion|Last Respects|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|StockvishSalamence

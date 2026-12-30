@@ -1,0 +1,209 @@
+|t:|1798452268
+|gametype|doubles
+|player|p1|Opponent|265|1946
+|player|p2|StockvishDragonite|102|2087
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798452274
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|1
+|
+|t:|1798452299
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|26/100
+|move|p1b: Raichu|Zap Cannon|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|upkeep
+|
+|t:|1798452299
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798452315
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|38/100
+|move|p1a: Primarina|Hyper Voice|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Kingambit|117/207
+|-damage|p2b: Basculegion|142/195
+|
+|-heal|p2b: Basculegion|154/195|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|43/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|129/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798452327
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2b: Basculegion|166/195|[from] Grassy Terrain
+|-heal|p2a: Kingambit|141/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798452328
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|26/100
+|turn|4
+|
+|t:|1798452333
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|move|p2a: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Primarina|Moonblast|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|100/178
+|
+|-heal|p2b: Ceruledge|111/178|[from] Grassy Terrain
+|-heal|p2a: Kingambit|153/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798452334
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|5
+|
+|t:|1798452339
+|move|p2b: Ceruledge|Bitter Blade|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|74/100
+|-heal|p2b: Ceruledge|134/178|[from] drain|[of] p1a: Primarina
+|move|p1b: Heatran|Substitute|p1b: Heatran
+|-start|p1b: Heatran|Substitute
+|-damage|p1b: Heatran|75/100
+|move|p1a: Primarina|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-heal|p2b: Ceruledge|145/178|[from] Grassy Terrain
+|-heal|p1b: Heatran|81/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|80/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|86/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798452340
+|switch|p2a: Basculegion|Basculegion, L50, M|166/195
+|turn|6
+|
+|t:|1798452343
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-activate|p1b: Heatran|move: Substitute|[damage]
+|move|p2a: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p1b: Heatran|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|39/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|83/178|[from] item: Sitrus Berry
+|
+|-heal|p2a: Basculegion|178/195|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|94/178|[from] Grassy Terrain
+|-heal|p1b: Heatran|87/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798452346
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Basculegion|Liquidation|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798452348
+|move|p2b: Basculegion|Aqua Jet|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-end|p1b: Heatran|Substitute
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|67/100
+|move|p1b: Heatran|Substitute|p1b: Heatran
+|-start|p1b: Heatran|Substitute
+|-damage|p1b: Heatran|42/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798452350
+|move|p2b: Basculegion|Aqua Jet|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-end|p1b: Heatran|Substitute
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|22/100
+|move|p1b: Heatran|Substitute|p1b: Heatran
+|-fail|p1b: Heatran|move: Substitute|[weak]
+|
+|upkeep
+|turn|10
+|
+|t:|1798452352
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|68/195
+|
+|upkeep
+|turn|11
+|
+|t:|1798452355
+|move|p2b: Basculegion|Last Respects|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|StockvishDragonite

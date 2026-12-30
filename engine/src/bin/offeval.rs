@@ -26,6 +26,8 @@
 //! `--unseen 1` also takes the turns on which the opponent was knocked out (or flinched) before it moved, which left no
 //! record of its choice: about one in four. A draw of what it may have been stands for it (`HumanModel::probs_unseen`).
 //! Without them, settings are only judged where the foe lived to move, which flatters hedging against Protect.
+//! `--fill FILE` writes the records with each opponent's choice, the draws included, as `theirs` and stops: every later
+//! run on that file, whatever its seed, judges the same choices.
 //!
 //! SIDES.txt: lines "BATTLE_ID SIDE" (SIDE 0 for p1): the sides to play (the opponent is the other side).
 //! SETTING: colon-separated `hp=X` (human prior weight, default 0.9), `sh=X` (Protect shrink,
@@ -87,12 +89,45 @@ struct Setting {
     cl: Option<String>,
     /// how many guesses at what is hidden, with `cl=` (`nd=N`, 4 as the ladder's player)
     nd: usize,
+    /// another engine that speaks the protocol chooses, from the record's `closed` state (`mv=PATH[@K=V,...]` with its $SAL_SET)
+    mv: Option<String>,
+}
+
+thread_local! { static MOVERS: std::cell::RefCell<std::collections::HashMap<String, (std::process::Child, std::io::BufReader<std::process::ChildStdout>)>> = Default::default(); }
+
+/// The engine `mv`'s choice in the state, among `all`; None when it answers with none of them.
+fn ask(mv: &str, state: &serde_json::Value, ms: u64, b: &Battle, s: usize, all: &[Choice]) -> Option<usize> {
+    use std::io::Write;
+    MOVERS.with(|m| {
+        let mut m = m.borrow_mut();
+        let (child, out) = m.entry(mv.to_string()).or_insert_with(|| {
+            let (path, set) = mv.split_once('@').unwrap_or((mv, ""));
+            let mut c = std::process::Command::new(path);
+            c.env("SAL_SET", set.replace(',', ":")).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped());
+            let mut c = c.spawn().expect("mv=PATH");
+            let o = std::io::BufReader::new(c.stdout.take().unwrap());
+            (c, o)
+        });
+        writeln!(child.stdin.as_mut().unwrap(), "position {state}\ngo movetime {ms} threads 1\nisready").unwrap();
+        let (mut line, mut best) = (String::new(), None);
+        while line.clear() == () && out.read_line(&mut line).unwrap() > 0 && line.trim() != "readyok" {
+            if let Some(x) = line.strip_prefix("bestmove ") {
+                best = all.iter().position(|c| b.choice_string(s, c) == x.trim());
+                if best.is_none() {
+                    eprintln!("mv=: no such choice here: {}", x.trim());
+                }
+            }
+        }
+        best
+    })
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, pm: None, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, fp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, who: false, chose: None, us: None, cl: None, nd: 4 };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, pm: None, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, fp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, who: false, chose: None, us: None, cl: None, nd: 4, mv: None };
     for p in s.split(':') {
-        if let Some(v) = p.strip_prefix("hp=") {
+        if let Some(v) = p.strip_prefix("mv=") {
+            x.mv = Some(v.to_string());
+        } else if let Some(v) = p.strip_prefix("hp=") {
             x.hp = v.parse().unwrap();
         } else if let Some(v) = p.strip_prefix("sh=") {
             x.sh = Some(v.parse().unwrap());
@@ -283,6 +318,7 @@ fn main() {
         a.drain(i..i + 2);
         f
     });
+    let fill = a.iter().position(|x| x == "--fill").map(|i| a.drain(i..i + 2).nth(1).unwrap());
     let choices = a.iter().position(|x| x == "--choices").map(|i| {
         let f = a[i + 1].clone();
         a.drain(i..i + 2);
@@ -325,6 +361,7 @@ fn main() {
     let mut names: Vec<String> = vec![];
     let need_real = settings.iter().any(|x| x.fixed == Some(true) && x.chose.is_none());
     let who = who_file();
+    let mut filled = fill.map(|f| std::io::BufWriter::new(std::fs::File::create(f).unwrap()));
     let lost = unseen.then(|| vgc::search::human::load_model(&format!("{}+unseen", std::env::var("VGC_HUMAN").expect("--unseen 1 needs $VGC_HUMAN").trim_end_matches("+unseen"))).expect("$VGC_HUMAN"));
     for line in std::io::BufReader::new(std::fs::File::open(&a[0]).unwrap()).lines() {
         let Ok(v) = serde_json::from_str::<serde_json::Value>(&line.unwrap()) else { continue };
@@ -365,7 +402,12 @@ fn main() {
                 }
                 b.legal_choices(o, false).iter().find(|c| c.slots == slots).copied()
             };
-            let Some(theirs) = played(o) else { continue };
+            // drawn and written down by an earlier `--fill`, or what it really chose
+            let theirs = match v["theirs"].as_str() {
+                Some(t) => b.legal_choices(o, false).iter().find(|c| b.choice_string(o, c) == t).copied(),
+                None => played(o),
+            };
+            let Some(theirs) = theirs else { continue };
             let real = played(s);
             if need_real && real.is_none() {
                 continue;
@@ -377,9 +419,18 @@ fn main() {
             if let Some(n) = who.get(&g) {
                 closed["who"] = n.clone().into();
             }
+            if let Some(w) = &mut filled {
+                use std::io::Write;
+                let mut v = v.clone();
+                v["theirs"] = b.choice_string(o, &theirs).into();
+                writeln!(w, "{v}").unwrap();
+            }
             pos.push((b, s, theirs, op.clone(), hb.clone(), closed, real));
             names.push(g.clone());
         }
+    }
+    if filled.is_some() {
+        return println!("{} positions written", pos.len());
     }
     pos.truncate(max);
     // `--choices FILE`: what an earlier run's settings chose, line for line
@@ -460,7 +511,11 @@ fn main() {
                                     vgc::search::human::HABITS.with(|c| *c.borrow_mut() = hb.clone().filter(|_| st.op));
                                     vgc::search::human::set_who(1 - *s, closed["who"].as_str().filter(|_| st.who));
                                     vgc::search::human::set_who(*s, st.us);
-                                    let r = if st.fixed == Some(true) { None } else { Some(match &st.cl {
+                                    let other = st.mv.as_ref().map(|mv| {
+                                        let all = b.legal_choices(*s, false);
+                                        all[ask(mv, &closed[st.cl.as_deref().unwrap_or("now")], st.ms.unwrap_or(ms), b, *s, &all).unwrap_or(0)]
+                                    });
+                                    let r = if st.fixed == Some(true) || other.is_some() { None } else { Some(match &st.cl {
                                         // guesses at what was hidden, as the ladder's player searches
                                         Some(name) => {
                                             let boards: Vec<Battle> = determinizations(&closed[name], st.nd, seed).unwrap().into_iter().map(|q| q.battle).collect();
@@ -482,6 +537,7 @@ fn main() {
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(None));
                                     vgc::search::eval::MODEL.with(|c| c.set(None));
                                     let ours = match (&r, st.st) {
+                                        (None, _) if other.is_some() => other.unwrap(),
                                         (None, _) if st.chose.is_some() => b.legal_choices(*s, false)[before.unwrap()[st.chose.unwrap()]],
                                         (None, _) => real.unwrap(),
                                         (Some(r), Some(style)) => vgc::search::style::pick(style, b, *s, r, &mut vgc::rng::Xoshiro::new(seed ^ 0x5717)),

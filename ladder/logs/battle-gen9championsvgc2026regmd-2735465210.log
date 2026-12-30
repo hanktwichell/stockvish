@@ -1,0 +1,176 @@
+|t:|1798451326
+|gametype|doubles
+|player|p1|Opponent|170|1809
+|player|p2|StockvishMetagross|170|1841
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798451335
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Volcarona|Volcarona, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798451377
+|move|p1a: Raichu|Fake Out|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|163/172
+|cant|p2a: Arcanine|flinch
+|move|p1b: Volcarona|Quiver Dance|p1b: Volcarona
+|-boost|p1b: Volcarona|spa|1
+|-boost|p1b: Volcarona|spd|1
+|-boost|p1b: Volcarona|spe|1
+|move|p2b: Rillaboom|Wood Hammer|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Rillaboom|154/207|[from] Recoil
+|
+|-heal|p2a: Arcanine|172/172|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|166/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798451377
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798451419
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|76/100
+|move|p1b: Volcarona|Flamethrower|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Arcanine|Head Smash|p1b: Volcarona
+|-supereffective|p1b: Volcarona|2
+|-damage|p1b: Volcarona|0 fnt
+|faint|p1b: Volcarona
+|
+|-heal|p1a: Rillaboom|82/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798451420
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|3
+|
+|t:|1798451462
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-heal|p1a: Rillaboom|88/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798451504
+|move|p1a: Rillaboom|Grassy Glide|p2a: Arcanine
+|-damage|p2a: Arcanine|123/172
+|move|p1b: Basculegion|Last Respects|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p2b: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Staraptor|103/162|[from] Recoil
+|
+|upkeep
+|
+|t:|1798451505
+|switch|p2a: Milotic|Milotic, L50, M|202/202
+|turn|5
+|
+|t:|1798451508
+|move|p1b: Basculegion|Last Respects|p2a: Milotic
+|-damage|p2a: Milotic|24/202
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|33/100
+|-damage|p2b: Staraptor|60/162|[from] Recoil
+|move|p2a: Milotic|Hypnosis|p1b: Basculegion
+|-status|p1b: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Basculegion|40/100 slp|[from] Grassy Terrain
+|-heal|p2a: Milotic|36/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|48/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798451510
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|cant|p1b: Basculegion|slp
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-heal|p2a: Milotic|60/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798451513
+|move|p2b: Staraptor|Tailwind||[still]
+|-fail|p2b: Staraptor
+|cant|p1b: Basculegion|slp
+|move|p2a: Milotic|Hypnosis|p1b: Basculegion|[miss]
+|-miss|p2a: Milotic|p1b: Basculegion
+|
+|-heal|p2a: Milotic|72/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798451516
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|-curestatus|p1b: Basculegion|slp|[msg]
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-heal|p2a: Milotic|84/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798451518
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Staraptor|34/162|[from] Recoil
+|
+|win|StockvishMetagross

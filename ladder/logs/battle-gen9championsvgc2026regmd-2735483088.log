@@ -1,0 +1,165 @@
+|t:|1798455829
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1885
+|player|p2|Opponent|169|2072
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798455837
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798455840
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|move|p1a: Raichu|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|97/100
+|move|p1b: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|29/100
+|cant|p2b: Kingambit|flinch
+|
+|-heal|p2b: Kingambit|36/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798455844
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|66/100
+|-status|p2a: Rillaboom|par
+|move|p1b: Arcanine|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Kingambit|42/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798455844
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|turn|3
+|
+|t:|1798455847
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|20/137
+|move|p1a: Raichu|Zap Cannon|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-heal|p1a: Raichu|28/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798455848
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798455851
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Basculegion|Aqua Jet|p1a: Gholdengo
+|-damage|p1a: Gholdengo|112/164
+|move|p2a: Salamence|Hyper Voice|p1b: Arcanine|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Gholdengo|73/164
+|-damage|p1b: Arcanine|129/172
+|move|p1b: Arcanine|Head Smash|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|33/100
+|
+|-heal|p1b: Arcanine|139/172|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|83/164|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798455853
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Basculegion|Last Respects|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p1b: Arcanine|Head Smash|p2a: Salamence|[miss]
+|-miss|p1b: Arcanine|p2a: Salamence
+|
+|-heal|p1b: Arcanine|149/172|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798455853
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798455856
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Salamence|Hyper Voice|p1b: Arcanine|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|27/207
+|
+|-heal|p1b: Arcanine|159/172|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|39/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798455858
+|move|p1a: Rillaboom|Grassy Glide|p2a: Salamence
+|-resisted|p2a: Salamence|2
+|-damage|p2a: Salamence|23/100
+|move|p2a: Salamence|Draco Meteor|p1b: Arcanine
+|-damage|p1b: Arcanine|14/172
+|-unboost|p2a: Salamence|spa|2
+|move|p1b: Arcanine|Head Smash|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|win|StockvishMetagross

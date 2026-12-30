@@ -1,0 +1,183 @@
+|t:|1798495733
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1937
+|player|p2|Opponent|169|1853
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798495741
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|1
+|
+|t:|1798495744
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Raichu|Focus Blast|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|45/207
+|
+|-heal|p1a: Kingambit|57/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798495746
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|move|p2a: Rillaboom|Fake Out||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Fake Out|[of] p2a: Rillaboom
+|move|p2b: Raichu|Zap Cannon|p1a: Farigiraf
+|-damage|p1a: Farigiraf|116/224
+|-status|p1a: Farigiraf|par
+|move|p1b: Dragonite|Dragon Pulse|p2b: Raichu
+|-damage|p2b: Raichu|38/100
+|
+|-heal|p2b: Raichu|44/100|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|130/224 par|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798495748
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p2a: Rillaboom|U-turn|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-heal|p2b: Raichu|50/100g|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|144/224 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798495752
+|switch|p1a: Kingambit|Kingambit, L50, F|57/207
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p2a: Rillaboom|Wood Hammer|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2a: Rillaboom|90/100|[from] Recoil
+|
+|-heal|p2b: Raichu|56/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798495754
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|5
+|
+|t:|1798495757
+|move|p1a: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Sneasler|140/155|[from] item: Life Orb
+|move|p1b: Dragonite|Dragon Pulse|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-heal|p1a: Sneasler|149/155|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798495758
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|turn|6
+|
+|t:|1798495760
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Whimsicott|Encore|p1b: Dragonite
+|-start|p1b: Dragonite|Encore
+|move|p1b: Dragonite|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|upkeep
+|turn|7
+|
+|t:|1798495762
+|switch|p1b: Farigiraf|Farigiraf, L50, F|144/224 par
+|move|p2a: Whimsicott|Encore||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Encore|[of] p2a: Whimsicott
+|move|p1a: Sneasler|Dire Claw|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|2
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|-damage|p1a: Sneasler|134/155|[from] item: Life Orb
+|
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798495764
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|9
+|
+|t:|1798495766
+|switch|p1b: Dragonite|Dragonite-Mega, L50, F|168/168
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798495769
+|switch|p1b: Farigiraf|Farigiraf, L50, F|144/224 par
+|move|p1a: Sneasler|Close Combat|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Whimsicott
+|-damage|p1a: Sneasler|119/155|[from] item: Life Orb
+|
+|win|StockvishTyranitar

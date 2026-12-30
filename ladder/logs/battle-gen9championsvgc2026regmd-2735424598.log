@@ -1,0 +1,146 @@
+|t:|1798440521
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2131
+|player|p2|Opponent|169|2022
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798440529
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|151/151
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798440531
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|59/100
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798440532
+|switch|p2a: Dondozo|Dondozo, L50, F|100/100
+|turn|2
+|
+|t:|1798440534
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|switch|p1b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Dondozo|atk|1
+|-unboost|p2b: Tatsugiri|atk|1
+|move|p1a: Raichu|Zap Cannon|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|30/100
+|-status|p2a: Dondozo|par
+|move|p2a: Dondozo|Earthquake|p1b: Staraptor|[spread] p1a
+|-immune|p1b: Staraptor
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-heal|p2a: Dondozo|36/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798440537
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|3
+|
+|t:|1798440539
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1a: Ninetales|Freeze-Dry|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798440540
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|turn|4
+|
+|t:|1798440542
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1a: Ninetales|Freeze-Dry|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798440544
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Ninetales|Freeze-Dry|p2b: Tatsugiri
+|-supereffective|p2b: Tatsugiri|2
+|-damage|p2b: Tatsugiri|9/100
+|move|p2b: Tatsugiri|Muddy Water|p1a: Ninetales|[spread] p1a,p1b
+|-damage|p1a: Ninetales|90/178
+|-damage|p1b: Kingambit|93/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798440546
+|move|p1a: Ninetales|Blizzard|p2a: Froslass
+|-resisted|p2a: Froslass|1
+|-damage|p2a: Froslass|70/100
+|move|p2a: Froslass|Blizzard|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Ninetales|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Ninetales|60/178
+|-damage|p1b: Kingambit|60/207
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|StockvishTyranitar

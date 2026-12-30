@@ -1,0 +1,197 @@
+|t:|1798434121
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2014
+|player|p2|Opponent|169|1774
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, M|
+|teampreview|4
+|
+|t:|1798434129
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798434132
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|12/100
+|-status|p2a: Rillaboom|psn
+|move|p2a: Rillaboom|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Kingambit|Iron Head|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|18/100 psn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|5/100 psn|[from] psn
+|upkeep
+|
+|t:|1798434132
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798434135
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|move|p1b: Basculegion|Aqua Jet|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|48/100
+|move|p2b: Ninetales|Aurora Veil|p2b: Ninetales
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Kingambit|Iron Head|p2b: Ninetales
+|-supereffective|p2b: Ninetales|2
+|-damage|p2b: Ninetales|5/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Ninetales|11/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|54/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798434137
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Basculegion|atk|1
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|93/100
+|move|p1a: Kingambit|Iron Head|p2b: Salamence
+|-damage|p2b: Salamence|36/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Heatran|60/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798434140
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|166/207
+|move|p2a: Heatran|Heat Wave|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|4/207
+|move|p1a: Kingambit|Low Kick|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Kingambit|16/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798434140
+|switch|p2a: Rillaboom|Rillaboom, L50, F|5/100 psn
+|turn|5
+|
+|t:|1798434142
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|move|p2b: Salamence|Hyper Voice|p1b: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|154/224
+|-damage|p1b: Basculegion|120/210
+|move|p1b: Basculegion|Liquidation|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|none
+|-heal|p1b: Basculegion|133/210|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|168/224|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798434143
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|11/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|6
+|
+|t:|1798434145
+|move|p1b: Basculegion|Aqua Jet|p2a: Ninetales
+|-damage|p2a: Ninetales|1/100
+|move|p2a: Ninetales|Blizzard|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Farigiraf|128/224
+|-damage|p1b: Basculegion|106/210
+|move|p2b: Salamence|Draco Meteor|p1a: Farigiraf
+|-damage|p1a: Farigiraf|22/224
+|-unboost|p2b: Salamence|spa|2
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|78/224|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Psychic|p2b: Salamence
+|-damage|p2b: Salamence|12/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798434147
+|move|p1b: Basculegion|Aqua Jet|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Salamence|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|45/224
+|-damage|p1b: Basculegion|66/210
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798434149
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798434151
+|move|p1a: Farigiraf|Helping Hand|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Basculegion|Liquidation|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|StockvishMetagross

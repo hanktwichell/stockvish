@@ -1,0 +1,210 @@
+|t:|1798448405
+|gametype|doubles
+|player|p1|Opponent|265|1822
+|player|p2|StockvishSalamence|102|2089
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798448425
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Volcarona|Volcarona, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798448451
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p2b: Sneasler|Fake Out|p1b: Volcarona
+|-damage|p1b: Volcarona|83/100
+|move|p1a: Basculegion|Aqua Jet|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|177/210
+|cant|p1b: Volcarona|flinch
+|
+|-heal|p1b: Volcarona|89/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798448476
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|move|p2a: Basculegion|Liquidation|p1b: Volcarona
+|-activate|p1b: Volcarona|move: Protect
+|
+|-heal|p1b: Volcarona|95/100|[from] Grassy Terrain
+|-heal|p1b: Volcarona|100/100|[from] item: Leftovers
+|-heal|p2a: Basculegion|190/210|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798448505
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|move|p1a: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|121/155
+|cant|p2b: Sneasler|flinch
+|move|p1b: Volcarona|Heat Wave|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|134/168
+|-damage|p2b: Sneasler|48/155
+|
+|-heal|p2b: Sneasler|57/155|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798448519
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|73/100
+|move|p1b: Volcarona|Quiver Dance|p1b: Volcarona
+|-boost|p1b: Volcarona|spa|1
+|-boost|p1b: Volcarona|spd|1
+|-boost|p1b: Volcarona|spe|1
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|
+|-heal|p2b: Sneasler|66/155|[from] Grassy Terrain
+|-heal|p1a: Basculegion|80/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798448532
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|53/100
+|move|p2a: Dragonite|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Volcarona|Heat Wave|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|97/168
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798448533
+|switch|p2b: Basculegion|Basculegion, L50, M|190/210
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|6
+|
+|t:|1798448541
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|
+|-heal|p2b: Basculegion|203/210|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798448547
+|move|p1b: Volcarona|Protect||[still]
+|-fail|p1b: Volcarona
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Volcarona
+|-damage|p1b: Volcarona|16/100
+|move|p2a: Kingambit|Iron Head|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-heal|p1b: Volcarona|22/100|[from] item: Leftovers
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798448552
+|move|p2b: Basculegion|Aqua Jet|p1b: Volcarona
+|-supereffective|p1b: Volcarona|1
+|-damage|p1b: Volcarona|0 fnt
+|-status|p2b: Basculegion|brn|[from] ability: Flame Body|[of] p1b: Volcarona
+|faint|p1b: Volcarona
+|move|p1a: Floette|Moonblast|p2b: Basculegion
+|-crit|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Kingambit|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|1/100
+|
+|upkeep
+|
+|t:|1798448553
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Dragonite|Dragonite-Mega, L50, M|97/168
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|9
+|
+|t:|1798448557
+|move|p1b: Rillaboom|Fake Out|p2b: Dragonite
+|-damage|p2b: Dragonite|77/168
+|move|p2a: Kingambit|Sucker Punch|p1a: Floette
+|-resisted|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|cant|p2b: Dragonite|flinch
+|
+|upkeep
+|turn|10
+|
+|t:|1798448559
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|22/100
+|move|p1b: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|105/207
+|
+|-heal|p2a: Kingambit|117/207|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|28/100|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798448561
+|move|p1b: Rillaboom|Grassy Glide|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|88/207
+|move|p2b: Dragonite|Dragon Pulse|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|33/207
+|move|p2a: Kingambit|Low Kick|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|StockvishSalamence

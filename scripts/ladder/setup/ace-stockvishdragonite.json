@@ -1,13 +1,13 @@
 {
- "version": "1.9",
+ "version": "1.14.1",
  "per": 250,
  "spec": {
-  "ace2": "eng:2000:cts:pv=8000:rc=6:rh=/tmp/claude-0/s/101101452924/scratchpad/ladder/v1.9/engine/data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=/tmp/claude-0/s/101101452924/scratchpad/ladder/v1.9/engine/data/candidates/vnet_v16.json:h=/tmp/claude-0/s/101101452924/scratchpad/ladder/v1.9/engine/data/candidates/human_policy_v16.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/shared/mem-shared.json:style=cautious:te=5:op:hb:tp:own:rp=/tmp/claude-0/s/101101452924/scratchpad/ladder/v1.9/engine/data/candidates/reply_v17.json:ag=1:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/v1.9/engine/target/release/engine"
+  "ace1": "eng:2000:cts:pv=8000:rc=3:pm=0,0,1@/tmp/claude-0/s/101101452924/scratchpad/ladder/v1.14.1/engine/data/candidates/salamence_net.bin:lk=0.3//tmp/claude-0/s/101101452924/scratchpad/ladder/v1.14.1/engine/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=/tmp/claude-0/s/101101452924/scratchpad/ladder/v1.14.1/engine/data/candidates/vnet_v16.json:h=/tmp/claude-0/s/101101452924/scratchpad/ladder/v1.14.1/engine/data/candidates/human_policy_v16.json:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/shared/mem-shared.json:pick=max:style=cautious:te=5:op:hb:bk:tp:own:rp=/tmp/claude-0/s/101101452924/scratchpad/ladder/v1.14.1/engine/data/candidates/reply_v17.json:ag=1:um:book=/tmp/claude-0/s/101101452924/scratchpad/ladder/v1.14.1/engine/data/candidates/book_team_s.jsonl:mb:mv=/tmp/claude-0/s/101101452924/scratchpad/ladder/mover-1.6look/mover.sh:ms=floor=1,pfloor=1,learn=1,people=ladder,ph=0.6,pe=0,ps=0,cap=0.5,habit=ladder,wont=0.5,pgames=6,pmost=0.9,pvnet=own,pvgrid=1,look=/tmp/claude-0/s/101101452924/scratchpad/ladder/v1.14.1/engine/data/candidates/look_v114.bin,lshare=0.3:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/v1.14.1/engine/target/release/engine"
  },
  "combos": [
   {
-   "file": "n-martyrs-staraptor-regidrago.txt",
-   "arm": "ace2"
+   "file": "n-team-s-basculegion-regidrago.txt",
+   "arm": "ace1"
   }
  ]
 }

@@ -1,0 +1,193 @@
+|t:|1798494865
+|gametype|doubles
+|player|p1|Opponent|169|1796
+|player|p2|StockvishTyranitar|265|2052
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798494873
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798494876
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Regidrago|Dragon Energy|p2a: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|39/168
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Heatran|Heat Wave|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|upkeep
+|
+|t:|1798494878
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1798494880
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Farigiraf|Helping Hand|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Basculegion|Last Respects|p1a: Golisopod
+|-damage|p1a: Golisopod|10/100
+|move|p1b: Heatran|Heat Wave|p2a: Basculegion|[spread] p2a
+|-miss|p1b: Heatran|p2b: Farigiraf
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|168/210
+|move|p1a: Golisopod|Leech Life|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|90/210
+|-heal|p1a: Golisopod|32/100|[from] drain|[of] p2a: Basculegion
+|
+|upkeep
+|turn|3
+|
+|t:|1798494882
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Basculegion|Last Respects|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2b: Farigiraf|Psychic|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798494885
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Basculegion|Last Respects|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|move|p1b: Heatran|Earth Power|p2a: Basculegion
+|-damage|p2a: Basculegion|16/210
+|
+|upkeep
+|
+|t:|1798494887
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798494890
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Farigiraf|Psychic|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798494893
+|move|p1a: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Heatran|Heat Wave|p2b: Farigiraf|[miss]
+|-miss|p1b: Heatran|p2b: Farigiraf
+|move|p2b: Farigiraf|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|turn|7
+|
+|t:|1798494895
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Heatran|Heat Wave|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798494897
+|move|p1b: Heatran|Heat Wave|p2b: Farigiraf
+|-damage|p2b: Farigiraf|137/224
+|-status|p2b: Farigiraf|brn
+|move|p2b: Farigiraf|Psychic|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|86/100
+|
+|-damage|p2b: Farigiraf|123/224 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1798494899
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Heatran|Heat Wave|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|-damage|p2b: Farigiraf|109/224 brn|[from] brn
+|upkeep
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|165/224 brn|[from] item: Sitrus Berry
+|turn|10
+|
+|t:|1798494901
+|move|p2b: Farigiraf|Protect||[still]
+|-fail|p2b: Farigiraf
+|move|p1b: Heatran|Heat Wave|p2b: Farigiraf
+|-damage|p2b: Farigiraf|81/224 brn
+|
+|-damage|p2b: Farigiraf|67/224 brn|[from] brn
+|upkeep
+|turn|11
+|
+|t:|1798494903
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Heatran|Heat Wave|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|-damage|p2b: Farigiraf|53/224 brn|[from] brn
+|upkeep
+|turn|12
+|
+|t:|1798494906
+|move|p1b: Heatran|Heat Wave|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|win|Opponent

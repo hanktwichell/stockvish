@@ -94,6 +94,7 @@ function recorder() {
   }};
 }
 
+const looked = m => { for (const t of m.thinking || []) if (t.preview) for (const s of t.info) { const y = /searches (\d+).*?judge (\w+)/.exec(s); if (y) return `${y[1]} ${y[2]}`; } return null; };
 (async () => {
   for (const {b: block, x, i, j, set, n} of order) {
     const id = key(block, x); if (done.has(id)) continue;
@@ -114,8 +115,12 @@ function recorder() {
       ...Object.fromEntries(K.flatMap((k, z) => [[k + '_team', teams[z ? j : i].name.replace('Stockvish/', '')]])),
       brought: Object.fromEntries(K.map((k, z) => [k, last[ap ^ z].mons.map(m => m[0])])), left: Object.fromEntries(K.map((k, z) => [k, last[ap ^ z].mons.filter(m => m[1] > 0).length])),
       // what went wrong for each player this game (engine's answer not used, engine restarted, ...)
-      trouble: Object.fromEntries(K.map((k, z) => [k, Object.fromEntries(['fallbacks', 'rejected', 'trapped', 'illegal', 'corrected', 'errors', 'timeouts', 'crashes', 'restarts'].map(s => [s, (player[z].stats[s] || 0) - (before[z][s] || 0)]).filter(y => y[1]))])),
+      trouble: Object.fromEntries(K.map((k, z) => [k, Object.fromEntries(['fallbacks', 'rejected', 'trapped', 'illegal', 'corrected', 'errors', 'timeouts', 'crashes', 'restarts', 'moverFailed'].map(s => [s, (player[z].stats[s] || 0) - (before[z][s] || 0)]).filter(y => y[1]))])),
       why: memo.flatMap((m, z) => (m.thinking || []).filter(t => t.why).map(t => `${K[z]} turn ${t.turn}: ${t.why}`)),
+      // moves chosen for a player by another engine (Dragonite v1.13 plays Salamence's); moverFailed above: chosen by itself after all
+      ...(player.some(p => p.stats.moved) ? {moved: Object.fromEntries(K.map((k, z) => [k, (player[z].stats.moved || 0) - (before[z].moved || 0)]))} : {}),
+      // how many searches a team preview by Salamence's program got through, and with which networks (`both`: the wide one too)
+      ...(memo.some(m => looked(m)) ? {preview: Object.fromEntries(K.map((k, z) => [k, looked(memo[z])]))} : {}),
       met: Object.fromEntries(K.map((k, z) => [k, memo[z].memEntry ? memo[z].memEntry.n : 0])), decisions: memo.map(m => (m.thinking || []).length), seed: res.seed, seconds: Math.round((Date.now() - t0) / 100) / 10};
     fs.appendFileSync(out('games.logs.jsonl'), JSON.stringify({i, j, game: block, log: rec.raw}) + '\n');   // Showdown's own log, step by step
     fs.appendFileSync(out('games.replays.jsonl'), JSON.stringify({i, j, game: block, steps: rec.steps}) + '\n');

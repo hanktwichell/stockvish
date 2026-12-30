@@ -338,7 +338,7 @@
    },
    "grid": {
     "start": "2026-12-23T08:35:32Z",
-    "end": null,
+    "end": "2026-12-27T19:19:54Z",
     "teams": [
      "Recommended S (ladder Snow)",
      "Team A (run5 built-02)",
@@ -386,29 +386,16 @@
       "keep": 8
      }
     ],
-    "round": 3,
+    "round": 4,
     "active": [
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|cautious",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|lookahead",
      "Team A (run5 built-02)|cautious",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
      "Mega Salamence + Kingambit + Arcanine-Hisui|cautious",
      "Mega Salamence + Kingambit + Arcanine-Hisui|greedy",
-     "Team A (run5 built-02)|lookahead",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|erratic",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|cautious",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|greedy",
-     "Team A (run5 built-02)|greedy",
-     "Recommended S (ladder Snow)|cautious",
-     "Team A-Volcarona (run6 built-04)|greedy",
-     "Team A-Volcarona (run6 built-04)|cautious",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|lookahead",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|erratic",
-     "Recommended S (ladder Snow)|greedy",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|lookahead",
-     "Team A-Volcarona (run6 built-04)|erratic",
-     "Mega Tyranitar Sand|greedy",
-     "Team A-Volcarona (run6 built-04)|lookahead"
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|cautious",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|erratic"
     ]
    },
    "duel": {
@@ -594,10 +581,10 @@
    ],
    "engine": "1d1c9eb",
    "player": "v1.8 with a memory of opponents shared by all our bots; what earlier games said of an opponent’s stat points is kept; swapped items are no longer taken for the opponent’s own; and it looks past a switch in the middle of a turn",
-   "team": "normal ladder: one team at a time, 250 games each; best of three: Team A, greedy",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: Team A, then the new Team S, greedy, until v1.13 took over",
    "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "Level with v1.8 over 1,200 simulator games (50.9 ± 2.3%). The shared memory was worth 1.0 point (0.3 to 1.6) at team preview on 808 real previews; games between two engines can’t test what it knows of people. In best of three it won 54.4 ± 3.9% of 480 open-sheet sets against v1.8.",
-   "notes": "Took over the normal ladder from v1.8 on Dec 26, as the owner approved. It remembers opponents from the closed-sheet ladder games of all our bots, not only its own, and learns from the others’ new games every half hour. It took over best of three later on Dec 26, as the owner asked, with v1.8’s team, settings and best-of-three memory; the shared memory is for the normal ladder only.",
+   "notes": "Took over the normal ladder from v1.8 on Dec 26, as the owner approved. It remembers opponents from the closed-sheet ladder games of all our bots, not only its own, and learns from the others’ new games every half hour. It took over best of three later on Dec 26, as the owner asked, with v1.8’s team, settings and best-of-three memory; the shared memory is for the normal ladder only. On Dec 27 its best of three changed from Team A to the new Team S, as the owner asked: in 800 simulated open-sheet games a team it won 5.2 ± 4.2 points more. v1.13 took over best of three after 150 matches with it.",
    "spec": "eng:2000:cts:pv=8000:rc=6:rh=…/v1.9/engine/data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=…/v1.9/engine/data/candidates/vnet_v16.json:h=…/v1.9/engine/data/candidates/human_policy_v16.json:ad:mem=…/shared/mem-shared.json:style=cautious:te=5:op:hb:tp:own:rp=…/v1.9/engine/data/candidates/reply_v17.json:ag=1:path=…/v1.9/engine/target/release/engine",
    "aces": {
     "account": "StockvishDragonite",
@@ -616,11 +603,148 @@
       "team": "The Martyrs + Staraptor + Regidrago; Dragonite members",
       "style": "cautious",
       "start": "2026-12-27T04:57:05Z",
-      "end": null,
+      "end": "2026-12-27T18:47:45Z",
       "why": "the owner chose it to follow the new Team S, on the same version, settings and memory, so the two teams can be compared"
      }
     ]
    }
+  },
+  {
+   "version": "1.12",
+   "label": "Stockvish Dragonite v1.12",
+   "start": "2026-12-27T18:47:45Z",
+   "end": "2026-12-28T04:42:37Z",
+   "accounts": [
+    "StockvishDragonite"
+   ],
+   "engine": "c4dcef4",
+   "player": "v1.9 with a new team preview: each plan is tried in short games played by Salamence’s model of people, a network that learned from our own ladder games adds its view, and 24 openings against common teams were worked out beforehand for the new Team S",
+   "team": "the new Team S, 250 games",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "On our own ladder games its preview explains 1.97% of who won, against 1.05% for v1.9’s. In simulated games against the teams we meet it won 2.0 ± 1.7 points more. 12 games on the real Showdown program without a fault.",
+   "notes": "Plays one round of 250 games with the new Team S, as the owner approved, so it can be compared with v1.9’s round with the same team. v1.9 then goes on with its own list, and keeps best of three.",
+   "spec": "eng:2000:cts:pv=8000:rc=3:pm=0,0,1@…/v1.12/engine/data/candidates/salamence_net.bin:lk=0.3/…/v1.12/engine/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=…/v1.12/engine/data/candidates/vnet_v16.json:h=…/v1.12/engine/data/candidates/human_policy_v16.json:ad:mem=…/shared/mem-shared.json:pick=max:style=cautious:te=5:op:hb:tp:own:rp=…/v1.12/engine/data/candidates/reply_v17.json:ag=1:um:book=…/v1.12/engine/data/candidates/book_team_s.jsonl:path=…/v1.12/engine/target/release/engine",
+   "aces": {
+    "account": "StockvishDragonite",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team S + Basculegion + Regidrago; Dragonite members",
+      "style": "cautious",
+      "start": "2026-12-27T18:47:45Z",
+      "end": "2026-12-28T04:42:37Z",
+      "why": "v1.9 went 159-91 with this team, a performance of 2116 ± 79, so the two versions can be compared"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.13",
+   "label": "Stockvish Dragonite v1.13",
+   "start": "2026-12-28T04:42:37Z",
+   "end": "2026-12-29T06:30:39Z",
+   "accounts": [
+    "StockvishDragonite"
+   ],
+   "engine": "c361431",
+   "player": "v1.12’s team preview, memory and opening book, with Salamence v1.4 choosing the moves; its own search, which steps in if Salamence can’t answer, now keeps to its time",
+   "team": "the new Team S, 250 games; best of three: the new Team S, greedy",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "It won 120-80 against v1.12 and went 50-50 against Salamence v1.4 at ladder settings. Practice games on the real Showdown program ran without a fault. In best of three it won 160 of 240 open-sheet sets against v1.9 (66.7 ± 6.3%).",
+   "notes": "Plays one round of 250 games with the new Team S, as the owner approved, right after v1.12’s round with the same team. v1.14.1 then takes its place. It took over best of three from v1.9 with the same team, settings and best-of-three memory, as the owner asked, after v1.9’s first 150 matches with that team. v1.14.1 then took over best of three.",
+   "spec": "eng:2000:cts:pv=8000:rc=3:pm=0,0,1@…/v1.13/engine/data/candidates/salamence_net.bin:lk=0.3/…/v1.13/engine/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=…/v1.13/engine/data/candidates/vnet_v16.json:h=…/v1.13/engine/data/candidates/human_policy_v16.json:ad:mem=…/shared/mem-shared.json:pick=max:style=cautious:te=5:op:hb:bk:tp:own:rp=…/v1.13/engine/data/candidates/reply_v17.json:ag=1:um:book=…/v1.13/engine/data/candidates/book_team_s.jsonl:mv=…/salamence-v1.4/mover.sh:ms=floor=1,pfloor=1,learn=1,people=ladder,ph=0.6,pe=0,ps=0,cap=0.5,habit=ladder,wont=0.5:path=…/v1.13/engine/target/release/engine",
+   "aces": {
+    "account": "StockvishDragonite",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team S + Basculegion + Regidrago; Dragonite members",
+      "style": "cautious",
+      "start": "2026-12-28T04:42:37Z",
+      "end": "2026-12-29T06:30:39Z",
+      "why": "v1.9 went 159-91 with this team and v1.12 has just played it, so the three versions can be compared"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.14.1",
+   "label": "Stockvish Dragonite v1.14.1",
+   "start": "2026-12-29T02:47:24Z",
+   "end": null,
+   "accounts": [
+    "StockvishDragonite",
+    "Stockvishy"
+   ],
+   "engine": "669ed34",
+   "player": "Salamence v1.6 now chooses the team preview as well as the moves, with a network trained on our ladder games mixed into the preview; v1.13’s opening book still comes first where it has a page",
+   "team": "normal ladder: one team at a time, 250 games each, first the new Team S; best of three: the new Team S, greedy",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "It won 564-436 against v1.13 at ladder settings and the ladder machine’s speed. Practice games on the real Showdown program ran without a fault. With open team sheets it won 558-442 against v1.13.",
+   "notes": "Takes v1.13’s place as the owner asked of every new version: in best of three since 2026-12-29 with the same team, settings and memory, and on the normal ladder after v1.13’s round, first with the same team.",
+   "spec": "eng:2000:cts:pv=8000:rc=3:pm=0,0,1@…/v1.14.1/engine/data/candidates/salamence_net.bin:lk=0.3/…/v1.14.1/engine/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=…/v1.14.1/engine/data/candidates/vnet_v16.json:h=…/v1.14.1/engine/data/candidates/human_policy_v16.json:ad:mem=…/shared/mem-shared.json:pick=max:style=cautious:te=5:op:hb:bk:tp:own:rp=…/v1.14.1/engine/data/candidates/reply_v17.json:ag=1:um:book=…/v1.14.1/engine/data/candidates/book_team_s.jsonl:mb:mv=…/mover-1.6look/mover.sh:ms=floor=1,pfloor=1,learn=1,people=ladder,ph=0.6,pe=0,ps=0,cap=0.5,habit=ladder,wont=0.5,pgames=6,pmost=0.9,pvnet=own,pvgrid=1,look=…/v1.14.1/engine/data/candidates/look_v114.bin,lshare=0.3:path=…/v1.14.1/engine/target/release/engine",
+   "aces": {
+    "account": "StockvishDragonite",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team S + Basculegion + Regidrago; Dragonite members",
+      "style": "cautious",
+      "start": "2026-12-29T06:30:39Z",
+      "end": null,
+      "why": "v1.9, v1.12 and v1.13 have played the same team, so the four versions can be compared"
+     }
+    ]
+   },
+   "side": {
+    "account": "Stockvishy",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "vishy1",
+      "team": "Mega Salamence + Kingambit + Arcanine-Hisui; Dragonite spreads",
+      "style": "cautious",
+      "start": "2026-12-29T19:14:09Z",
+      "end": null,
+      "why": "rated 1804 ± 20 (144-106) in the search for the best team and play style, the best pair there; now with Dragonite’s own spreads"
+     },
+     {
+      "arm": "vishy2",
+      "team": "Team A (run5 built-02)",
+      "style": "cautious",
+      "start": "2026-12-29T19:14:09Z",
+      "end": null,
+      "why": "rated 1801 (145-105) in the search, second best"
+     },
+     {
+      "arm": "vishy3",
+      "team": "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+      "style": "cautious",
+      "start": "2026-12-29T19:14:09Z",
+      "end": null,
+      "why": "rated 1794 (142-108) in the search, third best"
+     }
+    ]
+   }
+  },
+  {
+   "version": "1.15",
+   "label": "Stockvish Dragonite v1.15",
+   "start": null,
+   "end": null,
+   "accounts": [
+    "StockvishDragonite"
+   ],
+   "engine": "30ceec1",
+   "player": "v1.14.1’s team preview, opening book and memory, but Dragonite chooses the moves itself again instead of Salamence; the preview keeps time for its searches on a busy machine",
+   "team": "normal ladder: one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "Judged on what people really replied in 6,593 turns of our ladder games, its moves were 0.63 ± 0.34 points a move better than v1.14.1’s. Between the engines it is weaker: it lost 148-252 to v1.14.1. The ladder decides which counts here.",
+   "notes": "Takes v1.14.1’s place on the normal ladder, as the owner asked of every new version, first with the same team. v1.14.1 goes on in best of three, as v1.15 was tested with closed team sheets only.",
+   "spec": "eng:2000:cts:pv=8000:rc=3:pm=0,0,1@…/v1.15/engine/data/candidates/salamence_net.bin:lk=0.3/…/v1.15/engine/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=…/v1.15/engine/data/candidates/vnet_v16.json:h=…/v1.15/engine/data/candidates/human_policy_v16.json:ad:mem=…/shared/mem-shared.json:pick=max:style=cautious:te=5:op:hb:bk:tp:own:rp=…/v1.15/engine/data/candidates/reply_v17.json:ag=1:um:book=…/v1.15/engine/data/candidates/book_team_s.jsonl:mo:mv=…/mover-1.6look-time/mover.sh:ms=floor=1,pfloor=1,learn=1,people=ladder,ph=0.6,pe=0,ps=0,cap=0.5,habit=ladder,wont=0.5,pgames=6,pmost=0.9,pvnet=own,pvgrid=1,look=…/v1.15/engine/data/candidates/look_v114.bin,lshare=0.3:path=…/v1.15/engine/target/release/engine"
   },
   {
    "version": "tyranitar-1.2",
@@ -946,7 +1070,7 @@
    "kind": "tyranitar",
    "label": "Stockvish Tyranitar v1.11",
    "start": "2026-12-27T05:09:49Z",
-   "end": null,
+   "end": "2026-12-27T14:28:42Z",
    "accounts": [
     "StockvishTyranitar"
    ],
@@ -955,7 +1079,7 @@
    "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
    "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "Won 888 of 1,600 simulator games against v1.10 at 2 s a move (55.5 ± 2.4%), and 425 of 800 with the exact ladder settings (53.1 ± 3.5%). On turns from real ladder games it is even with v1.10, so little gain is expected here.",
-   "notes": "Took over from v1.10 on Dec 27 on both ladders, as the owner asked, with its memory of opponents. Its first round is with the team v1.10 was playing, so the two can be compared on the same days.",
+   "notes": "Took over from v1.10 on Dec 27 on both ladders, as the owner asked, with its memory of opponents. Its first round is with the team v1.10 was playing, so the two can be compared on the same days. It had not finished its round with Team A-Volcarona when v1.12 took over. Best of three went to v1.12 on Dec 27.",
    "aces": {
     "account": "StockvishTyranitar",
     "per": 250,
@@ -965,8 +1089,70 @@
       "team": "Team A-Volcarona (run6 built-04); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-27T05:10:54Z",
-      "end": null,
+      "end": "2026-12-27T14:28:42Z",
       "why": "the team v1.10 was playing when v1.11 took over, so the two versions can be compared"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-1.12",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.12",
+   "start": "2026-12-27T14:28:42Z",
+   "end": null,
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "fb5280e",
+   "player": "v1.11 with a much larger network that predicts the opponent’s next move, learned from real ladder games, one for each ladder; it relies on those predictions more",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "On turns from real ladder games its moves are worth 0.5 to 0.6 points of win chance more a turn than v1.11’s, and 0.7 to 1.2 more in best of three, by three different judges. In 800 games against v1.11 with the ladder settings it won 422 (52.8 ± 3.5%): not behind, but a lead isn’t proven. Against our other engines it is about even with v1.11.",
+   "notes": "Took over from v1.11 on Dec 27 on both ladders, as the owner asked, with its memory of opponents. Its first round is with the team v1.11 was playing, so the two can be compared.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team A-Volcarona (run6 built-04); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-27T14:28:42Z",
+      "end": "2026-12-28T00:14:09Z",
+      "why": "the team v1.11 was playing when v1.12 took over, so the two versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team S (ladder Snow); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-28T00:14:09Z",
+      "end": "2026-12-28T09:32:07Z",
+      "why": "v1.9 went 175-75 with this team, a performance of 2067 ± 48, so the versions can be compared"
+     },
+     {
+      "arm": "ace3",
+      "team": "Team A (run5 built-02)",
+      "style": "mixed",
+      "start": "2026-12-28T09:32:07Z",
+      "end": "2026-12-29T01:53:11Z",
+      "why": "89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse"
+     },
+     {
+      "arm": "ace4",
+      "team": "Mega Floette Goodstuff (Kingambit); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-29T01:53:11Z",
+      "end": "2026-12-29T19:43:50Z",
+      "why": "86% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
+     },
+     {
+      "arm": "ace5",
+      "team": "Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-29T19:43:50Z",
+      "end": null,
+      "why": "85% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
      }
     ]
    }
@@ -1069,7 +1255,7 @@
    "kind": "salamence",
    "label": "Stockvish Salamence v1.2",
    "start": "2026-12-25T21:49:03Z",
-   "end": null,
+   "end": "2026-12-29T01:50:00Z",
    "accounts": [
     "StockvishSalamence"
    ],
@@ -1078,7 +1264,7 @@
    "team": "normal ladder: one team at a time, 250 games each; best of three: one team",
    "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "On the same 1,200 simulator games against Dragonite v1.7 and Tyranitar v1.6, v1.2 won 719 and v1.1 won 660: 4.9 points better (95%: 1.3 to 8.5).",
-   "notes": "Took over from v1.1 between two rounds, as the owner asked. The first Salamence that remembers its opponents; its memory started empty. On Dec 26 at 01:38:24 UTC 4 wrong items in its best-of-three memory of opponents were corrected (an item an opponent only got by a swap). The normal ladder’s memory had none. From Dec 26 v1.3 plays the same team beside it, shuffled together, while v1.2 finishes its 250 games.",
+   "notes": "Took over from v1.1 between two rounds, as the owner asked. The first Salamence that remembers its opponents; its memory started empty. On Dec 26 at 01:38:24 UTC 4 wrong items in its best-of-three memory of opponents were corrected (an item an opponent only got by a swap). The normal ladder’s memory had none. From Dec 26 v1.3 plays the same team beside it, shuffled together, while v1.2 finishes its 250 games. It played best of three until it had 1,000 matches there; v1.6 then took over.",
    "aces": {
     "account": "StockvishSalamence",
     "per": 250,
@@ -1088,7 +1274,7 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-25T21:49:03Z",
-      "end": null,
+      "end": "2026-12-28T00:27:46Z",
       "why": "v1.1’s best team in the closed-sheet matches between our engines, 59% of 300 games, and v1.1’s last round here: the same team shows what v1.2 changed"
      }
     ]
@@ -1118,7 +1304,7 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-26T04:35:09Z",
-      "end": null,
+      "end": "2026-12-28T00:27:46Z",
       "why": "v1.2 is playing its round with this team; shuffled together, the two versions can be compared fairly"
      }
     ]
@@ -1129,7 +1315,7 @@
    "kind": "salamence",
    "label": "Stockvish Salamence v1.4",
    "start": "2026-12-26T11:01:14Z",
-   "end": null,
+   "end": "2026-12-29T07:05:51Z",
    "accounts": [
     "StockvishSalamence"
    ],
@@ -1148,8 +1334,62 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-26T11:01:14Z",
-      "end": null,
+      "end": "2026-12-28T00:27:46Z",
       "why": "v1.2 and v1.3 are playing this team; shuffled together, the versions can be compared fairly"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A Fake Out (forge)",
+      "style": "its own",
+      "start": "2026-12-28T00:27:46Z",
+      "end": "2026-12-28T11:49:56Z",
+      "why": "v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110"
+     },
+     {
+      "arm": "ace3",
+      "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+      "style": "its own",
+      "start": "2026-12-28T11:49:56Z",
+      "end": "2026-12-29T07:05:51Z",
+      "why": "59% of v1.1’s 300 closed-sheet games with it against Dragonite v1.8 and Tyranitar v1.9"
+     }
+    ]
+   }
+  },
+  {
+   "version": "salamence-1.6",
+   "kind": "salamence",
+   "label": "Stockvish Salamence v1.6",
+   "start": "2026-12-29T07:05:51Z",
+   "end": null,
+   "accounts": [
+    "StockvishSalamence"
+   ],
+   "engine": "8b0896f",
+   "player": "v1.4 with two new networks: one for the battle, and a wider one for team preview, made fast enough for the ladder machine; two rare illegal answers are repaired",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: Mega Tyranitar Sand",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three: one match at a time, both team sheets open (that ladder’s rule).",
+   "evidence": "In the simulator it scored 52.9 ± 1.5% against v1.4. On the same 1,200 Showdown games against Dragonite v1.12 and Tyranitar v1.12 it won 698 and v1.4 won 679: 1.6 points more (± 3.7), which alone doesn’t show it to be stronger. In best of three with open team sheets it won 1,057 of 2,000 sets against v1.2 (52.8 ± 1.9%); a first match of 800 sets (52.4 ± 3.0%) had not been enough to pass.",
+   "notes": "Took v1.4’s place on the normal ladder and v1.2’s in best of three, as the owner asked of every new version. In best of three since 2026-12-29 with v1.2’s team and a new, empty memory of opponents.",
+   "aces": {
+    "account": "StockvishSalamence",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Recommended S (ladder Snow)",
+      "style": "its own",
+      "start": "2026-12-29T07:05:51Z",
+      "end": "2026-12-29T22:56:28Z",
+      "why": "v1.4 went 158-92 with this team and v1.3 155-96, so the versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A Fake Out (forge)",
+      "style": "its own",
+      "start": "2026-12-29T22:56:28Z",
+      "end": null,
+      "why": "v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110"
      }
     ]
    }
@@ -1270,8 +1510,40 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-27T07:39:31Z",
-      "end": null,
+      "end": "2026-12-27T22:28:00Z",
       "why": "v0.2 went 147-103 with this team, so the two versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A Fake Out (forge)",
+      "style": "its own",
+      "start": "2026-12-27T22:28:00Z",
+      "end": "2026-12-28T06:25:07Z",
+      "why": "v0.2 went 134-116 with it"
+     },
+     {
+      "arm": "ace3",
+      "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+      "style": "its own",
+      "start": "2026-12-28T06:25:07Z",
+      "end": "2026-12-28T17:51:32Z",
+      "why": "Salamence v1.0 went 139-111 with it"
+     },
+     {
+      "arm": "ace4",
+      "team": "Team A (run5 built-02)",
+      "style": "its own",
+      "start": "2026-12-28T17:51:32Z",
+      "end": "2026-12-29T19:16:41Z",
+      "why": "Dragonite v1.8 went 177-73 with it"
+     },
+     {
+      "arm": "ace5",
+      "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+      "style": "its own",
+      "start": "2026-12-29T19:16:41Z",
+      "end": null,
+      "why": "Tyranitar v1.8 went 161-89 with this six and Salamence v1.0 150-100"
      }
     ]
    }
@@ -1676,6 +1948,126 @@
    "date": "2026-12-27T07:39:31Z",
    "takes_effect": "now",
    "change": "Metagross v0.3 takes over from v0.2, as the owner asked. StockvishMetagross, round 1: Recommended S (ladder Snow), its own, for 250 games (v0.2 went 147-103 with this team, so the two versions can be compared)."
+  },
+  {
+   "date": "2026-12-27T12:52:55Z",
+   "takes_effect": "now",
+   "change": "Best team and play style, round 4: the best 8 pairs play on to 250 games each. Leading: Team A (run5 built-02) (cautious), Mega Salamence + Kingambit + Arcanine-Hisui (cautious), Mega Salamence + Kingambit + Arcanine-Hisui (greedy)."
+  },
+  {
+   "date": "2026-12-27T14:28:42Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.12 takes over from v1.11, as the owner asked. StockvishTyranitar, round 1: Team A-Volcarona (run6 built-04); Tyranitar spreads, mixed, for 250 games (the team v1.11 was playing when v1.12 took over, so the two versions can be compared)."
+  },
+  {
+   "date": "2026-12-27T14:30:06Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.12 takes over best of three on StockvishTyranitar, as the owner asked, with Team S and Tyranitar’s own spreads."
+  },
+  {
+   "date": "2026-12-27T18:47:45Z",
+   "takes_effect": "now",
+   "change": "Dragonite v1.12 plays one round, as the owner approved. StockvishDragonite, round 1: Team S + Basculegion + Regidrago; Dragonite members, cautious, for 250 games (v1.9 went 159-91 with this team, a performance of 2116 ± 79, so the two versions can be compared)."
+  },
+  {
+   "date": "2026-12-27T19:19:54Z",
+   "takes_effect": "now",
+   "change": "The search for the best team and play style is finished."
+  },
+  {
+   "date": "2026-12-27T21:29:35Z",
+   "takes_effect": "now",
+   "change": "Dragonite v1.9 plays best of three on StockvishDragonite with the new Team S instead of Team A, as the owner asked; the settings stay."
+  },
+  {
+   "date": "2026-12-27T22:28:00Z",
+   "takes_effect": "now",
+   "change": "StockvishMetagross, round 2: Team A Fake Out (forge), its own, for 250 games (v0.2 went 134-116 with it)."
+  },
+  {
+   "date": "2026-12-28T00:14:09Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 2: Team S (ladder Snow); Tyranitar spreads, mixed, for 250 games (v1.9 went 175-75 with this team, a performance of 2067 ± 48, so the versions can be compared)."
+  },
+  {
+   "date": "2026-12-28T00:27:46Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence, round 2: Team A Fake Out (forge), its own, for 250 games (v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110)."
+  },
+  {
+   "date": "2026-12-28T04:42:37Z",
+   "takes_effect": "now",
+   "change": "Dragonite v1.13 plays one round, as the owner approved. StockvishDragonite, round 1: Team S + Basculegion + Regidrago; Dragonite members, cautious, for 250 games (v1.9 went 159-91 with this team and v1.12 has just played it, so the three versions can be compared)."
+  },
+  {
+   "date": "2026-12-28T06:25:07Z",
+   "takes_effect": "now",
+   "change": "StockvishMetagross, round 3: Mega Raichu-Y + Mega Staraptor Tailwind (Pereira), its own, for 250 games (Salamence v1.0 went 139-111 with it)."
+  },
+  {
+   "date": "2026-12-28T09:32:07Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 3: Team A (run5 built-02), mixed, for 250 games (89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse)."
+  },
+  {
+   "date": "2026-12-28T11:49:56Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence, round 3: Mega Raichu-Y + Mega Staraptor Tailwind (Pereira), its own, for 250 games (59% of v1.1’s 300 closed-sheet games with it against Dragonite v1.8 and Tyranitar v1.9)."
+  },
+  {
+   "date": "2026-12-28T17:51:32Z",
+   "takes_effect": "now",
+   "change": "StockvishMetagross, round 4: Team A (run5 built-02), its own, for 250 games (Dragonite v1.8 went 177-73 with it)."
+  },
+  {
+   "date": "2026-12-28T18:00:59Z",
+   "takes_effect": "now",
+   "change": "Dragonite v1.13 takes over best of three on StockvishDragonite from v1.9, with the same team (the new Team S, greedy), as the owner asked."
+  },
+  {
+   "date": "2026-12-29T01:53:11Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 4: Mega Floette Goodstuff (Kingambit); Tyranitar spreads, mixed, for 250 games (86% of 800 games against simulated ladder opponents, with Tyranitar’s spreads)."
+  },
+  {
+   "date": "2026-12-29T02:47:24Z",
+   "takes_effect": "now",
+   "change": "Dragonite v1.14.1 takes over best of three on StockvishDragonite from v1.13, with the same team (the new Team S, greedy), as the owner asked of every new version."
+  },
+  {
+   "date": "2026-12-29T06:30:39Z",
+   "takes_effect": "now",
+   "change": "Dragonite v1.14.1 plays one round, as the owner approved. StockvishDragonite, round 1: Team S + Basculegion + Regidrago; Dragonite members, cautious, for 250 games (v1.9, v1.12 and v1.13 have played the same team, so the four versions can be compared)."
+  },
+  {
+   "date": "2026-12-29T07:05:51Z",
+   "takes_effect": "now",
+   "change": "Salamence v1.6 takes v1.4’s place, as the owner approved. StockvishSalamence, round 1: Recommended S (ladder Snow), its own, for 250 games (v1.4 went 158-92 with this team and v1.3 155-96, so the versions can be compared)."
+  },
+  {
+   "date": "2026-12-29T07:46:00Z",
+   "takes_effect": "now",
+   "change": "Salamence v1.6 takes over best of three on StockvishSalamence from v1.2, with the same team (Mega Tyranitar Sand), as the owner asked of every new version."
+  },
+  {
+   "date": "2026-12-29T19:14:09Z",
+   "takes_effect": "now",
+   "change": "Stockvishy plays Dragonite v1.14.1 with the three best teams from its search, all cautious, 250 games each, shuffled together."
+  },
+  {
+   "date": "2026-12-29T19:16:41Z",
+   "takes_effect": "now",
+   "change": "StockvishMetagross, round 5: Mega Salamence + Kingambit + Arcanine-Hisui, its own, for 250 games (Tyranitar v1.8 went 161-89 with this six and Salamence v1.0 150-100)."
+  },
+  {
+   "date": "2026-12-29T19:43:50Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 5: Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads, mixed, for 250 games (85% of 800 games against simulated ladder opponents, with Tyranitar’s spreads)."
+  },
+  {
+   "date": "2026-12-29T22:56:28Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence, round 2: Team A Fake Out (forge), its own, for 250 games (v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110)."
   }
  ]
 }

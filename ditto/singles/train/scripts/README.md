@@ -6,3 +6,4 @@ Scripts of the singles lab as they ran, with one machine's paths (`/home/user/ca
 - `judge.py`: networks on games none of them learned from, with intervals.
 - `sd.sh`, `sd5.sh`, `sdreal.sh`, `sdsum.py`: games on a local Showdown server, and what came of them.
 - `../../../tools/same_answers.py`: two doubles builds given the same seed and steps, to show that a change changes nothing.
+- `regret1.sh SECONDS SEED OUT`, `regret.py`: what the choices of several settings give away by a long search's figures (`src/bin/regret.rs`).

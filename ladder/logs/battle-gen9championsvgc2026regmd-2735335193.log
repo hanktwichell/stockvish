@@ -1,0 +1,143 @@
+|t:|1798422501
+|gametype|doubles
+|player|p1|Opponent|169|1981
+|player|p2|StockvishMetagross|170|1959
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Rhyperior, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798422509
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|turn|1
+|
+|t:|1798422511
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|56/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|159/207
+|-damage|p2b: Farigiraf|148/224
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798422512
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798422514
+|move|p2b: Farigiraf|Psychic|p1a: Regidrago
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|4/100
+|move|p2a: Basculegion|Liquidation|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Basculegion|201/210
+|-damage|p2b: Farigiraf|141/224
+|
+|upkeep
+|
+|t:|1798422515
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|3
+|
+|t:|1798422517
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|move|p2b: Farigiraf|Helping Hand|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Basculegion|Liquidation|p1b: Indeedee
+|-damage|p1b: Indeedee|20/100y
+|-unboost|p1b: Indeedee|def|1
+|-damage|p2a: Basculegion|166/210|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldend|move: Trick Room
+|
+|upkeep
+|turn|4
+|
+|t:|1798422519
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Gardevoir|Expanding Force|p2b: Farigiraf|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-resisted|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|81/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|137/224|[from] item: Sitrus Berry
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldend|move: Trick Room
+|
+|upkeep
+|turn|5
+|
+|t:|1798422522
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|move|p1b: Indeedee|Helping Hand|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Helping Hand|[of] p1b: Indeedee
+|move|p1a: Gardevoir|Expanding Force|p2a: Dragonite|[spread] p2a,p2b
+|-resisted|p2b: Farigiraf|1
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Farigiraf|42/224
+|faint|p2a: Dragonite
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798422522
+|switch|p2a: Basculegion|Basculegion, L50, M|166/210
+|turn|6
+|
+|t:|1798422525
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Farigiraf|Psychic|p1b: Indeedee
+|-resisted|p1b: Indeedee|1
+|-damage|p1b: Indeedee|1/100
+|move|p2a: Basculegion|Last Respects|p1b: Indeedee
+|-immune|p1b: Indeedee
+|move|p1a: Gardevoir|Expanding Force|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Farigiraf|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2a: Basculegion
+|faint|p2b: Farigiraf
+|
+|win|Opponent

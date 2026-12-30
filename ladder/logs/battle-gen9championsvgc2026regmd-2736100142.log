@@ -1,0 +1,130 @@
+|t:|1798566870
+|gametype|doubles
+|player|p1|Opponent|169|1844
+|player|p2|StockvishTyranitar|265|2033
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798566940
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: arcaninehisui|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798566955
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: arcaninehisui|Head Smash|p2a: Floette|[miss]
+|-miss|p1a: arcaninehisui|p2a: Floette
+|move|p2a: Floette|Dazzling Gleam|p1a: arcaninehisui|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: arcaninehisui|1
+|-damage|p1a: arcaninehisui|73/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798566970
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: arcaninehisui|Protect|p1a: arcaninehisui
+|-singleturn|p1a: arcaninehisui|Protect
+|move|p2b: Basculegion|Wave Crash|p1a: arcaninehisui
+|-activate|p1a: arcaninehisui|move: Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: arcaninehisui|move: Protect
+|-damage|p1b: Rillaboom|64/100
+|
+|-heal|p1a: arcaninehisui|79/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|70/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798566986
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|1/195
+|move|p2b: Basculegion|Wave Crash|p1a: arcaninehisui
+|-supereffective|p1a: arcaninehisui|2
+|-damage|p1a: arcaninehisui|0 fnt
+|faint|p1a: arcaninehisui
+|-damage|p2b: Basculegion|0 fnt|[from] Recoil
+|faint|p2b: Basculegion
+|move|p2a: Floette|Dazzling Gleam|p1b: Rillaboom
+|-damage|p1b: Rillaboom|22/100
+|
+|-heal|p1b: Rillaboom|28/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798567001
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798567016
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Floette
+|-damage|p2a: Floette|120/181
+|move|p1a: Staraptor|Brave Bird|p2a: Floette
+|-damage|p2a: Floette|24/181
+|-damage|p1a: Staraptor|83/100|[from] Recoil
+|move|p2a: Floette|Dazzling Gleam|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1a: Staraptor
+|faint|p1b: Rillaboom
+|
+|-heal|p2a: Floette|35/181|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798567031
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|5
+|
+|t:|1798567047
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|win|StockvishTyranitar

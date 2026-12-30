@@ -6,6 +6,8 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { regulationOf } from './formats.ts';
+export { regulationOf };
 import { loadLists } from './usage.ts';
 import type { Lists } from './lists.ts';
 import { rateResults, type Results, type Standing } from './results.ts';
@@ -30,14 +32,6 @@ export const TEAMBUILDER_DIR = process.env.VGC_TEAMBUILDER_DIR ||
 
 const EVENTS = 12; // most recent events per regulation
 const TOP = 8; // placings per event
-
-/** "gen9championsvgc2026regmd" → "M-D"; "gen9vgc2025regi" → "I". */
-export function regulationOf(formatId: string): string {
-  const m = /reg([a-z]+?)(bo3)?$/.exec(formatId);
-  if (!m) return '';
-  const r = m[1].toUpperCase();
-  return r.length === 2 && r[0] === 'M' ? `M-${r[1]}` : r;
-}
 
 function speciesOf(paste: string): string[] {
   return paste.split(/\n\s*\n/).map(b => b.trim().split('\n')[0] || '')

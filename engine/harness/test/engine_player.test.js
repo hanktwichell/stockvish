@@ -35,6 +35,9 @@ test('legalize: locked slots, forced switches, mega, team preview', () => {
     side: sideOf(['100/100', '100/100', '100/100', '100/100'])};
   let r = legalize('move 3 1, move 2 2', locked);
   assert.deepStrictEqual([r.ok, r.choice, r.corrected], [true, 'move 1, move 2 2', [0]]);
+  // the last Pokémon has to come in: any answer is that
+  r = legalize('move 9 9, move 9 9', {forceSwitch: [true, false], side: sideOf(['0 fnt', '100/100', '50/100', '0 fnt'])});
+  assert.deepStrictEqual([r.ok, r.choice, r.corrected.length > 0], [true, 'switch 3, pass', true]);
   r = legalize('move 1, move 4', locked);
   assert.deepStrictEqual([r.ok, r.choice, r.corrected], [true, 'move 1, move 4', []]);
   r = legalize('move 1, move 2', locked);   // slot 1 needs a target: a real error
@@ -212,6 +215,74 @@ test('engine faults fall back to the heuristic and the engine is restarted', asy
   }
   delete process.env.ENGINE_DUMP;
   fs.rmSync(dump, {recursive: true});
+});
+
+test('mv=: another engine chooses the moves, this one team preview and any move the other fails at', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mover-'));
+  const stub = path.join(__dirname, '..', 'stub_engine.js');
+  const [mine, states, run] = ['mine.txt', 'states.txt', 'mover'].map(f => path.join(dir, f));
+  const seen = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l).request) : [];
+  const main = path.join(dir, 'main');
+  const sh = (file, env) => fs.writeFileSync(file, `#!/bin/sh\n${env} exec ${process.execPath} ${stub}\n`, {mode: 0o755});
+  sh(main, `STUB_STATES=${mine}`);
+  for (const fault of ['', 'crash', 'hang', 'illegal', 'garbage']) {
+    for (const f of [mine, states]) fs.rmSync(f, {force: true});
+    sh(run, `STUB_STATES=${states} STUB_FAULT=${fault} STUB_FAULT_AT=4`);
+    const s = await match(`eng:50:slack=600:path=${main}:mv=${run}:ms=floor=1,ph=0.6`, 'random', 2, 'mover-' + fault);
+    const st = s.statsA;
+    assert.strictEqual(st.fallbacks, 0, `${fault}: ${JSON.stringify(st)}`);
+    assert.strictEqual(seen(mine).filter(r => r === 'teampreview').length, 2);
+    assert.ok(!seen(states).includes('teampreview') && st.moved > 0);
+    assert.strictEqual(seen(mine).length - 2, st.moverFailed || 0);
+    // (a bad answer where every slot has one option is put right on the spot, and counted there: nobody else has to choose)
+    assert.strictEqual(!!st.moverFailed || (/illegal|garbage/.test(fault) && st.corrected > 0), !!fault, `${fault}: ${JSON.stringify(st)}`);
+  }
+  fs.rmSync(states, {force: true});
+  sh(run, `STUB_STATES=${states}`);
+  const st = (await match(`eng:50:slack=600:path=${main}:mv=${run}:mp=50`, 'random', 2, 'mover-mp')).statsA;
+  assert.strictEqual(seen(states).filter(r => r === 'teampreview').length, 2);
+  assert.strictEqual(st.fallbacks + (st.moverFailed || 0), 0, JSON.stringify(st));
+  // mb: it chooses the preview too, so this engine isn't asked anything
+  fs.rmSync(mine);
+  const mb = (await match(`eng:50:slack=600:path=${main}:mv=${run}:mb`, 'random', 2, 'mover-mb')).statsA;
+  assert.strictEqual(mb.fallbacks + (mb.moverFailed || 0), 0, JSON.stringify(mb));
+  assert.strictEqual(mb.moved, mb.engine);
+  assert.strictEqual(fs.existsSync(mine) ? seen(mine).length : 0, 0);
+  // mo: it chooses the preview and nothing else
+  fs.rmSync(states); fs.rmSync(mine, {force: true});
+  const mo = (await match(`eng:50:slack=600:path=${main}:mv=${run}:mo`, 'random', 2, 'mover-mo')).statsA;
+  assert.strictEqual(mo.fallbacks + (mo.moverFailed || 0), 0, JSON.stringify(mo));
+  assert.strictEqual(mo.moved, 2);
+  assert.deepStrictEqual(seen(states), ['teampreview', 'teampreview']);
+  assert.ok(seen(mine).length > 0 && !seen(mine).includes('teampreview'));
+  fs.rmSync(dir, {recursive: true});
+});
+
+test('mt=: among moves the mover holds nearly as good, the one this engine values most', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tie-'));
+  // engines that offer every joint choice of the state's options with a weight or value of its own
+  const say = (file, worst) => fs.writeFileSync(file, `#!${process.execPath}
+let s; require('readline').createInterface({input: process.stdin}).on('line', l => {
+  const [w] = l.split(' ');
+  if (w === 'vgc') console.log('id name x\\nvgcok');
+  if (w === 'position') s = JSON.parse(l.slice(9));
+  if (w === 'teampreview') console.log('bestmove default');
+  if (w === 'go') { let c = ['']; for (const o of s.options || []) c = c.flatMap(a => o.map(b => a ? a + ', ' + b : b));
+    c = c.slice(0, 40); console.log('bestmove ' + c[0]);
+    console.log('policy ' + JSON.stringify(c.map((x, i) => ({choice: x, p: ${worst} && i ? 0.1 : 1, v: i})))); }
+  if (w === 'isready') console.log('readyok');
+  if (w === 'quit') process.exit(0);
+});
+`, {mode: 0o755});
+  const [own, even, sure] = ['own', 'even', 'sure'].map(f => path.join(dir, f));
+  say(own, 0); say(even, 0); say(sure, 1);
+  const a = (await match(`eng:50:slack=600:path=${own}:mv=${even}:mt=0.25/20`, 'random', 2, 'tie-even')).statsA;
+  assert.ok(a.ties > 0 && a.tiesChanged > 0, JSON.stringify(a));
+  assert.strictEqual(a.tiesUnknown || 0, 0, JSON.stringify(a));
+  // one clear best move: this engine isn't asked
+  const b = (await match(`eng:50:slack=600:path=${own}:mv=${sure}:mt=0.25`, 'random', 2, 'tie-sure')).statsA;
+  assert.strictEqual(b.ties || 0, 0, JSON.stringify(b));
+  fs.rmSync(dir, {recursive: true});
 });
 
 test('a move Imprison seals is asked of the engine again, not left to the fallback', async () => {

@@ -1,0 +1,158 @@
+|t:|1798378177
+|gametype|doubles
+|player|p1|Stockvishy|170|1689
+|player|p2|Opponent|101|1705
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798378185
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798378189
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Raichu|Fake Out|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Garchomp
+|-damage|p2b: Garchomp|12/100
+|-damage|p1b: Rillaboom|179/204|[from] ability: Rough Skin|[of] p2b: Garchomp
+|-damage|p1b: Rillaboom|122/204|[from] Recoil
+|
+|-heal|p2b: Garchomp|18/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|134/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798378191
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Raichu|Zap Cannon|p2a: Kingambit
+|-damage|p2a: Kingambit|34/100
+|-status|p2a: Kingambit|par
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Rillaboom|Wood Hammer|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|4/100 par
+|-damage|p1b: Rillaboom|114/204|[from] Recoil
+|
+|-heal|p2b: Garchomp|24/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|126/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|10/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798378193
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|turn|3
+|
+|t:|1798378196
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|move|p1b: Rillaboom|Grassy Glide|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-crit|p2b: Whimsicott
+|-damage|p2b: Whimsicott|54/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-heal|p2b: Whimsicott|59/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|138/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|15/100 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798378201
+|move|p2b: Whimsicott|Encore|p1a: Annihilape
+|-start|p1a: Annihilape|Encore
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p1b: Rillaboom|Wood Hammer|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|-damage|p1b: Rillaboom|111/204|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|15/204
+|
+|-heal|p1b: Rillaboom|27/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|21/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798378201
+|switch|p2b: Floette|Floette-Mega, L50, F|100/100
+|-ability|p2b: Floette|Fairy Aura
+|turn|5
+|
+|t:|1798378204
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Floette|Dazzling Gleam|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Kingambit|110/207
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2a: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-heal|p2a: Kingambit|27/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798378207
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|turn|6
+|
+|t:|1798378209
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|cant|p2a: Kingambit|par
+|move|p2b: Floette|Moonblast|p1a: Annihilape
+|-activate|p1a: Annihilape|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798378211
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Floette|Moonblast|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|win|Opponent

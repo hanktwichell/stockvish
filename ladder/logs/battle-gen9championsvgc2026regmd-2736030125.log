@@ -1,0 +1,143 @@
+|t:|1798556321
+|gametype|doubles
+|player|p1|Opponent|169|1736
+|player|p2|StockvishTyranitar|265|1842
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798556329
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Incineroar|Incineroar, L50, M|201/201
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798556335
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Incineroar|Fake Out|p1a: Charizard
+|-damage|p1a: Charizard|86/100
+|move|p1b: Basculegion|Wave Crash|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|109/201
+|-damage|p1b: Basculegion|84/100|[from] Recoil
+|cant|p1a: Charizard|flinch
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798556340
+|move|p1b: Basculegion|Phantom Force||[still]
+|-prepare|p1b: Basculegion|Phantom Force
+|move|p1a: Charizard|Heat Wave|p2a: Floette|[spread] p2b
+|-miss|p1a: Charizard|p2a: Floette
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|61/201
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|111/201|[from] item: Sitrus Berry
+|move|p2a: Floette|Moonblast|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-crit|p1a: Charizard
+|-damage|p1a: Charizard|7/100
+|move|p2b: Incineroar|Flare Blitz|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2b: Incineroar|106/201|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798556346
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798556351
+|move|p1a: Rillaboom|Fake Out|p2a: Floette
+|-damage|p2a: Floette|157/181
+|move|p1b: Basculegion|Phantom Force|p2a: Floette|[from] lockedmove
+|-damage|p2a: Floette|89/181
+|cant|p2a: Floette|flinch
+|move|p2b: Incineroar|Throat Chop|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Floette|100/181|[from] Grassy Terrain
+|-heal|p2b: Incineroar|118/201|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798556355
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|4
+|
+|t:|1798556360
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Rillaboom|Wood Hammer|p2a: Floette
+|-crit|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1a: Rillaboom|84/100|[from] Recoil
+|move|p2b: Incineroar|Flare Blitz|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Incineroar|61/201|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Incineroar|73/201|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798556361
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798556363
+|move|p1b: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|138/207
+|move|p2b: Incineroar|Flare Blitz|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|-damage|p2b: Incineroar|28/201|[from] Recoil
+|move|p2a: Kingambit|Iron Head|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|-damage|p2a: Kingambit|118/207|[from] item: Life Orb
+|
+|win|StockvishTyranitar

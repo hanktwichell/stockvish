@@ -1,0 +1,156 @@
+diff --git a/salamence/src/bin/gen.rs b/salamence/src/bin/gen.rs
+index 0f31b11..0d89a02 100644
+--- a/salamence/src/bin/gen.rs
++++ b/salamence/src/bin/gen.rs
+@@ -33,7 +33,7 @@ fn main() {
+             let mut r = Xoshiro::new(seed.wrapping_mul(1_000_003).wrapping_add(g as u64));
+             let ts = [0, 1].map(|_| { let mut z = r.next_f64(); let mut l = teams; for (m, s) in more { if z < *s { l = m; break } z -= s } &l[r.random(l.len() as u32) as usize].1 });
+             let b0 = Battle::new([ts[0], ts[1]]);
+-            let f = preview::preview(net, &mut st, &[(1.0, b0)], 0, Duration::ZERO, p, psub, r.next_u64(), None, None, None);
++            let f = preview::preview(net, &mut st, &[(1.0, b0)], 0, Duration::ZERO, p, psub, r.next_u64(), None, None, None, None);
+             let mut pick = |m: &[(vgc::sim::choice::TeamChoice, f32)]| if r.random(100) < blind { m[r.random(m.len() as u32) as usize].0 } else { preview::take(m, 0.0, &mut r) };
+             let picks = [pick(&f.mix), pick(&f.theirs)];
+             let mut b = preview::start(&b0, picks, r.next_u64());
+diff --git a/salamence/src/bin/lookdeep.rs b/salamence/src/bin/lookdeep.rs
+new file mode 100644
+index 0000000..95791cc
+--- /dev/null
++++ b/salamence/src/bin/lookdeep.rs
+@@ -0,0 +1,50 @@
++//! GAMES OURS FOES OUT NET [from=] [n=2 searches a start] [threads=4] [pol=...]: each real game's opening valued by searches as the preview makes them (local, v1.14 study).
++use std::collections::HashMap;
++use std::io::Write;
++use std::sync::{atomic::{AtomicUsize, Ordering}, Mutex};
++use std::time::Duration;
++use salamence::{net::*, search::*};
++use vgc::rng::{Rng, Xoshiro};
++use vgc::sim::{choice::TeamChoice, Ctx};
++use vgc::state::*;
++use vgc::team::{parse_team_file, PokemonSet};
++fn shares(s: &str) -> Vec<(Vec<u8>, f32)> { s.split(',').map(|x| x.split_once(':').unwrap()).map(|(p, w)| (p.bytes().map(|c| c - b'0').collect(), w.parse().unwrap())).collect() }
++fn main() {
++    let a: Vec<String> = std::env::args().collect();
++    let kv: HashMap<&str, &str> = a[6..].iter().filter_map(|x| x.split_once('=')).collect();
++    let read = |f: &str| std::fs::read_to_string(f).unwrap();
++    let teams = |f: &str| -> HashMap<String, Vec<PokemonSet>> { parse_team_file(&read(f)).unwrap().into_iter().map(|t| (t.0.clone(), t.1)).collect() };
++    let (ours, foes) = (teams(&a[2]), teams(&a[3]));
++    let net = salamence::player::net(&a[5]);
++    let n: usize = kv.get("n").map_or(2, |x| x.parse().unwrap()); let from = kv.get("from").copied().unwrap_or("");
++    let text = read(&a[1]);
++    let games: Vec<Vec<&str>> = text.lines().map(|l| l.split('\t').collect()).filter(|g: &Vec<&str>| g[7] >= from).collect();
++    let every: usize = kv.get("every").map_or(1, |x| x.parse().unwrap()); let games: Vec<_> = games.into_iter().step_by(every).collect();
++    let (next, out) = (AtomicUsize::new(0), Mutex::new(vec![String::new(); games.len()]));
++    std::thread::scope(|s| for _ in 0..kv.get("threads").map_or(4, |x| x.parse().unwrap()) { s.spawn(|| {
++        let mut st = Store::new();
++        loop {
++            let i = next.fetch_add(1, Ordering::SeqCst); let Some(g) = games.get(i) else { return };
++            let b = Battle::new([&ours[g[1]][..], &foes[g[2]][..]]);
++            let lead: Vec<u8> = g[4].bytes().map(|c| c - b'0').collect(); let (mine, theirs) = (shares(g[3]), shares(g[5]));
++            let mut r = Xoshiro::new(i as u64 ^ 0x5EA);
++            let (mut all, mut raw, mut deep) = (0f32, 0f32, 0f32);
++            for x in &mine { for y in theirs.iter().filter(|y| y.1 * x.1 >= 0.01) {
++                let (m, t) = (&x.0, &y.0); let w = x.1 * y.1;
++                let pick = [TeamChoice([m[0], m[1], m[2], m[3]]), TeamChoice([lead[0], lead[1], t[0], t[1]])];
++                let (mut v, mut d) = (0.0, 0.0);
++                for _ in 0..n {
++                    let mut t0 = b; let mut q = Xoshiro::new(r.next_u64()); t0.team_preview(&mut Ctx::new(&mut q), pick);
++                    v += net.values(&[&t0], &mut st)[0];
++                    let p = Params { steps: 40, mine: 12, theirs: 12, inner: 6, time: Duration::from_secs(60), learn: true, ..Default::default() };
++                    d += Search::new(net, &mut st, p, r.next_u64()).run(&[(1.0, t0)], 0, None).value;
++                    if st.full() { st = Store::new() }
++                }
++                all += w; raw += w * v / n as f32; deep += w * d / n as f32;
++            } }
++            let e = all.max(1e-6); let (raw, deep) = (raw / e, deep / e);
++            out.lock().unwrap()[i] = format!("{}\t{:.4}\t{:.4}\t{:.4}\t{:.4}", g[0], raw, deep, 0.5 * (raw + deep), all);
++        }
++    }); });
++    let mut f = std::fs::File::create(&a[4]).unwrap(); for l in out.into_inner().unwrap() { writeln!(f, "{l}").unwrap() }
++}
+diff --git a/salamence/src/main.rs b/salamence/src/main.rs
+index 77515bd..80c92f5 100644
+--- a/salamence/src/main.rs
++++ b/salamence/src/main.rs
+@@ -105,7 +105,7 @@ impl Table {
+         let wide = self.s.wide.as_mut().map_or(false, |(n, st)| preview::quick(n, st, if self.s.grid { &w[..1] } else { &w }, left));
+         let (n, st, x) = match self.s.wide.as_mut() { Some((n, st)) if wide && !self.s.grid => (*n, st, None), x => (self.s.net, &mut self.s.st, x.filter(|_| wide).map(|(n, st)| (*n, st))) };
+         let left = Duration::from_millis(ms.saturating_sub(60)).saturating_sub(t0.elapsed());
+-        let f = preview::preview(n, st, &w, me, left, &p, 0, self.r.next_u64(), past.as_ref(), self.s.habit.as_ref(), x);
++        let f = preview::preview(n, st, &w, me, left, &p, 0, self.r.next_u64(), past.as_ref(), self.s.habit.as_ref(), x, self.s.look.as_mut().map(|(n, st)| (self.s.lshare, &**n, st)));
+         let c = preview::take(&f.mix, self.s.pfloor, &mut self.r);
+         let ix = &v[0].1.source_index[1 - me]; let six = list(&self.state, 1 - me).iter().map(name).collect();
+         if self.theirs.len() > 40 { self.theirs.remove(0); }
+diff --git a/salamence/src/player.rs b/salamence/src/player.rs
+index 12d1587..c9e1472 100644
+--- a/salamence/src/player.rs
++++ b/salamence/src/player.rs
+@@ -18,17 +18,17 @@ pub fn net(path: &str) -> &'static Net {
+     m.entry(path.to_string()).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
+ }
+ 
+-pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub grid: bool, pub wide: Option<(&'static Net, Store)>, pub belief: Belief, pub habit: Option<Habit>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
++pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub grid: bool, pub wide: Option<(&'static Net, Store)>, pub look: Option<(&'static Net, Store)>, pub lshare: f32, pub belief: Belief, pub habit: Option<Habit>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
+ impl Sal {
+     pub fn new(spec: &str, seed: u64) -> Sal {
+         let mut it = spec.split(':'); it.next();
+-        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, grid: false, wide: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
++        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, grid: false, wide: None, look: None, lshare: 0.3, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
+         s.p.time = Duration::from_millis(100);
+         for kv in it {
+             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
+             let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
+             match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
+-                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "pn" => s.p.pn = f() as usize, "pvgrid" => s.grid = f() > 0.0, "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
++                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "look" => s.look = Some((net(v), Store::new())), "lshare" => s.lshare = f(), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "pn" => s.p.pn = f() as usize, "pvgrid" => s.grid = f() > 0.0, "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
+         }
+         s.belief.odds[3] = (1.0 - s.belief.odds[0] - s.belief.odds[1] - s.belief.odds[2]).max(0.0);
+         s
+@@ -52,7 +52,7 @@ impl Player for Sal {
+     fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+         let mut p = self.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12; p.time = Duration::from_millis(200);
+         let (n, st, w) = match self.wide.as_mut() { Some((n, st)) if !self.grid => (*n, st, None), w => (self.net, &mut self.st, w.map(|(n, st)| (*n, st))) };
+-        let f = crate::preview::preview(n, st, &[(1.0, *b)], side, Duration::from_millis(self.pv), &p, self.psub, self.r.next_u64(), None, self.habit.as_ref(), w);
++        let f = crate::preview::preview(n, st, &[(1.0, *b)], side, Duration::from_millis(self.pv), &p, self.psub, self.r.next_u64(), None, self.habit.as_ref(), w, self.look.as_mut().map(|(n, st)| (self.lshare, &**n, st)));
+         crate::preview::take(&f.mix, self.pfloor, &mut self.r)
+     }
+     fn observe(&mut self, _: &Battle, _: usize, c: Choice) { for m in std::mem::take(&mut self.seen) { self.belief.saw(&[(1.0, &m)], |x| *x == c) } }
+diff --git a/salamence/src/preview.rs b/salamence/src/preview.rs
+index 8f0618e..3fc4cce 100644
+--- a/salamence/src/preview.rs
++++ b/salamence/src/preview.rs
+@@ -59,7 +59,7 @@ pub fn learn(a: &[Vec<TeamChoice>; 2], cells: &[(usize, usize, f64, f64)], kern:
+ /// Solves the preview for `me` over weighted worlds. `subset`: only this many random options a side (self-play).
+ /// `past`: what earlier games say of them and of our plans against them. `habit`: what people on the ladder pick.
+ /// `wide`: a slower, better judge, asked about the likeliest world alone; where it differs from `net` there it corrects all worlds. The searches are `net`'s.
+-pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, past: Option<&Past>, habit: Option<&Habit>, wide: Option<(&Net, &mut Store)>) -> Picked {
++pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, past: Option<&Past>, habit: Option<&Habit>, wide: Option<(&Net, &mut Store)>, look: Option<(f32, &Net, &mut Store)>) -> Picked {
+     let t0 = Instant::now();
+     let mut r = Xoshiro::new(seed);
+     let mut sub = |n: usize| { let mut o = options(n); if subset > 0 && o.len() > subset { for i in 0..subset { let j = i + r.random((o.len() - i) as u32) as usize; o.swap(i, j); } o.truncate(subset); } o };
+@@ -79,7 +79,16 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
+     }
+     // `m`: win chance of side 0 as known so far. `g` is the game played on it: an opponent met before partly does what it
+     // did then (a shift of each of our options' values), and our options carry their earlier results.
+-    let raw = g.m.clone(); let mut m = raw.clone();
++    let raw = g.m.clone();
++    // `look`: a second opinion of every start by a network that learnt from ladder games; the searches correct the first only
++    let eye: Option<(f32, Vec<f32>)> = look.map(|(share, n2, st2)| {
++        let mut l = vec![0f32; n[0] * k]; let mut all = 0f32;
++        for (w, b) in worlds { if all > 0.0 && t0.elapsed() * 2 > time { break; } for i in 0..n[0] { let row: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect(); for (j, v) in n2.values(&row.iter().collect::<Vec<_>>(), st2).into_iter().enumerate() { l[i * k + j] += w * v } } all += w; if st2.full() { *st2 = Store::new() } }
++        l.iter_mut().for_each(|x| *x /= all); (share, l)
++    });
++    let blend = |m: Vec<f32>| -> Vec<f32> { match &eye { Some((s, l)) => m.iter().zip(l).map(|(m, l)| (1.0 - s) * m + s * l).collect(), None => m } };
++    let mut m = blend(raw.clone());
++    if eye.is_some() { g.m.copy_from_slice(&m) }
+     let trust = past.map_or(0.0, |x| x.trust(p.pgames, p.pmost)).max(if habit.is_some() { p.wont } else { 0.0 }); let bonus = past.map_or(vec![], |x| x.ours(&a[me]));
+     let sign = if me == 0 { 1.0 } else { -1.0 };
+     // what a strong player would do without being exact, from the game as it stands
+@@ -128,7 +137,7 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
+             // a searched value replaces the network's; one search of one world counts as much as the network's guess
+             if !p.learn { m[bq] = (sum[bq] + raw[bq]) / (done[bq] as f32 + 1.0) }
+             if refined % 4 == 0 {
+-                if p.learn { let c: Vec<_> = (0..done.len()).filter(|&q| done[q] > 0).map(|q| (q / k, q % k, done[q] as f64, (sum[q] / done[q] as f32 - raw[q]) as f64)).collect(); m = learn(&a, &c, &KERN).iter().zip(&raw).map(|(d, r)| (r + d).clamp(0.0, 1.0)).collect() }
++                if p.learn { let c: Vec<_> = (0..done.len()).filter(|&q| done[q] > 0).map(|q| (q / k, q % k, done[q] as f64, (sum[q] / done[q] as f32 - raw[q]) as f64)).collect(); m = learn(&a, &c, &KERN).iter().zip(&raw).map(|(d, r)| (r + d).clamp(0.0, 1.0)).collect(); m = blend(m) }
+                 for s in 0..2 { for q in g.reg[s].iter_mut() { *q *= 0.5 } } v = play(&mut g, &m, 200);
+             }
+         }

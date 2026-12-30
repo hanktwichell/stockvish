@@ -1,0 +1,333 @@
+|t:|1798550710
+|gametype|doubles
+|player|p1|Opponent|169|1942
+|player|p2|StockvishTyranitar|265|2011
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Registeel, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798550719
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|198/198
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798550721
+|move|p1b: Raichu|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|183/198
+|cant|p2a: Rillaboom|flinch
+|move|p2b: Sneasler|Close Combat|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Raichu
+|move|p1a: Ninetales|Aurora Veil|p1a: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|195/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798550721
+|switch|p1b: Registeel|Registeel, L50|100/100
+|turn|2
+|
+|t:|1798550723
+|move|p2b: Sneasler|Dire Claw|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-crit|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p2a: Rillaboom|Wood Hammer|p1b: Registeel
+|-resisted|p1b: Registeel|1
+|-damage|p1b: Registeel|86/100
+|-damage|p2a: Rillaboom|186/198|[from] Recoil
+|move|p1b: Registeel|Iron Defense|p1b: Registeel
+|-boost|p1b: Registeel|def|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|198/198|[from] Grassy Terrain
+|-heal|p1b: Registeel|91/100|[from] Grassy Terrain
+|-heal|p1b: Registeel|97/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798550723
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798550725
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p1b: Registeel|Iron Defense|p1b: Registeel
+|-boost|p1b: Registeel|def|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Registeel|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798550728
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-damage|p2a: Rillaboom|134/198|[from] Recoil
+|move|p1b: Registeel|Iron Defense|p1b: Registeel
+|-boost|p1b: Registeel|def|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|146/198|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798550730
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Registeel|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-resisted|p1b: Registeel|1
+|-damage|p1b: Registeel|98/100
+|move|p1b: Registeel|Body Press|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|15/187
+|
+|-weather|none
+|-heal|p2b: Sneasler|26/187|[from] Grassy Terrain
+|-heal|p1a: Basculegion|12/100|[from] Grassy Terrain
+|-heal|p1b: Registeel|100/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798550732
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Basculegion|Flip Turn|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|t:|1798550734
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181|[from] Flip Turn
+|move|p1b: Registeel|Thunderbolt|p2a: Floette
+|-damage|p2a: Floette|154/181
+|
+|upkeep
+|turn|7
+|
+|t:|1798550736
+|switch|p2b: Rillaboom|Rillaboom, L50, F|146/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1b: Registeel|Body Press|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|43/181
+|
+|-heal|p2a: Floette|54/181|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|158/198|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798550738
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p2a: Floette|65/181|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|170/198|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|9
+|
+|t:|1798550741
+|move|p2a: Floette|Moonblast|p1b: Registeel
+|-resisted|p1b: Registeel|1
+|-damage|p1b: Registeel|49/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|40/100
+|move|p1b: Registeel|Body Press|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-heal|p2b: Rillaboom|182/198|[from] Grassy Terrain
+|-heal|p1b: Registeel|45/100|[from] Grassy Terrain
+|-heal|p1b: Registeel|51/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798550744
+|switch|p2a: Sneasler|Sneasler, L50, M|26/187
+|turn|10
+|
+|t:|1798550747
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|
+|-heal|p2a: Sneasler|37/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|194/198|[from] Grassy Terrain
+|-heal|p1b: Registeel|57/100|[from] Grassy Terrain
+|-heal|p1b: Registeel|63/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798550749
+|move|p2a: Sneasler|Close Combat|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|46/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Rillaboom|High Horsepower|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|35/100
+|move|p1b: Registeel|Body Press|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p2b: Rillaboom|198/198|[from] Grassy Terrain
+|-heal|p1b: Registeel|41/100|[from] Grassy Terrain
+|-heal|p1b: Registeel|47/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798550749
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|12
+|
+|t:|1798550751
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|
+|-heal|p1b: Registeel|53/100|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798550754
+|move|p2a: Basculegion|Last Respects|p1b: Registeel
+|-damage|p1b: Registeel|39/100
+|move|p2b: Rillaboom|High Horsepower|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|28/100
+|move|p1b: Registeel|Body Press|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Registeel|34/100|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798550757
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|
+|-heal|p1b: Registeel|40/100|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798550759
+|move|p2a: Basculegion|Last Respects|p1b: Registeel
+|-damage|p1b: Registeel|24/100
+|move|p1b: Registeel|Thunderbolt|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|125/195
+|
+|-heal|p1b: Registeel|30/100|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1798550762
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|
+|-heal|p1b: Registeel|36/100|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|t:|1798550764
+|move|p2a: Basculegion|Last Respects|p1b: Registeel
+|-damage|p1b: Registeel|19/100
+|move|p1b: Registeel|Thunderbolt|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|43/195
+|
+|-heal|p1b: Registeel|25/100|[from] item: Leftovers
+|upkeep
+|turn|18
+|
+|t:|1798550766
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|
+|-heal|p1b: Registeel|31/100|[from] item: Leftovers
+|upkeep
+|turn|19
+|
+|t:|1798550767
+|move|p2a: Basculegion|Last Respects|p1b: Registeel
+|-damage|p1b: Registeel|11/100
+|move|p1b: Registeel|Thunderbolt|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

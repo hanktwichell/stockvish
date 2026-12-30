@@ -1,0 +1,147 @@
+|t:|1798441952
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1970
+|player|p2|Opponent|2|2114
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798441960
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798441962
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2a: Delphox|Heat Wave|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Raichu|58/137
+|-damage|p1b: Milotic|183/202
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|8/100
+|-status|p2b: Sneasler|par
+|move|p1b: Milotic|Muddy Water|p2b: Sneasler|[spread] p2a
+|-miss|p1b: Milotic|p2b: Sneasler
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|61/100
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|42/202
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|-heal|p1b: Milotic|54/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798441964
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Delphox|Heat Wave|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|32/202
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Milotic
+|
+|upkeep
+|
+|t:|1798441965
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798441968
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|move|p2b: Sneasler|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Raichu
+|
+|-heal|p2b: Sneasler|14/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798441968
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|4
+|
+|t:|1798441971
+|move|p1a: Arcanine|Extreme Speed|p2a: Delphox
+|-damage|p2a: Delphox|24/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Delphox
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p2b: Sneasler|Close Combat|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/172
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|
+|-heal|p2b: Sneasler|19/100 par|[from] Grassy Terrain
+|-heal|p1a: Arcanine|11/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798441971
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798441973
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Sneasler|Gunk Shot|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Arcanine|Flare Blitz|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-heal|p2b: Sneasler|25/100 par|[from] Grassy Terrain
+|-heal|p1a: Arcanine|21/172|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798441975
+|move|p2a: Basculegion|Aqua Jet|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|win|Opponent

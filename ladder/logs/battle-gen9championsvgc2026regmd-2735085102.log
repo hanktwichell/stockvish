@@ -1,0 +1,243 @@
+|t:|1798379720
+|gametype|doubles
+|player|p1|Stockvishy|170|1776
+|player|p2|Opponent|101|1662
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798379729
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Annihilape|Annihilape, L50, F|187/187
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Sinistcha|atk|1
+|turn|1
+|
+|t:|1798379734
+|switch|p2b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Excadrill|Rock Slide|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Annihilape|1
+|-damage|p1a: Salamence|130/172
+|-damage|p1b: Annihilape|173/187
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|120/172|[from] Sandstorm
+|-damage|p1b: Annihilape|162/187|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798379738
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Tyranitar|[spread] 
+|-activate|p2a: Excadrill|move: Protect
+|-activate|p2b: Tyranitar|move: Protect
+|move|p1b: Annihilape|Drain Punch|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|110/172|[from] Sandstorm
+|-damage|p1b: Annihilape|151/187|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798379743
+|move|p1a: Salamence|Hyper Voice|p2a: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Excadrill|1
+|-resisted|p2b: Tyranitar|1
+|-damage|p2a: Excadrill|72/100
+|-damage|p2b: Tyranitar|87/100
+|move|p2a: Excadrill|Rock Slide|p1b: Annihilape|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Annihilape|1
+|-damage|p1a: Salamence|70/172
+|-damage|p1b: Annihilape|141/187
+|move|p1b: Annihilape|Drain Punch|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|2
+|-damage|p2b: Tyranitar|0 fnt
+|-heal|p1b: Annihilape|187/187|[from] drain|[of] p2b: Tyranitar
+|faint|p2b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|60/172|[from] Sandstorm
+|-damage|p1b: Annihilape|176/187|[from] Sandstorm
+|upkeep
+|
+|t:|1798379745
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Excadrill|96/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|turn|4
+|
+|t:|1798379750
+|move|p1a: Salamence|Hyper Voice|p2a: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Excadrill|1
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2a: Excadrill|69/100
+|-damage|p2b: Sinistcha|17/100
+|move|p2a: Excadrill|Rock Slide|p1b: Annihilape|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Annihilape|1
+|-damage|p1a: Salamence|18/172
+|-damage|p1b: Annihilape|166/187
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|move|p2b: Sinistcha|Matcha Gotcha|p1b: Annihilape|[spread] p1a,p1b
+|-resisted|p1a: Salamence|2
+|-damage|p1a: Salamence|8/172
+|-heal|p2b: Sinistcha|20/100y|[from] drain|[of] p1a: Salamence
+|-damage|p1b: Annihilape|127/187
+|-heal|p2b: Sinistcha|32/100|[from] drain|[of] p1b: Annihilape
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|0 fnt|[from] Sandstorm
+|-damage|p1b: Annihilape|116/187|[from] Sandstorm
+|-damage|p2b: Sinistcha|26/100|[from] Sandstorm
+|faint|p1a: Salamence
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798379752
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|5
+|
+|t:|1798379759
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Excadrill|Iron Head|p1b: Annihilape
+|-damage|p1b: Annihilape|83/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|129/187|[from] item: Sitrus Berry
+|move|p1b: Annihilape|Drain Punch|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|-heal|p1b: Annihilape|187/187|[from] drain|[of] p2a: Excadrill
+|faint|p2a: Excadrill
+|move|p2b: Sinistcha|Strength Sap|p1b: Annihilape
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|-heal|p2b: Sinistcha|100/100
+|
+|-weather|none
+|upkeep
+|
+|t:|1798379765
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|turn|6
+|
+|t:|1798379772
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Sinistcha|Protect|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|89/100
+|cant|p2a: Staraptor|flinch
+|move|p1b: Annihilape|Rage Fist|p2b: Sinistcha
+|-activate|p2b: Sinistcha|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798379781
+|move|p2a: Staraptor|Brave Bird|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|71/187
+|-damage|p2a: Staraptor|69/100|[from] Recoil
+|move|p1b: Annihilape|Rage Fist|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|0 fnt
+|-damage|p1b: Annihilape|40/187|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|faint|p2b: Sinistcha
+|move|p1a: Rillaboom|Wood Hammer|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|43/100
+|-damage|p1a: Rillaboom|188/204|[from] Recoil
+|
+|-heal|p1b: Annihilape|51/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|200/204|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798379792
+|move|p2a: Staraptor|Brave Bird|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|-damage|p2a: Staraptor|34/100|[from] Recoil
+|move|p1a: Rillaboom|Wood Hammer|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|5/100
+|-damage|p1a: Rillaboom|182/204|[from] Recoil
+|
+|-heal|p1a: Rillaboom|194/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798379792
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|9
+|
+|t:|1798379802
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Arcanine|Extreme Speed|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-heal|p1a: Rillaboom|204/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798379809
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1a: Rillaboom|200/204|[from] Recoil
+|
+|win|Stockvishy

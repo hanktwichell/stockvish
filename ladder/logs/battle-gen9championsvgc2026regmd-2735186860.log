@@ -1,0 +1,136 @@
+|t:|1798397781
+|gametype|doubles
+|player|p1|Opponent|170|1564
+|player|p2|Stockvishy|170|1590
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798397789
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798397792
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Indeedee
+|-damage|p2b: Indeedee|95/177
+|-status|p2b: Indeedee|psn
+|-damage|p1b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|move|p1a: Armarouge|Expanding Force|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|41/177 psn
+|move|p2b: Indeedee|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-damage|p2b: Indeedee|19/177 psn|[from] psn
+|upkeep
+|
+|t:|1798397792
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|turn|2
+|
+|t:|1798397794
+|move|p1a: Armarouge|Protect|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Indeedee
+|-damage|p1b: Indeedee|55/100
+|-status|p1b: Indeedee|psn
+|-damage|p2a: Sneasler|130/155|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p2b: Indeedee|Psychic|p1a: Armarouge
+|-activate|p1a: Armarouge|move: Protect
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|-damage|p2b: Indeedee|0 fnt|[from] psn
+|faint|p2b: Indeedee
+|-damage|p1b: Indeedee|42/100 psn|[from] psn
+|upkeep
+|
+|t:|1798397797
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|3
+|
+|t:|1798397799
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Armarouge|Expanding Force|p2b: Regidrago|[spread] 
+|-activate|p2a: Sneasler|move: Protect
+|-activate|p2b: Regidrago|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798397801
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Regidrago
+|-damage|p2b: Regidrago|99/277
+|move|p1a: Armarouge|Expanding Force|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2a: Sneasler
+|faint|p2b: Regidrago
+|
+|upkeep
+|
+|t:|1798397804
+|switch|p2a: Charizard|Charizard, L50, M|155/155
+|turn|5
+|
+|t:|1798397806
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1a: Armarouge|Expanding Force|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798397808
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Charizard
+|-damage|p2a: Charizard|23/155
+|move|p1a: Armarouge|Expanding Force|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|win|Opponent

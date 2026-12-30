@@ -1,0 +1,229 @@
+|t:|1798456002
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1925
+|player|p2|Opponent|101|1743
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798456010
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798456012
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|move|p2b: Excadrill|Rock Slide|p1b: Milotic|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|181/207
+|-damage|p1b: Milotic|170/202
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|169/207|[from] Sandstorm
+|-damage|p1b: Milotic|158/202|[from] Sandstorm
+|-heal|p1a: Rillaboom|181/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|170/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|182/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798456014
+|move|p2b: Excadrill|High Horsepower|p1b: Milotic
+|-damage|p1b: Milotic|127/202
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|move|p1a: Rillaboom|High Horsepower|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|41/100
+|move|p1b: Milotic|Muddy Water|p2a: Gholdengo|[spread] p2a,p2b
+|-supereffective|p2b: Excadrill|1
+|-damage|p2a: Gholdengo|22/100
+|-damage|p2b: Excadrill|39/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|169/207|[from] Sandstorm
+|-damage|p1b: Milotic|115/202|[from] Sandstorm
+|-heal|p2b: Excadrill|44/100|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|28/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|181/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|127/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|139/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798456017
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p1b: Milotic|Muddy Water|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|169/207|[from] Sandstorm
+|-damage|p1b: Milotic|127/202|[from] Sandstorm
+|-heal|p2a: Gholdengo|33/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|181/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|139/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|151/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798456017
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|turn|4
+|
+|t:|1798456020
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Gholdengo|Shadow Ball|p1a: Staraptor
+|-immune|p1a: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|94/100|[from] Sandstorm
+|-damage|p1a: Staraptor|152/162|[from] Sandstorm
+|-damage|p1b: Milotic|139/202|[from] Sandstorm
+|-heal|p2a: Gholdengo|39/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|151/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|163/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798456022
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|108/202
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Gholdengo|Make It Rain|p1a: Staraptor|[spread] p1a,p1b
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Milotic|43/202
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1a: Staraptor
+|-damage|p2a: Gholdengo|30/100|[from] item: Life Orb
+|move|p1b: Milotic|Muddy Water|p2a: Gholdengo|[spread] p2a,p2b
+|-damage|p2a: Gholdengo|0 fnt
+|-damage|p2b: Staraptor|64/100
+|faint|p2a: Gholdengo
+|
+|-weather|none
+|-heal|p1b: Milotic|55/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|67/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798456022
+|switch|p1a: Rillaboom|Rillaboom, L50, F|181/207
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798456024
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p1b: Milotic|Hypnosis|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|58/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|169/207|[from] Sandstorm
+|-damage|p1b: Milotic|55/202|[from] Sandstorm
+|-heal|p1a: Rillaboom|181/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|67/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|79/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798456027
+|move|p1a: Rillaboom|Grassy Glide|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|11/100
+|move|p2b: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|23/207
+|-damage|p2b: Staraptor|30/100|[from] Recoil
+|move|p2a: Tyranitar|Rock Slide|p1a: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Milotic|36/202
+|faint|p1a: Rillaboom
+|cant|p1b: Milotic|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|24/100|[from] Sandstorm
+|-damage|p1b: Milotic|24/202|[from] Sandstorm
+|-heal|p2a: Tyranitar|18/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|36/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|48/202|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798456027
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|turn|8
+|
+|t:|1798456029
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Tyranitar|Knock Off|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|-enditem|p1a: Gholdengo|Life Orb|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1a: Gholdengo
+|move|p1b: Milotic|Muddy Water|p2a: Tyranitar|[spread] p2a,p2b
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2a: Tyranitar
+|faint|p2b: Staraptor
+|
+|win|StockvishMetagross

@@ -1,0 +1,161 @@
+|t:|1798488166
+|gametype|doubles
+|player|p1|Opponent|169|1970
+|player|p2|StockvishMetagross|170|1895
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798488257
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|turn|1
+|
+|t:|1798488289
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|55/100
+|move|p1b: Raichu|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|47/207
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Farigiraf|112/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|168/224|[from] item: Sitrus Berry
+|faint|p2a: Kingambit
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798488289
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798488292
+|move|p2b: Farigiraf|Psychic|p1a: Regidrago
+|-damage|p1a: Regidrago|20/100y
+|move|p2a: Basculegion|Last Respects|p1b: Raichu
+|-damage|p1b: Raichu|1/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Basculegion|152/210
+|-damage|p2b: Farigiraf|129/224
+|move|p1b: Raichu|Zap Cannon|p2b: Farigiraf
+|-damage|p2b: Farigiraf|29/224
+|-status|p2b: Farigiraf|par
+|
+|upkeep
+|turn|3
+|
+|t:|1798488295
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Farigiraf|Psychic|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p2a: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|30/100
+|
+|-heal|p2b: Farigiraf|43/224 par|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|36/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|165/210|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798488295
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|4
+|
+|t:|1798488298
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Farigiraf|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|11/100
+|-unboost|p1a: Rillaboom|spd|1
+|move|p1a: Rillaboom|U-turn|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|t:|1798488298
+|switch|p1a: Regidrago|Regidrago, L50|20/100y|[from] U-turn
+|move|p1b: Whimsicott|Moonblast|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-heal|p2a: Basculegion|178/210|[from] Grassy Terrain
+|-heal|p1a: Regidrago|26/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798488298
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|5
+|
+|t:|1798488301
+|switch|p1a: Rillaboom|Rillaboom, L50, M|11/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Whimsicott|Encore|p2a: Basculegion
+|-start|p2a: Basculegion|Encore
+|move|p2a: Basculegion|Protect||[still]
+|-fail|p2a: Basculegion
+|move|p2b: Indeedee|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2a: Basculegion|191/210|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798488302
+|switch|p1a: Regidrago|Regidrago, L50|26/100
+|turn|6
+|
+|t:|1798488304
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Indeedee
+|-damage|p2b: Indeedee|122/177
+|move|p1a: Regidrago|Dragon Pulse|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|-heal|p1a: Regidrago|32/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|204/210|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798488305
+|move|p2a: Basculegion|Protect||[still]
+|-fail|p2a: Basculegion
+|move|p1b: Whimsicott|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|123/210
+|move|p1a: Regidrago|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

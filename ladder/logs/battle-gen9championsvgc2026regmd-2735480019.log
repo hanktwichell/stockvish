@@ -1,0 +1,223 @@
+|t:|1798455051
+|gametype|doubles
+|player|p1|Opponent|169|1992
+|player|p2|StockvishDragonite|102|2179
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798455060
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798455063
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798455063
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|2
+|
+|t:|1798455066
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Whimsicott|Moonblast|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|147/178
+|move|p2a: Staraptor|Close Combat|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|94/100|[from] Sandstorm
+|-damage|p2a: Staraptor|180/192|[from] Sandstorm
+|-damage|p2b: Ceruledge|136/178|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798455069
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|84/192
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|52/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|88/100|[from] Sandstorm
+|-damage|p1b: Regidrago|45/100|[from] Sandstorm
+|-damage|p2a: Staraptor|72/192|[from] Sandstorm
+|-damage|p2b: Ceruledge|125/178|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798455071
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Regidrago|Draco Meteor|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|82/100|[from] Sandstorm
+|-damage|p1b: Regidrago|39/100|[from] Sandstorm
+|-damage|p2a: Staraptor|60/192|[from] Sandstorm
+|-damage|p2b: Ceruledge|114/178|[from] Sandstorm
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798455073
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Draco Meteor|p2a: Staraptor|[miss]
+|-miss|p1b: Regidrago|p2a: Staraptor
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Regidrago
+|move|p2b: Ceruledge|Bitter Blade|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|-heal|p2b: Ceruledge|178/178|[from] drain|[of] p1a: Whimsicott
+|faint|p1a: Whimsicott
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|48/192|[from] Sandstorm
+|-damage|p2b: Ceruledge|167/178|[from] Sandstorm
+|upkeep
+|
+|t:|1798455074
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|turn|6
+|
+|t:|1798455076
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Ceruledge|Protect||[still]
+|-fail|p2b: Ceruledge
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798455078
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Tyranitar
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|91/100
+|move|p1a: Tyranitar|Rock Slide|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Staraptor|21/192
+|-damage|p2b: Ceruledge|9/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|53/178|[from] item: Sitrus Berry
+|move|p2a: Staraptor|Brave Bird|p1a: Tyranitar
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|70/100
+|-damage|p2a: Staraptor|9/192|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|0 fnt|[from] Sandstorm
+|-damage|p2b: Ceruledge|42/178|[from] Sandstorm
+|faint|p2a: Staraptor
+|upkeep
+|
+|t:|1798455079
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|8
+|
+|t:|1798455081
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Tyranitar|Rock Slide|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-damage|p2a: Basculegion|107/195
+|cant|p2a: Basculegion|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Basculegion|95/195|[from] Sandstorm
+|-damage|p2b: Ceruledge|31/178|[from] Sandstorm
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798455083
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|move|p2a: Basculegion|Liquidation|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Basculegion|83/195|[from] Sandstorm
+|-damage|p2b: Ceruledge|20/178|[from] Sandstorm
+|upkeep
+|turn|10
+|
+|t:|1798455085
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Basculegion|Liquidation|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|
+|win|StockvishDragonite
