@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-30 02:40 UTC
+Updated: 2026-12-30 02:58 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -27,12 +27,14 @@ Network files in `tyranitar/data/` as of v1.13.0, start of each sha256 (`moves.n
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17, `moves.net` 2c72c70def1c.
 
 ## Running now
-**v1.14, `S/w15/ceil.sh`** (since about 02:39 UTC Dec 30, on the session's machine): how well short searches (200, 400, 800, 3,000 nodes; and 0) agree
-with long ones (6,000) over the positions of 60 games, to choose the length of a lesson. Output is what the script prints.
-- **Idea:** teach `moves.net` from **our own searches** instead of Salamence v1.5's bare policy. New, **not committed yet** at this update:
-  `Search::lesson` in `src/search.rs` and `src/bin/moves.rs` (makes training rows for `tools/policy.py`; `check=1` measures).
-- **Finding:** in choices of 20 or more joint actions, the 1 / 3 / 6 / 8 / 24 likeliest of v1.13's network hold 0.19 / 0.42 / 0.60 / 0.67 / 0.91 of
-  the mix of our own search (800 nodes): much room. Speed, 4 threads: about 25 positions a second at 400 nodes, 13 at 800.
+**v1.14, `S/w15/gen.sh`, running** detached since about 02:58 UTC Dec 30: 6 batches of 11,000 games (seeds 101-106), lessons of 400 nodes, into
+`S/w15/s1..s6.rows`, about 1 h a batch, about 2.4 GB in all; marker `S/w15/gen.done`. Can be made again with the committed tool in about 6 h.
+- **Idea:** teach `moves.net` from **our own searches** (`Search::lesson`, `src/bin/moves.rs`, `d93ed0252`) instead of Salamence v1.5's bare policy.
+- **Plan:** after batch 1, train from `data/moves.net` (`tools/policy.py --init`), read the held-out loss and the hold figures, go on with more batches
+  if it still improves. Then screen in the simulator against v1.13 at 2 s: clearly above 50% goes on to the full pass rule against v1.13.
+- **Lesson length** (`ceil.sh`, done): share of a 6,000-node search's mix held by the likeliest 1 / 3 / 6 / 8 actions, choices of 20 or more: v1.13's
+  network 0.20 / 0.41 / 0.58 / 0.66; an independent search of 200 nodes 0.35 / 0.60 / 0.75 / 0.81, of 400 0.37 / 0.63 / 0.78 / 0.83, of 800 0.39 /
+  0.66 / 0.80 / 0.85, of 3,000 0.43 / 0.70 / 0.84 / 0.88. So **400 nodes**: more positions beat longer searches (about 90,000 an hour).
 - **Pass rule:** as v1.13's, against v1.13 (`S/te41`).
 - **Versus** is playing v1.13 against Salamence v1.6, Metagross v0.3 and Dragonite (v1.14.1 open, v1.15 hidden): 2,025 open and 2,250 hidden each,
   results due about 12:00 UTC Dec 30.
@@ -71,7 +73,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read `ceil.sh`, choose the lesson length, make rows, train, screen, then the pass rule against v1.13.
+1. Train on batch 1 of the lessons, screen, then the pass rule against v1.13.
 2. Read Versus's v1.13 results; follow v1.13 on the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
@@ -89,7 +91,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 |---|---|---|
 | `S/exp13`, `S/exp14`: **not pushed**, the failed `cand13`'s and `cand14`'s source and builds (`cand14`: `trust: 1.5` in `choose_worlds`); `exp13/head`: `replies_h` | 25 MB for `exp13` when last measured | source only by writing it again |
 | `S/exp15/tyranitar`: `cand15`'s source (now on the branch); build `S/cand15`; `S/v11/go15.sh`, `S/v13/match15.py`, `q15.sh`, `pass.py`, `final.sh`; `S/te41` | size not measured | from `c9c32516a`: embed `moves.net`, `see: 6, first: 24` |
-| `S/w15`, `S/exp16`: v1.14 work (`ceil.sh`, test rows, build of `moves`) | under 2 MB of rows so far | `moves` from `src/bin/moves.rs` |
+| `S/w15`: lesson rows `s*.rows`, `gen.sh`, `ceil.sh`, a copy of `moves`; `S/exp16`: its build | rows about 2.4 GB when done | about 6 h with `src/bin/moves.rs` |
 | `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py`, `swap*.sh` with their patched arena (the `:other` and `stray` work; `panel15`, `panel16`, `pol/`) | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |
 | `S/w13`: team fields, the dropped candidate teams, screen and confirmation scripts and results; `root/tyranitar` holds the dropped `mend.rs` | size not measured | `w13/tm.sh`, `run3.sh`, `read3.py`; `mend.rs` only by writing it again |
 | `S/v13`: newest games' rows (`new`, `rows`), judge positions, judges `j*.net`, match scripts | over 665 MB | games from public ladder logs; time to remake not recorded |

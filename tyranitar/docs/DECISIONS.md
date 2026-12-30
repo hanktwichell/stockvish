@@ -459,3 +459,10 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Why: move choice was the whole gap, and in choices of 20 or more joint actions v1.13's network's 1/3/6/8/24 likeliest hold only 0.19/0.42/0.60/0.67/0.91
   of the mix of our own search (800 nodes).
 - The lesson length is chosen after measuring how short searches agree with 6,000 nodes. Pass rule: as v1.13's, against v1.13 (`S/te41`).
+
+## 2026-12-30: lessons of 400 nodes for v1.14 (session)
+- Share of a 6,000-node search's mix held by the likeliest 1/3/6/8 actions (choices of >= 20): v1.13's network 0.20/0.41/0.58/0.66; an independent
+  search of 200 nodes 0.35/0.60/0.75/0.81; 400 0.37/0.63/0.78/0.83; 800 0.39/0.66/0.80/0.85; 3,000 0.43/0.70/0.84/0.88.
+- Decision: lessons of 400 nodes. Why: more positions beat longer searches (about 90,000 an hour).
+- Plan: 6 batches of 11,000 games; after batch 1 train from `data/moves.net` and go on while it improves; screen against v1.13 at 2 s, and only clearly
+  above 50% goes on to the full pass rule.
