@@ -85,6 +85,12 @@ struct Setting {
     /// the choice setting N made in an earlier run (`c=N`), from the file `--choices` names; nothing is searched
     chose: Option<usize>,
     us: Option<&'static str>,
+    /// a referee between two earlier choices (`rf=A/B/GAMES`, columns of the `--choices` file): both played on the same games,
+    /// from guesses at what is hidden (`cl=`, `nd=`) and replies drawn from the human model; the better one is chosen
+    rf: Option<(usize, usize, u32)>,
+    /// the same over every reasonable choice and the two earlier ones (`rr=ROUND`): GAMES games in all, the worse half dropped
+    /// after each round of ROUND games a choice; the last ones share what is left
+    rr: u32,
     /// search what the player knew instead of the truth: the record's `closed` state of this name (`cl=NAME`)
     cl: Option<String>,
     /// how many guesses at what is hidden, with `cl=` (`nd=N`, 4 as the ladder's player)
@@ -123,7 +129,7 @@ fn ask(mv: &str, state: &serde_json::Value, ms: u64, b: &Battle, s: usize, all: 
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, pm: None, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, fp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, who: false, chose: None, us: None, cl: None, nd: 4, mv: None };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, pm: None, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, fp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, who: false, chose: None, us: None, rf: None, rr: 0, cl: None, nd: 4, mv: None };
     for p in s.split(':') {
         if let Some(v) = p.strip_prefix("mv=") {
             x.mv = Some(v.to_string());
@@ -150,6 +156,12 @@ fn parse(s: &str) -> Setting {
         } else if let Some(v) = p.strip_prefix("c=") {
             x.chose = Some(v.parse().unwrap());
             x.fixed = Some(true);
+        } else if let Some(v) = p.strip_prefix("rf=") {
+            let n: Vec<usize> = v.split('/').map(|x| x.parse().expect("rf=A/B/GAMES")).collect();
+            x.rf = Some((n[0], n[1], n[2] as u32));
+            x.fixed = Some(true);
+        } else if let Some(v) = p.strip_prefix("rr=") {
+            x.rr = v.parse().unwrap();
         } else if let Some(v) = p.strip_prefix("who=") {
             x.who = v == "1";
         } else if let Some(v) = p.strip_prefix("us=") {
@@ -248,6 +260,57 @@ fn judge_pair(judge: &str, b: &Battle, side: usize, ours: Choice, theirs: Choice
         };
     }
     won / k as f32
+}
+
+/// What each guess's opponent may choose, by the human model.
+struct Replies(Vec<(Battle, Vec<Choice>, Vec<f32>)>);
+impl Replies {
+    fn new(boards: &[Battle], opp: usize) -> Replies {
+        let hm = vgc::search::human::model().expect("a human model");
+        Replies(boards.iter().map(|b| {
+            let c = vgc::search::reduced_candidates(b, opp);
+            let q = hm.joint_probs(b, opp, &c);
+            (*b, c, q)
+        }).collect())
+    }
+    /// Game `g`: the same board, reply and dice for every choice of ours.
+    fn game(&self, g: u32, side: usize, ours: Choice, judge: &str, seed: u64) -> f32 {
+        let s = seed ^ (g as u64 + 1) << 20;
+        let (b, c, q) = &self.0[g as usize % self.0.len()];
+        let mut x = Xoshiro::new(s ^ 0x4EF).random(1 << 20) as f32 / (1 << 20) as f32 * q.iter().sum::<f32>();
+        let k = q.iter().position(|q| { x -= q; x < 0.0 }).unwrap_or(0);
+        judge_pair(judge, b, side, ours, c[k], 1, s)
+    }
+}
+
+/// The referee's view of two choices: how much better the first does than the second, after 32, 64, 128... games.
+fn referee(rep: &Replies, side: usize, pair: [Choice; 2], games: u32, judge: &str, seed: u64) -> Vec<f32> {
+    let (mut sum, mut out) = (0.0, vec![]);
+    for g in 0..games {
+        let v = pair.map(|c| rep.game(g, side, c, judge, seed));
+        sum += v[0] - v[1];
+        if (g + 1).is_power_of_two() && g >= 31 {
+            out.push(sum / (g + 1) as f32);
+        }
+    }
+    out
+}
+
+/// A race over `all`: rounds of `round` games a choice, the worse half dropped each time, `games` games in all.
+fn race(rep: &Replies, side: usize, all: Vec<Choice>, games: u32, round: u32, judge: &str, seed: u64) -> Choice {
+    let mut left: Vec<(Choice, f32)> = all.into_iter().map(|c| (c, 0.0)).collect();
+    let (mut played, mut used) = (0, 0);
+    while left.len() > 1 && used < games {
+        let n = if left.len() == 2 { ((games - used) / 2).max(1) } else { round };
+        for (c, sum) in &mut left {
+            *sum += (played..played + n).map(|g| rep.game(g, side, *c, judge, seed)).sum::<f32>();
+        }
+        used += n * left.len() as u32;
+        played += n;
+        left.sort_by(|a, b| b.1.total_cmp(&a.1));
+        left.truncate(left.len().div_ceil(2));
+    }
+    left[0].0
 }
 
 /// `$VGC_WHO` (lines "BATTLE NAME"): who the opponent was in each battle, for a human model that knows players by name.
@@ -359,7 +422,7 @@ fn main() {
     // the positions: (battle, our side, the opponent's real choice)
     let mut pos: Vec<(Battle, usize, Choice, Option<(usize, vgc::search::human::Openings)>, Option<(usize, vgc::search::human::Habits)>, serde_json::Value, Option<Choice>)> = vec![];
     let mut names: Vec<String> = vec![];
-    let need_real = settings.iter().any(|x| x.fixed == Some(true) && x.chose.is_none());
+    let need_real = settings.iter().any(|x| x.fixed == Some(true) && x.chose.is_none() && x.rf.is_none());
     let who = who_file();
     let mut filled = fill.map(|f| std::io::BufWriter::new(std::fs::File::create(f).unwrap()));
     let lost = unseen.then(|| vgc::search::human::load_model(&format!("{}+unseen", std::env::var("VGC_HUMAN").expect("--unseen 1 needs $VGC_HUMAN").trim_end_matches("+unseen"))).expect("$VGC_HUMAN"));
@@ -464,15 +527,17 @@ fn main() {
     if replies {
         return write_replies(&pos.iter().map(|p| (p.0, p.1, p.2, p.3.clone(), p.4.clone(), p.5.clone())).collect::<Vec<_>>(), &names, threads, &settings[0], save.as_ref().expect("--save FILE"));
     }
+    // how the referee (`rf=`) plays its games on
+    let ref_judge = std::env::var("REF_JUDGE").unwrap_or("play:human".into());
     // per position, per setting: (value, attacks, into a stall, our stalls)
     let chunk = pos.len().div_ceil(threads.max(1)).max(1);
-    let res: Vec<Vec<(f32, u32, u32, u32, usize)>> = std::thread::scope(|sc| {
+    let res: Vec<Vec<(f32, u32, u32, u32, usize, Vec<f32>)>> = std::thread::scope(|sc| {
         let hs: Vec<_> = pos
             .chunks(chunk)
             .enumerate()
             .map(|(ti, part)| {
                 let settings = &settings;
-                let (judge, chosen) = (&judge, &chosen);
+                let (judge, chosen, ref_judge) = (&judge, &chosen, &ref_judge);
                 sc.spawn(move || {
                     part.iter()
                         .enumerate()
@@ -481,8 +546,8 @@ fn main() {
                             let mut judged: Vec<(Choice, f32)> = vec![];
                             // an earlier run's choices: where they all agree there is nothing to judge
                             let before = chosen.as_ref().map(|c| &c[ti * chunk + i]);
-                            if before.is_some_and(|c| settings.iter().all(|st| c[st.chose.unwrap()] == c[settings[0].chose.unwrap()])) {
-                                return settings.iter().map(|st| (0.5, 0, 0, 0, before.unwrap()[st.chose.unwrap()])).collect();
+                            if before.is_some_and(|c| settings.iter().all(|st| st.chose.or(st.rf.map(|r| r.0)).is_some_and(|j| c[j] == c[settings[0].chose.or(settings[0].rf.map(|r| r.0)).unwrap()]) && st.rr == 0 && st.rf.is_none_or(|r| c[r.0] == c[r.1]))) {
+                                return settings.iter().map(|st| (0.5, 0, 0, 0, before.unwrap()[st.chose.or(st.rf.map(|r| r.0)).unwrap()], vec![])).collect();
                             }
                             settings
                                 .iter()
@@ -491,7 +556,7 @@ fn main() {
                                         let all = b.legal_choices(*s, false);
                                         let mut r = vgc::rng::Xoshiro::new(seed ^ 0xA11);
                                         let v = (0..k as u64).map(|g| judge_pair(&judge, b, *s, all[r.random(all.len() as u32) as usize], *theirs, 1, seed ^ 0xABCD ^ (g + 1) << 24)).sum::<f32>() / k as f32;
-                                        return (v, 0, 0, 0, 0);
+                                        return (v, 0, 0, 0, 0, vec![]);
                                     }
                                     STALL_SHRINK.with(|c| c.set(st.sh));
                                     STALL_BONUS.with(|c| c.set(st.sb));
@@ -523,6 +588,26 @@ fn main() {
                                         }
                                         None => search(b, *s, &p),
                                     }) };
+                                    let seen = st.rf.map(|(x, y, games)| {
+                                        let all = b.legal_choices(*s, false);
+                                        let pair = [x, y].map(|j| all[before.expect("rf= needs --choices")[j]]);
+                                        if pair[0] == pair[1] && st.rr == 0 {
+                                            return (pair[0], vec![]);
+                                        }
+                                        let boards: Vec<Battle> = determinizations(&closed[st.cl.as_deref().unwrap_or("now")], st.nd, seed).unwrap().into_iter().map(|q| q.battle).collect();
+                                        let rep = Replies::new(&boards, 1 - *s);
+                                        if st.rr > 0 {
+                                            let mut all = vgc::search::reduced_candidates(b, *s);
+                                            for c in pair {
+                                                if !all.iter().any(|x| x.slots == c.slots) {
+                                                    all.push(c);
+                                                }
+                                            }
+                                            return (race(&rep, *s, all, games, st.rr, &ref_judge, seed), vec![]);
+                                        }
+                                        let d = referee(&rep, *s, pair, games, &ref_judge, seed);
+                                        (pair[(*d.last().unwrap() < 0.0) as usize], d)
+                                    });
                                     vgc::search::human::HABITS.with(|c| *c.borrow_mut() = None);
                                     vgc::search::human::put_who([None, None]);
                                     vgc::search::human::OPENINGS.with(|c| *c.borrow_mut() = None);
@@ -538,6 +623,7 @@ fn main() {
                                     vgc::search::eval::MODEL.with(|c| c.set(None));
                                     let ours = match (&r, st.st) {
                                         (None, _) if other.is_some() => other.unwrap(),
+                                        (None, _) if seen.is_some() => seen.as_ref().unwrap().0,
                                         (None, _) if st.chose.is_some() => b.legal_choices(*s, false)[before.unwrap()[st.chose.unwrap()]],
                                         (None, _) => real.unwrap(),
                                         (Some(r), Some(style)) => vgc::search::style::pick(style, b, *s, r, &mut vgc::rng::Xoshiro::new(seed ^ 0x5717)),
@@ -551,7 +637,7 @@ fn main() {
                                         v
                                     };
                                     let (att, into, sl) = reads(b, *s, &ours, theirs);
-                                    (v, att, into, sl, b.legal_choices(*s, false).iter().position(|c| c.slots == ours.slots).unwrap_or(0))
+                                    (v, att, into, sl, b.legal_choices(*s, false).iter().position(|c| c.slots == ours.slots).unwrap_or(0), seen.map_or(vec![], |x| x.1))
                                 })
                                 .collect::<Vec<_>>()
                         })
@@ -567,7 +653,7 @@ fn main() {
         for (i, (p, r)) in pos.iter().zip(&res).enumerate() {
             let v: Vec<f32> = r.iter().map(|x| x.0).collect();
             let c: Vec<usize> = r.iter().map(|x| x.4).collect();
-            writeln!(out, "{}", serde_json::json!({"g": names[i], "side": p.1, "turn": p.0.turn, "v": v, "c": c})).unwrap();
+            writeln!(out, "{}", serde_json::json!({"g": names[i], "side": p.1, "turn": p.0.turn, "v": v, "c": c, "d": r.iter().map(|x| &x.5).collect::<Vec<_>>()})).unwrap();
         }
     }
     if let Some(f) = &looks {
