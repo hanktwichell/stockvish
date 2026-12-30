@@ -2109,6 +2109,7 @@ var module = {exports: {}};
             revealed: !!(mon && mon.revealed),
             brought: mon && mon.revealed ? 1 : nUnrevealed ? unrevealedBrought / nUnrevealed : 0
           };
+          if (mon && !mon.exact && (mon.hpTag === "y" && mon.hp === 50 || mon.hpTag === "r" && mon.hp === 20)) out.hpExact = true;
           if (sh && sh.nature) out.nature = toID(sh.nature);
           if (tracker.midTurn && mon && mon.slot !== null) out.acted = !!mon.actedThisTurn;
           const tf = transformOf(mon);
