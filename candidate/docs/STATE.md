@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-30 09:19 UTC
+Updated: 2026-12-30 10:04 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -17,7 +17,7 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **The wide rounds are closed** (Dec 30, 08:20, [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)): round 1 51.19 ± 0.64, round 2 50.52 ± 0.64 [49.89, 51.16] against their start `w4`, needed a lower end above 50.5. No match at one second, no second strength test: **`g3` is the candidate.** **Running since 08:22: 16,000 more clean games of `g3`** (job `cleanf`, units 42 to 201, 20 a helper, commit `27b96dbdd`; rule in the log), over about 16:00 UTC; then `python3 candidate/match/clean.py DIR cleanf 201` with the 41 old units beside them.
 
-**Dec 30, 09:04: the owner accepted the final test without the ladder part** ("yes. i approve everything", [`DECISIONS.md`](DECISIONS.md)). Not frozen yet: Tyranitar v1.13 came out before he was asked, and which version counts is with him. **09:05: "mega swarm development"**: up to eight more helpers (the manager's number), one idea each. Eight independent proposals are in; [`MEGA_SWARM.md`](MEGA_SWARM.md) ranks six tracks and waits for the manager, then sessions start. `g3` stays the candidate unless something beats it in 16,000 games (99%). Runners and reader of the final test: [`../final/`](../final/).
+**Dec 30, 09:04: the owner accepted the final test without the ladder part** ("yes. i approve everything", [`DECISIONS.md`](DECISIONS.md)). Not frozen yet: Tyranitar v1.13 came out before he was asked, and which version counts is with him. **09:05: "mega swarm development"**: up to eight more helpers (the manager's number), one idea each. **Six track sessions run since 09:43** ("Garchomp track 1" to "6", branches `claude/garchomp-track-N`, rules in [`../tracks/`](../tracks/README.md), ranking in [`MEGA_SWARM.md`](MEGA_SWARM.md)); each has committed its page and drop rule; ceilings are due Dec 31, 18:00 UTC; deciding matches start by Jan 4. `g3` stays the candidate unless something beats it in 16,000 games (99%). Runners and reader of the final test: [`../final/`](../final/), being tried in miniature; bar 2's runners aren't written yet.
 
 **On machine 0, meanwhile:**
 - **Strong habit players** ([`../habit/`](../habit/README.md)): **stopped by the rule** (Dec 30, 06:20): only four of twelve count (1, 2, 4, 8), six were needed. Using the four is a change of the final test, the owner's choice. No Showdown games of them until then.
@@ -62,7 +62,7 @@ Bar odds (Dec 29): [`FINAL_TEST.md`](FINAL_TEST.md).
 - Finished tests are in the log only, their raw files under `../results/phase1/`.
 
 ## Also owed
-- Before the final test: the owner's word on four habit players instead of eight (bar 3), and the student exploiter (bar 2's E2, by Jan 6), tried on older engines only.
+- Before the final test: freeze the rules as accepted (after the owner's answer on Tyranitar), bar 2's runners and reader, the student at 10 s against 2 s on an older engine.
 - `store.py own:W:N clear` on every helper at the very end.
 - Jan 3: check the newest engines and count fresh teams again (`lab/fresh.py`); look at the best-of-three forecast.
 - Tell the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them (Salamence knows).
