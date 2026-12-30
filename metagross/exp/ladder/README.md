@@ -61,3 +61,8 @@ It then joins the candidate at step 3 (full time, no harm); steps 1 and 2 judge 
 | **strict group** | +0.3 ± 2.4 | **-0.5 ± 2.4** |
 
 The repeat, 0.4 alone, seed 612, 1,000 pairs a member: `exp/ladder/run.sh 1000 612 0.4`, started 10:02 UTC.
+
+## Step 3, fixed before it starts
+`run_full.sh`: v0.3's settings against the candidate `people=ladder:plean=0.4:pk=0.5` added to them, Salamence v1.3, 2 s and 8 s, 300 pairs an arm on the 100 development teams, seed `v04`, our matrix tiles off as on the ladder's machine.
+Passed if the candidate's difference on the same pairs is not worse than -3 points and no illegal, late or fallback move is counted. With about ±5 of noise this catches harm of 8 points or more, not of 3.
+If step 2's repeat fails, only `pk=0.5` is tested.
