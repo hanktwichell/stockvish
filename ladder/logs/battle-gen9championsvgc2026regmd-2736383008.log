@@ -1,0 +1,124 @@
+|t:|1798615344
+|gametype|doubles
+|player|p1|Stockvish Bot|169|1894
+|player|p2|Opponent|1|1740
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, F|
+|teampreview|4
+|
+|t:|1798615347
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Tatsugiri|Tatsugiri, L50, F|100/100
+|turn|1
+|
+|t:|1798615352
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Sylveon|[spread] 
+|-activate|p2b: Tatsugiri|move: Protect
+|-immune|p2a: Sylveon
+|move|p1b: Kingambit|Iron Head|p2a: Sylveon
+|-supereffective|p2a: Sylveon|1
+|-damage|p2a: Sylveon|17/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798615356
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p2a: Sylveon|Quick Attack|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|193/277
+|move|p1a: Regidrago|Dragon Energy|p2a: Sylveon|[spread] p2b
+|-immune|p2a: Sylveon
+|-supereffective|p2b: Tatsugiri|1
+|-damage|p2b: Tatsugiri|10/100
+|move|p2b: Tatsugiri|Muddy Water|p1a: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|115/277
+|-damage|p1b: Kingambit|95/207
+|move|p1b: Kingambit|Iron Head|p2a: Sylveon
+|-supereffective|p2a: Sylveon|1
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|
+|upkeep
+|
+|t:|1798615357
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|turn|3
+|
+|t:|1798615359
+|move|p1a: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2b: Tatsugiri|1
+|-damage|p2a: Farigiraf|66/100
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798615360
+|switch|p2a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|4
+|
+|t:|1798615362
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Torkoal
+|-damage|p2a: Torkoal|50/100g
+|move|p2a: Torkoal|Earth Power|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798615364
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p1b: Kingambit|Sucker Punch|p2a: Torkoal
+|-damage|p2a: Torkoal|16/100
+|move|p2a: Torkoal|Earth Power|p1a: Basculegion
+|-damage|p1a: Basculegion|115/195
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798615366
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Torkoal
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|
+|win|Stockvish Bot
