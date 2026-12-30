@@ -13,7 +13,7 @@ def main(c, l, j, want):
     c, l, j = load(c), load(l), load(j); ids = sorted(set(c) & set(l) & set(j)); assert len(ids) == len(c) == len(l) == len(j) == want, (len(c), len(l), len(j), want)
     val, n, left, pick = {}, {}, {}, {}
     for i in ids:
-        q = next(iter(j[i].values())); val[i] = {int(a): float(v) for a, _, v in (x.split(':') for x in q[9:-1])}; n[i], left[i] = int(q[1]), int(q[2]); pick[i] = {k: int(w[7]) for k, w in {**c[i], **l[i], **j[i]}.items()}
+        q, = (w for k, w in j[i].items() if k[0] == 'J'); val[i] = {int(a): float(v) for a, _, v in (x.split(':') for x in q[9:-1])}; n[i], left[i] = int(q[1]), int(q[2]); pick[i] = {k: int(w[7]) for k, w in {**c[i], **l[i], **j[i]}.items()}
     late = lambda i: left[i] <= 4
     v = lambda i, k: sum(val[i][pick[i][x]] for x in k) / len(k)      # several runs of one kind: their mean
     def gain(f, on=lambda i: True): return ci([50 * n[i] * f(i) if on(i) else 0.0 for i in ids])
