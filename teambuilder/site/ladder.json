@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 170,
+  "up": 159,
   "at": "2026-12-30T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -714,7 +714,7 @@
       "mon": "Tyranitar",
       "w": 43,
       "l": 48,
-      "pts": -12
+      "pts": -11
      },
      {
       "mon": "Gholdengo",
@@ -1133,9 +1133,9 @@
       "pts": 11
      },
      {
-      "mon": "Froslass",
-      "w": 71,
-      "l": 35,
+      "mon": "Heatran",
+      "w": 113,
+      "l": 59,
       "pts": 10
      }
     ]
@@ -2312,24 +2312,24 @@
     }
    ],
    "foes": {
-    "games": 1653,
+    "games": 1656,
     "weak": [
      {
       "mon": "Gengar",
       "w": 15,
       "l": 27,
-      "pts": -14
-     },
-     {
-      "mon": "Charizard",
-      "w": 141,
-      "l": 168,
-      "pts": -11
+      "pts": -13
      },
      {
       "mon": "Whimsicott",
       "w": 134,
-      "l": 166,
+      "l": 168,
+      "pts": -12
+     },
+     {
+      "mon": "Charizard",
+      "w": 141,
+      "l": 170,
       "pts": -11
      },
      {
@@ -2341,15 +2341,15 @@
     ],
     "good": [
      {
-      "mon": "Milotic",
-      "w": 209,
-      "l": 62,
-      "pts": 13
-     },
-     {
       "mon": "Excadrill",
       "w": 200,
       "l": 59,
+      "pts": 14
+     },
+     {
+      "mon": "Milotic",
+      "w": 209,
+      "l": 62,
       "pts": 13
      },
      {
@@ -3039,7 +3039,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-30T01:14:21.000Z",
+ "trialsTo": "2026-12-30T01:29:06.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3058,7 +3058,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 943,
+    "games": 944,
     "weak": [
      {
       "mon": "Primarina",
@@ -3106,7 +3106,7 @@
      },
      {
       "mon": "Tatsugiri",
-      "w": 71,
+      "w": 72,
       "l": 23,
       "pts": 8
      }
@@ -3562,7 +3562,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2029,
+    "games": 2031,
     "weak": [
      {
       "mon": "Dondozo",
@@ -3909,7 +3909,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2029,
+    "games": 2031,
     "weak": [
      {
       "mon": "Dondozo",
@@ -4797,7 +4797,7 @@
       "mon": "Farigiraf",
       "w": 50,
       "l": 85,
-      "pts": -15
+      "pts": -14
      },
      {
       "mon": "Torkoal",

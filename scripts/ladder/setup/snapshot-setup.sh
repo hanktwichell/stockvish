@@ -7,6 +7,7 @@ cp $S/ace-queue.json $S/grid.json $S/ace-stockvish{dragonite,tyranitar,salamence
 cp $S/bo3/stockvish{dragonite,tyranitar,salamence,metagross}.json $D/bo3/
 cp $S/ditto/current.json $D/ditto-current.json
 cp $S/vishy.json $S/vishy.sh $S/vishy-setup.js $D/
+cp $S/sxs.json $S/sxs.sh $S/sxs-setup.js $D/ 2>/dev/null
 cp $S/teamfiles/*.txt $D/teamfiles/
 cp $S/{grid-next,shared-links,arms}.js $S/{fix-mem-loop,shared-mem-loop,crashwatch,snapshot-setup}.sh $D/ 2>/dev/null
 cp $S/{t111,t112,mg03,sal14}-{setup.js,switch.sh} $S/d11{2,3,41,5}-setup.js $S/sal16-setup.js $S/sal16-bo3-setup.js $S/ace-next.js $S/ditto12-switch.sh $S/singles12-switch.sh $S/singles13-switch.sh $S/singles14-switch.sh $S/sal12-bo3.sh $S/d19s-bo3-{setup.js,switch.sh} $S/d113-bo3-{setup.js,switch.sh} $S/d1141-bo3-{setup.js,switch.sh} $D/switch/ 2>/dev/null
