@@ -68,15 +68,12 @@ A time-limited exception to always replacing the old version. v1.6's round with 
 - v1.5's illegal answer (own Zoroark's disguise; v1.4 has it too): repaired in v1.6. Neither ladder team has a Zoroark. v1.5's final match: `match/results/v1.5/`.
 
 ### Ladder (other machine, run by the integrator)
-- **v1.6's first round is over** (23:01 Dec 29): 170-80 (68.0%) with Team S Snow, mean opponent 1877; **no gain over v1.4 shown** (v1.4 158-92 at 2020, v1.3 155-96 at 2037, same team). `ladder_fit.py`: v1.6 against v1.4
-  -173 ± 106 (those intervals too narrow: few opponents, different days); within equal bands of opponents' ratings level, -0.0 ± 10.1 points of winning chance. **Neither weaker nor as strong is shown.** 2,827 decisions, no faults;
-  previews 243 "judge both", 2 "judge battle", median 49 searches, lowest 20. It goes on with Team A Fake Out (v1.4 had 145-105).
+- **v1.6's first round is over** (23:01 Dec 29): 170-80 (68.0%) with Team S Snow, mean opponent 1877; **no gain over v1.4 shown** (v1.4 158-92 at 2020, v1.3 155-96 at 2037, same team). `ladder_fit.py`: v1.6 against v1.4 -173 ± 106 (those intervals too narrow: few opponents, different days); within equal bands of opponents' ratings level, -0.0 ± 10.1 points of winning chance. **Neither weaker nor as strong is shown.** 2,827 decisions, no faults; previews 243 "judge both", 2 "judge battle", median 49 searches, lowest 20. It goes on with Team A Fake Out (v1.4 had 145-105).
 - v1.6 went on at 07:07 Dec 29 (owner's yes 00:03) after the integrator's checks on the ladder machine. Best of three at 13:39: 52-28 matches, not adjusted for opponents.
 - v1.4, off the ladder: Team S Snow 158 of 250 (63.2%); Team A Fake Out 145 of 250 (58.0%); Mega Raichu-Y and Mega Staraptor Tailwind team 170-80 (68.0%), mean opponent 1863, peak 2115, 17 distinct opponents. That third round
   had weaker opponents: by the ladder fit 214 ± 94 points **below** the Snow round (rough, few opponents).
 - **Best of three:** v1.6 since 07:46 Dec 29, same team (Mega Tyranitar Sand), a new memory file of its own. The integrator's open-sheet check beside the live bots: 15 games without a fault; preview searches 9-59 (median 42),
-  13 previews "judge both", 2 "judge battle" (wide network skipped on a busy machine, as built). First live game won.
-- v1.2's final record on best of three: 583-417 in 1,000 matches (58.3%). It had stopped at a limit of 1,000 matches at 01:50, so nothing was played there for about six hours; the limit is now 5,000.
+  13 previews "judge both", 2 "judge battle" (wide network skipped on a busy machine, as built). First live game won. v1.2's final record there: 583-417 (58.3%).
 
 ### Other projects
 - Versus, v1.6 (reported Dec 29, without AMX; not recounted here): against Dragonite v1.15 closed 61.6% ± 2.2 (1,387-863); against v1.14.1 (built on v1.6's play) closed 52.8% ± 1.7, open 50.3% (level).
@@ -94,15 +91,12 @@ A time-limited exception to always replacing the old version. v1.6's round with 
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
 4. **v1.7:** waits for the owner's answer on stopping at v1.6 (open until the side-by-side test is read). If work goes on, the best hope is Garchomp's networks, after their strength test or January 7 at the latest.
-5. Late rounds against Tyranitar v1.10: not seen in our own `final2` matches; nothing changed for it.
 
 ## Open questions and known faults
-- **The side-by-side result** (Running now) will say whether v1.4 is to be recommended back.
 - **With the owner since about 20:40 Dec 29, open until the side-by-side test is read:** stop at v1.6 and leave new gains to Garchomp (the session's recommendation), or keep working toward v1.7. Garchomp's STATE says "there will be no Salamence v1.7"; the owner
   hasn't said so in this session, and the standing request "through v1.10" holds until they answer. Garchomp's wide network showed no gain (50.35% ± 0.65 in battle, 50.43% ± 0.69 at preview; their tests).
 - **v1.6, two rare faults** (Garchomp's session, one on each side in their 16,000 games; not reproduced here): with only Struggle left after Pressure cost uses `tracker.js` didn't count, it plays without the request and says
-  `move 1 1` for `move 1` (harmless there); Encore on Gigaton Hammer after a turn of Struggle gives an illegal answer (a stand-in is played). Also Pressure's extra use isn't counted for benched Pokémon or theirs.
-  Repair for the first two, not taken in: `candidate/repair/open_moves.patch` on their branch. **v1.6 stays frozen;** check and take it in if there is another version.
+  `move 1 1` for `move 1` (harmless there); Encore on Gigaton Hammer after a turn of Struggle gives an illegal answer (a stand-in is played). Also Pressure's extra use isn't counted for benched Pokémon or theirs. Repair for the first two, not taken in: `candidate/repair/open_moves.patch` on their branch. **v1.6 stays frozen;** check and take it in if there is another version.
 - v1.4 (off the ladder since 07:07 Dec 29) can answer `move 1` illegally when Imprison seals what is left (costs nothing) and, with a Zoroark on our team, after its disguise; both repaired in v1.6. It also answers illegally when the one move Showdown leaves open is one our guess at the Imprison seals, beside a choosing ally (v1.6 doesn't).
 - Target (65% against each) not met; v1.4 about 62% on the first locked teams, v1.5 61.1% on `final2` against the newest two.
 - `ladder.bin`, `habit.json` were judged partly by our own network and picked on data they were measured on (LOG).
