@@ -32,7 +32,7 @@ The Dragonite figures were played without AMX, a processor feature that cloud ma
 
 | Bar | State | Chance |
 |---|---|---|
-| 2. At most 55% for an exploiter | **Not met.** One with an exact copy scores 65.9 ± 1.6, and 59.0 ± 1.7 if we draw our moves at random. No way is known that keeps bar 1. The second exploiter, a student that adapts over many games, **isn't built** | under 2 in 100 |
+| 2. At most 55% for an exploiter | **Not met.** One with an exact copy scores 65.9 ± 1.6, and 59.0 ± 1.7 if we draw our moves at random. No way is known that keeps bar 1. The second exploiter, a student that adapts over many games, is built but **not tested**; since Dec 30, after this page was sent, it must also show that learning is what helps it, which can only turn a "pass" into "not shown" | under 2 in 100 |
 | 3. Adapts | Against strangers and returning teams: ready to test. **The half about habits can't be passed as written:** the habit players are so weak that nothing is left to win, and a bot could pass without reading a habit. Strong habit players **don't exist yet** (see 3 below) | 5 in 100 |
 | 4. Plays normal | Ready to test | 75 in 100 |
 | 5. Better on the real ladder | 500 games a side can only show about ten points; our edge is about one. **At the ladder machine's number of steps it is not shown:** 50.66 ± 0.69 [49.98, 51.35], 16,200 simulator games | 4 in 100 |

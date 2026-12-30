@@ -3226,3 +3226,8 @@ Patch, scripts and checks: `candidate/habit/`. In a trial of 200 games of plain 
 - **Student** (`candidate/student/`, rule at `117dfae31`): its model refits after every game in well under a second. First trial against an older Salamence, 4 runs of 60 games at 100 steps against 40, seed 62001, for faults only: none seen; the guess at the reply got better in all four runs. Tuning goes on, never against Metagross v0.2.
 - **`LEARNER=8`** in `wideround.sh`: tried in miniature (2 makers, 4 shards of 40 games, 4 steps), runs through. Used only if helper 1's disk isn't cleared by its owner's yes.
 - My message to the manager about the habit players carried the wrong time (02:40); it was 02:27.
+
+
+### The manager's answer, 02:35 UTC
+
+No objection to the numbers of the habit players or the student. The student's extra condition (learning must be what helps) is now on the final test's page, marked as added after the page went to the owner; if it reaches 55 without that, it is reported as a deeper player that beats Metagross v0.2. **Helper 8 does the learning step of wide round 1** in any case; helper 1 deletes nothing. Orders sent to both; same shards, steps, seed and start (`w4`, checked by its checksum).
