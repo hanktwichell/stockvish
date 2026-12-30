@@ -3474,3 +3474,5 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - Seen afterwards, no rule on it: `infer.js` starts from a poorer guess (29.7) and learns down to 18.0, g3 starts from usage lists and learns nothing. Evidence applied to g3's own draws is an idea for after the final test, not a second try now.
 - `cleang`: units 21 to 32 now on track 3's machine, 33 to 40 on the helpers after the student's test (replaces the division of 19:58).
 - Closed: 14 levers, tracks 2, 3 (its repairs live on in g4), 4 and 5. Open: tracks 1 and 6.
+
+- The source of `cleang` is that of repair1's g4: every machine builds from `build/g4.patch` (sha256 beab3bac969f2f82), the same file at cbfe78218 (repair1), 38bda78c2 (track 4's machine) and 618be99e9 (track 3's), and `build.sh` refuses a tree whose difference from v1.6 isn't that patch line for line. Program files so far: e86c0c89, 5b0040e4, a8a2a077; those of cleang stand in each unit's match.json and are listed at the reading. Track 3's `infer_open.patch` is committed on its branch.
