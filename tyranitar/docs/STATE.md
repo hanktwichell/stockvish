@@ -1,12 +1,12 @@
 # Tyranitar: state
 
-Updated: 2026-12-30 11:48 UTC
+Updated: 2026-12-30 14:27 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. **v1.13.0 is on both ladders since 2026-12-30 02:18 UTC** (our own move-choosing network),
-merged to `main`. Now: **v1.14**, on **hidden information** (what it costs us is being measured).
+merged to `main`. Now: **v1.14**, on **hidden information** (guessing their sets better; a fix is in its first match).
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -27,17 +27,23 @@ Network files in `tyranitar/data/` as of v1.13.0, start of each sha256 (`moves.n
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17, `moves.net` 2c72c70def1c.
 
 ## Running now
-**v1.14, `S/w16/run.sh`, running** since about 11:46 UTC Dec 30, due about 14:20: **what hidden information costs**. v1.13 (`S/te41`) told the truth
-against normal v1.13, hidden sheets, Showdown, 2 s a move, 480 games an arm, seeds 140001-140012, 40-game parts, 4 at once. **A timed match: run
-nothing heavy beside it.** Read `python3 S/w16/read.py`; marker `S/w16/or.done`.
-- Arms: `sb` = told their true sets and true four; `s` = true sets (item, moves, ability, nature, points); `b` = true four only. `S/w16/engine/harness`
-  is a **private copy** of the harness with `or=FLAGS` (made by `S/w16/patch.py`): for measuring only, never shipped.
-- **Rule:** a ceiling, not a candidate. `sb` below about 55%: better guessing can't bring much, and the owner is told. Otherwise work on the part
-  (sets or back pair) that is worth more, then split sets into items / moves / points.
-- Checked: none of the 100 test teams is an exact six-species copy of a team in `S/book.json`, so guesses aren't flattered by exact copies.
-- **Why hidden information now:** the owner (Dec 30, before the result): "start on making the engine faster if 4 s wins"; "if 4 s comes out even, start
-  on the hidden-information side". `time4` (4 s against 2 s, v1.13's settings, seed 7611): **51.9% ± 3.3** over 800 games, inside the error, so
-  speeding the engine up is not the next work.
+**v1.14, `S/w16/run2.sh`, running** since about 14:26 UTC Dec 30, due about 15:55: arm `d` = `S/tz1e` (`TYR_EVEN=1`) with `sets=64` against v1.13
+(`S/te41`), hidden sheets, 800 games, 2 s, seeds 145001-145020. Read `python3 S/w16/read.py d`; marker `S/w16/d.done`. **A timed match: nothing heavy.**
+- **Rule, fixed beforehand:** 52% or more goes on to the full pass test against v1.13; otherwise not.
+- **The fix, off by default:** (a) harness option `sets=64` with `G_BG=0.1` (a fair sample from the whole belief, `drawSets`), only in the **private copy**
+  `S/w16/engine` (made by `patch.py`, `p2.py`, small edits). `engine/harness` is not our folder: if it passes, ask the Engine session, or do it from the
+  marginals inside our binary. (b) `TYR_EVEN=1` (`ladder/src/main.rs`, `spread_out`: the 8 worlds share sets out evenly, few doubled items; `804102837`).
+- **What hidden information costs** (done 14:19, `S/w16/run.sh`; v1.13 told the truth against normal v1.13, hidden, 480 games an arm; `read.py sb s b`):
+  true sets and four **60.2% ± 4.4**, true sets only **58.1% ± 4.4**, true four only **52.3% ± 4.5** (1 logged error in that arm). **Sets are the
+  work, not the back pair.**
+- **Why the guesses are off:** overconfident by construction. `infer.js` passes only the 8 likeliest whole sets (3 move sets an item), rescaled to 100%,
+  and `determinizations` always makes the first of the 8 worlds the likeliest set. On 100 logged games (`guess.js`, `guess2.js`; surprise at the truth,
+  lower better), list against whole belief: items turn 1 1.136 / 0.96; moves turn 1 0.539 / 0.49-0.50, turn 6 0.688 / 0.626. Stat points: the whole
+  belief is worse from turn 3 (speed 0.332 against 0.287) as unlisted spreads count too much; counted 0.1 it gives 0.390 / 0.289 / 0.233 on turns
+  1 / 3 / 6 (list 0.443 / 0.287 / 0.248).
+- **The prior's own settings** (`prior.js`: 100 test teams and 384 best-of-three teams with true sheets) are near best already: no clear gain from
+  shared weight, fallback, blend, moves or thin. Team book against usage alone, items: 0.733 / 0.972 on ladder teams.
+- No test team is an exact six-species copy of a team in `S/book.json`. Speeding up is set aside (`time4` 51.9% ± 3.3; the owner's rule).
 
 **Earlier v1.14 work on move choice** (none became a candidate; numbers in [DECISIONS.md](DECISIONS.md)): lessons from our own searches alone don't close
 the gap; a one-turn look on the shortlist dropped; `see=8` 50.2% ± 3.2 against six, so six stays; late widening (off, `00caae275`) gave more nodes, no
@@ -77,7 +83,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read `S/w16` by the rule above.
+1. Read arm `d` by the rule above.
 2. Follow v1.13 on the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
@@ -95,7 +101,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 |---|---|---|
 | `S/exp13`, `S/exp14`: **not pushed**, the failed `cand13`'s and `cand14`'s source and builds (`cand14`: `trust: 1.5` in `choose_worlds`); `exp13/head`: `replies_h` | 25 MB for `exp13` when last measured | source only by writing it again |
 | `S/exp15/tyranitar`: `cand15`'s source (now on the branch); build `S/cand15`; `S/v11/go15.sh`, `S/v13/match15.py`, `q15.sh`, `pass.py`, `final.sh`; `S/te41` | size not measured | from `c9c32516a`: embed `moves.net`, `see: 6, first: 24` |
-| `S/w16`: private harness copy, `patch.py`, `or.sh`, `run.sh`, `read.py`, outputs `m/` | size not measured | `patch.py` on a copy of `engine/harness` |
+| `S/w16`: private harness copy, `patch.py`, `p2.py`, `run*.sh`, `read.py`, `guess*.js`, `prior.js`, outputs `m/`; `S/tz1e` | size not measured | `patch.py` and small edits on a copy of `engine/harness`; `tz1e` from `804102837` |
 | `S/w15`: lesson rows `s1.rows`, networks `b1.net`, `q1.net`, `big.py`, `gen.sh`, `ceil.sh`, copies of `moves` and `regret`, `r1.sh`, `r2.sh`, `m1.sh`, `m2.sh` and outputs; `S/exp16`: their build | about 0.4 GB | rows: about 1 h with `src/bin/moves.rs` (seed 101) |
 | `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py`, `swap*.sh` with their patched arena (the `:other` and `stray` work; `panel15`, `panel16`, `pol/`) | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |
 | `S/w13`: team fields, the dropped candidate teams, screen and confirmation scripts and results; `root/tyranitar` holds the dropped `mend.rs` | size not measured | `w13/tm.sh`, `run3.sh`, `read3.py`; `mend.rs` only by writing it again |

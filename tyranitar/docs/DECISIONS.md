@@ -530,3 +530,14 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   (60.7% ± 2.1). Open: Dragonite v1.14.1 998-1,027 (49.3% ± 2.0; v1.12 46.2, +3.1 ± 2.9); Salamence v1.6 988-1,037 (48.8% ± 2.3); Metagross v0.3
   1,124-901 (55.5% ± 2.1). Elo 1928 ± 24 (v1.12 1899 ± 22).
 - The Salamence comparison with v1.12 is across versions (v1.12 met v1.5), so it is not a measured gain.
+
+## 2026-12-30: hidden sets, not the back pair, are the work (session, by the rule fixed beforehand)
+- v1.13 told the truth against normal v1.13, 480 games an arm: sets and four 60.2% ± 4.4, sets only 58.1 ± 4.4, four only 52.3 ± 4.5.
+- The guesses are overconfident by construction: only the 8 likeliest whole sets are passed, rescaled to 100%, and the first of the 8 worlds is always
+  the likeliest set. The prior's own settings are already near best.
+
+## 2026-12-30: the fix and its first test, rule fixed beforehand (session)
+- A fair sample from the whole belief (`sets=64`, unlisted spreads counted 0.1; private harness copy only) and `TYR_EVEN=1` (the 8 worlds share sets out
+  evenly; `804102837`, off by default).
+- 800 hidden games at 2 s against v1.13, seeds 145001-145020: 52% or more goes on to the full pass test, else not. `engine/harness` is not our folder:
+  if it passes, the change is asked of the Engine session or done inside our binary.
