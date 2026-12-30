@@ -47,3 +47,17 @@ It then joins the candidate at step 3 (full time, no harm); steps 1 and 2 judge 
 | **0.5** | **+2.21 ± 1.15** | **+1.44 ± 0.31** | -1.07 / -0.76 |
 | 0.7 | +2.93 ± 0.99 | +2.00 ± 0.94 | -2.89 / -2.62: over the limit |
 | 0.85 | +3.38 ± 1.09 | +2.48 ± 1.32 | -5.09 / -4.89: over the limit |
+
+## Step 2, first match (10:00 UTC): both shares pass, 0.4 goes on
+1,000 games an arm and member, seed 611, points against no lean on the same pairs:
+
+| Opponent | Share 0.2 | Share 0.4 |
+|---|---|---|
+| ladder-search | +3.6 ± 3.2 | +4.2 ± 3.3 |
+| Dragonite, v1.4 networks | +3.0 ± 3.2 | +3.3 ± 3.4 |
+| Salamence | -0.2 ± 3.4 | +1.0 ± 3.4 |
+| Metagross | +0.9 ± 3.3 | -2.0 ± 3.3 |
+| **loose group** | +3.3 ± 2.3 | **+3.8 ± 2.4** |
+| **strict group** | +0.3 ± 2.4 | **-0.5 ± 2.4** |
+
+The repeat, 0.4 alone, seed 612, 1,000 pairs a member: `exp/ladder/run.sh 1000 612 0.4`, started 10:02 UTC.

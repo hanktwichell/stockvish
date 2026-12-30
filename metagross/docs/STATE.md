@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2026-12-30 09:17 UTC
+Updated: 2026-12-30 10:02 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -29,7 +29,7 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test at the speed of a machine without AMX (the ladder's has none).
 
 ## Running now
-**Learning from ladder games**: plan and rule in [`../exp/ladder/README.md`](../exp/ladder/README.md). Step 1 passed (`nets/ladder.bin`). Step 2, `exp/ladder/run.sh`, started 08:52 UTC Dec 30, about 70 minutes; run it again after a stop. Output `data/ladder/m611`, this machine only. Beside it `bin/pickval` measures the new preview model (`nets/picks.json`, keys `picks=FILE:pk=S`, off by default); output `data/ladder/pickval.txt`. Goal (user, Dec 30): v0.4 on the ladder; from step 4 post it on PR 3.
+**Learning from ladder games**: plan and rule in [`../exp/ladder/README.md`](../exp/ladder/README.md). Steps so far: `nets/ladder.bin` passed step 1 and, with share 0.4, the first match of step 2; the preview model passed with `pk=0.5`. Running: the repeat, `exp/ladder/run.sh 1000 612 0.4`, started 10:02 UTC Dec 30, about 95 minutes; run it again after a stop. Then step 3. Goal (user, Dec 30): v0.4 on the ladder; from step 4 post it on PR 3.
 
 **Finished Dec 29-30:** the parts of the memory apart, nothing to change (`../results/memory/README.md`); a larger network taught the search's values, no closer to them, dropped; the network taught by the search's values, 50.3% ± 1.3, dropped (`../exp/distil/README.md`); expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
