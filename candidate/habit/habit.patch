@@ -1,0 +1,190 @@
+diff --git a/salamence/src/arena.rs b/salamence/src/arena.rs
+index 3791173e6..98ec92bae 100644
+--- a/salamence/src/arena.rs
++++ b/salamence/src/arena.rs
+@@ -34,7 +34,7 @@ pub fn run(make: &(dyn Fn(&str, u64) -> Box<dyn Player> + Sync)) {
+     let same = a.get(7).map_or(false, |x| x == "same");
+     let hint = [a[1].contains("oracle"), a[2].contains("oracle")];
+     let watch = std::env::var("WATCH").ok().map(|f| Mutex::new([".rec", ".raw"].map(|e| std::io::BufWriter::new(std::fs::File::create(format!("{f}{e}")).unwrap()))));
+-    let next = AtomicUsize::new(0); let out = Mutex::new((vec![], 0u64, [0f64; 2]));
++    let next = AtomicUsize::new(0); let out = Mutex::new((Vec::<(usize, f64)>::new(), 0u64, [0f64; 2]));
+     std::thread::scope(|s| for _ in 0..threads { s.spawn(|| loop {
+         let g = next.fetch_add(1, Ordering::SeqCst); if g >= pairs { break; }
+         let mut r = Xoshiro::new(seed.wrapping_mul(7919).wrapping_add(g as u64));
+@@ -49,11 +49,13 @@ pub fn run(make: &(dyn Fn(&str, u64) -> Box<dyn Player> + Sync)) {
+             if let Some(f) = &watch { record(&log, 1 - k, if k == 0 { w } else { 1.0 - w }, (seed as u32).wrapping_mul(97_003).wrapping_add(2 * g as u32 + k as u32), &mut f.lock().unwrap()) }
+             sc += w as f64; t += n as u64; tm[0] += z[0]; tm[1] += z[1];
+         }
+-        let mut o = out.lock().unwrap(); o.0.push(sc / 2.0); o.1 += t; for i in 0..2 { o.2[i] += tm[i] }
++        let mut o = out.lock().unwrap(); o.0.push((g, sc / 2.0)); o.1 += t; for i in 0..2 { o.2[i] += tm[i] }
+     }); });
+-    let (v, t, tm) = out.into_inner().unwrap(); let n = v.len() as f64;
+-    let m = v.iter().sum::<f64>() / n; let sd = (v.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (n - 1.0).max(1.0)).sqrt() / n.sqrt() * 1.96;
++    let (mut v, t, tm) = out.into_inner().unwrap(); v.sort_by_key(|x| x.0); let n = v.len() as f64;
++    let m = v.iter().map(|x| x.1).sum::<f64>() / n; let sd = (v.iter().map(|x| (x.1 - m).powi(2)).sum::<f64>() / (n - 1.0).max(1.0)).sqrt() / n.sqrt() * 1.96;
++    if let Ok(f) = std::env::var("EACH") { std::fs::write(f, v.iter().map(|x| format!("{} {}\n", x.0, x.1)).collect::<String>()).unwrap() } let v: Vec<f64> = v.into_iter().map(|x| x.1).collect();
+     println!("{} vs {}: {:.1}% ± {:.1} over {} games, {:.1} turns, {:.0}/{:.0} ms a turn", a[1], a[2], 100.0 * m, 100.0 * sd, 2 * v.len(), t as f64 / n / 2.0, tm[0] * 1e3 / t as f64, tm[1] * 1e3 / t as f64);
++    for (k, z) in crate::habit::KEPT.lock().unwrap().iter().enumerate() { if z[0] > 0 { println!("habit {k}: a choice on {} turns, kept {}", z[0], z[1]) } }
+     let z = crate::search::SEEN.lock().unwrap();
+     if z.0 > 0.0 { println!("   {} of their choices: mean log chance under person {:.2}, engine {:.2}, strong {:.2}, best play {:.2}, the running mix {:.2}; mean odds {:.2} {:.2} {:.2} {:.2}", z.0, z.1[0] / z.0, z.1[1] / z.0, z.1[2] / z.0, z.1[3] / z.0, z.2 / z.0, z.3[0] / z.0, z.3[1] / z.0, z.3[2] / z.0, z.3[3] / z.0) }
+ }
+diff --git a/salamence/src/habit.rs b/salamence/src/habit.rs
+new file mode 100644
+index 000000000..e7a8db3fb
+--- /dev/null
++++ b/salamence/src/habit.rs
+@@ -0,0 +1,46 @@
++//! Habits a player keeps on every ordinary turn on which it can (Garchomp, candidate/habit/README.md): `hab=K` for the player, `told=K` for one that knows the other's.
++use vgc::{dex::dex, sim::choice::{Choice, SlotChoice}, state::*};
++pub type Last = [Option<(u8, u8)>; 2];
++/// The list, in the order of the rule.
++pub const ALL: [usize; 12] = [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14];
++const GUARD: [&str; 8] = ["protect", "detect", "spikyshield", "kingsshield", "banefulbunker", "silktrap", "burningbulwark", "obstruct"];
++fn mv(b: &Battle, s: usize, q: usize, c: &SlotChoice) -> Option<u16> { let i = b.sides[s].active[q]; match c { SlotChoice::Move { slot, .. } if i != NONE && *slot < 4 => Some(b.sides[s].mons[i as usize].moves[*slot as usize] as u16), _ => None } }
++fn guards(b: &Battle, s: usize, q: usize, c: &SlotChoice) -> bool { mv(b, s, q, c).map_or(false, |m| GUARD.contains(&&*dex().mv(m as _).id)) }
++fn both(b: &Battle, s: usize, q: usize, c: &SlotChoice) -> bool { mv(b, s, q, c).map_or(false, |m| { let m = dex().mv(m as _); m.target.is_spread() && m.base_power > 0 }) }
++fn share(b: &Battle, s: usize, q: usize) -> Option<f32> { let i = b.sides[s].active[q]; if i == NONE { return None; } let m = &b.sides[s].mons[i as usize]; (m.hp > 0).then(|| m.hp as f32 / m.maxhp as f32) }
++fn aim(c: &SlotChoice) -> Option<i8> { match c { SlotChoice::Move { target, .. } if *target > 0 => Some(*target), _ => None } }
++fn out(c: &SlotChoice) -> bool { matches!(c, SlotChoice::Switch(_)) }
++fn keeps(k: usize, last: &Last, b: &Battle, s: usize, c: &Choice, l: &[Choice]) -> bool {
++    let f = 1 - s; let any = |t: &dyn Fn(&Choice) -> bool| l.iter().any(|x| t(x));
++    match k {
++        1 => b.turn != 1 || (0..2).any(|q| guards(b, s, q, &c.slots[q])),
++        2 => !(0..2).any(|q| guards(b, s, q, &c.slots[q])),
++        3 => share(b, f, 0).is_none() || c.slots.iter().all(|x| aim(x).map_or(true, |t| t == 1)),
++        4 => !c.slots.iter().any(out),
++        5 => (0..2).any(|q| out(&c.slots[q]) && share(b, s, q).map_or(false, |h| h < 0.5)),
++        6 => (0..2).all(|q| match last[q] { Some((i, m)) if b.sides[s].active[q] == i => { let t = |x: &Choice| matches!(x.slots[q], SlotChoice::Move { slot, .. } if slot == m); !any(&t) || t(c) } _ => true }),
++        7 => b.turn % 2 == 0 || guards(b, s, 0, &c.slots[0]),
++        8 => match (share(b, f, 0), share(b, f, 1)) { (Some(x), Some(y)) if x != y => { let w = if x < y { 1 } else { 2 }; c.slots.iter().all(|z| aim(z).map_or(true, |t| t == w)) } _ => true },
++        10 => match (aim(&c.slots[0]), aim(&c.slots[1])) { (Some(x), Some(y)) => x == y, _ => true },
++        11 => match (aim(&c.slots[0]), aim(&c.slots[1])) { (Some(x), Some(y)) => x != y, _ => true },
++        12 => (0..2).all(|q| { let t = |x: &Choice| both(b, s, q, &x.slots[q]); !any(&t) || t(c) }),
++        14 => (0..2).all(|q| !out(&c.slots[1 - q]) || out(&c.slots[q]) || { let t = |x: &Choice| x.slots[1 - q] == c.slots[1 - q] && guards(b, s, q, &x.slots[q]); !any(&t) || t(c) }),
++        _ => true,
++    }
++}
++/// The choices that keep habit `k`; all of them where none does, on a replacement, or without a habit.
++pub fn only(k: usize, last: &Last, b: &Battle, s: usize, l: &[Choice]) -> Vec<Choice> {
++    if k == 0 || b.request != RequestKind::Move { return l.to_vec(); }
++    let v: Vec<Choice> = l.iter().filter(|c| keeps(k, last, b, s, c, l)).copied().collect(); if v.is_empty() { l.to_vec() } else { v }
++}
++/// What a Pokémon used this turn, for habit 6. A Pokémon that did nothing or left is forgotten.
++pub fn note(last: &mut Last, b: &Battle, s: usize, c: &Choice) { if b.request == RequestKind::Move { for q in 0..2 { last[q] = match c.slots[q] { SlotChoice::Move { slot, .. } if b.sides[s].active[q] != NONE => Some((b.sides[s].active[q], slot)), _ => None } } } }
++/// How often a player without a habit had the choice to keep or break each one, and kept it (`watch=1`; the arena prints it).
++pub static KEPT: std::sync::Mutex<[[u64; 2]; 16]> = std::sync::Mutex::new([[0; 2]; 16]);
++/// Counts under 0 whether a choice of theirs was one the told player had expected (it always should be).
++pub fn check(k: usize, last: &Last, b: &Battle, s: usize, c: &Choice) { let l = b.legal_choices(s, false); if b.request == RequestKind::Move && l.len() > 1 { let mut z = KEPT.lock().unwrap(); z[0][0] += 1; z[0][1] += only(k, last, b, s, &l).contains(c) as u64 } }
++pub fn watch(last: &Last, b: &Battle, s: usize, c: &Choice, l: &[Choice]) {
++    if b.request != RequestKind::Move { return; }
++    let mut z = KEPT.lock().unwrap();
++    for k in ALL { let n = only(k, last, b, s, l); if n.len() < l.len() { z[k][0] += 1; z[k][1] += n.contains(c) as u64 } }
++}
+diff --git a/salamence/src/lib.rs b/salamence/src/lib.rs
+index 4d967d3c7..313a6b6c4 100644
+--- a/salamence/src/lib.rs
++++ b/salamence/src/lib.rs
+@@ -1,6 +1,7 @@
+ pub mod arena;
+ pub mod enc;
+ pub mod facts;
++pub mod habit;
+ pub mod big;
+ pub mod net;
+ pub mod past;
+diff --git a/salamence/src/player.rs b/salamence/src/player.rs
+index 2bef91bde..3b2d64570 100644
+--- a/salamence/src/player.rs
++++ b/salamence/src/player.rs
+@@ -1,6 +1,7 @@
+ //! Salamence as a player for quick matches inside the simulator, where both sides' sets are open.
+ //! `sal:NET:key=value:...` with ms, steps, mine, theirs, inner, explore, widen, base, floor (1 = always the likeliest),
+ //! pv (preview ms), pfloor, policy=1 (no search: the policy alone).
++use crate::habit::{self, Last};
+ use crate::net::*;
+ use crate::search::*;
+ use std::collections::HashMap;
+@@ -17,17 +18,18 @@ pub fn net(path: &str) -> &'static Net {
+     m.entry(path.to_string()).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
+ }
+ 
+-pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub belief: Belief, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
++pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub belief: Belief, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32>, /// our habit, one of theirs we were told, count what we'd do by ourselves
++    pub hab: usize, pub told: usize, watch: bool, did: Last, theirs: Last }
+ impl Sal {
+     pub fn new(spec: &str, seed: u64) -> Sal {
+         let mut it = spec.split(':'); it.next();
+-        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), seen: vec![], r: Xoshiro::new(seed), last: None };
++        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), seen: vec![], r: Xoshiro::new(seed), last: None, hab: 0, told: 0, watch: false, did: [None; 2], theirs: [None; 2] };
+         s.p.time = Duration::from_millis(100);
+         for kv in it {
+             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
+             let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
+             match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
+-                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
++                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, "hab" => s.hab = f() as usize, "told" => s.told = f() as usize, "watch" => s.watch = true, _ => panic!("unknown setting {kv}") }
+         }
+         s.belief.odds[3] = (1.0 - s.belief.odds[0] - s.belief.odds[1] - s.belief.odds[2]).max(0.0);
+         s
+@@ -36,24 +38,25 @@ impl Sal {
+ impl Player for Sal {
+     fn name(&self) -> String { "salamence".into() }
+     fn choose(&mut self, b: &Battle, side: usize) -> Choice {
+-        let l = b.legal_choices(side, false);
+-        if l.len() == 1 { return l[0]; }
++        let all = b.legal_choices(side, false); let l = habit::only(self.hab, &self.did, b, side, &all);
++        if l.len() == 1 { habit::note(&mut self.did, b, side, &l[0]); return l[0]; }
+         if self.policy { let z = self.net.see(b, &mut self.st); let p = self.net.policy(b, &z, &self.st, side, &l); let m: Vec<(Choice, f32)> = l.into_iter().zip(p).collect(); return take(&m, self.floor, &mut self.r); }
+         let mut j = Playouts { net: self.net, k: self.judge, r: Xoshiro::new(self.r.next_u64()) };
+         let mut p = self.p.clone(); p.types = self.belief.types();
+         let mut z = Search::new(self.net, &mut self.st, p, self.r.next_u64());
+         if self.judge > 0 { z.judge = Some(&mut j) }
+         if let Some((n, st)) = self.people.as_mut() { z.people = Some((*n, st)) }
+-        let f = z.run(&[(1.0, *b)], side, None);
++        let (told, theirs) = (self.told, self.theirs); let foe = move |b: &Battle, l: Vec<Choice>| habit::only(told, &theirs, b, 1 - side, &l); if told > 0 { z.foe = Some(&foe) }
++        let ok = |c: &Choice| l.contains(c); let f = z.run(&[(1.0, *b)], side, if self.hab > 0 { Some(&ok) } else { None });
+         self.last = Some(f.value); self.seen = f.types;
+-        take(&f.mix, self.floor, &mut self.r)
++        let c = take(&f.mix, self.floor, &mut self.r); if self.watch { habit::watch(&self.did, b, side, &c, &all) } habit::note(&mut self.did, b, side, &c); c
+     }
+     fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+         let mut p = self.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12; p.time = Duration::from_millis(200);
+         let f = crate::preview::preview(self.net, &mut self.st, &[(1.0, *b)], side, Duration::from_millis(self.pv), &p, self.psub, self.r.next_u64(), None);
+         crate::preview::take(&f.mix, self.pfloor, &mut self.r)
+     }
+-    fn observe(&mut self, _: &Battle, _: usize, c: Choice) { for m in std::mem::take(&mut self.seen) { self.belief.saw(&[(1.0, &m)], |x| *x == c) } }
++    fn observe(&mut self, b: &Battle, side: usize, c: Choice) { if self.told > 0 { habit::check(self.told, &self.theirs, b, 1 - side, &c) } habit::note(&mut self.theirs, b, 1 - side, &c); for m in std::mem::take(&mut self.seen) { self.belief.saw(&[(1.0, &m)], |x| *x == c) } }
+     fn rng(&mut self) -> &mut Xoshiro { &mut self.r }
+     fn last_value(&self) -> Option<f32> { self.last }
+ }
+diff --git a/salamence/src/search.rs b/salamence/src/search.rs
+index 3122dc1bc..469257c22 100644
+--- a/salamence/src/search.rs
++++ b/salamence/src/search.rs
+@@ -189,6 +189,8 @@ pub struct Search<'a> {
+     pub people: Option<(&'a Net, &'a mut Store)>,
+     /// What this opponent did on the first turn of earlier games.
+     pub past: Option<&'a Openings>,
++    /// The opponent's choices this turn, when we were told a habit of its (`told=K`).
++    pub foe: Option<&'a dyn Fn(&Battle, Vec<Choice>) -> Vec<Choice>>,
+ }
+ 
+ pub struct Found {
+@@ -209,7 +211,7 @@ pub struct Found {
+ }
+ 
+ impl<'a> Search<'a> {
+-    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None } }
++    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None, foe: None } }
+ 
+     fn leaf(&mut self, b: &Battle) -> f32 {
+         if b.ended { return match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 }; }
+@@ -333,7 +335,7 @@ impl<'a> Search<'a> {
+         for (w, b) in worlds {
+             let z = self.net.see(b, self.st);
+             for (x, y) in pm.iter_mut().zip(self.net.policy(b, &z, self.st, me, &mine)) { *x += w / tot * y }
+-            let ch = b.legal_choices(1 - me, false);
++            let ch = b.legal_choices(1 - me, false); let ch = match self.foe { Some(f) => f(b, ch), None => ch };
+             let mut p = self.net.policy(b, &z, self.st, 1 - me, &ch);
+             if let Some((net, st)) = self.people.as_mut() {
+                 if st.full() { **st = Store::new() }
