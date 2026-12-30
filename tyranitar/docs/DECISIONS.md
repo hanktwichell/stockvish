@@ -474,3 +474,13 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - So the lesson run was stopped after batch 1. Reading: what is missing is a look at what each action leads to.
 - Next: measure a network shortlist plus a one-turn look with `brief.net` or `judge.net`; if it holds clearly more, put it into `Search::grow` below the
   root and screen against v1.13 at 2 s. This replaces the plan of six batches.
+
+## 2026-12-30: one-turn look dropped (session)
+- On the network's shortlist the best six then held 0.61-0.65 of a 1,500-node search's mix (best 0.647: judge.net, 24 wide, 4 foes, weight 0.04),
+  against 0.589 for the network's six and 0.668 for simply its eight. Dropped; no matches played.
+
+## 2026-12-30: try late widening, judged first by a regret tool that must earn trust (session)
+- Late widening (`Limits::start` / `back`, off by default): a new position starts with `start` actions a side and gets the rest of its `see` on the
+  second visit. Why: each new position costs see x see judge evaluations and most are visited once.
+- `src/bin/regret.rs` is trusted only if it ranks v1.13 (see=6, first=24) best, see=6:first=0 between and v1.12's way worst, as the matches did.
+- A setting clearly better than v1.13's there goes to an 800-game simulator screen at 2 s; the tool alone decides nothing.
