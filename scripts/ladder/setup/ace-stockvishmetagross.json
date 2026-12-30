@@ -1,13 +1,13 @@
 {
- "version": "metagross-0.3",
+ "version": "metagross-0.4",
  "per": 250,
  "spec": {
-  "ace7": "eng:2000:cts:pv=8000:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-metagross-v0.3.json:bk:own:tp=/tmp/claude-0/s/101101452924/scratchpad/ladder/metagross-v0.3/engine/data/teams_md.json:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/metagross-v0.3/engine.sh"
+  "ace1": "eng:2000:cts:pv=8000:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-metagross-v0.3.json:bk:own:tp=/tmp/claude-0/s/101101452924/scratchpad/ladder/metagross-v0.4/engine/data/teams_md.json:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/metagross-v0.4/engine.sh"
  },
  "combos": [
   {
-   "file": "x-forge-floette-kingambit.txt",
-   "arm": "ace7"
+   "file": "team-00.txt",
+   "arm": "ace1"
   }
  ]
 }
