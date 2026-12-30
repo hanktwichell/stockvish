@@ -3430,3 +3430,10 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 ## 16:07 UTC: bar 2's program after its rebuild, and tonight's queue
 - `bar2` was split into `play.rs` and `main.rs` at 12:00 so that E1b's training can share it. Compared piece by piece with the program tried before (ddc9683e5): only additions, all off unless `learn.rs` gives a hint, or a setting has `steps=` or `net=`; the student's code is untouched. Tried again with TRY=1: 16 games each of the student and the copy, whole files, no fault (E1b's training ran beside it, so the times there say nothing).
 - **Queue:** helpers after `repair1`: the student's entry test (runs 0-3, 4-7, 8-11, 12-15, 16-19, 20-23, 24-26, 27-29), about 5 to 6 hours. Track 5's machine after its 24 units: the copy's six settings one after the other (`tune.sh ... none 1 2 3 4 5 6`), about 12 hours, files to `candidate/tracks/5/raw/tune/` on its branch. Rules in `final/bar2/README.md`, unchanged. **`candidate/final/bar2/` isn't to be changed until these are over.**
+
+## Dec 30, 19:52 UTC: Clean games accepted; the student's job stopped in setup, repaired
+
+- The manager recounted g3's 20,100 clean games from the raw files and accepted them (16:00).
+- repair1: track 5's machine 24 of 24 units; helpers 4, 5, 7 and 8 done, the others on their last unit. No score read.
+- The student's entry test failed to compile on helpers 4, 5, 7 and 8, before any game. Cause: the helpers' measuring bench still had a metagross.patch older than Dec 30, 03:18, and bar2/setup.sh accepted any bench it found. My fault: tried only on machine 0, where the bench was current. No result is touched: the program doesn't compile with an older bench.
+- Repair: setup.sh compares the contents of all 11 changed files with today's and makes the bench again if they differ, or stops. Tried on a bench with the old patch: made again, equal to machine 0's in every file; a second run skips; a made-up change is found and repaired. The program and the runs' settings are unchanged. This breaks my own "bar2 is not changed tonight"; only setup.sh changed.
