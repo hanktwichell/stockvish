@@ -1,0 +1,195 @@
+|t:|1798734089
+|gametype|doubles
+|player|p1|Opponent|backersf|2096
+|player|p2|StockvishDragonite|102|2240
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798734098
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|turn|1
+|
+|t:|1798734100
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Kingambit|Low Kick|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798734103
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Raichu|Encore|p2b: Kingambit
+|-start|p2b: Kingambit|Encore
+|move|p1b: Kingambit|Low Kick|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|
+|upkeep
+|turn|3
+|
+|t:|1798734106
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Raichu|Encore|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/195
+|
+|upkeep
+|turn|4
+|
+|t:|1798734108
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Basculegion|Aqua Jet|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|30/100
+|move|p1a: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|171/207
+|
+|upkeep
+|
+|t:|1798734109
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|5
+|
+|t:|1798734111
+|switch|p2a: Ceruledge|Ceruledge, L50, F|178/178
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Kingambit|Low Kick|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|
+|upkeep
+|turn|6
+|
+|t:|1798734113
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|14/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|upkeep
+|
+|t:|1798734114
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|171/207
+|turn|7
+|
+|t:|1798734116
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p1a: Sylveon|Hyper Beam|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|-mustrecharge|p1a: Sylveon
+|faint|p2b: Staraptor
+|move|p1b: Kingambit|Low Kick|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798734119
+|move|p2a: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|cant|p1a: Sylveon|recharge
+|
+|upkeep
+|
+|t:|1798734119
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|9
+|
+|t:|1798734122
+|move|p2a: Kingambit|Iron Head|p1a: Sylveon
+|-supereffective|p1a: Sylveon|1
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|move|p1b: Basculegion|Wave Crash|p2a: Kingambit
+|-damage|p2a: Kingambit|55/207
+|-damage|p1b: Basculegion|81/100|[from] Recoil
+|
+|upkeep
+|turn|10
+|
+|t:|1798734124
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798734126
+|move|p1b: Basculegion|Wave Crash|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Basculegion|73/100|[from] Recoil
+|
+|win|Opponent
