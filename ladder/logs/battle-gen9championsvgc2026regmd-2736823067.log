@@ -1,0 +1,285 @@
+|t:|1798692292
+|gametype|doubles
+|player|p1|Opponent|101|2012
+|player|p2|StockvishTyranitar|265|2045
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798692300
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|151/151
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798692303
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p2a: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|87/100
+|cant|p1b: Sneasler|flinch
+|move|p1a: Kingambit|Low Kick|p2b: Ninetales
+|-damage|p2b: Ninetales|148/178
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798692307
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798692310
+|switch|p2a: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sneasler|Dire Claw|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|62/178
+|move|p2b: Ninetales|Blizzard|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|71/100
+|-damage|p1b: Sneasler|26/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798692314
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|116/182
+|-damage|p1a: Kingambit|61/100|[from] item: Life Orb
+|move|p2a: Staraptor|Close Combat|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798692318
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Ninetales|Blizzard|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|41/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|none
+|upkeep
+|
+|t:|1798692318
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|turn|6
+|
+|t:|1798692322
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p1b: Dondozo|Order Up|p2a: Staraptor
+|-damage|p2a: Staraptor|52/182
+|-boost|p1b: Dondozo|atk|1
+|move|p2a: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|81/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Ninetales|Freeze-Dry|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|53/100
+|
+|-heal|p1b: Dondozo|59/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798692324
+|switch|p2b: Raichu|Raichu, L50, M|151/151
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|
+|-heal|p1b: Dondozo|66/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798692327
+|move|p2b: Raichu|Fake Out|p1b: Dondozo
+|-damage|p1b: Dondozo|62/100
+|cant|p1b: Dondozo|flinch
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|-heal|p1b: Dondozo|69/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798692330
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|48/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Dondozo|Rock Slide|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Kingambit|182/207
+|faint|p2a: Staraptor
+|
+|-heal|p1b: Dondozo|55/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798692332
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|62/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|10
+|
+|t:|1798692352
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Ninetales|Freeze-Dry|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|61/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798692354
+|move|p2a: Ninetales|Encore|p1b: Dondozo
+|-start|p1b: Dondozo|Encore
+|move|p1b: Dondozo|Protect||[still]
+|-fail|p1b: Dondozo
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-damage|p1b: Dondozo|38/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|44/100|[from] item: Leftovers
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|12
+|
+|t:|1798692356
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|50/100g|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798692359
+|move|p1b: Dondozo|Protect||[still]
+|-fail|p1b: Dondozo
+|move|p2a: Ninetales|Freeze-Dry|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|18/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798692359
+|switch|p1b: Kingambit|Kingambit, L50, F|41/100
+|turn|14
+|
+|t:|1798692362
+|detailschange|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Tatsugiri|Muddy Water|p2b: Kingambit|[spread] 
+|-activate|p2b: Kingambit|move: Protect
+|-miss|p1a: Tatsugiri|p2a: Ninetales
+|move|p2a: Ninetales|Freeze-Dry|p1a: Tatsugiri
+|-supereffective|p1a: Tatsugiri|2
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|15
+|
+|t:|1798692364
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|16
+|
+|t:|1798692366
+|move|p2a: Ninetales|Blizzard|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|14/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|StockvishTyranitar
