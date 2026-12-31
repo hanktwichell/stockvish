@@ -1285,3 +1285,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 - **Raw 2eb327d89, recounted by me with my own script:** same games, moves and times as the builder's look, no fault. Under one in 5,500 games (95%), one in 6,800 with g4's earlier 4,000. It is g4 against itself: faults that only other engines bring out aren't covered.
 - Paused while track 1 uses the machines.
+
+## 2026-12-31 15:56: the copy's own training found nothing better than its start
+- **Question:** did 24 hours of training against g3 make the exact copy stronger, and does g4 need its own 24 hours?
+- **Answer (builder, 15:54):** ten rounds of 16,000 games, nine trained networks; the script's rule took round 0, the start (r8, dcc70495). So the copy "with its own network" is the copy we had. Scores unread until the final test.
+- **Evidence:** the builder's page `candidate/results/phase1/e1b/README.md` (d137baad6). Not recounted: the scores are locked by my own condition.
+- **Belief:** this training found nothing. It doesn't show that g3 is hard to exploit. Bar 2 stays almost surely "not met" (under 2 in 100).
+- **Decision:** the 1,000 tuning games finish; the entry test 71.60 ± 2.42 stands for both names. No second 24 hours if g3 and g4 are shown to make the same moves on the same seeds (at least 200 games, preview covered too), by Jan 3; otherwise 24 hours against g4, starting by Jan 4.
+- **Track 1 at 15:56:** results seen from five machines; helpers 1, 3, 4 and 8 have pushed nothing since 13:34 to 13:42. The builder says all ten play; asked it to confirm.
