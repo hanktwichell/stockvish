@@ -75,3 +75,12 @@ Speed without tiles on an idle machine (µs a position, batches of 25 / 7 / 1): 
 **First run void (Dec 31, 05:49 UTC): 0.3757, by a fault in the training code, not counted for or against the design.** The loss of the choices rose from 1.6 to 1,230 (every other network: 1.2). `--amp` had the options' scores in half
 precision; rounded that coarsely their gradient was wrong, the scoring weights ran away (scores up to 1.8 million), and as gradients are clipped together the result was hardly learned either. Both heads are now in whole precision
 (`pairs.py`). Same seed, steps, games and limits as above, decided before the second run was started; it is void again only if the loss of the choices goes above 2 after step 500. A second run that is sound counts, whatever it shows.
+
+**Second run, sound (Dec 31, 07:34 UTC): 0.3524 value-only (n122 0.3525), choices 1.2139 (n122 1.2041): dropped by the rule, never played.** From nothing and on 300,000 games alone it judges as well as n122, but no better.
+Its loss on the games it learned from was 0.331: it learns games by heart much more than n122 does (0.341).
+
+## Would more games help the pair-facts network? (rule written Dec 31, before the run)
+Salamence's wide network, the only one seen to judge better here, learned from about 900,000 games; `p128` had 300,000. Round 1 showed that more games do nothing for n122, not for this design.
+`half.sh`: the same network on half the games (`g1-01..06`) for half the steps, so every game is seen equally often; both on the same held-out value-only records of all twelve files (`curve.py`).
+- Half the games is worse by 0.0030 or more: 300,000 more games are played by n122 and it is trained from nothing on all 600,000 with 24,000 steps. The old limit then stands: 0.3485 or lower to be built in; above that the design is closed.
+- Worse by less than 0.0030: a doubling cannot bring the 0.004 that is missing; the design is closed now.
