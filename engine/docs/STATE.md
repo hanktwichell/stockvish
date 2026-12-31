@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 14:03 UTC
+Updated: 2026-12-31 16:53 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -40,6 +40,11 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- 2026-12-31 16:53 UTC: Versus finished v1.16's first two matches, closed sheets, 2,250 games each, no faults:
+  Tyranitar v1.14 1,152-1,098 (51.2 ±2.1%; v1.15 had 44.4%), Metagross v0.4 1,436-814 (63.8 ±2.1%; v1.15 52.6%).
+  Elo with the ladder: v1.16 1920 ±24, v1.14.1 1917 ±22, v1.15 1857 ±22, so v1.16 is level with v1.14.1. Open sheets
+  and Salamence v1.7 are still running. v1.17's condition 2 has about 1,170 of its 1,500 games.
 - **2026-12-31 14:03 UTC: what we know about the ladder's players at team preview is close to used up; three ideas dropped.** 4,933 games after Dec 28 10:12, intervals by opponent (35 of them):
   - Retrained pick model: +0.39 ±0.25 in mean log chance by itself, so it met its written rule, but that rule left out the memory of earlier games the bots also use. With a memory like theirs beside both: +0.006 ±0.034. Dropped without a match.
   - Retuned memory of what each opponent brought (weights for age, our team, their results, half credit for the same leads): +0.027 ±0.034. Not shown, not built.
