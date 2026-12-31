@@ -1180,3 +1180,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2026-12-31 04:47: ladder test, fault check passed, handed to the integrator
 - **Rule before the games:** no illegal or stand-in move, timeout or crash; no move over 3 s, no preview over 8 s. **Recounted (2a2907987):** 600 games of the portable build without tiles, 300 closed and 300 open, 12,950 moves, nothing; slowest move 2,234 ms, preview 6,991 ms. Two turns followed Showdown's request where it didn't fit ours; no fault by the rule. A fault in up to 1 game of 200 is still possible.
 - **Hand-over page** cbc8fc22c read, sent to the integrator. Left: timing check on the ladder machine, one practice game with the recording, the running round of the account. Then 250 games, normal ladder, no strength claim.
+
+## 2026-12-31 05:02: ladder test armed (integrator's report, not recounted: the files stay on its machine)
+- Timing beside live games: 18 previews, median 45.5 searches (lowest 28), slowest 7.06 s; 38 moves twice, slowest 2.12 s. No `pvgrid=1` needed. Practice with the real client on a local server: 12 games, no fault, slowest move 2.56 s, preview 7.12 s, every choice recorded.
+- Its program was built with another compiler version than the one of the 600 clean games (same source and networks), so those games cover it by source, not by file. The guard stops the account at the first fault.
+- Starts by itself when the account's running round reaches 250, about 08:00 UTC. d-00, normal ladder, 250 games, up to 3 at once, own memory file.
