@@ -67,6 +67,7 @@ Salamence v1.7 is v1.6 with a new battle network and a few repairs. Its own test
 - **Salamence v1.7 is slightly stronger than Dragonite v1.16 with closed sheets: 1,184-1,066 (Dragonite 47.4% ± 2.0).** The versions before them gave the same (47.2%). See `results/salamence32/RESULTS.md`.
 - **Salamence v1.7 beat Metagross v0.3 1,155-870 (57.0% ± 1.9) with open sheets**, and 392-283 in sets. v1.6 had won 55.9%. See `results/metagross22/RESULTS.md`.
 - **Salamence v1.7 beat Tyranitar v1.14 1,081-944 (53.4% ± 2.2) with open sheets**, and 376-299 in sets. v1.6 had won 51.8%. See `results/tyranitar40/RESULTS.md`.
+- **Salamence v1.7 beat Metagross v0.4 1,509-741 (67.1% ± 2.0) with closed sheets.** v1.6 had won 65.1%. See `results/metagross23/RESULTS.md`.
 
 ## Dragonite v1.16 against the newest versions, without AMX
 
