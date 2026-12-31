@@ -54,16 +54,21 @@ games are played that way, and open sheets change who wins (Salamence does 6 to 
 Running since December 31, 2026: Dragonite v1.17 (`9b7b26e7`) against Salamence v1.7 (`a8775b4b`), Tyranitar v1.14 (`fa6ba893`) and Metagross v0.4 (`ef59aac2`), 2,250 games with closed sheets each, played like the rounds below.
 
 Dragonite v1.17 is v1.16 with one setting changed: at team preview, what its own network thinks of the matchup counts for 0.6 instead of 0.3. Its own test found it about as strong as v1.16 (618-582), so expect a small difference at most.
-It hasn't been tested with open sheets yet; v1.16 stays the newest there.
+With open sheets it lost its own test to v1.16 narrowly (595-605), so v1.16 stays the version for those and v1.17 plays closed sheets only.
 
 ## Salamence v1.7 against the newest versions, without AMX
 
-Running since December 31, 2026: Salamence v1.7 (`a8775b4b`) against Dragonite v1.16 (`176bfa58`), Tyranitar v1.14 (`fa6ba893`) and Metagross (v0.4, `ef59aac2`, with closed sheets and v0.3, `54f7c92e`, with open ones):
+Played December 31, 2026: Salamence v1.7 (`a8775b4b`) against Dragonite v1.16 (`176bfa58`), Tyranitar v1.14 (`fa6ba893`) and Metagross (v0.4, `ef59aac2`, with closed sheets and v0.3, `54f7c92e`, with open ones):
 2,250 games with closed sheets and 2,025 games in sets of three with open sheets for each pair, played like the rounds below.
 
 Salamence v1.7 is v1.6 with a new battle network and a few repairs. Its own test found it level with v1.6. Dragonite v1.16 lets this same program make its moves, so those two differ mostly in team preview and in how they remember opponents.
 
 - **Dragonite v1.16 and Salamence v1.7 are level with open sheets: 1,018-1,007 (Dragonite 50.3% ± 2.1)**, and 344-331 in sets. See `results/salamence33/RESULTS.md`.
+- **Salamence v1.7 is slightly stronger than Dragonite v1.16 with closed sheets: 1,184-1,066 (Dragonite 47.4% ± 2.0).** The versions before them gave the same (47.2%). See `results/salamence32/RESULTS.md`.
+- **Salamence v1.7 beat Metagross v0.3 1,155-870 (57.0% ± 1.9) with open sheets**, and 392-283 in sets. v1.6 had won 55.9%. See `results/metagross22/RESULTS.md`.
+- **Salamence v1.7 beat Tyranitar v1.14 1,081-944 (53.4% ± 2.2) with open sheets**, and 376-299 in sets. v1.6 had won 51.8%. See `results/tyranitar40/RESULTS.md`.
+- **Salamence v1.7 beat Metagross v0.4 1,509-741 (67.1% ± 2.0) with closed sheets.** v1.6 had won 65.1%. See `results/metagross23/RESULTS.md`.
+- **Salamence v1.7 beat Tyranitar v1.14 1,229-1,021 (54.6% ± 2.0) with closed sheets.** v1.6 had won 52.0%. See `results/tyranitar41/RESULTS.md`.
 
 ## Dragonite v1.16 against the newest versions, without AMX
 
