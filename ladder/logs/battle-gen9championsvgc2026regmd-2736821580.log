@@ -1,0 +1,206 @@
+|t:|1798691998
+|gametype|doubles
+|player|p1|Opponent|101|1953
+|player|p2|Stockvishy|101|2006
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798692007
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798692010
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798692010
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798692013
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|move|p2b: Salamence|Hyper Voice|p1b: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1a: Golisopod|1
+|-damage|p1a: Golisopod|10/100
+|-damage|p1b: Farigiraf|61/100
+|-activate|p1a: Golisopod|ability: Emergency Exit
+|
+|t:|1798692013
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p2a: Basculegion|Last Respects|p1b: Farigiraf
+|-immune|p1b: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798692016
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Basculegion|Liquidation|p1b: Farigiraf
+|-damage|p1b: Farigiraf|17/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|41/100|[from] item: Sitrus Berry
+|move|p1a: Sneasler|Rock Slide|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-damage|p2a: Basculegion|144/195
+|move|p1b: Farigiraf|Thunderbolt|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|40/195
+|
+|upkeep
+|turn|4
+|
+|t:|1798692019
+|switch|p2a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|switch|p1a: Golisopod|Golisopod, L50, M|10/100
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Salamence|Draco Meteor|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798692021
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Incineroar|Throat Chop|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|61/100
+|-start|p1b: Sneasler|Throat Chop|[silent]
+|move|p1a: Golisopod|Leech Life|p2a: Incineroar
+|-damage|p2a: Incineroar|64/202
+|-heal|p1a: Golisopod|48/100|[from] drain|[of] p2a: Incineroar
+|
+|upkeep
+|turn|6
+|
+|t:|1798692024
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p1a: Golisopod|Aqua Jet|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-end|p1b: Sneasler|Throat Chop|[silent]
+|upkeep
+|
+|t:|1798692024
+|switch|p2a: Basculegion|Basculegion, L50, M|40/195
+|turn|7
+|
+|t:|1798692027
+|switch|p1b: Farigiraf|Farigiraf, L50, F|41/100
+|move|p2a: Basculegion|Aqua Jet||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Aqua Jet|[of] p2a: Basculegion
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2b: Salamence|Hyper Voice|p1a: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Golisopod|15/100
+|-damage|p1b: Farigiraf|4/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798692030
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2b: Salamence|Tailwind||[still]
+|-fail|p2b: Salamence
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798692032
+|move|p2a: Basculegion|Aqua Jet||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Aqua Jet|[of] p2a: Basculegion
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Golisopod|Leech Life|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-heal|p1a: Golisopod|26/100|[from] drain|[of] p2a: Basculegion
+|faint|p2a: Basculegion
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|10
+|
+|t:|1798692034
+|move|p1a: Golisopod|Leech Life|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|129/172
+|-heal|p1a: Golisopod|39/100|[from] drain|[of] p2b: Salamence
+|move|p1b: Farigiraf|Psychic|p2b: Salamence
+|-damage|p2b: Salamence|56/172
+|move|p2b: Salamence|Hyper Voice|p1b: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Golisopod|2/100
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798692034
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|11
+|
+|t:|1798692036
+|move|p1a: Golisopod|Sucker Punch|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|Opponent
