@@ -1,0 +1,2 @@
+# E1b's training, Dec 30 13:31 to Dec 31 15:54 UTC
+`e1b.scores.unread.txt.xz`: one line a round (round, network, score, games a second). **Not to be opened before the final test** (manager's condition). What is known without opening it: ten rounds of 16,000 games, all with a score; nine trained networks, each different from the start; **the script took round 0, the start itself (`dcc70495` = `r8`).** So no trained network scored higher than the one the training began with.

@@ -31,7 +31,7 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **An early ladder test of `g3` runs since 08:33 UTC, Dec 31**, on Stockvish Bot, 250 games, then it stops (the owner's yes: 03:28; the integrator runs it, its `ladder/docs/STATE.md` has the state). Any fault stops it. No strength claim, nothing tuned on the score. Page: [`LADDER_HANDOVER.md`](LADDER_HANDOVER.md). The count of our first guesses: [`../ladder/`](../ladder/README.md).
 
-**On machine 0 until Dec 31, 13:31: E1b's training** (`S/learnrun/r`, W = `S/sw`, output `S/learnrun/out.txt`; start again with the same command after a stop: `cd S/learnrun/r; bash candidate/final/bar2/learn.sh S/sw none 24`). **Nobody reads its scores.**
+**E1b's training ended Dec 31, 15:54 UTC, without a better network:** the script took round 0, which is `r8` itself, so E1b = E1a. Scores unread. Its 1,000 tuning games run on machine 0 since 15:54 (`cd S/learnrun/r; bash candidate/final/bar2/tune.sh S/sw none 3+net`, then `read.py tune DIR b`); they compare a player with itself, so whichever is named, the same exploiter plays.
 
 **On machine 0, before:**
 - **Strong habit players** ([`../habit/`](../habit/README.md)): **stopped by the rule** (Dec 30, 06:20): only four of twelve count (1, 2, 4, 8), six were needed. Using the four is a change of the final test, the owner's choice. No Showdown games of them until then.
@@ -76,7 +76,7 @@ Bar odds (Dec 29): [`FINAL_TEST.md`](FINAL_TEST.md).
 - Finished tests are in the log only, their raw files under `../results/phase1/`.
 
 ## Also owed
-- Before the final test: E1b (`final/bar2/learn.sh`, 24 h, its scores not read before the final test, only on a machine nobody needs).
+- Before the final test: E1b is trained (no better network, see above); its scores stay unread until the final test.
 - `store.py own:W:N clear` on every helper at the very end.
 - Jan 3: check the newest engines and count fresh teams again (`lab/fresh.py`); look at the best-of-three forecast.
 - Tell the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them (Salamence knows).
