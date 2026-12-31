@@ -3598,5 +3598,5 @@ Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the cop
 
 - [`SALAMENCE_17.md`](SALAMENCE_17.md): v1.7's candidate (`a8775b4bb`) took over `r8`, 8 bits in battle and the same repairs. Both programs with `w8=1` answer 944 recorded choices at 300 steps identically, to every probability; with v1.7's own `w8=battle` 218 differ, less than another seed gives (366).
 - **So if v1.7 passes, we have nothing stronger than the newest Salamence.** I advise against 16,000 games of g4 against it: expected 50.0, and a pass would mostly be luck. The manager decides.
-- How the check was made: both sources with one line changed, so that `STEPS` fixes the number of steps (the shipped programs always play by the clock); `SAL_SEED=5`, previews left out; the game's lines are a recorded input of ours from Dec 30's comparison.
+- How the check was made: both sources with one line changed, so that `STEPS` fixes the number of steps (the shipped programs always play by the clock); `SAL_SEED=5`, previews left out; the game's lines are a recorded input of ours from Dec 29 (the first battle turn of each game is left out).
 - **Track 4's third program file:** same commit, same compiler; here the same source gives another file in another folder on the same machine (`aad78ad6`, `86a65fd8`). `samegame` still comes before the look.
