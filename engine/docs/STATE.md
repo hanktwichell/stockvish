@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 10:27 UTC
+Updated: 2026-12-31 10:28 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -51,7 +51,7 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
   | search with 0.3 of the look (v1.14.1, v1.16) | 0.151 | 0.071 |
   | search with 0.6 | 0.145 | 0.086 |
 
-  So the look stays (question 1). Retrained on 25,662 games it is no better than `look_v114` (0.67% against 0.78% explained), so it isn't used (question 2). The search fell to a quarter: not the renewed opponents' lists (old ones give the same) and not which version played (same within one version). The opponents are stronger now (mean rating 1943 against 1843); why the search misses is open.
+  So the look stays (question 1). Retrained on 25,662 games it is no better than `look_v114` (0.67% against 0.78% explained), so it isn't used (question 2). The search fell to a quarter: not the renewed opponents' lists (old ones give the same) and not which version played (same within one version). The opponents are stronger now (mean rating 1943 against 1843); why the search misses is open. Nor is it that played plans have become alike to the search (spread within a matchup 0.51, was 0.41), nor a few teams (mean over teams with 200+ games 0.04, was 0.14). Next, after the match: the same games with `v17-battle.bin`, which fills part of v1.16's preview.
 - **v1.16 plays best of three** since 2026-12-31 09:48 UTC (arm bo3-5, new Team S, v1.14.1's memory; relayed by the integrator). To compare, same team: v1.14.1 249-126 matches (66.4%), v1.13 43-14 (75%); v1.9 103-47 (69%).
 - Finished (result above): the look of team preview on 5,025 ladder games it hasn't seen (towards v1.17)** (2026-12-31 09:42 UTC; `/home/user/cache/v14/look/go3.sh`, about 1.5 h, then `go3_done`). Opponents' lists renewed on this machine for the 100 sixes met since Dec 28 (the old ones missed 1,832 of the games). Two questions, rules set before any number was read: (1) v1.16's searched preview with `lshare=0.3` of the frozen `look_v114` against without it, by who won between the same two teams: if the look adds nothing (difference at or below zero), `lshare=0` is the next match candidate; (2) a look retrained on all games, tested day by day on the days it hadn't seen: if it explains more than the frozen one on the same games, it is the candidate instead. Whichever plays must win at least 600 of 1,200 against v1.16 without a fault.
 - **v1.16 is proposed for best of three in v1.14.1's place** (2026-12-31 09:38 UTC). Fault check: 24 real best-of-three sets with memory at ladder time, new Team S against v1.14.1 with the other teams: 14-10 in sets, 34-25 in games (not a strength measure); 682 decisions, all by the mover, no fallbacks, errors or illegal answers, slowest 8.04 s. Spec: v1.16's below with `ots` for `cts`, `mw=0.9/4/0.35`, `style=greedy`, and without `um`, `by=` and `book=`; same memory file as v1.14.1's best of three.
