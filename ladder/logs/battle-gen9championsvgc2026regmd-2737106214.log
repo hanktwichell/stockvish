@@ -1,0 +1,146 @@
+|t:|1798747789
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2232
+|player|p2|Opponent|101|1998
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798747798
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p1b: Raichu|Raichu, L50, M|165/165
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798747801
+|switch|p2a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2b: Dondozo
+|-damage|p2b: Dondozo|96/100
+|cant|p2b: Dondozo|flinch
+|move|p1a: Ninetales|Freeze-Dry|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|61/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|67/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798747803
+|switch|p1b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Tatsugiri|atk|1
+|-unboost|p2b: Dondozo|atk|1
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Ninetales|Encore|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|73/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798747806
+|move|p2b: Dondozo|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2b: Dondozo|45/100|[from] Recoil
+|move|p1a: Ninetales|Freeze-Dry|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|13/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|19/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798747807
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|165/165
+|turn|4
+|
+|t:|1798747809
+|move|p1b: Raichu|Fake Out|p2b: Dondozo
+|-damage|p2b: Dondozo|15/100
+|cant|p2b: Dondozo|flinch
+|move|p1a: Ninetales|Freeze-Dry|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798747810
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798747812
+|detailschange|p2a: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p2a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2a: Tatsugiri|Special Order|boost
+|-boost|p2a: Tatsugiri|spa|1
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|51/165
+|-damage|p2b: Kingambit|90/100|[from] item: Life Orb
+|move|p1b: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Ninetales|Freeze-Dry|p2a: Tatsugiri
+|-supereffective|p2a: Tatsugiri|2
+|-damage|p2a: Tatsugiri|0 fnt
+|faint|p2a: Tatsugiri
+|
+|-weather|none
+|upkeep
+|
+|t:|1798747813
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|6
+|
+|t:|1798747815
+|move|p2a: Sneasler|Fake Out|p1b: Raichu
+|-damage|p1b: Raichu|15/165
+|cant|p1b: Raichu|flinch
+|move|p1a: Ninetales|Freeze-Dry|p2a: Sneasler
+|-damage|p2a: Sneasler|57/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798747817
+|switch|p1a: Ceruledge|Ceruledge, L50, M|178/178
+|move|p1b: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|StockvishDragonite

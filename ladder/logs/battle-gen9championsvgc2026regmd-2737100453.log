@@ -1,0 +1,140 @@
+|t:|1798746854
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2120
+|player|p2|Opponent|backersf|2139
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798746862
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|177/177
+|switch|p1b: Dragapult|Dragapult, L50, F|163/163
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798746865
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|move|p1b: Dragapult|Draco Meteor|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|-unboost|p1b: Dragapult|spa|2
+|faint|p2b: Salamence
+|-damage|p1b: Dragapult|147/163|[from] item: Life Orb
+|move|p1a: Sneasler|Dire Claw|p2a: Sylveon
+|-supereffective|p2a: Sylveon|1
+|-damage|p2a: Sylveon|33/100
+|move|p2a: Sylveon|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Dragapult|1
+|-damage|p1a: Sneasler|92/177
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|upkeep
+|
+|t:|1798746868
+|switch|p1b: Garchomp|Garchomp, L50, M|193/193
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1798746870
+|switch|p1a: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|143/175
+|-status|p1a: Rillaboom|psn|[from] ability: Poison Touch|[of] p2b: Sneasler
+|move|p2a: Sylveon|Hyper Voice|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Garchomp|move: Protect
+|-damage|p1a: Rillaboom|89/175 psn
+|
+|-heal|p1a: Rillaboom|99/175 psn|[from] Grassy Terrain
+|-heal|p2a: Sylveon|39/100|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|78/175 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798746872
+|move|p1a: Rillaboom|Grassy Glide|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|move|p1b: Garchomp|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|5/100
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2b: Sneasler|11/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798746873
+|switch|p1a: Sneasler|Sneasler, L50, M|92/177
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798746875
+|move|p1a: Sneasler|Rock Slide|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Sneasler|1
+|-damage|p2a: Basculegion|80/100
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Garchomp|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|29/100
+|move|p2a: Basculegion|Last Respects|p1b: Garchomp
+|-crit|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-heal|p1a: Sneasler|103/177|[from] Grassy Terrain
+|-heal|p2a: Basculegion|35/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798746878
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Sneasler|Rock Slide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-heal|p1a: Sneasler|114/177|[from] Grassy Terrain
+|-heal|p2a: Basculegion|41/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798746880
+|move|p1a: Sneasler|Rock Slide|p2a: Basculegion
+|-damage|p2a: Basculegion|13/100
+|move|p2a: Basculegion|Last Respects|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Opponent

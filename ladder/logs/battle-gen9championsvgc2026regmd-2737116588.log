@@ -1,0 +1,186 @@
+|t:|1798749552
+|gametype|doubles
+|player|p1|Opponent|101|1973
+|player|p2|StockvishTyranitar|265|2066
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798749560
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Sneasler|Sneasler, L50, F|177/177
+|turn|1
+|
+|t:|1798749563
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|39/177
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p2a: Floette|Dazzling Gleam|p1a: Whimsicott
+|-damage|p1a: Whimsicott|9/100
+|
+|upkeep
+|
+|t:|1798749563
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|2
+|
+|t:|1798749566
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Charizard|atk|1
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Charizard|Weather Ball|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Incineroar
+|-damage|p2b: Incineroar|126/202
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798749568
+|switch|p2a: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Charizard|Scorching Sands|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|24/202
+|move|p1a: Whimsicott|Moonblast|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Whimsicott|15/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798749570
+|switch|p2b: Floette|Floette-Mega, L50, F|181/181
+|-ability|p2b: Floette|Fairy Aura
+|turn|4
+|
+|t:|1798749572
+|move|p2a: Rillaboom|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|78/100
+|cant|p1b: Charizard|flinch
+|move|p1a: Whimsicott|Moonblast|p2b: Floette
+|-damage|p2b: Floette|120/181
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Whimsicott|21/100|[from] Grassy Terrain
+|-heal|p2b: Floette|131/181|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798749575
+|move|p1a: Whimsicott|Encore|p2b: Floette
+|-start|p2b: Floette|Encore
+|move|p1b: Charizard|Heat Wave|p2b: Floette|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|13/175
+|-damage|p2b: Floette|64/181
+|-status|p2a: Rillaboom|brn
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|move|p2a: Rillaboom|Wood Hammer|p1b: Charizard
+|-resisted|p1b: Charizard|2
+|-damage|p1b: Charizard|61/100
+|-damage|p2a: Rillaboom|5/175 brn|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Whimsicott|27/100|[from] Grassy Terrain
+|-heal|p2b: Floette|75/181|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|15/175 brn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|5/175 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1798749577
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|15/100
+|move|p1b: Charizard|Weather Ball|p2b: Floette
+|-damage|p2b: Floette|11/181
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-weather|none
+|-heal|p1a: Whimsicott|21/100|[from] Grassy Terrain
+|-heal|p2b: Floette|22/181|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|15/175 brn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|5/175 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798749579
+|switch|p2a: Sneasler|Sneasler, L50, F|39/177
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Charizard|Heat Wave|p2b: Floette|[spread] p2b
+|-miss|p1b: Charizard|p2a: Sneasler
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|move|p1a: Whimsicott|Moonblast|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p1a: Whimsicott|27/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798749581
+|switch|p2a: Rillaboom|Rillaboom, L50, M|5/175 brn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|8
+|
+|t:|1798749583
+|move|p2a: Rillaboom|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|52/100
+|cant|p1b: Charizard|flinch
+|move|p1a: Whimsicott|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent

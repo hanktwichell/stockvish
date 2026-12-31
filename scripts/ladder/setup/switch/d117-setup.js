@@ -1,0 +1,13 @@
+// Dragonite v1.17 takes over the normal ladder from v1.16 on StockvishDragonite after its 250 games with d-00 (the owner's standing rule, Dec 29, in Dragonite's session: "you should always be replacing the previous version on ladder every time a new version comes out"). v1.16 goes on in best of three (v1.17 has no open-sheet match yet).
+//   node d117-setup.js [VERSIONS_JSON] [QUEUE_JSON]     run while v1.16's second round is going; ace-next.js makes the change between the rounds
+const fs=require('fs'),S='/tmp/claude-0/s/101101452924/scratchpad/ladder',vf=process.argv[2]||'/home/user/vgc-engine/ladder/versions.json',qf=process.argv[3]||S+'/ace-queue.json';
+const w=(f,x,e='')=>{fs.writeFileSync(f+'.tmp',JSON.stringify(x,null,1)+e);fs.renameSync(f+'.tmp',f)},d=JSON.parse(fs.readFileSync(vf)),o=d.versions.find(v=>v.version==='1.16');
+const q=JSON.parse(fs.readFileSync(qf)),Q=q.stockvishdragonite;if(d.versions.some(v=>v.version==='1.17')||Q.version!=='1.16'||Q.next||o.end||o.aces.rounds.at(-1).arm!=='ace2'||o.aces.rounds.at(-1).end)throw Error('not now');
+const spec=JSON.parse(fs.readFileSync(S+'/v117.json')).spec.cautious.replaceAll(S,'…');
+const NOTES='Takes v1.16’s place on the normal ladder, by the owner’s rule that each new version replaces the one before, first with the same teams. v1.16 goes on in best of three, as v1.17 has only been tested with closed team sheets.';
+d.versions.splice(d.versions.indexOf(o)+1,0,{version:'1.17',label:'Stockvish Dragonite v1.17',start:null,end:null,accounts:['StockvishDragonite'],engine:'9b7b26e',
+ player:'v1.16 that gives more weight to its second opinion on each move',team:'normal ladder: one team at a time, 250 games each',settings:o.settings.replace(/\. Best of three:.*$/,'').replace(/ Best of three:.*$/,''),
+ evidence:'It won 618-582 against v1.16 (51.5 ± 2.8%), which alone doesn’t show a gain. On 1,491 newer ladder games its setting told a little better who would win (correlation 0.146 against 0.132); on 4,933 older ones the two were level.',notes:NOTES,spec});
+w(vf,d,'\n');const t=(file,why)=>({file,style:'cautious',pinned:true,why});
+Q.next={version:'1.17',keep:true,from:'Dragonite v1.17 takes over from v1.16, which goes on in best of three. ',notes:NOTES,queue:[t('n-team-s-basculegion-regidrago.txt','v1.16 went 141-109 with this team and v1.14.1 183-67, so the versions can be compared'),t('d-00.txt','v1.16, v1.15 and v1.14.1 have played 250 games each with this team, so the versions can be compared'),...Q.queue.filter(x=>!/^(n-team-s-basculegion-regidrago|d-00)\.txt$/.test(x.file))]};
+Q.queue=Q.queue.slice(0,2);w(qf,q);console.log('ok');
