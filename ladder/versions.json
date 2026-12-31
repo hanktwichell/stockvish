@@ -742,7 +742,7 @@
    "version": "1.15",
    "label": "Stockvish Dragonite v1.15",
    "start": "2026-12-30T03:33:38Z",
-   "end": null,
+   "end": "2026-12-31T08:31:25Z",
    "accounts": [
     "Stockvish Bot"
    ],
@@ -771,7 +771,7 @@
       "team": "Team S (ladder Snow); Dragonite spreads",
       "style": "cautious",
       "start": "2026-12-30T20:26:23Z",
-      "end": null,
+      "end": "2026-12-31T08:31:25Z",
       "why": "v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared"
      }
     ]
@@ -1784,7 +1784,7 @@
    "kind": "garchomp",
    "spec": "eng:2000:cts:pv=6800:ad:mem=mem-g3.json:mw=0.9/8@0.8:own:op:bk:tp=teams_md.json:again=700:path=garchomp-test",
    "label": "Garchomp test build",
-   "start": null,
+   "start": "2026-12-31T08:31:25Z",
    "end": null,
    "accounts": [
     "Stockvish Bot"
@@ -1799,7 +1799,16 @@
     "account": "Stockvish Bot",
     "guest": true,
     "per": 250,
-    "rounds": []
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team S (ladder Snow); Dragonite spreads",
+      "style": "its own",
+      "start": "2026-12-31T08:31:25Z",
+      "end": null,
+      "why": "Dragonite v1.14.1 and v1.15 have played 250 games each with this team on the same ladder"
+     }
+    ]
    }
   }
  ],
@@ -2363,6 +2372,11 @@
    "date": "2026-12-31T08:19:41Z",
    "takes_effect": "now",
    "change": "StockvishMetagross, round 2: Team A (run5 built-02), its own, for 250 games (v0.3 went 154-97 with it)."
+  },
+  {
+   "date": "2026-12-31T08:31:25Z",
+   "takes_effect": "now",
+   "change": "The Garchomp test build takes over from Dragonite v1.15 on Stockvish Bot, as the owner asked. Stockvish Bot, round 1: Team S (ladder Snow); Dragonite spreads, its own, for 250 games (Dragonite v1.14.1 and v1.15 have played 250 games each with this team on the same ladder)."
   }
  ]
 }

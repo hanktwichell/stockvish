@@ -193,51 +193,14 @@
  },
  "stockvishbot": {
   "account": "Stockvish Bot",
-  "version": "1.15",
+  "version": "garchomp-test",
   "queue": [
    {
-    "file": "n-team-s-basculegion-regidrago.txt",
-    "style": "cautious",
-    "pinned": true,
-    "why": "v1.9, v1.12, v1.13 and v1.14.1 have played the same team, so the versions can be compared"
-   },
-   {
     "file": "d-00.txt",
-    "style": "cautious",
+    "style": "its own",
     "pinned": true,
-    "why": "v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared"
-   },
-   {
-    "file": "x-garchompz-floette.txt",
-    "style": "cautious",
-    "why": "123-74 on the ladder, and the best of v1.5's six away from our most common opponents",
-    "pinned": true
-   },
-   {
-    "file": "x-team-a-fake-out.txt",
-    "style": "cautious",
-    "pinned": true,
-    "why": "a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams"
-   },
-   {
-    "file": "team-01.txt",
-    "style": "cautious",
-    "why": "149-50 on the ladder, our best record",
-    "pinned": true
+    "why": "Dragonite v1.14.1 and v1.15 have played 250 games each with this team on the same ladder"
    }
-  ],
-  "next": {
-   "version": "garchomp-test",
-   "from": "The Garchomp test build takes over from Dragonite v1.15 on Stockvish Bot, as the owner asked. ",
-   "notes": "An early test, no numbered version, on Stockvish Bot after Dragonite v1.15, as the owner asked: 250 games, whatever the score. It doesn’t count for Garchomp’s final test. Any fault stops it.",
-   "queue": [
-    {
-     "file": "d-00.txt",
-     "style": "its own",
-     "pinned": true,
-     "why": "Dragonite v1.14.1 and v1.15 have played 250 games each with this team on the same ladder"
-    }
-   ]
-  }
+  ]
  }
 }
