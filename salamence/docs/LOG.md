@@ -855,3 +855,7 @@ Rule 3's match started at 01:22 UTC: v1.6 from `823bb98dc` (sha256 `d46da8404d72
 - 1 s a move and 4 s for the preview, not 2 and 8: this machine is two to four times as fast as the ladder's, so it is nearer to what the ladder gives, and it buys twice the games.
 - Fifty pairs of each in turn. One look, at the end.
 - **It passes, and is v1.7, with at least as many wins as v1.6 and no fault of its own** (an answer Showdown refuses for a reason the request shows, a crash or a time-out). The size of the difference is reported with its interval; "at least as many" alone doesn't show that it is stronger.
+
+**r8's test: passed** (03:23 UTC, Dec 31; all 8 lots, read once): r8 with 8 bits, 1,822 steps, against v1.6's battle network, 1,623 steps: **51.5% +- 0.65** (16,000 games; lots 52.1, 50.6, 53.0, 50.7, 50.3, 50.8, 52.0, 52.7). The lower end is 50.9, above 50. By the rule it goes into v1.7's candidate. It is Garchomp's network, eight more rounds of self-play from ours: `nets/v17-battle.bin`, sha256 dcc70495, now the default battle network.
+- **`w8=battle`**, new: 8 bits for the battle network only, so that the ladder and preview networks stay as in v1.6 (`w8=1` would round them too). The preview's cells that v1.6 fills with the battle network are filled with r8. Settings: v1.6's and `:w8=battle`.
+- Tests: crate 5 and 6 pass (one new, for `w8=battle`); harness tracker 11, state 2, battle 5, engine_player 11 of 12 (1 skipped); the position tests passed on the same engine code on Dec 30.

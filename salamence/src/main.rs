@@ -2,7 +2,7 @@
 //! it: `harness/engine_player.js` with `path=.../salamence`. The harness follows the battle; `vgc::position` turns its
 //! state into full positions with the hidden sets drawn from what is known; Salamence decides.
 //!
-//! $SAL_NET: the network (default: `nets/v15-battle.bin` by the binary's crate). $SAL_SET: `key=value:...` as in `player.rs`.
+//! $SAL_NET: the network (default: `nets/v17-battle.bin` by the binary's crate). $SAL_SET: `key=value:...` as in `player.rs`.
 use salamence::{past::{self, Past}, player::Sal, preview, search::*};
 use serde_json::Value;
 use std::collections::HashMap;
@@ -198,7 +198,7 @@ fn starve(b: &mut Battle, me: usize, opts: &[Vec<String>]) {
 /// Takes Imprison's seal off our moves. Showdown hides a true seal from our last active Pokémon: it then refuses the move and asks again.
 fn unseal(b: &mut Battle, me: usize) { for slot in 0..2 { if let Some(m) = b.mon_mut(Pos::new(1 - me, slot)) { m.vol.imprison = false } } }
 fn main() {
-    let path = std::env::var("SAL_NET").unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin").into());
+    let path = std::env::var("SAL_NET").unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v17-battle.bin").into());
     let set = std::env::var("SAL_SET").unwrap_or_default();
     let seed = std::env::var("SAL_SEED").ok().and_then(|x| x.parse().ok()).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
     let num = |k: &str, d: usize| set.split(':').find_map(|x| x.strip_prefix(k)).map_or(d, |x| x.parse().unwrap());

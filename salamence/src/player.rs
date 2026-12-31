@@ -22,8 +22,12 @@ pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor:
 impl Sal {
     pub fn new(spec: &str, seed: u64) -> Sal {
         let mut it = spec.split(':'); it.next();
-        crate::big::EIGHT.set(spec.split(':').any(|x| x == "w8=1") || std::env::var("SAL_EIGHT").map_or(false, |x| x != "0"));
-        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, grid: false, wide: None, look: None, lshare: 0.3, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
+        // w8=1: 8-bit weights for every network; w8=battle: for the battle network only
+        let all = spec.split(':').any(|x| x == "w8=1") || std::env::var("SAL_EIGHT").map_or(false, |x| x != "0");
+        crate::big::EIGHT.set(all || spec.split(':').any(|x| x == "w8=battle"));
+        let battle = net(it.next().expect("a network"));
+        crate::big::EIGHT.set(all);
+        let mut s = Sal { net: battle, p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, grid: false, wide: None, look: None, lshare: 0.3, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
         s.p.time = Duration::from_millis(100);
         for kv in it {
             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
@@ -61,3 +65,16 @@ impl Player for Sal {
     fn last_value(&self) -> Option<f32> { self.last }
 }
 pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> { if spec.starts_with("sal:") { Box::new(Sal::new(spec, seed)) } else { vgc::search::player::from_spec(spec, seed) } }
+
+#[cfg(test)]
+mod tests {
+    /// `w8=battle` rounds the battle network alone: the same file is a different network from `w8=1`'s only for the others.
+    #[test]
+    fn eight_bits_for_the_battle_network_only() {
+        let n = |x: &str| format!("{}/nets/{x}.bin", env!("CARGO_MANIFEST_DIR"));
+        let of = |w: &str| { let s = super::Sal::new(&format!("sal:{}:pvnet={}{w}", n("v17-battle"), n("v17-battle")), 1); (s.net as *const _ as usize, s.wide.unwrap().0 as *const _ as usize) };
+        let (none, battle, all) = (of(""), of(":w8=battle"), of(":w8=1"));
+        assert_eq!(none.0, none.1); assert_eq!(battle.1, none.1); assert_eq!(all.0, all.1); assert_eq!(battle.0, all.0);
+        if std::is_x86_feature_detected!("avx512vnni") && std::is_x86_feature_detected!("avx512bw") { assert_ne!(battle.0, battle.1); }
+    }
+}
