@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 03:45 UTC
+Updated: 2026-12-31 04:15 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -13,7 +13,7 @@ Dragonite v1.14.1 and v1.15 play the same team (`d-00`) for a comparison at 250 
 | Account | Normal ladder | Bo3 |
 |---|---|---|
 | StockvishDragonite | Dragonite v1.14.1 (`669ed34fa`), round 2, Team S with Dragonite spreads (`d-00`), cautious, since 10:26 UTC Dec 30, 250 games; then `x-garchompz-floette`, `x-team-a-fake-out` | v1.14.1, greedy, new Team S since 02:47 UTC Dec 29 (`setup/switch/d1141-bo3-*`). Before: v1.13 43-14, v1.9 103-47 matches with it |
-| StockvishTyranitar | **Tyranitar v1.13** (`b259b8a74`) since 02:19 UTC Dec 30, round 2, Mega Floette + Mega Garchomp-Z with its own spreads, 250 games since 21:32 UTC. Round 1 (Team S, `t-00.txt`): 148-102. Before: v1.12 (`fb5280ef8`) | v1.13, Team S with Tyranitar's spreads, `TYR_LADDER=open`, since 02:18 UTC Dec 30 |
+| StockvishTyranitar | **Tyranitar v1.14** (`fa6ba893b`) since 04:08 UTC Dec 31, round 1, Team S with its own spreads (`t-00.txt`), 250 games; then `t-garchompz-floette`, team-01, `t-03`. Before: v1.13 (`b259b8a74`), 148-102 with Team S and 66-46 with Mega Floette + Mega Garchomp-Z (stopped) | v1.14, Team S with its own spreads, since 04:07 UTC Dec 31 (`setup/switch/t114-*`) |
 | StockvishSalamence | **v1.4 (`a2f16218e`) and v1.6 (`8b0896f8a`) side by side**, Team S Snow, 250 games each, since 01:34 UTC Dec 30 (see below). Waiting meanwhile: v1.6's round 2, Team A Fake Out (since 22:58 UTC Dec 29). Before: v1.6 with Team S Snow (170-80); v1.4 (`a2f16218e`) | v1.6, Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`), new memory of its own, since 07:46 UTC Dec 29. Before: v1.2 (`975289046`), 583-417 matches |
 | StockvishMetagross | **Metagross v0.4** (`ef59aac25`) since 16:55 UTC Dec 30, round 1, Team S Snow, 250 games; then Team A, `x-forge-floette-kingambit`, `x-garchompz-floette`, team-10, team-03; goes on with v0.3's memory file. Before: v0.3 (`54f7c92e6`) | v0.2 (`7c52c5f27`), Team S (v0.4 was not tested on open sheets) |
 | StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: Ditto singles v1.5 (`37f5c79c8`) since 03:11 UTC Dec 30, v1.4 (`e76db8861`) from 06:19 UTC Dec 29, v1.3 (`476681597`) from 09:38 UTC Dec 28, v1.2 (`1149bb506`) from 00:33 UTC Dec 28, v1.1 (`df56bfe21`) from 09:27 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
