@@ -71,3 +71,7 @@ Speed without tiles on an idle machine (µs a position, batches of 25 / 7 / 1): 
 128 wide, 3 layers, from nothing, on round 1's 300,000 games with `--turn`, 12,000 steps (`fit.py --net pairs --amp`). Same records, no new inputs.
 - Held-out value-only loss 0.3485 or lower (n122 0.3525): it is built into the engine and plays `t128`'s matches (equal time without tiles, 50.5% of 2,000, then 4,000 on a new seed with the range above 50%, then full time).
 - 0.3485 to 0.3520: better but short: 300,000 more games once, training carried on, same limit. Above 0.3520: dropped.
+
+**First run void (Dec 31, 05:49 UTC): 0.3757, by a fault in the training code, not counted for or against the design.** The loss of the choices rose from 1.6 to 1,230 (every other network: 1.2). `--amp` had the options' scores in half
+precision; rounded that coarsely their gradient was wrong, the scoring weights ran away (scores up to 1.8 million), and as gradients are clipped together the result was hardly learned either. Both heads are now in whole precision
+(`pairs.py`). Same seed, steps, games and limits as above, decided before the second run was started; it is void again only if the loss of the choices goes above 2 after step 500. A second run that is sound counts, whatever it shows.

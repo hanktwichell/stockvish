@@ -62,22 +62,25 @@ class Pairs(nn.Module):
             h = h + s.ff2[l](torch.relu(s.ff1[l](s.ln2[l](h)))).float()
         return s.lnf(h) * live[..., None]
 
+    @torch.autocast('cpu', enabled=False)                                                   # whole precision: rounded scores of the options ran away in training
     def heads(s, h):
-        z = torch.stack([torch.cat([h[:, 5 * i + 4], h[:, 5 * i:5 * i + 4].sum(1) * 0.5], -1) for i in (0, 1)], 1)
+        h = h.float(); z = torch.stack([torch.cat([h[:, 5 * i + 4], h[:, 5 * i:5 * i + 4].sum(1) * 0.5], -1) for i in (0, 1)], 1)
         w = torch.cat([z, z.flip(1)], -1); v = s.v2(torch.relu(s.v1(w)))[..., 0].float()
         return torch.cat([(v[:, :1] - v[:, 1:]) * 0.5, s.aux(w[:, 0]).float()], 1)
 
     def value(s, x, g, ids): return s.heads(s.trunk(x, g, ids.long()))
 
     def forward(s, x, g, ids, omv, otgt, of):
-        h = s.trunk(x, g, ids.long()); B = len(h); D = s.d
+        h = s.trunk(x, g, ids.long()).float()
+        with torch.autocast('cpu', enabled=False): return s.heads(h), s.choices(h, omv, otgt, of)
+
+    def choices(s, h, omv, otgt, of):
+        B = len(h); D = s.d
         z = torch.cat([h[:, :4], h[:, 5:9], h.new_zeros(B, 1, D)], 1); own = torch.tensor([0, 1, 4, 5])
         t = torch.gather(z[:, None].expand(B, 4, 9, D), 2, otgt.long()[..., None].expand(B, 4, MAXO, D))
         mine = ((otgt < 4) == (torch.arange(4)[None, :, None] < 2))[..., None]
         fld = torch.stack([h[:, 4], h[:, 4], h[:, 9], h[:, 9]], 1)
-        lo = s.p2(torch.relu(s.p1(torch.cat([z[:, own, None].expand(B, 4, MAXO, D), t * mine, t * ~mine, fld[:, :, None].expand(B, 4, MAXO, D), s.moves(s.pol_move, s.pol_static, omv.long()), of], -1))))[..., 0]
-        return s.heads(h), lo
-
+        return s.p2(torch.relu(s.p1(torch.cat([z[:, own, None].expand(B, 4, MAXO, D), t * mine, t * ~mine, fld[:, :, None].expand(B, 4, MAXO, D), s.moves(s.pol_move, s.pol_static, omv.long()), of], -1))))[..., 0]
     save = Net.save
 
 
