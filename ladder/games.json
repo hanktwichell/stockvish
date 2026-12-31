@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T19:53:18.154Z",
+ "updated": "2026-12-31T19:54:40.498Z",
  "versions": [
   {
    "version": "1.0",
@@ -814,6 +814,22 @@
      }
     ]
    }
+  },
+  {
+   "version": "1.17",
+   "label": "Stockvish Dragonite v1.17",
+   "start": null,
+   "end": null,
+   "accounts": [
+    "StockvishDragonite"
+   ],
+   "engine": "9b7b26e",
+   "player": "v1.16 that gives more weight to its second opinion on each move",
+   "team": "normal ladder: one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "It won 618-582 against v1.16 (51.5 ± 2.8%), which alone doesn’t show a gain. On 1,491 newer ladder games its setting told a little better who would win (correlation 0.146 against 0.132); on 4,933 older ones the two were level.",
+   "notes": "Takes v1.16’s place on the normal ladder, by the owner’s rule that each new version replaces the one before, first with the same teams. v1.16 goes on in best of three, as v1.17 has only been tested with closed team sheets.",
+   "spec": "eng:2000:cts:pv=8000:rc=3:pm=0,0,1@…/v1.17/engine/data/candidates/salamence_net.bin:lk=0.3/…/v1.17/engine/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=…/v1.17/engine/data/candidates/vnet_v16.json:h=…/v1.17/engine/data/candidates/human_policy_v16.json:ad:mem=…/shared/mem-shared.json:pick=max:style=cautious:te=5:op:hb:bk:tp:own:rp=…/v1.17/engine/data/candidates/reply_v17.json:ag=1:um:book=…/v1.17/engine/data/candidates/book_team_s.jsonl:mb:mv=…/mover-1.7time/mover.sh:ms=floor=1,pfloor=1,learn=1,people=ladder,ph=0.6,pe=0,ps=0,cap=0.5,habit=ladder,wont=0.5,w8=battle,pgames=6,pmost=0.9,pvnet=own,pvgrid=1,look=…/v1.17/engine/data/candidates/look_v114.bin,lshare=0.6:path=…/v1.17/engine/target/release/engine"
   },
   {
    "version": "tyranitar-1.2",
@@ -1867,6 +1883,165 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2737100096",
+   "date": "2026-12-31T19:53:16.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.16",
+   "arm": "ace2",
+   "bot": "StockvishDragonite",
+   "team": "Team S (ladder Snow); Dragonite spreads",
+   "teamId": null,
+   "rating": 2292,
+   "ratingAfter": 2304,
+   "oppRating": 2175,
+   "opp": "22b3cbbcee",
+   "oppBot": null,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Ceruledge",
+    "Raichu",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Raichu",
+    "Sylveon",
+    "Basculegion",
+    "Kingambit",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Raichu",
+    "Basculegion",
+    "Sneasler",
+    "Kingambit"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737100096-f67gis2egldh5gyjg2b1qrs86jcr0j2pw",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737100096.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737100096.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2737099889",
+   "date": "2026-12-31T19:52:46.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "salamence-1.7",
+   "arm": "ace1",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 2237,
+   "ratingAfter": 2259,
+   "oppRating": 2269,
+   "opp": "6ab9c78b15",
+   "oppBot": true,
+   "ourBrought": [
+    "Glimmora",
+    "Ceruledge",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Salamence",
+    "Basculegion"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737099889",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737099889.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737099889.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2737099843",
+   "date": "2026-12-31T19:52:39.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "tyranitar-1.14",
+   "arm": "ace2",
+   "bot": "StockvishTyranitar",
+   "team": "Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads",
+   "teamId": null,
+   "rating": 2096,
+   "ratingAfter": 2120,
+   "oppRating": 2165,
+   "opp": "22b3cbbcee",
+   "oppBot": null,
+   "ourBrought": [
+    "Sneasler",
+    "Dragapult",
+    "Rillaboom",
+    "Garchomp"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Raichu",
+    "Sylveon",
+    "Basculegion",
+    "Kingambit",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Salamence"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737099843",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737099843.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737099843.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2737099618",
+   "date": "2026-12-31T19:52:03.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "metagross-0.4",
+   "arm": "ace3",
+   "bot": "StockvishMetagross",
+   "team": "Mega Floette Goodstuff (Kingambit)",
+   "teamId": null,
+   "rating": 2232,
+   "ratingAfter": 2207,
+   "oppRating": 2138,
+   "opp": "22b3cbbcee",
+   "oppBot": null,
+   "ourBrought": [
+    "Floette-Eternal",
+    "Rillaboom",
+    "Sneasler",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Raichu",
+    "Sylveon",
+    "Basculegion",
+    "Kingambit",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Sylveon",
+    "Sneasler",
+    "Salamence",
+    "Kingambit"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737099618",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737099618.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737099618.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2737099462",
    "date": "2026-12-31T19:51:38.000Z",
