@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2026-12-31 20:51 UTC
+Updated: 2026-12-31 22:42 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -31,11 +31,11 @@ The integrator's session plays the ladder games, not this one.
 ## Running now
 ### 1. Singles: `eq9`, `h9` against `m67` at equal lines
 - **Why**: `h9` judges better than `m67` by every measure and scored 49.9% +-2.1 against it at 0.6 s, with some half the lines. Either the cost eats the gain, or the better judgement does not win games.
-- **Command**: `bash ditto/singles/train/scripts/eq9.sh 16000` ([eq9.sh](../singles/train/scripts/eq9.sh)): both with 1.6's spec and 800 lines a choice in place of the clock, one run of 6,600 s (seeds 16001-16004).
-- **Where and when**: this machine, 4 threads, detached; started 20:50 UTC Dec 31, over about 22:43.
-- **Output**: `sp/eq9.out` in the lab folder (ends "stopped: eq9 over"), not pushed. **If cut off**: run it again.
+- **Command**: `bash ditto/singles/train/scripts/eq9.sh 16100` ([eq9.sh](../singles/train/scripts/eq9.sh)): both with 1.6's spec and 800 lines a choice in place of the clock, 6,600 s a run (seeds 16101-16104). First run (16001-16004): 51.8% +-2.5 over 1,266 games, [49.3, 54.3]: unclear by the rule, so a second.
+- **Where and when**: this machine, 4 threads, detached; second run started about 22:43 UTC Dec 31, over about 00:34 Jan 1.
+- **Output**: `sp/eq9b.out` (first run: `sp/eq9.out`) in the lab folder, not pushed. **If cut off**: run `eq9.sh 16100` again.
 - **Rule, before any of its games** (for understanding only, releases nothing; [PLAN](../singles/PLAN.md), last section): (1) the whole 95% range above 50%: the judgement wins games, so make `h9`'s judgement cheaper;
-  (2) the range holds 50% and ends below 53%: no more networks trained for these measures; next is what the search does with them, and play against people; (3) neither: a second run (`eq9.sh 16100`), both read together.
+  (2) the range holds 50% and ends below 53%: no more networks trained for these measures; next is what the search does with them, and play against people; (3) neither (the first run's case): a second run, both read together, and then the nearer of the two.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
