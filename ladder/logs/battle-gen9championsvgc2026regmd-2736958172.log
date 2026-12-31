@@ -1,0 +1,112 @@
+|t:|1798724048
+|gametype|doubles
+|player|p1|Opponent|101|2123
+|player|p2|Stockvish Bot|169|2250
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798724056
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|165/165
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|turn|1
+|
+|t:|1798724058
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Golisopod|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|109/165
+|move|p2a: Raichu|Zap Cannon|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-crit|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p2b: Ceruledge|Bitter Blade|p1b: Golisopod
+|-crit|p1b: Golisopod
+|-damage|p1b: Golisopod|43/100
+|-activate|p1b: Golisopod|ability: Emergency Exit
+|
+|t:|1798724059
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|
+|upkeep
+|
+|t:|1798724059
+|switch|p1a: Golisopod|Golisopod, L50, M|43/100
+|turn|2
+|
+|t:|1798724062
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1a: Golisopod|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|30/165
+|move|p1b: Sneasler|Rock Slide|p2b: Ceruledge|[spread] p2a
+|-miss|p1b: Sneasler|p2b: Ceruledge
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Ceruledge|Bitter Blade|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|upkeep
+|
+|t:|1798724063
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|3
+|
+|t:|1798724065
+|move|p1b: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|11/149
+|-status|p2a: Ninetales|psn|[from] ability: Poison Touch|[of] p1b: Sneasler
+|move|p2a: Ninetales|Freeze-Dry|p1b: Sneasler
+|-damage|p1b: Sneasler|52/100
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Farigiraf|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|117/178
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|0 fnt|[from] psn
+|faint|p2a: Ninetales
+|upkeep
+|
+|t:|1798724065
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798724067
+|move|p2b: Ceruledge|Bitter Blade|p1a: Farigiraf
+|-damage|p1a: Farigiraf|57/100
+|-heal|p2b: Ceruledge|165/178|[from] drain|[of] p1a: Farigiraf
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|Stockvish Bot
