@@ -64,6 +64,7 @@ Running since December 31, 2026: Dragonite v1.16 (`176bfa58`) against Tyranitar 
 Dragonite v1.16 is v1.14.1 with a new mover: Salamence v1.7's program (`a8775b4b`), which has a new battle network. Unlike v1.15 it leaves every move to that mover. Its own test found it about as strong as v1.14.1 with open sheets too (621-579), so it is now the newest version in both formats.
 
 - **Dragonite v1.16 beat Metagross v0.4 1,436-814 (63.8% ± 2.1) with closed sheets.** It did 11.2 points better (± 3.1) than v1.15 did. See `results/metagross20/RESULTS.md`.
+- **Dragonite v1.16 and Tyranitar v1.14 are close to level with closed sheets: 1,152-1,098 (Dragonite 51.2% ± 2.1).** It did 6.8 points better (± 3.0) than v1.15 did. See `results/tyranitar38/RESULTS.md`.
 
 ## Tyranitar v1.14 against the newest versions, without AMX
 
