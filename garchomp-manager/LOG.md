@@ -1256,3 +1256,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Against it:** the better of two arms; simulator; 1,800 steps; opponents that remember nothing and never change; the first 20 games alone give +4.79 ± 4.84.
 - **Next:** people's copy, a player who draws, one who changes after three games; lower end no worse than -1 against each; likeliest killer first, a failure ends it. Track 6's machine and helpers may be used. Learner frozen, no retuning. If all pass: the Showdown test and the deciding match, which has to start by January 4.
 - **Odds of being kept:** low, 8 in 100 on the track's page before the ceiling.
+
+## 2026-12-31 12:26: Track 1's test against three players made larger before any score was seen
+
+- **Page (870dd2f12):** learner less twin against a drawer, people's copy and a switcher; 400 steps, 20,000 games a side each; lower end at least -1 each. By its own reckoning a harmless learner would miss one of three in half to two thirds of all tries.
+- **Asked by the builder:** 1,800 steps and 40,000 games a side, on nine or ten machines, 12 to 13 hours. Stage 1 had started at 12:23 and was told to stop; no score read (builder's word).
+- **Decision: yes.** The bar stays. New seeds, stopped games pushed and not counted, change written into the page before the first counted game. First miss ends the track.
