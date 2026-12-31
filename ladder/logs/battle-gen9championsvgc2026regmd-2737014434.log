@@ -1,0 +1,138 @@
+|t:|1798733660
+|gametype|doubles
+|player|p1|Opponent|170|2123
+|player|p2|StockvishTyranitar|265|2162
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798733668
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|177/177
+|switch|p2b: Dragapult|Dragapult, L50, M|163/163
+|turn|1
+|
+|t:|1798733670
+|switch|p2b: Rillaboom|Rillaboom, L50, F|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Delphox|Psychic|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|63/175
+|
+|-heal|p2b: Rillaboom|73/175|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798733672
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Delphox
+|-activate|p1a: Delphox|move: Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Kingambit|[spread] 
+|-activate|p1a: Delphox|move: Protect
+|-activate|p1b: Kingambit|move: Protect
+|
+|-heal|p2b: Rillaboom|83/175|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798733674
+|move|p2b: Rillaboom|Grassy Glide|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|76/100
+|move|p2a: Sneasler|Dire Claw|p1a: Delphox
+|-damage|p1a: Delphox|21/100
+|move|p1a: Delphox|Psychic|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|upkeep
+|
+|t:|1798733676
+|switch|p2a: Dragapult|Dragapult, L50, M|163/163
+|switch|p2b: Garchomp|Garchomp, L50, F|193/193
+|turn|4
+|
+|t:|1798733678
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|99/193
+|-damage|p1b: Kingambit|87/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|move|p1a: Delphox|Psychic|p2b: Garchomp
+|-damage|p2b: Garchomp|2/193
+|move|p2b: Garchomp|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-heal|p2b: Garchomp|14/193|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798733678
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798733680
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Delphox|Psychic|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p2a: Dragapult|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|-damage|p2a: Dragapult|147/163|[from] item: Life Orb
+|move|p1b: Basculegion|Last Respects|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|-heal|p2b: Garchomp|26/193|[from] Grassy Terrain
+|-heal|p1b: Basculegion|6/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798733682
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p1b: Basculegion|Aqua Jet|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1b: Basculegion|0 fnt|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|faint|p1b: Basculegion
+|
+|win|Opponent
