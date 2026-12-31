@@ -13,13 +13,15 @@ pub struct Player { pub net: Option<Arc<Net>>, pub random: bool, /// Plays as pe
     pub shown: u8, /// How far the foe's choices are trusted to tell of its sets (0: not at all, 1: as if it played by the network's policy).
     pub read: f32, /// How far the damage and the order of moves seen are trusted to tell of its sets (0: not at all).
     pub again: f32, /// With `veil`: how many hands of ours the foe thinks of.
-    pub hands: usize, pub worlds: usize, pub p: Params }
+    pub hands: usize, pub worlds: usize, /// Weight of games played on to the end (`roll`; 0: none), at most how many a choice, and the share of the time the search before them gets.
+    pub roll: f32, pub rolls: usize, pub short: f32, pub p: Params }
 impl Player {
     /// `rand`, or `mcts[:iters=N][:ms=N][:c=EXPLORE][:w=WORLDS][:net=FILE][:steer=S][:open=1]` (`open`: sees the foe's sets; 2: only those of Pokemon already seen; `shown=`: of those only moves 1, item 2, ability 4, Tera type 8, added up), or `people:net=FILE[:sharp=P][:w=WORLDS][:val=FILE:sense=S:iters=N]`.
     /// `foe=FILE[:habit=H][:hd=TURNS]`: the foe's choices drawn from people's policy that often. `own=N`: the foe in the search knows its set (`Params::own`); `even=1`: our policy averaged over the worlds.
+    /// `roll=WEIGHT[:rolls=N][:short=SHARE]`: a short search, then its best choices played on to the end by the policy.
     pub fn new(spec: &str) -> Player {
-        let mut a = Player { net: None, random: spec == "rand", people: spec.starts_with("people").then_some(1.0), val: None, sense: 0.0, foe: None, open: false, shown: 0, read: 0.0, again: 0.0, hands: 16, worlds: 32, p: Params::default() };
-        for kv in spec.split(':').skip(1) { let (k, v) = kv.split_once('=').expect("key=value"); match k { "iters" => a.p.iters = v.parse().unwrap(), "c" => a.p.explore = v.parse().unwrap(), "w" => a.worlds = v.parse().unwrap(), "open" => { a.open = v == "1"; a.shown = if v == "2" { 15 } else { 0 } } "shown" => a.shown = v.parse().unwrap(), "val" => a.val = Some(Arc::new(Net::read(v).expect("a network"))), "foe" => a.foe = Some(Arc::new(Net::read(v).expect("a network"))), "sense" => a.sense = v.parse().unwrap(), "habit" => a.p.habit = v.parse().unwrap(), "fine" => a.p.fine = v.parse().unwrap(), "read" => a.read = v.parse().unwrap(), "again" => a.again = v.parse().unwrap(), "veil" => a.p.veil = v.parse().unwrap(), "leak" => a.p.leak = v.parse().unwrap(), "lend" => a.p.lend = v.parse().unwrap(), "hands" => a.hands = v.parse().unwrap(), "own" => a.p.own = Some(v.parse().unwrap()), "even" => a.p.even = v == "1", "hd" => a.p.habit_depth = v.parse().unwrap(), "sharp" => a.people = Some(v.parse().unwrap()), "steer" => a.p.steer = v.parse().unwrap(), "net" => a.net = Some(Arc::new(Net::read(v).expect("a network"))), "fpu" => a.p.fpu = Some(v.parse().unwrap()), "shared" => a.p.shared = v == "1",
+        let mut a = Player { net: None, random: spec == "rand", people: spec.starts_with("people").then_some(1.0), val: None, sense: 0.0, foe: None, open: false, shown: 0, read: 0.0, again: 0.0, hands: 16, worlds: 32, roll: 0.0, rolls: usize::MAX, short: 0.25, p: Params::default() };
+        for kv in spec.split(':').skip(1) { let (k, v) = kv.split_once('=').expect("key=value"); match k { "iters" => a.p.iters = v.parse().unwrap(), "c" => a.p.explore = v.parse().unwrap(), "w" => a.worlds = v.parse().unwrap(), "open" => { a.open = v == "1"; a.shown = if v == "2" { 15 } else { 0 } } "shown" => a.shown = v.parse().unwrap(), "val" => a.val = Some(Arc::new(Net::read(v).expect("a network"))), "foe" => a.foe = Some(Arc::new(Net::read(v).expect("a network"))), "sense" => a.sense = v.parse().unwrap(), "habit" => a.p.habit = v.parse().unwrap(), "fine" => a.p.fine = v.parse().unwrap(), "read" => a.read = v.parse().unwrap(), "again" => a.again = v.parse().unwrap(), "veil" => a.p.veil = v.parse().unwrap(), "leak" => a.p.leak = v.parse().unwrap(), "lend" => a.p.lend = v.parse().unwrap(), "roll" => a.roll = v.parse().unwrap(), "rolls" => a.rolls = v.parse().unwrap(), "short" => a.short = v.parse().unwrap(), "hands" => a.hands = v.parse().unwrap(), "own" => a.p.own = Some(v.parse().unwrap()), "even" => a.p.even = v == "1", "hd" => a.p.habit_depth = v.parse().unwrap(), "sharp" => a.people = Some(v.parse().unwrap()), "steer" => a.p.steer = v.parse().unwrap(), "net" => a.net = Some(Arc::new(Net::read(v).expect("a network"))), "fpu" => a.p.fpu = Some(v.parse().unwrap()), "shared" => a.p.shared = v == "1",
             "ms" => { a.p.time = std::time::Duration::from_millis(v.parse().unwrap()); a.p.iters = usize::MAX } _ => panic!("{kv}") } }
         a
     }
@@ -59,7 +61,7 @@ impl Player {
     }
     /// The search's findings; with one choice, just that.
     pub fn think(&self, k: &Known, truth: &dyn Fn() -> Vec<RandomSet>, b: &Battle, base: &Battle, seed: u64) -> Found {
-        let l = *b.legal_actions(k.me); if l.slot(0).len() == 1 { return Found { mix: vec![(l.slot(0)[0], 1.0, 0.5)], value: 0.5, iters: 0, nodes: 0, depth: 0.0 } }
+        let l = *b.legal_actions(k.me); if l.slot(0).len() == 1 { return Found { mix: vec![(l.slot(0)[0], 1.0, 0.5)], value: 0.5, iters: 0, nodes: 0, depth: 0.0, rolls: 0 } }
         let w = self.worlds(k, truth, base, seed); self.search(k, &w, base, seed)
     }
     /// The search over these worlds, with our own hand hidden from the foe if so asked (between turns only).
@@ -73,7 +75,10 @@ impl Player {
     }
     /// The search, or for `people` a draw: the choice drawn comes first, then the next one drawn, and so on.
     pub fn look(&self, w: &[(f32, Battle)], me: SideId, seed: u64) -> Found {
-        let Some(sharp) = self.people else { return run(w, me, &self.p, self.net.as_deref(), self.foe.as_deref(), seed) };
+        let Some(sharp) = self.people else { 
+            let (Some(net), true) = (self.net.as_deref(), self.roll > 0.0) else { return run(w, me, &self.p, self.net.as_deref(), self.foe.as_deref(), seed) };
+            let t0 = std::time::Instant::now(); let mut p = self.p.clone(); p.time = p.time.mul_f32(self.short); let mut f = run(w, me, &p, Some(net), self.foe.as_deref(), seed);
+            crate::roll::weigh(&mut f, w, me, net, self.roll, self.rolls, t0, self.p.time, seed); return f };
         let sees = self.val.as_deref().map(|v| run(w, me, &self.p, Some(v), None, seed));
         let net = self.net.as_deref().expect("people:net=FILE"); let mut m: Vec<(SlotAction, f32, f32)> = vec![]; let mut value = 0.0;
         for (_, b) in w {
@@ -81,7 +86,7 @@ impl Player {
             for (a, q) in l.slot(0).iter().zip(net.policy(&o, b, me, l.slot(0))) { match m.iter_mut().find(|x| x.0 == *a) { Some(x) => x.1 += q / w.len() as f32, None => m.push((*a, q / w.len() as f32, 0.5)) } }
         }
         let mut r = BattleRng::new(Seed::fast(mix(seed ^ 0x9e0))); let mut m: Vec<_> = m.into_iter().map(|x| { let u = (r.random(1 << 24) as f32 + 0.5) / (1 << 24) as f32; let worth = sees.as_ref().map_or(0.0, |f| f.mix.iter().find(|m| m.0 == x.0).map_or(0.0, |m| m.2)); (sharp * x.1.max(1e-9).ln() + self.sense * worth - (-u.ln()).ln(), x) }).collect();
-        m.sort_by(|a, b| b.0.total_cmp(&a.0)); Found { mix: m.into_iter().map(|x| x.1).collect(), value, iters: 0, nodes: 0, depth: 0.0 }
+        m.sort_by(|a, b| b.0.total_cmp(&a.0)); Found { mix: m.into_iter().map(|x| x.1).collect(), value, iters: 0, nodes: 0, depth: 0.0, rolls: 0 }
     }
     pub fn choose(&self, k: &Known, truth: &dyn Fn() -> Vec<RandomSet>, b: &Battle, base: &Battle, seed: u64) -> Choice {
         let l = *b.legal_actions(k.me); if self.random { return l.sample(&mut BattleRng::new(Seed::fast(seed))); }
