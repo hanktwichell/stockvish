@@ -5,7 +5,7 @@ Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `lad
 
 ## In short
 This session tests each project's branch, merges it into `main` (which is served as the website), and keeps every bot playing on Pokémon Showdown day and night. Seven bot accounts are playing.
-Dragonite v1.14.1 and v1.15 play the same team (`d-00`) for a comparison at 250 games each, Salamence v1.4 and v1.6 play side by side, and Metagross v0.4's three Versus matches are merged (level with v0.3, 1852 Elo). An early "Garchomp test build" is approved for the ladder; its account and checks are open (point 5 of the list below).
+Dragonite v1.14.1 and v1.15 play the same team (`d-00`) for a comparison at 250 games each, Salamence v1.4 and v1.6 play side by side, and Metagross v0.4's three Versus matches are merged (level with v0.3, 1852 Elo). An early "Garchomp test build" is approved for the ladder; it goes on Stockvish Bot after its checks (point 5 of the list below).
 
 ## Versions in play
 "Normal" is the Reg M-D best-of-one ladder; "Bo3" is Reg M-D best of three (one match at a time). Counts are from about 13:20 UTC; live ones are on the [ladder page](https://hanktwichell.github.io/stockvish/ladder/) and in `ladder/games.json`.
@@ -93,7 +93,7 @@ All on this session's machine. Raw games are only there; results are pushed at e
 2. Send each round's result to its project at 250 games.
 3. Merge and switch versions **already approved** by the owner, once they pass: Dragonite v1.12 (one round, see above), Tyranitar v1.13 (both ladders), new Ditto versions (singles and doubles).
 4. Merge the Versus project's final match results; refit the ratings with `versus/elo.py`.
-5. **Garchomp test build:** the owner approved an early ladder test (Dec 31, 03:28 UTC, in the manager's session) on Stockvishy or Stockvish Bot, "whichever isn't playing as ditto". Neither is (Ditto has its own account), so the owner is asked which; Stockvish Bot is recommended, after v1.15 reaches 250 games. Before the start: the builder's 600 fault-check games and hand-over page, then timing and practice here. No version number; any fault stops it; its games don't count for its final test.
+5. **Garchomp test build:** the owner approved an early ladder test (Dec 31, 03:28 UTC, in the manager's session) on Stockvishy or Stockvish Bot, "whichever isn't playing as ditto". Neither is (Ditto has its own account); asked which, the owner answered "stockvish bot", after v1.15's 250 games. First round: normal ladder, one team, 250 games. If the checks aren't done when v1.15 reaches 250, v1.15 goes on with its next team until they are. Before the start: the builder's 600 fault-check games and hand-over page, then timing and practice here. No version number; any fault stops it; its games don't count for its final test.
 6. Start Stockvish 1.0 when its bot rank appears (`https://pokemonshowdown.com/users/stockvish10.json`, group 10).
 
 **Waits on the owner:** memory shared between more models; any other change in how a bot plays; publishing the Fair Play image.
