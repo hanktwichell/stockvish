@@ -1145,3 +1145,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence (e5850adef):** 1,318 turns, 139 games. Order or knock-out wrong in 15.9 in 100 [14.3, 17.6] as g3 draws, 18.0 [16.2, 19.8] with `infer.js`; recovered -0.13 [-0.24, -0.02]. I read the script and the output, and did not rerun it (needs the recorded games and a build). The track's leak test: all true spreads changed, output the same byte for byte.
 - **Decision:** B stops, no games. Track 3 has nothing left but its repairs (g4). The idea seen afterwards (the same evidence applied to g3's own draws) is not counted now: a second try on the same records, a ceiling of 1.5 points on open sheets only. It goes on the list for after the final test.
 - Open tracks: 1 and 6. Track 3's machine plays g4's clean games, units 21 to 32; 33 to 40 go to the helpers.
+
+## 2026-12-31 03:28: the owner approves an early ladder test of g3
+- **Asked:** "Do you approve putting the current Garchomp build on the public Showdown ladder as an early test, once those two checks pass?" **Answer:** yes, on whichever of our two bot accounts isn't playing as Ditto (names left out here).
+- **Checks first:** 600 clean games with `SAL_NOTILES=1` (builder, rule before the games); timing on the ladder machine (integrator). Then the integrator starts it.
+- **Not covered:** g4, other accounts, tournaments, bar 5 of the final test, the four open points. The games are no final-test evidence and nothing is tuned on the score.
+- **Student's builds:** both processor types play the same 60 fixed-step games (e8af004493aa4d5b), told by the builder; the student's test may be read when all 30 runs are in.
