@@ -3564,3 +3564,16 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - **We are too sure of ourselves against this player:** the first guess gets 33.7% in our forecast and is right 21.8% of the time. In 206 of 937 turns (22%) what they did wasn't among the moves we forecast at all; against our own engine that was 22 of 656 (3%).
 - Left out: 334 turns where a choice stayed hidden, 23 without a choice. Counted again here from the same files: the same. With the two games of a pair as one unit the intervals are the same to within 0.1 point.
 - Nothing is changed because of it: it is a yardstick for the ladder round, and no lever is opened from it.
+
+
+## 06:33: search for rare faults on idle helpers (`cleanh`): the rule, before its first game
+
+Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the copy's entry test and the strength test. Until then they look for the rare fault that 20,100 clean games of `g3` and 4,000 of `g4` did not show. The final test is 118,600 of our games, so a fault once in 30,000 games would still fail bar 6 more often than not.
+
+- **What plays:** `g4` against itself, normal builds, the settings of the clean games (`cleang`), two seconds, two games at a time a machine, seeds nobody has used (`cleanh` + unit). Odd units closed sheets, even units open.
+- **Teams:** of four units two with the 100 development teams, as ordered. The other two with a wide pool, my addition: 6,522 tournament teams (`match/widepool.js`, from the public team list that is in the repository). Reason: a rare fault sits in a rare Pokémon, item or move, and 100 teams hold few of those. None of the 100 locked teams and none of the first strength test's 75 has the same six as one of them.
+- **Recording:** what the programs are told is copied to a file (`match/record.sh`; the programs are the unchanged ones). The copies of a unit are kept only if it has a fault, a mended turn, or an answer over the limits. So a fault can be played again. Tried first in small: 28 games here, no fault, stop and keeping both work (the first try of the keeping lost the recording; repaired before this rule).
+- **Rule:** every illegal or stand-in move, timeout, crash, move over 3 s or preview over 8 s is read by hand and explained, and mended in both builds if possible. A mended build needs its own check that nothing else changed. What else follows is decided then, with the manager. Refusals nobody could foresee (hidden trapping, a hidden Imprison) are listed, not counted, as in the final test.
+- **No score is read.** Looks after each 8,000 games (`match/clean.py DIR cleanh have`), and at once when a unit reports a fault.
+- **End:** Jan 3, or earlier when something with a rule and a date needs the machine: `touch W/stop` ends it after the unit it is on. No number of games is promised, and "no fault in N games" will be said with N and the most it still allows (3 in N at 95%).
+- **Units:** helper K has 1 + 200 (K − 1) to 200 K.

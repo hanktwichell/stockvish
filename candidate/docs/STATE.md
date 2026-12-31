@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-31 04:35 UTC
+Updated: Dec 31, 06:33 UTC (fault search `cleanh` on helpers 1 to 8, rule in LOG.md)
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
