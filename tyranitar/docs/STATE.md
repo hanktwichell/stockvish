@@ -68,9 +68,7 @@ is suggested by Showdown's ratings but **not shown by the fit**. Round 2 (Mega F
 hidden), Dragonite v1.7 63.7% (+2.3 ± 3.8); unit tests; safety 420 games, no errors. Code: `c9c32516a` (`src/policy.rs`, `tools/policy.py`,
 `tools/salamence.patch` with the measuring tools and row maker), final `b259b8a74`.
 
-**What led to v1.13** (swap tests against Salamence v1.5; [DECISIONS.md](DECISIONS.md)): the gap was **which moves are considered**. A gain seen only
-at 0.5 s has not held at 2 s: read the `leaks` tool at 2 s.
-
+What led to v1.13 is in DECISIONS.md. A gain seen only at 0.5 s has not held at 2 s: read the `leaks` tool at 2 s.
 **v1.14 in Versus's matches** (reported 13:57 UTC Dec 31; no faults; our score, v1.13's in the same pairing in brackets):
 
 | against | open (2,025 games) | hidden (2,250) |
