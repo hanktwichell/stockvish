@@ -316,4 +316,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 21:12 UTC: full-time test of the v0.5 candidate (`q128`, v0.3's settings, no `pk`) against Salamence v1.3 started (`exp/scale/full.sh`, rule in `exp/scale/README.md`). Practice before it: 4 games, no faults, 0-4.
 - 23:21 UTC (integrator, PR 3): v0.4's third ladder round 138-113 (performance 2115, its best); closed sheets against Salamence v1.7 741-1,509 (32.9%); v0.3 open against Dragonite v1.16 847-1,178, against Salamence v1.7 870-1,155. **The ladder machine has AMX since 19:56 UTC.**
 - 23:30 UTC: full-time test of the v0.5 candidate passed: 317-283 (52.8%) against Salamence v1.3, +5.2 [-0.1, +10.5] against v0.3 on the same pairs, no faults (`results/v05/`).
-- 23:45 UTC: the tiles multiply 8-bit numbers too (`tile.rs`), so `q128` costs 1.5 times n122 with AMX instead of 1.9. Equal-time match with AMX started (seed 103); v0.5 is posted if it holds 50.5%.
+- 23:34 UTC: the tiles multiply 8-bit numbers too (`tile.rs`), so `q128` costs 1.5 times n122 with AMX instead of 1.9. Equal-time match with AMX started (seed 103); v0.5 is posted if it holds 50.5%.
