@@ -3476,3 +3476,17 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - Closed: 14 levers, tracks 2, 3 (its repairs live on in g4), 4 and 5. Open: tracks 1 and 6.
 
 - The source of `cleang` is that of repair1's g4: every machine builds from `build/g4.patch` (sha256 beab3bac969f2f82), the same file at cbfe78218 (repair1), 38bda78c2 (track 4's machine) and 618be99e9 (track 3's), and `build.sh` refuses a tree whose difference from v1.6 isn't that patch line for line. Program files so far: e86c0c89, 5b0040e4, a8a2a077; those of cleang stand in each unit's match.json and are listed at the reading. Track 3's `infer_open.patch` is committed on its branch.
+
+## Dec 31, 03:33 UTC: an early ladder test of g3 is approved; its fault check, rule before the first game
+
+**The owner's words** (typed in the manager's session, 03:28 UTC, read there by me): "yeah put it on stockvishy or stockvish bot, whichever isn't playing as ditto". The question was whether the current build may go on the public ladder as an early test, once a fault check without matrix tiles and a timing check on that machine pass. It covers `g3`, one account, the normal ladder. It doesn't cover `g4`, other accounts, tournaments or bar 5; the games don't count toward the final test. The integrator starts it, not I.
+
+**Job `cleann`:** 600 games of `g3` against itself in real Showdown, six units, closed and open sheets in turn, development teams, 2 s a move, 6.8 s a preview, as the ladder will run it: the portable program (`PORTABLE=1`, x86-64-v3, called `g3p`), `SAL_NOTILES=1`, the ladder's own book of teams (`teams_md.json`).
+- **Passes if** no illegal move, stand-in move, timeout or crash, no move over 3 s, no preview over 8 s. Refusals for something hidden are listed. Any one fault: no ladder until it is mended.
+- No score is read (both sides are the same). The most memory one process took is written down.
+- Expected: no fault (20,100 clean games of `g3` with tiles). The new risk is time: fewer steps, not longer answers.
+- Units 1 to 3 on track 3's machine, 4 to 6 on track 4's. Both have tiles, turned off here; the ladder's machine has none and is slower, so its speed is a matter for the timing check there.
+
+**Same games on both processor types** (bar 2's program): helpers 1 (`aad78ad6`) and 3 (`fc15473b`) both `e8af004493aa4d5b`, 60 games, 662 turns.
+
+**From Salamence's session (03:31, their numbers, not checked):** our battle network `r8` beat v1.6's 51.5 ± 0.65 over 16,000 simulator games at the ladder machine's steps and is in v1.7's candidate. The final test keeps v1.6.
