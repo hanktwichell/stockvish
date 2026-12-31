@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-31 04:06 UTC
+Updated: 2026-12-31 04:07 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -50,6 +50,7 @@ Calendar: strength test as soon as its conditions are met, perhaps on the night 
 
 ## Waiting on the owner (unanswered; don't nag)
 
+- **Five changes to the final test, needed before the freeze on Jan 8:** (1) Tyranitar v1.13 with 8,000 games in both its matches; (2) the exploiter part in the simulator; (3) any move within 3 s is fine; (4) refusals nobody could foresee are listed, not counted; (5) the student's interval over the 15 pairs of runs instead of the 30 runs.
 - Ladder part of the final test (bar 5): not approved, needs a separate yes.
 - (b) Whether wins using copies of our older engines count (treated as no).
 - (c) Three strong players playing ten sets each against Salamence v1.4.

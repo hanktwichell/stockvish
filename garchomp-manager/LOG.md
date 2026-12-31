@@ -1161,3 +1161,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision:** the student counts as an exploiter in the final test. It says nothing about g3.
 - **Found by me:** runs 2k and 2k+1 are the same teams with sides swapped, so the 30 runs aren't independent. Over the 15 pairs of runs: ± 3.77. For the final test this would move a clear pass from about 47 to about 51 and a clear fail from about 63 to about 59. Builder asked to check it. It changes how a line of the final test is read, so only the owner can decide it.
 - **Ladder test:** hand-over page 735d5fe09 read, complete but for the fault check, memory use and timing. 600 clean games of the portable build running.
+
+## 2026-12-31 04:07: the student's interval, a fifth point for the owner
+- The builder confirms it: runs 2k and 2k+1 are one pair of teams swapped, correlation -0.82. Over the 15 pairs ± 3.77 instead of ± 8.23. The accepted text says "the interval comes from the 30 runs", so it stays the verdict until the owner says otherwise; the reader prints the paired interval as "NOT THE VERDICT" (9acc25fd0).
+- Put to the owner now as point five, with the two caveats: noticed after seeing data of the entry test (none of g3), and it makes a pass and a fail both easier to reach (about 51 and 59 instead of 47 and 63).
