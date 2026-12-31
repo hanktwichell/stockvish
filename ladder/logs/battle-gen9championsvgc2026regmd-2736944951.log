@@ -1,0 +1,140 @@
+|t:|1798721379
+|gametype|doubles
+|player|p1|Stockvish Bot|169|2310
+|player|p2|Opponent|265|2216
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798721387
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|159/159
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2a: Delphox|Delphox, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798721389
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Delphox|Psychic|p1b: Ceruledge
+|-damage|p1b: Ceruledge|97/178
+|move|p1a: Glimmora|Power Gem|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|19/100
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798721391
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p2b: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|18/159
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Glimmora|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798721391
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-status|p2b: Basculegion|psn
+|-status|p2a: Sylveon|psn
+|turn|3
+|
+|t:|1798721393
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2a: Sylveon|Hyper Voice|p1b: Ceruledge|[spread] 
+|-activate|p1a: Glimmora|move: Protect
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-damage|p2b: Basculegion|87/100 psn|[from] psn
+|-damage|p2a: Sylveon|87/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798721395
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|35/100 psn
+|move|p1a: Glimmora|Sludge Bomb|p2a: Sylveon
+|-supereffective|p2a: Sylveon|1
+|-damage|p2a: Sylveon|8/100 psn
+|move|p2b: Basculegion|Last Respects|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p2a: Sylveon|Hyper Voice|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|-damage|p2b: Basculegion|22/100 psn|[from] psn
+|-damage|p2a: Sylveon|0 fnt|[from] psn
+|faint|p2a: Sylveon
+|upkeep
+|
+|t:|1798721396
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798721398
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Kingambit|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|74/192
+|
+|-damage|p2b: Basculegion|10/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798721400
+|move|p1a: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Staraptor|67/192|[from] Recoil
+|
+|win|Stockvish Bot

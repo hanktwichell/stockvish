@@ -1,0 +1,189 @@
+|t:|1798720997
+|gametype|doubles
+|player|p1|Opponent|101|2161
+|player|p2|StockvishSalamence|102|2335
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798721005
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798721008
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Glimmora|Power Gem|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Kingambit|Iron Head|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798721011
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Froslass|Blizzard|p2b: Glimmora|[spread] p2a
+|-activate|p2b: Glimmora|move: Protect
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|114/150
+|move|p2a: Ninetales|Encore|p1b: Kingambit
+|-start|p1b: Kingambit|Encore
+|move|p1b: Kingambit|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|-damage|p1b: Kingambit|80/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798721011
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|turn|3
+|
+|t:|1798721014
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p2b: Glimmora|Earth Power|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Kingambit|Iron Head|p2a: Raichu
+|-resisted|p2a: Raichu|1
+|-damage|p2a: Raichu|43/137
+|-damage|p1b: Kingambit|71/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798721016
+|move|p2a: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Froslass|Blizzard|p2b: Glimmora|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2a: Raichu
+|faint|p2b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798721018
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Dondozo|atk|1
+|-status|p1b: Dondozo|psn
+|turn|5
+|
+|t:|1798721020
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Froslass|Blizzard|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Dondozo|Order Up|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|none
+|-damage|p1b: Dondozo|87/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798721022
+|move|p1a: Froslass|Blizzard|p2a: Staraptor|[miss]
+|-miss|p1a: Froslass|p2a: Staraptor
+|move|p2a: Staraptor|Brave Bird|p1a: Froslass
+|-crit|p1a: Froslass
+|-damage|p1a: Froslass|8/100
+|-damage|p2a: Staraptor|136/189|[from] Recoil
+|move|p1b: Dondozo|Rock Slide|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|84/189
+|
+|-heal|p1b: Dondozo|93/100 psn|[from] item: Leftovers
+|-damage|p1b: Dondozo|81/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798721024
+|move|p1a: Froslass|Blizzard|p2a: Staraptor|[miss]
+|-miss|p1a: Froslass|p2a: Staraptor
+|move|p2a: Staraptor|Brave Bird|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Staraptor|79/189|[from] Recoil
+|move|p1b: Dondozo|Rock Slide|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|27/189
+|
+|-heal|p1b: Dondozo|87/100 psn|[from] item: Leftovers
+|-damage|p1b: Dondozo|75/100 psn|[from] psn
+|upkeep
+|
+|t:|1798721024
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1a: Sneasler
+|turn|8
+|
+|t:|1798721026
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Dondozo|Order Up|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-heal|p1b: Dondozo|81/100 psn|[from] item: Leftovers
+|-damage|p1b: Dondozo|69/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798721028
+|move|p1a: Sneasler|Close Combat|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Staraptor
+|
+|win|Opponent

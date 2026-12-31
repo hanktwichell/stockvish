@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 09:55 UTC
+Updated: 2026-12-31 12:55 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -17,7 +17,7 @@ Dragonite v1.16 took over StockvishDragonite's normal ladder at 07:26 UTC Dec 31
 | StockvishSalamence | **v1.4 (`a2f16218e`) and v1.6 (`8b0896f8a`) side by side**, Team S Snow, 250 games each, since 01:34 UTC Dec 30 (see below). Waiting meanwhile: v1.6's round 2, Team A Fake Out (since 22:58 UTC Dec 29). Before: v1.6 with Team S Snow (170-80); v1.4 (`a2f16218e`) | v1.6, Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`), new memory of its own, since 07:46 UTC Dec 29. Before: v1.2 (`975289046`), 583-417 matches |
 | StockvishMetagross | Metagross v0.4 (`ef59aac25`), round 2, Team A (`team-01`), its own style, since 08:20 UTC Dec 31, 250 games; then `x-forge-floette-kingambit`, `x-garchompz-floette`, team-10, team-03. Round 1 (Team S Snow): 151-99 | v0.2 (`7c52c5f27`), Team S (v0.4 was not tested on open sheets) |
 | StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: **Ditto singles v1.6** (`f31f1b824`) since 09:02 UTC Dec 31 (`setup/switch/singles16-switch.sh`), v1.5 (`37f5c79c8`, 475-320, performance 2324 ± 27, peak 2493) from 03:11 UTC Dec 30, v1.4 (`e76db8861`) from 06:19 UTC Dec 29, v1.3 (`476681597`) from 09:38 UTC Dec 28, v1.2 (`1149bb506`) from 00:33 UTC Dec 28, v1.1 (`df56bfe21`) from 09:27 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
-| Stockvishy | Since 19:16 UTC Dec 29 (the owner: "yes, start stockvishy with those three teams"): Dragonite v1.14.1, cautious, with d-09 (Mega Salamence + Kingambit + Arcanine-Hisui, Dragonite spreads), team-01 (Team A) and x-match-basculegion, 250 games each, dealt together (arms `vishy1`-`vishy3`, `vishy.sh`, `vishy.json`; `side` in `versions.json`), reading the shared memory. When all 750 are played it stops; what follows is a question for the owner. | none |
+| Stockvishy | **Idle since 12:49 UTC Dec 31, waiting for the owner.** All 750 games are done (Dragonite v1.14.1, cautious, 250 each): d-09 (Mega Salamence + Kingambit, Dragonite spreads) 155-95, performance 2084 ± 46; x-match-basculegion 147-103, 2053 ± 45; Team A 128-122, 1994 ± 45. Suggested next: Dragonite v1.16 with d-09, 250 games. Not started: the owner was asked and has not answered |
 | Stockvish Bot | **Garchomp test build** since 08:33 UTC Dec 31, Team S with Dragonite spreads (`d-00`), 250 games, then it stops and the owner says what plays next (`ace.sh stockvishbot`, `garchomp-test/guard.sh` has to run). Before: Dragonite v1.15, 176-74 with the new Team S, 152-98 with `d-00` | none |
 | Stockvish 1.0 | Idle until it has Showdown's bot rank | none |
 
@@ -138,7 +138,8 @@ for b in stockvishdragonite stockvishtyranitar stockvishsalamence stockvishmetag
 done
 # Stockvishy's grid.sh is finished: not started again
 (CONC=3 setsid nohup bash $S/ace.sh stockvishbot >> $S/ladder-stockvishbot.log 2>&1 < /dev/null & disown)
-(CONC=3 setsid nohup bash $S/vishy.sh >> $S/ladder-vishy.log 2>&1 < /dev/null & disown)
+# vishy.sh is finished too (Dec 31): not started again
+# (CONC=3 setsid nohup bash $S/vishy.sh >> $S/ladder-vishy.log 2>&1 < /dev/null & disown)
 CONC=3 setsid nohup bash $S/ditto.sh >> $S/ladder-stockvishbot-random.log 2>&1 < /dev/null &
 CONC=2 setsid nohup bash $S/ditto-singles.sh >> $S/ladder-stockvishditto-singles.log 2>&1 < /dev/null &
 setsid nohup bash $S/sync-main.sh loop >> $S/sync-main.log 2>&1 < /dev/null &
