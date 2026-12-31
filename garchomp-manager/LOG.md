@@ -1273,3 +1273,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Read:** page (c8518e2db) and reader on `claude/garchomp-track-1`: conditions of 12:35 and 12:40 are in; unit is the pair of runs; new seeds; learner by checksum the ceiling's; one look a stage; "lower end at least -1" is coded as written.
 - **Expected by the track:** drawer -0.8, copy -0.3, switcher -1; all three together 25 in 100.
 - **Dates:** drawer about 22:00 UTC tonight, the rest by the evening of January 1 if none fails. The fault search's second look is taken when the helpers' units are in.
+
+## 2026-12-31 13:27: Salamence v1.7 is out, with our network
+
+- **Read:** Salamence's log (d70d57468), rule of December 30 and result; its raw games not recounted. v1.7 is `a8775b4bb`: 1,345 wins against v1.6's 1,339 on the same 2,400 games, +0.25 [-2.4, +2.9]. It passed "at least as many wins"; Showdown doesn't show it to be stronger.
+- **Meaning:** our newest build and v1.7 are the same engine but for the rounding of two networks. We beat v1.6 by 0.8 ± 0.7; we aren't shown to beat v1.7 and don't expect to.
+- **Known before the freeze:** v1.7 scored 58.6% [55.9, 61.3] against Dragonite v1.15 and 53.5% [50.9, 56.1] against Tyranitar v1.13, closed sheets, 1 s. Two of bar 1's eight matches are hinted at; no choice of ours rests on it.
+- **Accepted:** Salamence's 210 new teams count as spent for g4's strength test.

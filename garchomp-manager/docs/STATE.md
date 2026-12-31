@@ -76,7 +76,7 @@ Then compute the mean and interval yourself, over **pairs** of games, not single
 
 ## Salamence v1.7 (December 31, 08:55 UTC)
 
-Its candidate (`a8775b4bb`) has our network r8 and our repairs. It is the same engine as g4 but for the rounding of two networks (`candidate/docs/SALAMENCE_17.md` on the builder's branch; source comparison repeated by the manager). No match between them will be played. Its match with v1.6 is due about 13:30 UTC. Waiting on the owner: does "better than Salamence" mean v1.6 or always the newest version? The final test stays against v1.6. The builder owes a page on larger ideas by 18:00 UTC.
+It is out since 13:25 UTC (`a8775b4bb`; level with v1.6 on Showdown, +0.25 [-2.4, +2.9]) and has our network r8 and our repairs. It is the same engine as g4 but for the rounding of two networks (`candidate/docs/SALAMENCE_17.md` on the builder's branch; source comparison repeated by the manager). No match between them will be played. Waiting on the owner: does "better than Salamence" mean v1.6 or always the newest version? The final test stays against v1.6. The builder owes a page on larger ideas by 18:00 UTC.
 
 ## Ladder round (g3)
 
