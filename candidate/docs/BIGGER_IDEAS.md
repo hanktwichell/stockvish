@@ -27,7 +27,7 @@ Asked for by the manager, without the January 7 limit. Nothing was played for th
 ## 3. What kind of player is this?
 - **Why the failures don't rule it out:** knowing a habit from the first turn was worth +7.35 ± 1.14. What failed was leaning on a guess.
 - **Against it:** the reader we tried could lean in only 13 to 23% of the turns of a *first* game against engines. Leaning in every turn gained 3.84 ± 1.08 against one engine, so that is under +1*. Leaning on a copy of people cost 10.9, on a player who draws their moves 11.2.
-- **The check is already running:** track 1's `told` arm. If it stays under +2, its own rule, this closes too. No extra machine time.
+- **Checked and closed (Dec 31, 12:13):** track 1's `told` arm, a reading fitted beforehand on 1,500 other games against the very engine, gave **-0.38 ± 1.66** over 6,000 games a side; its rule asked for +2 in the middle. It guessed unseen replies a little better (first guess right 34 to 35% instead of 31 to 32%), and that brought nothing. Shown against two engines at 1,800 steps a move only; it says nothing about people.
 
 ## Looked at and left out
 - **Better guesses at hidden sets:** the next step up in what we know added nothing (53.7 against 54.2).

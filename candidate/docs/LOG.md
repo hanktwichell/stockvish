@@ -3669,3 +3669,9 @@ Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the cop
 
 - By the manager's word (11:09) track 6's idle machine joins `cleanh`: units 1601 to 1800, the same job, rule and looks. It keeps its files itself and commits them unopened to `candidate/tracks/6/raw/cleanh/` on its branch, because the helpers' way of saving replaces a branch. Its first two units (one closed, one open) are checked here before the rest counts. It stops for E1b's tuning, after 13:31, or anything else with a rule.
 - The manager recounted the copy's entry test (the same 71.60 ± 2.42), confirmed track 6's end and accepted the perfect-judge rule as written.
+
+- **12:15. Track 1's ceiling test read and recounted.** 26,400 games, no fault, raw `1cbbce907` committed before the look (22 seconds before the result); my own script gives the same numbers from the raw games.
+  - **Changing teams (bar 1): CLOSED.** Told less twin -0.38 ± 1.66, needed a middle of +2; expected +2.5. By engine +1.0 and -1.8. By the rule written beforehand this closes idea 3 of [`BIGGER_IDEAS.md`](BIGGER_IDEAS.md) too.
+  - **One six throughout (bar 3): GOES ON.** Learn less twin +6.71 ± 2.88, needed a middle of +3; expected +3. With the student's preview as well +5.56 ± 2.76; between the two arms 1.15 ± 2.89, not told apart. The simpler one, "learn", goes on.
+  - *Against it:* better of two arms (flatters by about a point), simulator, 1,800 steps, opponents that remember nothing and never change. Not shown: anything about people or about bar 1.
+  - Next: people's copy, a player who draws from a policy, one who changes after three games, in the simulator, by a page committed before the first game.
