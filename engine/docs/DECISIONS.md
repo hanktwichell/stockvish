@@ -121,3 +121,14 @@ With the scoring repaired, player A won 1,004 of 2,000 when v1.14.1 played itsel
 - 2026-12-31 13:17 UTC: **the v1.17 candidate (look share 0.6) passed its match, 618 of 1,200 against v1.16 (bar 600), and waits for its second condition**: 1,500 new ladder games on which the 0.6 mix does at least as well as the 0.3 mix. The match alone is no proof of a gain (51.5 ±2.8%).
 
 - 2026-12-31 13:57 UTC: **withdrawn: "the searched preview got worse against current opponents".** It was a bug in an old copy of the study tool, not in the engine. With the fixed tool the look share 0.6 is no better than 0.3 (0.102 against 0.106, ±0.029), so the v1.17 candidate was picked on a wrong number. It isn't frozen on its match alone; its second condition (1,500 new ladder games) stays, and it is dropped if that fails. Lesson: before explaining a surprising change between two periods, run the same tool on both.
+
+- 2026-12-31 14:03 UTC: **the retrained pick model is dropped although it met its written rule** (+0.39 ±0.25 alone): beside the bots' memory of earlier games it adds nothing (+0.006 ±0.034), and the rule should have included the memory. Retuning the memory (+0.027 ±0.034) and using our own results per plan aren't shown to help either. Preview against known players is near its ceiling; a next gain has to come from somewhere else.
+
+## 2026-12-31 17:13 UTC: ladder readings count opponents, not only games
+The integrator found that 91-100% of our normal-ladder games on six sampled days were against accounts with the bot
+rank (Dec 31: 15 opponents, the five most met 85% of games; ranks as of today). So the ladder says how we do against a
+handful of bots, and an interval from the number of games is too narrow. Set before looking at any of the new games:
+- v1.17's condition 2 is now stricter: resampling whole opponents, the 0.6 mix must tell who won better than the 0.3
+  mix in at least 80% of the resamples. Otherwise it is dropped.
+- v1.16's round is compared with v1.14.1's on the opponents both met, with the interval from resampling opponents.
+- The earlier look study's ±0.029 counted games, so its true uncertainty is larger.
