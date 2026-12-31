@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2026-12-31 04:26 UTC
+Updated: 2026-12-31 10:29 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -9,7 +9,9 @@ v0.4 (opponent memory, ladder previews, closed sheets) plays the normal ladder a
 is no v1.0. Opponent memory helps against Salamence v1.1, v1.2 and v1.3 (+8 to +9 points each); done.
 Memory on open sheets: not shown. A better-weighed team preview: not shown. Expecting people's choices: not shown.
 Teaching the network the search's own judgement: no gain. A larger network does not learn it either. The parts of the memory apart: nothing to change.
-Now: v0.4 plays 250 games with Team S, to set beside v0.3's 141-109; the integrator posts the result on PR 3 (read it with `gh api`; no events arrive here). v0.3 has a rare Imprison fault (illegal answers), mended in v0.4.
+v0.4 on the ladder: Team S 151-99 (v0.3 141-109), no gain shown (rating fit -89 ± 85 against v0.3); Team A is being played. The integrator posts results on PR 3 (read them with `gh api`; no events arrive here).
+**Running for v0.5:** `bash exp/scale/more.sh` trains `q128`, a new design, on 600,000 games; started again by the same command after each 2 h limit; progress `data/scale/q128.train.txt`. Rule and next steps: end of `exp/scale/README.md`. The engine side is ready (`src/pairs.rs`).
+v0.3 has a rare Imprison fault (illegal answers), mended in v0.4.
 
 ## Versions
 Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd5904ca6639b4591aafac049f2ef03efc`.

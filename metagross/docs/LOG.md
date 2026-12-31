@@ -301,3 +301,8 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 04:08 UTC: n122 trained on with exchanged places 0.3525, a network of double width grown from it 0.3530, n122 0.3525 on unseen games: both dropped. Without matrix tiles the batched path judges a position in 29 µs against 50.
 - 04:24 UTC: on Metagross's own games Salamence's wide network foretells the result better than n122 by 0.0111 ± 0.0035 as well: the gap is real.
 - 04:26 UTC: training of a new design with pair facts in the attention (`train/pairs.py`) started; rule in `exp/scale/README.md`.
+- 05:49 UTC: first run of the pair-facts network void: output scores in half precision ran away (choices' loss 1,230). Heads now in whole precision.
+- 07:34 UTC: second run 0.3524, n122 0.3525: dropped by its rule, not played.
+- 08:28 UTC: the same network on half the games 0.3611: worse by 0.0087 ± 0.0019, so this design does gain from more games (n122 did not). 300,000 more played by 10:18 (`exp/scale/more.sh`), training on 600,000 since; limit still 0.3485.
+- 08:33 UTC (integrator, PR 3): v0.4's first ladder round, Team S, 250 games: **151-99**, no faults, performance 2078 (v0.3 141-109, 2076). The fit over all games puts it at -89 ± 85 against v0.3, +40 ± 88 against v0.2. No sign of a gain, possibly a small loss. Now Team A (v0.3: 154-97).
+- 08:35 UTC: that design built into the engine (`src/pairs.rs`), equal to PyTorch to 1e-6 in the win chance.
