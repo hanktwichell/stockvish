@@ -1,0 +1,205 @@
+|t:|1798730041
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2165
+|player|p2|Opponent|170|2144
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798730044
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, M|192/192
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798730046
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Staraptor|89/192
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798730048
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Ninetales|79/149
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798730051
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p1b: Ninetales|Blizzard|p2a: Salamence|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-damage|p2b: Sneasler|48/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798730053
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|1/100
+|move|p2b: Sneasler|Close Combat|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Basculegion|[spread] p1a
+|-activate|p1b: Ninetales|move: Protect
+|-damage|p1a: Basculegion|108/195
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798730055
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Ninetales|Blizzard|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798730055
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798730057
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Basculegion|[spread] p1a
+|-activate|p1b: Ninetales|move: Protect
+|-damage|p1a: Basculegion|24/195
+|move|p1a: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|12/100
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798730060
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Ninetales|[spread] p1a,p1b
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Ninetales|6/149
+|faint|p1a: Basculegion
+|move|p1b: Ninetales|Freeze-Dry|p2a: Salamence
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|upkeep
+|
+|t:|1798730061
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|8
+|
+|t:|1798730063
+|move|p2a: Sylveon|Protect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|move|p1a: Kingambit|Iron Head|p2a: Sylveon
+|-activate|p2a: Sylveon|move: Protect
+|
+|upkeep
+|
+|t:|1798730063
+|switch|p1b: Staraptor|Staraptor, L50, M|89/192
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sylveon|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|9
+|
+|t:|1798730065
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|145/207
+|-unboost|p1a: Kingambit|def|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|move|p2a: Sylveon|Hyper Voice|p1b: Staraptor|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-damage|p1a: Kingambit|57/207
+|move|p1a: Kingambit|Iron Head|p2a: Sylveon
+|-supereffective|p2a: Sylveon|1
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|
+|upkeep
+|turn|10
+|
+|t:|1798730068
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|StockvishDragonite
