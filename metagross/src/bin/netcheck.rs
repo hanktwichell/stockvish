@@ -1,11 +1,13 @@
 //! `netcheck NET RECORDS N`: this program's network on the first N records' features, one line each (value logit as a chance, the three
 //! side guesses, then every slot's option scores), for `train/check.py` to hold against PyTorch.
 use metagross::feat::*;
+use metagross::judge::Eval;
 use metagross::net::Net;
 use vgc::sim::choice::SlotChoice;
 fn main() {
     let a: Vec<String> = std::env::args().collect();
-    let net = Net::load(&a[1]).unwrap();
+    let pairs = metagross::pairs::Pairs::load(&a[1]).ok();
+    let net = if pairs.is_none() { Some(Net::load(&a[1]).unwrap()) } else { None };
     let raw = std::fs::read(&a[2]).unwrap();
     let n: usize = a[3].parse().unwrap();
     let h = |i: usize| -> f32 { let b = u16::from_le_bytes([raw[i], raw[i + 1]]); let (s, e, m) = ((b >> 15) as i32, ((b >> 10) & 31) as i32, (b & 1023) as f32); let v = if e == 0 { m / 1024.0 * 2f32.powi(-14) } else { (1.0 + m / 1024.0) * 2f32.powi(e - 15) }; if s == 1 { -v } else { v } };
@@ -23,7 +25,16 @@ fn main() {
             for q in 0..OF { e.f[q] = h(of0 + ((s * 28 + i) * OF + q) * 2) }
             f.opt[s].push(e);
         } }
-        let out = net.eval(&f, true);
+        if let Some(p) = &pairs {
+            // the batch way for the win chance, the kept tokens for the choices, and the one-position way must agree
+            let mut k = vec![];
+            let (v, one) = (p.many(std::slice::from_ref(&f), Some(&mut k)), p.one(&f, true));
+            assert!((v[0] - one.0).abs() < 0.02, "{} {}", v[0], one.0);
+            let l: Vec<String> = one.1.iter().map(|v| v.iter().map(|x| format!("{x:.5}")).collect::<Vec<_>>().join(",")).collect();
+            println!("{:.6} 0 0 0 {}", one.0, l.join(" "));
+            continue;
+        }
+        let out = net.as_ref().unwrap().eval(&f, true);
         let l: Vec<String> = out.logits.iter().map(|v| v.iter().map(|x| format!("{x:.5}")).collect::<Vec<_>>().join(",")).collect();
         println!("{:.6} {:.5} {:.5} {:.5} {}", out.value, out.aux[0], out.aux[1], out.aux[2], l.join(" "));
     }

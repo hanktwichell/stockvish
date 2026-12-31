@@ -87,3 +87,6 @@ Salamence's wide network, the only one seen to judge better here, learned from a
 
 **Result (Dec 31, 08:28 UTC): yes. Half the games 0.3611, all 0.3524: worse by 0.0087 ± 0.0019.** So `more.sh`: 300,000 more games by n122, then `q128` from nothing on 600,000, 24,000 steps.
 The limit is read on the same records as before (the last 2% of round 1's twelve files, `curve.py`), where n122 has 0.3525: 0.3485 or lower to be built in, above that the design is closed.
+
+While its games are played, the design is already in the engine (`src/pairs.rs`; `player::judge` sees from the file which network it is): `train/check.py` with `p128` on 3,000 recorded positions, win chance within 1e-6 and scores within 1e-5 of PyTorch,
+with tiles, without, and by the plain code. To be timed when the machine is idle.

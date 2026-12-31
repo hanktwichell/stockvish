@@ -16,8 +16,13 @@ use vgc::search::player::Player;
 use vgc::sim::choice::{Choice, TeamChoice};
 use vgc::state::*;
 
-/// Whether a file holds the wide network (a file that can't be read is left to `net` to complain about).
-fn is_wide(path: &str) -> bool { static N: OnceLock<Mutex<HashMap<String, bool>>> = OnceLock::new(); *N.get_or_init(Default::default).lock().unwrap().entry(path.to_string()).or_insert_with(|| crate::net::width(path) == Some(crate::wide::D)) }
+/// Which network a file holds: 64 wide, 128 wide or with pair facts (a file that can't be read is left to `net` to complain about).
+fn kind(path: &str) -> u8 { static N: OnceLock<Mutex<HashMap<String, u8>>> = OnceLock::new(); *N.get_or_init(Default::default).lock().unwrap().entry(path.to_string()).or_insert_with(|| if crate::net::tensors(path).is_ok_and(|t| t.contains_key("rel")) { 2 } else { (crate::net::width(path) == Some(crate::wide::D)) as u8 }) }
+pub fn pairs(path: &str) -> &'static crate::pairs::Pairs {
+    static N: OnceLock<Mutex<HashMap<String, &'static crate::pairs::Pairs>>> = OnceLock::new();
+    let mut m = N.get_or_init(Default::default).lock().unwrap();
+    m.entry(path.to_string()).or_insert_with(|| Box::leak(Box::new(crate::pairs::Pairs::load(path).unwrap_or_else(|e| panic!("{e}")))))
+}
 pub fn wide(path: &str) -> &'static Wide {
     static N: OnceLock<Mutex<HashMap<String, &'static Wide>>> = OnceLock::new();
     let mut m = N.get_or_init(Default::default).lock().unwrap();
@@ -31,7 +36,7 @@ pub fn net(path: &str) -> &'static Net {
 /// Habits learned in this process, by the learner's name.
 pub fn habits() -> &'static Mutex<HashMap<String, crate::habit::Habit>> { static H: OnceLock<Mutex<HashMap<String, crate::habit::Habit>>> = OnceLock::new(); H.get_or_init(Default::default) }
 /// The judge a name stands for.
-pub fn judge(name: &str) -> Box<dyn Judge + Send> { if name == "rules" { Box::new(Rules { n: 0 }) } else if is_wide(name) { Box::new(NetJudge::new(wide(name))) } else { Box::new(NetJudge::new(net(name))) } }
+pub fn judge(name: &str) -> Box<dyn Judge + Send> { if name == "rules" { return Box::new(Rules { n: 0 }); } match kind(name) { 2 => Box::new(NetJudge::new(pairs(name))), 1 => Box::new(NetJudge::new(wide(name))), _ => Box::new(NetJudge::new(net(name))) } }
 
 pub struct Mg { pub judge: Box<dyn Judge + Send>, pub p: Params, pub floor: f32, /** `rel=`, `sharp=`: see `search::take_with`. */ pub rel: f32, pub sharp: f32, /** `near=D`: see `search::take_near`. */ pub near: f32, /** `tiep=B`, `tiem=B`: see `search::take_tie` (by first guesses, by the win chance against the opponent's first guesses). */ pub tiep: f32, pub tiem: f32, pub pfloor: f32, pub pv: u64, pub psteps: usize, pub pm: usize, pub policy: bool, r: Xoshiro, last: Option<f32>,
     /// `habit=CAP`: learn the opponent's habits (`habit.rs`), kept for the whole run under this player's own settings, and let them weigh at most CAP.

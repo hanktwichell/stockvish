@@ -42,7 +42,7 @@ pub struct Out {
 
 /// out += x·W, W stored [in][out]. Outputs go in blocks of 64 whose sums stay in registers while the inputs stream by.
 #[inline]
-fn add_lin(x: &[f32], w: &[f32], out: &mut [f32]) {
+pub(crate) fn add_lin(x: &[f32], w: &[f32], out: &mut [f32]) {
     const B: usize = 64;
     let n = out.len();
     let mut c = 0;
@@ -88,7 +88,7 @@ fn lin_all<const N: usize, const M: usize>(x: &[[f32; N]; 9], w: &[f32], b: &[f3
 }
 /// out = b + x·W.
 #[inline]
-fn lin(x: &[f32], w: &[f32], b: &[f32], out: &mut [f32]) { out.copy_from_slice(b); add_lin(x, w, out) }
+pub(crate) fn lin(x: &[f32], w: &[f32], b: &[f32], out: &mut [f32]) { out.copy_from_slice(b); add_lin(x, w, out) }
 /// e^x for x <= 0, to about 2e-7 relative: powers of two by the exponent bits, the rest by a polynomial. Written so that a loop of it
 /// becomes vector instructions; the library's exp is one call per number.
 #[inline(always)]
@@ -119,7 +119,7 @@ fn dot(a: &[f32], b: &[f32]) -> f32 {
     acc[0] + t
 }
 #[inline]
-fn layer_norm(x: &[f32], p: &(Vec<f32>, Vec<f32>), out: &mut [f32]) {
+pub(crate) fn layer_norm(x: &[f32], p: &(Vec<f32>, Vec<f32>), out: &mut [f32]) {
     #[cfg(target_arch = "x86_64")]
     if x.len() % 16 == 0 && fast::ok() { debug_assert!(p.0.len() == x.len() && p.1.len() == x.len() && out.len() == x.len()); unsafe { fast::layer_norm(x.as_ptr(), p.0.as_ptr(), p.1.as_ptr(), out.as_mut_ptr(), x.len()) } return; }
     let n = x.len() as f32;
@@ -164,12 +164,12 @@ fn attend(qkv: &[f32], mix: &mut [f32]) {
 
 /// The two inner loops the compiler does not turn into good vector code, written out for 16-lane registers.
 #[cfg(target_arch = "x86_64")]
-mod fast {
+pub(crate) mod fast {
     use super::{D, HEADS};
     use std::arch::x86_64::*;
     pub fn ok() -> bool { static OK: std::sync::OnceLock<bool> = std::sync::OnceLock::new(); *OK.get_or_init(|| D / HEADS == 16 && is_x86_feature_detected!("avx512f") && std::env::var("MG_PLAIN").is_err()) }
     #[target_feature(enable = "avx512f")]
-    unsafe fn exp(x: __m512) -> __m512 {
+    pub unsafe fn exp(x: __m512) -> __m512 {
         let k = _mm512_roundscale_ps::<0>(_mm512_mul_ps(x, _mm512_set1_ps(std::f32::consts::LOG2_E)));
         let r = _mm512_fnmadd_ps(k, _mm512_set1_ps(0.693_359_4), x);
         let r = _mm512_fmadd_ps(k, _mm512_set1_ps(2.121_944_4e-4), r);
@@ -220,6 +220,28 @@ mod fast {
     }
 }
 
+/// Every tensor of a network file: its shape and numbers.
+pub(crate) fn tensors(path: &str) -> Result<HashMap<String, (Vec<usize>, Vec<f32>)>, String> {
+    let mut raw = vec![];
+    std::fs::File::open(path).map_err(|e| format!("{path}: {e}"))?.read_to_end(&mut raw).map_err(|e| e.to_string())?;
+    if raw.len() < 8 || &raw[..4] != b"MGN1" { return Err(format!("{path}: not a Metagross network")); }
+    let mut at = 4;
+    fn u32_(raw: &[u8], at: &mut usize) -> usize { let v = u32::from_le_bytes(raw[*at..*at + 4].try_into().unwrap()) as usize; *at += 4; v }
+    let n = u32_(&raw, &mut at);
+    let mut t: HashMap<String, (Vec<usize>, Vec<f32>)> = HashMap::new();
+    for _ in 0..n {
+        let l = u32_(&raw, &mut at);
+        let name = String::from_utf8(raw[at..at + l].to_vec()).map_err(|e| e.to_string())?; at += l;
+        let nd = u32_(&raw, &mut at);
+        let dims: Vec<usize> = (0..nd).map(|_| u32_(&raw, &mut at)).collect();
+        let len: usize = dims.iter().product();
+        let data: Vec<f32> = raw[at..at + 4 * len].chunks_exact(4).map(|c| f32::from_le_bytes(c.try_into().unwrap())).collect();
+        at += 4 * len;
+        t.insert(name, (dims, data));
+    }
+    Ok(t)
+}
+
 /// The width a network file was trained at.
 pub fn width(path: &str) -> Option<usize> {
     let raw = std::fs::read(path).ok()?;
@@ -244,23 +266,7 @@ impl crate::judge::Eval for Net {
 
 impl Net {
     pub fn load(path: &str) -> Result<Net, String> {
-        let mut raw = vec![];
-        std::fs::File::open(path).map_err(|e| format!("{path}: {e}"))?.read_to_end(&mut raw).map_err(|e| e.to_string())?;
-        if raw.len() < 8 || &raw[..4] != b"MGN1" { return Err(format!("{path}: not a Metagross network")); }
-        let mut at = 4;
-        fn u32_(raw: &[u8], at: &mut usize) -> usize { let v = u32::from_le_bytes(raw[*at..*at + 4].try_into().unwrap()) as usize; *at += 4; v }
-        let n = u32_(&raw, &mut at);
-        let mut t: HashMap<String, (Vec<usize>, Vec<f32>)> = HashMap::new();
-        for _ in 0..n {
-            let l = u32_(&raw, &mut at);
-            let name = String::from_utf8(raw[at..at + l].to_vec()).map_err(|e| e.to_string())?; at += l;
-            let nd = u32_(&raw, &mut at);
-            let dims: Vec<usize> = (0..nd).map(|_| u32_(&raw, &mut at)).collect();
-            let len: usize = dims.iter().product();
-            let data: Vec<f32> = raw[at..at + 4 * len].chunks_exact(4).map(|c| f32::from_le_bytes(c.try_into().unwrap())).collect();
-            at += 4 * len;
-            t.insert(name, (dims, data));
-        }
+        let t = tensors(path)?;
         let get = |k: &str| -> Result<(Vec<usize>, Vec<f32>), String> { t.get(k).cloned().ok_or(format!("{path}: no tensor {k}")) };
         if get("pos")?.0[1] != D { return Err(format!("{path}: {} wide, not {D}", get("pos")?.0[1])); }
         // PyTorch keeps a linear layer as [out][in]; here it is [in][out]
@@ -329,8 +335,6 @@ impl Net {
             }
             lin(&f.g, &self.gin.0, &self.gin.1, &mut h[(p * T + 8) * D..(p * T + 9) * D]);
         }
-        let dh = D / HEADS;
-        let scale = 1.0 / (dh as f32).sqrt();
         let mut y = vec![0f32; pad * D];
         let mut qkv = vec![0f32; pad * 3 * D];
         let mut mix = vec![0f32; pad * D];
@@ -378,8 +382,6 @@ impl Net {
             for q in 0..D { h[t][q] += self.pos[t * D + q] }
         }
         lin(&f.g, &self.gin.0, &self.gin.1, &mut h[8]);
-        let dh = D / HEADS;
-        let scale = 1.0 / (dh as f32).sqrt();
         let mut y = [[0f32; D]; T];
         let mut qkv = [[0f32; 3 * D]; T];
         let mut mix = [[0f32; D]; T];

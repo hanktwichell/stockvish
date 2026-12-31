@@ -7,6 +7,8 @@ pub mod net;
 /// The same network at twice the width (see `net::D`).
 #[path = "net.rs"]
 pub mod wide;
+/// The network told what each Pokémon can do to each (`train/pairs.py`).
+pub mod pairs;
 pub mod rec;
 pub mod search;
 pub mod setmem;
