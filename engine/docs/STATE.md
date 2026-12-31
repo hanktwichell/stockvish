@@ -42,6 +42,10 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- 2026-12-31 21:16 UTC: **Versus, v1.16 with open sheets, final** (2,025 games each in sets of three, no faults): Tyranitar v1.14 1,102-923
+  (54.4 ±1.9%; v1.14.1 50.5%, so +3.9 ±2.9), Metagross v0.3 1,178-847 (58.2 ±2.6%; v1.14.1 56.0%, +2.1 ±3.3), Salamence v1.7
+  1,018-1,007 (50.3 ±2.1%; v1.14.1 49.7% against Salamence v1.6). In `versus/results/` tyranitar39, metagross21, salamence33.
+  v1.16 closed against Salamence v1.7 is still to come; v1.17's three closed matches are due about 04:00-05:00 UTC.
 - 2026-12-31 21:16 UTC: **the ladder machine changed at 19:56 UTC on 2026-12-31** (integrator): a 2.1 GHz Xeon with AMX, before a 2.8 GHz one
   without. Searches a preview went from 61 to about 125, a move's from 1,724 to about 3,170. v1.16's round with d-00 runs on the
   new machine from about game 32, while v1.14.1's and v1.15's rounds were all on the old one: a difference between
