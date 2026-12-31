@@ -15,3 +15,14 @@
 - **12:23 UTC. Dragonite v1.12 and Tyranitar v1.10 build and start here,** each gave a legal move for the one position in the test data of Dragonite's engine. No game. All files their match settings name are there. Not tried: their harnesses, which need Showdown. Showdown isn't on this machine; it comes from another repository, which this session may not read without leave, so that is a question for the port.
 - **Second step: the strangers first** (`STRANGERS.md`). `main.rs` can now play a player without a search and one who changes after N games. Trial for faults and speed, 25 games in each of 4 runs against each of the three at 600 steps, 0.6 to 0.8 s a game, no fault, no score read. (Seed 910950 was used for two of the three by a slip; trial only.)
 - **12:23 UTC.** Stage 1, the drawer, starts: program `eb5c24f882e1`, 400 steps, seed 910021.
+- **12:25 UTC. Stage 1 stopped after two minutes, by me, with no run finished and no score in existence.** The builder's and the manager's conditions (12:15 and 12:16) had been waiting unread when I started at 12:23. I should have looked for messages before starting. The page is out of force until it is written anew.
+- **12:35 UTC. The arithmetic: 20,000 games a side can't give ± 0.7 if the runs scatter as in the ceiling.** Gain of a run of 100 games there: scatter (sd) 9.9 points for learn; 6.9 if games were independent dice. The rest is that the gain differs from team pair to team pair. Against players beaten 80% of the time the dice alone give 5.7; what the teams add there is unknown.
+
+| Games a side, runs of 100 | sd 5.7 (dice alone) | sd 7.5 | sd 9.9 (as in the ceiling) |
+|---|---|---|---|
+| 20,000 | ± 0.79; 34% | ± 1.04; 10% | ± 1.38; **3%** |
+| 40,000 | ± 0.56; 83% | ± 0.74; 44% | ± 0.97; 14% |
+| 80,000 | ± 0.40; 100% | ± 0.52; 90% | ± 0.69; 54% |
+| 120,000 | ± 0.32; 100% | ± 0.43; 99% | ± 0.56; 82% |
+
+  The percentage: how often a reading that does exactly nothing holds the rule (lower end at least -1) against all three players. Speed here, four games at once, small trial against the drawer: 1.8 s a game at 1,800 steps, 0.8 s at 400 (seeds 910980 and 910981, no score read). So 80,000 a side are about 80 machine-hours a player at 1,800 steps, 36 at 400.

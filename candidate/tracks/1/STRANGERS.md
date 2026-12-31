@@ -1,5 +1,7 @@
 # Track 1, second step: the strangers (written before the first counted game of it)
 
+**NOT IN FORCE (Dec 31, 12:35 UTC).** Begun at 12:23 and stopped at 12:25, before one run was finished, because the manager's conditions had not reached me: no score exists. 20,000 games a side are too few (`LOG.md`, 12:35). A new page with new seeds takes this one's place before any counted game; seeds 910021 to 910023 aren't used again.
+
 The ceiling closed bar 1's part and let bar 3's go on (`LOG.md`, Dec 31, 12:12). This is the part of `PAGE.md`'s real test that is played in the simulator. It comes first: it is the likeliest end and needs no port.
 
 **The form, fixed now:** `learn`: `g3` with its own memory and its own preview, and the student's reading of replies in battle. **Filed by opponent and six**, like the memory `g3` has, since the reading that carries from six to six gained nothing. Nothing was changed in it since the ceiling. `full` is left: no gain of its own shown.
