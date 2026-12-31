@@ -111,3 +111,5 @@ With the scoring repaired, player A won 1,004 of 2,000 when v1.14.1 played itsel
 - 2026-12-31 03:31 UTC: **the next v1.16 candidate is v1.14.1 + Salamence's a8775b4bb as mover (r8 at 8 bits in battle, all repairs) + the preview time limit.** r8 passed the condition set for it (51.5 ±0.65% over 16,000 games). Bar, set beforehand: at least 600 of 1,200 against v1.14.1, 600 from each seat, no fault. The repairs stay in although their own match was 47.7 ±2.8%: they match Showdown, and Salamence tested r8 for a build that has them.
 
 - 2026-12-31 06:46 UTC: **v1.16 is frozen: v1.14.1 with Garchomp's r8 as the battle network** (8 bits), the position repairs and the preview time limit. 619 of 1,200 against v1.14.1 (bar 600), no faults. A small step: the evidence for a gain is r8's 16,000 games, not this match. Best of three keeps v1.14.1 until an open-sheet match.
+
+- 2026-12-31 07:23 UTC: the question to the owner whether v1.15 should stop early is withdrawn: the owner has already given its account to Garchomp's test build after v1.15's 250 games with d-00 (relayed by the integrator). v1.16 follows v1.14.1 on StockvishDragonite.

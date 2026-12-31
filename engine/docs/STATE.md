@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 06:47 UTC
+Updated: 2026-12-31 07:23 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -40,6 +40,7 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+- **v1.16 is on main (a515a3c09) and passed the integrator's checks** (2026-12-31 07:23 UTC): on the ladder machine 18 previews at 8 s with a median of 70 searches (v1.14.1: 55), slowest 8.16 s; moves median 1.98 s, about 1,900 steps (v1.14.1: about 1,600); 12-0 in practice without faults. It takes over StockvishDragonite when v1.14.1's 250 games with d-00 end: new Team S, d-00, x-garchompz-floette, x-team-a-fake-out, team-01, all cautious, shared memory read only. v1.15 stops after its 250 with d-00; Garchomp's test build then takes Stockvish Bot (the owner's decision, relayed by the integrator). The question to the owner about stopping v1.15 early is withdrawn.
 - **Running: v1.16 against v1.14.1 with open sheets** (since 2026-12-31 06:47 UTC; best-of-three settings, greedy, no memory, single games, seeds 6801-6806 and 6901-6906, 600 from each seat; `/home/user/cache/v14/o20.sh`, about 2.8 h, then `o20_done`; rerun to resume). **Rule set before any counted game:** at least 600 of 1,200 and no fault = proposed for best of three in v1.14.1's place after a fault check with memory; under 600 = v1.14.1 stays there. Integrator, Versus and Salamence have been told of v1.16.
 - **Dragonite v1.16 is frozen** (2026-12-31 06:46 UTC). Fault check at ladder settings with book and memory: 45-1 against the heuristic, 38-2 against itself without a mover and book; no fallbacks or mover failures, slowest answer 8.06 s (preview). Rust tests pass, client 83 pass, 0 fail, 3 skipped. Handed to the integrator for the normal ladder in place of the previous version (the owner's standing rule), after its checks there. Next: 1,000 games with open sheets against v1.14.1, for best of three.
 - **The v1.16 candidate passed its match: 619-581 against v1.14.1** (2026-12-31 06:26 UTC; 51.6 ±2.8%; 306 of 600 as A, 313 of 600 as B; bar 600; no fallbacks, errors or illegal answers on either side; a move takes the same time). The match alone doesn't show a gain; it agrees with r8's 51.5 ±0.65% over 16,000 simulated games. **Running:** the fault check with book and memory (`/home/user/cache/v14/v16f.sh`, 86 games, then `v16f_done`), then the Rust and client tests, then v1.16 is frozen and handed over. Recipe of its mover: Salamence's a8775b4bb + `patches/salamence_v16_preview_time.patch`, nothing else. Best of three stays with v1.14.1 until v1.16 has a match with open sheets.
