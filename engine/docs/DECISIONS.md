@@ -107,3 +107,5 @@ v1.14.1 against itself gave exactly 50 of 100 six times, because `battle.js` tol
 
 ## 2026-12-31 01:33 UTC: the match setup is fair; the repairs alone are not v1.16
 With the scoring repaired, player A won 1,004 of 2,000 when v1.14.1 played itself. The candidate's 572 of 1,200 is therefore its result: it missed its rule and shows no gain. Neither failed candidate gets another match. The repairs stay (they match Showdown) and go into the next candidate together with something that should add strength. A match is now also read against the known noise: 600 games give ±4 points, so a single 44% isn't proof of a harmful change.
+
+- 2026-12-31 03:31 UTC: **the next v1.16 candidate is v1.14.1 + Salamence's a8775b4bb as mover (r8 at 8 bits in battle, all repairs) + the preview time limit.** r8 passed the condition set for it (51.5 ±0.65% over 16,000 games). Bar, set beforehand: at least 600 of 1,200 against v1.14.1, 600 from each seat, no fault. The repairs stay in although their own match was 47.7 ±2.8%: they match Showdown, and Salamence tested r8 for a build that has them.

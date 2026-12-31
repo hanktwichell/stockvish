@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 01:33 UTC
+Updated: 2026-12-31 03:31 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -36,6 +36,7 @@ v1.15's (normal ladder, hidden sheets): v1.14.1's with `mo` where it has `mb`, a
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+- **`r8` passed Salamence's test, so the next v1.16 candidate plays** (2026-12-31 03:31 UTC). Over 16,000 simulated games at the ladder machine's steps: 51.5 ±0.65% against today's battle network. Candidate: v1.14.1's settings + `w8=battle` in `ms=`, HEAD's engine, mover = Salamence's a8775b4bb (it holds our look, the position repairs, the illegal-answer repair, r8 as `nets/v17-battle.bin`) + only `patches/salamence_v16_preview_time.patch`, merged by hand (local: `/home/user/cache/v14/sal20l`, folder `s20`, needs `s18/engine/data`). **Rule set before any counted game:** 1,200 games against v1.14.1 at ladder settings, 600 from each seat (seeds 6501-6506, 6601-6606), one look at the end; at least 600 wins and no fault = go on to the fault check with book and memory and become v1.16; under 600 = not v1.16. A pass alone is not proof of a gain (±2.8 points); the evidence for one is the 16,000 games. `/home/user/cache/v14/r20.sh`, about 2.8 h, then `r20_done`; rerun it to resume.
 - **The match setup is fair: A won 1,004 of 2,000** (2026-12-31 01:33 UTC; v1.14.1 against itself, 200 ms a move; first seat 984). The low A totals were chance. So the candidate's result is 572 of 1,200 (47.7 ±2.8%): level or slightly weaker, not v1.16. The repairs stay in the code: they match Showdown.
 - **d-00 side by side, a look before the end** (2026-12-31 01:33 UTC): v1.14.1 132-50, v1.15 57-53. `ladder_fit`: v1.14.1 +191 ±89. The full comparison is still at 250 each. The owner is asked whether v1.15 stops now; until a yes both play on.
 - **Next for v1.16:** the repairs + Salamence's `open_moves.patch` (222b3263c, two rare illegal answers) + a stronger battle network. The first one is Garchomp's `r8` (sha256 dcc70495): against its own parent only 49.5 ±1.7%; Salamence tests it against today's network over 16,000 games, due about 03:30-06:00 UTC Dec 31. Lower end above 50%: it goes into the next candidate here, with a rule set before its match. If not, no candidate from it. The preview network is tested and retrained once 6,000 new ladder games exist (4,671 now).
