@@ -1,13 +1,12 @@
 # Salamence: state
 
-Updated: 2026-12-31 13:28 UTC
+Updated: 2026-12-31 15:13 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
-A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. **v1.6 (`8b0896f8a`, for machines without AMX only, `pvgrid=1`) is on the ladder since 07:07 Dec 29** in v1.4's place; v1.5 is too slow at preview there.
-**v1.6 also plays best of three, since 07:46 Dec 29,** in v1.2's place (it passed its second match against v1.2).
-**v1.7 is `a8775b4bb`, numbered Dec 31:** its Showdown match was level with v1.6 (passed by its rule, not shown stronger). The integrator has been asked to put it on the normal ladder in v1.6's place when the side-by-side test ends. Best of three stays with v1.6 until v1.7 passes its own test, running here.
-**A side-by-side ladder test of v1.4 and v1.6 has been running since 01:34 Dec 30** (owner). The owner is being asked whether to end it early (no answer). The owner, about 03:26 Dec 31: "keep going until v1.7 is on the ladder".
+A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. **v1.7 (`a8775b4bb`, for machines without AMX, `pvgrid=1`) is on the normal ladder since 15:11 Dec 31** in v1.6's place; v1.5 is too slow at preview there.
+**Best of three still has v1.6** (since 07:46 Dec 29) until v1.7 passes its own test, running here.
+v1.7's Showdown match was level with v1.6 (passed by its rule, not shown stronger). The side-by-side ladder test found v1.4 and v1.6 level. The owner, about 03:26 Dec 31: "keep going until v1.7 is on the ladder" (it is).
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
 same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+ paired games each on teams never trained or tuned on. **No version has met it.**
@@ -26,8 +25,8 @@ stays if they fail. One that is only better with AMX isn't a new version for the
 ## Versions
 | Version | State | Build from | Settings, network files (sha256 start) | Evidence |
 |---|---|---|---|---|
-| v1.7 | final, numbered; **not on the ladder yet**; best-of-three test running | `a8775b4bb` | v1.6's + `:w8=battle`; battle network `nets/v17-battle.bin` (dcc70495, Garchomp's `r8`); [HANDOFF.md](HANDOFF.md) | simulator 51.5% ± 0.65 v v1.6's battle network; Showdown 1,345 v 1,339 of 2,400, +0.25 [-2.4, +2.9] (level) |
-| v1.6 | final, numbered; **on the ladder** since 07:07 Dec 29; plays best of three too since 07:46 | `8b0896f8a` | `SAL_SET` below `+pvnet=own:pvgrid=1`; `$SAL_NET` not set; `v15-battle.bin`, `v15-preview.bin` | without AMX, v v1.4: 52.9% ± 1.5 and 55.5% ± 1.4 (simulator); Showdown 698 v 679 of 1,200, +1.6 ± 3.7 (not shown stronger) |
+| v1.7 | final, numbered; **on the normal ladder** since 15:11 Dec 31; best-of-three test running | `a8775b4bb` | v1.6's + `:w8=battle`; battle network `nets/v17-battle.bin` (dcc70495, Garchomp's `r8`); [HANDOFF.md](HANDOFF.md) | simulator 51.5% ± 0.65 v v1.6's battle network; Showdown 1,345 v 1,339 of 2,400, +0.25 [-2.4, +2.9] (level) |
+| v1.6 | final, numbered; off the normal ladder since 15:11 Dec 31 (v1.7); **plays best of three** since 07:46 Dec 29 | `8b0896f8a` | `SAL_SET` below `+pvnet=own:pvgrid=1`; `$SAL_NET` not set; `v15-battle.bin`, `v15-preview.bin` | without AMX, v v1.4: 52.9% ± 1.5 and 55.5% ± 1.4 (simulator); Showdown 698 v 679 of 1,200, +1.6 ± 3.7 (not shown stronger) |
 | v1.5 | not on the ladder: too slow at preview there | `79534031b` | v1.4's + `pvnet=own`; `nets/v15-battle.bin` 46a47ab6, `nets/v15-preview.bin` aff47bdc | 53.4% ± 1.5 v v1.4 (simulator, with AMX); 733 of 1,200; one illegal answer. Without `pvnet=own`: 51.1% ± 1.5, failed |
 | v1.4 | off the ladder since 07:07 Dec 29 (v1.6) | `a2f16218e` | `SAL_SET` below without `pvnet`; `salamence.bin` 718ef566, `ladder.bin` 85158684, `habit.json` 71f3b2e9 | level with v1.3 against engines |
 | v1.3, v1.2 | v1.3 on the ladder (mixed); v1.2 off since 07:46 Dec 29 | `c281c1019`, `975289046` | [HANDOFF.md](HANDOFF.md) | [LOG.md](LOG.md) |
@@ -44,13 +43,8 @@ Player spec, release notes and what to check on the ladder machine (preview info
 v1.7 (`a8775b4bb`) and v1.6 (`8b0896f8a`), each with its ladder settings and its own harness, real Showdown, open sheets, first to two, memory within a set only, both `mw=0.9/4/0.35:own:op`, no tiles, 1 s a move,
 2.5 s previews, the last match's book, `teams/final4.txt`, seed `bo3c`, 2,000 sets in 1,000 pairs with teams swapped. A smoke test on development teams comes first.
 - Results `S/w/bo3/v17/`; rerun the same command to carry on. Faults without scores: `S/bo3c.fault.py`. Final score: `python3 -I S/bo3c.score.py S/w/bo3/v17`. Scripts and `bo3c.js` are only here.
+- 870 of 2,000 sets at 15:12, no faults; end about 17:30. If it passes, the integrator is asked to put v1.7 on best of three (standing instruction).
 - **Rule, set before any game:** at least half of the sets and no fault of its own; one look at the end; report the share with its interval (half alone doesn't show it is stronger). Then v1.7 takes best of three over.
-
-### On the ladder machine: v1.4 and v1.6 side by side, since 01:34 Dec 30, expected end 01:30-06:30 Jan 1 (owner: "yes, run v1.4 and v1.6 side by side")
-Normal ladder, Team S Snow, 250 new games each, one account, a shuffled deck with one game of each per round, up to 5 at once, one shared memory file learning every half hour from all our bots' closed-sheet games, arm `side`.
-Practice first: 10 games, no faults. A time-limited exception to always replacing the old version; v1.6's Fake Out round waits; best of three stays with v1.6. v1.7 goes on the normal ladder when this ends, not before (unless the owner ends it early).
-- **Read once, at 250 each: `S/side.read.sh`** (prints only counts before that). It renames arm `side`'s versions to `salamence-1.4-side` and `-1.6-side` before `ladder_fit.py --cmp`, or earlier rounds would be added. Not pushed.
-- **Rule, set before any game:** no early stop on the score. v1.6 below v1.4 with the whole 95% interval under 0: tell the owner and recommend v1.4 back; otherwise v1.6 stays. With 250 each only a fairly large difference can show.
 
 ### Finished (LOG.md has each)
 - **v1.7's match: passed, level with v1.6** (13:25 Dec 31, all 4,800 games read once): 1,345 v 1,339 of 2,400, +0.25 [-2.4, +2.9] points; v Dragonite v1.15 58.6% (v1.6 59.4%), v Tyranitar v1.13 53.5% (52.2%). No refused answer, crash or time-out;
@@ -67,6 +61,11 @@ Practice first: 10 games, no faults. A time-limited exception to always replacin
   rule 3's Showdown match 698 v 679 of 1,200 (`match/results/v1.6/`). v1.5's final match: `match/results/v1.5/`.
 
 ### Ladder (other machine, run by the integrator)
+- **v1.7 on the normal ladder since 15:11 Dec 31,** Team S Snow, 250 games first (compare v1.6's 170-80 and v1.4's 158-92 there, and the side-by-side figures). The integrator watches its first games for time-outs.
+  Before that: one 7 s time-out in a low-priority practice beside the live bots (starvation likely, not proven); a normal-priority run was clean, 16-0, no time-outs.
+- **Side by side, finished** (01:34 Dec 30 to 15:08 Dec 31, Team S Snow, 250 each, read once): v1.6 175-75 (mean opponent 2044, performance 2208 ± 49), v1.4 168-82 (2039, 2178 ± 48); v1.6 minus v1.4 **+23 ± 66, level**.
+  By the rule v1.6 stood. The question of stopping it early lapsed. v1.6's Team A Fake Out round was cut short at 22-16.
+- Read `ladder/games.json` from main with `gh api` (raw), not `git fetch`, which pulls the whole history (`S/side.read.sh` still does it the old way and isn't needed).
 - **v1.6's first round is over** (23:01 Dec 29): 170-80 (68.0%) with Team S Snow, mean opponent 1877; **no gain over v1.4 shown** (v1.4 158-92 at 2020, v1.3 155-96 at 2037, same team). `ladder_fit.py`: v1.6 against v1.4 -173 ± 106 (those intervals too narrow: few opponents, different days); within equal bands of opponents' ratings level, -0.0 ± 10.1 points of winning chance. **Neither weaker nor as strong is shown.** 2,827 decisions, no faults; previews 243 "judge both", 2 "judge battle", median 49 searches, lowest 20. It goes on with Team A Fake Out (v1.4 had 145-105).
 - v1.6 went on at 07:07 Dec 29 (owner's yes 00:03) after the integrator's checks on the ladder machine. Best of three at 13:39: 52-28 matches, not adjusted for opponents.
 - v1.4, off the ladder: Team S Snow 158 of 250 (63.2%); Team A Fake Out 145 of 250 (58.0%); Mega Raichu-Y and Mega Staraptor Tailwind team 170-80 (68.0%), mean opponent 1863, peak 2115, 17 distinct opponents. That third round
@@ -86,11 +85,11 @@ Practice first: 10 games, no faults. A time-limited exception to always replacin
   Salamence only after their strength test, by January 7 at the latest, so that they don't measure against themselves. If their test in eight parts fails, they tell us.
 
 ## Next steps
-1. Read the side-by-side test by its rule when both have 250; then the integrator puts v1.7 on the normal ladder in v1.6's place (asked). Report ladder results to the owner.
+1. Watch v1.7's ladder results and report them to the owner.
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
-4. **v1.7:** read the best-of-three test by its rule; follow the ladder switch until it is done (owner's request).
-5. **Lead for v1.8** (Dragonite's numbers, not checked here): the searched preview's correlation with wins fell from 0.144 to 0.034 on new ladder games; two explanations ruled out (LOG.md, Dec 31 10:28). Don't build on the "look" before Dragonite's `lshare=0.6` result.
+4. **v1.7:** read the best-of-three test by its rule; if it passes, ask the integrator to put it there.
+5. **v1.8:** no lead. The preview's "drop" on new ladder games wasn't real (Dragonite's tool had a bug; withdrawn). The look adds next to nothing: not to be built as a version by itself.
 
 ## Open questions and known faults
 - **v1.6 faults, repaired in v1.7** (not in v1.6, which stays frozen; Garchomp's `cec37ffbb` patch is already covered by it): opponents' HP about 1 too low in nearly every turn; Leech Seed, Glaive Rush, Destiny Bond, binding moves, Ghost Curse,

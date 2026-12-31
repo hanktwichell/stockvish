@@ -368,3 +368,11 @@ entry that overturns one names it.
 - What: 2,000 sets against v1.6, seed `bo3c`. At least half of the sets and no fault of its own, one look at the end: v1.7 takes best of three over.
 - Why: v1.7 has not been tried with open sheets in sets; the same rule as for the normal ladder.
 - Decided: session.
+
+## D79. The side-by-side test is read: v1.6 stood; v1.7 is on the normal ladder (Dec 31, 15:08 and 15:11). Settles D66; completes D77
+- What: v1.6 175-75, v1.4 168-82, difference +23 ± 66 points of rating: level. By D66's rule v1.6 stood. The test ran to its end, so D77's question of ending it early lapsed. v1.7 plays the normal ladder since 15:11 in v1.6's place, first with Team S Snow, 250 games; v1.6's Fake Out round was cut short at 22-16.
+- Decided: by the rule; the switch under D58 and D77.
+
+## D80. The preview lead for v1.8 is withdrawn (Dec 31, 13:56)
+- What: the drop reported at 10:28 wasn't real (Dragonite's tool left out part of the opponent's plans). Mixing the look into our preview adds next to nothing and isn't built as a version by itself.
+- Decided: session, on Dragonite's session's correction.
