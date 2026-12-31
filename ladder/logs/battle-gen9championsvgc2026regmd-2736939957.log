@@ -1,0 +1,166 @@
+|t:|1798720320
+|gametype|doubles
+|player|p1|Opponent|101|1999
+|player|p2|StockvishTyranitar|265|2276
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798720328
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|178/178
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798720331
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|move|p1a: Sneasler|Fake Out|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|move|p2a: Ninetales|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Sneasler|45/100
+|-damage|p1b: Golisopod|77/100
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798720334
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1b: Golisopod|Aqua Jet|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|26/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|71/182|[from] item: Sitrus Berry
+|move|p2a: Ninetales|Blizzard|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Farigiraf|63/100
+|-damage|p1b: Golisopod|56/100
+|move|p2b: Ceruledge|Bitter Blade|p1b: Golisopod
+|-damage|p1b: Golisopod|16/100
+|-heal|p2b: Ceruledge|107/182|[from] drain|[of] p1b: Golisopod
+|-activate|p1b: Golisopod|ability: Emergency Exit
+|
+|t:|1798720335
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798720338
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|39/100
+|move|p1b: Primarina|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Ninetales|108/178
+|-damage|p2b: Kingambit|135/207
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|44/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798720341
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2a: Ninetales|Blizzard|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798720341
+|switch|p1b: Golisopod|Golisopod, L50, M|16/100
+|turn|5
+|
+|t:|1798720343
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Leech Life|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|55/178
+|-heal|p1b: Golisopod|31/100|[from] drain|[of] p2a: Ninetales
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p2a: Ninetales|Blizzard|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|6/100
+|
+|-weather|none
+|upkeep
+|
+|t:|1798720344
+|switch|p1a: Sneasler|Sneasler, L50, M|45/100
+|turn|6
+|
+|t:|1798720346
+|move|p1a: Sneasler|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|124/207
+|cant|p2b: Kingambit|flinch
+|move|p1b: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|22/207
+|-heal|p1b: Golisopod|34/100|[from] drain|[of] p2b: Kingambit
+|move|p2a: Ninetales|Blizzard|p1b: Golisopod|[spread] p1b
+|-miss|p2a: Ninetales|p1a: Sneasler
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|17/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798720348
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|move|p2b: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Ninetales|Blizzard|p1b: Golisopod|[miss]
+|-miss|p2a: Ninetales|p1b: Golisopod
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|8
+|
+|t:|1798720350
+|move|p2a: Ninetales|Blizzard|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|win|StockvishTyranitar
