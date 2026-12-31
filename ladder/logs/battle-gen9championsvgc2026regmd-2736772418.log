@@ -1,0 +1,102 @@
+|t:|1798683202
+|gametype|doubles
+|player|p1|Opponent|101|1898
+|player|p2|Stockvishy|101|2059
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798683211
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798683214
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|157/172
+|cant|p2b: Salamence|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798683217
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|129/207
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798683218
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|3
+|
+|t:|1798683220
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2a: Incineroar|Fake Out||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Fake Out|[of] p2a: Incineroar
+|move|p1b: Regidrago|Dragon Energy|p2b: Salamence|[spread] p2a,p2b
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Incineroar|96/202
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|upkeep
+|
+|t:|1798683220
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798683223
+|move|p1b: Regidrago|Dragon Energy|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Incineroar|0 fnt
+|-damage|p2b: Basculegion|32/195
+|faint|p2a: Incineroar
+|move|p2b: Basculegion|Last Respects|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Farigiraf|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent
