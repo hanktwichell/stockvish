@@ -3518,3 +3518,10 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - **What it would change in the final test** at this spread: a pass at about 51 or less instead of 47, a fail at about 59 or more instead of 63. So it makes both easier, not only the one we want.
 - **Nothing is changed.** The verdict stays with the 30 runs until the owner decides, before any game of the final test. The reader now prints the other interval beside it, marked "NOT THE VERDICT".
 - The copy's interval isn't touched: its unit is already the pair of games with the same teams swapped.
+
+### The program that counts our first guesses on the ladder (04:31 UTC)
+
+- `candidate/ladder/`: `engine.sh` starts the unchanged `g3` and keeps a copy of what it is told; `reads.sh` asks a second program, which only also prints its guesses, the same questions; `reads.py` counts, with intervals over opponents.
+- **Tried** on 101 recorded games of our own (against our engine with Salamence's network: 36.3% [32.2, 40.3] of the shown moves, 28.7% of the leads, 17.0% of leads and back two) and on 4 games through `engine.sh` itself. Not on older ladder games, as I had promised: what the engine was told wasn't recorded in them.
+- **The page was wrong on one point, mended before any ladder game:** the simulator's 12% and 34% count a guess as right only with its target and Mega Evolution. The harness reports neither, so the ladder's counts will look better than those for that reason alone. `compare.sh` gives the numbers to hold against: 200 games of the ladder's program against our human-like player, counted in the same way. No strength is read from them.
+- A Pokémon we knock out before it moves shows nothing, so turns that went well for us are missing more often. The page says so.

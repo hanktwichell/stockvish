@@ -28,25 +28,24 @@ Salamence v1.6 (`8b0896f8a`) with our patch and our battle network `r8`. On clou
 
 ## Settings
 
-`engine.sh`:
+`path=` is [`candidate/ladder/engine.sh`](../ladder/engine.sh), with three variables set before your client starts:
 
 ```bash
-#!/bin/bash
-export SAL_NOTILES=1 SAL_NET=/path/to/r8.bin
-export SAL_SET=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own:w8=1
-exec DIR/salamence/target/release/salamence-engine "$@"
+export ENGINE=DIR/salamence/target/release/salamence-engine R8=/path/to/r8.bin REC=/path/to/recordings
 ```
+
+It sets `SAL_NOTILES=1`, the network and the settings of the clean games, and starts the unchanged program. **`REC` is an empty folder outside the repository.** Everything the harness tells the program is copied there, one file for each start: that is what the counts below are made from. If the copy can't be written, the program plays on. Expect about 0.1 MB a game. The files name rooms and sets, no players, and stay on your machine.
 
 Closed sheets, the normal ladder:
 
 ```
-eng:2000:cts:pv=6800:ad:mem=MEMORY:mw=0.9/8@0.8:own:op:bk:tp=DIR/engine/data/teams_md.json:again=700:path=engine.sh
+eng:2000:cts:pv=6800:ad:mem=MEMORY:mw=0.9/8@0.8:own:op:bk:tp=DIR/engine/data/teams_md.json:again=700:path=candidate/ladder/engine.sh
 ```
 
 Open sheets, for completeness; not part of this test:
 
 ```
-eng:2000:ots:pv=6800:ad:mem=MEMORY:mw=0.9/8/0.35@0.8:own:op:again=700:path=engine.sh
+eng:2000:ots:pv=6800:ad:mem=MEMORY:mw=0.9/8/0.35@0.8:own:op:again=700:path=candidate/ladder/engine.sh
 ```
 
 - 2 s a move, 6.8 s a preview. `SAL_NOTILES=1` stays set, so that it plays as tested on any processor.
@@ -63,7 +62,7 @@ eng:2000:ots:pv=6800:ad:mem=MEMORY:mw=0.9/8/0.35@0.8:own:op:again=700:path=engin
 Your client starts a new program for each game when it plays from a list of teams (`client-v1.7.js`, `playerFactory`), so each game's preview includes the start. On cloud machines, 164 previews of a freshly started program took 6.84 s in the middle and 7.02 s at most. The first start after a restart also reads the files from disk, so do this once before the first search:
 
 ```bash
-printf 'isready\nquit\n' | ./engine.sh
+printf 'isready\nquit\n' | REC= candidate/ladder/engine.sh
 ```
 
 ## Memory use
@@ -88,9 +87,21 @@ To come with the clean games (the runner writes down the most memory each progra
    - their two leads;
    - their leads and back two together, only in games where all four were seen.
 3. **Three groups apart:** accounts with Showdown's bot rank; accounts without it; not known. "Without the rank" isn't proof of a person, and the report says so. First meetings and later ones apart, too.
-4. **To compare with:** in the simulator the first guess at a move is right 12% of the time against the model of ladder players and 34% against Salamence v1.1. Leads and four together: about 5% against strangers, 22 to 30% against regulars.
+4. **To compare with:** the same program, recorded and counted in the same way, against our human-like player in real Showdown (`candidate/ladder/compare.sh`, about 200 games). Its numbers come here before the round is read. The simulator's older ones (12% against the model of ladder players, 34% against Salamence v1.1) **can't be compared**: there the target and the Mega Evolution had to be right too. Here they don't count, because the harness reports only the move or the switch.
+5. **What the move count can't see:** only turns where both of their Pokémon showed what they chose. One that we knock out before it moves shows nothing, so turns that went well for us are missing more often.
 
 - **No claim about strength.** With 250 games a side only a difference above about 9 points means anything. The score is written down and decides nothing.
 - **Nothing is tuned on the score.**
-- The program that counts the guesses isn't written yet. I write it and try it on older ladder games before anybody reads this round. It runs where the raw games are; only totals leave that machine.
+- **The counting**, on your machine after the last game, never beside a live game:
+
+```bash
+R8=/path/to/r8.bin bash candidate/ladder/reads.sh DIR REC OUT
+```
+
+```bash
+python3 candidate/ladder/reads.py --who WHO.tsv OUT/*.jsonl
+```
+
+  `reads.sh` asks a second program (`g3` with a patch that only prints) the same questions, with the same time. Its dice are new, so a close first guess may differ from the one of the game. `WHO.tsv` has one line a game in the order played: room, a code for the opponent, and `bot`, `none` or `unknown`. Only the printed totals leave the machine.
+- The counting was tried on 101 recorded games of our own and on 4 through this very `engine.sh`, **not on older ladder games**: nobody recorded what the engine was told in those.
 - No names, chat or raw replays in the repository.

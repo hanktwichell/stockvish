@@ -1,0 +1,140 @@
+--- a/salamence/src/main.rs
++++ b/salamence/src/main.rs
+@@ -19,7 +19,7 @@ use vgc::state::*;
+ struct Game { belief: Belief, last: Option<(usize, Vec<(f32, Battle)>, Vec<Vec<(Choice, [f32; 4])>>)>, leads: Option<Vec<usize>> }
+ /// A preview kept until its battle: their six, and how likely each (leads, back) is.
+ struct Theirs { six: Vec<String>, guess: Vec<([u8; 4], f32)> }
+-struct Table { s: Sal, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, past: bool, mend: bool, games: HashMap<String, Game>, theirs: Vec<Theirs> }
++struct Table { s: Sal, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, past: bool, mend: bool, games: HashMap<String, Game>, theirs: Vec<Theirs>, reads: HashMap<String, (usize, Vec<(f32, Battle)>, Vec<Vec<(Choice, [f32; 4])>>, [f32; 4], i64)> }
+ fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
+ 
+ fn list(v: &Value, side: usize) -> &[Value] { v["sides"][side]["pokemon"].as_array().map_or(&[], |x| x) }
+@@ -53,6 +53,42 @@ impl Table {
+         }
+         if !w.is_empty() { self.state["sides"][foe]["backs"] = Value::Array(w.into_iter().map(|(b, p)| serde_json::json!([b, p])).collect()) }
+     }
++    /// READS: our first guess at their last move, beside what they showed. The search and the belief don't see any of this.
++    fn read_move(&mut self, game: &str, did: &[&str]) {
++        let Some((foe, w, m, odds, turn)) = self.reads.remove(game) else { println!("{}", serde_json::json!({"read": "none", "game": game, "did": did})); return };
++        if m.len() != w.len() { println!("{}", serde_json::json!({"read": "none", "game": game, "did": did, "turn": turn})); return }
++        let all: f32 = w.iter().map(|x| x.0).sum();
++        let mut l: Vec<([Option<String>; 2], f32)> = vec![];
++        for ((x, b), c) in w.iter().zip(&m) { for (c, p) in c {
++            let k = slot_keys(b, foe, c); let q = x / all * (0..4).map(|i| odds[i] * p[i]).sum::<f32>();
++            match l.iter_mut().find(|y| y.0 == k) { Some(y) => y.1 += q, None => l.push((k, q)) }
++        } }
++        l.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
++        let acts: Vec<bool> = (0..2).map(|s| l.iter().any(|x| x.0[s].is_some())).collect();
++        let shown = (0..2).all(|s| !acts[s] || did.get(s).map_or(false, |x| *x != "-"));
++        let is = |k: &[Option<String>; 2]| (0..2).all(|s| !acts[s] || k[s].as_deref() == did.get(s).copied());
++        let at = l.iter().position(|x| is(&x.0));
++        println!("{}", serde_json::json!({"read": "move", "game": game, "turn": turn, "acts": acts, "ways": l.len(), "shown": shown, "right": at == Some(0), "place": at, "p": l[0].1, "given": at.map_or(0.0, |i| l[i].1)}));
++    }
++    fn read_preview(&self) {
++        let Some(t) = self.theirs.last() else { return };
++        let mut lead: Vec<([u8; 2], f32)> = vec![]; let mut four: Vec<([u8; 4], f32)> = vec![];
++        for (c, p) in &t.guess {
++            let mut a = [c[0], c[1]]; a.sort(); let mut b = [c[2], c[3]]; b.sort();
++            match lead.iter_mut().find(|x| x.0 == a) { Some(x) => x.1 += p, None => lead.push((a, *p)) }
++            let k = [a[0], a[1], b[0], b[1]];
++            match four.iter_mut().find(|x| x.0 == k) { Some(x) => x.1 += p, None => four.push((k, *p)) }
++        }
++        lead.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0))); four.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
++        if lead.is_empty() { println!("{}", serde_json::json!({"read": "preview", "six": t.six})); return }
++        let n = |i: &[u8]| i.iter().map(|&i| t.six[i as usize].clone()).collect::<Vec<_>>();
++        println!("{}", serde_json::json!({"read": "preview", "six": t.six, "lead": n(&lead[0].0), "p": lead[0].1, "four": n(&four[0].0), "q": four[0].1, "met": self.state["oppPreview"]["n"]}));
++    }
++    fn read_state(&self, game: &str) {
++        let foe = 1 - self.state["side"].as_i64().unwrap_or(0).clamp(0, 1) as usize; let l = list(&self.state, foe);
++        let on: Vec<String> = l.iter().filter(|p| !p["active"].is_null()).map(name).collect(); let seen: Vec<String> = l.iter().filter(|p| shown(p)).map(name).collect();
++        println!("{}", serde_json::json!({"read": "state", "game": game, "turn": self.state["turn"], "request": self.state["request"], "on": on, "seen": seen, "six": l.iter().map(name).collect::<Vec<_>>()}));
++    }
+     fn fresh(&self) -> Game { Game { belief: self.s.belief.clone(), last: None, leads: None } }
+     /// What they did last turn (`move:id`, `switch:species` or `-` a slot): moves the belief about what they play like.
+     fn saw(&mut self, game: &str, did: &[&str]) -> f32 {
+@@ -155,6 +191,7 @@ impl Table {
+         if let Some((n, st)) = self.s.people.as_mut() { z.people = Some((*n, st)) }
+         let past = self.state.get("oppOpenings").filter(|_| self.past).map(Openings::from_json); z.past = past.as_ref();
+         let f = z.run(&w, me, Some(&ok));
++        if b.request == RequestKind::Move && !f.types.is_empty() { let o = g.belief.odds; self.reads.insert(game.into(), (1 - me, w.clone(), f.types.clone(), o, self.state["turn"].as_i64().unwrap_or(-1))); }
+         // only a turn's own choice is reported back
+         g.last = if b.request == RequestKind::Move && !f.types.is_empty() { Some((1 - me, w.clone(), f.types.clone())) } else { None };
+         let c = take(&f.mix, self.s.floor, &mut self.r);
+@@ -204,7 +241,7 @@ fn main() {
+     let num = |k: &str, d: usize| set.split(':').find_map(|x| x.strip_prefix(k)).map_or(d, |x| x.parse().unwrap());
+     let (worlds, pworlds) = (num("worlds=", 6), num("pworlds=", 4));
+     let rest: String = set.split(':').filter(|x| !x.is_empty() && !["worlds=", "pworlds=", "past=", "mend="].iter().any(|k| x.starts_with(k))).map(|x| format!(":{x}")).collect();
+-    let mut t = Table { s: Sal::new(&format!("sal:{path}{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, past: num("past=", 1) > 0, mend: num("mend=", 1) > 0, games: HashMap::new(), theirs: vec![] };
++    let mut t = Table { s: Sal::new(&format!("sal:{path}{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, past: num("past=", 1) > 0, mend: num("mend=", 1) > 0, games: HashMap::new(), theirs: vec![], reads: HashMap::new() };
+     let mut out = std::io::stdout();
+     for line in std::io::stdin().lock().lines() {
+         let Ok(line) = line else { break };
+@@ -213,11 +250,11 @@ fn main() {
+         let say = match cmd {
+             "vgc" => "id name Stockvish Salamence\nvgcok".to_string(), "isready" => "readyok".into(), "quit" => break, "" => continue,
+             "position" | "teampreview" => match serde_json::from_str::<Value>(&rest[..rest.rfind('}').map_or(rest.len(), |i| i + 1)]) {
+-                Ok(v) => { t.state = v; if cmd == "position" { continue; } t.preview(arg(&words, "movetime", 3000)).unwrap_or_else(|e| format!("info error {e}\nbestmove default")) }
++                Ok(v) => { t.state = v; if cmd == "position" { continue; } { let k = t.theirs.len(); let x = t.preview(arg(&words, "movetime", 3000)).unwrap_or_else(|e| format!("info error {e}\nbestmove default")); if t.theirs.len() != k || k > 40 { t.read_preview() } x } }
+                 Err(e) => { t.state = Value::Null; format!("info error {e}") }
+             },
+-            "go" => t.go(arg(&words, "movetime", 1000), arg::<String>(&words, "game", "-".into()).as_str()).unwrap_or_else(|e| format!("info error {e}\nbestmove default")),
+-            "oppdid" => { let w: Vec<&str> = rest.split_whitespace().collect(); let (g, d) = if w.first() == Some(&"game") && w.len() > 1 { (w[1], &w[2..]) } else { ("-", &w[..]) }; format!("info belief {:.3}", t.saw(g, d)) }
++            "go" => { t.read_state(arg::<String>(&words, "game", "-".into()).as_str()); t.go(arg(&words, "movetime", 1000), arg::<String>(&words, "game", "-".into()).as_str()).unwrap_or_else(|e| format!("info error {e}\nbestmove default")) }
++            "oppdid" => { let w: Vec<&str> = rest.split_whitespace().collect(); let (g, d) = if w.first() == Some(&"game") && w.len() > 1 { (w[1], &w[2..]) } else { ("-", &w[..]) }; t.read_move(g, d); format!("info belief {:.3}", t.saw(g, d)) }
+             "endgame" | "newgame" => { let w = rest.split_whitespace().last().unwrap_or("-"); t.games.remove(w); continue; }
+             _ => format!("info error unknown command {cmd}"),
+         };
+@@ -232,7 +269,7 @@ mod tests {
+     /// The worlds' share with one turn of sleep less is a third, whether or not `vgc::position` draws the length too.
+     #[test]
+     fn a_third_of_the_worlds_wake_a_turn_early() {
+-        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 6, pworlds: 4, past: true, mend: true, games: HashMap::new(), theirs: vec![] };
++        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 6, pworlds: 4, past: true, mend: true, games: HashMap::new(), theirs: vec![], reads: HashMap::new() };
+         for (slept, moves, left, share) in [(0, ["Protect", "Fake Out"], 3, 1.0 / 3.0), (1, ["Protect", "Fake Out"], 2, 1.0 / 3.0), (2, ["Protect", "Fake Out"], 1, 0.0), (1, ["Rest", "Fake Out"], 2, 0.0)] {
+             let mon = |sp: &str, st: &str| serde_json::json!({"species": sp, "active": true, "hpPercent": 100, "status": st, "statusTurns": slept, "moves": moves});
+             t.state = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
+@@ -248,7 +285,7 @@ mod tests {
+     /// Moves we think sealed by Imprison but which the request leaves open are played, not Struggle.
+     #[test]
+     fn the_request_overrules_a_seal() {
+-        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
++        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![], reads: HashMap::new() };
+         for (theirs, pp, right) in [(["Psychic", "Protect", "Trick Room", "Imprison"], [5, 5, 5, 0], vec!["move 1", "move 2", "move 3"]), (["Expanding Force", "Protect", "Trick Room", "Imprison"], [0, 5, 5, 0], vec!["move 2", "move 3"])] {
+             let right: Vec<&str> = right.into_iter().map(|x| if x == "move 1" { "move 1 1" } else { x }).collect();
+             t.state = serde_json::json!({"side": 0, "request": "move", "turn": 26, "options": [right, ["pass"]], "sides": [
+@@ -261,7 +298,7 @@ mod tests {
+     /// The same with an ally beside: the sealed slot has one move left, which our guess at theirs seals too, and the ally's choice must be allowed as well.
+     #[test]
+     fn the_request_overrules_a_seal_beside_an_ally() {
+-        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
++        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![], reads: HashMap::new() };
+         let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 70, "status": "", "item": item, "moves": moves, "volatiles": vol});
+         let options = [vec!["move 4 -2"], vec!["move 1", "move 2"]];
+         t.state = serde_json::json!({"side": 0, "request": "move", "turn": 7, "options": options, "sides": [
+@@ -275,7 +312,7 @@ mod tests {
+     /// A lock remembered wrongly must not lead to a choice Showdown refuses: its request decides.
+     #[test]
+     fn the_request_overrules_a_wrong_lock() {
+-        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
++        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![], reads: HashMap::new() };
+         let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 100, "status": "", "item": item, "moves": moves, "volatiles": vol});
+         for (vol, right, want) in [("encore:2:protect", vec!["move 1 1", "move 1 2"], "move 1 "), ("encore:2:protect", vec!["move 1 1", "move 1 2", "move 3 1", "move 3 2"], "move "), ("encore:2:dragonclaw", vec!["move 1 1", "move 1 2"], "move 1 ")] {
+             t.state = serde_json::json!({"side": 0, "request": "move", "turn": 3, "options": [["move 4"], right], "sides": [
+@@ -291,7 +328,7 @@ mod tests {
+     /// The request lists nothing but Struggle while we count one use left (a foe's Pressure took it): Struggle it is, and the partner chooses beside it.
+     #[test]
+     fn a_struggle_we_did_not_expect() {
+-        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
++        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![], reads: HashMap::new() };
+         let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], pp: [u8; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 100, "status": "", "item": item, "moves": moves, "pp": pp, "volatiles": vol});
+         let pult = |pp: [u8; 4]| mon("Dragapult", 1, "choicescarf", ["Shadow Ball", "Draco Meteor", "Flamethrower", "U-turn"], pp, &["lastmove:dracometeor", "choicelock:dracometeor"]);
+         let cat = mon("Incineroar", 0, "sitrusberry", ["Flare Blitz", "Knock Off", "Parting Shot", "Protect"], [16, 20, 20, 8], &[]);
+@@ -309,7 +346,7 @@ mod tests {
+     /// Encore on Gigaton Hammer: a turn of Struggle, then the Hammer is open again and the only choice.
+     #[test]
+     fn an_encored_hammer_after_a_struggle() {
+-        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
++        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![], reads: HashMap::new() };
+         let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], pp: [u8; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 60, "status": "", "item": item, "moves": moves, "pp": pp, "volatiles": vol});
+         t.state = serde_json::json!({"side": 0, "request": "move", "turn": 10, "options": [["move 2 1", "move 2 2", "move 2 -2"], ["move 1", "move 2 1", "move 2 2", "move 2 -1", "move 3 1", "move 3 2", "move 3 -1", "move 4"]], "sides": [
+             {"pokemon": [mon("Tinkaton", 0, "assaultvest", ["Fake Out", "Gigaton Hammer", "Play Rough", "Knock Off"], [12, 5, 12, 20], &["fakeoutused", "lastmove:struggle", "movesused:fakeout,gigatonhammer,playrough", "encore:1:gigatonhammer"]), mon("Charizard", 1, "charizarditey", ["Heat Wave", "Weather Ball", "Scorching Sands", "Protect"], [10, 11, 12, 7], &["lastmove:protect", "protect_count:1"])]},
