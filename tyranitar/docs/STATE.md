@@ -56,8 +56,7 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 **Earlier v1.14 work on move choice** (none became a candidate; numbers in [DECISIONS.md](DECISIONS.md)): lessons from our own searches alone don't close
 the gap; a one-turn look on the shortlist dropped; `see=8` 50.2% ± 3.2 against six, so six stays; late widening (off, `00caae275`) gave more nodes, no
 better choices; the `regret` tool **fails its check** (a reference favours the arm that chooses as it does: not for comparing menus). Idea not built: a
-menu joining the network's actions with a few from the glance (`brief.net`).
-- **Pass rule:** as v1.13's, against v1.13 (`S/te41`).
+menu joining the network's actions with a few from the glance (`brief.net`). Pass rule: as v1.13's, against v1.13 (`S/te41`).
 
 **v1.13 on the ladder** (Integrator): first normal-ladder round, Team S, done 21:32 Dec 30: **148-102** (mean opponent 1957, performance 2025, peak
 2159), no crashes. Against v1.12 with the same team (159-92) -22 ± 90; v1.9 (176-75) -68 ± 95; Dragonite v1.14.1's unfinished round with Team S on its
