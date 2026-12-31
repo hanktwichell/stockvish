@@ -11,6 +11,8 @@
 ## Settings of the copy
 Six are tried against `g3` on development teams, at a fifth of all times: 3 questions of 2 s, 6 of 1 s or 4 of 1 s, each with trust 0.75 and 1; 1,000 games each, half with closed sheets, the same seed 97001 for all. The one with the highest middle is taken, for the entry test and the final test. (The page allows 30 settings.) `tune.sh`, read once with `read.py tune`. (Dec 30, 12:10, before any of these games was read: one setting on each of six machines instead of one after the other on one; same seed, games and rule. The first machine had begun and was stopped after a minute, unread.)
 
+**Taken (Dec 31, 07:05, one look): 6 questions of 1 s, trust 0.75.** At full times: `ATTACK=copy:asks=6:askms=1000:trust=0.75:pvasks=3:pvaskms=1500`. Raw games and output: [`../../results/phase1/copytune/`](../../results/phase1/copytune/). The best of six looks better than it is, so none of the six scores is quoted as the copy's strength.
+
 ## Entry tests, against Metagross v0.2, development teams
 An exploiter counts only if it scores **55% or more, in the middle**, against Metagross v0.2, which always plays its likeliest move.
 - **E2:** 30 runs of 200 games, seed 97200, games 101 to 200 count. That learning helps it was shown on Dec 30 (+6.1 ± 3.9) and isn't tested again. **Read on Dec 31: 69.57 ± 8.23 by the 30 runs, it counts.** Only the middle decides here, so the change below doesn't touch this verdict. `entry.sh`, read once with `read.py student`.

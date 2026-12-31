@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: Dec 31, 06:33 UTC (fault search `cleanh` on helpers 1 to 8, rule in LOG.md)
+Updated: Dec 31, 07:00 UTC (copy's settings chosen, its entry test on tracks 3, 4, 5; fault search `cleanh` on helpers 1 to 8, rule in LOG.md)
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -23,7 +23,7 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **Tracks 2, 3, 4 and 5 are closed** (dropped by their rules; track 3's repairs live on in `g4`). Tracks 1 and 6 still measure their ceilings.
 
-**Bar 2: the student exploiter passed its entry test** (Dec 31, 04:05): 69.57 ± 8.23 against Metagross v0.2, needed 55 (`results/phase1/student2/`). **On track 5's machine: the copy's six settings** (`tune.sh`, one after the other; read once, `read.py tune DIR`); then the copy's entry test, which can be shared among the helpers.
+**Bar 2: the student exploiter passed its entry test** (Dec 31, 04:05): 69.57 ± 8.23 against Metagross v0.2, needed 55 (`results/phase1/student2/`). **The copy's settings are chosen** (Dec 31: 6 questions of 1 s, trust 0.75; `results/phase1/copytune/`). **Its entry test plays** on the machines of track 5 (runs 0-3), track 4 (4-7) and track 3 (8-9); read once, `read.py copy DIR`, when all ten are in.
 
 **An early ladder test of `g3` is approved** (the owner, Dec 31, 03:28 UTC, in the manager's session: "yeah put it on stockvishy or stockvish bot, whichever isn't playing as ditto"). Page for the integrator: [`LADDER_HANDOVER.md`](LADDER_HANDOVER.md). **The fault check passed** (Dec 31, 04:46): 600 games in the ladder machine's mode, no fault (`results/phase1/cleann/`). Left before it plays, on Stockvish Bot after Dragonite v1.15's 250 games: the integrator's timing check and one practice game on a local server. The count of our first guesses: [`../ladder/`](../ladder/README.md); against our human-like player it is right on 21.8% of the shown moves, 13.0% of the leads, 5.0% of leads and back two (200 games).
 
@@ -72,7 +72,7 @@ Bar odds (Dec 29): [`FINAL_TEST.md`](FINAL_TEST.md).
 - Finished tests are in the log only, their raw files under `../results/phase1/`.
 
 ## Also owed
-- Before the final test: the copy's six settings, its entry test, and E1b (`final/bar2/learn.sh`, 24 h, its scores not read before the final test, only on a machine nobody needs).
+- Before the final test: the copy's entry test, and E1b (`final/bar2/learn.sh`, 24 h, its scores not read before the final test, only on a machine nobody needs).
 - `store.py own:W:N clear` on every helper at the very end.
 - Jan 3: check the newest engines and count fresh teams again (`lab/fresh.py`); look at the best-of-three forecast.
 - Tell the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them (Salamence knows).

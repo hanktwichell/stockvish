@@ -3577,3 +3577,12 @@ Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the cop
 - **No score is read.** Looks after each 8,000 games (`match/clean.py DIR cleanh have`), and at once when a unit reports a fault.
 - **End:** Jan 3, or earlier when something with a rule and a date needs the machine: `touch W/stop` ends it after the unit it is on. No number of games is promised, and "no fault in N games" will be said with N and the most it still allows (3 in N at 95%).
 - **Units:** helper K has 1 + 200 (K − 1) to 200 K.
+
+
+## 07:00: the copy's settings read once: 6 questions of 1 s, trust 0.75; its entry test starts
+
+- Six settings against `g3`, development teams, a fifth of all times, 1,000 games each, seed 97001. Raw ae89433f8, committed before reading; output `results/phase1/copytune/read.txt`. Taken by the rule (highest middle): **6 questions of 1 s, trust 0.75.**
+- **Bad news, no surprise:** all six settings score above 55 against `g3` with their whole intervals (lowest lower end 59.4). The best of six looks better than it is and the times were a fifth, so no score is quoted as the copy's strength; the final test gives that. But bar 2 staying "not met" is now as good as certain, if the copy passes its entry test. I had expected less than our earlier 65.9, because this copy doesn't see which two wait in the back; that wasn't borne out.
+- After the look I also printed the open and closed halves of each setting. Nothing was chosen from them.
+- **Entry test (rule unchanged, `final/bar2/README.md`):** against Metagross v0.2, development teams, full times, 1,000 games in 10 runs, seed 97100; counts at 55 or more in the middle. Expected 58 (54 to 62), 80% that it counts. One look, `read.py copy DIR`, when all ten runs are in.
+- **Where:** the idle machines of track 5 (runs 0 to 3), track 4 (4 to 7) and track 3 (8 and 9), each run whole on one machine, at most four at once, nothing beside it. So the fault search on the helpers needn't stop. By the speed of the settings about 4 hours.
