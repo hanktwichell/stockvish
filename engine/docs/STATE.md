@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 19:55 UTC
+Updated: 2026-12-31 21:16 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -42,6 +42,10 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- 2026-12-31 21:16 UTC: **the ladder machine changed at 19:56 UTC on 2026-12-31** (integrator): a 2.1 GHz Xeon with AMX, before a 2.8 GHz one
+  without. Searches a preview went from 61 to about 125, a move's from 1,724 to about 3,170. v1.16's round with d-00 runs on the
+  new machine from about game 32, while v1.14.1's and v1.15's rounds were all on the old one: a difference between
+  them can be the machine's. `r22.sh` (v1.17 against v1.16, open sheets, 1,200 games, bar 600) has played 900.
 - 2026-12-31 19:55 UTC: **v1.17 passed the integrator's checks and is on main.** It takes the normal ladder by itself when v1.16's
   round with d-00 ends (24-6 after 30 games): new Team S first, then d-00. Versus plays it closed against Salamence v1.7,
   Tyranitar v1.14 and Metagross v0.4, and waits for the open-sheet result below; best of three stays with v1.16 until then.
