@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 19:15 UTC
+Updated: 2026-12-31 19:55 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -42,6 +42,9 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- 2026-12-31 19:55 UTC: **v1.17 passed the integrator's checks and is on main.** It takes the normal ladder by itself when v1.16's
+  round with d-00 ends (24-6 after 30 games): new Team S first, then d-00. Versus plays it closed against Salamence v1.7,
+  Tyranitar v1.14 and Metagross v0.4, and waits for the open-sheet result below; best of three stays with v1.16 until then.
 - 2026-12-31 19:15 UTC: **v1.17 is frozen** (the commit titled "Dragonite v1.17"). Fault check: 86 games with book and memory, 754
   decisions, all by the engine, no fallbacks or errors, slowest 8.01 s (44-2 against the simple heuristic player).
   Best of three: v1.17 goes there only after 1,200 open-sheet games against v1.16 (bar 600), running now (local
