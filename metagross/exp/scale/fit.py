@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""fit.py OUT STEPS PREFIX... --init NET.pt [--lr 1e-3] [--batch 2048] [--amp]: trains on PREFIX.rec and PREFIX.val (split.py). Value: the record's
-target; choices on the whole records only. The last 2% of each file is held out. Saves OUT.ck every 500 steps and carries on from it."""
+"""fit.py OUT STEPS PREFIX... --init NET.pt [--lr 1e-3] [--batch 2048] [--amp] [--turn]: trains on PREFIX.rec and PREFIX.val (split.py). Value: the record's
+target; choices on the whole records only. --turn: every record in a random one of its 16 equal views (turn.py). The last 2% of each file is held out. Saves OUT.ck every 500 steps and carries on from it."""
 import argparse, os, sys, time
 import numpy as np
 import torch
@@ -8,9 +8,10 @@ import torch.nn.functional as Fn
 here = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(here, '../../train'), here]
 from model import Net, REC, batch, losses, tables
 from split import VAL
+from turn import turn
 ap = argparse.ArgumentParser()
 ap.add_argument('out'); ap.add_argument('steps', type=int); ap.add_argument('files', nargs='+'); ap.add_argument('--init')
-ap.add_argument('--lr', type=float, default=1e-3); ap.add_argument('--batch', type=int, default=2048); ap.add_argument('--amp', action='store_true')
+ap.add_argument('--lr', type=float, default=1e-3); ap.add_argument('--batch', type=int, default=2048); ap.add_argument('--amp', action='store_true'); ap.add_argument('--turn', action='store_true')
 ap.add_argument('--d', type=int, default=64); ap.add_argument('--layers', type=int, default=3); ap.add_argument('--seed', type=int, default=1); ap.add_argument('--stop', type=int, default=10**9)
 a = ap.parse_args(); torch.set_num_threads(4); torch.manual_seed(a.seed)
 net = Net(tables(os.path.join(here, '../../train/tables.bin')), d=a.d, heads=a.d // 16, ff=2 * a.d, layers=a.layers)
@@ -54,6 +55,7 @@ if not start: held('before')
 t0 = time.time(); run = np.zeros(3)
 for step in range(start + 1, min(a.steps, a.stop) + 1):
     rng = np.random.default_rng((a.seed, step)); r, q = draw(R, kr, rng), draw(V, a.batch - kr, rng)
+    if a.turn: r, q = (turn(m, rng.integers(0, 2, (len(m), 4))) for m in (r, q))
     with torch.autocast('cpu', torch.bfloat16, enabled=a.amp): lv, la, lp, _ = losses(net, batch(r), 1.0); vv, va = value(q)
     v, g = (lv.sum() + vv.sum()) / a.batch, (la.sum() + va.sum()) / a.batch
     opt.zero_grad(); (v + 0.5 * g + lp).backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); sched.step()

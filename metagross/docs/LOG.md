@@ -295,3 +295,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 
 ## 2026-12-31
 - 01:50 UTC: self-play on a larger scale, round 1 (300,000 games, 8,000 steps of 2,048): 50.3% ± 1.3 against n122 over 4,000 games, held-out loss unchanged. Dropped by the rule. Next: both engines' networks on the same positions (`exp/scale/README.md`).
+- 02:12 UTC: both engines' networks on 92,783 positions: loss of the result against n122's, Salamence's battle network -0.0022 ± 0.0038, its wide preview network -0.0102 ± 0.0039. So: a wide network of our own, grown from n122 (`exp/scale/widen.py`), trained with exchanged places (`turn.py`); rule in `exp/scale/README.md`.
