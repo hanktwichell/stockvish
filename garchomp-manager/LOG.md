@@ -1267,3 +1267,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 - **Builder's correction before any counted game:** the 8 in 10 I decided on counted dice alone. In the ceiling a run of 100 games scattered by 9.9 points, not 6.9. With that scatter a harmless learner holds all three players in 14 of 100 tries at 40,000 games a side and in 54 at 80,000 (checked: ± 0.97 and ± 0.69).
 - **Decision: 80,000 a side, bar unchanged (lower end at least -1).** About 24 hours on ten machines; the fault search gives way for a day. The size isn't changed again. Interval by runs.
+
+## 2026-12-31 13:19: Track 1's test against three players has begun
+
+- **Read:** page (c8518e2db) and reader on `claude/garchomp-track-1`: conditions of 12:35 and 12:40 are in; unit is the pair of runs; new seeds; learner by checksum the ceiling's; one look a stage; "lower end at least -1" is coded as written.
+- **Expected by the track:** drawer -0.8, copy -0.3, switcher -1; all three together 25 in 100.
+- **Dates:** drawer about 22:00 UTC tonight, the rest by the evening of January 1 if none fails. The fault search's second look is taken when the helpers' units are in.
