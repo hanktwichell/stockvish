@@ -3663,3 +3663,9 @@ Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the cop
 - Expected +0.3; happened +0.3. More than +1.65 is ruled out for depth alone; closed sheets and more cells were not in it.
 - Described only: two previews of one position with other dice name the same four and leads in 69.4% ± 4.0 of the cases at 40 steps, 74.5% ± 6.0 at 400.
 - Branch `claude/garchomp-track-6`, f30b2b848; raw committed before reading. **Count: tracks 2 to 6 are closed. Open: track 1** (about 12:15).
+
+
+## Fault search: a ninth machine (11:09 UTC)
+
+- By the manager's word (11:09) track 6's idle machine joins `cleanh`: units 1601 to 1800, the same job, rule and looks. It keeps its files itself and commits them unopened to `candidate/tracks/6/raw/cleanh/` on its branch, because the helpers' way of saving replaces a branch. Its first two units (one closed, one open) are checked here before the rest counts. It stops for E1b's tuning, after 13:31, or anything else with a rule.
+- The manager recounted the copy's entry test (the same 71.60 ± 2.42), confirmed track 6's end and accepted the perfect-judge rule as written.
