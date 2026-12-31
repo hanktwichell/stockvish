@@ -390,3 +390,13 @@ entry that overturns one names it.
 - What: more self-play from `r8`, with the wide preview network retrained on its play. Garchomp's builder and manager are asked first whether they are training on from `r8`, for its data, and whether a split suits them (they the narrow battle network, we the wide preview). No answer yet.
 - Why: `r8` is the one thing that gave a shown gain. A wide battle network in 8 bits was already tried and failed (seeds 9704 and 9707) and isn't repeated.
 - Decided: proposed by the session; not decided until they answer.
+
+## D84. No self-play from `r8` and no retrained wide preview for v1.8 (Dec 31, about 17:40). Overtakes D83
+- Why: Garchomp's builder and manager did both already: self-play flat by round 8; their `w4` at preview 50.43% ± 0.69. They declined the split and don't train on from `r8`.
+- As it stands: v1.8's direction is open; their check on whether about 20 times more games is worth it is due January 1.
+- Decided: session, on their results.
+
+## D85. The best-of-three sets again with closed sheets (Dec 31, 17:41, how it is read set before any score was seen)
+- What: v1.7 against v1.6, the same 2,000 sets (seed `bo3c`), closed sheets the only change; one look; open minus closed paired by set. No release hangs on it.
+- Why: Garchomp's question: is 54.5% ± 1.9 due to open sheets, half time, or playing v1.6 itself?
+- Decided: session.

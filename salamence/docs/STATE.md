@@ -1,11 +1,11 @@
 # Salamence: state
 
-Updated: 2026-12-31 17:36 UTC
+Updated: 2026-12-31 17:41 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. **v1.7 (`a8775b4bb`, for machines without AMX, `pvgrid=1`) is on the normal ladder since 15:11 Dec 31** in v1.6's place; v1.5 is too slow at preview there.
-**For best of three v1.7 beat v1.6 (54.5% ± 1.9)** and the integrator has been asked to put it there (not confirmed; v1.6 plays there until then). **No match is running here.**
+**For best of three v1.7 beat v1.6 (54.5% ± 1.9)** and the integrator has been asked to put it there (not confirmed; v1.6 plays there until then). **A closed-sheet repeat of that test is running here.**
 In closed sheets against other engines v1.7 is level with v1.6. The side-by-side ladder test found v1.4 and v1.6 level. The owner, about 03:26 Dec 31: "keep going until v1.7 is on the ladder" (it is, on the normal ladder).
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
@@ -39,7 +39,11 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-No match on this machine (17:40 Dec 31). v1.8 is not started (Next steps 5).
+### On this machine: the same 2,000 sets with closed sheets (`O=v17closed S/bo3d.sh 2000`, detached; since 17:41 Dec 31, ends about 21:45-22:30; **nothing heavy beside it**)
+v1.7 against v1.6, seed `bo3c`, same teams, seeds and times; closed sheets (`cts`) is the only change. Results `S/w/bo3/v17closed/`; to carry on rerun the same, detached. Faults without scores `S/bo3d.fault.py`;
+score `python3 -I S/bo3c.score.py S/w/bo3/v17closed`. Scripts are only here.
+- **Reading, set before any score was seen:** one look; v1.7's share with its interval, and open minus closed paired by set over the 1,000 pairs. An interval above 50: v1.7 beats v1.6 closed too; reaching 50: not shown. If the difference's
+  interval holds 0, open sheets aren't shown to matter. **No release hangs on it.** Afterwards push both runs, one line a set, and tell Garchomp's manager.
 
 ### Finished (LOG.md has each)
 - **Best of three, v1.7 against v1.6: passed, and stronger head to head** (17:35 Dec 31, seed `bo3c`, all 2,000 sets read once): 1,091 sets, 54.5% ± 1.9; games one to three 53.9, 53.7, 51.9%. No refused choice, crash or time-out; slowest move 1.05 s,
@@ -87,10 +91,12 @@ No match on this machine (17:40 Dec 31). v1.8 is not started (Next steps 5).
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
 4. **v1.7:** get the integrator's confirmation of the best-of-three switch (asked: Mega Tyranitar Sand, own memory file, practice sets there first).
-5. **v1.8, proposed, not started:** more self-play from `r8` (the one thing that gave a shown gain), with the wide preview network retrained on `r8`'s play. Garchomp's builder and manager were asked first (17:4x Dec 31): are they training on
-   from `r8`, can we have its data, and does a split suit them (they the narrow battle network, we the wide preview). **Don't repeat** a wide battle network in 8 bits: it failed (seed 9704: 51.1% ± 1.3; seed 9707 with AMX: 50.4% ± 1.3).
+5. **v1.8: direction open.** Neither more self-play from `r8` nor a retrained wide preview is started: Garchomp did both (flat by round 8; their `w4` at preview 50.43% ± 0.69), declined the split and don't train on. Waiting for their check,
+   due Jan 1, on whether about 20 times more self-play is worth it (their reckoning: 900 machine-hours, odds 1 in 6 of 1.5 points or more). Also **don't repeat** a wide battle network in 8 bits (failed, seeds 9704, 9707). LOG.md has what else they rule out.
 
 ## Open questions and known faults
+- **Is best of three's 54.5% partly luck?** Garchomp's 16,000 games gave `r8` against v1.6 51.09% ± 0.95 with open sheets (2 s); our first games gave 53.9% ± 2.2, 2.8 ± 2.4 apart. v1.7 also has the repairs of the rebuilt position and
+  v1.6 has not: either they are worth something in real Showdown, or part of 54.5 is luck. Their builder is asked whether both their players had the repairs.
 - **v1.6 faults, repaired in v1.7** (not in v1.6, which stays frozen; Garchomp's `cec37ffbb` patch is already covered by it): opponents' HP about 1 too low in nearly every turn; Leech Seed, Glaive Rush, Destiny Bond, binding moves, Ghost Curse,
   the Protect counter through Baton Pass, formes changed in battle and a Mega's Trace lost when a position is rebuilt; two rare illegal answers (Struggle after Pressure; Encore on Gigaton Hammer after Struggle). Pressure's extra
   use still isn't counted for benched Pokémon or theirs. The first are Dragonite's repairs (`c9e44f272`, `87560e141`), the illegal answers Garchomp's `open_moves.patch`. Worktree `S/w/v17dev`, local branch `sal-v17`, target
