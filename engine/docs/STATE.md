@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 09:38 UTC
+Updated: 2026-12-31 13:57 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -19,7 +19,7 @@ team preview. The owner's standing request (Dec 27): keep developing to v1.15, o
 | 1.14 | **frozen, not proposed for the ladder**: its preview is too slow on the ladder machine (below) | the commit titled "Dragonite v1.14" | v1.13's + `mb`, another mover and more `ms=`, below | against v1.13: 554-446 at ladder time, 591-409 at half of it, 199-201 with open sheets; 86 games with book and memory on without a fault |
 | 1.14.1 | **frozen**, approved for 250 normal-ladder games after v1.13's | the commit titled "Dragonite v1.14.1" | v1.14's with Salamence v1.6 + look as mover and `pvgrid=1` in `ms=`, below | against v1.13 564-436 with closed sheets and 558-442 with open ones, at ladder time, no AMX, 35 searches a preview; 86 games with book and memory without a fault; timed on the ladder machine |
 | 1.15 | frozen, played: 176-74 (new Team S) and 152-98 (d-00), behind v1.14.1's 183-67 and 181-69 | the commit titled "Dragonite v1.15" | v1.14.1's with `mo` instead of `mb` (Dragonite's own moves) and the preview time limit in the mover, below | people's real replies: +0.63 ±0.34 points a move over v1.14.1's moves (6,593 turns); between the engines 148-252; 86 games with book and memory without a fault |
-| 1.16 | **frozen, on the ladder** since Dec 31 07:26 UTC | the commit titled "Dragonite v1.16" | v1.14.1's with `w8=battle` in `ms=` and another mover, below | r8 against the old battle network 51.5 ±0.65% (16,000 simulated games); 619-581 against v1.14.1 at ladder settings; 86 games with book and memory without a fault; open sheets 621-579 against v1.14.1 |
+| 1.16 | **frozen, on the ladder** since Dec 31 07:26 UTC, best of three since 09:48 | the commit titled "Dragonite v1.16" | v1.14.1's with `w8=battle` in `ms=` and another mover, below | r8 against the old battle network 51.5 ±0.65% (16,000 simulated games); 619-581 against v1.14.1 at ladder settings; 86 games with book and memory without a fault; open sheets 621-579 against v1.14.1 |
 
 v1.9's normal-ladder spec: `eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=FILE:pick=max:style=cautious:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1`
 
@@ -40,7 +40,32 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
-- **v1.16 is proposed for best of three in v1.14.1's place** (2026-12-31 09:38 UTC). Fault check: 24 real best-of-three sets with memory at ladder time, new Team S against v1.14.1 with the other teams: 14-10 in sets, 34-25 in games (not a strength measure); 682 decisions, all by the mover, no fallbacks, errors or illegal answers, slowest 8.04 s. Spec: v1.16's below with `ots` for `cts`, `mw=0.9/4/0.35`, `style=greedy`, and without `um`, `by=` and `book=`; same memory file as v1.14.1's best of three. No run is going on this machine.
+- **2026-12-31 13:57 UTC, CORRECTION: the searched preview did not get worse. The "drop" from 0.144 to 0.034 written below was a fault of the study.** The new games were searched with an old copy of the study tool `lookdeep`, whose bug (it left out part of the opponent's plans in some games and gave those too low a value, down to 0) had been fixed on Dec 28; 421 of the 4,933 games were hit. The live bots don't use that tool. Found by searching the old games again with the same copy: they fell to 0.052 too. Searched again with the fixed tool (correlation with who won between the same two teams, ±0.029):
+
+  | | v1.14.1's preview network | v1.16's battle network |
+  |---|---|---|
+  | search alone | 0.098 | 0.101 |
+  | 0.3 look | 0.104 | 0.106 |
+  | 0.6 look | 0.101 | 0.102 |
+  | look alone | 0.087 | 0.087 |
+
+  So the search is the best single judge again, the look adds little, and **0.6 is no better than 0.3**: the reason for the v1.17 candidate is gone, and only its match (618-582) speaks for it. Its second condition stays as set; the fixed tool decides it. No search for a cause is needed any more. Nothing is running.
+- **2026-12-31 13:17 UTC: v1.17 candidate (`lshare=0.6`) won 618 of 1,200 against v1.16** at ladder settings, closed sheets (328 of 600 as player A, 290 of 600 as player B; 51.5 ±2.8%), no fallbacks, errors or illegal choices. That meets the first condition (600), but level play would meet it half the time: it is no proof of a gain. **The second condition is open:** the 0.6 mix must tell who won at least as well as the 0.3 mix on 1,500 or more ladder games played after 09:30 UTC; 573 were on main at 13:16. Not frozen before that. Finished: the look study's 4,933 games searched with v1.16's battle network (`v14/look/v17deep.sh`, local; writes `deep3_v17.tsv`), to see whether the network explains the searched preview's drop.
+- **Running: v1.17 candidate, v1.16 with `lshare=0.6` instead of 0.3, against v1.16** (2026-12-31 10:27 UTC; closed sheets, ladder time, 1,200 games, 600 from each seat, seeds 7001-7006 and 7101-7106; `/home/user/cache/v14/r21.sh`, about 2.8 h, then `r21_done`; rerun to resume). **Rule set before any game:** at least 600 of 1,200 without a fault, and on ladder games played after 2026-12-31 09:30 UTC (at least 1,500 of them, in neither study) the 0.6 mix must tell who won at least as well as 0.3. The share was picked after reading the study below, hence the second condition.
+- **The look on 4,933 ladder games it hadn't seen (Dec 28 10:12 to Dec 31 09:30 UTC).** How well each view of a plan goes with who won, between the same two teams (correlation, ±0.03 here, ±0.02 on the 10,499 games of Dec 25-28; there each day's look had seen only the days before):
+
+  | | Dec 25-28 | Dec 28-31 |
+  |---|---|---|
+  | preview search alone | 0.144 | 0.034 |
+  | v1.13's race | 0.104 | 0.088 |
+  | look alone | 0.128 | 0.087 |
+  | search with 0.3 of the look (v1.14.1, v1.16) | 0.151 | 0.071 |
+  | search with 0.6 | 0.145 | 0.086 |
+
+  So the look stays (question 1). Retrained on 25,662 games it is no better than `look_v114` (0.67% against 0.78% explained), so it isn't used (question 2). The search fell to a quarter: not the renewed opponents' lists (old ones give the same) and not which version played (same within one version). The opponents are stronger now (mean rating 1943 against 1843); why the search misses is open. Nor is it that played plans have become alike to the search (spread within a matchup 0.51, was 0.41), nor a few teams (mean over teams with 200+ games 0.04, was 0.14). Next, after the match: the same games with `v17-battle.bin`, which fills part of v1.16's preview.
+- **v1.16 plays best of three** since 2026-12-31 09:48 UTC (arm bo3-5, new Team S, v1.14.1's memory; relayed by the integrator). To compare, same team: v1.14.1 249-126 matches (66.4%), v1.13 43-14 (75%); v1.9 103-47 (69%).
+- Finished (result above): the look of team preview on 5,025 ladder games it hasn't seen (towards v1.17)** (2026-12-31 09:42 UTC; `/home/user/cache/v14/look/go3.sh`, about 1.5 h, then `go3_done`). Opponents' lists renewed on this machine for the 100 sixes met since Dec 28 (the old ones missed 1,832 of the games). Two questions, rules set before any number was read: (1) v1.16's searched preview with `lshare=0.3` of the frozen `look_v114` against without it, by who won between the same two teams: if the look adds nothing (difference at or below zero), `lshare=0` is the next match candidate; (2) a look retrained on all games, tested day by day on the days it hadn't seen: if it explains more than the frozen one on the same games, it is the candidate instead. Whichever plays must win at least 600 of 1,200 against v1.16 without a fault.
+- **v1.16 is proposed for best of three in v1.14.1's place** (2026-12-31 09:38 UTC). Fault check: 24 real best-of-three sets with memory at ladder time, new Team S against v1.14.1 with the other teams: 14-10 in sets, 34-25 in games (not a strength measure); 682 decisions, all by the mover, no fallbacks, errors or illegal answers, slowest 8.04 s. Spec: v1.16's below with `ots` for `cts`, `mw=0.9/4/0.35`, `style=greedy`, and without `um`, `by=` and `book=`; same memory file as v1.14.1's best of three.
 - **v1.16 passed with open sheets: 621-579 against v1.14.1** (2026-12-31 09:30 UTC; 51.8 ±2.8%; 323 of 600 as A, 298 of 600 as B; bar 600; no fallbacks, errors or illegal answers). Then its fault check in 24 real best-of-three sets with memory, at ladder time (`/home/user/cache/v14/bo3f.sh`, then `bo3f_done`; done, above).
 - 2026-12-31 08:35 UTC: **the d-00 comparison is complete, 250 games each: v1.14.1 181-69, v1.15 152-98**; the integrator's ladder_fit puts v1.14.1 ahead by 125 ±67 points (v1.8 with 165-86 is 81 ±92 behind v1.14.1). v1.15 has left the ladder. **v1.16 is live on StockvishDragonite since 07:26 UTC** with the new Team S; its first 25 games are 12-13, too few to read. The open-sheet match v1.16 v v1.14.1 is still running.
 - **v1.16 is on main (a515a3c09) and passed the integrator's checks** (2026-12-31 07:23 UTC): on the ladder machine 18 previews at 8 s with a median of 70 searches (v1.14.1: 55), slowest 8.16 s; moves median 1.98 s, about 1,900 steps (v1.14.1: about 1,600); 12-0 in practice without faults. It takes over StockvishDragonite when v1.14.1's 250 games with d-00 end: new Team S, d-00, x-garchompz-floette, x-team-a-fake-out, team-01, all cautious, shared memory read only. v1.15 stops after its 250 with d-00; Garchomp's test build then takes Stockvish Bot (the owner's decision, relayed by the integrator). The question to the owner about stopping v1.15 early is withdrawn.
