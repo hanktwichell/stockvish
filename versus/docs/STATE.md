@@ -1,14 +1,14 @@
 # Versus: state
 
-Updated: 2026-12-31 03:27 UTC
+Updated: 2026-12-31 04:02 UTC
 Branch: `claude/optimistic-fermi-8y2jab` · Folder: `versus/` · Session: "Stockvish - Intra-engine battles"
 
 ## In short
 
 Versus plays the newest versions of the engines against each other on 15 teams (225 pairings), shows the games live on the site, reports
-final scores and keeps the engine Elo page. The round of Metagross v0.4 (three closed-sheet matches against Dragonite v1.15, Salamence v1.6
-and Tyranitar v1.13) is complete and in `main` (merge `27163d36a`). **No match is running and no newer version is waiting.** Next: when a
-newer version of an engine is final, match it against the newest of the others.
+final scores and keeps the engine Elo page. **Running: Tyranitar v1.14 against the newest three, open and closed sheets** (six matches, started
+04:02 UTC Dec 31, expected about 12:00 to 14:00 UTC). The last finished round is Metagross v0.4's, in `main` (merge `27163d36a`). Next: finish
+the six matches as they report (see "Running now").
 
 ## Versions
 
@@ -17,6 +17,7 @@ newer version of an engine is final, match it against the newest of the others.
 | Dragonite v1.15 | final; made for closed sheets only (with open ones v1.14.1 stays newest); matches `salamence31`, `tyranitar29`, `metagross10`, `tyranitar33` final | `30ceec1c2c858c2c729b51198ab9971f480eed33` (on `claude/cool-planck-6y2thk`) | v1.14.1's with `mo` instead of `mb`: preview by the mover, battle moves its own. Mover: Salamence v1.6 `8b0896f8` with `salamence_v16_look.patch` and `salamence_v16_preview_time.patch`, both from `30ceec1c` | its session's tests; our matches; Elo 1864 ± 22 |
 | Dragonite v1.14.1 | final; matches final | `669ed34fa3804d9d5fa88f9a904460c2aae04f43`, mover: Salamence v1.6 with `engine/patches/salamence_v16_look.patch` | without AMX; `results/tyranitar27/`, `28/`, `32/`, `salamence29/`, `30/`, `metagross9/` | `ladder/versions.json` on `main`; each `RESULTS.md` |
 | Salamence v1.6 | final; matches with open sheets final (v. v1.14.1, Tyranitar v1.13, Metagross v0.3), closed v. Metagross v0.3 and Tyranitar v1.13 final | `8b0896f8ad117529aa256e08ba48906280168b40` | Without AMX: v1.5's `SAL_SET` plus `pvgrid=1`. With AMX leave `pvgrid` out (plays as v1.5 plus two rare repairs) | `salamence/docs/HANDOFF.md` on its branch |
+| Tyranitar v1.14 | final per its session, sent to the integrator for merging; not yet merged or on the ladder; matches running | `fa6ba893b16a32d5bfe69de4699812d5dc7b65bd` (on `claude/bold-fermat-k1jrsz`) | v1.13 with its predictors of ladder players' moves and team previews refitted; match settings as v1.13's | its own test 48.9% ± 3.5 against v1.13, missing one of its conditions; the owner allowed it anyway |
 | Tyranitar v1.13 | final since 01:42 UTC Dec 30; on both ladders since 02:19 UTC; `tyranitar30` to `33`, `metagross13`, `14` final | `b259b8a74de990c1cee66cba4e1f930a700ec943` (on `claude/bold-fermat-k1jrsz`) | v1.12 with its own network choosing the moves to search; match settings as v1.12's (`TYR_TURN` unset: ladder only) | Tyranitar's state file |
 | Metagross v0.4 | on the normal ladder since 16:55 UTC Dec 30 (best of three stays on v0.2); `metagross15` to `17` final | `ef59aac25bc7c9cde8746a5eeb0a266ff4448a85` (on `claude/nice-allen-92zq92`) | v0.3 with `MG_SET` `pk=0.5` (preview expects, for half, what ladder opponents bring, from `metagross/nets/picks.json`) and an Imprison repair; same network n122 (sha256 below) | README; decisions 42, 43; Elo 1852 ± 23 |
 | Metagross v0.3 | replaced by v0.4 on the normal ladder; `metagross9` to `14` final | `54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c` (on `claude/nice-allen-92zq92`) | network n122, sha256 `7995213d4e32e4b607d92602a352c7cd5904ca6639b4591aafac049f2ef03efc`; match settings in each `run.sh` and decisions 37, 38, 40 | Metagross's state file; its project has not tested v0.3 with open sheets |
@@ -28,13 +29,32 @@ There is no Salamence v1.7 to match yet (as told Dec 29). All matches use the fi
 
 ## Running now
 
-Nothing: no match is running.
+**Tyranitar v1.14 against the newest three**, under the owner's standing request (decisions 4, 44). Without AMX. Set up in `0f0d4951b`
+(`run.sh` files made by `tools/gen21.py` from v1.13's). Started 04:02 UTC Dec 31, expected about 12:00 to 14:00 UTC. Test games on this
+machine were clean. At the time of this note none of the six match branches was on GitHub yet, so no games were pushed.
+
+| Match | Seats | Sheets, games | Session | Compare with |
+|---|---|---|---|---|
+| `tyranitar34` | Salamence v1.6 v. Tyranitar v1.14 | open, 2,025 | `session_012Cc21WNMdR2BKbzHPgTsG8` | `tyranitar30` |
+| `tyranitar35` | Salamence v1.6 v. Tyranitar v1.14 | closed, 2,250 | `session_012Cc21XAR4NWp3s68iQSgKQ` | `tyranitar31` |
+| `tyranitar36` | Dragonite v1.14.1 v. Tyranitar v1.14 | open, 2,025 | `session_012Cc21Yc3StnHW91uQ3mimN` | `tyranitar32` |
+| `tyranitar37` | Dragonite v1.15 v. Tyranitar v1.14 | closed, 2,250 | `session_012Cc21XD255dPKP2NoeBmjP` | `tyranitar33` |
+| `metagross18` | Metagross v0.3 v. Tyranitar v1.14 | open, 2,025 | `session_012Cc21W7uDh5LywqKg9HJAi` | `metagross13` |
+| `metagross19` | Metagross v0.4 v. Tyranitar v1.14 | closed, 2,250 | `session_012Cc21XPrgp4i6biS6Htyyh` | `metagross17` |
+
+- Each on branch `claude/versus-<name>`; the command is in `RUNNING.md` and `results/<name>/run.sh`. A match cut off goes on as `RUNNING.md` says.
+- **How to read, set beforehand:** pairing by pairing against v1.13's same match (`tools/fin3.py` open, `tools/fin2.py` closed). About no
+  change is expected.
+- **If v1.14 fails the integrator's checks:** stop the matches and tell the owner.
 
 ## Next steps
 
-1. **When a newer version of an engine is final,** match it against the newest of the others, without asking (owner's standing request,
-   decision 4). None is waiting: Dragonite's v1.16 candidate failed its match; Tyranitar v1.14 was in development (its state file at 01:16 UTC
-   Dec 31: candidate `cand17` failed one of its conditions, and whether to send it anyway waits for the owner).
+1. **Merge of `0f0d4951b`:** asked of the integrator, not confirmed (not in `main` at the time of this note).
+2. **As each match reports:** "Finishing a match" below. Closed sheets only, add to `MATCHES` in `elo.py`: `('s16','t114', ...tyranitar35...,
+   'salamence')`, `('d115','t114', ...tyranitar37...)`, `('m04','t114', ...metagross19..., 'metagross')`. Then refit, update the Elo page's notes,
+   change the README's "Running since" to "Played", send the merge request and the results to the sessions.
+3. **When another version of an engine is final,** match it against the newest of the others, without asking (decision 4). Dragonite's next
+   v1.16 candidate is in testing, not final.
 
 ## Latest results and Elo
 
@@ -67,6 +87,9 @@ Dragonite v1.15 1864 ± 22, Metagross v0.4 1852 ± 23, v0.3 1852 ± 22. `elo.py`
   `SAL_NET` unset.
 - Check `preview` in `games.jsonl`: `35 both` expected; less means an overloaded machine, `judge battle` means the wide network wasn't used.
   Check `moved` (equals all decisions) and `moverFailed` in `trouble`.
+- After a restart a machine can have another processor, and the Salamence and Metagross programs built for the old one crash with `SIGILL`:
+  rebuild (`cargo clean --release`, `setup.sh`) and repeat the short test (`RUNNING.md`). This happened on this session's machine at 03:46 UTC
+  Dec 31, in test games only; no match games were affected.
 - Versions that need AMX (Salamence v1.4 and v1.5, Dragonite v1.13 and v1.14, Metagross): check `lscpu | grep amx_tile`; a new cloud session
   can land on a machine without it, then start another with the same settings and branch.
 - Live page, from `versus/`: `PLANNED=<games> ./live.sh results/<name> <name> "<title>"`. Background commands stop after 2 hours: restart both.
