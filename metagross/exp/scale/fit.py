@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fit.py OUT STEPS PREFIX... --init NET.pt [--lr 1e-3] [--batch 2048] [--amp] [--turn]: trains on PREFIX.rec and PREFIX.val (split.py). Value: the record's
+"""fit.py OUT STEPS PREFIX... --init NET.pt [--lr 1e-3] [--batch 2048] [--amp] [--turn] [--net pairs]: trains on PREFIX.rec and PREFIX.val (split.py). Value: the record's
 target; choices on the whole records only. --turn: every record in a random one of its 16 equal views (turn.py). The last 2% of each file is held out. Saves OUT.ck every 500 steps and carries on from it."""
 import argparse, os, sys, time
 import numpy as np
@@ -7,14 +7,15 @@ import torch
 import torch.nn.functional as Fn
 here = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(here, '../../train'), here]
 from model import Net, REC, batch, losses, tables
+from pairs import make
 from split import VAL
 from turn import turn
 ap = argparse.ArgumentParser()
 ap.add_argument('out'); ap.add_argument('steps', type=int); ap.add_argument('files', nargs='+'); ap.add_argument('--init')
 ap.add_argument('--lr', type=float, default=1e-3); ap.add_argument('--batch', type=int, default=2048); ap.add_argument('--amp', action='store_true'); ap.add_argument('--turn', action='store_true')
-ap.add_argument('--d', type=int, default=64); ap.add_argument('--layers', type=int, default=3); ap.add_argument('--seed', type=int, default=1); ap.add_argument('--stop', type=int, default=10**9)
+ap.add_argument('--d', type=int, default=64); ap.add_argument('--layers', type=int, default=3); ap.add_argument('--net', default='plain'); ap.add_argument('--seed', type=int, default=1); ap.add_argument('--stop', type=int, default=10**9)
 a = ap.parse_args(); torch.set_num_threads(4); torch.manual_seed(a.seed)
-net = Net(tables(os.path.join(here, '../../train/tables.bin')), d=a.d, heads=a.d // 16, ff=2 * a.d, layers=a.layers)
+net = make(tables(os.path.join(here, '../../train/tables.bin')), a.net, a.d, a.layers)
 if a.init: net.load_state_dict(torch.load(a.init))
 load = lambda e, ty: [np.memmap(f + e, dtype=ty, mode='r') for f in a.files]
 R, V = load('.rec', REC), load('.val', VAL); cut = lambda m: int(len(m) * 0.98)
@@ -33,11 +34,13 @@ def draw(maps, k, rng):
 def value(r):
     """Value and side guesses alone."""
     t = lambda q, ty=torch.float32: torch.from_numpy(np.ascontiguousarray(q)).to(ty)
-    h = net.inp(t(r['x'])); i = t(r['ids'].astype(np.int64), torch.long)
-    h = h + net.emb_species(i[..., 0]) + net.emb_ability(i[..., 1]) + net.emb_item(i[..., 2]) + net.moves(net.emb_move, net.move_static, i[..., 3:]).sum(-2) + net.pos
-    h = torch.cat([h, net.gin(t(r['g'])).unsqueeze(1)], 1)
-    for l in net.layers: h = l(h)
-    h = net.lnf(h); vo = net.v2(torch.relu(net.v1(torch.cat([h[:, 8], h[:, 0:4].mean(1), h[:, 4:8].mean(1)], -1)))).float()
+    i = t(r['ids'].astype(np.int64), torch.long)
+    if a.net == 'pairs': vo = net.value(t(r['x']), t(r['g']), i)
+    else:
+        h = net.inp(t(r['x'])) + net.emb_species(i[..., 0]) + net.emb_ability(i[..., 1]) + net.emb_item(i[..., 2]) + net.moves(net.emb_move, net.move_static, i[..., 3:]).sum(-2) + net.pos
+        h = torch.cat([h, net.gin(t(r['g'])).unsqueeze(1)], 1)
+        for l in net.layers: h = l(h)
+        h = net.lnf(h); vo = net.v2(torch.relu(net.v1(torch.cat([h[:, 8], h[:, 0:4].mean(1), h[:, 4:8].mean(1)], -1)))).float()
     return Fn.binary_cross_entropy_with_logits(vo[:, 0], t(r['z']), reduction='none'), ((vo[:, 1:] - t(r['aux'])) ** 2).mean(1)
 
 

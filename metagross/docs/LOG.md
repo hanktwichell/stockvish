@@ -299,3 +299,5 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 02:27 UTC: both widths of the network in one build, and a batched path for machines without matrix tiles (`tile.rs`, `Mat::go`; same numbers as the plain code, tested). Timings to be repeated on an idle machine; if they hold, the ladder build itself gets faster.
 - 03:07 UTC (integrator, PR 3): v0.4 on closed sheets, 2,250 games each: Tyranitar v1.13 972-1,278 (+3.9 ± 2.7 against v0.3), Salamence v1.6 786-1,464 (-1.8 ± 2.5), Dragonite v1.15 1,066-1,184 (-1.2 ± 2.9); together level with v0.3. Its first ladder round still runs.
 - 04:08 UTC: n122 trained on with exchanged places 0.3525, a network of double width grown from it 0.3530, n122 0.3525 on unseen games: both dropped. Without matrix tiles the batched path judges a position in 29 µs against 50.
+- 04:24 UTC: on Metagross's own games Salamence's wide network foretells the result better than n122 by 0.0111 ± 0.0035 as well: the gap is real.
+- 04:26 UTC: training of a new design with pair facts in the attention (`train/pairs.py`) started; rule in `exp/scale/README.md`.

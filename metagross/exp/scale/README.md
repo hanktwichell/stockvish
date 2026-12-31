@@ -60,3 +60,14 @@ wide 131 before, 63 to 90 after. To be measured again on an idle machine, before
 **Result (Dec 31, 04:08 UTC): both dropped by the rule.** Loss on the held-out value-only records: n122 0.3525, `t64` 0.3525, `t128` 0.3530; on what they learned from `t128` went down to 0.336. No matches played.
 Neither games, training, width nor the exchanged places move it. Left: what the network is shown, or a bias in the comparison above, where half the moves were Salamence's own. Checked next with `eyes ... own` (Metagross plays both sides).
 Speed without tiles on an idle machine (µs a position, batches of 25 / 7 / 1): n122 49.5 / 51.0 / 52.7 before, **28.9 / 27.1 / 31.2** after. The gain is real and holds for the network we play with.
+
+**On Metagross's own games** (Dec 31, 04:24 UTC; 4,000 games, 76,178 decisions, training teams). Loss of the result against n122's 0.3730: `t64` -0.0006 ± 0.0017, `t128` -0.0009 ± 0.0022, Salamence's battle network
+-0.0028 ± 0.0039, **its wide network -0.0111 ± 0.0035**, alike at every stage of the game. So it is no bias: there is something to see in these positions that ours does not see at any size.
+
+## A network told what each Pokémon can do to each (rule written Dec 31, 04:26 UTC, before its training)
+`train/pairs.py`, a design of our own after an idea in Salamence's log (its attention with a bias from pair facts beat plain networks of its size on the same games: 0.3639 against 0.3727 and 0.3767):
+- who moves first, best damage and knock-out, both ways, of two opposing Pokémon go straight into the attention between them (ours had them by place number inside a Pokémon's row);
+- either side has a field token, and one side's value is exactly the other's turned round; what a set is goes through a layer of its own first.
+128 wide, 3 layers, from nothing, on round 1's 300,000 games with `--turn`, 12,000 steps (`fit.py --net pairs --amp`). Same records, no new inputs.
+- Held-out value-only loss 0.3485 or lower (n122 0.3525): it is built into the engine and plays `t128`'s matches (equal time without tiles, 50.5% of 2,000, then 4,000 on a new seed with the range above 50%, then full time).
+- 0.3485 to 0.3520: better but short: 300,000 more games once, training carried on, same limit. Above 0.3520: dropped.

@@ -92,3 +92,7 @@ opponents who return are a different case.
 ## 2026-12-30 · v0.5 trains the network on far more self-play (session, by the swap test's rule)
 **What:** `../exp/scale/README.md`: up to three rounds of 300,000 games. Reopens "more self-play gives nothing": those trials were small (at most 125,000 games, 4,000 steps).
 **Why:** with both of Salamence's networks our search is level with it (+4.1 ± 3.3); its own gain came from 900,000 games. Its method and its list of teams are used, none of its networks or games.
+
+## 2026-12-31 · A new network design for v0.5 (session)
+**What:** `../train/pairs.py`: attention told what each Pokémon can do to each. **Why:** more games, width and exchanged places left n122's loss on unseen games where it was, while Salamence's wide network does better on our own games.
+The idea comes from Salamence's log; the design, code, games and training are ours, and nothing of its networks goes in.
