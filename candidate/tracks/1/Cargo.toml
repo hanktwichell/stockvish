@@ -1,0 +1,16 @@
+[package]
+name = "track1"
+version = "0.1.0"
+edition = "2021"
+description = "Track 1: g3's own memory in the bench, with and without the student's reading of replies"
+license = "AGPL-3.0-only"
+
+[dependencies]
+lab = { path = "../../lab" }
+metagross = { path = "../../lab/w/mg/metagross" }
+salamence = { path = "../../lab/w/mg/salamence" }
+vgc = { path = "../../lab/w/mg/engine" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
