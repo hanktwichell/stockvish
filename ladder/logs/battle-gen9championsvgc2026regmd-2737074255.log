@@ -1,0 +1,210 @@
+|t:|1798742701
+|gametype|doubles
+|player|p1|Opponent|101|2007
+|player|p2|StockvishDragonite|102|2210
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798742711
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798742714
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|63/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Whimsicott|Moonblast|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|148/178
+|-unboost|p2b: Ceruledge|spa|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798742717
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Whimsicott|Encore||[still]
+|-fail|p1a: Whimsicott
+|move|p1b: Farigiraf|Psychic|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798742720
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Ninetales|Blizzard|p1b: Tyranitar|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-damage|p1b: Tyranitar|75/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Ninetales|140/149|[from] Sandstorm
+|-damage|p1a: Whimsicott|94/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798742722
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Tyranitar|Rock Slide|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Ninetales|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|181/207
+|cant|p2a: Kingambit|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|88/100|[from] Sandstorm
+|-damage|p2b: Ninetales|131/149|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798742725
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Ninetales|Blizzard|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Tyranitar|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|79/100
+|move|p2a: Kingambit|Iron Head|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|57/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Ninetales|122/149|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1798742727
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|move|p1a: Kingambit|Low Kick|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Ninetales|Encore|p1b: Tyranitar
+|-start|p1b: Tyranitar|Encore
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Ninetales|113/149|[from] Sandstorm
+|upkeep
+|turn|7
+|
+|t:|1798742729
+|switch|p1b: Whimsicott|Whimsicott, L50, M|88/100
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|192/192
+|move|p1a: Kingambit|Low Kick|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|166/192
+|move|p2b: Ninetales|Blizzard|p1b: Whimsicott|[spread] 
+|-miss|p2b: Ninetales|p1a: Kingambit
+|-miss|p2b: Ninetales|p1b: Whimsicott
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798742732
+|switch|p1a: Farigiraf|Farigiraf, L50, F|63/100
+|move|p2a: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|25/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|50/100g|[from] item: Sitrus Berry
+|move|p2b: Ninetales|Blizzard|p1b: Whimsicott|[spread] p1b
+|-miss|p2b: Ninetales|p1a: Farigiraf
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|upkeep
+|
+|t:|1798742732
+|switch|p1b: Tyranitar|Tyranitar-Mega, L50, M|75/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|9
+|
+|t:|1798742734
+|switch|p2b: Kingambit|Kingambit, L50, F|181/207
+|move|p2a: Staraptor|Close Combat|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-damage|p1b: Tyranitar|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Tyranitar
+|move|p1a: Farigiraf|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|94/192
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|82/192|[from] Sandstorm
+|-damage|p1a: Farigiraf|44/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798742735
+|switch|p1b: Kingambit|Kingambit, L50, F|57/100
+|turn|10
+|
+|t:|1798742737
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-crit|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|StockvishDragonite
