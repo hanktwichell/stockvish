@@ -115,3 +115,5 @@ With the scoring repaired, player A won 1,004 of 2,000 when v1.14.1 played itsel
 - 2026-12-31 07:23 UTC: the question to the owner whether v1.15 should stop early is withdrawn: the owner has already given its account to Garchomp's test build after v1.15's 250 games with d-00 (relayed by the integrator). v1.16 follows v1.14.1 on StockvishDragonite.
 
 - 2026-12-31 08:35 UTC: **matches between engines, not the play-on study of people's replies, decide where moves come from.** v1.15 was the test of that question: the study had its moves ahead (+0.63 ±0.34 points a move), matches had them behind (148-252). The ladder agrees with the matches: v1.14.1 is 125 ±67 points ahead with d-00 (181-69 against 152-98), and was 65 ±74 ahead with the new Team S. The study stays a supporting check only. Dragonite's own moves are no longer a candidate as they are.
+
+- 2026-12-31 09:38 UTC: **v1.16 goes to best of three too.** It met the rule set beforehand: 621 of 1,200 with open sheets against v1.14.1 (bar 600) and no fault in 24 real sets with memory. Level or slightly stronger, not a proven gain; it replaces v1.14.1 under the owner's rule that a new version takes over.

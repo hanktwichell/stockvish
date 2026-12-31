@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 09:30 UTC
+Updated: 2026-12-31 09:38 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -40,7 +40,8 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
-- **v1.16 passed with open sheets: 621-579 against v1.14.1** (2026-12-31 09:30 UTC; 51.8 ±2.8%; 323 of 600 as A, 298 of 600 as B; bar 600; no fallbacks, errors or illegal answers). Running now: its fault check in 24 real best-of-three sets with memory, at ladder time (`/home/user/cache/v14/bo3f.sh`, then `bo3f_done`; not a strength measure). Without a fault it is proposed to the integrator for best of three in v1.14.1's place.
+- **v1.16 is proposed for best of three in v1.14.1's place** (2026-12-31 09:38 UTC). Fault check: 24 real best-of-three sets with memory at ladder time, new Team S against v1.14.1 with the other teams: 14-10 in sets, 34-25 in games (not a strength measure); 682 decisions, all by the mover, no fallbacks, errors or illegal answers, slowest 8.04 s. Spec: v1.16's below with `ots` for `cts`, `mw=0.9/4/0.35`, `style=greedy`, and without `um`, `by=` and `book=`; same memory file as v1.14.1's best of three. No run is going on this machine.
+- **v1.16 passed with open sheets: 621-579 against v1.14.1** (2026-12-31 09:30 UTC; 51.8 ±2.8%; 323 of 600 as A, 298 of 600 as B; bar 600; no fallbacks, errors or illegal answers). Then its fault check in 24 real best-of-three sets with memory, at ladder time (`/home/user/cache/v14/bo3f.sh`, then `bo3f_done`; done, above).
 - 2026-12-31 08:35 UTC: **the d-00 comparison is complete, 250 games each: v1.14.1 181-69, v1.15 152-98**; the integrator's ladder_fit puts v1.14.1 ahead by 125 ±67 points (v1.8 with 165-86 is 81 ±92 behind v1.14.1). v1.15 has left the ladder. **v1.16 is live on StockvishDragonite since 07:26 UTC** with the new Team S; its first 25 games are 12-13, too few to read. The open-sheet match v1.16 v v1.14.1 is still running.
 - **v1.16 is on main (a515a3c09) and passed the integrator's checks** (2026-12-31 07:23 UTC): on the ladder machine 18 previews at 8 s with a median of 70 searches (v1.14.1: 55), slowest 8.16 s; moves median 1.98 s, about 1,900 steps (v1.14.1: about 1,600); 12-0 in practice without faults. It takes over StockvishDragonite when v1.14.1's 250 games with d-00 end: new Team S, d-00, x-garchompz-floette, x-team-a-fake-out, team-01, all cautious, shared memory read only. v1.15 stops after its 250 with d-00; Garchomp's test build then takes Stockvish Bot (the owner's decision, relayed by the integrator). The question to the owner about stopping v1.15 early is withdrawn.
 - Finished (result above): v1.16 against v1.14.1 with open sheets (since 2026-12-31 06:47 UTC; best-of-three settings, greedy, no memory, single games, seeds 6801-6806 and 6901-6906, 600 from each seat; `/home/user/cache/v14/o20.sh`, about 2.8 h, then `o20_done`; rerun to resume). **Rule set before any counted game:** at least 600 of 1,200 and no fault = proposed for best of three in v1.14.1's place after a fault check with memory; under 600 = v1.14.1 stays there. Integrator, Versus and Salamence have been told of v1.16.
