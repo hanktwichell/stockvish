@@ -1217,3 +1217,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **May be said:** Garchomp beat Salamence v1.6 by 0.8 ± 0.7 points. It isn't shown to be better than v1.7's candidate and isn't expected to be.
 - **Next step:** a page by 18:00 UTC on at most three larger ideas worth 1.5 points or more, each with a check of one day at most.
 - **To the owner:** does "better than Salamence" mean v1.6 or always the newest version?
+
+## 2026-12-31 08:54: Larger ideas: one check approved, on idle machines
+
+- **Read:** `candidate/docs/BIGGER_IDEAS.md` (76ab1cd0d). The builder knows of nothing its own numbers let reach 1.5 points against strangers with the same teams. One idea isn't ruled out: a judge taught by about 20 times more games, 1 in 10 by its own reckoning, about 900 machine-hours.
+- **Decision:** only its check (about 75 machine-hours) is approved, on the idle track machines; the fault search keeps its helpers. A wider team screen helps all the owner's bots alike and is another project's field: no work now. Reading a player within the first game waits for track 1's told arm.
+- **Found:** the bar of +3 doesn't fit the page. Half of a perfect judge, halved again at one second, is about +0.75, not 1.5. The bar becomes 6 or the page shows why the second halving doesn't apply; written before the first game. Also asked: a small part replayed at one second, only new games counted, the interval by game.
