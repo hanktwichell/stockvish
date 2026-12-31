@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 14:25 UTC
+Updated: 2026-12-31 15:20 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -95,7 +95,7 @@ All on this session's machine. Raw games are only there; results are pushed at e
 
 - **Metagross v0.4, Team A finished 110-140** (performance 1920 ± 47; v0.3 154-97, 1944 ± 46). `ladder_fit.py`: 91 ± 80 below v0.3, and 89 ± 85 below with Team S Snow. No fault found; one strong opponent beat it 54-12. Posted on PR 3. Round 3 (x-forge-floette-kingambit) runs since 14:14 UTC. Going back to v0.3 would need the owner's yes.
 
-- **Salamence v1.7** (`a8775b4bb`, merged Dec 31; `salamence-v1.7` folder, client v1.16's) is tested here and waits for the side-by-side test of v1.4 and v1.6 to end. `sal17-switch.sh` (detached, log `sal17-switch.log`) then puts it in v1.6's place on the normal ladder by itself, first with Team S Snow. If the machine restarts before that: start `sal17-switch.sh` again, detached. Best of three stays with v1.6. Practice: 16-0, every decision its own. An earlier run at low priority went 10-0 with one move timed out after 7 s; starvation is the likely cause, not proven, so watch its first games.
+- **Salamence v1.7** plays the normal ladder on StockvishSalamence since 15:11 UTC Dec 31 (round 1: Team S Snow, 250 games; folder `salamence-v1.7`, client v1.16's, chosen in `ace.sh`). Best of three stays with v1.6. `sxs.sh` and `sal17-switch.sh` are finished: don't start them again. **The side-by-side test is read:** v1.6 175-75 (2208 ± 49), v1.4 168-82 (2178 ± 48); fit +23 ± 66, so level, and the rule kept v1.6. A practice move of v1.7 once timed out on a starved machine: look at `timeouts` in its log.
 1. Repeat the combined-bot test on newer games (see above).
 2. Send each round's result to its project at 250 games.
 3. Merge and switch versions **already approved** by the owner, once they pass: Dragonite v1.12 (one round, see above), Tyranitar v1.13 (both ladders), new Ditto versions (singles and doubles).
