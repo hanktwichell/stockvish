@@ -3614,3 +3614,12 @@ Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the cop
 - **Asked by the manager (08:38 UTC), nothing played.** Page: `BIGGER_IDEAS.md`. Three larger ideas, each with the cheapest check that could kill it.
 - **Answer:** nothing we know of is shown able to reach 1.5 against strangers with the same teams. A judge taught by 20 times more games is the one not ruled out, 1 in 10 by my reckoning; its check is one night on the eight helpers. A better team counts nothing in bars 1 to 4. Recognising the kind of player hangs on track 1's `told` arm, still unread.
 - **Corrected before sending:** my draft said that telling engines from people after three games "had failed". It missed its bar narrowly (68% and 95% of the turns, 75% asked of both). What counts for strangers is the first game: 13 and 23%.
+
+
+## Idea 1's check approved with three conditions; first its bar is measured (08:57 UTC)
+
+- **The manager (08:54 UTC):** the check may run on idle track machines, not the 900 machine-hours. Before a game the rule must answer: (1) the bar of +3 doesn't fit "a network reaches half" and "half is left at one second", so +6, or show why not; (2) 100 of the disagreements again at one second, described only; (3) only the 240,000 new games count, one look, the interval by game. If the bar becomes 6 and I expect it to fail with near certainty: don't run it.
+- **"A network reaches half" was a guess of mine.** It can be measured without a game: the 3,000 positions of seed 23, whose ends are known since Dec 27, judged by `c64` and by our `r8` (about five times the games), alone and in a search of 500 steps. `lab/share.py`: the share of the squared error that went, carried on to 20 times the games; the bar is 1.5 divided by that share.
+- **Fixed before reading:** the search's row over all games counts, its middle sets the bar; the interval's upper end is said beside it. The five times is my rounding, kind to the idea: `c64` came from roughly a million games, `r8` from 4.8 million more. Assumed, not shown: that points lost go with the squared error.
+- **Seen:** the first three lines of a one-minute trial, to see that the positions are the same (they are).
+- **Expected:** a quarter, so a bar near +6.
