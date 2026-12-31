@@ -1,0 +1,167 @@
+|t:|1798743713
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2245
+|player|p2|Opponent|265|2273
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798743722
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|165/165
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798743725
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798743727
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Sneasler
+|-damage|p2b: Sneasler|59/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798743727
+|switch|p2b: Delphox|Delphox, L50, M|100/100
+|turn|3
+|
+|t:|1798743729
+|detailschange|p2b: Delphox|Delphox-Mega, L50, M
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Delphox
+|-supereffective|p2b: Delphox|1
+|-damage|p2b: Delphox|39/100
+|move|p2b: Delphox|Psychic|p1a: Raichu
+|-damage|p1a: Raichu|51/165
+|move|p1a: Raichu|Focus Blast|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798743731
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Delphox
+|-supereffective|p2b: Delphox|1
+|-crit|p2b: Delphox
+|-damage|p2b: Delphox|0 fnt
+|faint|p2b: Delphox
+|move|p2a: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798743732
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798743734
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|move|p2b: Basculegion|Last Respects|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2a: Kingambit|Iron Head|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|175/207
+|
+|upkeep
+|turn|6
+|
+|t:|1798743737
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|76/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798743739
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|85/207
+|-unboost|p1a: Kingambit|def|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|turn|8
+|
+|t:|1798743741
+|move|p2a: Kingambit|Sucker Punch|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|29/100
+|
+|upkeep
+|
+|t:|1798743742
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|9
+|
+|t:|1798743744
+|move|p1b: Ninetales|Blizzard|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|StockvishDragonite
