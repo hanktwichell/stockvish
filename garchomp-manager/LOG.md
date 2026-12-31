@@ -1304,3 +1304,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Score 165-85, written down only.** Only 9 opponents, all of them bots by Showdown's rank. So it says nothing about people and is no strength claim.
 - **Consequence:** the first-guess counts against people can't be had from this round; the group without the bot rank is empty. The reading runs, totals come once. Nothing is tuned.
 - **Next:** Stockvish Bot is idle until the owner chooses.
+
+## 2026-12-31 17:36: Salamence plans another round of self-play from r8; no split
+- **Question (Salamence's session):** does a round for v1.8 clash with our plans, and does our builder carry the narrow network on?
+- **Decision:** no clash, on its own machine. No split: our narrow rounds ended after round 8, the wide rounds are closed (50.52 ± 0.64), the taught wide network at preview was not shown better (50.43 ± 0.69), and nothing new enters the build of Jan 8. Advised to wait for the perfect-judge check or to write a drop rule first.
+- **Also reported by it, not recounted:** v1.7 beat v1.6 in 1,091 of 2,000 best-of-three sets, 54.5 ± 1.9 (Showdown, open sheets, 1 s a move). First games 53.9 ± 2.2. More than our +0.78 ± 0.68; the conditions differ. Asked both sessions for the open and closed split of games that exist.
