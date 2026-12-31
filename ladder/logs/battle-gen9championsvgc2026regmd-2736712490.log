@@ -1,0 +1,134 @@
+|t:|1798673254
+|gametype|doubles
+|player|p1|Stockvish Bot|169|1987
+|player|p2|Opponent|265|1826
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Armarouge, L50, F|
+|teampreview|4
+|
+|t:|1798673263
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798673266
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|170/207
+|move|p2a: Raichu|Focus Blast|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Raichu
+|-damage|p2a: Raichu|5/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798673268
+|switch|p1b: Glimmora|Glimmora, L50, M|159/159
+|move|p2a: Raichu|Encore|p1a: Ceruledge
+|-start|p1a: Ceruledge|Encore
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|upkeep
+|
+|t:|1798673270
+|switch|p1b: Kingambit|Kingambit, L50, M|170/207
+|turn|3
+|
+|t:|1798673272
+|move|p1b: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1a: Glimmora|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|30/100
+|move|p2b: Kingambit|Iron Head|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/159
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|
+|upkeep
+|
+|t:|1798673274
+|switch|p2a: Armarouge|Armarouge, L50, F|100/100
+|-status|p2a: Armarouge|psn
+|turn|4
+|
+|t:|1798673276
+|switch|p1a: Raichu|Raichu, L50, F|165/165
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Armarouge|Armor Cannon|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-damage|p2a: Armarouge|87/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798673278
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Kingambit|Sucker Punch|p2a: Armarouge
+|-supereffective|p2a: Armarouge|1
+|-damage|p2a: Armarouge|0 fnt
+|faint|p2a: Armarouge
+|move|p2b: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|45/165
+|move|p1a: Raichu|Zap Cannon|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798673279
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-status|p2b: Indeedee|psn
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|6
+|
+|t:|1798673281
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Indeedee|Psychic|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Kingambit|136/207|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|
+|win|Stockvish Bot

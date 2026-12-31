@@ -1,0 +1,218 @@
+|t:|1798682448
+|gametype|doubles
+|player|p1|Opponent|101|2000
+|player|p2|StockvishSalamence|102|2168
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798682456
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798682459
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|170/189
+|cant|p2b: Staraptor|flinch
+|move|p2a: Ninetales|Blizzard|p1b: Primarina|[spread] p1a,p1b
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Sneasler|45/100
+|-damage|p1b: Primarina|83/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|89/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798682462
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p1b: Primarina|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|95/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798682462
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798682465
+|move|p2a: Ninetales|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Primarina|80/100
+|faint|p1a: Sneasler
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|24/100
+|move|p1b: Primarina|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Ninetales|78/150
+|-damage|p2b: Kingambit|135/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|29/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798682466
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|4
+|
+|t:|1798682468
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|51/100
+|move|p1a: Golisopod|Leech Life|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|24/150
+|-heal|p1a: Golisopod|69/100|[from] drain|[of] p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|35/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798682470
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2a: Ninetales|Encore|p1a: Golisopod
+|-start|p1a: Golisopod|Encore
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|1/100
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Kingambit|66/207
+|faint|p2a: Ninetales
+|
+|-weather|none
+|-heal|p1b: Primarina|6/100|[from] item: Leftovers
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|
+|t:|1798682471
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|6
+|
+|t:|1798682473
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|
+|-heal|p1b: Primarina|12/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798682476
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Primarina
+|-crit|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|21/100
+|
+|upkeep
+|
+|t:|1798682476
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|8
+|
+|t:|1798682478
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Golisopod
+|-damage|p1a: Golisopod|3/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Regidrago|Draco Meteor|p2a: Ceruledge
+|-damage|p2a: Ceruledge|3/150
+|-unboost|p1b: Regidrago|spa|2
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|40/150|[from] item: Sitrus Berry
+|
+|-end|p1a: Golisopod|Encore
+|upkeep
+|turn|9
+|
+|t:|1798682480
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|48/100
+|move|p1b: Regidrago|Draco Meteor|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|22/207
+|-unboost|p1b: Regidrago|spa|2
+|
+|upkeep
+|turn|10
+|
+|t:|1798682483
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|turn|11
+|
+|t:|1798682485
+|move|p1a: Golisopod|Protect||[still]
+|-fail|p1a: Golisopod
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|StockvishSalamence

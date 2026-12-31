@@ -1,0 +1,203 @@
+|t:|1798674326
+|gametype|doubles
+|player|p1|Opponent|265|1808
+|player|p2|StockvishTyranitar|265|2009
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798674334
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|177/177
+|switch|p2b: Garchomp|Garchomp, L50, F|193/193
+|turn|1
+|
+|t:|1798674337
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|59/193
+|move|p2a: Sneasler|Dire Claw|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|2
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p2b: Garchomp|Earth Power|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|
+|upkeep
+|
+|t:|1798674339
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|2
+|
+|t:|1798674341
+|switch|p2a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1b: Staraptor|Close Combat|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1a: Glimmora|Earth Power|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|80/202
+|
+|upkeep
+|turn|3
+|
+|t:|1798674343
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Incineroar|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|87/100
+|move|p2b: Garchomp|Dragon Pulse|p1b: Staraptor
+|-damage|p1b: Staraptor|32/100
+|cant|p1b: Staraptor|flinch
+|
+|upkeep
+|turn|4
+|
+|t:|1798674346
+|move|p2b: Garchomp|Earth Power|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/100
+|move|p1b: Staraptor|Close Combat|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Garchomp
+|move|p1a: Glimmora|Earth Power|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|upkeep
+|
+|t:|1798674348
+|switch|p2b: Sneasler|Sneasler, L50, M|177/177
+|switch|p2a: Rillaboom|Rillaboom, L50, F|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1798674350
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2b: Sneasler|155/177|[from] Spiky Shield|[of] p1a: Glimmora
+|
+|-heal|p2b: Sneasler|166/177|[from] Grassy Terrain
+|-heal|p1a: Glimmora|6/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798674352
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Sneasler|Rock Slide|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|92/100
+|-damage|p1b: Staraptor|17/100
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|20/177
+|-damage|p1b: Staraptor|0 fnt|[from] Recoil
+|faint|p1b: Staraptor
+|move|p2a: Rillaboom|Wood Hammer|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|60/100
+|-damage|p2a: Rillaboom|154/175|[from] Recoil
+|
+|-heal|p2b: Sneasler|31/177|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|164/175|[from] Grassy Terrain
+|-heal|p1a: Kingambit|66/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798674353
+|switch|p1b: Glimmora|Glimmora, L50, F|6/100
+|turn|7
+|
+|t:|1798674356
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|-damage|p2a: Rillaboom|143/175|[from] Spiky Shield|[of] p1b: Glimmora
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-heal|p2b: Sneasler|42/177|[from] Grassy Terrain
+|-heal|p1b: Glimmora|11/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|153/175|[from] Grassy Terrain
+|-heal|p1a: Kingambit|72/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798674358
+|move|p2b: Sneasler|Protect||[still]
+|-fail|p2b: Sneasler
+|move|p1b: Glimmora|Spiky Shield||[still]
+|-fail|p1b: Glimmora
+|move|p2a: Rillaboom|Grassy Glide|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: StockvishTyranitar|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-heal|p2b: Sneasler|53/177|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|163/175|[from] Grassy Terrain
+|-heal|p1a: Kingambit|78/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798674360
+|move|p1a: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|6/177
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|win|StockvishTyranitar

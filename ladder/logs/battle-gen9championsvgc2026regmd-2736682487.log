@@ -1,0 +1,158 @@
+|t:|1798668573
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2228
+|player|p2|Opponent|acetrainerf|2126
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798668583
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798668585
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Raichu|Fake Out|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Basculegion|78/100|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798668586
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798668588
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Sneasler|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|194/207
+|cant|p1b: Kingambit|flinch
+|move|p2a: Raichu|Encore|p1b: Kingambit
+|-start|p1b: Kingambit|Encore
+|move|p1a: Ceruledge|Bitter Blade|p2a: Raichu
+|-damage|p2a: Raichu|13/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798668591
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|upkeep
+|
+|t:|1798668591
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798668593
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798668595
+|switch|p1a: Kingambit|Kingambit, L50, F|194/207
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|18/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|153/189
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|160/207
+|
+|upkeep
+|turn|6
+|
+|t:|1798668597
+|move|p1a: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|55/100
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|126/189
+|-status|p1b: Staraptor|slp
+|
+|upkeep
+|turn|7
+|
+|t:|1798668599
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|cant|p1b: Staraptor|slp
+|move|p2b: Sneasler|Close Combat|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|
+|upkeep
+|turn|8
+|
+|t:|1798668601
+|cant|p1b: Staraptor|slp
+|move|p2b: Sneasler|Dire Claw|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|119/150
+|-status|p1a: Ceruledge|psn
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-heal|p1a: Ceruledge|150/150 psn|[from] drain|[of] p2b: Sneasler
+|faint|p2b: Sneasler
+|
+|win|StockvishSalamence

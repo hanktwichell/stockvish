@@ -1,0 +1,118 @@
+|t:|1798661801
+|gametype|doubles
+|player|p1|Opponent|acetrainerf|1973
+|player|p2|StockvishTyranitar|265|2070
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798661809
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|184/184
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|turn|1
+|
+|t:|1798661812
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Iron Head|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|22/184
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|cant|p2a: Glimmora|flinch
+|move|p2b: Ceruledge|Bitter Blade|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|55/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798661814
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Ceruledge|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p1b: Kingambit|Low Kick|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|upkeep
+|
+|t:|1798661816
+|switch|p2a: Raichu|Raichu, L50, F|151/151
+|turn|3
+|
+|t:|1798661819
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Kingambit|Sucker Punch|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1a: Salamence|Double-Edge|p2a: Ceruledge
+|-damage|p2a: Ceruledge|41/182
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|86/182|[from] item: Sitrus Berry
+|-damage|p1a: Salamence|74/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798661819
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798661824
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Salamence|Double-Edge|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|-damage|p1a: Salamence|59/100|[from] Recoil
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798661826
+|move|p1a: Salamence|Double-Edge|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|158/207
+|-damage|p1a: Salamence|50/100g|[from] Recoil
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

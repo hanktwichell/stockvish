@@ -95,3 +95,15 @@ Dragonite's own moves are level with v1.14.1's on people's real replies with ope
 
 ## 2026-12-30 03:25 UTC: the referee (`rf=0.02/512`) is dropped as v1.16
 It won 267 of 600 closed-sheet games against v1.14.1 (44.5%); the rule set beforehand asked for 288. The match shares went 39, 44, 51, 46, 43 and 44 of 100. It overruled v1.14.1's move on 1,218 of 4,634 turns. On people's real replies it had looked better (+0.65 ±0.29 points a move), as v1.15's own moves did before losing 148-252. So the two yardsticks disagree twice in the same direction: moves our play-ons prefer lose to v1.14.1. Either the play-on judges favour such moves wrongly, or matches between engines don't stand for people. The margin isn't tuned again on the same turns. v1.15's 250 ladder games decide which yardstick to trust.
+
+## 2026-12-30 20:33 UTC: v1.16 is built on v1.14.1's moves, not v1.15's
+v1.15's ladder round (176-74) is 65 ±74 points behind v1.14.1's with the same team, and Versus has it 58 behind. Neither account nor time was the same, and the ladder interval includes zero; but both yardsticks agree, and the one that favoured v1.15 (play-ons judged on people's replies, +0.63 ±0.34 points a move) also favoured the referee, which lost 267-333. That study is no longer enough to change where moves come from: a new source must also hold its own in matches.
+
+## 2026-12-30 21:59 UTC: the v1.16 candidate fails, and the match setup is tested against itself
+v1.14.1 with the position repairs won 262 of 600 against v1.14.1; the rule asked for 288. It doesn't become v1.16. The only code that differs in its mover is `position.rs`, so either a repair costs strength or the setup disadvantages player A, whom the referee (267-333) also was. v1.14.1 now plays itself on the same seeds. If A's wins fall outside 276-324 of 600 the setup is unfair, and earlier results from it are doubted too; the failed candidates then get new matches on new seeds, not a recount of these.
+
+## 2026-12-30 23:27 UTC: the control match is void; the seats are swapped instead
+v1.14.1 against itself gave exactly 50 of 100 six times, because `battle.js` told the winner by name and both players had the same one: always p1. That says nothing about the setup. Only matches of a version against itself were affected. Instead of repeating it, the candidate plays 600 new games as player B: that tests the seat and the candidate at once (the reading, set beforehand, is in STATE.md). The candidate stays failed unless the setup proves unfair.
+
+## 2026-12-31 01:33 UTC: the match setup is fair; the repairs alone are not v1.16
+With the scoring repaired, player A won 1,004 of 2,000 when v1.14.1 played itself. The candidate's 572 of 1,200 is therefore its result: it missed its rule and shows no gain. Neither failed candidate gets another match. The repairs stay (they match Showdown) and go into the next candidate together with something that should add strength. A match is now also read against the known noise: 600 games give ±4 points, so a single 44% isn't proof of a harmful change.

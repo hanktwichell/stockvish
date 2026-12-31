@@ -1,0 +1,166 @@
+|t:|1798668807
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2081
+|player|p2|Opponent|acetrainerf|2110
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798668816
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798668818
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Ninetales|Blizzard|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|81/100
+|move|p2b: Basculegion|Wave Crash|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798668820
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Raichu|Zap Cannon|p1a: Ninetales
+|-damage|p1a: Ninetales|48/150
+|-status|p1a: Ninetales|par
+|move|p1a: Ninetales|Blizzard|p2a: Raichu
+|-damage|p2a: Raichu|42/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798668821
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798668823
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Ninetales
+|-crit|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p2b: Sneasler|Close Combat|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798668824
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|4
+|
+|t:|1798668828
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Raichu|Focus Blast|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Sneasler|Close Combat|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798668830
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Sneasler|Close Combat|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798668832
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Sneasler
+|-damage|p2b: Sneasler|62/100
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Raichu|Encore|p1b: Ceruledge
+|-start|p1b: Ceruledge|Encore
+|
+|upkeep
+|
+|t:|1798668833
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|7
+|
+|t:|1798668835
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|91/100
+|move|p2a: Raichu|Focus Blast|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|upkeep
+|
+|t:|1798668835
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|8
+|
+|t:|1798668837
+|move|p1a: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Raichu|Encore|p1a: Raichu
+|-start|p1a: Raichu|Encore
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|win|StockvishMetagross

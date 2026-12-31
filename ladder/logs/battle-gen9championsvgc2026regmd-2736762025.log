@@ -1,0 +1,221 @@
+|t:|1798681467
+|gametype|doubles
+|player|p1|Opponent|101|1979
+|player|p2|Stockvish Bot|169|2058
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798681476
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798681479
+|switch|p2b: Raichu|Raichu, L50, M|165/165
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798681482
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|85/100
+|move|p2a: Ninetales|Blizzard|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|81/100
+|-damage|p1b: Sneasler|32/100
+|cant|p1b: Sneasler|flinch
+|move|p1a: Kingambit|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|-damage|p1a: Kingambit|71/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798681485
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|turn|3
+|player|p2|
+|player|p2|Stockvish Bot|169|
+|player|p2|Stockvish Bot|169|
+|
+|t:|1798681505
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|36/165
+|-damage|p1a: Kingambit|61/100|[from] item: Life Orb
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798681507
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Dondozo
+|-damage|p1b: Dondozo|82/100
+|move|p1a: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1a: Kingambit|52/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|88/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798681507
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Dondozo|atk|1
+|turn|5
+|
+|t:|1798681509
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|move|p1b: Dondozo|Rock Slide|p2a: Ceruledge|[spread] 
+|-activate|p2a: Ceruledge|move: Protect
+|-miss|p1b: Dondozo|p2b: Staraptor
+|
+|-weather|none
+|-heal|p1b: Dondozo|95/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798681510
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|turn|6
+|
+|t:|1798681512
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Dondozo|Rock Slide|p2a: Staraptor|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|90/178
+|
+|-heal|p1b: Dondozo|100/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798681514
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Dondozo|Rock Slide|p2b: Ceruledge|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|100/192
+|move|p2a: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|89/100
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|
+|-heal|p1b: Dondozo|95/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798681516
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Dondozo|Rock Slide|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|2/178
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|46/178|[from] item: Sitrus Berry
+|
+|-heal|p1b: Dondozo|100/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798681518
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Dondozo|Rock Slide|p2b: Staraptor|[spread] p2b
+|-activate|p2a: Ceruledge|move: Protect
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|8/192
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|88/100
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|
+|-heal|p1b: Dondozo|94/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798681520
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Dondozo|Rock Slide|p2a: Ceruledge|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|-heal|p1b: Dondozo|100/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798681522
+|move|p1b: Dondozo|Order Up|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent

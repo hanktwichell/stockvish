@@ -1,0 +1,152 @@
+|t:|1798668551
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2082
+|player|p2|Opponent|acetrainerf|2108
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798668559
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p1b: Incineroar|Incineroar, L50, F|202/202
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sylveon|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798668562
+|switch|p1b: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|152/175
+|move|p2a: Sylveon|Hyper Voice|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-damage|p1b: Rillaboom|97/175
+|
+|-heal|p1b: Rillaboom|107/175|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798668564
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|55/181
+|move|p1a: Floette|Dazzling Gleam|p2a: Sylveon|[spread] p2a,p2b
+|-damage|p2a: Sylveon|58/100
+|-damage|p2b: Sneasler|32/100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|-damage|p1b: Rillaboom|70/175|[from] Recoil
+|
+|-heal|p2b: Sneasler|38/100|[from] Grassy Terrain
+|-heal|p1a: Floette|66/181|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|80/175|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798668565
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|3
+|
+|t:|1798668567
+|switch|p1b: Dragapult|Dragapult, L50, M|163/163
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Salamence|Double-Edge|p1b: Dragapult
+|-damage|p1b: Dragapult|18/163
+|-damage|p2a: Salamence|74/100|[from] Recoil
+|move|p2b: Sneasler|Close Combat|p1b: Dragapult
+|-immune|p1b: Dragapult
+|
+|-heal|p1b: Dragapult|28/163|[from] Grassy Terrain
+|-heal|p2b: Sneasler|43/100|[from] Grassy Terrain
+|-heal|p1a: Floette|77/181|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798668570
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Dragapult|Shadow Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Dragapult|12/163|[from] item: Life Orb
+|move|p1a: Floette|Dazzling Gleam|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|-heal|p1b: Dragapult|22/163|[from] Grassy Terrain
+|-heal|p1a: Floette|88/181|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798668571
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798668573
+|switch|p1a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p2b: Basculegion|Aqua Jet|p1b: Dragapult
+|-resisted|p1b: Dragapult|1
+|-damage|p1b: Dragapult|4/163
+|move|p1b: Dragapult|Draco Meteor|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-unboost|p1b: Dragapult|spa|2
+|faint|p2a: Salamence
+|-damage|p1b: Dragapult|0 fnt|[from] item: Life Orb
+|faint|p1b: Dragapult
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798668575
+|switch|p1b: Rillaboom|Rillaboom, L50, M|80/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|6
+|
+|t:|1798668577
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|22/100
+|move|p2b: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Incineroar|Throat Chop|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|StockvishTyranitar

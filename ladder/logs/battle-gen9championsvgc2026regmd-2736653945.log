@@ -1,0 +1,217 @@
+|t:|1798664380
+|gametype|doubles
+|player|p1|Opponent|2|1727
+|player|p2|StockvishTyranitar|265|1959
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Talonflame, L50, F|
+|poke|p1|Pawmot, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798664406
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Pawmot|Pawmot, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|184/184
+|switch|p2b: Raichu|Raichu, L50, F|151/151
+|turn|1
+|
+|t:|1798664417
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Raichu|Fake Out|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2a: Glimmora|Sludge Bomb|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798664427
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Dondozo|Earthquake|p2b: Raichu|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-supereffective|p2a: Glimmora|2
+|-crit|p2a: Glimmora
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/184
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Glimmora|Sludge Bomb|p1a: Dondozo
+|-damage|p1a: Dondozo|73/100
+|
+|-heal|p1a: Dondozo|79/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798664437
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2a: Glimmora|Sludge Bomb|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|85/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798664447
+|move|p2b: Raichu|Zap Cannon|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|18/100
+|-status|p1a: Dondozo|par
+|move|p2a: Glimmora|Sludge Bomb|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|upkeep
+|
+|t:|1798664448
+|switch|p1a: Glimmora|Glimmora, L50, F|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1a: Glimmora
+|turn|5
+|
+|t:|1798664458
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Tatsugiri|Hydro Pump|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p1a: Glimmora|Earth Power|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|upkeep
+|
+|t:|1798664460
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798664470
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Raichu|Zap Cannon|p1b: Tatsugiri
+|-activate|p1b: Tatsugiri|move: Protect
+|move|p1a: Glimmora|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|11/151
+|-damage|p1a: Glimmora|90/100|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|
+|t:|1798664480
+|move|p2b: Raichu|Zap Cannon|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|40/100
+|-status|p1b: Tatsugiri|par
+|move|p1a: Glimmora|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|41/207
+|-damage|p1a: Glimmora|81/100|[from] item: Life Orb
+|cant|p1b: Tatsugiri|par
+|move|p2a: Kingambit|Iron Head|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: StockvishTyranitar|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|upkeep
+|
+|t:|1798664481
+|switch|p1a: Pawmot|Pawmot, L50, F|100/100
+|turn|8
+|
+|t:|1798664491
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Pawmot|Double Shock|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-start|p1a: Pawmot|typechange|???/Fighting|[from] move: Double Shock
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798664491
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|178/178
+|-status|p2a: Ninetales|psn
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|9
+|
+|t:|1798664497
+|move|p2b: Raichu|Focus Blast|p1a: Pawmot
+|-damage|p1a: Pawmot|21/100
+|move|p1a: Pawmot|Close Combat|p2a: Ninetales
+|-damage|p2a: Ninetales|94/178 psn
+|-unboost|p1a: Pawmot|def|1
+|-unboost|p1a: Pawmot|spd|1
+|move|p2a: Ninetales|Blizzard|p1a: Pawmot|[spread] p1a,p1b
+|-damage|p1a: Pawmot|0 fnt
+|-damage|p1b: Tatsugiri|1/100 par
+|faint|p1a: Pawmot
+|move|p1b: Tatsugiri|Hydro Pump|p2a: Ninetales|[miss]
+|-miss|p1b: Tatsugiri|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|72/178 psn|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1798664502
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Tatsugiri
+|-activate|p1b: Tatsugiri|move: Protect
+|move|p2a: Ninetales|Freeze-Dry|p1b: Tatsugiri
+|-activate|p1b: Tatsugiri|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|50/178 psn|[from] psn
+|upkeep
+|turn|11
+|
+|t:|1798664507
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|win|StockvishTyranitar

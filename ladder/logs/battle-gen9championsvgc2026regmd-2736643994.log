@@ -1,0 +1,200 @@
+|t:|1798662912
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1990
+|player|p2|Opponent|101|1926
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798662920
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798662931
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Regidrago|Draco Meteor|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Ninetales|Blizzard|p2b: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Regidrago|13/100
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798662940
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Regidrago|Draco Meteor|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|91/207
+|-unboost|p2a: Regidrago|spa|2
+|-damage|p2a: Regidrago|3/100|[from] item: Life Orb
+|move|p1a: Ninetales|Blizzard|p2b: Heatran|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Heatran|94/100
+|faint|p2a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798662942
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|3
+|
+|t:|1798662952
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p2b: Heatran|Heat Wave|p1a: Ninetales|[spread] 
+|-activate|p1a: Ninetales|move: Protect
+|-start|p1b: Ceruledge|ability: Flash Fire
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798662959
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Heatran|Power Gem|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|36/150
+|move|p1a: Ninetales|Blizzard|p2b: Heatran|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|88/100
+|move|p1b: Ceruledge|Bitter Blade|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798662964
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Staraptor|Close Combat|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p1b: Ninetales|Blizzard|p2b: Heatran|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Staraptor|29/100
+|-damage|p2b: Heatran|82/100
+|move|p2b: Heatran|Earth Power|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|52/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|89/150|[from] item: Sitrus Berry
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798662969
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|79/100
+|-singleturn|p2a: Staraptor|move: Roost
+|move|p1b: Ninetales|Freeze-Dry|p2a: Staraptor
+|-damage|p2a: Staraptor|48/100
+|move|p2b: Heatran|Earth Power|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798662975
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|98/100
+|-singleturn|p2a: Staraptor|move: Roost
+|move|p1a: Ninetales|Blizzard|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Staraptor|59/100
+|-damage|p2b: Heatran|76/100
+|move|p2b: Heatran|Power Gem|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|upkeep
+|
+|t:|1798662975
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|189/189
+|turn|8
+|
+|t:|1798662978
+|move|p2a: Staraptor|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2a: Staraptor|26/100|[from] Recoil
+|move|p2b: Heatran|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|upkeep
+|
+|t:|1798662981
+|switch|p1a: Kingambit|Kingambit, L50, M|91/207
+|turn|9
+|
+|t:|1798662983
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Heatran|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

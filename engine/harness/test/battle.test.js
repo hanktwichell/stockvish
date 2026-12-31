@@ -29,6 +29,16 @@ test('heuristic vs random completes without rejected choices', async () => {
   assert.deepStrictEqual(res.errors, []);
 });
 
+test('two players of the same name: the winner is the side that won, not always p1', async () => {
+  const won = {p1: 0, p2: 0, '': 0};
+  for (let g = 0; g < 12; g++) {
+    const res = await runBattle({seed: 300 + g, p1: {name: 'same', team: teams[g % 10].sets, player: randomPlayer()},
+      p2: {name: 'same', team: teams[(g + 1) % 10].sets, player: randomPlayer()}});
+    won[res.winner]++;
+  }
+  assert.ok(won.p1 > 0 && won.p2 > 0, JSON.stringify(won));
+});
+
 test('every enumerated joint choice is accepted by Showdown', async () => {
   // check enumeration against the simulator on the first decisions of a few games
   const {Battle, dex} = require('../lib/sd');
