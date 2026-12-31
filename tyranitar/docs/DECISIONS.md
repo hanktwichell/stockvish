@@ -708,3 +708,19 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Caveat: the range is about 48.4 to 54.6, and Versus's full matches have Salamence v1.6 at only about 52% against us, so the match cannot rule out
   that the whole (small) gap is in the turns either.
 - No decision yet on what to build. (b) `oj` (our judge in their search) has run since 20:28; v1.15's direction follows it.
+
+## 2026-12-31: swap match (b), and v1.15's first candidate is a judge and move-network refit (about 22:50 UTC)
+- `oj` ended 22:48: Salamence v1.7's search and moves with our judge against v1.14: 48.2% ± 3.1 (800 games, the same as (a)); (a) minus (b) +3.2 ± 4.1.
+  Within the error: nothing is proven by the matches.
+- Decided: refit the judge, and the move network from the same data. Why: (b) points the same way as the log loss on new real games, where their judges
+  are measurably better. A judgement call, not the fixed rule ((a) was not clearly above 50%). Caution: earlier lower-loss judges gave nothing in matches.
+- `S/w18/fit.sh`, from about 22:52: 100,000 games by `v17-battle`'s policy (seed 12); `jr.net` from `judge.net` (target 0.35 our judge, the rest 0.9 the
+  mean of `v17-battle`, `v15-battle`, `v15-preview` and 0.1 the result); `mr.net` from `moves.net` on `v17-battle`'s policy.
+- Reading: `jr.net` goes to a match only if its log loss on the new real ladder positions (`versus_net`) is below `judge.net`'s by more than the error;
+  `mr.net` only if it agrees clearly better with `v17-battle`'s choices on held-out positions. Then 800-game screens at 2 s against v1.14 (same fours)
+  before the full pass rule.
+
+## 2026-12-31: v1.14's results after v1.15 started (Versus and Integrator)
+- Dragonite v1.16: open 923-1,102 (45.6% ± 1.9), sets 305-370; closed 1,098-1,152 (48.8 ± 2.1).
+- Ladder round 2 (Floette + Garchomp-Z): 139-112, opponents 2018, performance 2059 ± 46, peak 2163, 12 opponents; `ladder_fit` -14 ± 82 vs v1.13,
+  -147 ± 91 vs v1.12 (counts games, not opponents; new AMX machine from 19:56, about twice the searches).
