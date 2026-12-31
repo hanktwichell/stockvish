@@ -126,3 +126,11 @@ Only if seed 100 passes. `full.sh`: 8-bit `q128` at 2 s a move and 8 s of previe
 Passed, it is v0.5 and goes to PR 3 for the integrator's checks. `src/main.rs` is then built from the same commit.
 
 **Result (Dec 31, 21:08 UTC): confirmed. `q128` 52.5% ± 1.3 against n122 at equal time (seed 100, 4,000 games; 52.7, 52.3, 50.4, 54.5).** The full-time test follows.
+
+**Result (Dec 31, 23:30 UTC): passed. 317-283, 52.8% [49.1, 56.5] against Salamence v1.3; on the same pairs +5.2 [-0.1, +10.5] against v0.3 and +4.3 [-0.9, +9.5] against v0.4; no illegal, late or fallback moves.** Records: `../../results/v05/`.
+`python3 match/compare_arms.py results/v05/full-s13-v05 results/ladder-model/full-s13-v03`.
+
+## The ladder's machine has tiles now (rule written Dec 31, 23:45 UTC, before the match)
+The integrator (21:29 UTC): since 19:56 UTC the ladder machine has AMX. Everything above was tested without it. With tiles n122 cost 24 to 26 µs a position and `q128` 45 (1.9 times as much; without them 1.4 times): the tiles were still fed 16-bit floats.
+Now they take the 8-bit numbers (`Bytes::tiles`, the same results to the last bit as without tiles, tested): 38 µs, 1.5 times n122's.
+- `TILES=1 match.sh`: `q128` against n122 at equal time with tiles, 400 ms, 2,000 games, seed 103. 50.5% or more: v0.5 is offered. Less: not offered for this machine until it is faster.

@@ -19,7 +19,7 @@ pub const TRUNK: usize = T * D;
 /// A layer, plain and (made on first use) laid out for `Mat::go`.
 struct Lin { w: Vec<f32>, b: Vec<f32>, m: OnceLock<Mat>, q: OnceLock<Bytes> }
 impl Lin {
-    /// `go` in 8-bit whole numbers where the processor has them and no tiles: for the layers, which are nearly all the work.
+    /// `go` in 8-bit whole numbers where the processor has them: for the layers, which are nearly all the work.
     fn quick(&self, rows: usize, x: &[f32], xh: &mut Vec<u16>, xq: &mut Vec<u8>, out: &mut [f32], exact: bool) {
         if exact || !bytes() { return self.go(rows, x, xh, out, exact); }
         let m = self.b.len();

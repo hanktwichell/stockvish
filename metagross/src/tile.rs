@@ -128,18 +128,22 @@ impl Mat {
     }
 }
 
-/// The same product in 8-bit whole numbers, for processors without tiles: the weights rounded output by output, each row of inputs spread over 0-255 between its own
+/// The same product in 8-bit whole numbers, by 512-bit instructions or, for eight rows and more, by the tiles (the same numbers to the last bit): the weights rounded output by output, each row of inputs spread over 0-255 between its own
 /// smallest and largest number. Four times as many products an instruction as with 32-bit floats. `$MG_NOBYTES` turns it off.
 pub struct Bytes { n: usize, m: usize, w: Vec<Line<[i8; 64]>>, /** An output's weight step. */ s: Vec<f32>, /** The sum of an output's weights: what a row's smallest number adds. */ t: Vec<f32>, b: Vec<f32> }
 pub fn bytes() -> bool {
     static H: OnceLock<bool> = OnceLock::new();
     *H.get_or_init(|| {
         #[cfg(target_arch = "x86_64")]
-        { !have() && wide() && is_x86_feature_detected!("avx512bw") && is_x86_feature_detected!("avx512vnni") && std::env::var("MG_NOBYTES").is_err() }
+        { wide() && is_x86_feature_detected!("avx512bw") && is_x86_feature_detected!("avx512vnni") && std::env::var("MG_NOBYTES").is_err() }
         #[cfg(not(target_arch = "x86_64"))]
         { false }
     })
 }
+/// Whether the tiles have the 8-bit product (bit 25).
+#[cfg(target_arch = "x86_64")]
+#[allow(unused_unsafe)]
+fn whole() -> bool { static H: OnceLock<bool> = OnceLock::new(); *H.get_or_init(|| have() && unsafe { std::arch::x86_64::__cpuid_count(7, 0) }.edx >> 25 & 1 == 1) }
 impl Bytes {
     /// `w` is stored [in][out]; inputs a multiple of 16, outputs of 32.
     pub fn new(w: &[f32], b: &[f32], n: usize, m: usize) -> Bytes {
@@ -156,6 +160,56 @@ impl Bytes {
         let (n, m) = (self.n, self.m);
         assert!(bytes() && x.len() >= rows * n && out.len() >= rows * m);
         if xq.len() < rows * n { xq.resize(rows * n, 0) }
+        #[cfg(target_arch = "x86_64")]
+        // SAFETY: as below, and `whole()` says the tiles have the 8-bit product
+        if rows >= 8 && n % 64 == 0 && whole() { return unsafe { self.tiles(rows, x, xq, out) }; }
+        self.words(rows, x, xq, out)
+    }
+    /// `go` by the tiles; `xq` holds `rows * n`.
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx512f,avx512bw")]
+    unsafe fn tiles(&self, rows: usize, x: &[f32], xq: &mut [u8], out: &mut [f32]) {
+        use std::arch::x86_64::*;
+        let (n, m) = (self.n, self.m);
+        let mut lo = [(0f32, 0f32); 16];
+        // 0, 1 sums and 2 inputs of sixteen rows; 3, 4, 5 the same of the rows left over; 6, 7 weights
+        let (mut mine, mut was) = (ours(), Cfg([0; 64]));
+        if rows % 16 > 0 { for t in 3..6 { mine.0[48 + t] = (rows % 16) as u8 } }
+        asm!("sttilecfg [{w}]", "ldtilecfg [{m}]", w = in(reg) &mut was, m = in(reg) &mine, options(nostack));
+        #[repr(C, align(64))]
+        struct Sums([i32; 512]);
+        let mut z = Sums([0; 512]);
+        for r0 in (0..rows).step_by(16) {
+            let k = 16.min(rows - r0);
+            for r in 0..k { lo[r] = spread(x.as_ptr().add((r0 + r) * n), n, xq.as_mut_ptr().add((r0 + r) * n)) }
+            for c in (0..m).step_by(32) {
+                let w = (self.w.as_ptr() as *const i8).add(c * n);
+                let q = xq.as_ptr().add(r0 * n);
+                if k == 16 {
+                    asm!("tilezero tmm0", "tilezero tmm1", options(nostack, nomem));
+                    for i in 0..n / 64 { asm!("tileloadd tmm2, [{a} + {n}*1]", "tileloadd tmm6, [{b} + {s}*1]", "tileloadd tmm7, [{d} + {s}*1]", "tdpbusd tmm0, tmm2, tmm6", "tdpbusd tmm1, tmm2, tmm7",
+                        a = in(reg) q.add(64 * i), n = in(reg) n, b = in(reg) w.add(2048 * i), d = in(reg) w.add(2048 * i + 64), s = in(reg) 128usize, options(nostack, readonly)); }
+                    asm!("tilestored [{t} + {s}*1], tmm0", "tilestored [{u} + {s}*1], tmm1", t = in(reg) z.0.as_mut_ptr(), u = in(reg) z.0.as_mut_ptr().add(16), s = in(reg) 128usize, options(nostack));
+                } else {
+                    asm!("tilezero tmm3", "tilezero tmm4", options(nostack, nomem));
+                    for i in 0..n / 64 { asm!("tileloadd tmm5, [{a} + {n}*1]", "tileloadd tmm6, [{b} + {s}*1]", "tileloadd tmm7, [{d} + {s}*1]", "tdpbusd tmm3, tmm5, tmm6", "tdpbusd tmm4, tmm5, tmm7",
+                        a = in(reg) q.add(64 * i), n = in(reg) n, b = in(reg) w.add(2048 * i), d = in(reg) w.add(2048 * i + 64), s = in(reg) 128usize, options(nostack, readonly)); }
+                    asm!("tilestored [{t} + {s}*1], tmm3", "tilestored [{u} + {s}*1], tmm4", t = in(reg) z.0.as_mut_ptr(), u = in(reg) z.0.as_mut_ptr().add(16), s = in(reg) 128usize, options(nostack));
+                }
+                for h in [0, 16] {
+                    let (s, t, b) = (_mm512_loadu_ps(self.s.as_ptr().add(c + h)), _mm512_loadu_ps(self.t.as_ptr().add(c + h)), _mm512_loadu_ps(self.b.as_ptr().add(c + h)));
+                    for r in 0..k {
+                        let v = _mm512_cvtepi32_ps(_mm512_loadu_si512(z.0.as_ptr().add(32 * r + h) as *const _));
+                        _mm512_storeu_ps(out.as_mut_ptr().add((r0 + r) * m + c + h), _mm512_fmadd_ps(v, _mm512_mul_ps(s, _mm512_set1_ps(lo[r].1)), _mm512_fmadd_ps(t, _mm512_set1_ps(lo[r].0), b)));
+                    }
+                }
+            }
+        }
+        asm!("ldtilecfg [{w}]", w = in(reg) &was, options(nostack, readonly));
+    }
+    /// `go` by 512-bit instructions.
+    fn words(&self, rows: usize, x: &[f32], xq: &mut [u8], out: &mut [f32]) {
+        let (n, m) = (self.n, self.m);
         #[cfg(target_arch = "x86_64")]
         // SAFETY: the lengths are checked above and `bytes()` says the instructions exist
         unsafe {
@@ -219,15 +273,18 @@ mod tests {
     }
     #[test]
     fn bytes_match_plain_sums() {
-        if !bytes() { eprintln!("tiles, or no 8-bit products: nothing tested (run it with MG_NOTILES=1)"); return; }
+        if !bytes() { eprintln!("no 8-bit products: nothing tested"); return; }
         let (n, m) = (128, 384);
         let f = |i: usize| ((i * 7919 % 1009) as f32 / 1009.0) - 0.5;
         let (w, b): (Vec<f32>, Vec<f32>) = ((0..n * m).map(f).collect(), (0..m).map(f).collect());
         let mat = Bytes::new(&w, &b, n, m);
-        for rows in 1..=20 {
+        for rows in 1..=40 {
             let x: Vec<f32> = (0..rows * n).map(|i| 3.0 * f(i + 31) + 0.5).collect();
             let mut out = vec![0f32; rows * m];
             mat.go(rows, &x, &mut vec![], &mut out);
+            let mut two = vec![0f32; rows * m];
+            mat.words(rows, &x, &mut vec![0; rows * n], &mut two);
+            assert!(out == two, "{rows} rows: tiles and instructions differ");
             // rounding both to a 250th: errors of a hundredth on sums of 128 products
             for r in 0..rows { for j in 0..m { let want: f32 = b[j] + (0..n).map(|i| x[r * n + i] * w[i * m + j]).sum::<f32>(); assert!((want - out[r * m + j]).abs() < 0.1, "{want} {}", out[r * m + j]); } }
         }
