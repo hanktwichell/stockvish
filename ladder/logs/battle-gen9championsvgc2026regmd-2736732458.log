@@ -1,0 +1,202 @@
+|t:|1798676525
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2105
+|player|p2|Opponent|acetrainerf|2025
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798676533
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798676535
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798676537
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Raichu|Focus Blast|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|67/100
+|move|p2b: Basculegion|Wave Crash|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|-damage|p2b: Basculegion|78/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798676538
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1798676540
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|-damage|p2b: Basculegion|66/100|[from] Spiky Shield|[of] p1b: Glimmora
+|move|p2a: Sneasler|Close Combat|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|-damage|p2a: Sneasler|54/100|[from] Spiky Shield|[of] p1b: Glimmora
+|
+|upkeep
+|turn|4
+|
+|t:|1798676543
+|move|p2b: Basculegion|Aqua Jet|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|68/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1a: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|14/100
+|move|p2a: Sneasler|Close Combat|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|
+|upkeep
+|
+|t:|1798676543
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|5
+|
+|t:|1798676546
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Basculegion|Aqua Jet|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|46/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|83/150|[from] item: Sitrus Berry
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Ceruledge|Bitter Blade|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|24/100
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2a: Kingambit
+|
+|upkeep
+|turn|6
+|
+|t:|1798676548
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|163/207
+|move|p2a: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|133/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798676549
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-status|p2b: Raichu|tox
+|turn|7
+|
+|t:|1798676551
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Raichu
+|-damage|p2b: Raichu|62/100 tox
+|move|p2b: Raichu|Encore|p1a: Ceruledge
+|-start|p1a: Ceruledge|Encore
+|move|p2a: Kingambit|Low Kick|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-damage|p2b: Raichu|56/100 tox|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798676554
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|16/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Raichu|Encore|p1b: Kingambit
+|-start|p1b: Kingambit|Encore
+|
+|-damage|p2b: Raichu|44/100 tox|[from] psn
+|upkeep
+|
+|t:|1798676554
+|switch|p2a: Sneasler|Sneasler, L50, F|14/100
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2a: Sneasler
+|turn|9
+|
+|t:|1798676558
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Sneasler|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|121/207
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|cant|p1b: Kingambit|flinch
+|
+|-damage|p2b: Raichu|25/100 tox|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1798676562
+|move|p2b: Raichu|Protect||[still]
+|-fail|p2b: Raichu
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1b: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|StockvishMetagross
