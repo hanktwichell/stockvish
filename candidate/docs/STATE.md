@@ -31,7 +31,7 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **The early ladder test of `g3` is over** (Dec 31, 08:33 to 17:11 UTC, Stockvish Bot, 250 games, 165-85): 2,914 decisions all its own, no fault, slowest move 2,082 ms, slowest preview 7,377 ms. All nine opponents were bots. No strength claim, nothing tuned on the score; its one planned reading comes from the integrator. Page: [`LADDER_HANDOVER.md`](LADDER_HANDOVER.md). The count of our first guesses: [`../ladder/`](../ladder/README.md).
 
-**E1b's training ended Dec 31, 15:54 UTC, without a better network:** the script took round 0, which is `r8` itself, so E1b = E1a. Scores unread. Its 1,000 tuning games run on machine 0 since 15:54 (`cd S/learnrun/r; bash candidate/final/bar2/tune.sh S/sw none 3+net`, then `read.py tune DIR b`); they compare a player with itself, so whichever is named, the same exploiter plays.
+**E1b is done** (Dec 31): its 24 hours found no better network than `r8`, so E1a plays E1's line, and E1a's entry test stands for both. Scores unread until the final test. **It counts for `g4` too:** `g3` and `g4` play the same 240 games in the simulator ([`../final/twobuilds/`](../final/twobuilds/README.md)). Nothing of bar 2 is left to prepare before the freeze.
 
 **On machine 0, before:**
 - **Strong habit players** ([`../habit/`](../habit/README.md)): **stopped by the rule** (Dec 30, 06:20): only four of twelve count (1, 2, 4, 8), six were needed. Using the four is a change of the final test, the owner's choice. No Showdown games of them until then.

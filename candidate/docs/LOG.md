@@ -3717,3 +3717,6 @@ At 17:38 I wrote that the repairs aren't known to give much of the 2.8 points. T
 | Later meetings, 240 games | 32.3% of 1,515 (first guess given 38.2%, what they did 21.5%, not in the forecast 132) | 48.3% of 240 | 40.4% of 228 |
 
 **What it shows:** nothing about people, and nine first meetings say nothing. The later ones don't prove that learning works: bots that repeat themselves give the same picture, and no twin that doesn't learn played beside it. No intervals, too few opponents. The round is closed and nothing is tuned on it. Left for a later round: `reads.py` should join a game split by a reconnection.
+
+## 18:21: g3 and g4 play the same games in the simulator: shown
+Rule and program of 15:59 ([`../final/twobuilds/`](../final/twobuilds/README.md)). All 24 runs alike for `g3`, `g4` and the trap build: 240 games, 2,701 pairs of choices, `bad632e27d9c1246`. The trap never sprang. The control, 304 steps instead of 300, played other games in every run looked at (`8724a982d8872fc1`). **Expected:** the same, 98 in 100. **Means:** no second 24 hours of training if `g4` is frozen, and what was measured with the exploiters for one counts for the other. **Doesn't mean** that they play alike in Showdown. Machine 0 goes to the fault search next, until track 1's first reading.

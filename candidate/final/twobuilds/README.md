@@ -15,4 +15,6 @@ The simulator's victim is `../bar2/src/reader.rs` on the bench's engine, for `g3
 
 **Expected:** the same games, 98 in 100.
 
+**Result (Dec 31, 18:20 UTC, read once): shown.** `g3`, `g4` and the trap played the same 240 games, every preview and all 2,701 pairs of choices (`bad632e27d9c1246`); no trap sprang; the control played others (`8724a982d8872fc1`). In 8 of the games a Leech Seed, a binding move, a Curse or a Destiny Bond was in place, so what `g4` reads better did come up. E1b's training counts for `g4` as for `g3`: no second 24 hours. Output: [`../../results/phase1/twobuilds/`](../../results/phase1/twobuilds/).
+
 `bash run.sh REPO W NETS`
