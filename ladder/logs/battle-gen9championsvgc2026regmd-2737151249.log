@@ -1,0 +1,205 @@
+|t:|1798755424
+|gametype|doubles
+|player|p1|Opponent|101|2006
+|player|p2|StockvishMetagross|170|1986
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798755432
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Froslass|atk|1
+|turn|1
+|
+|t:|1798755436
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Froslass|Blizzard|p2a: Floette|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Floette|119/173
+|-damage|p2b: Incineroar|129/172
+|-status|p2b: Incineroar|frz
+|move|p2a: Floette|Dazzling Gleam|p1b: Froslass|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Froslass|36/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798755439
+|move|p1a: Kingambit|Sucker Punch|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|48/173
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|move|p1b: Froslass|Blizzard|p2b: Incineroar|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Floette|0 fnt
+|-damage|p2b: Incineroar|85/172 frz
+|faint|p2a: Floette
+|-curestatus|p2b: Incineroar|frz|[from] move: Flare Blitz
+|move|p2b: Incineroar|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2b: Incineroar|32/172|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798755441
+|switch|p2a: Dragapult|Dragapult, L50, F|165/165
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|turn|3
+|
+|t:|1798755443
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1a: Dondozo|Order Up|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|move|p2b: Incineroar|Parting Shot|p1a: Dondozo
+|-unboost|p1a: Dondozo|atk|1
+|-unboost|p1a: Dondozo|spa|1
+|
+|t:|1798755443
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204|[from] Parting Shot
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798755447
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798755450
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Dondozo
+|-status|p1a: Dondozo|brn
+|move|p1a: Dondozo|Order Up|p2b: Rillaboom
+|-damage|p2b: Rillaboom|171/204
+|-boost|p1a: Dondozo|atk|1
+|move|p2b: Rillaboom|Wood Hammer|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|40/100 brn
+|-damage|p2b: Rillaboom|127/204|[from] Recoil
+|
+|-weather|none
+|-heal|p1a: Dondozo|47/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|53/100 brn|[from] item: Leftovers
+|-heal|p2b: Rillaboom|139/204|[from] Grassy Terrain
+|-damage|p1a: Dondozo|47/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1798755453
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|53/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|59/100 brn|[from] item: Leftovers
+|-heal|p2b: Rillaboom|151/204|[from] Grassy Terrain
+|-damage|p1a: Dondozo|53/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798755456
+|move|p2b: Rillaboom|Grassy Glide|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|23/100 brn
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Dondozo
+|-fail|p1a: Dondozo|brn
+|move|p1a: Dondozo|Order Up|p2b: Rillaboom
+|-damage|p2b: Rillaboom|106/204
+|-boost|p1a: Dondozo|atk|1
+|
+|-heal|p1a: Dondozo|29/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|35/100 brn|[from] item: Leftovers
+|-heal|p2b: Rillaboom|118/204|[from] Grassy Terrain
+|-damage|p1a: Dondozo|29/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798755459
+|move|p2a: Dragapult|Draco Meteor|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1a: Dondozo
+|-damage|p2a: Dragapult|149/165|[from] item: Life Orb
+|move|p2b: Rillaboom|Wood Hammer|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|-damage|p2b: Rillaboom|70/204|[from] Recoil
+|
+|upkeep
+|
+|t:|1798755460
+|switch|p1a: Froslass|Froslass-Mega, L50, F|36/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|turn|9
+|
+|t:|1798755462
+|switch|p2b: Incineroar|Incineroar, L50, F|32/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|move|p2a: Dragapult|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Dragapult|133/165|[from] item: Life Orb
+|
+|win|StockvishMetagross
