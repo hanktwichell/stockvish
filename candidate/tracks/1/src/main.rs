@@ -1,5 +1,5 @@
 //! `track1 play ARM TEAMS FOE STEPS RUNS GAMES THREADS SEED OUT`: runs of GAMES games in a row of g3 in the bench (`reader.rs`) against one engine that remembers nothing.
-//! ARM: twin, learn, full, told=PREFIX (PREFIX.0 plays the even runs, PREFIX.1 the odd ones; each was fitted on the other half only). TEAMS: change (a new pair of teams every two games, both played from each side, one memory for the run: bar 1) or same (one pair for the run: bar 3; swapped in every second run). FOE: `mg:NET:...` or `sw:NET:...`.
+//! ARM: twin, learn, full, told=PREFIX (PREFIX.0 plays the even runs, PREFIX.1 the odd ones; each was fitted on the other half only). TEAMS: change (a new pair of teams every two games, both played from each side, one memory for the run: bar 1) or same (one pair for the run: bar 3; swapped in every second run). FOE: `mg:NET:...`, `sw:NET:...`, a player without a search `sal:NET:policy=1:...` (sees everything; draws its moves with floor=0), or `turn;N;MG;SAL`: the engine MG for the first N games of a run, then the player SAL.
 //! Runs 0, 1, 4, 5, ... with open sheets, the others closed. Teams and first dice of a game come from its seed, run and number, so all arms meet the same. A line: run, game, points, turns, way, seconds, the reader's counts so far. Runs already in OUT are skipped. `KEEP=DIR`: the turns of each run, for `fit`.
 //! `track1 fit DIR PREFIX H`: from the kept turns of the twin's runs, weights and a way for the even runs from the odd ones and the other way round, and what they promise there.
 mod reader;
@@ -8,7 +8,7 @@ use metagross::player::Mg;
 use reader::*;
 use std::{io::Write, sync::{atomic::{AtomicUsize, Ordering}, Mutex}};
 use vgc::{rng::{Rng, Xoshiro}, search::player::Player, sim::{choice::Choice, Ctx}, state::*};
-enum Foe { M(Mg, metagross::search::Params), S(Sw) }
+enum Foe { M(Mg, metagross::search::Params), S(Sw), P(Box<dyn Player>), /** the first so many games as the one, then as the other */ T(usize, Mg, metagross::search::Params, Box<dyn Player>) }
 fn main() { let a: Vec<String> = std::env::args().collect(); match a[1].as_str() { "play" => play(&a[2..]), "fit" => fit(&a[2..]), x => panic!("{x}") } }
 fn play(a: &[String]) {
     let e = |k: &str, d: &str| std::env::var(k).unwrap_or(d.into()); let u = |i: usize| a[i].parse::<usize>().unwrap(); let lab = concat!(env!("CARGO_MANIFEST_DIR"), "/../../lab/w/mg");
@@ -23,7 +23,7 @@ fn play(a: &[String]) {
         let open = run % 4 < 2; let see = if open { ":sets=1:back=0:worlds=6" } else { ":sets=0:back=0:worlds=6" };
         let pair = |z: u64| { let mut r = Xoshiro::new(seed.wrapping_mul(1_000_003).wrapping_add(z)); let x = r.random(teams.len() as u32) as usize; let mut y = r.random(teams.len() as u32 - 1) as usize; if y >= x { y += 1 } (x, y) };
         let mut r = Xoshiro::new(seed.wrapping_mul(7_919).wrapping_add(run as u64)); let mut s = Reader::new(arm, model.as_ref().map(|m| &m[run % 2]), &format!("{nets}/r8.bin"), &format!("{nets}/c128.bin"), steps, pv, see, habit, r.next_u64()); if keep.is_some() { s.keep = Some(vec![]) }
-        let mut f = if a[2].starts_with("mg:") { let m = Mg::new(&a[2], r.next_u64()); let p = m.p.clone(); Foe::M(m, p) } else { Foe::S(Sw::new(&format!("{}{see}", a[2]), r.next_u64())) }; let begin = if let Foe::S(z) = &f { Some(z.s.belief.clone()) } else { None };
+        let mut f = if let Some(x) = a[2].strip_prefix("turn;") { let x: Vec<&str> = x.split(';').collect(); let m = Mg::new(x[1], r.next_u64()); let p = m.p.clone(); Foe::T(x[0].parse().unwrap(), m, p, salamence::player::from_spec(x[2], r.next_u64())) } else if a[2].starts_with("sal:") { Foe::P(salamence::player::from_spec(&a[2], r.next_u64())) } else if a[2].starts_with("mg:") { let m = Mg::new(&a[2], r.next_u64()); let p = m.p.clone(); Foe::M(m, p) } else { Foe::S(Sw::new(&format!("{}{see}", a[2]), r.next_u64())) }; let begin = if let Foe::S(z) = &f { Some(z.s.belief.clone()) } else { None };
         let lv = Level { sets: open as u8 as f32, back: 0.0, n: 6 }; let mut text = String::new();
         for g in 0..games {
             let t0 = std::time::Instant::now(); let mut r = Xoshiro::new(seed.wrapping_mul(15_485_863).wrapping_add((run * games + g) as u64));
@@ -31,13 +31,13 @@ fn play(a: &[String]) {
             let (x, y) = if same { let (x, y) = pair(run as u64 / 2); if run % 2 == 1 { (y, x) } else { (x, y) } } else { let (x, y) = pair((run * games + g / 2) as u64); if g % 2 == 1 { (y, x) } else { (x, y) } }; let me = if same { g % 2 } else { (g / 2 + g) % 2 }; let foe = 1 - me;
             let six = if me == 0 { [&teams[x].1[..], &teams[y].1[..]] } else { [&teams[y].1[..], &teams[x].1[..]] }; let b0 = Battle::new([&six[0].to_vec(), &six[1].to_vec()]);
             if let (Foe::S(z), Some(b)) = (&mut f, &begin) { z.s.belief = b.clone() }
-            let mut picks = [vgc::sim::choice::TeamChoice([0, 1, 2, 3]); 2]; picks[me] = s.preview(&b0, me, open); picks[foe] = match &mut f { Foe::M(m, _) => m.team_preview(&b0, foe), Foe::S(z) => z.preview(&b0, foe) };
+            let mut picks = [vgc::sim::choice::TeamChoice([0, 1, 2, 3]); 2]; picks[me] = s.preview(&b0, me, open); picks[foe] = match &mut f { Foe::T(n, m, _, _) if g < *n => m.team_preview(&b0, foe), Foe::M(m, _) => m.team_preview(&b0, foe), Foe::S(z) => z.preview(&b0, foe), Foe::P(z) | Foe::T(_, _, _, z) => z.team_preview(&b0, foe) };
             let mut b = metagross::preview::start(&b0, picks, r.next_u64()); let mut gr = Xoshiro::new(r.next_u64()); let mut lr = Xoshiro::new(r.next_u64()); let mut k = Known::start(&b);
             let of_foe = Guess::new(&pool, six[foe], picks[foe], lv, &mut lr); let of_me = Guess::new(&pool, six[me], picks[me], lv, &mut lr); let mir = Guess::new(&pool, six[foe], picks[foe], Level { sets: open as u8 as f32, back: open as u8 as f32, n: 1 }, &mut lr);
             let way = s.m.way; let mut n = 0;
             while !b.ended && n < 300 { n += 1;
                 let mine = s.choose(&b, me, &of_foe, &k);
-                let his: Choice = match &mut f { Foe::S(z) => z.choose(&b, foe, &of_me, &k), Foe::M(m, p) => { let l = b.legal_choices(foe, true); if l.len() == 1 { l[0] } else {
+                let his: Choice = match &mut f { Foe::S(z) => z.choose(&b, foe, &of_me, &k), Foe::P(z) => z.choose(&b, foe), Foe::T(n, _, _, z) if g >= *n => z.choose(&b, foe), Foe::M(m, p) | Foe::T(_, m, p, _) => { let l = b.legal_choices(foe, true); if l.len() == 1 { l[0] } else {
                     // as Metagross v0.2 plays: with closed sheets, three tenths of its opponent has to guess its sets
                     let w = of_me.worlds(&b, me, &k, 6, &mut lr); let mut alts = vec![]; if !open && b.request == RequestKind::Move { for z in &w { alts.push(mir.worlds(&z.1, foe, &k, 2, &mut lr).into_iter().map(|x| x.1).collect()) } }
                     let mut se = metagross::search::Search::new(m.judge.as_mut(), p.clone(), lr.next_u64()); if !alts.is_empty() { se.blind = alts; se.trust = 0.3 } let q = se.run(&w, foe, None); metagross::search::take(&q.mix, 1.0, &mut lr) } } };
