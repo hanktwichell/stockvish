@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 17:13 UTC
+Updated: 2026-12-31 18:20 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,11 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- 2026-12-31 18:20 UTC: v1.16's first ladder round with the new Team S is over: 141-109 over 250 games but only 9 opponents
+  (v1.14.1: 183-67 over 13). On the four opponents both met it won 5 points less, interval over opponents -52 to +4:
+  no verdict. 75 of its games (38-37) were against one bot v1.14.1 met four times. The matches between engines
+  (619-581 closed, 621-579 open for v1.16) stay the evidence. d-00 is next.
+- 2026-12-31 18:20 UTC: v1.17's condition 2 is being computed (local `look/go5.sh`; games from 2026-12-31 09:30 UTC).
 - 2026-12-31 17:13 UTC: nearly all recent ladder games are against a few bots (integrator), so v1.17's condition 2 and
   v1.16's round will be read by resampling opponents; the stricter rule is in DECISIONS.md.
 - 2026-12-31 16:53 UTC: Versus finished v1.16's first two matches, closed sheets, 2,250 games each, no faults:
