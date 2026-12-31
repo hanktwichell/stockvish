@@ -1229,3 +1229,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Read:** `candidate/judge/README.md` (f75bacfc4), pushed before the first game that counts; four trial games had been seen. Bar **7.2 points a game**, up from 3: 1.5 divided by the 21% of the remaining error that 20 times more games would remove. That share is measured from one step (five times the games: 12% [4, 19]) and carried on, which is a guess.
 - **Accepted:** 2,000 games, one turn each, interval by game, one look, only new games counted, development teams, seed 95100. A pass is only a reason to talk about the 900 machine-hours. Not a pure upper limit; the page says why.
 - **Builder expects** 4 (1 to 9), 1 in 5 to pass. Read on January 1.
+
+## 2026-12-31 10:17: Fault search, first look: no fault in 8,000 games
+
+- **Read:** raw e20739b05f, output `candidate/results/phase1/cleanh/look1.txt`: g4, 8,000 Showdown games, half closed; 162,117 moves, no fault, slowest move 2,370 ms, preview 7,031 ms. I recounted the raw files: the same.
+- **Meaning:** at most one fault in about 2,670 games (95%); with g4's earlier 4,000 games one in about 4,000. The final test has about 100,000 or more, so bar 6 stays open. The search goes on; next look at 16,000.
