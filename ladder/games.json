@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T21:20:29.117Z",
+ "updated": "2026-12-31T21:21:15.277Z",
  "versions": [
   {
    "version": "1.0",
@@ -1312,8 +1312,16 @@
       "team": "Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-31T15:35:19Z",
-      "end": null,
+      "end": "2026-12-31T21:20:51Z",
       "why": "the team v1.13 was playing when v1.14 took over; v1.12 stood at 87-34 with it"
+     },
+     {
+      "arm": "ace3",
+      "team": "Team A (run5 built-02)",
+      "style": "mixed",
+      "start": "2026-12-31T21:20:51Z",
+      "end": null,
+      "why": "v1.12 went 155-95 with this team, so the versions can be compared"
      }
     ]
    }
@@ -1883,6 +1891,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2737130703",
+   "date": "2026-12-31T21:19:56.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "1.16",
+   "arm": "ace2",
+   "bot": "StockvishDragonite",
+   "team": "Team S (ladder Snow); Dragonite spreads",
+   "teamId": null,
+   "rating": 2257,
+   "ratingAfter": 2226,
+   "oppRating": 2047,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Raichu",
+    "Kingambit",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Tatsugiri",
+    "Dondozo",
+    "Regidrago",
+    "Sneasler",
+    "Kingambit",
+    "Froslass"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Kingambit",
+    "Tatsugiri",
+    "Dondozo"
+   ],
+   "archetype": "Mega Delphox / Dondozo / Kingambit / Sneasler",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737130703",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737130703.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737130703.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2737130479",
    "date": "2026-12-31T21:19:15.000Z",
