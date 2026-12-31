@@ -1,0 +1,154 @@
+|t:|1798744329
+|gametype|doubles
+|player|p1|Opponent|101|1968
+|player|p2|StockvishTyranitar|265|2110
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798744338
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|switch|p2b: Dragapult|Dragapult, L50, M|163/163
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798744342
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Golisopod
+|-status|p1b: Golisopod|brn
+|move|p1a: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|124/202
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2a: Incineroar|Parting Shot|p1a: Sneasler
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1a: Sneasler|spa|1
+|
+|t:|1798744343
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181|[from] Parting Shot
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-damage|p1b: Golisopod|94/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798744346
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Dragapult|Shadow Ball|p1b: Golisopod
+|-damage|p1b: Golisopod|49/100 brn
+|-damage|p2b: Dragapult|147/163|[from] item: Life Orb
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-crit|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-damage|p1b: Golisopod|43/100 brn|[from] brn
+|upkeep
+|
+|t:|1798744348
+|switch|p2a: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798744350
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Dragapult|Shadow Ball|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-heal|p2b: Dragapult|157/163|[from] Grassy Terrain
+|-heal|p1b: Golisopod|49/100 brn|[from] Grassy Terrain
+|-damage|p1b: Golisopod|43/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798744352
+|move|p1b: Golisopod|Sucker Punch|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p2a: Rillaboom|Wood Hammer|p1b: Golisopod
+|-resisted|p1b: Golisopod|2
+|-damage|p1b: Golisopod|27/100 brn
+|-damage|p2a: Rillaboom|167/175|[from] Recoil
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1b: Golisopod|33/100 brn|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|175/175|[from] Grassy Terrain
+|-damage|p1b: Golisopod|27/100 brn|[from] brn
+|upkeep
+|
+|t:|1798744353
+|switch|p2b: Incineroar|Incineroar, L50, M|124/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|5
+|
+|t:|1798744355
+|move|p2b: Incineroar|Fake Out||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Fake Out|[of] p2b: Incineroar
+|move|p1b: Golisopod|Leech Life|p2b: Incineroar
+|-damage|p2b: Incineroar|4/202
+|-heal|p1b: Golisopod|67/100 brn|[from] drain|[of] p2b: Incineroar
+|move|p1a: Farigiraf|Thunderbolt|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|11/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|36/100|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|109/175|[from] Recoil
+|
+|-heal|p1b: Golisopod|73/100 brn|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|42/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|119/175|[from] Grassy Terrain
+|-damage|p1b: Golisopod|67/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1798744357
+|move|p1b: Golisopod|Leech Life|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-heal|p1b: Golisopod|100/100 brn|[from] drain|[of] p2a: Rillaboom
+|faint|p2a: Rillaboom
+|
+|win|Opponent
