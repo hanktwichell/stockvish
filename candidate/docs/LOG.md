@@ -3490,3 +3490,10 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 **Same games on both processor types** (bar 2's program): helpers 1 (`aad78ad6`) and 3 (`fc15473b`) both `e8af004493aa4d5b`, 60 games, 662 turns.
 
 **From Salamence's session (03:31, their numbers, not checked):** our battle network `r8` beat v1.6's 51.5 ± 0.65 over 16,000 simulator games at the ladder machine's steps and is in v1.7's candidate. The final test keeps v1.6.
+
+### 03:37 UTC, Dec 31: hand-over page for the ladder; the fault check had to be started twice
+
+- **My mistake:** the first start of `cleann` stopped at once on both machines, before any game (a doubled path to the book of teams in `pairs.sh`). Repaired in `81cc5b2d5`, tried here with 8 tiny games, started again.
+- **Page:** [`LADDER_HANDOVER.md`](LADDER_HANDOVER.md), with what the round answers, fixed before its first game. Still open there: the clean games, the memory each program takes, the integrator's timing check.
+- **Its memory file is its own:** under `strace` the player opened no other memory. Team `d-00`: its six isn't among the 100 locked teams, nor is that of `team-00`.
+- **To be written before the round is read:** the program that counts how often the first guess is right.

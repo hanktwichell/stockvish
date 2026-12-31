@@ -1,0 +1,95 @@
+# Hand-over: Garchomp `g3` for an early ladder test
+
+For the integrator, who starts it. **Not yet: two checks have to pass first** (below). The owner's words, Dec 31, 03:28 UTC, in the manager's session: "yeah put it on stockvishy or stockvish bot, whichever isn't playing as ditto". That covers `g3`, one account and the normal ladder. It doesn't cover `g4`, other accounts, tournaments or best of three. The games don't count toward the final test.
+
+## What it is
+
+Salamence v1.6 (`8b0896f8a`) with our patch and our battle network `r8`. On cloud machines with AMX it beat v1.6 by 0.8 ± 0.7 points (50.78 ± 0.68, 16,000 games; won by `0afe0c6af`, carried over to `g3`). **On a machine like the ladder's no gain is shown** (50.66 ± 0.69 in the simulator). Nothing is known about people.
+
+## Build
+
+| | |
+|---|---|
+| Source | branch `claude/youthful-thompson-ap1qo2`, commit `81cc5b2d5` or later |
+| Command | `PORTABLE=1 bash candidate/build/build.sh DIR` (makes the worktree `DIR`, applies the patch, builds, runs two tests) |
+| Patch | `candidate/build/garchomp.patch`, sha256 `c1810801c1da106dfad9b8de55098afd1be4b11e908c037c0b65a5ed458af714` |
+| Program | `DIR/salamence/target/release/salamence-engine`, x86-64-v3 |
+| The same file as in the clean games | with `DIR=/root/swarm/vs/g3p` and rustc 1.100.1 its sha256 is `780c3ff3cfd1b506f0b6b34780af96820f7a70e366d993deb41165948b94dc86`. In another folder the sum differs, because the folder's name is in the program |
+
+- Keep `DIR`: the program reads `v15-preview.bin`, `ladder.bin` and `habit.json` from `DIR/salamence/nets/`.
+- **Use the harness of this folder** (`DIR/engine/harness`, with your ladder changes on top). Only it knows `again=`.
+- One portable file is enough. The fast paths are chosen when it runs, so it also starts after a change of processor. **After such a change, time it again before it plays on.** Without `avx512_vnni` it still plays, but slower.
+
+| Network | From | sha256 |
+|---|---|---|
+| battle, `r8.bin` | branch `claude/garchomp-helper-1`, `swarm/r8.bin` (995,327 bytes) | `dcc704956d2e2880a12dd88f2e7b560e964c76914449b9a733aefa9880032311` |
+| preview, `v15-preview.bin` | in `DIR`, nothing to do | `aff47bdcae883605ced02d1a5b97aec56da1e6cf89dfba33d7b7db116b26cfb7` |
+
+## Settings
+
+`engine.sh`:
+
+```bash
+#!/bin/bash
+export SAL_NOTILES=1 SAL_NET=/path/to/r8.bin
+export SAL_SET=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own:w8=1
+exec DIR/salamence/target/release/salamence-engine "$@"
+```
+
+Closed sheets, the normal ladder:
+
+```
+eng:2000:cts:pv=6800:ad:mem=MEMORY:mw=0.9/8@0.8:own:op:bk:tp=DIR/engine/data/teams_md.json:again=700:path=engine.sh
+```
+
+Open sheets, for completeness; not part of this test:
+
+```
+eng:2000:ots:pv=6800:ad:mem=MEMORY:mw=0.9/8/0.35@0.8:own:op:again=700:path=engine.sh
+```
+
+- 2 s a move, 6.8 s a preview. `SAL_NOTILES=1` stays set, so that it plays as tested on any processor.
+- **`pvgrid=1`** goes at the end of `SAL_SET` only if the timing check asks for it. No clean game was played with it, so I play 100 first.
+
+## Memory of opponents: a file of its own
+
+- `MEMORY` is a new file that starts empty, for example `ladder/garchomp-g3/mem-g3.json`. **Not `shared/mem-shared.json`**: using that needs the owner's own yes. No `by=` in the line; that is for shared files.
+- What it holds: for each opponent's name and six Pokémon, the number of games and wins, the sets they showed, what they led and brought, their first turns, and our own plans against them. It has players' names, so it never goes into the repository.
+- **Proof that nothing else is read:** two games with these settings under `strace`, every opened file listed. Apart from code, Showdown and the system, the player opened its own memory file, `teams_md.json`, `dex.json`, `usage.json`, `synth_sets.json` and the four network and habit files. No other memory. You can check it again on your machine: `strace -f -e trace=openat`, then look for `mem`.
+
+## Before the first clock
+
+Your client starts a new program for each game when it plays from a list of teams (`client-v1.7.js`, `playerFactory`), so each game's preview includes the start. On cloud machines, 164 previews of a freshly started program took 6.84 s in the middle and 7.02 s at most. The first start after a restart also reads the files from disk, so do this once before the first search:
+
+```bash
+printf 'isready\nquit\n' | ./engine.sh
+```
+
+## Memory use
+
+To come with the clean games (the runner writes down the most memory each program took).
+
+## Two checks before it plays
+
+1. **Fault check, mine:** 600 games of this program against itself in real Showdown, without tiles, with these lines. Passes without any illegal move, stand-in move, timeout or crash, no move over 3 s, no preview over 8 s. **Running since Dec 31, 03:37 UTC; result to come.**
+2. **Timing check, yours, no game played:** your 18 recorded previews and 38 recorded moves, beside the live games, a new program for each preview, counted from its start. If the middle preview has fewer than 20 searches or one takes over 7.5 s: `pvgrid=1`, and write down that it plays so. If a move takes over 3 s or a preview over 8 s even then, it doesn't play.
+
+## The round
+
+- **Team:** `d-00` (Team S with Dragonite's spreads), which v1.14.1 and v1.15 play on the same ladder. Neither its six nor `team-00`'s is among the 100 locked teams of the final test; the most they share with one is two Pokémon.
+- **250 games on the normal ladder, whatever the score.** Then stop and read, by what stands here.
+
+## What it answers (fixed on Dec 31, before the first game)
+
+1. **Faults.** Illegal moves, stand-in moves, crashes, timeouts, moves over 3 s, previews over 8 s. **Any one stops play until it is mended.** Refusals for something hidden are listed, not counted as faults.
+2. **How well it reads opponents.** How often its first guess is right, each with a 95% interval drawn over opponents, not games:
+   - their move: the likeliest choice in its forecast against what both of their Pokémon showed. Turns where they had no choice, or where what they chose stayed hidden, are left out and counted;
+   - their two leads;
+   - their leads and back two together, only in games where all four were seen.
+3. **Three groups apart:** accounts with Showdown's bot rank; accounts without it; not known. "Without the rank" isn't proof of a person, and the report says so. First meetings and later ones apart, too.
+4. **To compare with:** in the simulator the first guess at a move is right 12% of the time against the model of ladder players and 34% against Salamence v1.1. Leads and four together: about 5% against strangers, 22 to 30% against regulars.
+
+- **No claim about strength.** With 250 games a side only a difference above about 9 points means anything. The score is written down and decides nothing.
+- **Nothing is tuned on the score.**
+- The program that counts the guesses isn't written yet. I write it and try it on older ladder games before anybody reads this round. It runs where the raw games are; only totals leave that machine.
+- No names, chat or raw replays in the repository.
