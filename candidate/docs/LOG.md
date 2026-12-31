@@ -3703,3 +3703,7 @@ Page and program: [`../final/twobuilds/`](../final/twobuilds/README.md). 240 gam
 
 ## 17:42: correction: Salamence's 53.9 and our 51.1 fit together within chance
 At 17:38 I wrote that the repairs aren't known to give much of the 2.8 points. Their open-sheet half did better than the whole: 50.66 ± 0.95 (no gain shown), and neither side had them in our strength test. Network and 8 bits (51.09 ± 0.95) with the repairs make about 51.75 ± 1.3 with open sheets; Salamence's first games are 2.2 ± 2.6 above that. Within chance. Salamence starts neither training from `r8` nor a new wide preview network.
+
+## 17:52: E1b's tuning read: E1a plays E1. And a mistake of mine in the script for "g3 = g4"
+- **The reader printed "E1 is played by E1a"** (raw first: `7761ac4d1`). No number was shown. As written beforehand it makes no difference: the same network and settings. E1a's entry test stands for both.
+- **The first start of `twobuilds/run.sh` stopped after 20 seconds, before any game.** In that checkout `lab/w` is a link to the bench, so the "copy" was the bench itself, and the script changed one line in its preview (a fixed number of searches instead of the clock). **Nothing was played or built with it apart from the unfinished check itself:** the tuning games had ended six seconds earlier. The line is put back, and the bench has its known fingerprint again (`1a9d346ce507d609`). The script now copies the bench itself, refuses to change a file outside its folder and compares the original before and after. The rule is unchanged; started again.
