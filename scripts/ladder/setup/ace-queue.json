@@ -219,6 +219,19 @@
     "why": "149-50 on the ladder, our best record",
     "pinned": true
    }
-  ]
+  ],
+  "next": {
+   "version": "garchomp-test",
+   "from": "The Garchomp test build takes over from Dragonite v1.15 on Stockvish Bot, as the owner asked. ",
+   "notes": "An early test, no numbered version, on Stockvish Bot after Dragonite v1.15, as the owner asked: 250 games, whatever the score. It doesn’t count for Garchomp’s final test. Any fault stops it.",
+   "queue": [
+    {
+     "file": "d-00.txt",
+     "style": "its own",
+     "pinned": true,
+     "why": "Dragonite v1.14.1 and v1.15 have played 250 games each with this team on the same ladder"
+    }
+   ]
+  }
  }
 }
