@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 21:30 UTC
+Updated: 2026-12-31 23:25 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -90,6 +90,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **The best team and play style search ended on Dec 27, 19:19 UTC**; noticed and reported on Dec 29. Rating ± standard error after 250 games a pair: Mega Salamence + Kingambit + Arcanine-Hisui cautious 1804 ± 20 (144-106), Team A cautious 1801 ± 20 (145-105), Mega Raichu-Y + Mega Salamence + Basculegion cautious 1794 ± 20 (142-108), the first greedy 1785 ± 20: level with each other. Charizard sun is last (1739 greedy, 1720 cautious). `allwatch5.sh` now also reports any bot program that has stopped.
 - (Replaced on Dec 30, see above.) **Dragonite v1.15 (`30ceec1c2`) is queued for the normal ladder after v1.14.1's 250 games** (owner's standing rule; `setup/switch/d115-setup.js`, `keep`: v1.14.1 stays in best of three, as v1.15 was tested with closed sheets only). Dragonite's own moves again, Salamence only for the preview. It passed its preset test on people's replies (+0.63 ± 0.34 points a move, 6,593 turns; one of two judges not clear alone) but LOST 148-252 to v1.14.1: the owner was told on Dec 29 and can stop it before the switch. Judge the round with `ladder_fit.py`, not the raw record. Checked here: Rust and 79 client tests pass; practice 8-0, no faults, 8 previews of 53-72 searches by the mover, all 65 searched moves its own. The mover is a new build in `mover-1.6look-time` (look patch, then preview time patch).
 - **Versus:** v1.14's and v1.14.1's eight matches are final and merged; v1.15's two (salamence31, tyranitar29) have live pages.
+- **Versus, Salamence v1.7's five matches merged** (`4e181940b`, 23:21 UTC Dec 31): 1,184-1,066 Dragonite v1.16 closed, 1,081-944 (open) and 1,229-1,021 (closed) Tyranitar v1.14, 1,155-870 Metagross v0.3 open, 1,509-741 Metagross v0.4 closed. Elo: Salamence v1.7 1950 ± 23, Dragonite v1.16 1926 ± 23, Tyranitar v1.14 1911 ± 22, Metagross v0.4 1839 ± 22. Metagross told on PR 3. Dragonite v1.17's three closed matches are still running; merge when its session names the commit.
+- **Ditto singles 1.6 at 291 games**: 182-109, performance 2382 ± 47, peak 2496 (sent to its session; next at about 500).
 
 ## Next steps
 
