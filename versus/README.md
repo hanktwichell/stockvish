@@ -66,6 +66,7 @@ With open sheets Metagross v0.4 would play as v0.3 did but for a repair, so v0.3
 
 - **Dragonite v1.14.1 and Tyranitar v1.14 are level with open sheets: 1,023-1,002 (Dragonite 50.5% ± 2.0)**, and 336-339 in sets. Tyranitar did as well as v1.13 had (0.2 points better, ± 2.8). See `results/tyranitar36/RESULTS.md`.
 - **Salamence v1.6 and Tyranitar v1.14 are close to level with open sheets: 1,048-977 (Salamence 51.8% ± 1.9)**, and 353-322 in sets. Tyranitar did as well as v1.13 had (0.5 points worse, ± 2.9). See `results/tyranitar34/RESULTS.md`.
+- **Tyranitar v1.14 beat Metagross v0.3 1,095-930 (Metagross 45.9% ± 2.2) with open sheets**, and 375-300 in sets. Tyranitar did about as well as v1.13 had (1.4 points worse, ± 2.7). See `results/metagross18/RESULTS.md`.
 
 ## Metagross v0.4 against the newest versions, closed sheets, without AMX
 
