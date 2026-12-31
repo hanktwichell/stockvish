@@ -1,0 +1,174 @@
+|t:|1798716308
+|gametype|doubles
+|player|p1|Stockvishy|101|2003
+|player|p2|Opponent|170|2117
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798716317
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|167/167
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|turn|1
+|
+|t:|1798716319
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Raichu|Fake Out|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|move|p1b: Sneasler|Gunk Shot|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798716321
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Delphox|Encore|p1a: Raichu
+|-start|p1a: Raichu|Encore
+|move|p1a: Raichu|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p1a: Raichu
+|move|p1b: Sneasler|Gunk Shot|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798716321
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798716324
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Delphox|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|119/207
+|-unboost|p1a: Kingambit|def|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|
+|upkeep
+|
+|t:|1798716325
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|167/167
+|turn|4
+|
+|t:|1798716327
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|-damage|p1a: Kingambit|99/207|[from] item: Life Orb
+|move|p1b: Raichu|Zap Cannon|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|
+|t:|1798716327
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798716329
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Fake Out|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2b: Basculegion|Liquidation|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798716331
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|10/100
+|-status|p2a: Sneasler|par
+|move|p2a: Sneasler|Gunk Shot|p1b: Raichu
+|-crit|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798716332
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|7
+|
+|t:|1798716334
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|161/195
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798716336
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Kingambit|79/207|[from] item: Life Orb
+|
+|upkeep
+|turn|9
+|
+|t:|1798716338
+|move|p2b: Basculegion|Protect||[still]
+|-fail|p2b: Basculegion
+|move|p1b: Basculegion|Aqua Jet|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Stockvishy

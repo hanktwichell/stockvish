@@ -1,0 +1,116 @@
+|t:|1798716713
+|gametype|doubles
+|player|p1|Opponent|170|2106
+|player|p2|StockvishMetagross|170|1924
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798716721
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-fail|p2b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2b: Dragonite
+|turn|1
+|
+|t:|1798716724
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Fake Out|p2b: Dragonite
+|-damage|p2b: Dragonite|156/168
+|move|p1a: Salamence|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Basculegion|123/210
+|-damage|p2b: Dragonite|102/168
+|cant|p2b: Dragonite|flinch
+|move|p2a: Basculegion|Liquidation|p1b: Sneasler
+|-damage|p1b: Sneasler|35/100
+|-unboost|p1b: Sneasler|def|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|upkeep
+|turn|2
+|
+|t:|1798716727
+|move|p1b: Sneasler|Gunk Shot|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1a: Salamence|Hyper Voice|p2a: Basculegion
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1798716727
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|turn|3
+|
+|t:|1798716729
+|move|p2b: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|1/100
+|move|p1b: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Kingambit
+|move|p1a: Salamence|Hyper Voice|p2a: Farigiraf
+|-damage|p2a: Farigiraf|128/224
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|4
+|
+|t:|1798716731
+|move|p2a: Farigiraf|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Salamence|Hyper Voice|p2a: Farigiraf
+|-damage|p2a: Farigiraf|35/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|91/224|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1798716732
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|turn|5
+|
+|t:|1798716734
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Sylveon|Hyper Voice|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Opponent
