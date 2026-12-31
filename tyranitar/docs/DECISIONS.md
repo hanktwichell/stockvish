@@ -631,3 +631,9 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Whether to send it anyway is being put to the owner; until then it is not released. The refitted files (`376dcc5e9`) stay; if the owner says no,
   restore v1.13's four from `b259b8a74`. The Salamence and Dragonite games still run and inform the decision; passing them doesn't overturn the failed
   condition.
+
+## 2026-12-31: cand17 meets condition 2, condition 1 stays failed; waits for the owner (session)
+- 01:15 UTC, v1.13's games: Salamence v1.0 open -0.6 ± 5.6, hidden -0.8 ± 5.7, both -0.7 ± 4.0; Dragonite v1.7 hidden -0.9 ± 3.7 (1 logged error). No
+  worse within the error. With the 48.9% own match all lean about a point down, so a small loss against engines can't be ruled out.
+- Not sent. On an explicit yes: version 1.14.0, docs, merge `origin/main`, build, unit tests, 420-game safety run, then the Integrator. On no: restore
+  v1.13's four predictor files from `b259b8a74`.

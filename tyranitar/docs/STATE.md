@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-30 23:39 UTC
+Updated: 2026-12-31 01:16 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. **v1.13.0 is on both ladders since 2026-12-30 02:18 UTC** (our own move-choosing network),
-merged to `main`. The v1.14 candidate `cand17` (refitted ladder predictors) **failed one condition** of its tests; whether to send it anyway is
-being put to the owner. **v1.13 stays on both ladders.**
+merged to `main`. The v1.14 candidate `cand17` (refitted ladder predictors) **failed one condition** of its tests; whether to send it anyway
+**waits for the owner's explicit answer**. Nothing is running. **v1.13 stays on both ladders.**
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -33,11 +33,12 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 - **Done 23:38 UTC Dec 30, 800 ladder-setup games against v1.13:** 391-409, **48.9% ± 3.5** (open 48.8 ± 4.9, hidden 49.0 ± 4.9, no errors;
   `python3 S/w17/own.py`). The rule fixed beforehand was at least 50%, no margin. Within the error, so not shown weaker either. No extra games to turn
   it. The ladder evidence is unchanged: previews **+1.09 ± 0.39** points a game, turns within the error.
-- **Being put to the owner:** send it anyway? Until the owner says so it is not released. The refitted files stay in `tyranitar/data` as unreleased; if
-  the owner says no, restore v1.13's four files from `b259b8a74`.
-- **Still running, detached** (`S/w17/queue.sh`, timed, nothing heavy beside it): 960 Salamence v1.0 and 1,000 Dragonite v1.7 games on v1.13's games,
-  done about 02:30-03:00 UTC Dec 31; marker `S/w17/crit.done`, `python3 S/w17/pass.py C17 cand17` (rule: no worse within the error). They inform the
-  owner's decision; **passing them doesn't overturn the failed condition**.
+- **Done 01:15 UTC Dec 31, rival games on v1.13's games** (`python3 S/w17/pass.py C17 cand17`): Salamence v1.0 open (480) 54.8 against 55.4% (-0.6 ±
+  5.6), hidden (480) 55.0 against 55.8 (-0.8 ± 5.7), both -0.7 ± 4.0; Dragonite v1.7 hidden (1,000) 62.8 against 63.7 (-0.9 ± 3.7), 1 logged error.
+  **Condition 2 (no worse within the error) met; condition 1 stays failed.** These and the 48.9% all lean about a point down, so a small loss against
+  engines can't be ruled out.
+- **Nothing is running.** Waiting for the owner's explicit answer on sending `cand17` anyway. **Yes:** version 1.14.0, docs, merge `origin/main`, build,
+  unit tests, 420-game safety run, then the Integrator. **No:** restore v1.13's four predictor files from `b259b8a74`.
 - **Best-of-three pair checked** on its newest 1,867 games (15,699 decisions; learned from the 3,467 new ones before them and older): moves `open.net`
   2.131 (first guess 35.3%) -> **1.988 ± 0.022** (39.0%); picks `open.picks` 3.756 (19.3%) -> **2.496** (38.6%).
 - **Owner (about 21:40 Dec 30),** asked about gains at previews, not turns: "yeah keep cooking", read by the session as: the preview gain counts **if
@@ -91,7 +92,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Put `cand17` to the owner, with the rival games when done; if no, restore v1.13's four files. Tell the owner that hidden sets are dropped.
+1. Get the owner's answer on `cand17` and act as under Running now. Tell the owner that hidden sets are dropped.
 2. Follow v1.13 on the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
