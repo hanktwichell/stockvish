@@ -30,3 +30,5 @@
   - **I had said it learns. That was against its own starting guess, which is much worse than `g3`'s draw.** Counted after the rule's count, to see why (no rule rests on it): from that starting guess alone 29.7 in 100 are wrong; the evidence brings it to 18.0, still behind `g3`'s 15.9. Why its starting guess is worse was not examined.
   - What stays: the ceiling, +1.52 ± 1.49 (95%), perfect knowledge, open sheets only, not above 0 at 99%. Weighing `g3`'s own draw by the same evidence is a different change and was not built or counted.
   - Expected 0.2 to 0.4: wrong, it is below zero.
+
+- Dec 31 01:32 UTC: clean games of g4 (builder's job, commit 618be99e9, g4 against itself, units 21 to 32) ALL DONE at 01:31. status.txt: 12 units of 100 games, 0 with a fault, no FAILED line. Result files in raw/cleang/, unopened.
