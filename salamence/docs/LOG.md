@@ -877,3 +877,7 @@ numbers, not checked here). Correlation of each view of the played plan with who
 not checked: bots now mostly play the search's favourite, so its score varies less among played plans. Retraining the
 look on 25,662 games gave nothing. Dragonite is playing v1.16 with `lshare=0.6` against v1.16, 1,200 games. Nothing
 changes in v1.7.
+- Two explanations tried by Dragonite's session the same hour, neither holds: the search's score varies more among
+  played plans now, not less (0.51 against 0.41 log odds), and the drop is broad over teams (mean correlation 0.14 over
+  12 teams before, 0.04 over 10 now). Not done: the split by "was it the search's favourite". Next there: the same games
+  with `v17-battle.bin`, and `lshare=0.6`'s result, about 13:20 UTC. We don't build on the look before that.
