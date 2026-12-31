@@ -312,3 +312,5 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 16:59 UTC: at equal numbers of steps `q128` wins 52.4% ± 1.3 (100 steps, 4,000 games) and 52.5% ± 1.8 (400, 2,000): it judges better, its cost ate that up.
 - 17:20 UTC: `q128` in 8-bit whole numbers without tiles (`tile.rs`, `Bytes`): held-out loss +0.00013, cost about 1.3 times n122's instead of 2.
 - 18:32 UTC: 8-bit `q128` against n122 at equal time (seed 99): **52.7% ± 1.8** over 2,000 games, passed. 4,000 more games on seed 100 started.
+- 21:08 UTC: confirmed: `q128` 52.5% ± 1.3 against n122 at equal time over 4,000 new games (seed 100).
+- 21:12 UTC: full-time test of the v0.5 candidate (`q128`, v0.3's settings, no `pk`) against Salamence v1.3 started (`exp/scale/full.sh`, rule in `exp/scale/README.md`). Practice before it: 4 games, no faults, 0-4.

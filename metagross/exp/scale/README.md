@@ -124,3 +124,5 @@ Only if seed 100 passes. `full.sh`: 8-bit `q128` at 2 s a move and 8 s of previe
 - The comparison is with games played a day earlier, by an older build, not side by side: written here so that nobody takes it for more.
 - Changed from above: `q128` does not wait for `q64`. If `q64` is better it becomes a later version, by its own matches.
 Passed, it is v0.5 and goes to PR 3 for the integrator's checks. `src/main.rs` is then built from the same commit.
+
+**Result (Dec 31, 21:08 UTC): confirmed. `q128` 52.5% ± 1.3 against n122 at equal time (seed 100, 4,000 games; 52.7, 52.3, 50.4, 54.5).** The full-time test follows.
