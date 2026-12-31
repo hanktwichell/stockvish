@@ -559,7 +559,7 @@ Replayed on the normal ladder's games of Dec 30, in points of win chance: **prev
 
 **Tried and left out: guessing hidden sets better.** Spreading the guessed sets more evenly scored 50.5% ± 3.5 against v1.13 (800 games; 52% was needed). Knowing every hidden set would give 58.1% ± 4.4, but true items alone gave 50.2%, moves alone 53.3% and stat points alone 53.3% (± 4.5 each), so no single part promised enough.
 
-Safety run on the final build: pending.
+Safety, 420 games on the final build with the ladder's settings: no errors or illegal moves; slowest move 2.0 s, slowest preview 7.7 s, with 144 restarts in the middle of games.
 
 ## Predicting people
 
