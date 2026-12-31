@@ -1327,3 +1327,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **First meetings, 9 games:** move 22.2% of 54, leads 11.1%, leads and back 12.5% of 8. Reference with the human-like player: 21.8, 13.0, 5.0. Far too few to say anything.
 - **Later meetings, 240 games against the same 9 bots:** move 32.3% of 1,515, leads 48.3%, leads and back 40.4% of 228. No interval (9 opponents). Expected: learning helps against returning bots. Shown: only that the guesses are right more often there. Whether learning or the bots' own regularity does it can't be told without a twin that doesn't learn.
 - **Decision:** the round is closed. No fault. No claim on strength or on people, nothing tuned.
+
+## 2026-12-31 18:21: g3 and g4 are the same player in the simulator: shown
+- **Expected:** same games, 98 in 100. **Happened:** 240 games, 2,701 pairs of choices, the same checksum in all 24 runs for g3, g4 and the trap build; the control differs. Rule pushed at 15:59, read at 18:20; only the copying step of the script changed in between.
+- **Checked by me:** the four output files line by line, the script and the change to it.
+- **Decision:** no second 24 hours of training against g4; the exploiters' results count for both builds. It says nothing about Showdown, where they differ on purpose.
+- **The copy's line in bar 2 is played by E1a** (tuning read once, no number shown). The builder reported its own slip openly: a script changed one line of the bench through a link, before any game; restored.
+- Machine 0 plays fault-search games until about 03:00 UTC.
