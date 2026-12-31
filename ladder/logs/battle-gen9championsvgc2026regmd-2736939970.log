@@ -1,0 +1,258 @@
+|t:|1798720323
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2007
+|player|p2|Opponent|101|1808
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798720350
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-fail|p1b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1b: Dragonite
+|turn|1
+|
+|t:|1798720363
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Basculegion|Liquidation|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798720376
+|move|p2a: Salamence|Hyper Voice|p1a: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Basculegion|128/210
+|-damage|p1b: Dragonite|138/168
+|move|p2b: Sneasler|Dire Claw|p1b: Dragonite
+|-damage|p1b: Dragonite|65/168
+|move|p1b: Dragonite|Dragon Pulse|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|58/100
+|
+|upkeep
+|
+|t:|1798720388
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798720406
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Sneasler|Dire Claw|p1b: Dragonite
+|-damage|p1b: Dragonite|4/168
+|-status|p1b: Dragonite|slp
+|cant|p1b: Dragonite|slp
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|172/207
+|
+|upkeep
+|turn|4
+|
+|t:|1798720432
+|move|p1a: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|24/100
+|move|p2b: Sneasler|Dire Claw|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|133/207
+|
+|upkeep
+|
+|t:|1798720433
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|5
+|
+|t:|1798720453
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p1a: Kingambit|145/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798720468
+|switch|p2a: Sneasler|Sneasler, L50, F|24/100
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|93/155
+|cant|p1b: Sneasler|flinch
+|move|p1a: Kingambit|Low Kick|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|5/100
+|
+|-heal|p2a: Sneasler|10/100|[from] Grassy Terrain
+|-heal|p1b: Sneasler|102/155|[from] Grassy Terrain
+|-heal|p1a: Kingambit|157/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798720480
+|switch|p1a: Basculegion|Basculegion, L50, M|128/210
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Sneasler|Fake Out|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p2b: Rillaboom|High Horsepower|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-heal|p2a: Sneasler|16/100|[from] Grassy Terrain
+|-heal|p1b: Sneasler|111/155|[from] Grassy Terrain
+|-heal|p1a: Basculegion|141/210|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798720489
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|77/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Sneasler|96/155|[from] item: Life Orb
+|
+|-heal|p1b: Sneasler|105/155|[from] Grassy Terrain
+|-heal|p2a: Kingambit|83/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798720490
+|switch|p1a: Kingambit|Kingambit, L50, F|157/207
+|switch|p2b: Sneasler|Sneasler, L50, F|16/100
+|turn|9
+|
+|t:|1798720496
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|25/207
+|
+|-heal|p2b: Sneasler|22/100|[from] Grassy Terrain
+|-heal|p1b: Sneasler|114/155|[from] Grassy Terrain
+|-heal|p2a: Kingambit|89/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|37/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798720500
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798720503
+|move|p2b: Sneasler|Protect||[still]
+|-fail|p2b: Sneasler
+|move|p2a: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|63/155
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-damage|p1b: Sneasler|48/155|[from] item: Life Orb
+|
+|upkeep
+|turn|12
+|
+|t:|1798720506
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sneasler|Rock Slide|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798720508
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Kingambit|Iron Head|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|14
+|
+|t:|1798720510
+|move|p2b: Sneasler|Protect||[still]
+|-fail|p2b: Sneasler
+|move|p1b: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Sneasler|33/155|[from] item: Life Orb
+|
+|win|StockvishMetagross
