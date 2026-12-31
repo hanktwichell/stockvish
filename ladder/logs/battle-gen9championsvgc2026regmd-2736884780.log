@@ -1,0 +1,136 @@
+|t:|1798706820
+|gametype|doubles
+|player|p1|Opponent|101|2174
+|player|p2|StockvishTyranitar|265|2167
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798706828
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|184/184
+|switch|p2b: Raichu|Raichu, L50, M|151/151
+|turn|1
+|
+|t:|1798706831
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Glimmora|Power Gem|p1a: Whimsicott
+|-damage|p1a: Whimsicott|36/100
+|
+|upkeep
+|
+|t:|1798706833
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|2
+|
+|t:|1798706835
+|move|p1a: Whimsicott|Moonblast|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|141/184
+|move|p1b: Kingambit|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|23/182
+|cant|p2b: Staraptor|flinch
+|move|p2a: Glimmora|Power Gem|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|72/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798706837
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Kingambit|Iron Head|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Kingambit|60/100|[from] Spiky Shield|[of] p2a: Glimmora
+|
+|upkeep
+|turn|4
+|
+|t:|1798706839
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|142/207
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798706841
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Kingambit|Iron Head|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|upkeep
+|
+|t:|1798706842
+|switch|p2b: Glimmora|Glimmora, L50, F|141/184
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|6
+|
+|t:|1798706844
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Kingambit|Sucker Punch|p1a: Charizard
+|-damage|p1a: Charizard|41/100
+|move|p1a: Charizard|Heat Wave|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Glimmora|60/184
+|-status|p2b: Glimmora|brn
+|faint|p2a: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|
+|win|Opponent
