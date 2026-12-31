@@ -649,3 +649,9 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - 03:41 UTC: all unit tests in both suites; 420 safety games, 0 errors, slowest move 2,030 ms, slowest preview 7,680 ms, 144 resets. Final commit
   `fa6ba893b`; frozen engine `S/te42` (v1.13: `S/te41`).
 - Sent to the Integrator (merge, no-AMX timing, its checks, replace v1.13 on both ladders, same settings) and to Versus. Not merged or live yet.
+
+## 2026-12-31: v1.14.0 is live on both ladders (Integrator's report)
+- `fa6ba893b` merged (`main` `7d2fe15bf`); best of three since 04:07, normal ladder since 04:08 UTC, same settings and memory files, replacing v1.13.
+  Checks without AMX passed: tests, hashes, practice 15-0 closed and 2-0 open, slowest preview 7.66 s and move 2.04 s, no fallback, timeout or crash.
+- The Integrator suggests sending a predictor refit only when a 250-game round is near its end, since each switch cuts a round short. A suggestion; no
+  schedule decided. v1.15 is not started or authorised; the owner is being asked.

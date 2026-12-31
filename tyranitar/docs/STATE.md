@@ -1,28 +1,27 @@
 # Tyranitar: state
 
-Updated: 2026-12-31 03:41 UTC
+Updated: 2026-12-31 04:12 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
-changing metagame, and to be stronger than Dragonite. **v1.13.0 is on both ladders since 2026-12-30 02:18 UTC** (our own move-choosing network),
-merged to `main`. **v1.14.0** (refitted ladder predictors, an owner's exception) passed its final build checks and is **sent to the Integrator and
-Versus; not yet merged or live**. v1.13 stays on both ladders until the Integrator says so.
+changing metagame, and to be stronger than Dragonite. **v1.14.0 is on both ladders since 2026-12-31 04:07 UTC** (refitted ladder predictors, sent
+by an owner's exception), merged to `main`. v1.15 is not started or authorised; the owner is being asked. Nothing of ours is running.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
 |---|---|---|---|---|
-| v1.14.0 (`cand17`) | **sent** to the Integrator and Versus Dec 31; not merged, not live. Sent by the owner's exception | `fa6ba893b` (branch); `S/te42` | v1.13's code with four refitted predictors | 391-409 (48.9% ± 3.5) against v1.13: failed condition 1; rivals within the error |
-| v1.13.0 | **in play on both ladders** since 02:18 Dec 30; v1.14's baseline (`S/te41`) | `b259b8a74`, merged to `main` as `8c0ebfd11` | v1.12 with `data/moves.net` embedded, `see=6`, `first=24`; ladder settings as v1.12's | 865-735 (54.1% ± 2.4, z 3.25) against v1.12 at 2 s; more below |
+| v1.14.0 | **live on both ladders** (best of three 04:07, normal 04:08 Dec 31); owner's exception. `S/te42` | `fa6ba893b`, merged to `main` as `7d2fe15bf` | v1.13's code with four refitted predictors; settings and memory files as v1.13 | 391-409 (48.9% ± 3.5) against v1.13: failed condition 1; rivals within the error |
+| v1.13.0 | replaced by v1.14 on both ladders. `S/te41` | `b259b8a74` (`main`: `8c0ebfd11`) | v1.12 with `data/moves.net` embedded, `see=6`, `first=24` | 865-735 (54.1% ± 2.4, z 3.25) against v1.12 at 2 s |
 | v1.12.0 | replaced on both ladders by v1.13 | `fb5280ef8` (`main`: `c4cf797ed`) | ladder settings below | [PLAYER.md](PLAYER.md), v1.12 |
 | v1.11.0 | old; the baseline in part of the figures below | `61d36946a` | [PLAYER.md](PLAYER.md) | 888-712 (55.5% ± 2.4) against v1.10 |
 | `cand13` | **failed and dropped**, not sent; the number v1.13 goes to the next engine version that passes | none (not pushed) | see [DECISIONS.md](DECISIONS.md) | 798-802 against v1.12 at 2 s a move |
 | `cand14` | second v1.13 candidate, **failed and dropped** (03:13 Dec 29), not sent | none (not pushed) | v1.12 with the move search's trust 0.5 -> 1.5 | 763-837 (47.7% ± 2.4) against v1.12 at 2 s |
 
-Ladder settings, v1.13 as v1.12 (`FILE` is the memory file, `.../` the build folder):
+Ladder settings, v1.13 and v1.14 as v1.12 (`FILE` is the memory file, `.../` the build folder):
 - Normal ladder: `eng:2000:cts:pv=7500:ad:mem=FILE:mw=0.9/4:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95`
 - Best of three (open sheets): `eng:2000:ots:pv=7500:ad:mem=FILE:mw=0.9/4/0.35:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95 TYR_LADDER=open`
-- Teams (Integrator), v1.13 normal ladder, 250 games each: Team S, then Mega Floette + Mega Garchomp-Z, Team A, Team A-Volcarona; best of three Team S.
+- Teams (Integrator), v1.14 normal ladder, 250 games each: Team S (`t-00`), then `t-garchompz-floette`, `team-01`, `t-03`.
 
 Network files, start of each sha256. **The branch's `tyranitar/data/` now holds `cand17`'s four refitted predictors** (`376dcc5e9`, not released);
 v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739ac8, `value.net` a3f7e6e1ea54, `ladder.net` 01dfa0f797fa,
@@ -33,7 +32,10 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 **Nothing is running.**
 - **Final build passed, 03:41 UTC Dec 31** (`S/w17/final.sh`, `S/te42`): all unit tests in both suites; 420 safety games, 0 errors, slowest move
   2,030 ms, slowest preview 7,680 ms, 144 resets.
-- **Sent** to the Integrator (merge, no-AMX timing and its own checks, replace v1.13 on both ladders with the same settings) and to Versus.
+- **Live** (Integrator's report): its checks without AMX passed (tests, hashes, practice 15-0 closed and 2-0 open, slowest preview 7.66 s, move 2.04 s,
+  no fallback, timeout or crash; median 74,500 sims a move against v1.13's 85,000, few games). Sent to Versus too.
+- **The Integrator will send figures at 250 games: relay them to the owner.** It suggests sending a predictor refit only when a 250-game round is near
+  its end, since each switch cuts a round short: a suggestion, no schedule decided.
 - **The owner (about 03:25 Dec 31),** told plainly that it scored 48.9% ± 3.5 against v1.13: "yes, send v1.14 if the final build passes". **An owner's
   exception to condition 1, not a pass.**
 - **Done 23:38 UTC Dec 30, 800 ladder-setup games against v1.13:** 391-409, **48.9% ± 3.5** (open 48.8 ± 4.9, hidden 49.0 ± 4.9, no errors;
@@ -56,9 +58,9 @@ the gap; a one-turn look on the shortlist dropped; `see=8` 50.2% ± 3.2 against 
 better choices; the `regret` tool **fails its check** (a reference favours the arm that chooses as it does: not for comparing menus). Idea not built: a
 menu joining the network's actions with a few from the glance (`brief.net`). Pass rule: as v1.13's, against v1.13 (`S/te41`).
 
-**v1.13 on the ladder** (Integrator): first normal-ladder round, Team S, done 21:32 Dec 30: **148-102** (mean opponent 1957, performance 2025, peak
-2159), no crashes. Against v1.12 with the same team (159-92) -22 ± 90; v1.9 (176-75) -68 ± 95; Dragonite v1.14.1's unfinished round with Team S on its
-own spreads (93-34) -123 ± 81. **No ladder gain shown**; the rounds were at different times. Round 2 (Floette + Garchomp-Z) has started.
+**v1.13 on the ladder** (Integrator, final): Team S **148-102** (mean opponent 1957, performance 2025, peak 2159); against v1.12 with the same team
+(159-92) -22 ± 90, v1.9 (176-75) -68 ± 95, Dragonite v1.14.1's unfinished Team S round on its own spreads (93-34) -123 ± 81. Then Mega Floette + Mega
+Garchomp-Z 66-46, unfinished, stopped by the switch. **No ladder gain shown.**
 
 **v1.13.0 on the ladder machine** (no AMX): moves median 2.01 s, max 2.02; previews max 7.65; playouts a move 69,279 (v1.12 114,950), nodes 2,188 (822).
 **Its checks, all met:** open 53.1 ± 3.5, hidden 55.0 ± 3.4 against v1.12; same games as v1.12, Salamence v1.0 +10.0 ± 4.0 (55.4% open, 55.8%
@@ -89,8 +91,8 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Relay the Integrator's answer to the owner. Ideas after v1.14, **not started**: regular predictor refits (they go stale in about 3 days); measuring
-   the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
+1. Ask the owner about v1.15 (not started, not authorised); relay the Integrator's 250-game figures. Ideas, **not started**: regular predictor refits
+   (they go stale in about 3 days); measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
 2. Follow the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines. Longer thinking and memory gain nothing measurable on ladder turns
    (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
