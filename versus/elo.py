@@ -38,7 +38,7 @@ def who(g):
     v, a = g['version'], g['arm']
     if v == '1.0' or (v == '1.1' and a == 'A'): return 'd10'   # arm A of the 1.1 test was the 1.0 player
     return 'pilots' if v == 'pilots' else ((v[0] + v.split('-')[1]) if '-' in v else 'd' + v).replace('.', '')   # tyranitar-1.5: t15
-G = [g for g in json.load(open(sys.argv[1]))['games'] if g['result'] in ('win', 'loss')]
+G = [g for g in json.load(open(sys.argv[1]))['games'] if g['result'] in ('win', 'loss') and g['version'] != 'garchomp-test']   # the Garchomp test build is no version yet
 unknown = {who(g) for g in G} - set(NAMES) - {'pilots'}; assert not unknown, unknown
 shown = collections.defaultdict(list)
 for g in G: shown[g['opp']].append(g['oppRating'])
