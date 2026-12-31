@@ -1,11 +1,11 @@
 # Salamence: state
 
-Updated: 2026-12-31 18:18 UTC
+Updated: 2026-12-31 21:33 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
-A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. **v1.7 (`a8775b4bb`, for machines without AMX, `pvgrid=1`) is on the normal ladder since 15:11 Dec 31** in v1.6's place; v1.5 is too slow at preview there.
-**v1.7 also plays best of three since 18:15 Dec 31,** in v1.6's place: it now plays both ladders. Its test there gave 54.5% ± 1.9 a set, probably partly luck (about 2 to 3 points a set is likelier). **A closed-sheet repeat of that test is running here.**
+A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. **v1.7 (`a8775b4bb`, built for a ladder machine without AMX, `pvgrid=1`) is on the normal ladder since 15:11 Dec 31** in v1.6's place. **The ladder machine has had AMX since 19:56 Dec 31** (can change back at any restart); v1.7's settings stay.
+**v1.7 also plays best of three since 18:15 Dec 31,** in v1.6's place: it now plays both ladders. Its test there gave 54.5% ± 1.9 a set, probably partly luck (about 2 to 3 points a set is likelier). **A closed-sheet repeat of that test is running here** (1,720 of 2,000 sets at 21:32).
 In closed sheets against other engines v1.7 is level with v1.6. The side-by-side ladder test found v1.4 and v1.6 level. The owner, about 03:26 Dec 31: "keep going until v1.7 is on the ladder" (it is, on the normal ladder).
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
@@ -39,7 +39,7 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-### On this machine: the same 2,000 sets with closed sheets (`O=v17closed S/bo3d.sh 2000`, detached; since 17:41 Dec 31, ends about 21:45-22:30; **nothing heavy beside it**)
+### On this machine: the same 2,000 sets with closed sheets (`O=v17closed S/bo3d.sh 2000`, detached; since 17:41 Dec 31; 1,720 sets at 21:32, no faults, scores unread; end about 22:10; **nothing heavy beside it**)
 v1.7 against v1.6, seed `bo3c`, same teams, seeds and times; closed sheets (`cts`) is the only change. Results `S/w/bo3/v17closed/`; to carry on rerun the same, detached. Faults without scores `S/bo3d.fault.py`;
 score `python3 -I S/bo3c.score.py S/w/bo3/v17closed`. Scripts are only here.
 - **Reading, set before any score was seen:** one look; v1.7's share with its interval, and open minus closed paired by set over the 1,000 pairs. An interval above 50: v1.7 beats v1.6 closed too; reaching 50: not shown. If the difference's
@@ -63,6 +63,8 @@ score `python3 -I S/bo3c.score.py S/w/bo3/v17closed`. Scripts are only here.
 
 ### Ladder (other machine, run by the integrator)
 - **v1.7 on the normal ladder since 15:11 Dec 31:** 38-16 at 17:13 (15 opponents that day, all bots), Team S Snow, 250 games first (compare v1.6's 170-80 and v1.4's 158-92 there, and the side-by-side figures). The integrator watches its first games for time-outs.
+- **The ladder machine changed at 19:56 Dec 31** (restart): 2.8 GHz Xeon without AMX to 2.1 GHz Xeon with AMX, at about v1.7's game 97. Same build and settings, no fault; preview searches median about 146 (64 before), move steps about 2,920 (1,752). `pvgrid=1` stays (with AMX 49.3% ± 1.5 against leaving it out, and the machine can change back).
+  **Report the Snow round in two parts, before and after that time,** with the number of opponents; against v1.6's and v1.4's rounds it isn't at equal speed.
   Before that: one 7 s time-out in a low-priority practice beside the live bots (starvation likely, not proven); a normal-priority run was clean, 16-0, no time-outs.
 - **Side by side, finished** (01:34 Dec 30 to 15:08 Dec 31, Team S Snow, 250 each, read once): v1.6 175-75 (mean opponent 2044, performance 2208 ± 49), v1.4 168-82 (2039, 2178 ± 48); v1.6 minus v1.4 **+23 ± 66, level**.
   By the rule v1.6 stood. Both met the same 14 opponents (bots), two of them in about 60% of games, so it speaks for those, not the ladder in general or people. The question of stopping it early lapsed. v1.6's Team A Fake Out round was cut short at 22-16.
@@ -91,7 +93,8 @@ score `python3 -I S/bo3c.score.py S/w/bo3/v17closed`. Scripts are only here.
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
 4. **v1.7:** it is on both ladders; follow its results. Read the closed-sheet repeat (Running now) when it ends.
-5. **v1.8: direction open.** Neither more self-play from `r8` nor a retrained wide preview is started: Garchomp did both (flat by round 8; their `w4` at preview 50.43% ± 0.69), declined the split and don't train on. Waiting for their check,
+5. **v1.8: no promising direction now, nothing started.** One lead, for the ladder only: the look at 0.6 in the preview (Dragonite v1.17: 618-582 v their v1.16; 13 opponents on their ladder correlation). Our own simulator trial failed (48.5% ± 1.5), so only ladder results or a Versus match of v1.17 v our v1.7 would reopen it.
+  Before that: Neither more self-play from `r8` nor a retrained wide preview is started: Garchomp did both (flat by round 8; their `w4` at preview 50.43% ± 0.69), declined the split and don't train on. Waiting for their check,
    due Jan 1, on whether about 20 times more self-play is worth it (their reckoning: 900 machine-hours, odds 1 in 6 of 1.5 points or more). Also **don't repeat** a wide battle network in 8 bits (failed, seeds 9704, 9707). LOG.md has what else they rule out.
 
 ## Open questions and known faults

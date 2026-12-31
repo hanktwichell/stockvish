@@ -404,3 +404,8 @@ entry that overturns one names it.
 ## D86. v1.7 is on best of three (Dec 31, 18:15). Completes D81
 - What: the integrator put v1.7 in v1.6's place after practice sets without a fault (Mega Tyranitar Sand, new memory file). v1.6's final record there: 360-198 matches against 25 opponents.
 - Decided: done by the integrator, under D58 and D81.
+
+## D87. v1.7's settings stay on the ladder machine with AMX; its round is reported in two parts (Dec 31, after 19:56)
+- What: the ladder machine changed to one with AMX at about v1.7's normal-ladder game 97 and can change back at any restart. Settings stay, `pvgrid=1` included. The 250-game Team S Snow round is reported as before and after 19:56 UTC, with the number of opponents.
+- Why: `pvgrid=1` with AMX showed no loss against leaving it out (49.3% ± 1.5); the two parts were played at different speeds.
+- Decided: session.
