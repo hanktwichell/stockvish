@@ -32,6 +32,7 @@ class Part:
         for q in range(first, last + 1):
             if (q - first) % a.parts == k:
                 for e in ('.rec', '.rec.val'):
+                    if e == '.rec.val' and not os.path.getsize(f'{a.w}/sp/' + a.files.format(q) + e): continue      # games in which every turn was searched
                     r = T.open(f'{a.w}/sp/' + a.files.format(q) + e); g = np.array(r['group']); s.src.append((r, np.flatnonzero((g * np.uint32(2654435761) >> np.uint32(16)) % 20 != 0)))
         assert s.src, f'part {k} has no games'; n = np.array([len(r) for r, _ in s.src], float); s.p = n / n.sum(); s.n = sum(len(i) for _, i in s.src); s.f = f'{X}/{os.path.basename(a.out)}.opt.{k}.{a.rank}.pt'
     def steps(s, rnd):
