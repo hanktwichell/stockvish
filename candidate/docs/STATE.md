@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: Dec 31, 13:22 UTC (track 1's strangers' test running on ten machines; perfect-judge check on tracks 2, 3, 4, 5; both entry tests of bar 2 count; fault search clean after 8,000 games)
+Updated: Dec 31, 13:47 UTC (track 1's strangers' test running on ten machines; perfect-judge check on tracks 2, 3, 4, 5; both entry tests of bar 2 count; fault search clean after 16,600 games)
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -25,7 +25,7 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **The perfect-judge check runs on the machines of tracks 2, 4, 5 and 3** (parts 0, 2, 3, 1; since 10:14, 10:37, 10:43 and 10:49 UTC Dec 31, planned at 13 hours each; part 0 is slower, about 05:30 UTC Jan 1). Is enough left in a better judge that 20 times more training games could bring 1.5 points? Rule, program and reader: [`../judge/`](../judge/README.md); bar 7.2 points a game in the middle; **one look, when all 2,000 games are there**: collect `candidate/tracks/N/raw/judge/judge.K.txt` from the four branches, commit them, then `python3 candidate/judge/read.py FILES`. A pass only puts 900 machine-hours before the manager; nothing of it can enter the build of Jan 8. The idea and two others: [`BIGGER_IDEAS.md`](BIGGER_IDEAS.md).
 
-**The fault search of `g4`** (`cleanh`, helpers 1 to 8, until Jan 3): 8,000 games, no fault (Dec 31, 10:17; `results/phase1/cleanh/`). A look each 8,000 games, or at once on a fault. Paused after unit 20 of each helper (16,000 games) for track 1; goes on when that is over.
+**The fault search of `g4`** (`cleanh`, helpers 1 to 8 and track 6's machine, until Jan 3): **16,600 games, no fault** (Dec 31, 13:46; `results/phase1/cleanh/look2.txt`), with the 4,000 before 20,600: at 95% fewer than one game in 6,800 has a fault. Slowest move 2,389 ms, preview 7,031 ms. Paused for track 1; goes on when that is over, next look at 320 units (first `rm W/stop`).
 
 **Bar 2: both exploiters passed their entry tests and count.** Against Metagross v0.2, needed 55: the student 69.57 ± 3.77 by 15 pairs of runs (`results/phase1/student2/`), the exact copy **71.60 ± 2.42** (6 questions of 1 s, trust 0.75; read Dec 31, 10:43; `results/phase1/copy2/`). Bar 2 is as good as certainly not met.
 
