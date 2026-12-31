@@ -1,0 +1,231 @@
+|t:|1798703640
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2244
+|player|p2|Opponent|101|2107
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798703648
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798703651
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Glimmora|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|10/100
+|move|p2a: Kingambit|Iron Head|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798703654
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|131/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798703657
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishSalamence|move: Tailwind
+|move|p1a: Ninetales|Freeze-Dry|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798703660
+|move|p2a: Kingambit|Sucker Punch|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|61/189
+|-damage|p2a: Kingambit|90/100|[from] item: Life Orb
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p1a: Ninetales|Freeze-Dry|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798703661
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|switch|p2a: Dondozo|Dondozo, L50, F|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|turn|5
+|
+|t:|1798703663
+|move|p1b: Staraptor|Close Combat|p2a: Dondozo
+|-damage|p2a: Dondozo|78/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p1a: Ninetales|Freeze-Dry|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|49/100
+|move|p2a: Dondozo|Rock Slide|p1b: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|72/150
+|-damage|p1b: Staraptor|13/189
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dondozo|55/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798703666
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1b: Staraptor|Close Combat|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-weather|none
+|-heal|p2a: Dondozo|62/100|[from] item: Leftovers
+|-sideend|p1: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798703668
+|move|p2a: Dondozo|Rock Slide|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|189/207
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Dondozo
+|-damage|p2a: Dondozo|41/100
+|
+|-heal|p2a: Dondozo|48/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798703668
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|turn|8
+|
+|t:|1798703671
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1b: Glimmora|Sludge Bomb|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p2a: Dondozo|54/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798703673
+|move|p2a: Dondozo|Earthquake|p1b: Glimmora|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-supereffective|p1b: Glimmora|2
+|-damage|p1a: Kingambit|79/207
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1b: Glimmora|Sludge Bomb|p2a: Dondozo
+|-damage|p2a: Dondozo|34/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Dondozo
+|-damage|p2a: Dondozo|13/100
+|
+|-heal|p2a: Dondozo|19/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798703675
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|72/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dondozo|25/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798703677
+|move|p2a: Dondozo|Earthquake|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Ninetales|23/150
+|faint|p1a: Kingambit
+|move|p1b: Ninetales|Freeze-Dry|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798703677
+|switch|p1a: Glimmora|Glimmora, L50, F|1/160
+|turn|12
+|
+|t:|1798703679
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p1b: Ninetales|Freeze-Dry|p2b: Tatsugiri
+|-supereffective|p2b: Tatsugiri|2
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|
+|win|StockvishSalamence

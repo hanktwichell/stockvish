@@ -1,0 +1,163 @@
+|t:|1798716624
+|gametype|doubles
+|player|p1|Opponent|170|2089
+|player|p2|StockvishMetagross|170|1950
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798716632
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-fail|p2b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2b: Dragonite
+|turn|1
+|
+|t:|1798716634
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Salamence
+|-damage|p1b: Salamence|7/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798716636
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|169/207
+|-damage|p2b: Basculegion|128/210
+|move|p2a: Kingambit|Iron Head|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798716639
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Basculegion|Aqua Jet|p1b: Kingambit
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|61/100
+|move|p1a: Sylveon|Hyper Voice|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Kingambit|82/207
+|-damage|p2b: Basculegion|31/210
+|move|p2a: Kingambit|Iron Head|p1a: Sylveon
+|-supereffective|p1a: Sylveon|1
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|
+|upkeep
+|
+|t:|1798716639
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798716641
+|move|p1a: Basculegion|Aqua Jet|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|38/207
+|
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798716642
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|turn|5
+|
+|t:|1798716644
+|switch|p1a: Salamence|Salamence-Mega, L50, M|7/100
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798716646
+|switch|p2b: Dragonite|Dragonite-Mega, L50, M|168/168
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Dragonite
+|-damage|p2b: Dragonite|121/168
+|
+|upkeep
+|turn|7
+|
+|t:|1798716649
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|
+|upkeep
+|
+|t:|1798716650
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|turn|8
+|
+|t:|1798716653
+|move|p2a: Farigiraf|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Salamence|Draco Meteor|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2b: Dragonite
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Opponent

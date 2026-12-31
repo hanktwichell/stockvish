@@ -1,0 +1,470 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2736920134",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-31T11:16:15.000Z",
+ "version": "1.16",
+ "arm": "ace1",
+ "result": "loss",
+ "turns": 10,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2736920134-9er9gxfzhqpra2vqb2s5tnziw4esyrypw",
+ "us": {
+  "name": "StockvishDragonite",
+  "side": "p2",
+  "team": "Team S + Basculegion + Regidrago; Dragonite members",
+  "ratingBefore": 2247,
+  "ratingAfter": 2219,
+  "preview": [
+   "Ninetales-Alola",
+   "Basculegion",
+   "Regidrago",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Kingambit",
+   "Ceruledge",
+   "Basculegion",
+   "Staraptor"
+  ],
+  "leads": [
+   "Kingambit",
+   "Ceruledge"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Protect",
+     "Sucker Punch",
+     "Iron Head"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ceruledge",
+    "moves": [
+     "Bitter Blade"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Aqua Jet"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 2091,
+  "preview": [
+   "Salamence",
+   "Raichu",
+   "Sylveon",
+   "Basculegion",
+   "Kingambit",
+   "Sneasler"
+  ],
+  "brought": [
+   "Raichu",
+   "Kingambit",
+   "Sylveon",
+   "Basculegion"
+  ],
+  "leads": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Protect",
+     "Encore",
+     "Focus Blast"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Sucker Punch"
+    ],
+    "item": "Chople Berry",
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sylveon",
+    "moves": [
+     "Hyper Beam"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Wave Crash",
+     "Aqua Jet"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:rc=3:pm=0,0,1@v1.16/engine/data/candidates/salamence_net.bin:lk=0.3/v1.16/engine/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=shared/mem-shared.json:pick=max:style=cautious:te=5:op:hb:bk:tp:own:rp=data/candidates/reply_v17.json:ag=1:um:book=v1.16/engine/data/candidates/book_team_s.jsonl:mb:mv=mover-1.7time/mover.sh:ms=floor=1,pfloor=1,learn=1,people=ladder,ph=data/candidates/look_v114.bin,lshare=0.3:path=v1.16/engine",
+  "decisions": 13,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 4526",
+   "engine": true,
+   "info": [
+    "worlds 4 searches 71 value 0.581 judge both"
+   ],
+   "policy": [
+    {
+     "choice": "team 4526",
+     "p": 1
+    }
+   ],
+   "memory": 983
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 4, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 36918 steps 1536 worlds 6 depth 1.5 value 0.452"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 2 2",
+     "p": 0.709,
+     "v": 0.452
+    },
+    {
+     "choice": "move 1 1, move 4",
+     "p": 0.134,
+     "v": 0.452
+    },
+    {
+     "choice": "move 3 1, move 4",
+     "p": 0.099,
+     "v": 0.452
+    },
+    {
+     "choice": "move 3 1, move 1",
+     "p": 0.034,
+     "v": 0.452
+    },
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.023,
+     "v": 0.452
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 9760 steps 508 worlds 5 depth 1.9 value 0.378"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1,
+     "v": 0.378
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 1, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.600",
+    "sims 41523 steps 1984 worlds 5 depth 1.6 value 0.347"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.541,
+     "v": 0.347
+    },
+    {
+     "choice": "switch 4, move 4 1",
+     "p": 0.273,
+     "v": 0.347
+    },
+    {
+     "choice": "move 3 1, move 4 2",
+     "p": 0.177,
+     "v": 0.347
+    },
+    {
+     "choice": "switch 4, move 2 1",
+     "p": 0.01,
+     "v": 0.344
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 4, move 4 2",
+   "engine": true,
+   "info": [
+    "belief 0.566",
+    "sims 39485 steps 1820 worlds 6 depth 1.4 value 0.148"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 4 2",
+     "p": 0.482,
+     "v": 0.148
+    },
+    {
+     "choice": "switch 4, move 3 1",
+     "p": 0.221,
+     "v": 0.148
+    },
+    {
+     "choice": "move 1 1, move 4 2",
+     "p": 0.206,
+     "v": 0.148
+    },
+    {
+     "choice": "move 1 1, move 3 2",
+     "p": 0.091,
+     "v": 0.148
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 2 mega, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.103",
+    "sims 45136 steps 1900 worlds 5 depth 1.6 value 0.133"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2 mega, move 2 1",
+     "p": 0.622,
+     "v": 0.133
+    },
+    {
+     "choice": "move 1 2 mega, move 2 2",
+     "p": 0.116,
+     "v": 0.133
+    },
+    {
+     "choice": "move 2, move 2 1",
+     "p": 0.108,
+     "v": 0.133
+    },
+    {
+     "choice": "move 2 mega, move 2 1",
+     "p": 0.092,
+     "v": 0.132
+    },
+    {
+     "choice": "move 2 mega, move 4",
+     "p": 0.061,
+     "v": 0.133
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.029",
+    "sims 80888 steps 6404 worlds 6 depth 1.7 value 0.078"
+   ],
+   "policy": [
+    {
+     "choice": "move 4",
+     "p": 0.881,
+     "v": 0.078
+    },
+    {
+     "choice": "move 1 1",
+     "p": 0.055,
+     "v": 0.078
+    },
+    {
+     "choice": "move 1 2",
+     "p": 0.037,
+     "v": 0.078
+    },
+    {
+     "choice": "move 3 1",
+     "p": 0.027,
+     "v": 0.078
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "pass, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.045",
+    "sims 74185 steps 10800 worlds 6 depth 1.8 value 0.062"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2",
+     "p": 0.998,
+     "v": 0.062
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 7,
+   "preview": false,
+   "choice": "pass, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.028",
+    "sims 49049 steps 39096 worlds 5 depth 0.6 value 0.004"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1",
+     "p": 1,
+     "v": 0.004
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 8,
+   "preview": false,
+   "choice": "pass, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.030",
+    "sims 65104 steps 35444 worlds 6 depth 0.5 value 0.003"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1",
+     "p": 1,
+     "v": 0.003
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 9,
+   "preview": false,
+   "choice": "pass, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.028",
+    "sims 91085 steps 42220 worlds 4 depth 0.2 value 0.001"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1",
+     "p": 1,
+     "v": 0.001
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 10,
+   "preview": false,
+   "choice": "pass, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.122",
+    "sims 92419 steps 42896 worlds 4 depth 0.4 value 0.006"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1",
+     "p": 1,
+     "v": 0.006
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

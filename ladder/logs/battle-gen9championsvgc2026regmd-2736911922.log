@@ -1,0 +1,176 @@
+|t:|1798713799
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1891
+|player|p2|Opponent|2|1796
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798713807
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Dragapult|Dragapult, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798713818
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|21/207
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798713826
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Charizard
+|-damage|p2a: Charizard|53/100
+|move|p2b: Sneasler|Gunk Shot|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798713826
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798713833
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p2b: Sneasler|Gunk Shot|p1b: Dragonite
+|-crit|p1b: Dragonite
+|-damage|p1b: Dragonite|93/168
+|-status|p1b: Dragonite|psn
+|move|p1b: Dragonite|Dragon Pulse|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|2/100
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Dragonite|72/168 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798713839
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Charizard|Protect||[still]
+|-fail|p2a: Charizard
+|move|p2b: Sneasler|Gunk Shot|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|135/210
+|move|p1a: Basculegion|Last Respects|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Dragonite|51/168 psn|[from] psn
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798713839
+|switch|p2a: Dragapult|Dragapult, L50, M|100/100
+|turn|5
+|
+|t:|1798713856
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|move|p2b: Sneasler|Gunk Shot|p1b: Farigiraf
+|-damage|p1b: Farigiraf|101/224
+|-status|p1b: Farigiraf|psn
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|157/224 psn|[from] item: Sitrus Berry
+|move|p2a: Dragapult|Dragon Darts|p1a: Basculegion
+|-damage|p1a: Basculegion|44/210
+|-anim|p2a: Dragapult|Dragon Darts|p1b: Farigiraf
+|-damage|p1b: Farigiraf|72/224 psn
+|move|p1a: Basculegion|Last Respects|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Farigiraf|44/224 psn|[from] psn
+|upkeep
+|
+|t:|1798713856
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798713859
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|none
+|-damage|p1b: Farigiraf|16/224 psn|[from] psn
+|upkeep
+|
+|t:|1798713860
+|switch|p1a: Dragonite|Dragonite-Mega, L50, M|51/168 psn
+|turn|7
+|
+|t:|1798713862
+|move|p1b: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|61/100
+|move|p1a: Dragonite|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|4/100
+|move|p2a: Basculegion|Last Respects|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|move|p2b: Sneasler|Gunk Shot|p1b: Farigiraf|[miss]
+|-miss|p2b: Sneasler|p1b: Farigiraf
+|
+|-damage|p1b: Farigiraf|0 fnt|[from] psn
+|faint|p1b: Farigiraf
+|
+|win|Opponent

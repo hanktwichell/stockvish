@@ -1,0 +1,178 @@
+|t:|1798713928
+|gametype|doubles
+|player|p1|Opponent|101|2035
+|player|p2|Stockvishy|101|1932
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798713938
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, M|167/167
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798713941
+|move|p1a: Sneasler|Fake Out|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|92/155
+|move|p2a: Raichu|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|93/100
+|cant|p2b: Sneasler|flinch
+|cant|p1b: Regidrago|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798713945
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Sneasler|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|44/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Regidrago|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798713945
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798713948
+|move|p2b: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|59/100
+|move|p2a: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Regidrago|Draco Meteor|p2b: Basculegion
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/195
+|-unboost|p1b: Regidrago|spa|2
+|
+|upkeep
+|
+|t:|1798713949
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|turn|4
+|
+|t:|1798713954
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Dondozo|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2a: Raichu|Zap Cannon|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|46/100
+|-status|p1a: Dondozo|par
+|move|p1a: Dondozo|Earthquake|p2a: Raichu|[spread] p2a
+|-immune|p2b: Salamence
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|35/167
+|
+|-heal|p1a: Dondozo|52/100 par|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798713956
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-heal|p1a: Dondozo|58/100 par|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798713958
+|move|p2a: Raichu|Zap Cannon|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|5/100 par
+|move|p2b: Salamence|Hyper Voice|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|upkeep
+|
+|t:|1798713959
+|switch|p1a: Regidrago|Regidrago, L50|44/100
+|turn|7
+|
+|t:|1798713961
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|13/100
+|-status|p1a: Regidrago|par
+|cant|p1a: Regidrago|par
+|
+|upkeep
+|turn|8
+|
+|t:|1798713963
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p1b: Tatsugiri|Protect||[still]
+|-fail|p1b: Tatsugiri
+|move|p2a: Raichu|Zap Cannon|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|43/100
+|-status|p1b: Tatsugiri|par
+|move|p2b: Salamence|Hyper Voice|p1a: Regidrago|[spread] p1a,p1b
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Tatsugiri|25/100 par
+|faint|p1a: Regidrago
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798713965
+|switch|p2b: Basculegion|Basculegion, L50, M|1/195
+|move|p2a: Raichu|Zap Cannon|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|win|Stockvishy

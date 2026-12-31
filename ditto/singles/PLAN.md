@@ -278,3 +278,105 @@ at 1,000 games. (An honest estimate does not show that better play was not there
 - **`truth` with two ways to play on** (`truth2`, `truth_two.py`): from the same new positions eight games on with sets hidden, as before, and eight with them open, 100 lines a choice; figures of `h5`, network and 400 lines. Some two hours. **What it decides, before any of its positions**:
   if the search is much nearer to the open games' truth (root under 9 points) and the two truths lie some 10 apart, hidden sets are the error: the network should be told what each side has shown and learn from results of hidden games; if the search is as far off the open truth (11 or more), the error is the judgement itself (what the network sees, or its shape), and that is next; between the two, both, the larger first.
 - **Dec 30: singles 1.5 has passed.** 18 games on a local Showdown server as on the ladder (three at once, 2 s a move): all ended, 1,217 choices, none refused, none left to chance, an engine killed six times and replaced each time; median 2.01 s a move, 99% within 2.05, longest 3.6 s; `cargo test` passes. The network is `h5`, now `data/net.bin` (sha256 6f706e67...); the spec is 1.4's word for word.
+- **1.5 is on the ladder since 03:11 UTC Dec 30** (main 53015ebe4). 1.4's last count: 307-196 in 503 games, performance **2329 ±34**, mean opponent 2238, peak 2513; level with 1.3's 2332 ±28. There both have some 6,400 lines a move.
+- **Hidden sets are not the error** (`truth2`, 1,793 new positions, eight results each way). `h5`'s distance (squared points, root): hidden games: network 281 ±35 (16.8), 400 lines 178 ±27 (13.4); open games: 273 (16.5), **158 ±26 (12.6)**; the two truths 87 ±32 (9.3) apart. By the rule (11 or more): it is the judgement itself. The figures are right on average at every level; they do not tell positions apart.
+- **What it misses** (`show`: the 14 worst, both ways of playing agreeing in most): long plans. A boosted Pokemon that nothing left on the other side stops, or a slow duel that healing and setting up decide, twenty turns on. A search a few turns deep cannot see it, and a network taught by that search learns to miss it too. Only results of whole games say it, and of those there are few (some 1,700 an hour, a search at each choice).
+- **Whole games by the policy alone** (no search, one look a choice) would be some hundreds of times as many. Whether their results say the same is measured first, before anything is trained: `truth2` from new positions, eight games on by 100 lines with hidden sets, eight by `h5`'s policy with its shares as they are, eight with them cubed (sets open); one hour.
+  **What it decides, before any of its positions**: a way of the policy's whose truth lies clearly nearer to the searched games' truth than the network does (its range wholly below the network's own distance) can teach: then games of that kind, in millions, and a network that learns from their results together with the searches' figures. If neither does, next is a feature for duels (`pair`: who wins one against one over many turns).
+- **The policy's own games can teach** (`truth3`, 1,510 new positions, eight results each way). From the truth of searched games with hidden sets: network 313 ±39, 400 lines 210 ±32, **the truth of the policy's games 167 ±44** (shares as they are; 203 ±48 cubed): wholly below the network's, so the rule is met. Six parts of it with four of the search's figure: 143 ±32. So both together teach more than either.
+- **`quick`** (new): whole games by the policy alone, some 890 a second on four cores (round 8: 1,700 an hour): three positions of each, four games on from each.
+- **`truth_net.py` now takes all three sets of `truth`**, 5,066 positions, searched games with hidden sets only. `h5` less `h3` there -13.1 ±4.5, as on the first set.
+- **`h6`, its rule before any of its positions** (`then6.sh`, runs by itself from 06:03 UTC Dec 30): 32 files of `quick` (some 3 million positions, 12 million results, about four hours); `h5` trained on with them, `around`'s 1.8 million and rounds 7 and 8, two passes at 1e-3. Judged beside `h5` as `h5` was beside `h3` (result loss on `g8-40`, `g7-40`, `g6-24`, `g5-8`; distance on `truth`'s positions): one better with its whole range, neither worse with its whole range.
+  Then the match (`mh6.sh`): 1.5's exact spec with either network, 0.3 s, two runs of 6,600 s (seeds 9901-9904, 10001-10004), the second only if the first is not below 50%, read together: the whole 95% interval above 50%, a clean local server run and `cargo test`: 1.6. No added games.
+
+### h6 judged (Dec 30, 10:33 UTC)
+
+Against h5 on the held-out games: result −0.0056 ±0.0028, policy +0.0003 ±0.0004 (unchanged). Distance from the truth
+(5,066 positions): 268.7 against 289.9, −21.2 ±6.9. Engine check 0 of 10,000 off. Both judgements are better with their
+whole range and neither is worse, so by the rule h6 plays 1.5: started 10:33 UTC, `train/scripts/mh6.sh`, two runs of
+6,600 s, over about 14:15 UTC.
+
+### h6 fails its match (Dec 30, 12:23 UTC)
+
+49.2% ±2.7 over 1,188 games. Below 50%, so by the rule the second run is not played: h6 is not released and 1.5 stays. It judges
+positions better than h5 by both measures, and does not play better by it. A better figure for a position is not yet a better choice between moves.
+
+**`deeds`** (new) measures choices by whole games, not by a search's own figures (`regret`'s weakness: reference and judged share their errors).
+At one choice in eight of 1.5's games every serious move on offer is played out 96 times by the policy: guessed foe sets, the same guess, foe move and
+luck for each move. `deeds1.sh`: h5 and h6 at 6,400 lines (as on the ladder), h5 at 800; two hours, some 7,000 choices.
+
+**What it decides, written before the run** (a one-minute trial of the program, 59 choices, was seen and is not counted):
+1. The move the playouts like best (chosen by one half of the games, judged by the other), alone or mixed with the search's own figure: if any of the ten
+   mixtures `deeds.py` prints beats h5's choice by 0.3 points or more a choice, with the whole range above 0.1 (above nothing, with room for ten looks),
+   playouts know something about moves that the search does not. Then the next network learns its policy from played-out moves.
+2. If none does, playouts by this policy cannot teach choices; the next lever is the search itself or games with a search at each choice, not `quick`.
+3. h6 less h5 is for understanding only. h6 is not played again whatever it says.
+Weakness: the playouts have the policy, not the search, play the rest of the game, for both.
+
+### `deeds`: played-out moves know something the search does not (Dec 30, 14:25 UTC)
+
+5,194 choices of 650 games. Win chance a choice, in points, less h5's own choice at 6,400 lines: h6 +0.04 ±0.10; h5 at 800 lines +0.07 ±0.10; the policy's first
+choice -0.56 ±0.15. So neither the better judge nor eight times the lines changes what choices are worth: that road is at its end.
+The best by played-out games alone 0.00 ±0.16; taken only where better by 0.10: **+0.33 ±0.11**; own figure + a quarter of the played-out share **+0.31 ±0.12**, + half +0.31 ±0.13. The rule is met (0.3 or more, whole range above 0.1).
+Judged by the policy's own games, so what it brings against a searching player must be seen in a match.
+
+1.5 on the ladder at 260 games (13:36 UTC): 163-97, performance 2314 ±49, mean opponent 2208, peak 2458; level with 1.4 (2330 ±34) and 1.3 (2332 ±28).
+
+**`roll`** (`src/roll.rs`, new): since 800 lines choose as well as 6,400, the search gets a quarter of the time and the rest goes to playing its best choices on to the end
+by the policy, with worlds, foe's move and luck shared between them; a choice that falls too far behind is dropped. Figure: the search's + weight x n / (n + 48) x share won. No training.
+Speed here at four at once (as on the ladder machine): 6,400 lines or some 700 games on in 2 s.
+
+**Match, its rule before any of its games** (`mr1.sh`): 1.5's exact spec with `roll=1:short=0.3` against 1.5's exact spec, both 0.6 s a choice, three runs of 6,600 s on four free cores
+(seeds 11001-11004, 11101-11104, 11201-11204), the second and third only if the first is not below 50%, read together: the whole 95% interval above 50%. Then a clean local server run at 2 s and `cargo test`: 1.6.
+At 2 s it has more than three times the games on, the plain search only more lines, which bring nothing; so 0.6 s is the harder test for it. No added games.
+
+### `roll` fails its match, and what `deeds` is worth (Dec 30, 16:23 UTC)
+
+`roll=1:short=0.3` against 1.5 at 0.6 s: **40.4% ±3.3 (676 games)**. Below 50%, so no further runs; `roll` is out and 1.5 stays.
+Looked for a fault: `deeds` on `roll` itself gives -0.24 ±0.39 a choice between turns (444 choices) and +0.47 ±0.28 for who comes in after a faint (543, `FORCED=1`): no sign of one in either half. The +0.31 of the first run is spread over all its parts.
+So **games played on by the policy misjudge moves**, though their results come near the searched games' truth for a position as a whole (`truth3`). Likely they reward what works only against a foe that does not search. Consequences:
+- `deeds`' reading "neither the better judge nor more lines helps" is not to be relied on either; only searched games and matches are.
+- `quick` games teach whole positions, not moves: no second round of them. It fits that `h6` judged better and played no better.
+- Next: the network learns from games with a search at each choice, and those must become cheaper. First, where the time of a line goes.
+
+### Round 9 and `h7`: more whole games between searching players (Dec 30, 17:15 UTC)
+
+Where a line's time goes (`clock`, new): of some 200 µs the network has 170, the battle's step 5, the damage table 8. The matrix routine now uses registers of sixteen where the machine has them: some 15 to 20% less a look, every figure the same to the last bit
+(3,995 positions, hash of all values). No lever by itself.
+**The lever is games an hour**: choices at 100 lines, one in five at 600, and only those teach the policy (`selfplay ... FAST EACH`): some 3,600 games an hour against 1,800 at 400 lines throughout. Both sides search, unlike `quick`.
+`then7.sh` runs by itself: 80 files of 500 games (`gen9.sh`, some 11 hours, 1.8 million positions) -> `h7` from `h5`, two passes over round 9 (01 to 79), `around`, rounds 7 and 8, at 1e-3; no `quick` games -> judge -> match (`mh7.sh`).
+**Rule, before any of its games**: judged beside `h5`: result loss on `g9-80`, `g8-40`, `g7-40`, `g6-24`, `g5-8` and distance on `truth`'s positions; one better with its whole range, neither worse with its whole range.
+Then 1.5's exact spec with either network at 0.3 s, two runs of 6,600 s (seeds 12001-12004, 12101-12104), the second only if the first is not below 50%, read together: whole 95% interval above 50%, clean local server run, `cargo test`: 1.6. No added games.
+The judge let `h6` through and the match did not: the judge only saves matches that cannot be won, the match decides.
+
+### `h7` fails the judge (Dec 31, 04:43 UTC); averages of the networks
+
+`h7` less `h5` on `g9-80`, `g8-40`, `g7-40`, `g6-24`, `g5-8`: result -0.0007 ±0.0010, policy +0.0006 ±0.0005; distance from the true win chance 287.3 against 289.9 (-2.6 ±3.5). Nothing wholly better, so by the rule no match; 1.5 stays.
+40,000 more games between searching players (at 100 lines a choice) taught this network nothing that shows. With `h4` that is twice: **more games of this kind are not the lever for this network.**
+
+**Averages, their rule before any is measured**: `h5`, `h6` and `h7` come from the same weights, so their weights can be averaged: no games, no cost in speed. Tried: `m56` (h5, h6), `m57` (h5, h7), `m67` (h6, h7), `m567` (all three). Judged beside `h5` as `h7` was.
+The one with the lowest result loss goes on, if its result loss is better than `h5`'s with its whole 95% range **and** neither its policy loss nor its distance is worse with its whole range (stricter than for `h6`, which was let through and played no better; and four are tried).
+Then the match as `h7`'s would have been (seeds 13001-13004, 13101-13104). Beside them `h2` (128 wide, 3 layers) is put to the distance test, for understanding only: whether size brings a nearer judgement.
+**Measured** (`mean.py`, new), less `h5`: result, policy, distance
+
+| | result | policy | distance |
+|---|---|---|---|
+| `h6` | -0.0053 ±0.0026 | +0.0004 ±0.0004 | -21.2 ±6.9 |
+| `m56` | -0.0039 ±0.0013 | +0.0020 ±0.0003 | -15.6 ±3.6 |
+| `m57` | -0.0004 ±0.0005 | +0.0007 ±0.0004 | -2.5 ±1.9 |
+| **`m67`** | **-0.0043 ±0.0014** | **-0.0001 ±0.0004** | **-16.2 ±4.3** |
+| `m567` | -0.0032 ±0.0010 | +0.0011 ±0.0004 | -12.4 ±3.0 |
+| `h1`, `h3` | | | +27.4 ±6.6, +13.1 ±4.5 |
+| `h2` | | | **+13.2 ±8.5** |
+
+By the rule `m67` plays (the engine reads it as the trainer does, 0 of 10,000 off). It lies between `h6` and `h7`, and `h6` judged as well and did not win, so little is expected.
+**Match** (`mm67.sh`): 1.5's exact spec with either network, 0.3 s, two runs of 6,600 s (seeds 13001-13004, 13101-13104), the second only if the first is not below 50%, read together: whole 95% interval above 50%, clean local server run, `cargo test`: 1.6. No added games.
+
+**What `h2` says**: on the same games as `h1` the larger network stands nearer the truth by some 14 points of squared distance, as much as round 7 brought `h3`. It was dropped for its result loss alone, before this measure was there. And `h7` learnt nothing from games the smaller network had seen the like of. So size may count now that there are more and better games.
+**`h8`, its rule before its training** (`then8.sh`, by itself after `m67`'s match): 128 wide, 3 layers, from `h2`'s weights, three passes over rounds 6 to 9 and `around` (6.2 million positions; no `quick`: `h6` learnt positions from it and no play), at 1e-3; some four hours. Judged beside `h5` on the five files and on distance: result loss or distance better with its whole range, none of result, policy, distance worse with its whole range.
+Then its match (`mh8.sh`) against 1.5's exact spec at equal time. It costs some twice as much a line, and at 0.3 s that weighs more than at the ladder's 2 s, so 0.6 s a choice: up to three runs of 6,600 s (seeds 14001-14004, 14101-14104, 14201-14204), the second and third only if the first is not below 50%, read together: whole 95% interval above 50%, clean local server run, `cargo test`: 1.6. No added games.
+- **`m67`'s first run (13001-13004)**: 51.1% ±2.7 (1,144 games). Not below 50%, so the second (13101-13104) began 06:40 UTC Dec 31; nothing is decided before both are read together.
+- **`m67`'s second run (13101-13104)**: 52.7% ±2.5 (1,192 games). **Both together 51.9% ±1.84 (2,336 games, [50.08, 53.75]): passed, by a hair**, some 13 rating points (between 0 and 26) at 0.3 s.
+  To be kept in mind: it is the third network in two days to be tried against 1.5 (`h6` played and lost, `h7` was judged out), so the true gain is likelier below 13 than above. The local server run (`sd20.sh`) began 08:33 UTC Dec 31; until it is clean and the tests pass `VERSION` stays 1.5. `h8` waits for it.
+- **Dec 31: singles 1.6 has passed.** 18 games on a local Showdown server as on the ladder (three at once, 2 s a move): all ended, 1,245 choices, none refused, none left to chance, an engine killed six times and replaced each time; median 2.02 s a move, 99% within 2.10, longest 3.7 s; `cargo test` passes.
+  The network is `m67`, now `data/net.bin` (sha256 2724e4c0...); the spec is 1.5's word for word. `h8`'s training began at once; its match is now against **1.6**: `mh8.sh` plays `m67`, and the judge compares with it too, else by the rule as written.

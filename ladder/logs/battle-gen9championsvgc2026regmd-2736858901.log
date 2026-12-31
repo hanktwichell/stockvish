@@ -1,0 +1,216 @@
+|t:|1798700053
+|gametype|doubles
+|player|p1|Opponent|266|2052
+|player|p2|Stockvishy|101|2120
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798700063
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|215/215
+|switch|p2b: Raichu|Raichu, L50, F|161/161
+|turn|1
+|
+|t:|1798700066
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798700069
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Rillaboom|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|112/161
+|-damage|p1b: Rillaboom|90/100|[from] item: Life Orb
+|cant|p2b: Raichu|flinch
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Annihilape|Rage Fist|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|63/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Raichu|122/161|[from] Grassy Terrain
+|-heal|p1a: Froslass|69/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|96/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798700072
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Raichu|132/161|[from] Grassy Terrain
+|-heal|p1a: Froslass|75/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798700074
+|move|p1b: Rillaboom|Grassy Glide|p2b: Raichu
+|-damage|p2b: Raichu|10/161
+|-damage|p1b: Rillaboom|90/100|[from] item: Life Orb
+|move|p2b: Raichu|Zap Cannon|p1a: Froslass
+|-damage|p1a: Froslass|35/100
+|-status|p1a: Froslass|par
+|move|p2a: Annihilape|Rage Fist|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|3/100 par
+|move|p1a: Froslass|Shadow Ball|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|99/215
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|152/215|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Raichu|20/161|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|96/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|165/215|[from] Grassy Terrain
+|-heal|p1a: Froslass|9/100 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798700079
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|cant|p1a: Froslass|par
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Raichu|30/161|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|178/215|[from] Grassy Terrain
+|-heal|p1a: Froslass|15/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798700083
+|move|p2b: Raichu|Zap Cannon|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|74/100
+|-status|p1b: Rillaboom|par
+|move|p2a: Annihilape|Rage Fist|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Rillaboom|Wood Hammer|p2a: Annihilape
+|-damage|p2a: Annihilape|77/215
+|-damage|p1b: Rillaboom|58/100 par|[from] Recoil
+|-damage|p1b: Rillaboom|48/100 par|[from] item: Life Orb
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798700083
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1798700087
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Basculegion|Aqua Jet|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Annihilape|Rage Fist|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798700088
+|switch|p2b: Kingambit|Kingambit, L50, F|183/183
+|switch|p1b: Rillaboom|Rillaboom, L50, F|48/100 par
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|8
+|
+|t:|1798700091
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-heal|p2a: Annihilape|90/215|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|54/100 par|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798700093
+|move|p1b: Rillaboom|Grassy Glide|p2a: Annihilape
+|-damage|p2a: Annihilape|20/215
+|-damage|p1b: Rillaboom|45/100 par|[from] item: Life Orb
+|move|p1a: Basculegion|Wave Crash|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|-damage|p1a: Basculegion|96/100|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Kingambit|165/183|[from] item: Life Orb
+|
+|-heal|p1a: Basculegion|100/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|176/183|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798700094
+|switch|p2a: Rillaboom|Rillaboom, L50, M|199/199
+|turn|10
+|
+|t:|1798700096
+|move|p1a: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Kingambit|158/183|[from] item: Life Orb
+|
+|win|Stockvishy

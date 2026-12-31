@@ -21,10 +21,36 @@ impl Reader<'_> {
     }
     fn norm(&mut self, d: usize) -> Norm { Norm { a: self.take(d), b: self.take(d) } }
 }
+/// `kernel` for processors with registers of sixteen: the same sums in the same order, so the same figures to the last bit.
+/// # Safety
+/// The machine has AVX-512F, and the lengths `kernel` checks hold.
+#[cfg(all(target_arch = "x86_64", target_feature = "avx2", target_feature = "fma"))]
+#[target_feature(enable = "avx512f")] unsafe fn wide(out: *mut f32, op: usize, x: *const f32, xp: usize, rows: usize, w: *const f32, i: usize) {
+    #[inline(always)] unsafe fn block<const R: usize>(o: *mut f32, op: usize, xs: *const f32, xp: usize, wp: *const f32, i: usize) { unsafe {
+        use std::arch::x86_64::*; let mut a = [_mm512_setzero_ps(); R]; for k in 0..R { a[k] = _mm512_loadu_ps(o.add(k * op)) }
+        for j in 0..i { let l = _mm512_loadu_ps(wp.add(j * 16)); for k in 0..R { a[k] = _mm512_fmadd_ps(_mm512_set1_ps(*xs.add(k * xp + j)), l, a[k]) } }
+        for k in 0..R { _mm512_storeu_ps(o.add(k * op), a[k]) }
+    } }
+    // `P` panels of a single row at once
+    #[inline(always)] unsafe fn row<const P: usize>(o: *mut f32, xs: *const f32, wp: *const f32, i: usize) { unsafe {
+        use std::arch::x86_64::*; let mut a = [_mm512_setzero_ps(); P]; for k in 0..P { a[k] = _mm512_loadu_ps(o.add(k * 16)) }
+        for j in 0..i { let v = _mm512_set1_ps(*xs.add(j)); for k in 0..P { a[k] = _mm512_fmadd_ps(v, _mm512_loadu_ps(wp.add((k * i + j) * 16)), a[k]) } }
+        for k in 0..P { _mm512_storeu_ps(o.add(k * 16), a[k]) }
+    } }
+    if rows == 1 { unsafe { let ps = op / 16; let mut p = 0; while p + 6 <= ps { row::<6>(out.add(p * 16), x, w.add(p * i * 16), i); p += 6 } while p < ps { row::<1>(out.add(p * 16), x, w.add(p * i * 16), i); p += 1 } } return }
+    // fourteen rows at once: the tokens of one reading
+    unsafe { let ps = op / 16; let mut p = 0;
+        while p < ps { let wp = w.add(p * i * 16); let mut r = 0; let (o, q) = (|r: usize| out.add(r * op + p * 16), |r: usize| x.add(r * xp));
+            while r + 14 <= rows { block::<14>(o(r), op, q(r), xp, wp, i); r += 14 }
+            while r + 4 <= rows { block::<4>(o(r), op, q(r), xp, wp, i); r += 4 }
+            while r < rows { block::<1>(o(r), op, q(r), xp, wp, i); r += 1 } p += 1 } }
+}
 /// `out[r] += x[r] * panels` for `rows` rows; `out` has `op` places a row, a multiple of 16.
 #[cfg(all(target_arch = "x86_64", target_feature = "avx2", target_feature = "fma"))]
 #[inline] fn kernel(out: &mut [f32], op: usize, x: &[f32], xp: usize, rows: usize, w: &[f32], i: usize) {
     use std::arch::x86_64::*; assert!(op % 16 == 0 && rows > 0 && i <= xp && out.len() >= rows * op && x.len() >= (rows - 1) * xp + i && w.len() >= op * i);
+    // SAFETY: the machine has these instructions; the lengths are checked above
+    if std::arch::is_x86_feature_detected!("avx512f") { return unsafe { wide(out.as_mut_ptr(), op, x.as_ptr(), xp, rows, w.as_ptr(), i) } }
     // all places below lie within the lengths checked above
     unsafe { for p in 0..op / 16 {
         let wp = w.as_ptr().add(p * i * 16); let mut r = 0;

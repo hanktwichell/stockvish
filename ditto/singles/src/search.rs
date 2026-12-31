@@ -26,7 +26,8 @@ struct Own { n: f32, w: f32, p: f32 }
 #[derive(Default)]
 struct Node { n: u32, arms: [Vec<Arm>; 2], next: HashMap<u64, u32> }
 pub struct Found { /// Our choices: (choice, share of the visits, win chance), most visited first.
-    pub mix: Vec<(SlotAction, f32, f32)>, pub value: f32, pub iters: usize, pub nodes: usize, pub depth: f32 }
+    pub mix: Vec<(SlotAction, f32, f32)>, pub value: f32, pub iters: usize, pub nodes: usize, pub depth: f32, /// Games played on by `roll`.
+    pub rolls: usize }
 
 /// The same choice in worlds whose teams differ: the move and what goes with it, or who comes in.
 pub fn key(b: &Battle, s: SideId, a: SlotAction) -> u32 {
@@ -125,6 +126,6 @@ pub fn run(worlds: &[(f32, Battle)], me: SideId, p: &Params, net: Option<&Net>, 
     let arms = &nodes[0].arms[me.index()]; let n: u32 = arms.iter().map(|x| x.n).sum();
     let mut m: Vec<(SlotAction, f32, f32)> = arms.iter().map(|x| (x.a, x.n as f32 / n.max(1) as f32, x.w / x.n.max(1) as f32)).collect();
     m.sort_by(|a, b| b.1.total_cmp(&a.1));
-    Found { value: arms.iter().map(|x| x.w).sum::<f32>() / n.max(1) as f32, mix: m, iters: done, nodes: nodes.len(), depth: deep as f32 / done.max(1) as f32 }
+    Found { value: arms.iter().map(|x| x.w).sum::<f32>() / n.max(1) as f32, mix: m, iters: done, nodes: nodes.len(), depth: deep as f32 / done.max(1) as f32, rolls: 0 }
 }
 fn acts_new(arms: &[Arm], b: &Battle, s: SideId, acts: &[SlotAction]) -> bool { acts.iter().any(|a| { let y = key(b, s, *a); !arms.iter().any(|x| x.key == y) }) }
