@@ -1176,3 +1176,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Newer releases:** Tyranitar v1.14 (fa6ba893b) went live 13 minutes before the owner's yes, whose question called v1.13 the newest; Metagross v0.4 (ef59aac2) came on Dec 30 after the first yes. By the rule accepted on Dec 30 later releases don't count, so v1.13 and v0.3 stay. The owner is told and can change it.
 - **g4's clean games** (f965b42bc), recounted: 4,000 games, 40 units, 85,455 moves, no fault, no refusal; slowest move 2,335 ms, preview 6,959 ms. Passed. Left for g4: the strength test at 99% on new teams. g3 stays the candidate.
 - **Ladder test:** 600 clean games of the portable build still running.
+
+## 2026-12-31 04:47: ladder test, fault check passed, handed to the integrator
+- **Rule before the games:** no illegal or stand-in move, timeout or crash; no move over 3 s, no preview over 8 s. **Recounted (2a2907987):** 600 games of the portable build without tiles, 300 closed and 300 open, 12,950 moves, nothing; slowest move 2,234 ms, preview 6,991 ms. Two turns followed Showdown's request where it didn't fit ours; no fault by the rule. A fault in up to 1 game of 200 is still possible.
+- **Hand-over page** cbc8fc22c read, sent to the integrator. Left: timing check on the ladder machine, one practice game with the recording, the running round of the account. Then 250 games, normal ladder, no strength claim.
