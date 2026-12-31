@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 16:53 UTC
+Updated: 2026-12-31 17:13 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,8 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- 2026-12-31 17:13 UTC: nearly all recent ladder games are against a few bots (integrator), so v1.17's condition 2 and
+  v1.16's round will be read by resampling opponents; the stricter rule is in DECISIONS.md.
 - 2026-12-31 16:53 UTC: Versus finished v1.16's first two matches, closed sheets, 2,250 games each, no faults:
   Tyranitar v1.14 1,152-1,098 (51.2 ±2.1%; v1.15 had 44.4%), Metagross v0.4 1,436-814 (63.8 ±2.1%; v1.15 52.6%).
   Elo with the ladder: v1.16 1920 ±24, v1.14.1 1917 ±22, v1.15 1857 ±22, so v1.16 is level with v1.14.1. Open sheets
