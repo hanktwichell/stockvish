@@ -1,12 +1,12 @@
 # Salamence: state
 
-Updated: 2026-12-31 21:33 UTC
+Updated: 2026-12-31 22:13 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. **v1.7 (`a8775b4bb`, built for a ladder machine without AMX, `pvgrid=1`) is on the normal ladder since 15:11 Dec 31** in v1.6's place. **The ladder machine has had AMX since 19:56 Dec 31** (can change back at any restart); v1.7's settings stay.
-**v1.7 also plays best of three since 18:15 Dec 31,** in v1.6's place: it now plays both ladders. Its test there gave 54.5% ± 1.9 a set, probably partly luck (about 2 to 3 points a set is likelier). **A closed-sheet repeat of that test is running here** (1,720 of 2,000 sets at 21:32).
-In closed sheets against other engines v1.7 is level with v1.6. The side-by-side ladder test found v1.4 and v1.6 level. The owner, about 03:26 Dec 31: "keep going until v1.7 is on the ladder" (it is, on the normal ladder).
+**v1.7 also plays best of three since 18:15 Dec 31,** in v1.6's place: it now plays both ladders. Head to head it beat v1.6 with either sheets, 54.5% ± 1.9 of sets open and 53.85% ± 1.9 closed (the true gain is probably smaller, Open questions). **No test is running now.**
+Against other engines in closed sheets v1.7 is level with v1.6 (chance alone could explain the difference from head to head). The side-by-side ladder test found v1.4 and v1.6 level. The owner, about 03:26 Dec 31: "keep going until v1.7 is on the ladder" (it is).
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
 same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+ paired games each on teams never trained or tuned on. **No version has met it.**
@@ -39,13 +39,12 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-### On this machine: the same 2,000 sets with closed sheets (`O=v17closed S/bo3d.sh 2000`, detached; since 17:41 Dec 31; 1,720 sets at 21:32, no faults, scores unread; end about 22:10; **nothing heavy beside it**)
-v1.7 against v1.6, seed `bo3c`, same teams, seeds and times; closed sheets (`cts`) is the only change. Results `S/w/bo3/v17closed/`; to carry on rerun the same, detached. Faults without scores `S/bo3d.fault.py`;
-score `python3 -I S/bo3c.score.py S/w/bo3/v17closed`. Scripts are only here.
-- **Reading, set before any score was seen:** one look; v1.7's share with its interval, and open minus closed paired by set over the 1,000 pairs. An interval above 50: v1.7 beats v1.6 closed too; reaching 50: not shown. If the difference's
-  interval holds 0, open sheets aren't shown to matter. **No release hangs on it.** Afterwards push both runs, one line a set, and tell Garchomp's manager.
+No test on this machine (22:14 Dec 31). **Waiting for:** v1.7's 250-game Team S Snow round (the integrator sends counts); Garchomp's January 1 check on 20 times more self-play; Versus's matches of v1.7 v Dragonite v1.16;
+ladder or match results of Dragonite v1.17. v1.8 is not started (Next steps 5).
 
 ### Finished (LOG.md has each)
+- **v1.7 v v1.6 with closed sheets** (ended 22:12 Dec 31, same 2,000 sets): 1,077 sets, 53.85% ± 1.9 (games 52.4%); no refused choice, crash or time-out. Open minus closed, paired by set, +0.7 ± 2.7: sheets aren't shown to matter.
+  Both runs, one line a set: `match/results/bo3_v17_v16.tsv` (`ffc0d4363`).
 - **Best of three, v1.7 against v1.6: passed, and stronger head to head** (17:35 Dec 31, seed `bo3c`, all 2,000 sets read once): 1,091 sets, 54.5% ± 1.9; games one to three 53.9, 53.7, 51.9%. No refused choice, crash or time-out; slowest move 1.05 s,
   preview 3.6 s (v1.6 4.7 s). Open sheets, against v1.6 only; it says nothing of other opponents. `S/bo3c.sh 2000`, `S/w/bo3/v17/`, score `python3 -I S/bo3c.score.py S/w/bo3/v17`.
 - **v1.7's match: passed, level with v1.6** (13:25 Dec 31, all 4,800 games read once): 1,345 v 1,339 of 2,400, +0.25 [-2.4, +2.9] points; v Dragonite v1.15 58.6% (v1.6 59.4%), v Tyranitar v1.13 53.5% (52.2%). No refused answer, crash or time-out;
@@ -92,7 +91,7 @@ score `python3 -I S/bo3c.score.py S/w/bo3/v17closed`. Scripts are only here.
 1. Watch v1.7's ladder results and report them to the owner, with the number of opponents.
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
-4. **v1.7:** it is on both ladders; follow its results. Read the closed-sheet repeat (Running now) when it ends.
+4. **v1.7:** it is on both ladders; follow its results.
 5. **v1.8: no promising direction now, nothing started.** One lead, for the ladder only: the look at 0.6 in the preview (Dragonite v1.17: 618-582 v their v1.16; 13 opponents on their ladder correlation). Our own simulator trial failed (48.5% ± 1.5), so only ladder results or a Versus match of v1.17 v our v1.7 would reopen it.
   Before that: Neither more self-play from `r8` nor a retrained wide preview is started: Garchomp did both (flat by round 8; their `w4` at preview 50.43% ± 0.69), declined the split and don't train on. Waiting for their check,
    due Jan 1, on whether about 20 times more self-play is worth it (their reckoning: 900 machine-hours, odds 1 in 6 of 1.5 points or more). Also **don't repeat** a wide battle network in 8 bits (failed, seeds 9704, 9707). LOG.md has what else they rule out.
