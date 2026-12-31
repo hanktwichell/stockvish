@@ -1,0 +1,219 @@
+|t:|1798734868
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2145
+|player|p2|Opponent|102|1981
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798734877
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p1b: Dragapult|Dragapult, L50, F|163/163
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798734886
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p2a: Regidrago|Dragon Pulse|p1b: Dragapult
+|-activate|p1b: Dragapult|move: Protect
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Floette|Dazzling Gleam|p2b: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|20/100y
+|-damage|p2b: Froslass|55/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798734893
+|switch|p1b: Rillaboom|Rillaboom, L50, F|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p2a: Regidrago|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|106/175
+|move|p1a: Floette|Dazzling Gleam|p2a: Regidrago|[spread] p2a
+|-activate|p2b: Froslass|move: Protect
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|61/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|116/175|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798734895
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798734903
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Froslass|Blizzard|p1b: Rillaboom|[spread] p1a,p1b
+|-crit|p1a: Floette
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Floette|99/181
+|-damage|p1b: Rillaboom|20/175
+|move|p1a: Floette|Dazzling Gleam|p2b: Froslass|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-damage|p2b: Froslass|19/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|25/100|[from] Grassy Terrain
+|-heal|p1a: Floette|110/181|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|30/175|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798734911
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|32/100
+|move|p2a: Basculegion|Last Respects|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|31/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|38/100|[from] Grassy Terrain
+|-heal|p1a: Floette|121/181|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|40/175|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798734916
+|switch|p1a: Sneasler|Sneasler, L50, M|177/177
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Froslass|Blizzard|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Sneasler|95/177
+|-damage|p1b: Rillaboom|0 fnt
+|-status|p1a: Sneasler|frz
+|faint|p1b: Rillaboom
+|
+|-weather|none
+|-heal|p1a: Sneasler|106/177 frz|[from] Grassy Terrain
+|-heal|p2b: Froslass|37/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|44/100|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798734918
+|switch|p1b: Dragapult|Dragapult, L50, F|163/163
+|turn|6
+|
+|t:|1798734923
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|62/177 frz
+|-curestatus|p1a: Sneasler|frz|[msg]
+|move|p1a: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|14/100
+|-status|p2a: Basculegion|par
+|move|p1b: Dragapult|Shadow Ball|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-damage|p1b: Dragapult|147/163|[from] item: Life Orb
+|
+|-heal|p1a: Sneasler|73/177|[from] Grassy Terrain
+|-heal|p1b: Dragapult|157/163|[from] Grassy Terrain
+|-heal|p2a: Basculegion|20/100y par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798734924
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|7
+|
+|t:|1798734927
+|move|p2b: Sneasler|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|48/177
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Dragapult|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Dragapult|spa|2
+|faint|p2b: Sneasler
+|-damage|p1b: Dragapult|141/163|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798734927
+|switch|p1a: Floette|Floette-Mega, L50, F|121/181
+|-ability|p1a: Floette|Fairy Aura
+|turn|8
+|
+|t:|1798734929
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Dragapult|Shadow Ball|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Floette|Moonblast|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798734931
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Dragapult|Will-O-Wisp|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798734933
+|move|p2a: Basculegion|Protect||[still]
+|-fail|p2a: Basculegion
+|move|p1b: Dragapult|Will-O-Wisp||[still]
+|-fail|p1b: Dragapult
+|move|p1a: Floette|Dazzling Gleam|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|StockvishTyranitar
