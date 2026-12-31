@@ -103,3 +103,11 @@ Same numbers in the engine to 1e-6. Idle, without tiles, features included, batc
 Same two networks, same fours, equal numbers of steps instead of equal time, each 4,000 games at 100 steps (seed 97) and 2,000 at 400 steps (seed 98). Measuring only: neither puts anything on the ladder.
 - 95% range above 50% at either: it judges better and its cost eats that up. Next is a cheaper network of the design (64 wide, same 600,000 games), and `q128` for the team preview, each with its own rule.
 - Not above 50% at both: a better forecast of the result does not make better play here, and no further network of this kind is trained for battle.
+
+**Result (Dec 31, 16:59 UTC): the cost.** At equal steps `q128` wins **52.4% ± 1.3** (100 steps, 4,000 games) and **52.5% ± 1.8** (400 steps, 2,000 games): the first network since n122 that plays better.
+
+## Making it cheaper (rules written Dec 31, before either exists)
+1. **`q128` in 8-bit whole numbers** where there are no tiles (`tile.rs`): the same network, rounded. It must keep its held-out loss (at most 0.0005 worse) and is then a new candidate for the equal-time match, on new seeds: 2,000 games against n122 at 400 ms (seed 99), 50.5% or more;
+   then 4,000 (seed 100) with the 95% range above 50%.
+2. **`q64`**: the same design 64 wide, on the same 600,000 games, 24,000 steps (`q64.sh`). Held-out 0.3505 or lower (n122 0.3525) and it plays the same two matches (seeds 101, 102); above that it is dropped.
+Whichever does better against n122 goes on to full time against v0.4.

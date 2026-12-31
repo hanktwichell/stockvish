@@ -8,7 +8,7 @@ from pairs import make
 from split import VAL
 torch.set_num_threads(4); L = []
 for name in sys.argv[1:3]:
-    net = make(tables(os.path.join(here, '../../train/tables.bin')), 'pairs', 128, 3); net.load_state_dict(torch.load(f'data/scale/{name}.pt')); net.eval(); out = []
+    sd = torch.load(f'data/scale/{name}.pt'); net = make(tables(os.path.join(here, '../../train/tables.bin')), 'pairs', sd['inp.weight'].shape[0], 3); net.load_state_dict(sd); net.eval(); out = []
     with torch.no_grad():
         for f in sorted(glob.glob('data/scale/g1-??.val')):
             q = np.memmap(f, dtype=VAL, mode='r'); q = q[int(len(q) * 0.98):]
