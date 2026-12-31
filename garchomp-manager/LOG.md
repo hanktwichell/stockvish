@@ -1248,3 +1248,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision:** dropped. Not covered: closed sheets, more cells instead of deeper ones. A gain up to about 1.6 with eight times the time isn't ruled out, but no real preview has that time.
 - **Belief now:** tracks 2 to 6 are closed; only track 1 is open, its last arm due about 12:15 UTC.
 - **Idle machine (track 6):** joins the fault search until something with a rule needs it.
+
+## 2026-12-31 12:16: Track 1 (learning in g3): one part closed, one goes on
+
+- **Rules (written before):** teams change every pair: a reading fitted beforehand less the twin, under +2 in the middle: closed. One six throughout: the better of two learners less the twin, under +3: closed.
+- **Result (raw 1cbbce907 on `claude/garchomp-track-1`, 26,400 games, recounted by me):** changing teams **-0.38 ± 1.66: closed**, and with it the idea of reading a player within the first game. One six **+6.71 ± 2.88 (learn), +5.56 ± 2.76 (full): goes on** with learn. With pairs of runs as the unit ± 2.60.
+- **Against it:** the better of two arms; simulator; 1,800 steps; opponents that remember nothing and never change; the first 20 games alone give +4.79 ± 4.84.
+- **Next:** people's copy, a player who draws, one who changes after three games; lower end no worse than -1 against each; likeliest killer first, a failure ends it. Track 6's machine and helpers may be used. Learner frozen, no retuning. If all pass: the Showdown test and the deciding match, which has to start by January 4.
+- **Odds of being kept:** low, 8 in 100 on the track's page before the ceiling.

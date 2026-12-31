@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-31 08:19 UTC
+Updated: 2026-12-31 12:16 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -81,3 +81,7 @@ Its candidate (`a8775b4bb`) has our network r8 and our repairs. It is the same e
 ## Ladder round (g3)
 
 Began 08:33 UTC, December 31: 250 games, any fault stops it. The integrator writes at the end or at a stop.
+
+## Tracks (December 31, 12:30 UTC)
+
+Tracks 2 to 6 are closed. Track 1 is open for one team throughout (+6.71 ± 2.88 at its ceiling); three habit players come next, a failure ends it. The perfect-judge check (`candidate/judge/`, bar 7.2) is read on January 1. The fault search found nothing in 8,000 games at its first look.
