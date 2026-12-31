@@ -74,6 +74,10 @@ Then compute the mean and interval yourself, over **pairs** of games, not single
 - Builder's branch, `git show FETCH_HEAD:<path>` after the fetch above: `candidate/docs/LOG.md` (all tests and rules), `CEILING.md`, `FINAL_TEST.md`, `PLAN.md`, `LADDER.md`, `EVIDENCE.md` in the same folder. The builder's own `candidate/docs/STATE.md` and `DECISIONS.md` hold its state; they were not on its branch at `4e38145bf`.
 - The project-wide hand-over page: `docs/HANDOFF.md`.
 
-## Added December 31, 08:25 UTC
+## Salamence v1.7 (December 31, 08:55 UTC)
 
-Salamence's v1.7 candidate has our battle network r8. If it passes its match (due about 13:30 UTC, December 31), g4 should play a separate match against it, rule first. That match is not part of the final test. The builder's answer is awaited.
+Its candidate (`a8775b4bb`) has our network r8 and our repairs. It is the same engine as g4 but for the rounding of two networks (`candidate/docs/SALAMENCE_17.md` on the builder's branch; source comparison repeated by the manager). No match between them will be played. Its match with v1.6 is due about 13:30 UTC. Waiting on the owner: does "better than Salamence" mean v1.6 or always the newest version? The final test stays against v1.6. The builder owes a page on larger ideas by 18:00 UTC.
+
+## Ladder round (g3)
+
+Began 08:33 UTC, December 31: 250 games, any fault stops it. The integrator writes at the end or at a stop.

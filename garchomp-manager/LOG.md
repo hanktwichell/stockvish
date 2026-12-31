@@ -1207,3 +1207,13 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 - **Read:** the integrator's message: first ladder game of the Garchomp test build (`g3`) at 08:33 UTC. A win in 7 turns, all 9 decisions its own, no fault, slowest move 1,987 ms, preview 6,809 ms, recording complete.
 - **Rule (unchanged):** 250 games with team d-00 whatever the score; any fault stops it; nothing is tuned on the score and no strength is claimed. Same team before: Dragonite v1.14.1 181-69, v1.15 152-98 (integrator's counts).
+
+## 2026-12-31 08:38: g4 and Salamence's v1.7 candidate are the same engine; no match between them
+
+- **Question (mine, 08:19):** what still differs, and is a match worth it?
+- **Answer (builder, `candidate/docs/SALAMENCE_17.md`, 9d7161c89):** the same engine but for the rounding of the preview and ladder networks; on 944 recorded choices with the same rounding none differs. Nothing in hand to get clearly ahead by January 7: about 1 in 30, a guess.
+- **Checked:** I compared the source files myself (v1.6 with g4's patch against `a8775b4bb`). They differ in the rounding setting, the shorter time for a second asking, a switched-off option and tests. The 944 choices were not rerun; script and output asked for.
+- **Decision:** no match. Expected 50.0 with ± 0.68; nobody would act on the result.
+- **May be said:** Garchomp beat Salamence v1.6 by 0.8 ± 0.7 points. It isn't shown to be better than v1.7's candidate and isn't expected to be.
+- **Next step:** a page by 18:00 UTC on at most three larger ideas worth 1.5 points or more, each with a check of one day at most.
+- **To the owner:** does "better than Salamence" mean v1.6 or always the newest version?
