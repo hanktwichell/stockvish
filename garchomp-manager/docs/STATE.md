@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-31 07:01 UTC
+Updated: 2026-12-31 08:19 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -73,3 +73,7 @@ Then compute the mean and interval yourself, over **pairs** of games, not single
 - [LOG.md](../LOG.md): every review, with numbers.
 - Builder's branch, `git show FETCH_HEAD:<path>` after the fetch above: `candidate/docs/LOG.md` (all tests and rules), `CEILING.md`, `FINAL_TEST.md`, `PLAN.md`, `LADDER.md`, `EVIDENCE.md` in the same folder. The builder's own `candidate/docs/STATE.md` and `DECISIONS.md` hold its state; they were not on its branch at `4e38145bf`.
 - The project-wide hand-over page: `docs/HANDOFF.md`.
+
+## Added December 31, 08:25 UTC
+
+Salamence's v1.7 candidate has our battle network r8. If it passes its match (due about 13:30 UTC, December 31), g4 should play a separate match against it, rule first. That match is not part of the final test. The builder's answer is awaited.

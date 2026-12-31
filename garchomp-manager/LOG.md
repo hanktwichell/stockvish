@@ -1195,3 +1195,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **What it means:** the best of six is too high as a number and isn't quoted as the copy's strength. But all six are above 55 with their whole intervals, so bar 2 can't be expected to pass, if the copy passes its entry test. No way to stop an exact copy without losing strength is known.
 - **Entry test** begun: ten runs on the machines of tracks 3, 4 and 5, one look after all ten, about 11:00 UTC.
 - **Fault search:** first units on seven of eight helpers, no fault (builder).
+
+## 2026-12-31 08:19: Salamence's next version carries our network
+
+- **Read:** builder's log to 07:03, helpers, tracks, integrator's and Salamence's pages. The fault search's latest unit on each of the eight helpers shows no fault. The copy's entry test and the ceilings of tracks 1 and 6 are running. The ladder round had not started when last seen (Dragonite v1.15 at 232 of 250 at 07:36).
+- **Found:** Salamence's v1.7 candidate (`a8775b4bb`) is v1.6 plus repairs plus our network r8 with 8 bits in battle: 51.5 ± 0.65 against v1.6's battle network over 16,000 games (their count, not recounted). Its match with v1.6 is due about 13:30 UTC.
+- **Meaning:** our 50.78 ± 0.68 over v1.6 doesn't show that we are better than v1.7. Expected: close to even. The final test stays as approved, against v1.6.
+- **Asked of the builder:** what still differs from v1.7 and what each part is worth; if v1.7 passes, a separate match of g4 against it with the rule written first; what could put us clearly above it by January 7. Also whether the third program file of the copy's entry test comes from the same commit and compiler.
