@@ -1,0 +1,175 @@
+|t:|1798695532
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2251
+|player|p2|Opponent|265|2077
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798695541
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|159/159
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1798695544
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|62/159
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p2a: Delphox|Heat Wave|p1a: Ceruledge|[spread] p1b
+|-start|p1a: Ceruledge|ability: Flash Fire
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|20/159
+|move|p1b: Glimmora|Power Gem|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-crit|p2a: Delphox
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|
+|upkeep
+|
+|t:|1798695545
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|-status|p2a: Basculegion|psn
+|turn|2
+|
+|t:|1798695547
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2b: Sneasler
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|
+|-damage|p2a: Basculegion|87/100 psn|[from] psn
+|upkeep
+|
+|t:|1798695547
+|switch|p1b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|3
+|
+|t:|1798695550
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|172/207
+|
+|-damage|p2a: Basculegion|75/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798695552
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Basculegion|Aqua Jet|p1b: Staraptor
+|-damage|p1b: Staraptor|158/192
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Sneasler|Gunk Shot|p1b: Staraptor
+|-damage|p1b: Staraptor|40/192
+|-status|p1b: Staraptor|psn
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Staraptor|0 fnt|[from] Recoil
+|faint|p1b: Staraptor
+|
+|-damage|p2a: Basculegion|63/100 psn|[from] psn
+|upkeep
+|
+|t:|1798695553
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|5
+|
+|t:|1798695555
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|74/100
+|
+|-damage|p2a: Basculegion|51/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798695558
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|49/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798695560
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|39/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|15/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798695563
+|move|p2b: Kingambit|Sucker Punch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|136/207
+|move|p1b: Ceruledge|Bitter Blade|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|StockvishDragonite
