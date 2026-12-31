@@ -49,12 +49,12 @@ Commit messages from before that day use other numbers for some versions; the li
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
 games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
 
-## Dragonite v1.16 against the newest versions, closed sheets, without AMX
+## Dragonite v1.16 against the newest versions, without AMX
 
-Running since December 31, 2026: Dragonite v1.16 (`176bfa58`) against Tyranitar v1.14 (`fa6ba893`) and Metagross v0.4 (`ef59aac2`), 2,250 games with closed sheets each, played like the rounds below.
-Its match against Salamence follows once Salamence's next version is settled.
+Running since December 31, 2026: Dragonite v1.16 (`176bfa58`) against Tyranitar v1.14 (`fa6ba893`) and Metagross (v0.4, `ef59aac2`, with closed sheets and v0.3, `54f7c92e`, with open ones):
+2,250 games with closed sheets and 2,025 games in sets of three with open sheets for each pair, played like the rounds below. Its matches against Salamence follow once Salamence's next version is settled.
 
-Dragonite v1.16 is v1.14.1 with a new mover: a candidate of Salamence's (`a8775b4b`) that has a new battle network. Unlike v1.15 it leaves every move to that mover. For now it plays closed sheets only; v1.14.1 stays the newest for open sheets.
+Dragonite v1.16 is v1.14.1 with a new mover: a candidate of Salamence's (`a8775b4b`) that has a new battle network. Unlike v1.15 it leaves every move to that mover. Its own test found it about as strong as v1.14.1 with open sheets too (621-579), so it is now the newest version in both formats.
 
 ## Tyranitar v1.14 against the newest versions, without AMX
 
@@ -63,6 +63,8 @@ Running since December 31, 2026: Tyranitar v1.14 (`fa6ba893`) against Dragonite 
 
 Tyranitar v1.14 is v1.13 with its predictors of ladder players' moves and team previews fitted again on newer games; its search and its judge are v1.13's. Its own tests found it about as strong as v1.13 (48.9% ± 3.5 against it).
 With open sheets Metagross v0.4 would play as v0.3 did but for a repair, so v0.3 plays there, as against v1.13.
+
+- **Dragonite v1.14.1 and Tyranitar v1.14 are level with open sheets: 1,023-1,002 (Dragonite 50.5% ± 2.0)**, and 336-339 in sets. Tyranitar did as well as v1.13 had (0.2 points better, ± 2.8). See `results/tyranitar36/RESULTS.md`.
 
 ## Metagross v0.4 against the newest versions, closed sheets, without AMX
 
