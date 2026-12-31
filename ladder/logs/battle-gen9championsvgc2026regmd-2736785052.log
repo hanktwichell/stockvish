@@ -1,0 +1,241 @@
+|t:|1798685342
+|gametype|doubles
+|player|p1|Opponent|101|1953
+|player|p2|StockvishTyranitar|265|1995
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798685351
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798685354
+|switch|p2a: Sneasler|Sneasler, L50, M|177/177
+|move|p1a: Sneasler|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|154/177
+|move|p2b: Incineroar|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|4/100
+|-damage|p2b: Incineroar|152/202|[from] Recoil
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798685357
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Incineroar
+|-damage|p2b: Incineroar|97/202
+|-status|p2b: Incineroar|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Incineroar|Flare Blitz|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-damage|p2b: Incineroar|72/202 psn|[from] psn
+|upkeep
+|
+|t:|1798685357
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|3
+|
+|t:|1798685360
+|move|p2a: Sneasler|Rock Slide|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1b: Golisopod|1
+|-crit|p1b: Golisopod
+|-damage|p1a: Farigiraf|76/100
+|-damage|p1b: Golisopod|39/100
+|-activate|p1b: Golisopod|ability: Emergency Exit
+|
+|t:|1798685361
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|move|p2b: Incineroar|Flare Blitz|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|67/100
+|-damage|p2b: Incineroar|52/202 psn|[from] Recoil
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1b: Primarina|73/100|[from] item: Leftovers
+|-damage|p2b: Incineroar|27/202 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798685363
+|switch|p1a: Golisopod|Golisopod, L50, M|39/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2a: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Primarina|Moonblast|p2b: Floette
+|-damage|p2b: Floette|105/181
+|
+|-heal|p1a: Golisopod|45/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|79/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|85/100|[from] item: Leftovers
+|-heal|p2b: Floette|116/181|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798685365
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2a: Rillaboom|Fake Out|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|39/100
+|cant|p1a: Golisopod|flinch
+|move|p1b: Primarina|Moonblast|p2b: Floette
+|-damage|p2b: Floette|29/181
+|-unboost|p2b: Floette|spa|1
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-heal|p1a: Golisopod|45/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|90/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|96/100|[from] item: Leftovers
+|-heal|p2b: Floette|40/181|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798685367
+|switch|p2a: Sneasler|Sneasler, L50, M|154/177
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Golisopod|Leech Life|p2b: Floette
+|-resisted|p2b: Floette|1
+|-damage|p2b: Floette|0 fnt
+|-heal|p1a: Golisopod|58/100|[from] drain|[of] p2b: Floette
+|faint|p2b: Floette
+|move|p1b: Primarina|Moonblast|p2a: Sneasler
+|-damage|p2a: Sneasler|55/177
+|
+|-heal|p1a: Golisopod|64/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|100/100|[from] Grassy Terrain
+|-heal|p2a: Sneasler|66/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798685370
+|switch|p2b: Incineroar|Incineroar, L50, M|27/202 psn
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Primarina|atk|1
+|turn|7
+|
+|t:|1798685372
+|switch|p1b: Farigiraf|Farigiraf, L50, F|76/100
+|move|p2b: Incineroar|Fake Out||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Fake Out|[of] p2b: Incineroar
+|move|p1a: Golisopod|Leech Life|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|-heal|p1a: Golisopod|73/100|[from] drain|[of] p2b: Incineroar
+|faint|p2b: Incineroar
+|move|p2a: Sneasler|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|22/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|
+|-heal|p1a: Golisopod|28/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|82/100|[from] Grassy Terrain
+|-heal|p2a: Sneasler|77/177|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798685373
+|switch|p2b: Rillaboom|Rillaboom, L50, M|175/175
+|turn|8
+|
+|t:|1798685375
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|58/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Rillaboom|Wood Hammer|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2b: Rillaboom|139/175|[from] Recoil
+|
+|-heal|p2a: Sneasler|88/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|149/175|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|88/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798685376
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|28/100
+|turn|9
+|
+|t:|1798685378
+|move|p1b: Farigiraf|Protect||[still]
+|-fail|p1b: Farigiraf
+|move|p1a: Golisopod|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|6/177
+|move|p2a: Sneasler|Rock Slide|p1b: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Golisopod|13/100
+|-damage|p1b: Farigiraf|67/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2b: Rillaboom|99/175|[from] Recoil
+|
+|upkeep
+|turn|10
+|
+|t:|1798685380
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798685382
+|move|p1a: Golisopod|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Rillaboom|High Horsepower|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|StockvishTyranitar
