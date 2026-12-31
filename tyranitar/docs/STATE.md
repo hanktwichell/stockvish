@@ -1,19 +1,19 @@
 # Tyranitar: state
 
-Updated: 2026-12-31 03:29 UTC
+Updated: 2026-12-31 03:41 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. **v1.13.0 is on both ladders since 2026-12-30 02:18 UTC** (our own move-choosing network),
-merged to `main`. **v1.14.0** (refitted ladder predictors) failed one condition of its tests; the owner said to send it anyway **if the final build
-passes**, and that build's checks are running. **v1.13 stays on both ladders until then.**
+merged to `main`. **v1.14.0** (refitted ladder predictors, an owner's exception) passed its final build checks and is **sent to the Integrator and
+Versus; not yet merged or live**. v1.13 stays on both ladders until the Integrator says so.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
 |---|---|---|---|---|
-| v1.14.0 (`cand17`) | **owner's exception, final checks running**; not sent yet | `8bed8831f` (with `origin/main` merged, `3c1138e65`); `S/te42` | v1.13's code with four refitted predictors | 391-409 (48.9% ± 3.5) against v1.13: failed condition 1; rivals within the error |
-| v1.13.0 | **in play on both ladders** since 02:18 Dec 30; the baseline for v1.14 (`S/te41`) | `b259b8a74`, merged to `main` as `8c0ebfd11` | v1.12 with `data/moves.net` embedded, `see=6`, `first=24`; ladder settings as v1.12's | 865-735 (54.1% ± 2.4, z 3.25) against v1.12 at 2 s; more below |
+| v1.14.0 (`cand17`) | **sent** to the Integrator and Versus Dec 31; not merged, not live. Sent by the owner's exception | `fa6ba893b` (branch); `S/te42` | v1.13's code with four refitted predictors | 391-409 (48.9% ± 3.5) against v1.13: failed condition 1; rivals within the error |
+| v1.13.0 | **in play on both ladders** since 02:18 Dec 30; v1.14's baseline (`S/te41`) | `b259b8a74`, merged to `main` as `8c0ebfd11` | v1.12 with `data/moves.net` embedded, `see=6`, `first=24`; ladder settings as v1.12's | 865-735 (54.1% ± 2.4, z 3.25) against v1.12 at 2 s; more below |
 | v1.12.0 | replaced on both ladders by v1.13 | `fb5280ef8` (`main`: `c4cf797ed`) | ladder settings below | [PLAYER.md](PLAYER.md), v1.12 |
 | v1.11.0 | old; the baseline in part of the figures below | `61d36946a` | [PLAYER.md](PLAYER.md) | 888-712 (55.5% ± 2.4) against v1.10 |
 | `cand13` | **failed and dropped**, not sent; the number v1.13 goes to the next engine version that passes | none (not pushed) | see [DECISIONS.md](DECISIONS.md) | 798-802 against v1.12 at 2 s a move |
@@ -30,10 +30,10 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 `ladder.picks` 6e12217a8683, `open.net` 63b2a643b9a5, `open.picks` d9a990dfc576, the rest as v1.13.0.
 
 ## Running now
-**`S/w17/final.sh` running** detached (03:25 UTC Dec 31 on): builds `S/te42` (v1.14.0), both unit test suites (`S/exp15/tests2.log`, `tests3.log`), then
-the 420-game safety run (`S/gateR.sh`; log `S/ready/gateR.log`, marker `S/ready/gateR.done`; files of those names from Dec 30 are v1.13's until rewritten).
-- **Rule:** all unit tests pass; in 420 games no errors or illegal moves and no overlong decisions. **Passes:** message the Integrator (merge, no-AMX
-  timing and its checks, replace v1.13 on both ladders with the same settings) and Versus. **Fails:** don't send, tell the owner.
+**Nothing is running.**
+- **Final build passed, 03:41 UTC Dec 31** (`S/w17/final.sh`, `S/te42`): all unit tests in both suites; 420 safety games, 0 errors, slowest move
+  2,030 ms, slowest preview 7,680 ms, 144 resets.
+- **Sent** to the Integrator (merge, no-AMX timing and its own checks, replace v1.13 on both ladders with the same settings) and to Versus.
 - **The owner (about 03:25 Dec 31),** told plainly that it scored 48.9% ± 3.5 against v1.13: "yes, send v1.14 if the final build passes". **An owner's
   exception to condition 1, not a pass.**
 - **Done 23:38 UTC Dec 30, 800 ladder-setup games against v1.13:** 391-409, **48.9% ± 3.5** (open 48.8 ± 4.9, hidden 49.0 ± 4.9, no errors;
@@ -91,10 +91,11 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read `final.sh`'s results by the rule above and act on it. Tell the owner that hidden sets are dropped.
-2. Follow v1.13 on the ladder. Still wanted: why gains in our tests don't show there.
-3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
-   nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
+1. Relay the Integrator's answer to the owner. Ideas after v1.14, **not started**: regular predictor refits (they go stale in about 3 days); measuring
+   the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
+2. Follow the ladder. Still wanted: why gains in our tests don't show there.
+3. Open: likeliest pick at preview (best of three); open sheets against engines. Longer thinking and memory gain nothing measurable on ladder turns
+   (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
 
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
@@ -123,7 +124,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 | `S/v9/recteams.txt`: 100 tournament teams for matches | 92 KB | not recorded here |
 | Self-play positions for the judge: `S/v11/g`, `S/v11/vs` (`S/op/tr*.pos` were deleted on Dec 27 for disk space) | 6.5 + 7.8 GB | **can't be made again cheaply** (days of compute); `judge.net` itself is in `tyranitar/data` |
 | Match scripts `S/v11/*.sh`, `S/v12/*.sh`; safety-check scripts `S/ready` | small (`ready` 195 MB with logs) | write again from [PLAYER.md](PLAYER.md) |
-| Engine builds `S/te*` (`te41` = v1.13.0, `te40` = v1.12.0 merged build, `te36` = v1.11, `te28` = v1.10), 660 MB together; `S/de7` (Dragonite v1.7), `S/sal` (Salamence v1.0) | 16 MB, 136 MB | rebuild from the commits |
+| Engine builds `S/te*` (`te42` = v1.14.0, `te41` = v1.13.0, `te40` = v1.12.0 merged build, `te36` = v1.11, `te28` = v1.10), 660 MB together; `S/de7` (Dragonite v1.7), `S/sal` (Salamence v1.0) | 16 MB, 136 MB | rebuild from the commits |
 
 ## How to work on it
 Machine used: 4 cores, 15 GB. Timed matches need it alone, 4 games at a time. Showdown checkout: `/home/user/smogon/pokemon-showdown`.

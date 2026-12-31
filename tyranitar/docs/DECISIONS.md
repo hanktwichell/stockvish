@@ -644,3 +644,8 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Final build rule: all unit tests pass; 420-game safety run with no errors or illegal moves and no overlong decisions. Then the Integrator (merge,
   no-AMX timing and its checks, replace v1.13 on both ladders, same settings) and Versus; on a failure it is not sent and the owner is told.
 - The 1 logged error in cand17's Dragonite games was Dragonite v1.7's own illegal move under Imprison, not ours.
+
+## 2026-12-31: v1.14.0 passed its final build and was sent (session, under the owner's exception)
+- 03:41 UTC: all unit tests in both suites; 420 safety games, 0 errors, slowest move 2,030 ms, slowest preview 7,680 ms, 144 resets. Final commit
+  `fa6ba893b`; frozen engine `S/te42` (v1.13: `S/te41`).
+- Sent to the Integrator (merge, no-AMX timing, its checks, replace v1.13 on both ladders, same settings) and to Versus. Not merged or live yet.
