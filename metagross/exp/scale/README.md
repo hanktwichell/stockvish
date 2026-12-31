@@ -111,3 +111,6 @@ Same two networks, same fours, equal numbers of steps instead of equal time, eac
    then 4,000 (seed 100) with the 95% range above 50%.
 2. **`q64`**: the same design 64 wide, on the same 600,000 games, 24,000 steps (`q64.sh`). Held-out 0.3505 or lower (n122 0.3525) and it plays the same two matches (seeds 101, 102); above that it is dropped.
 Whichever does better against n122 goes on to full time against v0.4.
+
+**1 is built (Dec 31, 17:20 UTC; `tile.rs`, `Bytes`).** Held-out loss of `q128` in 8-bit whole numbers +0.00013 (limit 0.0005), win chance off by 0.0027 on average (`rounded.py`). With aligned weights and a better attention loop the network itself takes 37 µs a position
+against 48 at first; whole cost with features about 1.3 times n122's instead of 2. The match (seed 99) started then; `q64`'s training waits for it. `MG_NOBYTES=1` turns the rounding off.

@@ -2,7 +2,7 @@
 //! in the attention between them. The value of one side is exactly the other's turned round. `train/check.py` holds it against PyTorch.
 use crate::feat::*;
 use crate::net::{add_lin, layer_norm, lin, tensors};
-use crate::tile::{batches, have, Mat};
+use crate::tile::{batches, bytes, have, Bytes, Mat};
 use std::sync::OnceLock;
 
 pub const D: usize = 128;
@@ -17,8 +17,14 @@ const VH: usize = 128;
 pub const TRUNK: usize = T * D;
 
 /// A layer, plain and (made on first use) laid out for `Mat::go`.
-struct Lin { w: Vec<f32>, b: Vec<f32>, m: OnceLock<Mat> }
+struct Lin { w: Vec<f32>, b: Vec<f32>, m: OnceLock<Mat>, q: OnceLock<Bytes> }
 impl Lin {
+    /// `go` in 8-bit whole numbers where the processor has them and no tiles: for the layers, which are nearly all the work.
+    fn quick(&self, rows: usize, x: &[f32], xh: &mut Vec<u16>, xq: &mut Vec<u8>, out: &mut [f32], exact: bool) {
+        if exact || !bytes() { return self.go(rows, x, xh, out, exact); }
+        let m = self.b.len();
+        self.q.get_or_init(|| Bytes::new(&self.w, &self.b, self.w.len() / m, m)).go(rows, x, xq, out)
+    }
     /// x·W + b for `rows` rows; x and out must have room for `rows` rounded up to 16. `exact`: not by the tiles' 16-bit floats.
     fn go(&self, rows: usize, x: &[f32], xh: &mut Vec<u16>, out: &mut [f32], exact: bool) {
         let m = self.b.len(); let n = self.w.len() / m;
@@ -62,34 +68,51 @@ fn attend(qkv: &[f32], bias: &[[f32; 16]], live: u16, mix: &mut [f32]) {
         for u in 0..n { for i in 0..16 { out[i] += a[u] * qkv[u * 3 * D + 2 * D + hd * 16 + i] } }
     } }
 }
+/// Sixteen rows of sixteen, on their side.
+#[cfg(target_arch = "x86_64")]
+#[inline]
+#[target_feature(enable = "avx512f")]
+unsafe fn turn(k: &mut [std::arch::x86_64::__m512; 16]) {
+    use std::arch::x86_64::*;
+    let mut a = *k;
+    for i in 0..8 { a[2 * i] = _mm512_unpacklo_ps(k[2 * i], k[2 * i + 1]); a[2 * i + 1] = _mm512_unpackhi_ps(k[2 * i], k[2 * i + 1]) }
+    let mut b = a;
+    let (lo, hi) = (|x, y| _mm512_castpd_ps(_mm512_unpacklo_pd(_mm512_castps_pd(x), _mm512_castps_pd(y))), |x, y| _mm512_castpd_ps(_mm512_unpackhi_pd(_mm512_castps_pd(x), _mm512_castps_pd(y))));
+    for i in 0..4 { let q = 4 * i; b[q] = lo(a[q], a[q + 2]); b[q + 1] = hi(a[q], a[q + 2]); b[q + 2] = lo(a[q + 1], a[q + 3]); b[q + 3] = hi(a[q + 1], a[q + 3]) }
+    for i in 0..4 {
+        let (p, q) = (_mm512_shuffle_f32x4::<0x88>(b[i], b[i + 4]), _mm512_shuffle_f32x4::<0xdd>(b[i], b[i + 4]));
+        let (r, s) = (_mm512_shuffle_f32x4::<0x88>(b[i + 8], b[i + 12]), _mm512_shuffle_f32x4::<0xdd>(b[i + 8], b[i + 12]));
+        k[i] = _mm512_shuffle_f32x4::<0x88>(p, r); k[i + 8] = _mm512_shuffle_f32x4::<0xdd>(p, r);
+        k[i + 4] = _mm512_shuffle_f32x4::<0x88>(q, s); k[i + 12] = _mm512_shuffle_f32x4::<0xdd>(q, s);
+    }
+}
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f")]
 unsafe fn attend512(qkv: *const f32, bias: &[[f32; 16]], live: u16, mix: *mut f32) {
     use std::arch::x86_64::*;
     let n = live.count_ones() as usize;
-    let on: __mmask16 = (1u16 << n) - 1;
     for hd in 0..H {
-        let mut kt = [[0f32; 16]; 16];
-        for u in 0..n { for i in 0..16 { kt[i][u] = *qkv.add(u * 3 * D + D + hd * 16 + i) } }
         let mut k = [_mm512_setzero_ps(); 16];
-        for i in 0..16 { k[i] = _mm512_loadu_ps(kt[i].as_ptr()) }
+        for u in 0..n { k[u] = _mm512_mul_ps(_mm512_set1_ps(0.25), _mm512_loadu_ps(qkv.add(u * 3 * D + D + hd * 16))) }
+        turn(&mut k);
         let mut v = [_mm512_setzero_ps(); T];
         for u in 0..n { v[u] = _mm512_loadu_ps(qkv.add(u * 3 * D + 2 * D + hd * 16)) }
+        // every query's scores side by side, so that no sum waits for its own last addition; then turned, so that each token's share is one register over the queries
+        let mut a = [_mm512_setzero_ps(); 16];
         let mut left = live;
-        for t in 0..n {
-            let place = left.trailing_zeros() as usize; left &= left - 1;
-            let q = qkv.add(t * 3 * D + hd * 16);
-            let mut a = _mm512_maskz_compress_ps(live, _mm512_loadu_ps(bias[hd * T + place].as_ptr()));
-            for i in 0..16 { a = _mm512_fmadd_ps(_mm512_set1_ps(*q.add(i) * 0.25), k[i], a) }
-            let a = _mm512_mask_mov_ps(_mm512_set1_ps(-1e30), on, a);
-            let e = _mm512_maskz_mov_ps(on, crate::net::fast::exp(_mm512_max_ps(_mm512_sub_ps(a, _mm512_set1_ps(_mm512_reduce_max_ps(a))), _mm512_set1_ps(-80.0))));
-            let w = _mm512_mul_ps(e, _mm512_set1_ps(1.0 / _mm512_reduce_add_ps(e)));
-            let mut ws = [0f32; 16];
-            _mm512_storeu_ps(ws.as_mut_ptr(), w);
-            let mut o = _mm512_setzero_ps();
-            for u in 0..n { o = _mm512_fmadd_ps(_mm512_set1_ps(ws[u]), v[u], o) }
-            _mm512_storeu_ps(mix.add(t * D + hd * 16), o);
-        }
+        for t in 0..n { a[t] = _mm512_maskz_compress_ps(live, _mm512_loadu_ps(bias[hd * T + left.trailing_zeros() as usize].as_ptr())); left &= left - 1; }
+        for i in 0..16 { for t in 0..n { a[t] = _mm512_fmadd_ps(_mm512_set1_ps(*qkv.add(t * 3 * D + hd * 16 + i)), k[i], a[t]) } }
+        turn(&mut a);
+        let mut mx = a[0];
+        for u in 1..n { mx = _mm512_max_ps(mx, a[u]) }
+        let mut tot = _mm512_setzero_ps();
+        for u in 0..n { a[u] = crate::net::fast::exp(_mm512_max_ps(_mm512_sub_ps(a[u], mx), _mm512_set1_ps(-80.0))); tot = _mm512_add_ps(tot, a[u]); }
+        let inv = _mm512_div_ps(_mm512_set1_ps(1.0), tot);
+        let mut w = [[0f32; 16]; T];
+        for u in 0..n { _mm512_storeu_ps(w[u].as_mut_ptr(), _mm512_mul_ps(a[u], inv)) }
+        let mut o = [_mm512_setzero_ps(); T];
+        for u in 0..n { for t in 0..n { o[t] = _mm512_fmadd_ps(_mm512_set1_ps(w[u][t]), v[u], o[t]) } }
+        for t in 0..n { _mm512_storeu_ps(mix.add(t * D + hd * 16), o[t]) }
     }
 }
 
@@ -108,12 +131,12 @@ impl Pairs {
     pub fn load(path: &str) -> Result<Pairs, String> {
         let t = tensors(path)?;
         let get = |k: &str| -> Result<(Vec<usize>, Vec<f32>), String> { t.get(k).cloned().ok_or(format!("{path}: no tensor {k}")) };
-        if get("rel")?.0[1..] != [H, 7] || get("inp.weight")?.0 != [D, F] { return Err(format!("{path}: not {D} wide")); }
+        if get("rel")?.0[1..] != [H, 7] || get("inp.weight")?.0 != [D, F] || get("rel")?.0[0] > 8 { return Err(format!("{path}: not {D} wide")); }
         // PyTorch keeps a linear layer as [out][in]; here it is [in][out]
         let tr = |k: &str| -> Result<Vec<f32>, String> { let (d, w) = get(k)?; let (o, i) = (d[0], d[1]); let mut r = vec![0f32; o * i]; for a in 0..o { for b in 0..i { r[b * o + a] = w[a * i + b] } } Ok(r) };
         let two = |k: &str| -> Result<Ln, String> { Ok((tr(&format!("{k}.weight"))?, get(&format!("{k}.bias"))?.1)) };
         let ln = |k: &str| -> Result<Ln, String> { Ok((get(&format!("{k}.weight"))?.1, get(&format!("{k}.bias"))?.1)) };
-        let mk = |w: Vec<f32>, b: Vec<f32>| Lin { w, b, m: OnceLock::new() };
+        let mk = |w: Vec<f32>, b: Vec<f32>| Lin { w, b, m: OnceLock::new(), q: OnceLock::new() };
         let l2 = |k: &str| -> Result<Lin, String> { let (w, b) = two(k)?; Ok(mk(w, b)) };
         // a move's row: its learned row plus a linear reading of its fixed facts
         let mf = move_feats();
@@ -160,7 +183,7 @@ impl Pairs {
         for p in 0..np { off[p + 1] = off[p] + live[p].count_ones() as usize }
         let row = |p: usize, t: usize| off[p] + (live[p] & ((1 << t) - 1)).count_ones() as usize;
         let (r8, r10) = (mons.len(), off[np]);
-        let mut xh = vec![];
+        let (mut xh, mut xq) = (vec![], vec![]);
         // the Pokémon: what the set is through a layer of its own, plus all its numbers
         let (mut xs, mut s, mut xa, mut a, mut c) = (vec![0f32; up(r8) * 32], vec![0f32; up(r8) * ST], vec![0f32; up(r8) * F], vec![0f32; up(r8) * D], vec![0f32; up(r8) * D]);
         for (r, &(p, t)) in mons.iter().enumerate() { let x = &fs[p].x[t]; xs[r * 32..r * 32 + 24].copy_from_slice(&x[..24]); xs[r * 32 + 24..r * 32 + 32].copy_from_slice(&x[56..64]); xa[r * F..(r + 1) * F].copy_from_slice(x) }
@@ -170,8 +193,8 @@ impl Pairs {
             for k in 0..7 { let i = fs[p].ids[t][k] as usize; if i > 0 { let e: &[f32; ST] = self.tab[k.min(3)][i * ST..(i + 1) * ST].try_into().unwrap(); for q in 0..ST { o[q] += e[q] } } }
             for v in o.iter_mut() { *v = v.max(0.0) }
         }
-        self.st2.go(r8, &s, &mut xh, &mut a, exact);
-        self.inp.go(r8, &xa, &mut xh, &mut c, exact);
+        self.st2.quick(r8, &s, &mut xh, &mut xq, &mut a, exact);
+        self.inp.quick(r8, &xa, &mut xh, &mut xq, &mut c, exact);
         // how the field stands, from either side
         let (mut gs, mut go) = (vec![0f32; up(np * 2) * 64], vec![0f32; up(np * 2) * D]);
         for (p, f) in fs.iter().enumerate() {
@@ -195,20 +218,22 @@ impl Pairs {
                 let ko = |r: f32| ((1.0 - 0.925 / r.max(1e-3)) / 0.15).clamp(0.0, 1.0);
                 let e = [x(0), x(1), x(2), x(3), x(4), ko(2.0 * x(1)), ko(2.0 * x(3))];
                 debug_assert!(e.len() == E);
-                for w in 0..nl * H { b[w * T + tok(t)][tok(u)] += (0..E).map(|k| e[k] * self.edge[k * nl * H + w]).sum::<f32>() }
+                let mut w = [0f32; 8 * H];
+                for k in 0..E { if e[k] != 0.0 { for (a, c) in w[..nl * H].iter_mut().zip(&self.edge[k * nl * H..(k + 1) * nl * H]) { *a += e[k] * c } } }
+                for (i, a) in w[..nl * H].iter().enumerate() { b[i * T + tok(t)][tok(u)] += a }
             } }
         }
         let (mut y, mut qkv, mut mix, mut ff, mut o) = (vec![0f32; up(r10) * D], vec![0f32; up(r10) * 3 * D], vec![0f32; up(r10) * D], vec![0f32; up(r10) * 2 * D], vec![0f32; up(r10) * D]);
         for (n, l) in self.layers.iter().enumerate() {
             for r in 0..r10 { layer_norm(&h[r * D..(r + 1) * D], &l.ln1, &mut y[r * D..(r + 1) * D]) }
-            l.qkv.go(r10, &y, &mut xh, &mut qkv, exact);
+            l.qkv.quick(r10, &y, &mut xh, &mut xq, &mut qkv, exact);
             for p in 0..np { attend(&qkv[off[p] * 3 * D..off[p + 1] * 3 * D], &bias[(p * nl + n) * H * T..(p * nl + n + 1) * H * T], live[p], &mut mix[off[p] * D..off[p + 1] * D]) }
-            l.o.go(r10, &mix, &mut xh, &mut o, exact);
+            l.o.quick(r10, &mix, &mut xh, &mut xq, &mut o, exact);
             for i in 0..r10 * D { h[i] += o[i] }
             for r in 0..r10 { layer_norm(&h[r * D..(r + 1) * D], &l.ln2, &mut y[r * D..(r + 1) * D]) }
-            l.ff1.go(r10, &y, &mut xh, &mut ff, exact);
+            l.ff1.quick(r10, &y, &mut xh, &mut xq, &mut ff, exact);
             for v in ff.iter_mut() { *v = v.max(0.0) }
-            l.ff2.go(r10, &ff, &mut xh, &mut o, exact);
+            l.ff2.quick(r10, &ff, &mut xh, &mut xq, &mut o, exact);
             for i in 0..r10 * D { h[i] += o[i] }
         }
         // back to ten places a position, the empty ones zero
@@ -223,7 +248,7 @@ impl Pairs {
             for t in 0..4 { let m = &y[(p * T + 5 * i + t) * D..][..D]; for q in 0..D { z[D + q] += 0.5 * m[q] } }
             vi[(2 * p + i) * 4 * D..][..2 * D].copy_from_slice(&z); vi[(2 * p + 1 - i) * 4 * D + 2 * D..][..2 * D].copy_from_slice(&z);
         } }
-        self.v1.go(np * 2, &vi, &mut xh, &mut vh, exact);
+        self.v1.quick(np * 2, &vi, &mut xh, &mut xq, &mut vh, exact);
         let v = |r: usize| vh[r * VH..(r + 1) * VH].iter().zip(&self.v2).map(|(a, b)| a.max(0.0) * b).sum::<f32>();
         (0..np).map(|p| 1.0 / (1.0 + (-(v(2 * p) - v(2 * p + 1)) * 0.5).exp())).collect()
     }

@@ -26,12 +26,11 @@ fn main() {
             f.opt[s].push(e);
         } }
         if let Some(p) = &pairs {
-            // the batch way for the win chance, the kept tokens for the choices, and the one-position way must agree
+            // the batch way beside the exact one: `exp/scale/rounded.py` compares them
             let mut k = vec![];
             let (v, one) = (p.many(std::slice::from_ref(&f), Some(&mut k)), p.one(&f, true));
-            assert!((v[0] - one.0).abs() < 0.02, "{} {}", v[0], one.0);
             let l: Vec<String> = one.1.iter().map(|v| v.iter().map(|x| format!("{x:.5}")).collect::<Vec<_>>().join(",")).collect();
-            println!("{:.6} 0 0 0 {}", one.0, l.join(" "));
+            println!("{:.6} {:.6} 0 0 {}", one.0, v[0], l.join(" "));      // the batch way in the place of the first side guess
             continue;
         }
         let out = net.as_ref().unwrap().eval(&f, true);

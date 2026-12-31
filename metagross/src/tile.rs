@@ -36,8 +36,14 @@ fn ours() -> Cfg { let mut c = Cfg([0; 64]); c.0[0] = 1; for t in 0..8 { c.0[16 
 pub fn half(x: f32) -> u16 { let b = x.to_bits(); ((b + 0x7fff + (b >> 16 & 1)) >> 16) as u16 }
 pub fn halves(x: &[f32], out: &mut [u16]) { for (o, v) in out.iter_mut().zip(x) { *o = half(*v) } }
 
+/// Numbers laid out from the start of a cache line: a 64-byte read across two lines costs double.
+#[derive(Clone, Copy)]
+#[repr(C, align(64))]
+struct Line<A: Copy>(A);
+fn lined<A: Copy + Default, const K: usize>(v: &[A]) -> Vec<Line<[A; K]>> { v.chunks(K).map(|c| { let mut l = [A::default(); K]; l[..c.len()].copy_from_slice(c); Line(l) }).collect() }
+
 /// out = b + x·W for rows of x. Inputs a multiple of 32, outputs of 16.
-pub struct Mat { pub n: usize, pub m: usize, w: Vec<u16>, b: Vec<f32>, /** For `rows`: blocks of 32 outputs, in each the weights input by input. */ p: Vec<f32> }
+pub struct Mat { pub n: usize, pub m: usize, w: Vec<u16>, b: Vec<f32>, /** For `rows`: blocks of 32 outputs, in each the weights input by input. */ p: Vec<Line<[f32; 16]>> }
 
 /// Whether `Mat::go` has a fast way here: tiles, or 512-bit instructions (`$MG_PLAIN` turns the latter off).
 pub fn batches() -> bool { have() || wide() }
@@ -69,7 +75,7 @@ impl Mat {
         for c in (0..m).step_by(32) { for r0 in (0..rows).step_by(9) {
             // SAFETY: the lengths are checked above, `p` holds m/32 blocks of 32·n numbers, and `new` made it only where the instructions exist
             unsafe {
-                let (a, w, b, o) = (x.as_ptr().add(r0 * n), self.p.as_ptr().add(c * n), self.b.as_ptr().add(c), out.as_mut_ptr().add(r0 * m + c));
+                let (a, w, b, o) = (x.as_ptr().add(r0 * n), (self.p.as_ptr() as *const f32).add(c * n), self.b.as_ptr().add(c), out.as_mut_ptr().add(r0 * m + c));
                 match rows - r0 { 0 => {} 1 => block::<1>(a, n, w, b, o, m), 2 => block::<2>(a, n, w, b, o, m), 3 => block::<3>(a, n, w, b, o, m), 4 => block::<4>(a, n, w, b, o, m), 5 => block::<5>(a, n, w, b, o, m),
                     6 => block::<6>(a, n, w, b, o, m), 7 => block::<7>(a, n, w, b, o, m), 8 => block::<8>(a, n, w, b, o, m), _ => block::<9>(a, n, w, b, o, m) }
             }
@@ -82,7 +88,7 @@ impl Mat {
             assert!(m % 32 == 0);
             let mut p = vec![0f32; n * m];
             for c in (0..m).step_by(32) { for i in 0..n { p[c * n + 32 * i..c * n + 32 * i + 32].copy_from_slice(&w[i * m + c..i * m + c + 32]) } }
-            return Mat { n, m, w: vec![], b: b.to_vec(), p };
+            return Mat { n, m, w: vec![], b: b.to_vec(), p: lined(&p) };
         }
         let ics = n / 32;
         let mut t = vec![0u16; (m / 16) * ics * 512];
@@ -122,6 +128,78 @@ impl Mat {
     }
 }
 
+/// The same product in 8-bit whole numbers, for processors without tiles: the weights rounded output by output, each row of inputs spread over 0-255 between its own
+/// smallest and largest number. Four times as many products an instruction as with 32-bit floats. `$MG_NOBYTES` turns it off.
+pub struct Bytes { n: usize, m: usize, w: Vec<Line<[i8; 64]>>, /** An output's weight step. */ s: Vec<f32>, /** The sum of an output's weights: what a row's smallest number adds. */ t: Vec<f32>, b: Vec<f32> }
+pub fn bytes() -> bool {
+    static H: OnceLock<bool> = OnceLock::new();
+    *H.get_or_init(|| {
+        #[cfg(target_arch = "x86_64")]
+        { !have() && wide() && is_x86_feature_detected!("avx512bw") && is_x86_feature_detected!("avx512vnni") && std::env::var("MG_NOBYTES").is_err() }
+        #[cfg(not(target_arch = "x86_64"))]
+        { false }
+    })
+}
+impl Bytes {
+    /// `w` is stored [in][out]; inputs a multiple of 16, outputs of 32.
+    pub fn new(w: &[f32], b: &[f32], n: usize, m: usize) -> Bytes {
+        assert!(n % 16 == 0 && m % 32 == 0 && w.len() == n * m && b.len() == m);
+        let s: Vec<f32> = (0..m).map(|j| ((0..n).map(|i| w[i * m + j].abs()).fold(0.0, f32::max) / 127.0).max(1e-12)).collect();
+        let q = |i: usize, j: usize| (w[i * m + j] / s[j]).round() as i8;
+        let mut p = vec![0i8; n * m];
+        for j in 0..m { for i in 0..n { p[j / 32 * 32 * n + i / 4 * 128 + j % 32 * 4 + i % 4] = q(i, j) } }
+        let t = (0..m).map(|j| (0..n).map(|i| q(i, j) as f32 * s[j]).sum()).collect();
+        Bytes { n, m, w: lined(&p), s, t, b: b.to_vec() }
+    }
+    /// `rows` rows of `n` numbers in, `rows` of `m` out. Only where `bytes()`.
+    pub fn go(&self, rows: usize, x: &[f32], xq: &mut Vec<u8>, out: &mut [f32]) {
+        let (n, m) = (self.n, self.m);
+        assert!(bytes() && x.len() >= rows * n && out.len() >= rows * m);
+        if xq.len() < rows * n { xq.resize(rows * n, 0) }
+        #[cfg(target_arch = "x86_64")]
+        // SAFETY: the lengths are checked above and `bytes()` says the instructions exist
+        unsafe {
+            for r0 in (0..rows).step_by(9) {
+                let k = 9.min(rows - r0);
+                let mut lo = [(0f32, 0f32); 9];
+                for r in 0..k { lo[r] = spread(x.as_ptr().add((r0 + r) * n), n, xq.as_mut_ptr().add(r * n)) }
+                for c in (0..m).step_by(32) {
+                    let (q, w, o) = (xq.as_ptr(), (self.w.as_ptr() as *const i8).add(c * n), out.as_mut_ptr().add(r0 * m + c));
+                    let (s, t, b) = (self.s.as_ptr().add(c), self.t.as_ptr().add(c), self.b.as_ptr().add(c));
+                    match k { 1 => bblock::<1>(q, n, w, s, t, b, &lo, o, m), 2 => bblock::<2>(q, n, w, s, t, b, &lo, o, m), 3 => bblock::<3>(q, n, w, s, t, b, &lo, o, m), 4 => bblock::<4>(q, n, w, s, t, b, &lo, o, m), 5 => bblock::<5>(q, n, w, s, t, b, &lo, o, m),
+                        6 => bblock::<6>(q, n, w, s, t, b, &lo, o, m), 7 => bblock::<7>(q, n, w, s, t, b, &lo, o, m), 8 => bblock::<8>(q, n, w, s, t, b, &lo, o, m), _ => bblock::<9>(q, n, w, s, t, b, &lo, o, m) }
+                }
+            }
+        }
+    }
+}
+/// A row as bytes; gives its smallest number and its step.
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx512f,avx512bw")]
+unsafe fn spread(x: *const f32, n: usize, q: *mut u8) -> (f32, f32) {
+    use std::arch::x86_64::*;
+    let (mut a, mut b) = (_mm512_loadu_ps(x), _mm512_loadu_ps(x));
+    for i in 1..n / 16 { let v = _mm512_loadu_ps(x.add(16 * i)); a = _mm512_min_ps(a, v); b = _mm512_max_ps(b, v); }
+    let lo = _mm512_reduce_min_ps(a); let d = ((_mm512_reduce_max_ps(b) - lo) / 255.0).max(1e-12);
+    let (l, inv) = (_mm512_set1_ps(lo), _mm512_set1_ps(1.0 / d));
+    for i in 0..n / 16 { _mm_storeu_si128(q.add(16 * i) as *mut __m128i, _mm512_cvtusepi32_epi8(_mm512_cvtps_epu32(_mm512_mul_ps(_mm512_sub_ps(_mm512_loadu_ps(x.add(16 * i)), l), inv)))) }
+    (lo, d)
+}
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx512f,avx512bw,avx512vnni")]
+unsafe fn bblock<const R: usize>(q: *const u8, n: usize, w: *const i8, s: *const f32, t: *const f32, b: *const f32, lo: &[(f32, f32); 9], out: *mut f32, m: usize) {
+    use std::arch::x86_64::*;
+    let (mut a, mut c) = ([_mm512_setzero_si512(); R], [_mm512_setzero_si512(); R]);
+    for i in 0..n / 4 {
+        let (p, u) = (_mm512_loadu_si512(w.add(128 * i) as *const _), _mm512_loadu_si512(w.add(128 * i + 64) as *const _));
+        for r in 0..R { let v = _mm512_set1_epi32((q.add(r * n + 4 * i) as *const i32).read_unaligned()); a[r] = _mm512_dpbusd_epi32(a[r], v, p); c[r] = _mm512_dpbusd_epi32(c[r], v, u); }
+    }
+    for (h, z) in [(0, &a), (16, &c)] {
+        let (s, t, b) = (_mm512_loadu_ps(s.add(h)), _mm512_loadu_ps(t.add(h)), _mm512_loadu_ps(b.add(h)));
+        for r in 0..R { _mm512_storeu_ps(out.add(r * m + h), _mm512_fmadd_ps(_mm512_cvtepi32_ps(z[r]), _mm512_mul_ps(s, _mm512_set1_ps(lo[r].1)), _mm512_fmadd_ps(t, _mm512_set1_ps(lo[r].0), b))) }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -137,6 +215,21 @@ mod tests {
             let mut out = vec![0f32; rows * m];
             mat.go(rows, &x, &mut [], &mut out);
             for r in 0..rows { for j in 0..m { let want: f32 = b[j] + (0..n).map(|i| x[r * n + i] * w[i * m + j]).sum::<f32>(); assert!((want - out[r * m + j]).abs() < 1e-4); } }
+        }
+    }
+    #[test]
+    fn bytes_match_plain_sums() {
+        if !bytes() { eprintln!("tiles, or no 8-bit products: nothing tested (run it with MG_NOTILES=1)"); return; }
+        let (n, m) = (128, 384);
+        let f = |i: usize| ((i * 7919 % 1009) as f32 / 1009.0) - 0.5;
+        let (w, b): (Vec<f32>, Vec<f32>) = ((0..n * m).map(f).collect(), (0..m).map(f).collect());
+        let mat = Bytes::new(&w, &b, n, m);
+        for rows in 1..=20 {
+            let x: Vec<f32> = (0..rows * n).map(|i| 3.0 * f(i + 31) + 0.5).collect();
+            let mut out = vec![0f32; rows * m];
+            mat.go(rows, &x, &mut vec![], &mut out);
+            // rounding both to a 250th: errors of a hundredth on sums of 128 products
+            for r in 0..rows { for j in 0..m { let want: f32 = b[j] + (0..n).map(|i| x[r * n + i] * w[i * m + j]).sum::<f32>(); assert!((want - out[r * m + j]).abs() < 0.1, "{want} {}", out[r * m + j]); } }
         }
     }
     #[test]
