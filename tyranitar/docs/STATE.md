@@ -52,9 +52,7 @@ the 420-game safety run (`S/gateR.sh`; log `S/ready/gateR.log`, marker `S/ready/
   outside the error**. By the rule fixed beforehand (gain at preview or turns, no judge clearly against) the refit is the candidate.
 - **Refits checked** (from games before Dec 30, on all of Dec 30's): moves `ladder.net` 2.172 -> `m4` **2.0685 ± 0.027**; picks `ladder.picks` 3.982 ->
   `p2` **2.977**. **Caution:** `cand13`'s refits gave small gains on replayed turns and none in games.
-- **Hidden sets, stopped for v1.14** (numbers in [DECISIONS.md](DECISIONS.md)): telling v1.13 the true sets gave 58.1% ± 4.4 (sets and four 60.2); no one
-  part stood out; true stat points with open sheets 52.5% ± 3.5, under the 53% fixed beforehand; the fairer guesses 50.5% ± 3.5, dropped (`TYR_EVEN`
-  stays, off). Speeding up is set aside too (`time4` 51.9% ± 3.3; the owner's rule).
+- Hidden sets were stopped for v1.14 and speeding up set aside (numbers in [DECISIONS.md](DECISIONS.md); `TYR_EVEN` stays in the code, off).
 
 **Earlier v1.14 work on move choice** (none became a candidate; numbers in [DECISIONS.md](DECISIONS.md)): lessons from our own searches alone don't close
 the gap; a one-turn look on the shortlist dropped; `see=8` 50.2% ± 3.2 against six, so six stays; late widening (off, `00caae275`) gave more nodes, no
