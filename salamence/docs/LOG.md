@@ -890,3 +890,5 @@ changes in v1.7.
 | Tyranitar v1.13 | 642-558, 53.5% [50.9, 56.1] | 626-574, 52.2% [49.6, 54.8] | +1.3 [-2.4, +5.0] |
 
 No refused answer, crash or time-out on any side; slowest move 1.4 s, slowest preview 4.3 s.
+
+**Best of three, v1.7 against v1.6: the test, set before any game** (`match/bo3.js`, real Showdown, open sheets, first to two, memory within a set only). v1.7 (`a8775b4bb`) and v1.6 (`8b0896f8a`), each with its ladder settings and its own harness, both `mw=0.9/4/0.35:own:op`, no tiles, 1 s a move and 2.5 s previews, the book of the last match for both, `teams/final4.txt`, seed `bo3c`: 2,000 sets in 1,000 pairs with the teams swapped, about +- 1.9. One look, at the end. **v1.7 takes best of three over with at least half of the sets and no fault of its own**, the same rule as for the normal ladder; the share is reported with its interval, and half alone doesn't show that it is stronger. A smoke test on the development teams comes first.
