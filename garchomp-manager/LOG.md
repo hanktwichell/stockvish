@@ -1155,3 +1155,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2026-12-31 03:29: ladder test, the account is settled
 - Neither of the two accounts plays as Ditto any more (integrator), so the owner was asked again and chose the one now playing Dragonite v1.15. Garchomp follows when that round reaches 250 games. Both are registered as bots (integrator's word).
 - First round: normal ladder only, 250 games whatever the score, a team that v1.15 or v1.6 has played there. Added to the hand-over: portable build, memory per process, own memory file, never the shared memory.
+
+## 2026-12-31 04:06: the student's entry test counts
+- **Rule:** 55 or more in the middle, games 101 to 200, against Metagross v0.2. **Recounted from the raw files (9eaa11ea7):** 69.57 ± 8.23 over 30 runs of 200 games; open 72.8 ± 10.1, closed 65.9 ± 14.7; first hundred games 64.1; learning +5.47 ± 2.10 (described only). Exploiter 10 s, victim 2 s, no answer late.
+- **Decision:** the student counts as an exploiter in the final test. It says nothing about g3.
+- **Found by me:** runs 2k and 2k+1 are the same teams with sides swapped, so the 30 runs aren't independent. Over the 15 pairs of runs: ± 3.77. For the final test this would move a clear pass from about 47 to about 51 and a clear fail from about 63 to about 59. Builder asked to check it. It changes how a line of the final test is read, so only the owner can decide it.
+- **Ladder test:** hand-over page 735d5fe09 read, complete but for the fault check, memory use and timing. 600 clean games of the portable build running.
