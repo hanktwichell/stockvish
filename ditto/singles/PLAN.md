@@ -348,3 +348,12 @@ Where a line's time goes (`clock`, new): of some 200 µs the network has 170, th
 **Rule, before any of its games**: judged beside `h5`: result loss on `g9-80`, `g8-40`, `g7-40`, `g6-24`, `g5-8` and distance on `truth`'s positions; one better with its whole range, neither worse with its whole range.
 Then 1.5's exact spec with either network at 0.3 s, two runs of 6,600 s (seeds 12001-12004, 12101-12104), the second only if the first is not below 50%, read together: whole 95% interval above 50%, clean local server run, `cargo test`: 1.6. No added games.
 The judge let `h6` through and the match did not: the judge only saves matches that cannot be won, the match decides.
+
+### `h7` fails the judge (Dec 31, 04:43 UTC); averages of the networks
+
+`h7` less `h5` on `g9-80`, `g8-40`, `g7-40`, `g6-24`, `g5-8`: result -0.0007 ±0.0010, policy +0.0006 ±0.0005; distance from the true win chance 287.3 against 289.9 (-2.6 ±3.5). Nothing wholly better, so by the rule no match; 1.5 stays.
+40,000 more games between searching players (at 100 lines a choice) taught this network nothing that shows. With `h4` that is twice: **more games of this kind are not the lever for this network.**
+
+**Averages, their rule before any is measured**: `h5`, `h6` and `h7` come from the same weights, so their weights can be averaged: no games, no cost in speed. Tried: `m56` (h5, h6), `m57` (h5, h7), `m67` (h6, h7), `m567` (all three). Judged beside `h5` as `h7` was.
+The one with the lowest result loss goes on, if its result loss is better than `h5`'s with its whole 95% range **and** neither its policy loss nor its distance is worse with its whole range (stricter than for `h6`, which was let through and played no better; and four are tried).
+Then the match as `h7`'s would have been (seeds 13001-13004, 13101-13104). Beside them `h2` (128 wide, 3 layers) is put to the distance test, for understanding only: whether size brings a nearer judgement.
