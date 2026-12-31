@@ -396,3 +396,13 @@ Then the match (`mh9.sh`) as written for `h8`: against 1.6's exact spec, 0.6 s a
 Less `m67` (1.6): result, policy, distance: `h9` **-0.0048 ±0.0020, -0.0134 ±0.0009, -21.0 ±6.4** (252.7 against 273.7; root 15.9 against 16.5); `m89` -0.0029 ±0.0015, -0.0165 ±0.0011, -14.6 ±5.9. `h9` has the lower result loss and meets the rule; the engine reads it as the trainer does (0 of 10,000 off).
 The first network since `h1` better on all three at once. Its match against 1.6 (`mh9.sh`, 0.6 s a choice, seeds 15001-15004 first) began 15:17 UTC. If it passes, the ladder machine's lines a move with it are to be looked at: it costs some twice as much a line.
 - **`h9` against 1.6, first two runs** (15001-15004, 15101-15104): 51.7% ± 3.3 over 590 games;49.7% ± 3.9 over 596 games. The third (15201-15204) is under way; nothing is decided before all three are read together.
+
+### `h9` fails its match (Dec 31, 20:50 UTC): is it the cost or the judgement?
+
+Against 1.6 at 0.6 s a choice: 51.7% ±3.3 (590 games), 49.7% ±3.9 (596), 48.3% ±3.5 (604); together **49.9% ±2.1 (1,790 games)**. Not above 50%: `h9` is not released, 1.6 stays, no more games of this match.
+It judges better by every measure and plays level at equal time, with some half the lines. Two explanations, which lead to different work:
+
+**`eq9`, written before any of its games** (`eq9.sh`): `h9` against `m67`, both 1.6's spec with 800 lines a choice in place of the clock, one run of 6,600 s (seeds 16001-16004). For understanding only: it releases nothing.
+1. Whole 95% range above 50%: the better judgement does win games and its cost eats that. Next: `h9`'s judgement at the smaller network's price (one reading in place of two, or the smaller network taught by `h9`'s figures).
+2. Range holds 50% and its upper end is below 53%: judgement as now measured is worth little in play against ourselves. No more networks trained for these measures; next is what the search does with them, and play against people.
+3. Neither: unclear; a second run of the same length (seeds 16101-16104), read together, and then the nearer of the two.
