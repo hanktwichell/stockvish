@@ -3723,3 +3723,16 @@ Rule and program of 15:59 ([`../final/twobuilds/`](../final/twobuilds/README.md)
 
 ## 18:21: machine 0 joins the fault search until track 1's drawer is read
 By the manager's word (15:56). Units 1801 to 2000 of `cleanh`: the same job, rule and looks, `g4` on both sides, seeds nobody has used; program `a7bb92fa` (this machine's build of `g4`), runner `9bd7a319`. A fault stops nothing by itself but is read at once. It ends after a unit when something with a rule needs the machine.
+
+## Dec 31, 20:37 UTC: machine 0 lost its matrix tiles; its fault search stops, a check of g4 without tiles starts (rule before the first game)
+
+**What happened.** The container restarted at 20:35 UTC, in the middle of unit 1807, and came back on another processor: AVX-512 VNNI, but no AMX. The search (`cleanh`) runs only on machines with tiles, so it can't go on here.
+- **Kept:** units 1801 to 1806, 600 games of `g4`, no fault; slowest move 2,286 ms, slowest preview 6,920 ms. With the 166 units of the second look: 172 units, 17,200 games. That is a count, not a look.
+- **Unit 1807 stopped by the restart** after 34 finished games, none with a fault. It counts for nothing; the games are kept without their winners (`results/phase1/cleanh/1807.stopped.jsonl.xz`), and up to two games running at that moment are lost.
+- **What else hangs on this machine:** nothing timed. The next look at 320 units comes from the helpers and track 6.
+
+**New job `cleanp`:** 600 games of `g4` against itself in real Showdown, units 1 to 6, closed and open sheets in turn, development teams, 2 s a move, 6.8 s a preview, the portable program (`g4p`), no tiles, the ladder's book of teams. It is `cleann` with `g4` in place of `g3`.
+- **Why:** if `g4` is frozen and the owner ever sends it to the ladder, it needs this check first. `cleann` was played on processors with tiles turned off; this one has none, like the ladder's.
+- **Passes if** no illegal move, stand-in move, timeout or crash, no move over 3 s, no preview over 8 s. Refusals for something hidden are listed. Any fault is read by hand. One look, after unit 6. No score is read.
+- **Expected:** no fault. **It doesn't mean** `g4` goes to the ladder; that is the owner's word, and `g3` stays the candidate. It says nothing about the speed of the ladder's own machine.
+- `pairs.sh` learns the job; the other jobs run as before, but the runner's fingerprint changes.
