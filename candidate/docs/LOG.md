@@ -3607,3 +3607,10 @@ Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the cop
 - `match/same17.sh`, input and outputs in `results/phase1/same17/`. Run again from scratch: the same numbers (0, 218 and 366 of 944).
 - The manager puts the question "v1.6 or always the newest" to the owner. Until then nothing changes.
 - **Next, paper only, by 18:00:** one page on what could be worth 1.5 points or more against strangers, at most three ideas, each with the cheapest check that could kill it in a day.
+
+
+## Paper: what could be worth 1.5 points or more against strangers (08:53 UTC)
+
+- **Asked by the manager (08:38 UTC), nothing played.** Page: `BIGGER_IDEAS.md`. Three larger ideas, each with the cheapest check that could kill it.
+- **Answer:** nothing we know of is shown able to reach 1.5 against strangers with the same teams. A judge taught by 20 times more games is the one not ruled out, 1 in 10 by my reckoning; its check is one night on the eight helpers. A better team counts nothing in bars 1 to 4. Recognising the kind of player hangs on track 1's `told` arm, still unread.
+- **Corrected before sending:** my draft said that telling engines from people after three games "had failed". It missed its bar narrowly (68% and 95% of the turns, 75% asked of both). What counts for strangers is the first game: 13 and 23%.
