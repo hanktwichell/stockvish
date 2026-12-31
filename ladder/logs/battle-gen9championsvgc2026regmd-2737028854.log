@@ -1,0 +1,152 @@
+|t:|1798735838
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2035
+|player|p2|Opponent|265|2294
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798735847
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Sylveon|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798735850
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Sneasler|Gunk Shot|p1b: Incineroar
+|-damage|p1b: Incineroar|43/172
+|-status|p1b: Incineroar|psn
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|86/172 psn|[from] item: Sitrus Berry
+|move|p1a: Floette|Dazzling Gleam|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|26/100
+|-damage|p2b: Sylveon|61/100
+|move|p1b: Incineroar|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Incineroar|72/172 psn|[from] Recoil
+|move|p2b: Sylveon|Hyper Voice|p1b: Incineroar|[spread] p1a,p1b
+|-damage|p1a: Floette|89/173
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|upkeep
+|
+|t:|1798735851
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|turn|2
+|
+|t:|1798735854
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p1a: Floette|Dazzling Gleam|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|
+|t:|1798735855
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|3
+|
+|t:|1798735857
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Basculegion|Aqua Jet|p1a: Floette
+|-damage|p1a: Floette|31/173
+|move|p1b: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|move|p2b: Salamence|Hyper Voice|p1a: Floette|[spread] p1a,p1b
+|-damage|p1a: Floette|0 fnt
+|-damage|p1b: Basculegion|115/205
+|faint|p1a: Floette
+|
+|upkeep
+|
+|t:|1798735857
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798735859
+|move|p1b: Basculegion|Last Respects|p2b: Salamence
+|-damage|p2b: Salamence|44/100
+|move|p2b: Salamence|Draco Meteor|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|-unboost|p2b: Salamence|spa|2
+|faint|p1b: Basculegion
+|move|p2a: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|109/207
+|move|p1a: Kingambit|Iron Head|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Kingambit|89/207|[from] item: Life Orb
+|
+|upkeep
+|turn|5
+|
+|t:|1798735861
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Salamence|Draco Meteor|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798735863
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Salamence|Draco Meteor|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|60/207
+|-unboost|p2b: Salamence|spa|2
+|
+|upkeep
+|turn|7
+|
+|t:|1798735865
+|move|p2b: Salamence|Draco Meteor|p1a: Kingambit|[miss]
+|-miss|p2b: Salamence|p1a: Kingambit
+|move|p1a: Kingambit|Iron Head|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|-damage|p1a: Kingambit|40/207|[from] item: Life Orb
+|
+|win|StockvishMetagross
