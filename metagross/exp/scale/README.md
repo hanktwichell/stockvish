@@ -116,3 +116,11 @@ Whichever does better against n122 goes on to full time against v0.4.
 against 48 at first; whole cost with features about 1.3 times n122's instead of 2. The match (seed 99) started then; `q64`'s training waits for it. `MG_NOBYTES=1` turns the rounding off.
 
 **Result (Dec 31, 18:32 UTC): the first match is passed. 8-bit `q128` against n122 at equal time (400 ms, no tiles, seed 99): 52.7% ± 1.8** (2,000 games; 52.6 and 52.7 in the two halves). The 4,000 games on seed 100 started at 18:33.
+
+## Full time (rule written Dec 31, 18:45 UTC, with the seed-100 match just begun and unread)
+Only if seed 100 passes. `full.sh`: 8-bit `q128` at 2 s a move and 8 s of preview, closed sheets with memory, against Salamence v1.3 on the same 300 pairs (seed `v04`) that v0.3 (47.7%) and v0.4 (48.5%) played on Dec 30.
+- Settings: v0.3's, without v0.4's `pk=0.5`. The preview lean's gain was only ever our own network's estimate, and v0.4's first two ladder rounds were no better than v0.3's.
+- Passed: not worse than v0.3 by more than 3 points (the limit v0.4 had) and no illegal, late or fallback moves of its own making. It is a check for harm: the strength itself is shown by the matches at equal time.
+- The comparison is with games played a day earlier, by an older build, not side by side: written here so that nobody takes it for more.
+- Changed from above: `q128` does not wait for `q64`. If `q64` is better it becomes a later version, by its own matches.
+Passed, it is v0.5 and goes to PR 3 for the integrator's checks. `src/main.rs` is then built from the same commit.
