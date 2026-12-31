@@ -1189,3 +1189,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2026-12-31 06:24: comparison for the ladder round; idle helpers look for rare faults
 - **Comparison** (18112ce0f, builder's count, not recounted): 200 closed games of the ladder build against the human-like player. First guess right: both moves without targets 21.8% [18.8, 24.7], leads 13.0% [8.3, 17.7], leads and back 5.0% [2.0, 8.1]. The guess got 33.7% in the forecast, so it is too sure of itself against this player. A model, not a person: no lever.
 - **Helpers idle since about 02:42 to 05:30.** Proposed: clean games of g4 in units until Jan 3, stopping for anything with a date. Rule: every fault read by hand, mended in both builds if possible, no score read. Why: bar 6 falls with one fault in 118,600 games, and only 1 in about 6,700 is ruled out.
+
+## 2026-12-31 07:01: settings of the copy chosen
+- **Rule:** the highest middle of six. **Recounted (ae89433f8):** 62.0, 65.3, 67.6, 68.3, 69.5 and 72.2, each ± 2.6 over 500 pairs, against g3 at a fifth of the times. Taken: 6 questions of 1 s, trust 0.75.
+- **What it means:** the best of six is too high as a number and isn't quoted as the copy's strength. But all six are above 55 with their whole intervals, so bar 2 can't be expected to pass, if the copy passes its entry test. No way to stop an exact copy without losing strength is known.
+- **Entry test** begun: ten runs on the machines of tracks 3, 4 and 5, one look after all ten, about 11:00 UTC.
+- **Fault search:** first units on seven of eight helpers, no fault (builder).
