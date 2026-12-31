@@ -868,3 +868,12 @@ Rule 3's match started at 01:22 UTC: v1.6 from `823bb98dc` (sha256 `d46da8404d72
 checked here): `a8775b4bb` with Dragonite's own preview time limit scored 619 of 1,200 (51.6% ± 2.8) against Dragonite
 v1.14.1 in real Showdown, ladder settings, no tiles, no failures of the mover. Frozen there as `176bfa587`. It says the
 program runs cleanly in another harness; it isn't part of v1.7's own test, whose rule and opponents stay as they were.
+
+**A lead for v1.8: the searched preview tells little on new ladder games** (Dragonite's session, 10:28 UTC, Dec 31; its
+numbers, not checked here). Correlation of each view of the played plan with who won, between the same two teams, on
+4,933 games of all bots, Dec 28-31 (+-0.03; in brackets 10,499 games of Dec 25-28, +-0.02): search with
+`v15-preview.bin` 0.034 (0.144); v1.13's short race 0.088 (0.104); `look_v114` alone 0.087 (0.128); search + 0.3 look
+0.071 (0.151), + 0.6 look 0.086 (0.145). Cause unknown; opponents were stronger (mean 1943, before 1843). Possible and
+not checked: bots now mostly play the search's favourite, so its score varies less among played plans. Retraining the
+look on 25,662 games gave nothing. Dragonite is playing v1.16 with `lshare=0.6` against v1.16, 1,200 games. Nothing
+changes in v1.7.
