@@ -5,6 +5,8 @@ Written Dec 31, 08:40 UTC, for the manager's three questions of 08:19. No game w
 **In short, bad news first: `g4` and v1.7's candidate are the same engine.** If v1.7 passes, we have nothing that is stronger than the newest Salamence, and nothing in hand that I expect to change that by January 7.
 
 ## 1. What still differs
+Check it: `bash candidate/match/same17.sh DIR NETS` builds both from git and plays the turns again (eight minutes); input and output in [`../results/phase1/same17/`](../results/phase1/same17/). 86 of the 944 choices were forced, 858 searched.
+
 Compared file by file (`a8775b4bb` against v1.6 with `build/g4.patch`), then tried: both programs answered the same 944 recorded choices at 300 steps, same seed, `r8` in both.
 
 | | Choices that differ from `g4`'s |
@@ -29,6 +31,8 @@ Compared file by file (`a8775b4bb` against v1.6 with `build/g4.patch`), then tri
 So `g3` differs from v1.7 by the repairs, `g4` by the rounding of two networks. On a machine without AMX both would add Salamence's `pvgrid=1`.
 
 ## 2. A match of g4 against v1.7: I advise against it
+**Decided by the manager, Dec 31, 08:38 UTC: not played.** Until v1.7 has passed its match, the sentence below says "v1.7's candidate". Whether "better than Salamence" means v1.6 or always the newest is being asked of the owner.
+
 - **Expected 50.0, honestly 49.8 to 50.2.** 16,000 games give ± 0.68. The rule "lower end above 50" would then be met about 3 times in 100 if they are equal, 8 in 100 if we are 0.2 ahead. So a pass would mostly be luck, and we know that beforehand.
 - The table above is stronger evidence than any number of games: it says why neither can be shown ahead.
 - **What we may say, without a match:** "Garchomp's `0afe0c6af` beat Salamence v1.6 by 0.8 ± 0.7 points on fresh teams. Salamence v1.7 has taken over that gain: it and Garchomp's `g4` are the same engine but for the rounding of two networks. Garchomp isn't shown to be better than v1.7, and isn't expected to be."

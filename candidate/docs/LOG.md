@@ -3600,3 +3600,10 @@ Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the cop
 - **So if v1.7 passes, we have nothing stronger than the newest Salamence.** I advise against 16,000 games of g4 against it: expected 50.0, and a pass would mostly be luck. The manager decides.
 - How the check was made: both sources with one line changed, so that `STEPS` fixes the number of steps (the shipped programs always play by the clock); `SAL_SEED=5`, previews left out; the game's lines are a recorded input of ours from Dec 29 (the first battle turn of each game is left out).
 - **Track 4's third program file:** same commit, same compiler; here the same source gives another file in another folder on the same machine (`aad78ad6`, `86a65fd8`). `samegame` still comes before the look.
+
+
+## 08:48: the match g4 v v1.7 is dropped (manager); the sameness check is in the repository
+
+- `match/same17.sh`, input and outputs in `results/phase1/same17/`. Run again from scratch: the same numbers (0, 218 and 366 of 944).
+- The manager puts the question "v1.6 or always the newest" to the owner. Until then nothing changes.
+- **Next, paper only, by 18:00:** one page on what could be worth 1.5 points or more against strangers, at most three ideas, each with the cheapest check that could kill it in a day.
