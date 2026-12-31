@@ -59,4 +59,5 @@ The ceiling closed bar 1's part and let bar 3's go on (`LOG.md`, Dec 31, 12:12).
 **Printed beside it, deciding nothing:** the first 20 games, later ones, open and closed, each machine; and the **trust by game number**: how far it leans, in what share of the runs, and in what share of the turns it plays another move than the safe one. If it fails, that tells whether it leaned too early or too long.
 
 **Time:** measured 1.8 s a game with four at once. Drawer and copy about 8 hours each on ten machines, switcher about 10 to 11: some 27 hours, all three read on the evening of Jan 1 if they start this afternoon, a day before the manager's line.
-**Command:** `bash candidate/tracks/1/run.sh STAGE PART WORKDIR`; read with `python3 candidate/tracks/1/strangers.py DIR STAGE`. Sizes and seeds stand in `size.txt` alone.
+**Command:** `bash candidate/tracks/1/run.sh STAGE PART WORKDIR [HUBW]`, full paths; read with `python3 candidate/tracks/1/strangers.py DIR STAGE`. Sizes and seeds stand in `size.txt` alone.
+**Who plays what:** part 0 track 1's machine, parts 1 to 8 helpers 1 to 8, part 9 track 6's. A helper names its work folder (HUBW), whose `keep/` its branch is rebuilt from; the script refuses a folder that isn't that branch's, or one that lacks a file the branch has. ALL DONE is written only when the branch holds the same bytes as the machine.
