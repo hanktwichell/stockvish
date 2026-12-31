@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 20:22 UTC
+Updated: 2026-12-31 21:30 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -92,6 +92,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Versus:** v1.14's and v1.14.1's eight matches are final and merged; v1.15's two (salamence31, tyranitar29) have live pages.
 
 ## Next steps
+
+- **Rounds read at 21:25 UTC Dec 31:** Tyranitar v1.14 with t-garchompz-floette 139-112, performance 2059 ± 46 (v1.12 89-34, 2132 ± 70; fit -147 ± 91, few opponents); round 3 is Team A. Metagross v0.4 with x-forge-floette-kingambit 138-113, 2115 ± 45, peak 2310; round 4 is x-garchompz-floette.
 
 - **The machine changed at 19:56 UTC Dec 31** (container restart): now a 2.1 GHz Xeon **with AMX** (CPU hash 90d38fdb), before 2.8 GHz without. All playing engines ran on it at once with their old fast builds and were restarted at 19:58; a few games in progress at 19:55 may have been lost. Rounds under way then (Dragonite v1.16 d-00, Tyranitar v1.14 round 2, Salamence v1.7 round 1, Metagross v0.4 round 3, Ditto) are played on two machines: say so when reading them. **A second restart at 20:17 UTC** moved us to a 2.3 GHz Xeon, also with AMX (hash c9999ec8); the bots were back at about 20:19. After any restart: try the engines, then `bash $S/start-all.sh` (in the setup folder), which starts all that should be playing.
 
