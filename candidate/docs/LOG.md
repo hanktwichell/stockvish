@@ -3631,3 +3631,12 @@ Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the cop
 - **My page was wrong both ways.** The bar of +3 was far too low. But the reach was too low too: at the pace of `r8` (+1.54 in the simulator, +0.78 on Showdown) 20 times more would bring about +1.4 on Showdown, not +0.5 to +1. Odds of 1.5 or more: 1 in 6, not 1 in 10. All this is a line through two points.
 - **The check's program is new:** `candidate/judge/` (rule, program, reader, runner). Tried on four games of another seed, played twice with 2 and 4 threads: the same lines. A first comparison looked different only because my time limit had cut the second run short.
 - **Rule and expectation** in its README, before the first game that counts: middle at or above 7.2, one look, 2,000 games, seed 95100. I expect 4 (1 to 9), 1 in 5 that it passes: not near certain to fail, so it runs.
+
+
+## Fault search, first look: 8,000 games of `g4`, no fault (10:17 UTC)
+
+- 80 units (`cleanh`), real Showdown, 2 s, `g4` on both sides, half closed sheets; 48 units with the development teams, 32 with the wide pool of 6,522 tournament teams. Raw first (e20739b05f), then `clean.py DIR cleanh have`; output `results/phase1/cleanh/look1.txt`.
+- **162,117 moves: none illegal, no stand-in, timeout or crash, no refusal for something hidden, no turn mended or odd, no pair begun again. Slowest move 2,370 ms, preview 7,031 ms.** Two program files, the known hashes. No score is printed.
+- **What it says:** a fault comes in fewer than 1 in 2,670 such games (95%). With the 4,000 clean games before it, 1 in 4,000. **What it doesn't:** bar 6 needs none in about 100,000 games against other engines.
+- The search goes on, next look at 160 units.
+- **Perfect-judge check:** part 0 runs on track 2's machine since 10:14 (same program as here); parts 1 to 3 after the copy's entry test. **Tracks 1 and 6** are on time: track 6's 4,000 games are in, unread; track 1 has one arm of ten left (about 12:15).

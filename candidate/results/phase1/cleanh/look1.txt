@@ -1,0 +1,8 @@
+80 units; teams {'b99b4aa1 (dev)': 48, '78965275 (wide)': 32}
+["dcc70495", "floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own:w8=1", 2000, 700, 50, "by unit"]
+{'other lines in the error logs': 0, 'turns mended': 0, 'turns odd (nothing fitted)': 0, 'pairs begun again (recorded since unit 20)': 0, 'games': 8000, 'cts': 4000, 'moves': 162117, 'draws': 0, 'ots': 4000}
+trouble: none
+slowest ms: {'move': 2370, 'preview': 7031} | over 3 s a move or 8 s a preview: none
+runner: {'9bd7a319': 80}
+program e86c0c89 {'cts': '30 units [1, 3, 5, 7, 9, 201, 203, 205, 207, 209, 601, 603, 605, 607, 609, 801, 803, 805, 807, 809, 1201, 1203, 1205, 1207, 1209, 1401, 1403, 1405, 1407, 1409]', 'ots': '30 units [2, 4, 6, 8, 10, 202, 204, 206, 208, 210, 602, 604, 606, 608, 610, 802, 804, 806, 808, 810, 1202, 1204, 1206, 1208, 1210, 1402, 1404, 1406, 1408, 1410]'}
+program 5b0040e4 {'cts': '10 units [401, 403, 405, 407, 409, 1001, 1003, 1005, 1007, 1009]', 'ots': '10 units [402, 404, 406, 408, 410, 1002, 1004, 1006, 1008, 1010]'}
