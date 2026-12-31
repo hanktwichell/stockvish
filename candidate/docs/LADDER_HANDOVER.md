@@ -1,6 +1,6 @@
 # Hand-over: Garchomp `g3` for an early ladder test
 
-For the integrator, who starts it. **Not yet: two checks have to pass first** (below). The owner's words, Dec 31, 03:28 UTC, in the manager's session: "yeah put it on stockvishy or stockvish bot, whichever isn't playing as ditto". That covers `g3`, one account and the normal ladder. It doesn't cover `g4`, other accounts, tournaments or best of three. The games don't count toward the final test.
+For the integrator, who starts it. **The fault check has passed; your timing check has to pass before it plays** (below). The owner's words, Dec 31, 03:28 UTC, in the manager's session: "yeah put it on stockvishy or stockvish bot, whichever isn't playing as ditto". That covers `g3`, one account and the normal ladder. It doesn't cover `g4`, other accounts, tournaments or best of three. The games don't count toward the final test.
 
 ## What it is
 
@@ -67,11 +67,11 @@ printf 'isready\nquit\n' | REC= candidate/ladder/engine.sh
 
 ## Memory use
 
-To come with the clean games (the runner writes down the most memory each program took).
+Measured every 5 s in the clean games: at most 220 MB for one engine program and 277 MB for the node process that runs a whole match. With 10 games at once and a program for each, count on about 2.2 GB for the programs.
 
 ## Two checks before it plays
 
-1. **Fault check, mine:** 600 games of this program against itself in real Showdown, without tiles, with these lines. Passes without any illegal move, stand-in move, timeout or crash, no move over 3 s, no preview over 8 s. **Running since Dec 31, 03:37 UTC; result to come.**
+1. **Fault check, mine:** 600 games of this program against itself in real Showdown, without tiles, with these lines. Passes without any illegal move, stand-in move, timeout or crash, no move over 3 s, no preview over 8 s. **Passed on Dec 31, 04:47 UTC:** 600 games, half closed and half open, 12,950 moves, no fault, no refusal; slowest move 2,234 ms, slowest preview 6,991 ms (raw: `candidate/results/phase1/cleann/`). Two games at once on four cores, nothing beside them; the programs were warm before their first preview. Your timing check covers what this one doesn't: your processor, the live games beside it and a new program for each game.
 2. **Timing check, yours, no game played:** your 18 recorded previews and 38 recorded moves, beside the live games, a new program for each preview, counted from its start. If the middle preview has fewer than 20 searches or one takes over 7.5 s: `pvgrid=1`, and write down that it plays so. If a move takes over 3 s or a preview over 8 s even then, it doesn't play.
 
 ## The round

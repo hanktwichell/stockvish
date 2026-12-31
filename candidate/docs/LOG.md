@@ -3543,3 +3543,10 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - Asked for by the manager. `engine.sh` now refuses to start without `REC` (empty means on purpose without a recording) and says so in its error output when the folder can't be written; the program itself plays on.
 - **Proof:** four practice games through it with the ladder's lines (local Showdown, our human-like player): 26 choices of ours in the game files (7, 4, 7, 8), 26 recorded; 4 previews, 4 recorded; no trouble. The integrator repeats it with their own client on a local server before the first ladder game; that client I can't run here.
 - The manager read the rules of f02419b4f and 28380a90b (accepted, not frozen) and recounted `g4`'s clean games: passed. Opponents stay; releases are looked at once more on Jan 7.
+
+### The ladder build's fault check: passed (04:46 UTC)
+
+- `python3 candidate/match/clean.py candidate/results/phase1/cleann cleann 6`, one look, raw files committed first (2a2907987): **600 games of `g3p` against itself without tiles (300 closed, 300 open), 12,950 moves, no trouble**; slowest move 2,234 ms, slowest preview 6,991 ms. One program file in all (`780c3ff3`). Two turns were mended (our guess at a hidden set had closed moves that Showdown's request left open; the request decided), none odd. By the rule: passed.
+- Most memory of one process: engine 220 MB, node 277 MB.
+- Track 4's machine had begun with the earlier script and was stopped after about 10 games of unit 4, then started afresh, because every unit was to come from one commit (81cc5b2d5). I've asked for the faults of those games too, without scores.
+- **What it doesn't show:** 600 games without a fault still allow about 1 in 200 (95%). The programs were warm, and nothing ran beside them.
