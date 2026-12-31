@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 09:54 UTC
+Updated: 2026-12-31 10:27 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -40,8 +40,20 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+- **Running: v1.17 candidate, v1.16 with `lshare=0.6` instead of 0.3, against v1.16** (2026-12-31 10:27 UTC; closed sheets, ladder time, 1,200 games, 600 from each seat, seeds 7001-7006 and 7101-7106; `/home/user/cache/v14/r21.sh`, about 2.8 h, then `r21_done`; rerun to resume). **Rule set before any game:** at least 600 of 1,200 without a fault, and on ladder games played after 2026-12-31 09:30 UTC (at least 1,500 of them, in neither study) the 0.6 mix must tell who won at least as well as 0.3. The share was picked after reading the study below, hence the second condition.
+- **The look on 4,933 ladder games it hadn't seen (Dec 28 10:12 to Dec 31 09:30 UTC).** How well each view of a plan goes with who won, between the same two teams (correlation, ±0.03 here, ±0.02 on the 10,499 games of Dec 25-28; there each day's look had seen only the days before):
+
+  | | Dec 25-28 | Dec 28-31 |
+  |---|---|---|
+  | preview search alone | 0.144 | 0.034 |
+  | v1.13's race | 0.104 | 0.088 |
+  | look alone | 0.128 | 0.087 |
+  | search with 0.3 of the look (v1.14.1, v1.16) | 0.151 | 0.071 |
+  | search with 0.6 | 0.145 | 0.086 |
+
+  So the look stays (question 1). Retrained on 25,662 games it is no better than `look_v114` (0.67% against 0.78% explained), so it isn't used (question 2). The search fell to a quarter: not the renewed opponents' lists (old ones give the same) and not which version played (same within one version). The opponents are stronger now (mean rating 1943 against 1843); why the search misses is open.
 - **v1.16 plays best of three** since 2026-12-31 09:48 UTC (arm bo3-5, new Team S, v1.14.1's memory; relayed by the integrator). To compare, same team: v1.14.1 249-126 matches (66.4%), v1.13 43-14 (75%); v1.9 103-47 (69%).
-- **Running: the look of team preview on 5,025 ladder games it hasn't seen (towards v1.17)** (2026-12-31 09:42 UTC; `/home/user/cache/v14/look/go3.sh`, about 1.5 h, then `go3_done`). Opponents' lists renewed on this machine for the 100 sixes met since Dec 28 (the old ones missed 1,832 of the games). Two questions, rules set before any number was read: (1) v1.16's searched preview with `lshare=0.3` of the frozen `look_v114` against without it, by who won between the same two teams: if the look adds nothing (difference at or below zero), `lshare=0` is the next match candidate; (2) a look retrained on all games, tested day by day on the days it hadn't seen: if it explains more than the frozen one on the same games, it is the candidate instead. Whichever plays must win at least 600 of 1,200 against v1.16 without a fault.
+- Finished (result above): the look of team preview on 5,025 ladder games it hasn't seen (towards v1.17)** (2026-12-31 09:42 UTC; `/home/user/cache/v14/look/go3.sh`, about 1.5 h, then `go3_done`). Opponents' lists renewed on this machine for the 100 sixes met since Dec 28 (the old ones missed 1,832 of the games). Two questions, rules set before any number was read: (1) v1.16's searched preview with `lshare=0.3` of the frozen `look_v114` against without it, by who won between the same two teams: if the look adds nothing (difference at or below zero), `lshare=0` is the next match candidate; (2) a look retrained on all games, tested day by day on the days it hadn't seen: if it explains more than the frozen one on the same games, it is the candidate instead. Whichever plays must win at least 600 of 1,200 against v1.16 without a fault.
 - **v1.16 is proposed for best of three in v1.14.1's place** (2026-12-31 09:38 UTC). Fault check: 24 real best-of-three sets with memory at ladder time, new Team S against v1.14.1 with the other teams: 14-10 in sets, 34-25 in games (not a strength measure); 682 decisions, all by the mover, no fallbacks, errors or illegal answers, slowest 8.04 s. Spec: v1.16's below with `ots` for `cts`, `mw=0.9/4/0.35`, `style=greedy`, and without `um`, `by=` and `book=`; same memory file as v1.14.1's best of three.
 - **v1.16 passed with open sheets: 621-579 against v1.14.1** (2026-12-31 09:30 UTC; 51.8 ±2.8%; 323 of 600 as A, 298 of 600 as B; bar 600; no fallbacks, errors or illegal answers). Then its fault check in 24 real best-of-three sets with memory, at ladder time (`/home/user/cache/v14/bo3f.sh`, then `bo3f_done`; done, above).
 - 2026-12-31 08:35 UTC: **the d-00 comparison is complete, 250 games each: v1.14.1 181-69, v1.15 152-98**; the integrator's ladder_fit puts v1.14.1 ahead by 125 ±67 points (v1.8 with 165-86 is 81 ±92 behind v1.14.1). v1.15 has left the ladder. **v1.16 is live on StockvishDragonite since 07:26 UTC** with the new Team S; its first 25 games are 12-13, too few to read. The open-sheet match v1.16 v v1.14.1 is still running.
