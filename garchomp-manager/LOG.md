@@ -1151,3 +1151,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Checks first:** 600 clean games with `SAL_NOTILES=1` (builder, rule before the games); timing on the ladder machine (integrator). Then the integrator starts it.
 - **Not covered:** g4, other accounts, tournaments, bar 5 of the final test, the four open points. The games are no final-test evidence and nothing is tuned on the score.
 - **Student's builds:** both processor types play the same 60 fixed-step games (e8af004493aa4d5b), told by the builder; the student's test may be read when all 30 runs are in.
+
+## 2026-12-31 03:29: ladder test, the account is settled
+- Neither of the two accounts plays as Ditto any more (integrator), so the owner was asked again and chose the one now playing Dragonite v1.15. Garchomp follows when that round reaches 250 games. Both are registered as bots (integrator's word).
+- First round: normal ladder only, 250 games whatever the score, a team that v1.15 or v1.6 has played there. Added to the hand-over: portable build, memory per process, own memory file, never the shared memory.
