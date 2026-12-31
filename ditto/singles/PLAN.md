@@ -406,3 +406,4 @@ It judges better by every measure and plays level at equal time, with some half 
 1. Whole 95% range above 50%: the better judgement does win games and its cost eats that. Next: `h9`'s judgement at the smaller network's price (one reading in place of two, or the smaller network taught by `h9`'s figures).
 2. Range holds 50% and its upper end is below 53%: judgement as now measured is worth little in play against ourselves. No more networks trained for these measures; next is what the search does with them, and play against people.
 3. Neither: unclear; a second run of the same length (seeds 16101-16104), read together, and then the nearer of the two.
+- **`eq9`, first run (16001-16004)**: 51.8% ±2.5 (1,266 games, 380 against 186 ms a choice), [49.3, 54.3]: the third case, unclear. The second run (16101-16104) began 22:43 UTC Dec 31, to be read together with it.
