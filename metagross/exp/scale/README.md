@@ -84,3 +84,6 @@ Salamence's wide network, the only one seen to judge better here, learned from a
 `half.sh`: the same network on half the games (`g1-01..06`) for half the steps, so every game is seen equally often; both on the same held-out value-only records of all twelve files (`curve.py`).
 - Half the games is worse by 0.0030 or more: 300,000 more games are played by n122 and it is trained from nothing on all 600,000 with 24,000 steps. The old limit then stands: 0.3485 or lower to be built in; above that the design is closed.
 - Worse by less than 0.0030: a doubling cannot bring the 0.004 that is missing; the design is closed now.
+
+**Result (Dec 31, 08:28 UTC): yes. Half the games 0.3611, all 0.3524: worse by 0.0087 ± 0.0019.** So `more.sh`: 300,000 more games by n122, then `q128` from nothing on 600,000, 24,000 steps.
+The limit is read on the same records as before (the last 2% of round 1's twelve files, `curve.py`), where n122 has 0.3525: 0.3485 or lower to be built in, above that the design is closed.
