@@ -1,0 +1,175 @@
+|t:|1798753514
+|gametype|doubles
+|player|p1|Opponent|101|2070
+|player|p2|StockvishMetagross|170|2121
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798753523
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798753526
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Sneasler|Fake Out|p2a: Floette
+|-damage|p2a: Floette|155/173
+|move|p2b: Incineroar|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|77/100
+|cant|p2a: Floette|flinch
+|move|p1b: Golisopod|Leech Life|p2b: Incineroar
+|-damage|p2b: Incineroar|112/172
+|
+|upkeep
+|turn|2
+|
+|t:|1798753529
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Incineroar|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Incineroar|72/172|[from] Recoil
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|upkeep
+|
+|t:|1798753530
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|turn|3
+|
+|t:|1798753532
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Aqua Jet|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|174/204
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p2b: Rillaboom|186/204|[from] Grassy Terrain
+|-heal|p2a: Floette|165/173|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798753535
+|switch|p2b: Incineroar|Incineroar, L50, F|72/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|move|p1b: Golisopod|Leech Life|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|102/173
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|72/173
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p2b: Incineroar|82/172|[from] Grassy Terrain
+|-heal|p2a: Floette|82/173|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798753537
+|switch|p2b: Rillaboom|Rillaboom, L50, M|186/204
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Golisopod|Leech Life|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p2b: Rillaboom|198/204|[from] Grassy Terrain
+|-heal|p2a: Floette|92/173|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798753539
+|switch|p2b: Incineroar|Incineroar, L50, F|82/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|move|p1b: Golisopod|Leech Life|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|53/173
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|31/173
+|move|p2a: Floette|Dazzling Gleam|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Golisopod|55/100
+|faint|p1a: Farigiraf
+|
+|-heal|p1b: Golisopod|61/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|92/172|[from] Grassy Terrain
+|-heal|p2a: Floette|41/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798753540
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|7
+|
+|t:|1798753542
+|move|p2b: Incineroar|Fake Out|p1a: Primarina
+|-damage|p1a: Primarina|83/100
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|cant|p1a: Primarina|flinch
+|move|p2a: Floette|Moonblast|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|-heal|p1a: Primarina|89/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|95/100|[from] item: Leftovers
+|-heal|p2b: Incineroar|102/172|[from] Grassy Terrain
+|-heal|p2a: Floette|51/173|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798753544
+|switch|p2b: Rillaboom|Rillaboom, L50, M|198/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Floette|Moonblast|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|win|StockvishMetagross
