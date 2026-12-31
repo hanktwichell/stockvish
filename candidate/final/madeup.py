@@ -1,5 +1,5 @@
 """madeup.py DIR: tries read.py on made-up results whose true answer is known, before any real result exists. No game is played and none is read.
-It writes full sets of units (bar 1: 88,000 games, bars 3 and 4 as the rules say) into DIR/NAME, runs read.py on each and compares its last line and exit code with what must come out. Then it damages a set in one place at a time: read.py must refuse, or count the fault."""
+It writes full sets of units (bar 1: 82,000 games, bars 3 and 4 as the rules say) into DIR/NAME, runs read.py on each and compares its last line and exit code with what must come out. Then it damages a set in one place at a time: read.py must refuse, or count the fault."""
 import sys, os, io, json, tarfile, random, subprocess, re
 HERE = os.path.dirname(os.path.abspath(__file__)); D = sys.argv[1]; os.makedirs(D, exist_ok=True)
 src = open(HERE + '/read.py').read(); cut = lambda name: eval(re.search(rf'^{name} = (.*?)(?:      #.*)?$', src, re.M).group(1), dict(dict=dict))
@@ -60,12 +60,12 @@ hurt('another network of ours', E1, '1', 'sal-open', 3, lambda m, g: m.update(ne
 hurt('another program of ours', E1, '1', 'sal-open', 3, lambda m, g: m.update(program='00000000'), None)
 hurt('development teams', E1, '1', 'sal-open', 3, lambda m, g: m.update(teams='b99b4aa1'), None)
 hurt('another runner', E1, '1', 'sal-open', 3, lambda m, g: m.update(runner='q'), None)
-hurt('one illegal answer of ours', E1, '1', 'sal-open', 3, lambda m, g: g[0]['trouble']['new'].update(illegal=1), r'faults 1 without and 1 with.*NOT CLEAN')
-hurt('one illegal answer of theirs', E1, '1', 'sal-open', 3, lambda m, g: g[0]['trouble']['old'].update(illegal=1), r'faults 0 without and 0 with.*   clean')
-hurt('one hidden refusal of ours', E1, '1', 'sal-open', 3, lambda m, g: g[0]['trouble']['new'].update(trapped=1), r'faults 0 without and 1 with.*clean but for hidden')
+hurt('one illegal answer of ours', E1, '1', 'sal-open', 3, lambda m, g: g[0]['trouble']['new'].update(illegal=1), r'faults 1; beside them 0 .*NOT CLEAN')
+hurt('one illegal answer of theirs', E1, '1', 'sal-open', 3, lambda m, g: g[0]['trouble']['old'].update(illegal=1), r'faults 0; beside them 0 .*   clean\n')
+hurt('one hidden refusal of ours', E1, '1', 'sal-open', 3, lambda m, g: g[0]['trouble']['new'].update(trapped=1), r'faults 0; beside them 1 .*   clean\n')
 hurt('one move of 3.2 s', E1, '1', 'sal-open', 3, lambda m, g: g[0].update(slow=[3200, 0]), r'NOT CLEAN')
 hurt('one preview of 8.0 s', E1, '1', 'sal-open', 3, lambda m, g: g[0].update(slowPv=[8000, 0]), r'NOT CLEAN')
-hurt('one quick answer', E1, '1', 'sal-open', 3, lambda m, g: g[0].update(quick=[1, 0]), r'under 1 s: 1 of.*if "1 to 3 seconds"')
+hurt('one quick answer', E1, '1', 'sal-open', 3, lambda m, g: g[0].update(quick=[1, 0]), r'under 1 s \(fine\): 1 of.*   clean\n')
 x = [f'{E1}/f1.met-closed.7.txz']; os.rename(x[0], x[0] + '.away'); want('one unit missing', E1, '1', None); os.rename(x[0] + '.away', x[0])
 bar1(E1, {'*': 54, 'sal-open': 50}, seed=2); want('bar 1, 54, but 50 against Salamence open', E1, '1', r'BAR 1: (NOT SHOWN|FAIL)')
 bar1(E1, {'*': 54, 'tyr-closed': 45}, seed=3); want('bar 1, 54, but 45 against Tyranitar closed', E1, '1', r'BAR 1: FAIL')

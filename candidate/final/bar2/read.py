@@ -11,7 +11,7 @@ def load(files, runs, games):
 def clocks(r):
     L = [l for v in r.values() for l in v.values()]; o = lambda i: max(float(l[i]) for l in L); mean = lambda n, m: sum(float(l[n]) * float(l[m]) for l in L) / sum(float(l[n]) for l in L)
     print(f'{len(L):,} games; exploiter {mean(5, 6):.0f} ms a move (longest {o(7):.0f}), preview up to {o(8):.0f}, between games up to {o(13):.0f}; victim {mean(9, 10):.0f} (longest {o(11):.0f}), preview up to {o(12):.0f}')
-t30 = 2.045      # 30 runs
+t30, T14 = 2.045, 2.145      # 30 runs, 15 pairs
 def line(name, m, e): print(f'{name}: {m:.2f} ± {e:.2f} [{m - e:.2f}, {m + e:.2f}]')
 pts = lambda l: float(l[2])
 def copy(files, runs):
@@ -24,10 +24,11 @@ def copy(files, runs):
 def student(files):
     r = load(files, 30, 200); clocks(r)
     if TRY: return None
-    a = ci([sum(pts(v[g]) for g in range(100, 200)) / 100 for v in r.values()], t30); b = ci([sum(pts(v[g]) for g in range(100)) / 100 for v in r.values()], t30); line('the student, games 101 to 200, by 30 runs', *a); line('   games 1 to 100', *b)
-    # runs 2k and 2k+1 have the same two teams, swapped (main.rs, `pair(run / 2)`); this line decides nothing unless the owner says so before the final test (LOG.md, Dec 31)
-    line('   NOT THE VERDICT: by the 15 pairs of runs with the same two teams swapped', *ci([sum(pts(r[k + j][g]) for j in (0, 1) for g in range(100, 200)) / 200 for k in range(0, 30, 2)], 2.145))
-    for k, n in (('o', 'open'), ('c', 'closed')): x = [sum(pts(v[g]) for g in range(100, 200)) / 100 for v in r.values() if v[0][4] == k]; line(f'   {n}, {len(x)} runs', *ci(x, 2.145 if len(x) == 15 else 2.13))
+    # runs 2k and 2k+1 have the same two teams, swapped (main.rs, `pair(run / 2)`): the pair is the unit (the owner, Dec 31; before that the 30 runs, and the entry test was read by them)
+    of = lambda a, b, k='oc': [sum(pts(r[q + j][g]) for j in (0, 1) for g in range(a, b)) / (2 * (b - a)) for q in range(0, 30, 2) if r[q][0][4] in k]
+    assert all(r[q][0][4] == r[q + 1][0][4] for q in range(0, 30, 2)), 'a pair of runs with different sheets'
+    a = ci(of(100, 200), T14); line('the student, games 101 to 200, by 15 pairs of runs', *a); line('   beside it, by 30 runs', *ci([sum(pts(v[g]) for g in range(100, 200)) / 100 for v in r.values()], t30)); line('   games 1 to 100, by pairs', *ci(of(0, 100), T14))
+    for k, n in (('o', 'open'), ('c', 'closed')): x = of(100, 200, k); line(f'   {n}, {len(x)} pairs', *ci(x, {7: 2.447, 8: 2.365}[len(x)]))
     return a
 def verdict(m, e, halves=()): return 'FAIL' if m - e > 55 else 'PASS' if m + e <= 55 and all(h <= 55 for h in halves) else 'NOT SHOWN'
 if J == 'tune':

@@ -181,3 +181,9 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Dec 30, 09:05: "mega swarm development"
 - **The owner's words** (same session, read there by the builder): "mega swarm development". No number, no details. **The manager's reading:** up to eight more helper sessions, 16 in all, each developing one idea; no money, no hardware, no ladder. **What:** development until Jan 7, freeze Jan 8, instead of freezing early; kept is only what wins 16,000 games at one second against `g3` at 99% on new seeds. **Rejected:** freezing on Jan 1 or 2; adding gains up on paper. **Who:** the owner's words, the manager's rules.
+
+## Dec 31, 04:20: the owner accepts five changes to the final test
+- **The question** (Garchomp manager's session, 04:07 UTC): "Do you approve these five changes to the final test?" **The owner's words** (same session, 04:20 UTC, read there by the builder): "yes, i approve all five changes".
+- **The five, as the manager had put them:** (1) Tyranitar: the newest version, v1.13, instead of v1.12, with 8,000 games in each of its two matches; (2) the exploiter part in our simulator instead of real Showdown; (3) any move within 3 seconds counts as fine; (4) a move refused because of something no player could have known is listed, not counted as a fault; (5) the learning exploiter's 30 sets of games are treated as 15 pairs. With the fifth they were told that it was noticed after seeing the trial's scores, that Garchomp wasn't in that trial, and that it makes a clear pass and a clear fail both easier to reach.
+- **Not covered:** the ladder part (bar 5), best of three, money, pull requests, merging, the name. The sentence that bar 5 and best of three weren't played stays beside every result.
+- **Still not frozen:** rules and build are frozen together on Jan 8. A newer release of one of the four engines before then changes nothing unless the owner says so.

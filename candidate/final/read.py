@@ -6,7 +6,7 @@ D, BAR, TRY = sys.argv[1], sys.argv[2], sys.argv[3:] == ['trial']
 BASIC = 'floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own'
 OURS = {'f1a46446', '27b2fca6', 'a5beeec7'}      # the program files of g3 on our machines, all three played the clean games
 FROZEN = dict(sal='8b0896f8ad117529aa256e08ba48906280168b40', dra_open='669ed34fa3804d9d5fa88f9a904460c2aae04f43', dra_closed='30ceec1c2c858c2c729b51198ab9971f480eed33', tyr='b259b8a74de990c1cee66cba4e1f930a700ec943', met='54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c')
-UNITS1 = {'sal-open': 100, 'sal-closed': 100, 'dra-open': 100, 'dra-closed': 10, 'tyr-open': 10, 'tyr-closed': 10, 'met-open': 10, 'met-closed': 10}      # of 200 games
+UNITS1 = {'sal-open': 100, 'sal-closed': 100, 'dra-open': 100, 'dra-closed': 10, 'tyr-open': 40, 'tyr-closed': 40, 'met-open': 10, 'met-closed': 10}      # of 200 games
 UNITS2 = {'ret': 6, 'hab': 408, 'str': 120, 'nor': 60}
 GAMES2 = {'ret': 200, 'hab': 50, 'str': 100, 'nor': 50}
 TEAMS = 'f781c77b'; bad = collections.defaultdict(collections.Counter); slow = collections.Counter(); late = []; seeds = set(); runners = set(); moves = quick = 0
@@ -74,7 +74,7 @@ else:
             for k in ('rules', 'human'): x = [y for y in R if y[0]['foe'] == k]; print(f'   {k}: {ci(flat(x))[0]:+.2f} ± {ci(blocks(x, 50))[1]:.2f}; ours wins {100 * sum(sum(y[2]) for y in x) / sum(len(y[2]) for y in x):.1f}')
 assert len(runners) <= 1, 'units differ in the runner'
 F = {k: v for s in bad.values() for k, v in s.items() if v}; hidden = F.get('trapped', 0); hard = sum(v for k, v in F.items() if k != 'trapped')
-print(f'bar 6, our side: {moves:,} moves; faults {hard} without and {hard + hidden} with choices refused for something no player could see (which of the two counts: the owner, else with them); {F or "no trouble"}')
-print(f'   slowest move {slow["move"]} ms, preview {slow["preview"]} ms; over 3 s or 8 s: {late or "none"}; answers under 1 s: {quick:,} of {moves:,}')
-print('   ' + ('NOT CLEAN' if hard or late else 'clean but for hidden refusals' if hidden else 'clean') + (', but for the answers under 1 s, if "1 to 3 seconds" is read word for word' if quick else ''))
+print(f'bar 6, our side: {moves:,} moves; faults {hard}; beside them {hidden} choices refused for something no player could have known (listed, not counted); {F or "no trouble"}')
+print(f'   slowest move {slow["move"]} ms, preview {slow["preview"]} ms; over 3 s or 8 s: {late or "none"}; answers under 1 s (fine): {quick:,} of {moves:,}')
+print('   ' + ('NOT CLEAN' if hard or late else 'clean'))
 if not TRY: print(f'BAR {BAR}:', 'PASS' if out and all(v == 'PASS' for v in out) else 'FAIL' if 'FAIL' in out else 'NOT SHOWN' if 'NOT SHOWN' in out or not out else 'PASS WITH A RESERVATION', out)

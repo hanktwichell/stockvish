@@ -1,6 +1,6 @@
 # The final test in detail
 
-The page for the owner is [`FINAL_TEST.md`](FINAL_TEST.md). This file says how every bar is played and scored; the programs in [`../final/`](../final) do exactly this. **Accepted on Dec 30, not frozen:** Tyranitar's version and games and the place of bar 2 wait for the owner. Whatever is undecided at the freeze stands as the harder reading.
+The page for the owner is [`FINAL_TEST.md`](FINAL_TEST.md). This file says how every bar is played and scored; the programs in [`../final/`](../final) do exactly this. **Accepted on Dec 30, with five changes accepted on Dec 31** ([`DECISIONS.md`](DECISIONS.md)). Nothing is open; not frozen before Jan 8.
 
 It runs **once**, on one frozen commit with one settings line for every part. Nothing is stopped early because it looks good or bad. If a machine breaks, its unit goes on at the first unfinished pair; no finished pair is replayed or dropped. No score is printed before every game of a bar is there: the runners' status shows faults and clocks only, and `read.py` refuses missing, double or wrong units.
 
@@ -13,7 +13,7 @@ It runs **once**, on one frozen commit with one settings line for every part. No
 | Salamence v1.6 | `8b0896f8ad117529aa256e08ba48906280168b40` | open and closed |
 | Dragonite v1.14.1 | `669ed34fa3804d9d5fa88f9a904460c2aae04f43` | open |
 | Dragonite v1.15 | `30ceec1c2c858c2c729b51198ab9971f480eed33` | closed |
-| Tyranitar v1.13 (*open*, asked was v1.12 `fb5280ef`) | `b259b8a74de990c1cee66cba4e1f930a700ec943` | open and closed |
+| Tyranitar v1.13 | `b259b8a74de990c1cee66cba4e1f930a700ec943` | open and closed |
 | Metagross v0.3 | `54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c` | open and closed |
 
   Settings that only slow them down to the ladder's machine are left out. Later releases don't count. The four are partly one engine: Dragonite v1.14.1 plays Salamence v1.6's moves behind its own preview, so three of the eight matches are against Salamence's kind of play. On the ladder v1.14.1 also has a preview book for its own teams; no match of ours or of its project has it, since a book is of no use with other teams, so its own program never runs here and all moves come from its patched Salamence.
@@ -28,25 +28,25 @@ It runs **once**, on one frozen commit with one settings line for every part. No
 ## Scoring
 Wins plus half the ties, 95% intervals. Every line ends in exactly one of **pass**, **fail** or **not shown**; "not shown" is not a pass. A bar passes only if all its lines do.
 
-## 1. Beats every engine (245 machine-hours, 287 with Tyranitar at 8,000)
+## 1. Beats every engine (287 machine-hours)
 Eight matches on real Showdown (`play.sh`, units of 100 pairs; a pair is the same two teams with sides swapped).
 
 | Match | Games |
 |---|---|
 | Salamence open, Salamence closed, Dragonite open | 20,000 each |
-| Tyranitar open and closed | 2,000 each, or 8,000 (*open*) |
+| Tyranitar open and closed | 8,000 each |
 | Dragonite closed, Metagross open and closed | 2,000 each |
 
 - **Pass:** lower end of the interval by pairs above 50 in all eight. **Fail:** an upper end below 50. Goal: 60 as the estimate.
 - Intervals by memories (50 pairs) and by teams are printed beside it. Where one reaches 50 or below and the one by pairs doesn't, the match is reported in one sentence with both, never as a plain pass.
 - Odds: [`../match/odds.py`](../match/odds.py). They assume that our edge over Salamence counts against the others too, which nobody has measured.
 
-## 2. Hard to exploit (145 to 235 machine-hours with the entry tests, in the simulator: *open*)
+## 2. Hard to exploit (145 to 235 machine-hours with the entry tests, in the simulator)
 All of it as in [`../final/bar2/README.md`](../final/bar2/README.md), pushed before any counted game. In short: 2 s for us, 10 s for the exploiter, real clocks.
 - **E1, the copy:** holds the exact candidate, memory included, all but its dice; is told our sets with closed sheets; has to guess which two wait in the back. 20 runs of 100 games, half closed; the interval comes from the 1,000 pairs, and for a pass neither half may score above 55.
-- **E2, the student:** no copy; 30 runs of 200 games in a row, half closed, learning after each game. Games 101 to 200 count; the interval comes from the 30 runs.
+- **E2, the student:** no copy; 30 runs of 200 games in a row, half closed, learning after each game. Games 101 to 200 count; the interval comes from the 15 pairs of runs with the same two teams swapped (t with 14 degrees of freedom); the one over the 30 runs is printed beside it.
 - For each: **pass** if the upper end is at most 55, **fail** if the lower end is above 55, else **not shown**.
-- **Entry tests against Metagross v0.2:** each must score 55 or more in the middle, else its line reads "not shown". E2 must also have beaten its twin that never learns: done on Dec 30, +6.13 ± 3.93. **E2 passed on Dec 31: 69.57 ± 8.23.**
+- **Entry tests against Metagross v0.2:** each must score 55 or more in the middle, else its line reads "not shown". E2 must also have beaten its twin that never learns: done on Dec 30, +6.13 ± 3.93. **E2 passed on Dec 31: 69.57 ± 8.23 by the 30 runs, as its rule said then** (± 3.77 by the 15 pairs).
 - **The second copy:** a network trained by results for 24 hours of a 4-core machine against the frozen candidate, trained before the freeze if `g3` stays the candidate, again after it if not. The better of the two copies, by 1,000 games each on development teams, plays E1's line, last of all.
 
 ## 3. Adapts (247 machine-hours, on Showdown, `meet.sh`)
@@ -62,7 +62,7 @@ The candidate against its twin, the same program and networks without memory and
 Needs its own yes, bot accounts and the integrator. As planned: at least 500 games each with the same team in random order over the same hours, then 250 best-of-three sets each; **pass** if the lower end of the difference is above 0. That leaves about ± 9 to 13 points, so an edge of one or two can't be shown there.
 
 ## 6. Clean
-Over every game of bars 1, 3 and 4, on the candidate's side: no illegal choice, fallback, timeout or crash, no move over 3 s, no preview of 8 s or more. The worst times are listed. Until the owner says otherwise, a choice refused for something no player could see counts as illegal, and answers under 1 s break "1 to 3 seconds"; the count without each is printed beside it.
+Over every game of bars 1, 3 and 4, on the candidate's side: no illegal choice, fallback, timeout or crash, no move over 3 s, no preview of 8 s or more. The worst times are listed. A choice refused for something no player could have known is listed, not counted as a fault. Answers under 1 s are fine; their number is printed.
 
 ## Who plays what
 With *n* machines, machine *k* plays units ⌊(k-1)·U/n⌋+1 to ⌊k·U/n⌋ of every job with U units, in this order: `sal-open`, `sal-closed`, `dra-open`, `dra-closed`, `tyr-open`, `tyr-closed`, `met-open`, `met-closed`, `nor`, `str`, `hab`, `ret`; then bar 2, whose runs are dealt out the same way. Bar 1 is read when bar 1 is complete, and so on; no bar waits for another, and no result changes what is played after it.
