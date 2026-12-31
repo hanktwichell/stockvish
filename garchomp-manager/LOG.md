@@ -1262,3 +1262,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Page (870dd2f12):** learner less twin against a drawer, people's copy and a switcher; 400 steps, 20,000 games a side each; lower end at least -1 each. By its own reckoning a harmless learner would miss one of three in half to two thirds of all tries.
 - **Asked by the builder:** 1,800 steps and 40,000 games a side, on nine or ten machines, 12 to 13 hours. Stage 1 had started at 12:23 and was told to stop; no score read (builder's word).
 - **Decision: yes.** The bar stays. New seeds, stopped games pushed and not counted, change written into the page before the first counted game. First miss ends the track.
+
+## 2026-12-31 12:35: Track 1's test: 80,000 games a side, last change of size
+
+- **Builder's correction before any counted game:** the 8 in 10 I decided on counted dice alone. In the ceiling a run of 100 games scattered by 9.9 points, not 6.9. With that scatter a harmless learner holds all three players in 14 of 100 tries at 40,000 games a side and in 54 at 80,000 (checked: ± 0.97 and ± 0.69).
+- **Decision: 80,000 a side, bar unchanged (lower end at least -1).** About 24 hours on ten machines; the fault search gives way for a day. The size isn't changed again. Interval by runs.
