@@ -107,3 +107,10 @@ and the day it was decided is not. Where no reason is written, none was given.
 |---|---|---|---|---|
 | 44 | Dec 31 | Tyranitar v1.14 is matched without AMX against Salamence v1.6 (open and closed sheets), Dragonite v1.14.1 (open) and v1.15 (closed), Metagross v0.3 (open) and v0.4 (closed): `tyranitar34` to `37`, `metagross18`, `19`, with v1.13's match settings; started 04:02 UTC | The owner's standing request to match each newest version (4). Same conditions give pairing-by-pairing comparisons with v1.13. v1.14 is final per its session; the owner allowed it although it missed one of its conditions | |
 | 45 | Dec 31 | With open sheets Metagross v0.3 plays against v1.14, not v0.4 | With open sheets they differ only by an Imprison repair, and this keeps the comparison with `metagross13` clean | v0.4 with open sheets |
+
+## Session, the round with Dragonite v1.16
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 46 | Dec 31 | Dragonite v1.16 is matched with closed sheets only, against Tyranitar v1.14 and Metagross v0.4, 2,250 games each, without AMX (`tyranitar38`, `metagross20`; set up in `9c97f4d7d`, started about 07:00 UTC). It replaces v1.15 in the closed-sheet links. All games are played, with no early reading | v1.16 is final, for closed sheets only for now; matching each newest version is the owner's standing request (4). Compared pairing by pairing with v1.15's `tyranitar37` and `metagross15` | |
+| 47 | Dec 31 | v1.16's match against Salamence (to be `salamence32`) waits for Salamence's v1.7 result, due about 13:10 to 13:30 UTC. If the candidate `a8775b4bb` passes, it is played as v1.7; otherwise v1.6 (`8b0896f8a`) | Which version is Salamence's newest depends on that result | Starting it now |
