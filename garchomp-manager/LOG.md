@@ -1234,3 +1234,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 - **Read:** raw e20739b05f, output `candidate/results/phase1/cleanh/look1.txt`: g4, 8,000 Showdown games, half closed; 162,117 moves, no fault, slowest move 2,370 ms, preview 7,031 ms. I recounted the raw files: the same.
 - **Meaning:** at most one fault in about 2,670 games (95%); with g4's earlier 4,000 games one in about 4,000. The final test has about 100,000 or more, so bar 6 stays open. The search goes on; next look at 16,000.
+
+## 2026-12-31 10:43: The copy's entry test counts
+
+- **Rule (written before):** 1,000 games against Metagross v0.2 at full times; counts at 55 or more in the middle; one look, after the same-game check on all three machines.
+- **Result (raw f020374362, recounted by me):** 71.60 ± 2.42, 500 pairs. Counts. The builder had expected 58, far too low.
+- **Meaning:** both exploiters count in the final test. The copy scored between 62 and 72 against g3 in its tuning games at a fifth of the times. Bar 2 (at most 55) will almost surely read "not met"; the odds stay under 2 in 100. The 71.60 is against Metagross v0.2, not against us.
