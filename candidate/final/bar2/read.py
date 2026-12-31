@@ -25,6 +25,8 @@ def student(files):
     r = load(files, 30, 200); clocks(r)
     if TRY: return None
     a = ci([sum(pts(v[g]) for g in range(100, 200)) / 100 for v in r.values()], t30); b = ci([sum(pts(v[g]) for g in range(100)) / 100 for v in r.values()], t30); line('the student, games 101 to 200, by 30 runs', *a); line('   games 1 to 100', *b)
+    # runs 2k and 2k+1 have the same two teams, swapped (main.rs, `pair(run / 2)`); this line decides nothing unless the owner says so before the final test (LOG.md, Dec 31)
+    line('   NOT THE VERDICT: by the 15 pairs of runs with the same two teams swapped', *ci([sum(pts(r[k + j][g]) for j in (0, 1) for g in range(100, 200)) / 200 for k in range(0, 30, 2)], 2.145))
     for k, n in (('o', 'open'), ('c', 'closed')): x = [sum(pts(v[g]) for g in range(100, 200)) / 100 for v in r.values() if v[0][4] == k]; line(f'   {n}, {len(x)} runs', *ci(x, 2.145 if len(x) == 15 else 2.13))
     return a
 def verdict(m, e, halves=()): return 'FAIL' if m - e > 55 else 'PASS' if m + e <= 55 and all(h <= 55 for h in halves) else 'NOT SHOWN'

@@ -3510,3 +3510,11 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - **What it means:** bar 2 has an opponent that really exploits a strong engine. It says nothing yet about `g3`; the student meets it only in the final test.
 - The interval is wide (30 runs). In the final test the same number of runs makes a clear pass (upper end at most 55) possible only if the student scores about 47 or less against us. That was known and is unchanged.
 - Raw committed before the look (`9eaa11ea7`); output `results/phase1/student2/read.txt`. Still open for bar 2: the copy's six settings, then its entry test.
+
+### 04:07 UTC, Dec 31: the student's 30 runs are really 15 pairs (found by the manager, confirmed)
+
+- **What is written today:** `bar2/README.md`, `FINAL_TEST_DETAILS.md` and `read.py` all take the interval from the 30 runs. The code plays runs 2k and 2k+1 with the same two teams, sides swapped. My mistake: I wrote the rule without taking that into account.
+- **Checked on the entry test:** correlation between the two runs of a pair -0.82. Over 30 runs 69.57 ± 8.23, over the 15 pairs 69.57 ± 3.77 (t, 14 degrees of freedom), as the manager has it. The verdict of the entry test doesn't depend on it (it goes by the middle).
+- **What it would change in the final test** at this spread: a pass at about 51 or less instead of 47, a fail at about 59 or more instead of 63. So it makes both easier, not only the one we want.
+- **Nothing is changed.** The verdict stays with the 30 runs until the owner decides, before any game of the final test. The reader now prints the other interval beside it, marked "NOT THE VERDICT".
+- The copy's interval isn't touched: its unit is already the pair of games with the same teams swapped.
