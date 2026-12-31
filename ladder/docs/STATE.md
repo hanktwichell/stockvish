@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 18:20 UTC
+Updated: 2026-12-31 18:30 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -92,6 +92,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Versus:** v1.14's and v1.14.1's eight matches are final and merged; v1.15's two (salamence31, tyranitar29) have live pages.
 
 ## Next steps
+
+- **Dragonite v1.16's round 1 is read:** new Team S 141-109, performance 2165 ± 45 against opponents of 2117 (v1.14.1 183-67, 2144 ± 49 against 1964). `ladder_fit.py` says 102 ± 75 below v1.14.1, but the rounds share only one opponent with many games in both (71% and 68%), so nothing is settled. Round 2 (d-00) runs since about 18:20 UTC; compare with v1.14.1's 181-69 and v1.15's 152-98.
 
 - **Who we meet (measured Dec 31):** by the opponents' current rank, 91-100% of our normal-ladder games on six sampled days were against accounts with Showdown's bot rank, and the number of different opponents fell from 104 (Dec 24) to 15 (Dec 31, five of them 85% of the games). So ladder ratings compare us with a few bots, not people, and 250 games count for less than they look. The cause isn't known.
 
