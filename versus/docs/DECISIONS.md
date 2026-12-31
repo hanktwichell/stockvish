@@ -100,3 +100,10 @@ and the day it was decided is not. Where no reason is written, none was given.
 |---|---|---|---|---|
 | 42 | Dec 30 | Metagross v0.4 is matched with closed sheets against Dragonite v1.15, Salamence v1.6 and Tyranitar v1.13, without AMX (`metagross15` to `17`; started 17:14 UTC), under the conditions of `metagross10`, `12`, `14`, with its ladder setting `pk=0.5` | The owner's standing request to match each newest version (4). Same conditions give pairing-by-pairing comparisons with v0.3 | |
 | 43 | Dec 30 | No open-sheet matches for v0.4. The owner is told and can ask for them | With open sheets it plays as v0.3 did but for the Imprison repair, and the ladder keeps v0.2 for best of three | Open-sheet matches of v0.4 |
+
+## Session, the round with Tyranitar v1.14
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 44 | Dec 31 | Tyranitar v1.14 is matched without AMX against Salamence v1.6 (open and closed sheets), Dragonite v1.14.1 (open) and v1.15 (closed), Metagross v0.3 (open) and v0.4 (closed): `tyranitar34` to `37`, `metagross18`, `19`, with v1.13's match settings; started 04:02 UTC | The owner's standing request to match each newest version (4). Same conditions give pairing-by-pairing comparisons with v1.13. v1.14 is final per its session; the owner allowed it although it missed one of its conditions | |
+| 45 | Dec 31 | With open sheets Metagross v0.3 plays against v1.14, not v0.4 | With open sheets they differ only by an Imprison repair, and this keeps the comparison with `metagross13` clean | v0.4 with open sheets |
