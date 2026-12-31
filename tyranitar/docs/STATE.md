@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-31 04:12 UTC
+Updated: 2026-12-31 14:05 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -71,17 +71,17 @@ at 0.5 s has not held at 2 s: read the `leaks` tool at 2 s.
 
 **v1.12 on the ladder** (final): 130-120, 158-92, 155-95, 169-82, and 87-34 when v1.13 took over. No round showed it ahead of v1.9 or v1.10.
 
-**v1.13 in Versus's matches** (final 11:47 UTC Dec 30; no AMX, all games clean; score ours). Elo 1928 ± 24 (v1.12 1899 ± 22).
+**v1.14 in Versus's matches** (reported 13:57 UTC Dec 31; no faults; our score, v1.13's in the same pairing in brackets):
 
-| against | open (2,025 games) | hidden (2,250) | v1.12: open / hidden |
-|---|---|---|---|
-| Dragonite v1.15 | | 1,309-941 (**58.2% ± 2.1**, +3.8 ± 3.0) | / 54.4 |
-| Dragonite v1.14.1 | 998-1,027 (49.3% ± 2.0, +3.1 ± 2.9) | | 46.2 / 45.9 |
-| Salamence v1.6 | 988-1,037 (48.8% ± 2.3) | 1,076-1,174 (47.8% ± 2.1) | against v1.5: 43.8 / 42.5 |
-| Metagross v0.3 | 1,124-901 (55.5% ± 2.1) | 1,365-885 (60.7% ± 2.1) | |
+| against | open (2,025 games) | hidden (2,250) |
+|---|---|---|
+| Salamence v1.6 | 48.2 (48.8) | 48.0 (47.8) |
+| Dragonite v1.14.1 / v1.15 | v1.14.1: 49.5 (49.3) | v1.15: 55.6 (58.2) |
+| Metagross v0.3 / v0.4 | v0.3: 54.1 (55.5) | v0.4: 59.6 (56.8) |
 
-The Salamence figures are across its versions (v1.5 then, v1.6 now), so **not a measured gain**. Tables: `versus/results/tyranitar30` to `33`,
-`metagross13` and `14` (`829e27a6f`), v1.12's in `tyranitar21` to `28`, on branch `claude/optimistic-fermi-8y2jab`.
+Each difference ± 2.6 to 2.9, mean -0.2: **v1.14 is level with v1.13 against engines**; the feared one-point loss didn't show. Elo 1909 ± 23 (v1.13
+now 1910 ± 22). Tables: `versus/results/tyranitar34` to `37`, `metagross18`, `19` on `main`. **Versus is now running v1.14 against Dragonite v1.16 and
+Salamence v1.7**, both formats.
 **Match settings** (Versus's): `TYR_TRUST=0.3/0.05/0.5/0.95` for open sheets, `0.65/0.05/0.2/0.95` for hidden; `TYR_TURN` and `TYR_LADDER` unset.
 
 ## Next steps
@@ -90,7 +90,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Ask the owner about v1.15 (not started, not authorised); relay the Integrator's 250-game figures. Ideas, **not started**: regular predictor refits
+1. Waiting for the owner's answer on v1.15 (not started, not authorised) and the Integrator's 250-game figures (relay them); then Versus's two new matches. Ideas, **not started**: regular predictor refits
    (they go stale in about 3 days); measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
 2. Follow the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines. Longer thinking and memory gain nothing measurable on ladder turns
@@ -98,7 +98,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
-- Against Salamence v1.6 (Versus) v1.13 is slightly behind hidden (47.8 ± 2.1) and within the error open (48.8 ± 2.3). v1.12's suspected drop against Salamence from v1.11 is not confirmed.
+- Against Salamence v1.6 (Versus) v1.14 scores 48.2% open and 48.0% hidden, about level with v1.13. v1.12's suspected drop against Salamence from v1.11 is not confirmed.
 - `a_long_game` is sensitive to load: it gives 300 ms of clock time and failed twice for the Integrator at lowest priority on a crowded machine; it passed at normal priority. Fixed (3 s; checks unchanged); the repository's test now has the fix.
 - "errors" in some runs are refused Protects under a hidden Imprison: harmless. Stale predictors lose value within days.
 
@@ -126,6 +126,8 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 | Engine builds `S/te*` (`te42` = v1.14.0, `te41` = v1.13.0, `te40` = v1.12.0 merged build, `te36` = v1.11, `te28` = v1.10), 660 MB together; `S/de7` (Dragonite v1.7), `S/sal` (Salamence v1.0) | 16 MB, 136 MB | rebuild from the commits |
 
 ## How to work on it
+**Disk nearly full (2.9 GB free, Dec 31). Never run a bare `git fetch` or `git fetch origin`** (whole history; an interrupted one left 2.9 GB); only
+`git fetch origin main`.
 Machine used: 4 cores, 15 GB. Timed matches need it alone, 4 games at a time. Showdown checkout: `/home/user/smogon/pokemon-showdown`.
 ```bash
 cargo build --release --manifest-path tyranitar/Cargo.toml
@@ -140,7 +142,6 @@ SHOWDOWN_DIR=... TYR_TRUST=0.9/0.02/0.05/0.95 node harness/battle.js \
   --p1 'eng:2000:cts:pv=7500:ad:mw=0.9/4:own:op:tp:mem=A.mem:path=A.sh' --p2 'eng:2000:cts:pv=7500:ad:mw=0.9/4:own:op:tp:mem=B.mem:path=B.sh' \
   --teams ../versus/results/teams.txt --games 50 --seed 98501 --jobs 1 --json --logs LOGS > out.json
 ```
-
 For open sheets use `ots`, `mw=0.9/4/0.35`, `TYR_LADDER=open` (v1.12 on), and seeds 98001 up. `ownall.sh` runs 8 such chunks of 50 for each, 4 at once.
 
 ## What to read

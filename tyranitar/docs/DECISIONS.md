@@ -655,3 +655,8 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   Checks without AMX passed: tests, hashes, practice 15-0 closed and 2-0 open, slowest preview 7.66 s and move 2.04 s, no fallback, timeout or crash.
 - The Integrator suggests sending a predictor refit only when a 250-game round is near its end, since each switch cuts a round short. A suggestion; no
   schedule decided. v1.15 is not started or authorised; the owner is being asked.
+
+## 2026-12-31: v1.14 is level with v1.13 against engines (Versus, 13:57 UTC)
+- Six matches, no faults, v1.13 in brackets. Hidden: Salamence v1.6 48.0 (47.8), Dragonite v1.15 55.6 (58.2), Metagross v0.4 59.6 (56.8). Open:
+  Dragonite v1.14.1 49.5 (49.3), Salamence v1.6 48.2 (48.8), Metagross v0.3 54.1 (55.5). Each difference ± 2.6 to 2.9, mean -0.2.
+- Elo v1.14 1909 ± 23, v1.13 1910 ± 22. The feared one-point loss against engines did not show up.
