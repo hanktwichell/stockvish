@@ -57,6 +57,8 @@ played like the round below.
 Metagross v0.4 replaced v0.3 on the normal ladder that day. It is v0.3 with a team preview that expects, for half, what ladder opponents tend to bring (`pk=0.5`), and a repair for the move Imprison.
 That preview was learned from people on the ladder, so matches between engines may not show what it gains. There are no matches with open sheets: there v0.4 would play as v0.3 did, but for the repair, and the ladder still has v0.2.
 
+- **Salamence v1.6 beat Metagross v0.4 1,464-786 (65.1% ± 1.9) with closed sheets.** v0.4 did 1.8 points worse (± 2.5) than v0.3 did, which is within chance. See `results/metagross16/RESULTS.md`.
+
 ## Tyranitar v1.13 and Metagross v0.3 against the newest versions, without AMX
 
 Played December 30, 2026: Tyranitar v1.13 (`b259b8a7`) and Metagross v0.3 (`54f7c92e`) against each other, against Dragonite (v1.14.1, `669ed34f`, with open sheets and v1.15, `30ceec1c`, with closed ones) and against
