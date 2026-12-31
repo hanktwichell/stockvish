@@ -1165,3 +1165,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2026-12-31 04:07: the student's interval, a fifth point for the owner
 - The builder confirms it: runs 2k and 2k+1 are one pair of teams swapped, correlation -0.82. Over the 15 pairs ± 3.77 instead of ± 8.23. The accepted text says "the interval comes from the 30 runs", so it stays the verdict until the owner says otherwise; the reader prints the paired interval as "NOT THE VERDICT" (9acc25fd0).
 - Put to the owner now as point five, with the two caveats: noticed after seeing data of the entry test (none of g3), and it makes a pass and a fail both easier to reach (about 51 and 59 instead of 47 and 63).
+
+## 2026-12-31 04:20: the owner approves the five changes to the final test
+- **Asked:** "Do you approve these five changes to the final test?" **Answer:** "yes, i approve all five changes".
+- (1) Tyranitar v1.13 with 8,000 games in both its matches; (2) the exploiter part in the simulator; (3) any move within 3 s is fine; (4) refusals nobody could foresee are listed, not counted; (5) the student's 30 runs read as 15 pairs, told to be found after the entry test was read and to make both verdicts easier to reach.
+- **Next:** the builder writes them in, one commit for the rules only; I read it against the five points. Freeze on Jan 8. Bar 5 and best of three stay unplayed and are named beside every result.

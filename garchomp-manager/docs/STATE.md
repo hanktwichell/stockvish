@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-31 04:07 UTC
+Updated: 2026-12-31 04:20 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -47,10 +47,10 @@ Calendar: strength test as soon as its conditions are met, perhaps on the night 
 7. Mega swarm: six tracks approved (`candidate/docs/MEGA_SWARM.md`), six new sessions; ceilings by Dec 31 evening, building until Jan 3, last deciding match starts Jan 4, everything read by Jan 7. Rules against luck in [DECISIONS.md](DECISIONS.md).
 8. **g4** (g3 with track 3's repairs) passed "no harm" on Dec 30: 50.29 ± 0.69 against g3, 16,000 games. Next: 4,000 clean games (`cleang`), then the 99% strength test against Salamence v1.6 on new teams (rule of Jan 3). Until both pass, g3 is the candidate. Tracks 2, 3, 4 and 5 are closed (3 left the repairs, g4); 1 and 6 are open.
 9. **Early ladder test of g3** approved by the owner on Dec 31: first 600 clean games without tiles (builder) and a timing check on the ladder machine (integrator), then the integrator starts it on the approved account.
+10. **The five changes to the final test are approved** (Dec 31, [DECISIONS.md](DECISIONS.md)). The builder writes them in; read that commit against them; freeze with the build on Jan 8.
 
 ## Waiting on the owner (unanswered; don't nag)
 
-- **Five changes to the final test, needed before the freeze on Jan 8:** (1) Tyranitar v1.13 with 8,000 games in both its matches; (2) the exploiter part in the simulator; (3) any move within 3 s is fine; (4) refusals nobody could foresee are listed, not counted; (5) the student's interval over the 15 pairs of runs instead of the 30 runs.
 - Ladder part of the final test (bar 5): not approved, needs a separate yes.
 - (b) Whether wins using copies of our older engines count (treated as no).
 - (c) Three strong players playing ten sets each against Salamence v1.4.
