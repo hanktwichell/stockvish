@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 18:30 UTC
+Updated: 2026-12-31 19:55 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -92,6 +92,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Versus:** v1.14's and v1.14.1's eight matches are final and merged; v1.15's two (salamence31, tyranitar29) have live pages.
 
 ## Next steps
+
+- **Dragonite v1.17** (`9b7b26e77`, folder `v1.17`, settings `v117.json`: v1.16's with lshare 0.6) is merged and tested here (same speed as v1.16, practice 10-1 without a fault, 83 client tests pass). It is queued (`next` of stockvishdragonite in `ace-queue.json`) and takes over the normal ladder by itself when v1.16's round 2 (d-00) ends, first with the new Team S. Best of three stays with v1.16 until v1.17's open-sheet test.
 
 - **Dragonite v1.16's round 1 is read:** new Team S 141-109, performance 2165 ± 45 against opponents of 2117 (v1.14.1 183-67, 2144 ± 49 against 1964). `ladder_fit.py` says 102 ± 75 below v1.14.1, but the rounds share only one opponent with many games in both (71% and 68%), so nothing is settled. Round 2 (d-00) runs since about 18:20 UTC; compare with v1.14.1's 181-69 and v1.15's 152-98.
 
