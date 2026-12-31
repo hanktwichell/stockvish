@@ -1297,3 +1297,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2026-12-31 16:00: track 1 is five hours later; the g3 = g4 test is written down
 - **Track 1's new times (builder, 16:00):** drawer about 03:00 UTC Jan 1 (said 22:00 before), people's copy about 16:00 Jan 1, switcher about 08:00 Jan 2. Basis: helper 4 had 2,600 of 16,000 games after 2.1 hours, about 13 hours in all; my own sum agrees. Six machines have saved games, helper 4 runs by its record, helpers 1, 3 and 8 are not confirmed. Nothing is read before all 80,000 a side are there.
 - **g3 = g4:** rule read before the test (`candidate/final/twobuilds/README.md`): 240 games, preview covered, a trap build and a control that has to differ. Accepted. It covers the simulator only, which is where bar 2 is played. Starts about 18:00 UTC.
+
+## 2026-12-31 17:13: g3's ladder round is over, no fault
+- **Question:** does the test build play 250 ladder games without a fault?
+- **Answer (integrator, 17:11):** yes. 2,914 of 2,914 decisions its own, no stand-in move, timeout or crash; slowest move 2,082 ms (bar 3 s), slowest preview 7,377 ms (bar 8 s). Not recounted by me: raw games stay out of the repo.
+- **Score 165-85, written down only.** Only 9 opponents, all of them bots by Showdown's rank. So it says nothing about people and is no strength claim.
+- **Consequence:** the first-guess counts against people can't be had from this round; the group without the bot rank is empty. The reading runs, totals come once. Nothing is tuned.
+- **Next:** Stockvish Bot is idle until the owner chooses.

@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-31 16:00 UTC
+Updated: 2026-12-31 17:13 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -81,7 +81,7 @@ It is out since 13:25 UTC (`a8775b4bb`; level with v1.6 on Showdown, +0.25 [-2.4
 
 ## Ladder round (g3)
 
-Began 08:33 UTC, December 31: 250 games, any fault stops it. The integrator writes at the end or at a stop.
+Over at 17:11 UTC, December 31: 250 games, no fault, 2,914 of 2,914 decisions its own, slowest move 2,082 ms, slowest preview 7,377 ms. Score 165-85 against only 9 opponents, all with the bot rank: no strength claim, nothing about people. The one reading of first guesses runs. Stockvish Bot is idle until the owner chooses.
 
 ## Tracks (December 31, 12:30 UTC)
 
