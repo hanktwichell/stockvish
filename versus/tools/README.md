@@ -5,6 +5,7 @@ Copies of the scripts the Versus session runs from a scratch folder. They contai
 
 - `take.sh NAME` (with `PLANNED=2025` or `2250`): fetches a match session's finished branch, merges `origin/main`, rebuilds the replays, checks HP (`hpcheck.py`)
 - `fin2.py` (closed sheets), `fin3.py` (open sheets): score, error, teams drawn afresh; a second games.jsonl gives the pairing-by-pairing difference
+- `chk_all.sh NAME 2025|2250 [OLD]`: `take.sh`, the figures (compared with match OLD), the report and the preview checks in one go
 - `done.sh NAME NOTES TITLE open|closed`: RESULTS.md (`putin.py`), README line, links (`relink.py`), commit, push, page check (`chk6.js`)
 - `relink.py`: the list of current matches (`CUR`) that every page links to
 - `gen24.py`: made the run.sh and match.json of Salamence v1.7's round
