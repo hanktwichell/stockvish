@@ -536,6 +536,31 @@ Each line from Salamence on is the same games for both versions. The network was
 
 Not measured: whether it does better on the ladder, where the ladder's settings stay as v1.12's. Safety, 420 games with those settings: no errors or illegal moves; slowest move 2.0 s, slowest preview 7.7 s, with 143 restarts in the middle of games.
 
+## v1.14: the ladder's predictors fitted again
+
+The networks that foresee what ladder opponents do and bring were days old, and they go stale in about three. All four (`ladder.net`, `ladder.picks`, `open.net`, `open.picks`) are fitted again with the newest games. Nothing else in the engine changed.
+
+| games neither version learned from | v1.13: surprise, first guess right | v1.14 |
+|---|---|---|
+| moves, normal ladder, 1,523 games of Dec 30 | 2.172, 35.4% | **2.069, 37.1%** |
+| picks, the same games | 3.982, 8.0% | **2.977, 26.6%** |
+| moves, best of three, newest 1,867 games | 2.131, 35.3% | **1.988, 39.0%** |
+| picks, the same games | 3.756, 19.3% | **2.496, 38.6%** |
+
+Replayed on the normal ladder's games of Dec 30, in points of win chance: **previews +1.09 a game (95% +0.70 to +1.48)**; turns +0.13 (-0.05 to +0.31), within the error. The gain for best of three wasn't measured.
+
+**It missed the rule fixed beforehand, and the owner chose to send it anyway.** The rule asked for at least 50% against v1.13 at the ladder's settings; it scored 48.9%. Games between engines barely test how well ladder opponents are foreseen, but every result against engines leans about a point down, so a small loss there can't be ruled out:
+
+| against | games | v1.13 | v1.14 | difference |
+|---|---|---|---|---|
+| v1.13, the ladder's settings, open and hidden | 800 | | 391-409, 48.9% ± 3.5 | |
+| Salamence v1.0, open and hidden | 960 | 55.6% | 54.9% | -0.7 ± 4.0 |
+| Dragonite v1.7, hidden | 1,000 | 63.7% | 62.8% | -0.9 ± 3.7 |
+
+**Tried and left out: guessing hidden sets better.** Spreading the guessed sets more evenly scored 50.5% ± 3.5 against v1.13 (800 games; 52% was needed). Knowing every hidden set would give 58.1% ± 4.4, but true items alone gave 50.2%, moves alone 53.3% and stat points alone 53.3% (± 4.5 each), so no single part promised enough.
+
+Safety, 420 games on the final build with the ladder's settings: no errors or illegal moves; slowest move 2.0 s, slowest preview 7.7 s, with 144 restarts in the middle of games.
+
 ## Predicting people
 
 v1.3's reason to be: the ladder networks know our regulars, nearly all bots. `tools/replay_games.py` reads public best-of-three replays with open

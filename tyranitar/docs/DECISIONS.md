@@ -440,3 +440,207 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - The branch carries v1.13.0 (`moves.net` embedded, see=6, first=24; `c0820cbce`), `origin/main` merged in (`24b036164`); the docs say not released.
 - Still to do before hand-over: unit tests and the 420-game safety run on the final build `S/te41`; then PLAYER.md and README, hand over to the
   Integrator with a request for no-AMX timing, tell Versus; then v1.14.
+
+## 2026-12-30: v1.13.0 is final and handed over (session, by the rule fixed beforehand)
+- `b259b8a74`, sent to the Integrator (merge, timing on the ladder machine, replace v1.12 on both ladders) and to Versus about 01:45 UTC.
+- All parts of the pass rule met: unit tests ok; safety run 420 games, no errors, slowest move 2,040 ms, preview 7,746 ms, 143 restarts.
+- The frozen engine `S/te41` is the baseline from now on (`te40` = v1.12.0). Open: the Integrator's no-AMX timing, merge, ladder.
+
+## 2026-12-30: first idea for v1.14, a stronger move network (session; being planned)
+- Bigger and/or taught by deeper searches rather than Salamence's bare policy. Why: move choice was the whole gap. Pass rule as for v1.13, but against
+  v1.13.0.
+
+## 2026-12-30: v1.13 on both ladders (Integrator)
+- Merged (`main` `8c0ebfd11`), on both ladders since 02:18 / 02:19 UTC with v1.12's settings, replacing it. Ladder machine: moves median 2.01 s, max
+  2.02; previews max 7.65; playouts a move 69,279 against v1.12's 114,950, nodes 2,188 against 822. v1.12's fifth round stopped at 87-34.
+
+## 2026-12-30: v1.14 is move choice again, taught by our own searches (session)
+- Teach `moves.net` from our own searches (`Search::lesson`, `src/bin/moves.rs`) instead of Salamence v1.5's bare policy.
+- Why: move choice was the whole gap, and in choices of 20 or more joint actions v1.13's network's 1/3/6/8/24 likeliest hold only 0.19/0.42/0.60/0.67/0.91
+  of the mix of our own search (800 nodes).
+- The lesson length is chosen after measuring how short searches agree with 6,000 nodes. Pass rule: as v1.13's, against v1.13 (`S/te41`).
+
+## 2026-12-30: lessons of 400 nodes for v1.14 (session)
+- Share of a 6,000-node search's mix held by the likeliest 1/3/6/8 actions (choices of >= 20): v1.13's network 0.20/0.41/0.58/0.66; an independent
+  search of 200 nodes 0.35/0.60/0.75/0.81; 400 0.37/0.63/0.78/0.83; 800 0.39/0.66/0.80/0.85; 3,000 0.43/0.70/0.84/0.88.
+- Decision: lessons of 400 nodes. Why: more positions beat longer searches (about 90,000 an hour).
+- Plan: 6 batches of 11,000 games; after batch 1 train from `data/moves.net` and go on while it improves; screen against v1.13 at 2 s, and only clearly
+  above 50% goes on to the full pass rule.
+
+## 2026-12-30: lessons alone don't close the move-choice gap; try a one-turn look (session)
+- Batch 1 (81,205 positions): fine-tuning `moves.net` moved the held-out share its six likeliest hold from 61.5% to 62.4% (loss 3.08 -> 2.74, nearly all
+  calibration); a bigger network (P=256, E=32, two more layers, judge's trunk) reached 60.7%. Training loss is about held-out loss in both, so neither
+  more lessons nor a wider head of this kind closes the gap to an independent 400-node search (0.78 against 0.58, choices of 20 or more).
+- So the lesson run was stopped after batch 1. Reading: what is missing is a look at what each action leads to.
+- Next: measure a network shortlist plus a one-turn look with `brief.net` or `judge.net`; if it holds clearly more, put it into `Search::grow` below the
+  root and screen against v1.13 at 2 s. This replaces the plan of six batches.
+
+## 2026-12-30: one-turn look dropped (session)
+- On the network's shortlist the best six then held 0.61-0.65 of a 1,500-node search's mix (best 0.647: judge.net, 24 wide, 4 foes, weight 0.04),
+  against 0.589 for the network's six and 0.668 for simply its eight. Dropped; no matches played.
+
+## 2026-12-30: try late widening, judged first by a regret tool that must earn trust (session)
+- Late widening (`Limits::start` / `back`, off by default): a new position starts with `start` actions a side and gets the rest of its `see` on the
+  second visit. Why: each new position costs see x see judge evaluations and most are visited once.
+- `src/bin/regret.rs` is trusted only if it ranks v1.13 (see=6, first=24) best, see=6:first=0 between and v1.12's way worst, as the matches did.
+- A setting clearly better than v1.13's there goes to an 800-game simulator screen at 2 s; the tool alone decides nothing.
+
+## 2026-12-30: regret run r1, and a second run with a reference free of the network (session)
+- r1 (303 positions; difference to v1.13's see=6 in points given away by the mix, lower is better): v1.12's way +0.42 ± 0.30 (the tool agrees with the
+  matches there); see=6:first=0 -0.16 ± 0.28; see=6:start=3 +0.08 ± 0.25; start=2 +0.04 ± 0.20; see=8:start=3 -0.31 ± 0.20; see=4 +0.19 ± 0.22; see=8
+  -0.40 ± 0.19. Late widening at 6 gives more nodes (4,694 -> 7,573) but no better choices.
+- Caveat: the reference used ten of the network's actions, which may favour wide menus. So r2: new positions, a 20 s reference choosing 12 actions
+  without the network. The best arm, if better in both, plays 800 simulator games against v1.13 at 2 s.
+
+## 2026-12-30: the regret tool fails its check (session)
+- r2 (303 new positions, 20 s reference choosing 12 actions without the network): v1.12's way -0.71 ± 0.30 against v1.13's see=6, i.e. better, against
+  what 1,600 games say. A reference favours whichever arm chooses actions as it does. Don't use the tool to compare kinds of menu, nor alone for anything.
+- Others against see=6: see=8 -0.22 ± 0.20, 8:start=4 -0.14 ± 0.19, 10 -0.21 ± 0.20, 10:start=4 -0.06 ± 0.23, 12:start=4 -0.23 ± 0.24, 8:widen=1
+  -0.29 ± 0.20, 8:trust=1 -0.25 ± 0.20.
+
+## 2026-12-30: match see=8 against see=6, rule fixed beforehand (session)
+- `see=8:first=24` against v1.13's `see=6:first=24`, 800 simulator games, everything known, 2 s, seed 7511. Why: both references agree see=8 beats
+  see=6 (-0.40 and -0.22).
+- Clearly above 50%, by more than the error: on to the full pass rule against v1.13; otherwise not.
+
+## 2026-12-30: six moves stay; see=8 is not a v1.14 candidate (session, by the rule fixed beforehand)
+- `see=8:first=24` against v1.13's `see=6:first=24`, 2 s, simulator, everything known, seed 7511: 50.2% ± 3.2 over 800 games. Not clearly above 50%.
+
+## 2026-12-30: measure what twice the thinking is worth; rule fixed beforehand (session)
+- v1.13's settings at 4 s a move against 2 s, 800 games, seed 7611. Not a candidate.
+- If 4 s is ahead by more than the error: making the engine faster is the next v1.14 work, first measuring where the time goes. If not: speed isn't
+  worth it, look for gains elsewhere (judge, hidden information, predictors).
+
+## 2026-12-30: twice the thinking is inside the error; speeding up is not next (session, by the rule fixed beforehand)
+- 4 s against 2 s a move, v1.13's settings, seed 7611: 51.9% ± 3.3 over 800 games.
+
+## 2026-12-30: v1.14 turns to hidden information (owner)
+- The owner, before the result: "start on making the engine faster if 4 s wins"; "if 4 s comes out even, start on the hidden-information side".
+  It came out inside the error, so hidden information is the v1.14 work.
+
+## 2026-12-30: measure what hidden information costs, rule fixed beforehand (session)
+- v1.13 told the truth (sb: true sets and true four; s: true sets; b: true four) against normal v1.13, hidden sheets, Showdown, 2 s, 480 games an arm,
+  seeds 140001-140012, with a private copy of the harness (`or=FLAGS`): measuring only, never shipped.
+- A ceiling, not a candidate. If sb is below about 55%, better guessing can't bring much and the owner is told; otherwise work on the part (sets or
+  back pair) worth more, then split sets into items, moves and points.
+- Checked: none of the 100 test teams is an exact six-species copy of a team in `S/book.json`.
+
+## 2026-12-30: Versus's v1.13 results (Versus, 11:47 UTC; `829e27a6f`)
+- Hidden: Dragonite v1.15 1,309-941 (58.2% ± 2.1; v1.12 54.4, +3.8 ± 3.0); Salamence v1.6 1,076-1,174 (47.8% ± 2.1); Metagross v0.3 1,365-885
+  (60.7% ± 2.1). Open: Dragonite v1.14.1 998-1,027 (49.3% ± 2.0; v1.12 46.2, +3.1 ± 2.9); Salamence v1.6 988-1,037 (48.8% ± 2.3); Metagross v0.3
+  1,124-901 (55.5% ± 2.1). Elo 1928 ± 24 (v1.12 1899 ± 22).
+- The Salamence comparison with v1.12 is across versions (v1.12 met v1.5), so it is not a measured gain.
+
+## 2026-12-30: hidden sets, not the back pair, are the work (session, by the rule fixed beforehand)
+- v1.13 told the truth against normal v1.13, 480 games an arm: sets and four 60.2% ± 4.4, sets only 58.1 ± 4.4, four only 52.3 ± 4.5.
+- The guesses are overconfident by construction: only the 8 likeliest whole sets are passed, rescaled to 100%, and the first of the 8 worlds is always
+  the likeliest set. The prior's own settings are already near best.
+
+## 2026-12-30: the fix and its first test, rule fixed beforehand (session)
+- A fair sample from the whole belief (`sets=64`, unlisted spreads counted 0.1; private harness copy only) and `TYR_EVEN=1` (the 8 worlds share sets out
+  evenly; `804102837`, off by default).
+- 800 hidden games at 2 s against v1.13, seeds 145001-145020: 52% or more goes on to the full pass test, else not. `engine/harness` is not our folder:
+  if it passes, the change is asked of the Engine session or done inside our binary.
+
+## 2026-12-30: the fairer guesses are dropped (session, by the rule fixed beforehand)
+- `TYR_EVEN=1` with `sets=64` and `G_BG=0.1` against v1.13, hidden, 2 s, 800 games: 50.5% ± 3.5, 1 logged error; 52% was needed. `TYR_EVEN` stays in the
+  code, off. No request to the Engine session for `sets=`.
+
+## 2026-12-30: measure which part of a set matters; reading rule fixed beforehand (session)
+- v1.13 told only the true items, only the true moves, or only the true natures and stat points; 480 games each, seeds 140001-140012, compared game for
+  game with the all-sets arm (58.1% ± 4.4).
+- The part with the largest gain is predicted better next; if none stands out by more than the error, say so and choose by what can still be learned
+  about it.
+
+## 2026-12-30: stat points next, not items or moves (session, by the rule fixed beforehand)
+- One true part against v1.13, hidden, 480 games each: items 50.2% ± 4.5, moves 53.3 ± 4.5, nature and stat points 53.3 ± 4.5 (whole set 58.1 ± 4.4).
+  No part stands out by more than the error.
+- So chosen by what can still be learned: move guesses are already near what the team book allows; stat points are not inferred at all in open-sheet
+  games.
+
+## 2026-12-30: what stat points are worth with open sheets; rule fixed beforehand (session)
+- v1.13 told their true stat points against v1.13, open sheets, 800 games, 2 s, seeds 146001-146020.
+- 53% or more: build stat-point inference from the battle (damage, speed order) for open-sheet games. Below: stop work on hidden sets, move to another
+  part of the engine, and tell the owner.
+
+## 2026-12-30: work on hidden sets for v1.14 stops; no stat-point inference (session, by the rule fixed beforehand)
+- v1.13 told their true stat points, open sheets, against v1.13, 800 games at 2 s: 52.5% ± 3.5, no errors; 53% was needed.
+- Why: even perfect knowledge of one part is worth little (estimate 2.5 points, 95% up to about 6), and real inference would get only a share of it.
+- Next: choose another part of the engine; by the rule, the owner is told.
+
+## 2026-12-30: v1.14's next step is a check of the ladder predictors; rule fixed beforehand (session, not the owner)
+- Why: hidden sets are stopped; knowing the opponent's action was worth +7 to +8.5 points a turn on ladder turns; 5,139 ladder games have been played
+  since the v1.12 networks were fitted.
+- Learn also from games 24315-27930 (Dec 27 19:21 to Dec 29), hold out games 27931 on (Dec 30, 1,523) from old and new fits.
+- A refit is worth making a candidate only if on the held-out games it lowers the surprise of moves or of picks by more than the error; then `replies`
+  on real turns, then the usual pass rule, including the 800 ladder-setup games against v1.13. Caution: cand13's refits gained on replayed turns and not
+  in games.
+
+## 2026-12-30: the refit of the ladder predictors met its first rule (session)
+- On 957 of the Dec 30 games, learned only from earlier ones: picks surprise 3.84 -> 3.05 (first guess 11.1 -> 32.1%); moves 2.189 -> 2.13 ± 0.035
+  (34.6 -> 35.8%). The predictors go stale within three days.
+- `tools/ladder_decisions.js` skipped 1,229 of the 5,139 new games for not knowing one team file; fixed (`820e81097`), and the fits are redone on all.
+- Next: `replies` and `brought` on the Dec 30 games, current against refitted (neither saw those games); then a candidate with networks refitted on all
+  games, and the usual pass rule against v1.13.
+
+## 2026-12-30: m4 and p2 go on to the real-turn check; rule fixed beforehand (session)
+- On all 1,523 Dec 30 games (11,903 decisions): moves ladder.net 2.172 -> m4 2.0685 ± 0.027 (first guess 35.4 -> 37.1%); picks ladder.picks 3.982 -> p2
+  2.977 (8.0 -> 26.6%). m4 is m2's recipe plus older games and beats m2 (2.082), so it replaced m2 before any result of the check. Older games didn't
+  help the picks (p4 3.011); only recent games were worse (m3 2.121, p3 3.354).
+- The refit becomes the v1.14 candidate if it gains at preview or on turns by more than the error with no judge clearly against it. Then the shipped
+  networks are refitted with the Dec 30 games too, same recipe, and the usual pass rule follows; by the ladder-turns route also not behind v1.13 in 800
+  ladder-setup games.
+
+## 2026-12-30: the refit is the v1.14 candidate, cand17 (session, by the rule fixed beforehand)
+- Previews, 1,523 Dec 30 games: refitted over current picks +1.09 points a game (95% +0.70 to +1.48). Turns, 9,208: m4 over ladder.net +0.13 (own
+  judge), +0.09 (first engine's), +0.08 (played out) points a turn, none outside the error. A gain at preview, no judge clearly against.
+- cand17 is v1.13's code with four refitted predictors, fitted on everything including Dec 30.
+- Still to do: 800 ladder-setup games against v1.13 (not behind, no margin, as for cand13), 960 Salamence and 1,000 Dragonite games on v1.13's games,
+  unit tests, safety run.
+
+## 2026-12-30: open point for the owner: do previews count for the ladder route? (session)
+- The pass rule's ladder route asks for gains on real ladder turns by more than the error; cand17's proven gain is at previews. All other tests run
+  meanwhile; it is not sent on the preview gain unless the owner says previews count.
+
+## 2026-12-30: previews count for cand17, if all other tests pass (owner, about 21:40 UTC)
+- Answering the open point above, the owner said: "yeah keep cooking". Read by the session as: if cand17 passes all other tests, the team-preview gain
+  counts as passing; then v1.14 goes to the Integrator and replaces v1.13 on both ladders.
+
+## 2026-12-30: v1.13's first normal-ladder round (Integrator)
+- Team S, 250 games, done 21:32: 148-102, mean opponent 1957, performance 2025, peak 2159, no crashes. Rating difference -22 ± 90 to v1.12 with the
+  same team (159-92), -68 ± 95 to v1.9 (176-75), -123 ± 81 to Dragonite v1.14.1's unfinished Team S round on its own spreads (93-34). No ladder gain
+  shown; the rounds were at different times. Round 2 (Floette + Garchomp-Z) has started.
+
+## 2026-12-30: order and rules of cand17's remaining tests (session)
+- 800 ladder-setup games against v1.13 (400 open, 400 hidden): not behind, no margin. Then 960 Salamence v1.0 and 1,000 Dragonite v1.7 games on v1.13's
+  games: no worse within the error. Then the v1.14.0 build, unit tests, safety run, docs, Integrator and Versus.
+
+## 2026-12-30: best-of-three refit checked; ladder.net refitted alone (session)
+- On the newest 1,867 best-of-three games: moves open.net 2.131 -> 1.988 ± 0.022 (first guess 35.3 -> 39.0%); picks open.picks 3.756 -> 2.496 (19.3 ->
+  38.6%). open.net, open.picks and ladder.picks are then fitted on everything.
+- ladder.net's fit was killed for lack of memory (two fits at once need over 15 GB), so it is refitted alone (`ship2.sh`): run `knows.py` alone.
+
+## 2026-12-30: cand17's networks are on the branch before it has passed (session)
+- `376dcc5e9` ("v1.14 candidate, not released") puts the four refitted predictors in `tyranitar/data/`; v1.13.0 is `b259b8a74`. Reason not given.
+
+## 2026-12-30: cand17 fails one condition; not sent; put to the owner (session, by the rule fixed beforehand)
+- 23:38 UTC: against v1.13 over 800 ladder-setup games 391-409, 48.9% ± 3.5 (open 48.8 ± 4.9, hidden 49.0 ± 4.9, no errors). The rule was at least 50%,
+  no margin. Within the error, so it doesn't show the candidate weaker either. No extra games to try to turn it.
+- Not sent to the Integrator; v1.13 stays on both ladders. The owner's "previews count" (as the session read it) was on condition that all other tests
+  pass, so it doesn't apply.
+- Whether to send it anyway is being put to the owner; until then it is not released. The refitted files (`376dcc5e9`) stay; if the owner says no,
+  restore v1.13's four from `b259b8a74`. The Salamence and Dragonite games still run and inform the decision; passing them doesn't overturn the failed
+  condition.
+
+## 2026-12-31: cand17 meets condition 2, condition 1 stays failed; waits for the owner (session)
+- 01:15 UTC, v1.13's games: Salamence v1.0 open -0.6 ± 5.6, hidden -0.8 ± 5.7, both -0.7 ± 4.0; Dragonite v1.7 hidden -0.9 ± 3.7 (1 logged error). No
+  worse within the error. With the 48.9% own match all lean about a point down, so a small loss against engines can't be ruled out.
+- Not sent. On an explicit yes: version 1.14.0, docs, merge `origin/main`, build, unit tests, 420-game safety run, then the Integrator. On no: restore
+  v1.13's four predictor files from `b259b8a74`.
+
+## 2026-12-31: send v1.14 if the final build passes, as an exception to condition 1 (owner, about 03:25 UTC; as relayed by the session)
+- Told plainly that it scored 48.9% ± 3.5 against v1.13, the owner answered: "yes, send v1.14 if the final build passes". This is an exception, not a
+  pass. It settles the open question above; the restore of v1.13's files is not needed unless the build fails and the owner says so.
+- Final build rule: all unit tests pass; 420-game safety run with no errors or illegal moves and no overlong decisions. Then the Integrator (merge,
+  no-AMX timing and its checks, replace v1.13 on both ladders, same settings) and Versus; on a failure it is not sent and the owner is told.
+- The 1 logged error in cand17's Dragonite games was Dragonite v1.7's own illegal move under Imprison, not ours.
