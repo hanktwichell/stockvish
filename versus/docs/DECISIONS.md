@@ -93,3 +93,10 @@ and the day it was decided is not. Where no reason is written, none was given.
 | 39 | Dec 30 | Tyranitar v1.13 takes v1.12's place in the running matches (`metagross13`, `14`, `tyranitar30`, `31`), and two are added against Dragonite (`tyranitar32` v1.14.1 open, `tyranitar33` v1.15 closed): ten matches (`d2ff661b9`, started 01:52 UTC). The four sessions set up for v1.12 were archived, with no games and nothing pushed. Changes the list in 36. Decided by the Versus session; the owner was being told at the time | v1.13 became final at 01:42 UTC; the owner's standing request to keep battling the newest versions (4) | Playing v1.12 in those matches |
 | 40 | Dec 30 | Gives the reasons 37 and 38 lacked: Metagross's preview has no cap, and v0.3 is also played with open sheets | Its program has no search cap like `pn=`. The owner approved "Metagross v0.3 ... each with open and closed sheets" | |
 | 41 | Dec 30 | Tyranitar v1.12's matches are taken out of the pages' link lists (`tools/relink.py`); their pages stay at their addresses | v1.13 replaced v1.12 | |
+
+## Session, Metagross v0.4
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 42 | Dec 30 | Metagross v0.4 is matched with closed sheets against Dragonite v1.15, Salamence v1.6 and Tyranitar v1.13, without AMX (`metagross15` to `17`; started 17:14 UTC), under the conditions of `metagross10`, `12`, `14`, with its ladder setting `pk=0.5` | The owner's standing request to match each newest version (4). Same conditions give pairing-by-pairing comparisons with v0.3 | |
+| 43 | Dec 30 | No open-sheet matches for v0.4. The owner is told and can ask for them | With open sheets it plays as v0.3 did but for the Imprison repair, and the ladder keeps v0.2 for best of three | Open-sheet matches of v0.4 |
