@@ -1339,3 +1339,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Restart at 20:35; no matrix tiles (AMX), so the fault search stops there. Kept: 600 more games of g4 without a fault (17,200 in this search by the builder's count, not recounted by me). Next look when the helpers go on.
 - It plays 600 games of g4 against itself in real Showdown instead (`cleanp`), the check g3 passed before its ladder round. No step toward the ladder by itself; that stays the owner's.
 - Track 1 and the perfect-judge check run elsewhere. One part of the latter is slower (about 05:00); the look stays on the morning of January 1.
+
+## 2026-12-31 22:14: Salamence v1.7 beats v1.6 in best of three, open and closed: recounted
+- **Recounted by me from one line a set (ffc0d4363 on Salamence's branch), 1,000 pairs a run:** open 54.55 ± 1.90, closed 53.85 ± 1.89, open minus closed +0.70 ± 2.68. Its rule: open sheets aren't shown to matter. Both runs together 54.20 ± 1.34 of sets, first games alone 52.65 ± 1.47 (my own sum, not planned beforehand).
+- **Conditions:** Showdown, 1 s a move (half time), same teams in both runs; the interval doesn't cover other teams.
+- **Belief now:** g4, the same engine but for rounding, is probably also better than v1.6. The strength test at full time on new teams still has to show it; this doesn't replace it and no choice rests on it.
