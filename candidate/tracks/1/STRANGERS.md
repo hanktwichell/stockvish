@@ -23,3 +23,40 @@ The ceiling closed bar 1's part and let bar 3's go on (`LOG.md`, Dec 31, 12:12).
 **I expect:** drawer -0.8, copy -0.3, switcher -1. **Odds that all three hold: 20%.**
 **After it, if they hold:** the port, and `g3` with it against `g3` on Showdown, 4,000 games a side, as `PAGE.md` says; and the two tests against fooling.
 **Time:** about 20 hours on this machine; nothing else computes beside it, since previews go by the clock.
+
+---
+
+# In force: the page as changed, Dec 31, 12:53 UTC
+
+**Approved by the manager (12:26 and 12:35 UTC, through the builder), before any finished run and with no score in existence.** Everything above that isn't changed here holds; where they differ, this holds.
+**The stopped start:** stage 1 of the old page ran from 12:23 to 12:25 and was stopped by me before a single run was finished. Its game files are empty, so there is nothing to push but its status (`raw/strangers/stopped_910021.status`). Not counted.
+
+**What changes, and why**
+- **1,800 steps instead of 400**, as in the ceiling: the gain was measured there, and what leaning costs may also grow with longer searches.
+- **80,000 games a side and player instead of 20,000**, on ten machines (the eight helpers', track 6's and mine). Reason: `LOG.md`, 12:35.
+- **New seeds.** 910021 to 910023 are not used again.
+- **This is the last change of size.** Whatever the scatter turns out to be, the verdict is read from these games.
+
+| Stage, in this order | Who | Runs a side | Games a side | Seed |
+|---|---|---|---|---|
+| 1 drawer | `a64`'s policy, every move drawn | 800 of 100 | 80,000 | 910031 |
+| 2 copy | the copy of ladder players, drawn | 800 of 100 | 80,000 | 910032 |
+| 3 switcher | n76 in Metagross's search (1,800 steps) for three games, then the copy | 4,720 of 20 | 94,400, of which games 4 to 20 count: 80,240 | 910033 |
+
+**The rule, unchanged:** the LOWER END of the 95% interval of learn less twin must be at least -1 in EACH stage. A stage is read once, when all its games are there and pushed. The first miss ends the track; the next stage isn't played. No stage is stopped early or prolonged, nobody retunes, nothing is played again near the line.
+**The interval's unit is the pair of runs on the same two teams**, never the game.
+
+- **Order:** the drawer first, because he looks most like an engine: an earlier recogniser leaned on `a64`'s drawn guess in 11% of the turns and on the copy in none. He is the likeliest killer.
+- **A returning opponent here** is games in a row on one six, with an empty memory at the start, runs of 100, as in the ceiling. **The switcher's runs are 20**, because in 100 games what his change costs would be thinned out by the many games after it.
+- **The twin's games aren't shared between players:** it meets every opponent in games of its own, and its memory grows out of them.
+- **The learner is the ceiling's:** `src/reader.rs`, sha256 `66e53977adcd`, has not changed since before the ceiling's first game (one commit in its history, `git log -- src/reader.rs`); `run.sh` refuses any other. Only `src/main.rs` changed: two new kinds of opponent, and `FIRST` to play a part of the runs. Steps 1,800, preview 0.3 s, one 192-weight model from nothing, as there.
+- **Every machine** checks the networks, the bench and the learner by sha256, then plays 40 games at 60 steps without a clock against a checksum (`same.sum`), and refuses if one comes out differently, or if the machine isn't nine tenths idle. The program's own checksum is printed, not demanded: it can differ with the folder it is built in; the 40 games are what counts.
+- **Parts:** ten equal ones, whole blocks of four runs (open, open, closed, closed), so runs that share teams and both arms stay on one machine. Equal, because the machines are of one kind; a slower one just ends later.
+
+**Expected interval:** ± 0.40 if only the dice scatter, ± 0.69 if the runs scatter as in the ceiling. A reading that does exactly nothing holds all three stages in 100% and 54% of tries in those cases, about 90% in between (sd 7.5).
+**I expect:** drawer -0.8, copy -0.3, switcher -1. **Odds that all three hold: 25%** (20% before; more games help only a harmless reading).
+
+**Printed beside it, deciding nothing:** the first 20 games, later ones, open and closed, each machine; and the **trust by game number**: how far it leans, in what share of the runs, and in what share of the turns it plays another move than the safe one. If it fails, that tells whether it leaned too early or too long.
+
+**Time:** measured 1.8 s a game with four at once. Drawer and copy about 8 hours each on ten machines, switcher about 10 to 11: some 27 hours, all three read on the evening of Jan 1 if they start this afternoon, a day before the manager's line.
+**Command:** `bash candidate/tracks/1/run.sh STAGE PART WORKDIR`; read with `python3 candidate/tracks/1/strangers.py DIR STAGE`. Sizes and seeds stand in `size.txt` alone.

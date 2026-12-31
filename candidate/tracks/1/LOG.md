@@ -26,3 +26,4 @@
 | 120,000 | ± 0.32; 100% | ± 0.43; 99% | ± 0.56; 82% |
 
   The percentage: how often a reading that does exactly nothing holds the rule (lower end at least -1) against all three players. Speed here, four games at once, small trial against the drawer: 1.8 s a game at 1,800 steps, 0.8 s at 400 (seeds 910980 and 910981, no score read). So 80,000 a side are about 80 machine-hours a player at 1,800 steps, 36 at 400.
+- **12:53 UTC. The strangers' page as changed** (`STRANGERS.md`, lower half), approved by the manager: 1,800 steps, 80,000 games a side and player, ten machines, new seeds. `run.sh` tried here in miniature (trial seeds 910071 to 910078 and 910990, no score read): same games twice, refuses on a busy machine, goes through all three stages. **Not tried: another machine, a restart after a stop, the push of raw files.** No counted game before the builder's start.

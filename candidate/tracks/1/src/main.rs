@@ -1,6 +1,6 @@
 //! `track1 play ARM TEAMS FOE STEPS RUNS GAMES THREADS SEED OUT`: runs of GAMES games in a row of g3 in the bench (`reader.rs`) against one engine that remembers nothing.
 //! ARM: twin, learn, full, told=PREFIX (PREFIX.0 plays the even runs, PREFIX.1 the odd ones; each was fitted on the other half only). TEAMS: change (a new pair of teams every two games, both played from each side, one memory for the run: bar 1) or same (one pair for the run: bar 3; swapped in every second run). FOE: `mg:NET:...`, `sw:NET:...`, a player without a search `sal:NET:policy=1:...` (sees everything; draws its moves with floor=0), or `turn;N;MG;SAL`: the engine MG for the first N games of a run, then the player SAL.
-//! Runs 0, 1, 4, 5, ... with open sheets, the others closed. Teams and first dice of a game come from its seed, run and number, so all arms meet the same. A line: run, game, points, turns, way, seconds, the reader's counts so far. Runs already in OUT are skipped. `KEEP=DIR`: the turns of each run, for `fit`.
+//! Runs 0, 1, 4, 5, ... with open sheets, the others closed. Teams and first dice of a game come from its seed, run and number, so all arms meet the same. A line: run, game, points, turns, way, seconds, the reader's counts so far. Runs already in OUT are skipped. `FIRST=N`: runs N to RUNS - 1 only. `KEEP=DIR`: the turns of each run, for `fit`.
 //! `track1 fit DIR PREFIX H`: from the kept turns of the twin's runs, weights and a way for the even runs from the odd ones and the other way round, and what they promise there.
 mod reader;
 use lab::{sal::Sw, *};
@@ -17,7 +17,7 @@ fn play(a: &[String]) {
     let nets = e("NETS", "nets"); let pv: u64 = e("PV", "300").parse().unwrap(); let teams = read_teams(&format!("{lab}/metagross/teams/dev.txt")); let pool = Pool::new(&read_teams(&format!("{lab}/engine/teams/ladder/regmd-bo3.txt.gz")));
     let habit: &'static _ = Box::leak(Box::new(salamence::habit::Habit::load(&format!("{lab}/salamence/nets/habit.json")).unwrap())); let keep = std::env::var("KEEP").ok();
     let old = std::fs::read_to_string(&a[8]).unwrap_or_default(); let done: Vec<usize> = (0..runs).filter(|r| old.lines().filter(|l| l.split(' ').next() == Some(&r.to_string())).count() == games).collect();
-    let out = Mutex::new(std::fs::OpenOptions::new().create(true).append(true).open(&a[8]).unwrap()); let next = AtomicUsize::new(0);
+    let out = Mutex::new(std::fs::OpenOptions::new().create(true).append(true).open(&a[8]).unwrap()); let next = AtomicUsize::new(e("FIRST", "0").parse().unwrap());
     std::thread::scope(|sc| for _ in 0..threads { sc.spawn(|| loop {
         let run = next.fetch_add(1, Ordering::SeqCst); if run >= runs { break; } if done.contains(&run) { continue; }
         let open = run % 4 < 2; let see = if open { ":sets=1:back=0:worlds=6" } else { ":sets=0:back=0:worlds=6" };
