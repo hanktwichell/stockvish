@@ -1314,3 +1314,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Answer (builder, strength test of Dec 29, Showdown, 2 s):** against Salamence v1.6 open sheets 51.09 ± 0.95, closed 50.46 ± 0.99 (not shown), both 50.78 ± 0.68. Won by the build before the repairs. v1.7's first games (53.9 ± 2.2, open, 1 s) are 2.8 ± 2.4 above our open ones: just outside chance, not explained.
 - **Decision:** nothing changes, nothing may be chosen because of it. g4's strength test on new teams decides.
 - **Track 1:** all ten machines have saved games (last at 16:19).
+
+## 2026-12-31 17:40: Salamence drops its self-play round
+- It read our closed rounds and waits for the perfect-judge check (January 1); I owe it that result either way.
+- It replays the same 2,000 best-of-three sets with closed sheets, about 4 hours. Asked for the reading rule first and one line a set for a recount of both runs.
