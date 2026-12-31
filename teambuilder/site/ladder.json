@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 169,
+  "up": 152,
   "at": "2026-12-31T06"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,7 +128,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 2851,
+    "games": 2853,
     "weak": [
      {
       "mon": "Volcarona",
@@ -143,14 +143,14 @@
       "pts": -6
      },
      {
-      "mon": "Tyranitar",
-      "w": 210,
-      "l": 146,
+      "mon": "Tatsugiri",
+      "w": 113,
+      "l": 87,
       "pts": -5
      },
      {
-      "mon": "Tatsugiri",
-      "w": 113,
+      "mon": "Dondozo",
+      "w": 112,
       "l": 87,
       "pts": -5
      }
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 4647,
+    "games": 4654,
     "weak": [
      {
       "mon": "Armarouge",
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 4647,
+    "games": 4654,
     "weak": [
      {
       "mon": "Armarouge",
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 4647,
+    "games": 4654,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 4647,
+    "games": 4654,
     "weak": [
      {
       "mon": "Armarouge",
@@ -2721,9 +2721,9 @@
       "pts": 8
      },
      {
-      "mon": "Primarina",
-      "w": 36,
-      "l": 20,
+      "mon": "Raichu",
+      "w": 42,
+      "l": 21,
       "pts": 8
      }
     ]
@@ -3039,7 +3039,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-31T06:30:23.000Z",
+ "trialsTo": "2026-12-31T06:41:46.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3228,7 +3228,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1129,
+    "games": 1133,
     "weak": [
      {
       "mon": "Arcanine-Hisui",
@@ -3243,15 +3243,15 @@
       "pts": -13
      },
      {
-      "mon": "Milotic",
-      "w": 32,
-      "l": 32,
+      "mon": "Whimsicott",
+      "w": 66,
+      "l": 61,
       "pts": -12
      },
      {
-      "mon": "Metagross",
-      "w": 19,
-      "l": 28,
+      "mon": "Milotic",
+      "w": 32,
+      "l": 32,
       "pts": -12
      }
     ],
@@ -3404,25 +3404,25 @@
    },
    "sim": null,
    "foes": {
-    "games": 706,
+    "games": 709,
     "weak": [
-     {
-      "mon": "Froslass",
-      "w": 90,
-      "l": 75,
-      "pts": -8
-     },
      {
       "mon": "Tatsugiri",
       "w": 38,
-      "l": 31,
-      "pts": -7
+      "l": 32,
+      "pts": -8
      },
      {
       "mon": "Dondozo",
       "w": 38,
-      "l": 31,
-      "pts": -7
+      "l": 32,
+      "pts": -8
+     },
+     {
+      "mon": "Froslass",
+      "w": 90,
+      "l": 76,
+      "pts": -8
      },
      {
       "mon": "Incineroar",
@@ -3445,15 +3445,15 @@
       "pts": 7
      },
      {
+      "mon": "Tyranitar",
+      "w": 68,
+      "l": 18,
+      "pts": 7
+     },
+     {
       "mon": "Archaludon",
       "w": 23,
       "l": 5,
-      "pts": 6
-     },
-     {
-      "mon": "Torkoal",
-      "w": 49,
-      "l": 13,
       "pts": 6
      }
     ]
@@ -3595,15 +3595,15 @@
       "pts": -13
      },
      {
-      "mon": "Torkoal",
-      "w": 70,
-      "l": 67,
-      "pts": -7
-     },
-     {
       "mon": "Froslass",
       "w": 170,
       "l": 191,
+      "pts": -7
+     },
+     {
+      "mon": "Torkoal",
+      "w": 70,
+      "l": 67,
       "pts": -7
      }
     ],
@@ -3942,15 +3942,15 @@
       "pts": -13
      },
      {
-      "mon": "Torkoal",
-      "w": 70,
-      "l": 67,
-      "pts": -7
-     },
-     {
       "mon": "Froslass",
       "w": 170,
       "l": 191,
+      "pts": -7
+     },
+     {
+      "mon": "Torkoal",
+      "w": 70,
+      "l": 67,
       "pts": -7
      }
     ],
@@ -4273,7 +4273,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2851,
+    "games": 2853,
     "weak": [
      {
       "mon": "Volcarona",
@@ -4288,14 +4288,14 @@
       "pts": -6
      },
      {
-      "mon": "Tyranitar",
-      "w": 210,
-      "l": 146,
+      "mon": "Tatsugiri",
+      "w": 113,
+      "l": 87,
       "pts": -5
      },
      {
-      "mon": "Tatsugiri",
-      "w": 113,
+      "mon": "Dondozo",
+      "w": 112,
       "l": 87,
       "pts": -5
      }
@@ -4450,7 +4450,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 4647,
+    "games": 4654,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4619,14 +4619,14 @@
    "w": 178,
    "l": 73,
    "now": {
-    "rating": 1849,
+    "rating": 1848,
     "se": 27,
     "w": 178,
     "l": 73
    },
    "sim": null,
    "foes": {
-    "games": 2851,
+    "games": 2853,
     "weak": [
      {
       "mon": "Volcarona",
@@ -4641,14 +4641,14 @@
       "pts": -6
      },
      {
-      "mon": "Tyranitar",
-      "w": 210,
-      "l": 146,
+      "mon": "Tatsugiri",
+      "w": 113,
+      "l": 87,
       "pts": -5
      },
      {
-      "mon": "Tatsugiri",
-      "w": 113,
+      "mon": "Dondozo",
+      "w": 112,
       "l": 87,
       "pts": -5
      }
@@ -4803,7 +4803,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 929,
+    "games": 930,
     "weak": [
      {
       "mon": "Floette-Eternal",
@@ -4850,9 +4850,9 @@
       "pts": 8
      },
      {
-      "mon": "Excadrill",
-      "w": 93,
-      "l": 34,
+      "mon": "Staraptor",
+      "w": 159,
+      "l": 70,
       "pts": 8
      }
     ]
