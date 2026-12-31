@@ -1,0 +1,172 @@
+|t:|1798715558
+|gametype|doubles
+|player|p1|Stockvishy|101|1981
+|player|p2|Opponent|101|2066
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798715568
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Golisopod|Golisopod, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798715571
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Golisopod|Swords Dance|p2b: Golisopod
+|-boost|p2b: Golisopod|atk|2
+|
+|upkeep
+|
+|t:|1798715571
+|switch|p1a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|turn|2
+|
+|t:|1798715574
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Golisopod|[spread] p2a
+|-activate|p2b: Golisopod|move: Protect
+|-damage|p2a: Farigiraf|71/100
+|move|p1a: Incineroar|Flare Blitz|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798715576
+|move|p2b: Golisopod|Sucker Punch|p1b: Salamence
+|-damage|p1b: Salamence|119/172
+|move|p1b: Salamence|Hyper Voice|p2b: Golisopod|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|44/100
+|-damage|p2b: Golisopod|63/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|68/100|[from] item: Sitrus Berry
+|move|p1a: Incineroar|Flare Blitz|p2b: Golisopod
+|-supereffective|p2b: Golisopod|2
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|-damage|p1a: Incineroar|170/202|[from] Recoil
+|move|p2a: Farigiraf|Psychic|p1b: Salamence
+|-damage|p1b: Salamence|58/172
+|
+|upkeep
+|
+|t:|1798715577
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798715579
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798715582
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Salamence|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|
+|t:|1798715583
+|switch|p1b: Incineroar|Incineroar, L50, M|170/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|6
+|
+|t:|1798715585
+|switch|p2a: Farigiraf|Farigiraf, L50, F|68/100
+|move|p1b: Incineroar|Fake Out||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Fake Out|[of] p1b: Incineroar
+|move|p2b: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|18/202
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-status|p1b: Incineroar|psn|[from] ability: Poison Touch|[of] p2b: Sneasler
+|move|p1a: Basculegion|Last Respects|p2a: Farigiraf
+|-immune|p2a: Farigiraf
+|
+|-damage|p1b: Incineroar|0 fnt|[from] psn
+|faint|p1b: Incineroar
+|upkeep
+|turn|7
+|
+|t:|1798715587
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|157/195
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/100
+|move|p2a: Farigiraf|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|49/195
+|-status|p1a: Basculegion|par
+|
+|upkeep
+|turn|8
+|
+|t:|1798715589
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|14/195 par
+|move|p2a: Farigiraf|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

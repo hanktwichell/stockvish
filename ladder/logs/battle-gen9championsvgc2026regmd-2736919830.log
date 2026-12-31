@@ -1,0 +1,143 @@
+|t:|1798715703
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2180
+|player|p2|Opponent|backersf|2123
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798715711
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Ceruledge|Ceruledge, L50, F|182/182
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1798715713
+|switch|p1a: Raichu|Raichu, L50, F|151/151
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|30/100
+|move|p2b: Kingambit|Low Kick|p1a: Raichu
+|-damage|p1a: Raichu|94/151
+|
+|upkeep
+|turn|2
+|
+|t:|1798715716
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Raichu|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|27/100
+|cant|p2b: Kingambit|flinch
+|move|p1b: Ceruledge|Bitter Blade|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|77/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798715718
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Basculegion|Wave Crash|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|170/207
+|
+|upkeep
+|turn|4
+|
+|t:|1798715720
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|130/207
+|move|p2b: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|100/207
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1798715721
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798715723
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Ceruledge|Bitter Blade|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798715725
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, F|94/151
+|turn|6
+|
+|t:|1798715727
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|78/100
+|move|p2b: Raichu|Encore|p1a: Ceruledge
+|-start|p1a: Ceruledge|Encore
+|cant|p2a: Sneasler|flinch
+|move|p1a: Ceruledge|Bitter Blade|p2b: Raichu
+|-damage|p2b: Raichu|9/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798715729
+|move|p2b: Raichu|Zap Cannon|p1a: Ceruledge
+|-damage|p1a: Ceruledge|77/182
+|-status|p1a: Ceruledge|par
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|122/182 par|[from] item: Sitrus Berry
+|move|p1b: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1a: Ceruledge|Bitter Blade|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-heal|p1a: Ceruledge|130/182 par|[from] drain|[of] p2b: Raichu
+|faint|p2b: Raichu
+|
+|win|StockvishTyranitar

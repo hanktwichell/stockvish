@@ -1,0 +1,172 @@
+|t:|1798715700
+|gametype|doubles
+|player|p1|Opponent|101|1998
+|player|p2|Stockvishy|101|1961
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798715727
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798715746
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Dragonite|Heat Wave|p1a: Whimsicott|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|6/100
+|move|p2a: Kingambit|Low Kick|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798715766
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|135/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Heatran
+|-damage|p1b: Heatran|56/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798715785
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|move|p1a: Whimsicott|Encore||[still]
+|-fail|p1a: Whimsicott
+|move|p2a: Kingambit|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|20/100y
+|move|p1b: Heatran|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Heatran|11/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798715785
+|switch|p2a: Dragonite|Dragonite-Mega, L50, M|168/168
+|turn|4
+|
+|t:|1798715802
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p2b: Basculegion|Aqua Jet|p1a: Staraptor
+|-damage|p1a: Staraptor|76/100
+|move|p1b: Heatran|Flash Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|124/168
+|-damage|p1b: Heatran|1/100|[from] item: Life Orb
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798715821
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2b: Basculegion|Liquidation|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798715837
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect||[still]
+|-fail|p1a: Staraptor
+|move|p2a: Dragonite|Dragon Pulse|p1a: Staraptor
+|-damage|p1a: Staraptor|24/100
+|move|p2b: Basculegion|Liquidation|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Heatran|Flash Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|30/168
+|-damage|p1b: Heatran|0 fnt|[from] item: Life Orb
+|faint|p1b: Heatran
+|
+|upkeep
+|
+|t:|1798715842
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|6/100
+|turn|7
+|
+|t:|1798715847
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Dragonite|Heat Wave|p1a: Regidrago|[spread] p1b
+|-activate|p1a: Regidrago|move: Protect
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798715852
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Farigiraf|[spread] p2b
+|-activate|p2a: Dragonite|move: Protect
+|-damage|p2b: Farigiraf|61/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|117/224|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|9
+|
+|t:|1798715855
+|move|p2b: Farigiraf|Psychic|p1a: Regidrago
+|-damage|p1a: Regidrago|60/100
+|move|p2a: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Stockvishy

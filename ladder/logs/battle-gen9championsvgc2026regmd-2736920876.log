@@ -1,0 +1,212 @@
+|t:|1798715952
+|gametype|doubles
+|player|p1|Opponent|backersf|2069
+|player|p2|Stockvishy|101|1973
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798715961
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|161/161
+|switch|p2b: Rillaboom|Rillaboom, L50, F|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798715964
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Rillaboom|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|94/100
+|move|p2a: Raichu|Zap Cannon|p1b: Kingambit
+|-damage|p1b: Kingambit|33/100
+|-status|p1b: Kingambit|par
+|move|p1a: Sylveon|Hyper Beam|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-mustrecharge|p1a: Sylveon
+|faint|p2a: Raichu
+|cant|p1b: Kingambit|flinch
+|
+|-heal|p1b: Kingambit|39/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798715964
+|switch|p2a: Annihilape|Annihilape, L50, M|215/215
+|turn|2
+|
+|t:|1798715966
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sylveon
+|-damage|p1a: Sylveon|31/100
+|-damage|p2b: Rillaboom|156/199|[from] Recoil
+|cant|p1a: Sylveon|recharge
+|
+|-heal|p2b: Rillaboom|168/199|[from] Grassy Terrain
+|-heal|p1a: Sylveon|37/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798715969
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Sylveon|Hyper Beam|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|-damage|p2b: Rillaboom|145/199|[from] Recoil
+|
+|-heal|p2b: Rillaboom|157/199|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798715970
+|switch|p1a: Kingambit|Kingambit, L50, F|39/100 par
+|turn|4
+|
+|t:|1798715974
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|184/184
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Salamence|Double-Edge|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|51/215
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|104/215|[from] item: Sitrus Berry
+|-damage|p1b: Salamence|70/100|[from] Recoil
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-heal|p2a: Annihilape|117/215|[from] Grassy Terrain
+|-heal|p1a: Kingambit|44/100 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798715976
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Kingambit|Low Kick|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|-heal|p2a: Annihilape|130/215|[from] Grassy Terrain
+|-heal|p1a: Kingambit|50/100g par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798715979
+|move|p2a: Annihilape|Protect||[still]
+|-fail|p2a: Annihilape
+|move|p1b: Salamence|Double-Edge|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|2/215
+|-damage|p1b: Salamence|48/100|[from] Recoil
+|move|p2b: Arcanine|Head Smash|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p1a: Kingambit|Low Kick|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|60/184
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798715980
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|7
+|
+|t:|1798715982
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sneasler|Close Combat|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798715985
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Arcanine
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|upkeep
+|
+|t:|1798715985
+|switch|p2b: Rillaboom|Rillaboom, L50, F|157/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|9
+|
+|t:|1798715987
+|move|p2b: Rillaboom|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|45/100 par
+|cant|p1a: Kingambit|flinch
+|move|p1b: Sneasler|Dire Claw|p2a: Annihilape
+|-resisted|p2a: Annihilape|1
+|-crit|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|-heal|p2b: Rillaboom|169/199|[from] Grassy Terrain
+|-heal|p1a: Kingambit|51/100 par|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798715989
+|move|p1a: Kingambit|Sucker Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|93/199
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent
