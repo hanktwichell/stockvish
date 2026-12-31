@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 09:42 UTC
+Updated: 2026-12-31 09:54 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -19,7 +19,7 @@ team preview. The owner's standing request (Dec 27): keep developing to v1.15, o
 | 1.14 | **frozen, not proposed for the ladder**: its preview is too slow on the ladder machine (below) | the commit titled "Dragonite v1.14" | v1.13's + `mb`, another mover and more `ms=`, below | against v1.13: 554-446 at ladder time, 591-409 at half of it, 199-201 with open sheets; 86 games with book and memory on without a fault |
 | 1.14.1 | **frozen**, approved for 250 normal-ladder games after v1.13's | the commit titled "Dragonite v1.14.1" | v1.14's with Salamence v1.6 + look as mover and `pvgrid=1` in `ms=`, below | against v1.13 564-436 with closed sheets and 558-442 with open ones, at ladder time, no AMX, 35 searches a preview; 86 games with book and memory without a fault; timed on the ladder machine |
 | 1.15 | frozen, played: 176-74 (new Team S) and 152-98 (d-00), behind v1.14.1's 183-67 and 181-69 | the commit titled "Dragonite v1.15" | v1.14.1's with `mo` instead of `mb` (Dragonite's own moves) and the preview time limit in the mover, below | people's real replies: +0.63 ±0.34 points a move over v1.14.1's moves (6,593 turns); between the engines 148-252; 86 games with book and memory without a fault |
-| 1.16 | **frozen, on the ladder** since Dec 31 07:26 UTC | the commit titled "Dragonite v1.16" | v1.14.1's with `w8=battle` in `ms=` and another mover, below | r8 against the old battle network 51.5 ±0.65% (16,000 simulated games); 619-581 against v1.14.1 at ladder settings; 86 games with book and memory without a fault; open sheets 621-579 against v1.14.1 |
+| 1.16 | **frozen, on the ladder** since Dec 31 07:26 UTC, best of three since 09:48 | the commit titled "Dragonite v1.16" | v1.14.1's with `w8=battle` in `ms=` and another mover, below | r8 against the old battle network 51.5 ±0.65% (16,000 simulated games); 619-581 against v1.14.1 at ladder settings; 86 games with book and memory without a fault; open sheets 621-579 against v1.14.1 |
 
 v1.9's normal-ladder spec: `eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=FILE:pick=max:style=cautious:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1`
 
@@ -40,6 +40,7 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+- **v1.16 plays best of three** since 2026-12-31 09:48 UTC (arm bo3-5, new Team S, v1.14.1's memory; relayed by the integrator). To compare, same team: v1.14.1 249-126 matches (66.4%), v1.13 43-14 (75%); v1.9 103-47 (69%).
 - **Running: the look of team preview on 5,025 ladder games it hasn't seen (towards v1.17)** (2026-12-31 09:42 UTC; `/home/user/cache/v14/look/go3.sh`, about 1.5 h, then `go3_done`). Opponents' lists renewed on this machine for the 100 sixes met since Dec 28 (the old ones missed 1,832 of the games). Two questions, rules set before any number was read: (1) v1.16's searched preview with `lshare=0.3` of the frozen `look_v114` against without it, by who won between the same two teams: if the look adds nothing (difference at or below zero), `lshare=0` is the next match candidate; (2) a look retrained on all games, tested day by day on the days it hadn't seen: if it explains more than the frozen one on the same games, it is the candidate instead. Whichever plays must win at least 600 of 1,200 against v1.16 without a fault.
 - **v1.16 is proposed for best of three in v1.14.1's place** (2026-12-31 09:38 UTC). Fault check: 24 real best-of-three sets with memory at ladder time, new Team S against v1.14.1 with the other teams: 14-10 in sets, 34-25 in games (not a strength measure); 682 decisions, all by the mover, no fallbacks, errors or illegal answers, slowest 8.04 s. Spec: v1.16's below with `ots` for `cts`, `mw=0.9/4/0.35`, `style=greedy`, and without `um`, `by=` and `book=`; same memory file as v1.14.1's best of three.
 - **v1.16 passed with open sheets: 621-579 against v1.14.1** (2026-12-31 09:30 UTC; 51.8 ±2.8%; 323 of 600 as A, 298 of 600 as B; bar 600; no fallbacks, errors or illegal answers). Then its fault check in 24 real best-of-three sets with memory, at ladder time (`/home/user/cache/v14/bo3f.sh`, then `bo3f_done`; done, above).
