@@ -29,7 +29,7 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **Bar 2: both exploiters passed their entry tests and count.** Against Metagross v0.2, needed 55: the student 69.57 ± 3.77 by 15 pairs of runs (`results/phase1/student2/`), the exact copy **71.60 ± 2.42** (6 questions of 1 s, trust 0.75; read Dec 31, 10:43; `results/phase1/copy2/`). Bar 2 is as good as certainly not met.
 
-**An early ladder test of `g3` runs since 08:33 UTC, Dec 31**, on Stockvish Bot, 250 games, then it stops (the owner's yes: 03:28; the integrator runs it, its `ladder/docs/STATE.md` has the state). Any fault stops it. No strength claim, nothing tuned on the score. Page: [`LADDER_HANDOVER.md`](LADDER_HANDOVER.md). The count of our first guesses: [`../ladder/`](../ladder/README.md).
+**The early ladder test of `g3` is over** (Dec 31, 08:33 to 17:11 UTC, Stockvish Bot, 250 games, 165-85): 2,914 decisions all its own, no fault, slowest move 2,082 ms, slowest preview 7,377 ms. All nine opponents were bots. No strength claim, nothing tuned on the score; its one planned reading comes from the integrator. Page: [`LADDER_HANDOVER.md`](LADDER_HANDOVER.md). The count of our first guesses: [`../ladder/`](../ladder/README.md).
 
 **E1b's training ended Dec 31, 15:54 UTC, without a better network:** the script took round 0, which is `r8` itself, so E1b = E1a. Scores unread. Its 1,000 tuning games run on machine 0 since 15:54 (`cd S/learnrun/r; bash candidate/final/bar2/tune.sh S/sw none 3+net`, then `read.py tune DIR b`); they compare a player with itself, so whichever is named, the same exploiter plays.
 
