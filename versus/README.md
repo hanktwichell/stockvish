@@ -63,6 +63,8 @@ Running since December 31, 2026: Salamence v1.7 (`a8775b4b`) against Dragonite v
 
 Salamence v1.7 is v1.6 with a new battle network and a few repairs. Its own test found it level with v1.6. Dragonite v1.16 lets this same program make its moves, so those two differ mostly in team preview and in how they remember opponents.
 
+- **Dragonite v1.16 and Salamence v1.7 are level with open sheets: 1,018-1,007 (Dragonite 50.3% ± 2.1)**, and 344-331 in sets. See `results/salamence33/RESULTS.md`.
+
 ## Dragonite v1.16 against the newest versions, without AMX
 
 Running since December 31, 2026: Dragonite v1.16 (`176bfa58`) against Tyranitar v1.14 (`fa6ba893`) and Metagross (v0.4, `ef59aac2`, with closed sheets and v0.3, `54f7c92e`, with open ones):
