@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 18:57 UTC
+Updated: 2026-12-31 19:15 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -20,6 +20,7 @@ team preview. The owner's standing request (Dec 27): keep developing to v1.15, o
 | 1.14.1 | **frozen**, approved for 250 normal-ladder games after v1.13's | the commit titled "Dragonite v1.14.1" | v1.14's with Salamence v1.6 + look as mover and `pvgrid=1` in `ms=`, below | against v1.13 564-436 with closed sheets and 558-442 with open ones, at ladder time, no AMX, 35 searches a preview; 86 games with book and memory without a fault; timed on the ladder machine |
 | 1.15 | frozen, played: 176-74 (new Team S) and 152-98 (d-00), behind v1.14.1's 183-67 and 181-69 | the commit titled "Dragonite v1.15" | v1.14.1's with `mo` instead of `mb` (Dragonite's own moves) and the preview time limit in the mover, below | people's real replies: +0.63 ±0.34 points a move over v1.14.1's moves (6,593 turns); between the engines 148-252; 86 games with book and memory without a fault |
 | 1.16 | **frozen, on the ladder** since Dec 31 07:26 UTC, best of three since 09:48 | the commit titled "Dragonite v1.16" | v1.14.1's with `w8=battle` in `ms=` and another mover, below | r8 against the old battle network 51.5 ±0.65% (16,000 simulated games); 619-581 against v1.14.1 at ladder settings; 86 games with book and memory without a fault; open sheets 621-579 against v1.14.1 |
+| 1.17 | **frozen**, handed over 2026-12-31 | the commit titled "Dragonite v1.17" | v1.16's with `lshare=0.6` instead of `lshare=0.3`; same mover, same files | 618-582 against v1.16; tells who won better on 1,491 new ladder games; 86 games with book and memory without a fault |
 
 v1.9's normal-ladder spec: `eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=FILE:pick=max:style=cautious:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1`
 
@@ -41,6 +42,10 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- 2026-12-31 19:15 UTC: **v1.17 is frozen** (the commit titled "Dragonite v1.17"). Fault check: 86 games with book and memory, 754
+  decisions, all by the engine, no fallbacks or errors, slowest 8.01 s (44-2 against the simple heuristic player).
+  Best of three: v1.17 goes there only after 1,200 open-sheet games against v1.16 (bar 600), running now (local
+  `v14/r22.sh`, about 3 h, then `r22_done`; rerun to resume).
 - 2026-12-31 18:57 UTC: **v1.17's condition 2 is met.** On 1,491 usable ladder games since 09:30 UTC (13 opponents), correlation
   with who won within the same matchup: search alone 0.104, 0.3 look 0.132, 0.6 look 0.146, look alone 0.150. The 0.6 mix
   beats the 0.3 mix in 98% of 4,000 resamples of whole opponents (96% within one version too; the rule asked 80%). With the
