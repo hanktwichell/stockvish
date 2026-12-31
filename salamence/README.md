@@ -46,7 +46,8 @@ ladder settings, with their memory of earlier games.
 **v1.7** has a stronger battle network, eight more rounds of self-play from ours, trained by Garchomp's builder; it runs in 8 bits (`w8=battle`), which gives
 about an eighth more steps. In the simulator it beats v1.6's with 51.5% +- 0.65 (16,000 games). It also takes over Dragonite's repairs of the shared rules and of the
 reading of Showdown's state, and Garchomp's of two rare illegal answers. In the 2,400 Showdown games above it won 1,345 and v1.6 1,339: +0.3 +- 2.6 points,
-**level: Showdown doesn't show it to be stronger**. Neither version had a fault.
+**level** against other engines. Head to head with open sheets, best of three,
+it beats v1.6: 1,091 of 2,000 sets, **54.5% +- 1.9**. Neither version had a fault.
 
 **v1.6** is v1.5 made to run on the ladder machine, whose processor has no matrix tiles, so that v1.5's preview hardly got to search there. With
 `pvgrid=1` the wide network judges only the likeliest world and the battle network does the rest. At that machine's counted numbers of preview searches it beats v1.4 in the

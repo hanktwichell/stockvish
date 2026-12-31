@@ -11,7 +11,8 @@
 - Results without AMX: battle network against v1.6's in the simulator 51.5% +- 0.65 (16,000 games). In Showdown against Dragonite v1.15 and Tyranitar v1.13, 2,400 games at 1 s a move and 4 s of preview: 1,345 wins, v1.6 1,339 on the same games, +0.3 +- 2.6 points, **which does not show it to be stronger.** By the rule set beforehand (at least as many wins, no fault of its own) it passes.
 - No illegal answer, crash or time-out in the 2,400 games. Slowest at those settings: move 1.4 s, preview 4.3 s. On the ladder machine (yours, December 31): previews at most 7.35 s, median 72.5 searches.
 - To check there before any game: as v1.6, the preview's info line should end in `judge both`.
-- Not tested: people, open sheets and best of three in Showdown.
+- **Best of three, open sheets**: against v1.6 at half time (1 s, 2.5 s previews) 1,091 of 2,000 sets, **54.5% +- 1.9**, no faults: stronger than v1.6 head to head. Settings as v1.6's there, and `:w8=battle`.
+- Not tested: people.
 
 ## v1.6
 - **Build it from commit `8b0896f8a`**, not from the tip or from main: that source made the program that was tested (sha256 `6f7ea2d67a5246ec18272791fb784fcfff9c4a14edcab554db53cce6af69806b` on the machine it was tested on; the folder it is built in changes the sum).
