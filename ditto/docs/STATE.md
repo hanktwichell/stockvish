@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2026-12-31 04:49 UTC
+Updated: 2026-12-31 08:43 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -8,7 +8,7 @@ Ditto is Stockvish's pair of players for Showdown's random formats, developed si
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.5, both on the account StockvishDitto.
 Singles 1.5 (network `h5`, 1.4's spec) has played on the ladder since 03:11 UTC Dec 30 (main `53015ebe4`).
 Doubles development is on hold until Jan 3, 2027 (owner).
-`h7` (round 9) failed the judge; 1.5 stays. Running: the match of `m67`, the average of `h6`'s and `h7`'s weights, then a larger network, `h8`.
+Singles 1.6 (`m67`, the average of `h6`'s and `h7`'s weights) passed and was sent to the integrator about 08:50 UTC Dec 31; not yet confirmed on the ladder. Running: training of a larger network, `h8`.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -23,29 +23,27 @@ Doubles development is on hold until Jan 3, 2027 (owner).
 | Singles 1.5 | in play since 03:11 UTC Dec 30 | `37f5c79c8`; on main at `53015ebe4` | 1.4's spec; `ditto/singles/data/net.bin` (`h5`) `6f706e675f4fff6fdf363f296c89e93ca8dc47cf5eb0b5686e6244ec7a3f0d11` | against 1.4 at 0.3 s: 52.2% +-2.6 and 51.6% +-2.6, together 51.9% +-1.84 (2,336 games, [50.06, 53.74]): passed, narrowly; local server: 18 games, 1,217 choices, none refused or left to chance, six engines killed and replaced; `cargo test` passes; ladder at 260 games (13:36 UTC Dec 30): 163-97, performance 2314 +-49, mean opponent 2208, peak 2458, level with 1.4 and 1.3 |
 | `h6` (would have been 1.6) | failed its match; not released, not to be played again | engine as at `e2afe66f9` | `h6.keep.bin` `dc059779fc8507b769aa282c5c75ea88fc50fb61b9ca692b0e86ac2a98f6182f`, not in the repository | passed the judge: against `h5`, held-out result loss -0.0056 +-0.0028, policy +0.0003 +-0.0004, squared distance from the truth 268.7 against 289.9 (-21.2 +-6.9); engine as the trainer on 10,000 of 10,000 positions; against 1.5 at 0.3 s: 49.2% +-2.7 over 1,188 games |
 | `roll` (would have been 1.6) | failed its match; out | `74d2724c0` | 1.5's spec with `roll=1:short=0.3` | against 1.5 at 0.6 s: 40.4% +-3.3 over 676 games |
-| `m67` (1.6 if it passes) | candidate, match running | engine as at `47d8056ab` | average of `h6` and `h7`; `m67.keep.bin` `2724e4c00684bdd19436779ba67d6e8efc6e2147373fe65d1022f5634a6e7907`, not in the repository | against `h5`: result loss -0.0043 +-0.0014, distance from the truth -16.2 +-4.3, policy -0.0001 +-0.0004; engine as the trainer on 10,000 of 10,000 positions |
+| Singles 1.6 | passed; sent to the integrator, ladder start not confirmed | `f31f1b824` | 1.5's spec; `ditto/singles/data/net.bin` (`m67`, average of `h6` and `h7`) `2724e4c00684bdd19436779ba67d6e8efc6e2147373fe65d1022f5634a6e7907` | against 1.5 at 0.3 s: 51.1% +-2.7 (1,144) and 52.7% +-2.5 (1,192), together 51.9% +-1.84 (2,336 games, [50.08, 53.75]): passed, narrowly, and third network tried against 1.5 in two days, so the true gain is likelier below the 13 rating points than above; local server: 18 games, 1,245 choices, none refused or left to chance; `cargo test` passes |
 
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: `then8.sh`, `m67`'s match and then `h8`
-- **Why**: `h7` failed the judge at 04:43 UTC Dec 31 (against `h5`: result -0.0007 +-0.0010, policy +0.0006 +-0.0005, distance -2.6 +-3.5), so more games of that kind are not the lever for a network of this size.
-  `m67` passed the rule for averages (little is expected: `h6` judged as well and did not win). `h2` (128 wide, 3 layers) stands some 14 points nearer the truth than `h1` on the same games, so size may count now.
-- **Command**, from `ditto/singles/`: `bash train/scripts/then8.sh` ([then8.sh](../singles/train/scripts/then8.sh), with [mm67.sh](../singles/train/scripts/mm67.sh) and [mh8.sh](../singles/train/scripts/mh8.sh)).
-- **Chain**: (a) `m67` against 1.5's exact spec, 0.3 s, two runs of 6,600 s (seeds 13001-13004, 13101-13104), the second only if the first is not below 50%. If both runs are played it stops ("stopped: ...") to be read; if the first is below 50% it goes on by itself.
-  (b) `h8`: 128 wide, 3 layers, from `h2`'s weights, three passes over rounds 6 to 9 and `around`, some 4 hours; judge; engine check. (c) `h8` against 1.5, 0.6 s, up to three runs (seeds 14001-, 14101-, 14201-).
-- **Where and when**: this machine, all four cores (no other heavy work); started 04:49 UTC Dec 31; `m67`'s first run ends about 06:40, a second about 08:30.
-- **Output**: `sp/then8.out`, `sp/m67.out` in the lab folder, not pushed. **If cut off**: before `sp/m67.done` exists, rerunning `then8.sh` repeats `m67`'s match from the start; once it exists, rerunning begins at `h8`'s training; once `h8.keep.bin` exists, `bash train/scripts/mh8.sh` alone.
-  If `m67` played both runs and failed, start `then8.sh` again by hand for `h8`.
-- **Rules, before the games** (last sections of [PLAN](../singles/PLAN.md)): `m67`: the whole 95% interval of its runs above 50%, then a clean local server run and `cargo test`: 1.6. `h8` judged beside `h5`: result loss or distance better with its whole range and none of result, policy, distance worse with its whole range; its match: a first run below 50% ends it, else all three together wholly above 50%, then the same local run and test. No added games.
-- **Before a local server run**: [sd20.sh](../singles/train/scripts/sd20.sh) was written for `h7`; change its network to `m67.keep.bin` or `h8.keep.bin`.
+### 1. Singles: `h8` (`then8.sh`)
+- **Why**: `h2` (128 wide, 3 layers) stands some 14 points nearer the true win chance than `h1` on the same games, and `h7` showed more games of its kind teach the present size nothing that shows.
+- **Command**, from `ditto/singles/`: `bash train/scripts/then8.sh` ([then8.sh](../singles/train/scripts/then8.sh), with [mh8.sh](../singles/train/scripts/mh8.sh)); it skips `m67`'s match because `sp/m67.done` exists.
+- **Chain**: train `h8` from `h2`'s weights (three passes over rounds 6 to 9 and `around`, 6.2 million positions, some 343 minutes); judge; engine check; match against 1.6 (`m67`), 0.6 s a choice, up to three runs of 6,600 s (seeds 14001-, 14101-, 14201-). It stops itself if `h8` fails.
+- **Where and when**: this machine, all four cores (no other heavy work); started 08:41 UTC Dec 31; training ends about 14:30, a full match by about 20:15 at the latest.
+- **Output**: `sp/then8b.out` and `sp/h8.log` in the lab folder, not pushed. **If cut off**: rerun `then8.sh` (training begins afresh); once `sp/h8.keep.bin` exists, `bash train/scripts/mh8.sh` alone.
+- **Rule** ([PLAN](../singles/PLAN.md), last sections; set before its training, except that the opponent became 1.6 in place of 1.5 before any training was done): judged beside `m67` on `g9-80`, `g8-40`, `g7-40`, `g6-24`, `g5-8` and `truth`: result loss or distance better with its whole range, none of result, policy, distance worse with its whole range.
+  Match: a first run below 50% ends it; else all three together wholly above 50%, then a clean local server run and `cargo test`: the next version. No added games.
+- **Before its local server run**: set [sd20.sh](../singles/train/scripts/sd20.sh)'s network to `h8.keep.bin` and give it a new tag and new user names.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
 1. **Singles: look at 1.5's ladder figures** when the integrator sends them.
-2. **Singles: read `m67`'s match** by its rule when it ends and record it in PLAN; if it passes, the local server run, `cargo test`, 1.6 to the integrator; if it played both runs and failed, start `then8.sh` again for `h8`.
-3. **Singles: read `h8`'s judge and match** by the rule.
+2. **Singles: confirm with the integrator that 1.6 is on the ladder** in place of 1.5.
+3. **Singles: read `h8`'s judge and match** by the rule, record them in PLAN; if passed, the local server run, `cargo test`, the new version to the integrator.
 4. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
 5. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
@@ -108,7 +106,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 | `/home/user/cache/sin/deeds1.txt`, `.res` | small | `deeds1.sh 7000 20261`, two hours on 4 cores |
 | `/home/user/cache/sin/mr1.out`, `arena17`, `play17` | small | `mr1.sh` again (some 2 h to the same stop); the binaries build from the branch |
 | `/home/user/cache/sin/sp/g9-NN` (80 files of round 9) | 1.7 GB | `gen9.sh 01 80`, some 11 hours on 4 cores |
-| `/home/user/cache/sin/sp/h7.*` (failed), `m67.*`; `h8.*` as they come | 4 MB a network | `h7`: the training step of `then7.sh`; `m67`: `mean.py m67 h6 h7`; `h8`: the training step of `then8.sh` |
+| `/home/user/cache/sin/sp/h7.*` (failed), `m67.pt` (`m67.bin` is in the repository as `net.bin`); `h8.*` as they come | 4 MB a network, `h8` more | `h7`: the training step of `then7.sh`; `m67`: `mean.py m67 h6 h7`; `h8`: the training step of `then8.sh`, some 6 hours |
 | `/home/user/cache/rand`: doubles replays and lab files | 931 MB | from public replays |
 | `/home/user/venv`: Python with PyTorch | 963 MB | install PyTorch and NumPy |
 | `/home/user/smogon/pokemon-showdown`: public Showdown checkout, built (`54ec6f0`) | | clone and build |
