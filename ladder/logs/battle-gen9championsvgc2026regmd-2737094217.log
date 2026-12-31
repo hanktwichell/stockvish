@@ -1,0 +1,179 @@
+|t:|1798745828
+|gametype|doubles
+|player|p1|Opponent|102|2040
+|player|p2|StockvishTyranitar|265|2113
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798745837
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|175/175
+|switch|p2b: Garchomp|Garchomp, L50, M|193/193
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798745848
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Delphox
+|-damage|p1a: Delphox|81/100
+|cant|p1a: Delphox|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798745855
+|move|p2b: Incineroar|Fake Out|p1a: Delphox
+|-damage|p1a: Delphox|64/100
+|cant|p1a: Delphox|flinch
+|move|p2a: Rillaboom|Wood Hammer|p1b: Sylveon
+|-damage|p1b: Sylveon|8/100
+|-damage|p2a: Rillaboom|122/175|[from] Recoil
+|move|p1b: Sylveon|Hyper Voice|p2a: Rillaboom|[spread] p2a,p2b
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|40/175
+|-damage|p2b: Incineroar|123/202
+|
+|-heal|p2a: Rillaboom|50/175|[from] Grassy Terrain
+|-heal|p1b: Sylveon|14/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|135/202|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798745861
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|move|p2b: Incineroar|Throat Chop|p1a: Delphox
+|-activate|p1a: Delphox|move: Protect
+|
+|-heal|p2a: Rillaboom|60/175|[from] Grassy Terrain
+|-heal|p2b: Incineroar|147/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798745862
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798745868
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Delphox|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Incineroar|Parting Shot|p1a: Delphox
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1a: Delphox|spa|1
+|
+|t:|1798745871
+|switch|p2b: Garchomp|Garchomp, L50, M|193/193|[from] Parting Shot
+|
+|upkeep
+|
+|t:|1798745873
+|switch|p2a: Incineroar|Incineroar, L50, M|147/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798745881
+|switch|p2a: Sneasler|Sneasler, L50, M|177/177
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Delphox|Psychic|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Garchomp|Power Gem|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|9/100
+|move|p1b: Basculegion|Liquidation|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|149/193
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798745881
+|switch|p2a: Incineroar|Incineroar, L50, M|147/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|6
+|
+|t:|1798745884
+|move|p1a: Delphox|Heat Wave|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Incineroar|127/202
+|-damage|p2b: Garchomp|122/193
+|move|p2b: Garchomp|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|59/100
+|move|p1b: Basculegion|Liquidation|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|7/202
+|move|p2a: Incineroar|Throat Chop|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798745885
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|7
+|
+|t:|1798745887
+|move|p1b: Sneasler|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|91/193
+|move|p1a: Delphox|Heat Wave|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Incineroar|0 fnt
+|-damage|p2b: Garchomp|64/193
+|faint|p2a: Incineroar
+|cant|p2b: Garchomp|flinch
+|
+|upkeep
+|turn|8
+|
+|t:|1798745889
+|move|p1a: Delphox|Psychic|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|win|Opponent
