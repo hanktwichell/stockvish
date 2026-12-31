@@ -2,24 +2,21 @@
 
 Asked for by the manager, without the January 7 limit. Nothing was played for this page. Numbers marked * are my reckoning, not measurements.
 
-**Bad news first: I know of nothing that our own numbers let reach 1.5 points against strangers who hold the same teams.** Idea 1 is the only one not ruled out, at about 1 in 10. One night on the eight helpers could rule it out.
+**Bad news first: I know of nothing that our own numbers let reach 1.5 points against strangers who hold the same teams.** Idea 1 is the only one not ruled out, at about 1 in 6. A check of about 50 machine-hours could rule it out.
+
+*Corrected at 10:10 UTC after a measurement (`lab/share.py`): I had made idea 1 look too weak and its check too easy.*
 
 | | What | Reachable | Odds of 1.5 or more | Cost if it survives its check |
 |---|---|---|---|---|
-| **1** | A judge taught by about 20 times more games | +0.5 to +1 at one second* | 1 in 10* | 900 machine-hours, about two weeks* |
+| **1** | A judge taught by about 20 times more games | about +1.4 on Showdown (0 to +3)* | 1 in 6* | 900 machine-hours, about two weeks* |
 | **2** | A team chosen for this bot by a far wider screen | +2 (-2 to +5) on the ladder*, **0 in bars 1 to 4** | 1 in 8* | 100 machine-hours, then 250 to 500 ladder games* |
 | **3** | Knowing within the first game what kind of player this is | under +1* | 1 in 25* | 110 machine-hours* |
 
 ## 1. A judge taught by far more games
 - **Why the failures don't rule it out:** they were small steps (four more rounds, two wide rounds, other targets, a teacher). Much more data paid each time: eight times the games gave 51.5 ± 0.45 in quick games, `r8` over `c64` gave 51.54 ± 0.65 at one second.
 - **Against it:** the two wide rounds together gave only 50.52 ± 0.64, and each round taught less than the one before.
-- **Reach:** if nothing flattens, about +2 in quick games for 20 times the games, and about half of that at one second*. That is +1, not 1.5.
-- **The check: how much would a perfect judge win?**
-  1. Take 3,000 turns from `g3`'s own games. Play `g3`'s move and its two next best 1,000 quick games each to the end, against the opponent's mixed reply.
-  2. Where that names another move than `g3`'s, play both in 240,000 new games at 100 steps. Add up the gain over a game's turns, to about ± 0.8*.
-  - It looks at three moves only, so it can miss a better fourth. Against that, it answers a *known* mix, which no judge can. I think it flatters the idea overall*.
-  - **Drop if the middle is under +3 points a game:** I'd expect a network to reach half at best*.
-  - Cost: about 75 machine-hours*, one night on eight helpers. I expect +2 (0 to 4); 1 in 5 that it survives.
+- **Reach, measured since:** five times the games (`c64` to `r8`) took away 12% [4, 19] of the judge's squared error inside a search, and won 1.54 ± 0.65 in the simulator, 0.78 ± 0.68 on Showdown with fresh teams. At the same pace 20 times more would take 21% and win about 1.75 times as much: **+1.4 on Showdown.** It needs the wide network, because the narrow one looked full, and that one is slower.
+- **The check: how much would a perfect judge win?** `candidate/judge/README.md` has the rule. Quick games name the best of three moves on 2,000 turns; where that isn't ours, both are played out in about 240,000 new games. **Drop if the middle is under 7.2 points a game** (1.5 divided by those 21%). About 50 machine-hours on the track machines. I expect 4 (1 to 9); 1 in 5 that it survives.
 
 ## 2. A team chosen for this bot
 - **Why the failures don't rule it out:** our tests give both sides the same teams, so they can't see it. On the ladder, one engine with two teams differed by 105 ± 72, 182 ± 88 and 240 ± 92 rating points (`ladder/docs/STATE.md` on main).
@@ -41,4 +38,4 @@ Asked for by the manager, without the January 7 limit. Nothing was played for th
 - **Averaging our four engines' moves** (the integrator's test, points a turn on judged positions): 0.45 ± 0.31 better than the best single engine of its day, then 0.62 ± 0.31 worse than the next one. Four engines are also too slow for one core.
 
 ## What I would do
-**Only the check of idea 1**, one night on the eight helpers in place of the fault search. It tells the owner whether training has anything left to give, on any hardware. Idea 2 only if the owner cares more about the ladder than about beating Salamence. Nothing here can enter the build frozen on January 8.
+**Only the check of idea 1**, approved by the manager for the track machines; the fault search keeps its helpers. Idea 2 only if the owner cares more about the ladder than about beating Salamence. Nothing here can enter the build frozen on January 8.

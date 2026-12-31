@@ -3623,3 +3623,11 @@ Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the cop
 - **Fixed before reading:** the search's row over all games counts, its middle sets the bar; the interval's upper end is said beside it. The five times is my rounding, kind to the idea: `c64` came from roughly a million games, `r8` from 4.8 million more. Assumed, not shown: that points lost go with the squared error.
 - **Seen:** the first three lines of a one-minute trial, to see that the positions are the same (they are).
 - **Expected:** a quarter, so a bar near +6.
+
+
+## What more games do to the judge's error; idea 1's bar is 7.2; its check is ready (10:07 UTC)
+
+- **3,000 positions of seed 23, one look:** inside a search of 500 steps `c64` is 8.8 points off, `r8` 8.2, the wide `w4` 7.9; standing still 13.6, 12.8, 11.8 (`share.out`). Five times the games took **12% [4, 19]** of the squared error. For 20 times that makes 21% (33% with the upper end), so the bar is **7.2** (4.6). I had expected a quarter and a bar near 6.
+- **My page was wrong both ways.** The bar of +3 was far too low. But the reach was too low too: at the pace of `r8` (+1.54 in the simulator, +0.78 on Showdown) 20 times more would bring about +1.4 on Showdown, not +0.5 to +1. Odds of 1.5 or more: 1 in 6, not 1 in 10. All this is a line through two points.
+- **The check's program is new:** `candidate/judge/` (rule, program, reader, runner). Tried on four games of another seed, played twice with 2 and 4 threads: the same lines. A first comparison looked different only because my time limit had cut the second run short.
+- **Rule and expectation** in its README, before the first game that counts: middle at or above 7.2, one look, 2,000 games, seed 95100. I expect 4 (1 to 9), 1 in 5 that it passes: not near certain to fail, so it runs.
