@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-31 16:53 UTC
+Updated: 2026-12-31 17:29 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -44,8 +44,6 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
   5.6), hidden (480) 55.0 against 55.8 (-0.8 ± 5.7), both -0.7 ± 4.0; Dragonite v1.7 hidden (1,000) 62.8 against 63.7 (-0.9 ± 3.7), 1 logged error (Dragonite's own illegal move under Imprison, not ours).
   **Condition 2 (no worse within the error) met; condition 1 stays failed.** These and the 48.9% all lean about a point down, so a small loss against
   engines can't be ruled out.
-- **Best-of-three pair checked** on its newest 1,867 games (15,699 decisions; learned from the 3,467 new ones before them and older): moves `open.net`
-  2.131 (first guess 35.3%) -> **1.988 ± 0.022** (39.0%); picks `open.picks` 3.756 (19.3%) -> **2.496** (38.6%).
 - **Real-game check, done 21:05** (`real.sh`: `br.txt`, `rep.txt`; Dec 30 games, networks that never saw them): previews, 1,523 games, refitted
   against current picks, both at 86% with memory: **+1.09 points a game** (95% +0.70 to +1.48). Turns, 9,208 of 1,519 games, `m4` over `ladder.net`:
   own judge +0.13 (-0.05 to +0.31), the first engine's +0.09 (-0.08 to +0.27), played out +0.08 (-0.17 to +0.33) points a turn: all ahead, **none
@@ -63,12 +61,13 @@ menu joining the network's actions with a few from the glance (`brief.net`). Pas
 is suggested by Showdown's ratings but **not shown by the fit**. Round 2 (Mega Floette + Mega Garchomp-Z) has started.
 **v1.13 on the ladder** (final): Team S, then Floette + Garchomp-Z 66-46 (unfinished, stopped by the switch); no ladder gain shown over v1.12 or v1.9.
 
-**v1.13.0 on the ladder machine** (no AMX): moves median 2.01 s, max 2.02; previews max 7.65; playouts a move 69,279 (v1.12 114,950), nodes 2,188 (822).
-**Its checks, all met:** open 53.1 ± 3.5, hidden 55.0 ± 3.4 against v1.12; same games as v1.12, Salamence v1.0 +10.0 ± 4.0 (55.4% open, 55.8%
-hidden), Dragonite v1.7 63.7% (+2.3 ± 3.8); unit tests; safety 420 games, no errors. Code: `c9c32516a` (`src/policy.rs`, `tools/policy.py`,
-`tools/salamence.patch` with the measuring tools and row maker), final `b259b8a74`.
+**Preview gain by opponent (Dec 31; replay of Dec 30, `S/w17`, in [PLAYER.md](PLAYER.md), v1.14).** Asked because the Integrator says 91-100% of our
+normal-ladder games on sampled days are against bot-rank accounts, few a day: 1,523 games, only 19 opponents (five most-met: 1,186). Points a game, v1.14's
+predictors over v1.13's, then over no prediction: 17 met before (977 games) +1.47 (+0.92 to +2.03), +4.89 (+4.22 to +5.55); 2 new (546) +0.35 (-0.19 to
++0.90), -0.12 (-0.92 to +0.68). So the predictors **mainly learn specific accounts**. Ranges treat games as separate, so are too narrow; two new opponents
+are weak evidence about new ones in general.
 
-What led to v1.13 is in DECISIONS.md. A gain seen only at 0.5 s has not held at 2 s: read the `leaks` tool at 2 s.
+**v1.13.0's own checks, all met** (timings, matches, safety): [PLAYER.md](PLAYER.md); code `c9c32516a`, final `b259b8a74`. A gain seen only at 0.5 s has not held at 2 s: read `leaks` at 2 s.
 **v1.14 in Versus's matches** (reported 13:57 UTC Dec 31; no faults; our score, v1.13's in the same pairing in brackets):
 
 | against | open (2,025 games) | hidden (2,250) |
@@ -90,8 +89,9 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Waiting for the owner's answer on v1.15 (not started, not authorised); relay the first round's figures; then the next rounds and the rest of Versus's new matches. Ideas, **not started**: regular predictor refits
-   (they go stale in about 3 days); measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
+1. Waiting for the owner's answer on v1.15 (not started, not authorised); relay the first round's figures; then the next rounds and the rest of Versus's new matches. Two proposed v1.15 goals, **not started**:
+   beating Salamence v1.7; learning a new opponent quickly (daily refits, stronger learning from earlier games against the same account). Report known and
+   new opponents separately in every future refit test. Also: measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
 2. Follow the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines. Longer thinking and memory gain nothing measurable on ladder turns
    (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.

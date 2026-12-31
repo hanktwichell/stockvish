@@ -670,3 +670,12 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 ## 2026-12-31: v1.14 against Dragonite v1.16, hidden sheets (Versus, 16:53 UTC)
 - 1,098-1,152, 48.8% ± 2.1 over 2,250 games, no faults (55.6% against Dragonite v1.15). Versus says v1.16 leaves every choice to Salamence v1.7's
   program, so in effect this measures us against Salamence v1.7. `versus/results/tyranitar38`. v1.15 still waits for the owner.
+
+## 2026-12-31: the preview refit's gain is mostly against opponents met before
+- Prompted by the Integrator's note that 91-100% of our normal-ladder games on sampled days are against bot-rank accounts, few a day. Dec 30 preview
+  replay (1,523 games, 19 opponents, five most-met 1,186) split by opponent; in PLAYER.md under v1.14. Points a game, v1.14 over v1.13 / over no
+  prediction: 17 met before (977 games) +1.47 (+0.92 to +2.03) / +4.89 (+4.22 to +5.55); 2 new (546) +0.35 (-0.19 to +0.90) / -0.12 (-0.92 to +0.68).
+- Reading: the predictors mainly learn specific accounts. Ranges treat games as separate, so are too narrow; two new opponents are weak evidence.
+- For v1.15 (an idea; not started, owner not yet answered): learn a new opponent quickly (daily refits and/or stronger learning from earlier games
+  against the same account). Decided for future refit tests: always report known and new opponents separately. The other proposed goal is beating
+  Salamence v1.7.
