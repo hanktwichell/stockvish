@@ -3640,3 +3640,13 @@ Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the cop
 - **What it says:** a fault comes in fewer than 1 in 2,670 such games (95%). With the 4,000 clean games before it, 1 in 4,000. **What it doesn't:** bar 6 needs none in about 100,000 games against other engines.
 - The search goes on, next look at 160 units.
 - **Perfect-judge check:** part 0 runs on track 2's machine since 10:14 (same program as here); parts 1 to 3 after the copy's entry test. **Tracks 1 and 6** are on time: track 6's 4,000 games are in, unread; track 1 has one arm of ten left (about 12:15).
+
+
+## The copy's entry test: 71.60 ± 2.42 against Metagross v0.2, COUNTS (read once, 10:43 UTC)
+
+- 1,000 games at full times (6 questions of 1 s, trust 0.75), half closed sheets, seed 97100, on three machines. All three first showed the same 60 fixed-step games as `samegame.txt`. Raw first (f02037436), then `read.py copy`; output `results/phase1/copy2/read.txt`.
+- **71.60 [69.18, 74.02] by pairs of games; open 71.17 ± 3.19, closed 72.25 ± 3.72; by runs 71.60 ± 3.85.** Needed 55 in the middle. Expected 58: I was far too low. The copy named its victim's move in 58 of 100 turns.
+- **What it means:** the exploiter with an exact copy is a real threat, so its result in the final test will count. **What it doesn't:** it is the copy's score against Metagross v0.2, not against `g3`. The settings' runs before (62 to 72, a fifth of the time) say nothing better.
+- **Bar 2** needs at most 55 against `g3` with the whole interval. "Not met" is as good as certain; I leave the odds of a pass under 2 in 100.
+- Clocks: the exploiter about 10 s a move, as allowed to it; its victim 2.0 s, preview up to 8,001 ms in this bench program (not `g3` on Showdown).
+- **Perfect-judge check:** parts 0 and 2 run (tracks 2 and 4, the same program); parts 3 and 1 were ordered at 10:38 and 10:43 (tracks 5 and 3).
