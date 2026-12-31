@@ -1,6 +1,6 @@
 # Salamence: state
 
-Updated: 2026-12-31 22:13 UTC
+Updated: 2026-12-31 23:21 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
@@ -39,12 +39,12 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-No test on this machine (22:14 Dec 31). **Waiting for:** v1.7's 250-game Team S Snow round (the integrator sends counts); Garchomp's January 1 check on 20 times more self-play; Versus's matches of v1.7 v Dragonite v1.16;
-ladder or match results of Dragonite v1.17. v1.8 is not started (Next steps 5).
+No test on this machine (23:22 Dec 31). **Waiting for:** v1.7's 250-game Team S Snow round (the integrator sends counts); Dragonite v1.17 v Salamence v1.7 (closed, being played at Versus); Garchomp's January 1 check on 20 times
+more self-play. v1.8 is not started (Next steps 5).
 
 ### Finished (LOG.md has each)
 - **v1.7 v v1.6 with closed sheets** (ended 22:12 Dec 31, same 2,000 sets): 1,077 sets, 53.85% ± 1.9 (games 52.4%); no refused choice, crash or time-out. Open minus closed, paired by set, +0.7 ± 2.7: sheets aren't shown to matter.
-  Both runs, one line a set: `match/results/bo3_v17_v16.tsv` (`ffc0d4363`).
+  Both runs, one line a set: `match/results/bo3_v17_v16.tsv` (`ffc0d4363`). Garchomp's manager has been told and recounted the same numbers.
 - **Best of three, v1.7 against v1.6: passed, and stronger head to head** (17:35 Dec 31, seed `bo3c`, all 2,000 sets read once): 1,091 sets, 54.5% ± 1.9; games one to three 53.9, 53.7, 51.9%. No refused choice, crash or time-out; slowest move 1.05 s,
   preview 3.6 s (v1.6 4.7 s). Open sheets, against v1.6 only; it says nothing of other opponents. `S/bo3c.sh 2000`, `S/w/bo3/v17/`, score `python3 -I S/bo3c.score.py S/w/bo3/v17`.
 - **v1.7's match: passed, level with v1.6** (13:25 Dec 31, all 4,800 games read once): 1,345 v 1,339 of 2,400, +0.25 [-2.4, +2.9] points; v Dragonite v1.15 58.6% (v1.6 59.4%), v Tyranitar v1.13 53.5% (52.2%). No refused answer, crash or time-out;
@@ -62,6 +62,7 @@ ladder or match results of Dragonite v1.17. v1.8 is not started (Next steps 5).
 
 ### Ladder (other machine, run by the integrator)
 - **v1.7 on the normal ladder since 15:11 Dec 31:** 38-16 at 17:13 (15 opponents that day, all bots), Team S Snow, 250 games first (compare v1.6's 170-80 and v1.4's 158-92 there, and the side-by-side figures). The integrator watches its first games for time-outs.
+- **So far at 22:13 Dec 31** (no fallback, time-out or refused choice; read at 250 games): Team S Snow 110-52 of 162 against 6 opponents in each part (65-31 before the machine change, 45-21 after); best of three 33-6 against 2 opponents.
 - **The ladder machine changed at 19:56 Dec 31** (restart): 2.8 GHz Xeon without AMX to 2.1 GHz Xeon with AMX, at about v1.7's game 97. Same build and settings, no fault; preview searches median about 146 (64 before), move steps about 2,920 (1,752). `pvgrid=1` stays (with AMX 49.3% ± 1.5 against leaving it out, and the machine can change back).
   **Report the Snow round in two parts, before and after that time,** with the number of opponents; against v1.6's and v1.4's rounds it isn't at equal speed.
   Before that: one 7 s time-out in a low-priority practice beside the live bots (starvation likely, not proven); a normal-priority run was clean, 16-0, no time-outs.
@@ -77,7 +78,9 @@ ladder or match results of Dragonite v1.17. v1.8 is not started (Next steps 5).
   one with 0 ("judge both") while two copies ran beside the live bots. v1.6's final record there: 360-198 matches (64.5%) against 25 opponents (v1.2's was 583-417; other days and opponents, so not a comparison).
 
 ### Other projects
-- Told of v1.7: Versus (will match v1.7 against Dragonite v1.16, open and closed), Dragonite, Garchomp's builder. Dragonite v1.16 plays its moves with `a8775b4bb` (their report: 619 of 1,200 against v1.14.1).
+- Told of v1.7: Versus, Dragonite, Garchomp's builder. Dragonite v1.16 plays its moves with `a8775b4bb` (their report: 619 of 1,200 against v1.14.1).
+- **Versus, v1.7** (complete 23:20 Dec 31; their pages, not recounted; no AMX, 225 pairings), closed / open: Dragonite v1.16 (plays v1.7's moves) 52.6 ± 2.0 / 49.7 ± 2.1; Tyranitar v1.14 54.6 ± 2.0 / 53.4 ± 2.2; Metagross v0.4 closed 67.1 ± 2.0; v0.3 open 57.0 ± 1.9.
+  Against v1.6 on the same pairings each difference is within chance; the four together +1.8 ± 1.3 (our own unplanned sum, same 15 teams). Elo 1950 ± 23. The brief's 65% isn't met against Dragonite or Tyranitar.
 - Versus, v1.6 (without AMX; not recounted here), closed / open: Dragonite v1.15 61.6% ± 2.2 closed; v1.14.1 (built on v1.6's play) 52.8 ± 1.7 / 50.3 (level); Tyranitar v1.13 52.2 ± 2.1 / 51.2 ± 2.3; Metagross v0.3 63.3 ± 2.0 / 55.9 ± 2.0.
   v1.5 against Dragonite v1.14: closed 52.0% ± 1.8, open 49.8%. Their Elo shows no order among our last four versions.
 - Versus, v1.5 (final 10:47 Dec 28, with tiles): Tyranitar v1.12 closed 57.5% ± 2.2, open 56.2% ± 2.3; Dragonite v1.13 closed 55.2% ± 2.2, open 54.7% ± 2.0; a gain in closed games isn't shown.
