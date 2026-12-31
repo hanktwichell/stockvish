@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-31 14:05 UTC
+Updated: 2026-12-31 15:42 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -57,9 +57,11 @@ the gap; a one-turn look on the shortlist dropped; `see=8` 50.2% ± 3.2 against 
 better choices; the `regret` tool **fails its check** (a reference favours the arm that chooses as it does: not for comparing menus). Idea not built: a
 menu joining the network's actions with a few from the glance (`brief.net`). Pass rule: as v1.13's, against v1.13 (`S/te41`).
 
-**v1.13 on the ladder** (Integrator, final): Team S **148-102** (mean opponent 1957, performance 2025, peak 2159); against v1.12 with the same team
-(159-92) -22 ± 90, v1.9 (176-75) -68 ± 95, Dragonite v1.14.1's unfinished Team S round on its own spreads (93-34) -123 ± 81. Then Mega Floette + Mega
-Garchomp-Z 66-46, unfinished, stopped by the switch. **No ladder gain shown.**
+**v1.14 on the ladder** (Integrator, 15:42 UTC Dec 31): first normal-ladder round, Team S, 250 games: **145-105**, mean opponent 2090, performance
+**2151 ± 45**, peak 2309, no fault. Same team: v1.13 149-102 (opponents 1956, 2026 ± 45), v1.12 159-92 (1953, 2061 ± 47), v1.9 176-75 (1914, 2069 ±
+48). The Integrator's `ladder_fit.py`, which also estimates each opponent's strength: v1.14 minus v1.13 **+24 ± 70**, minus v1.12 +10 ± 87. So a gain
+is suggested by Showdown's ratings but **not shown by the fit**. Round 2 (Mega Floette + Mega Garchomp-Z) has started.
+**v1.13 on the ladder** (final): Team S, then Floette + Garchomp-Z 66-46 (unfinished, stopped by the switch); no ladder gain shown over v1.12 or v1.9.
 
 **v1.13.0 on the ladder machine** (no AMX): moves median 2.01 s, max 2.02; previews max 7.65; playouts a move 69,279 (v1.12 114,950), nodes 2,188 (822).
 **Its checks, all met:** open 53.1 ± 3.5, hidden 55.0 ± 3.4 against v1.12; same games as v1.12, Salamence v1.0 +10.0 ± 4.0 (55.4% open, 55.8%
@@ -90,7 +92,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Waiting for the owner's answer on v1.15 (not started, not authorised) and the Integrator's 250-game figures (relay them); then Versus's two new matches. Ideas, **not started**: regular predictor refits
+1. Waiting for the owner's answer on v1.15 (not started, not authorised); relay the first round's figures; then the next rounds and Versus's two new matches. Ideas, **not started**: regular predictor refits
    (they go stale in about 3 days); measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
 2. Follow the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines. Longer thinking and memory gain nothing measurable on ladder turns

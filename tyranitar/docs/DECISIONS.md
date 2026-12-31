@@ -660,3 +660,9 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Six matches, no faults, v1.13 in brackets. Hidden: Salamence v1.6 48.0 (47.8), Dragonite v1.15 55.6 (58.2), Metagross v0.4 59.6 (56.8). Open:
   Dragonite v1.14.1 49.5 (49.3), Salamence v1.6 48.2 (48.8), Metagross v0.3 54.1 (55.5). Each difference ± 2.6 to 2.9, mean -0.2.
 - Elo v1.14 1909 ± 23, v1.13 1910 ± 22. The feared one-point loss against engines did not show up.
+
+## 2026-12-31: v1.14's first normal-ladder round (Integrator, 15:42 UTC)
+- Team S, 250 games: 145-105, mean opponent 2090, performance 2151 ± 45, peak 2309, no fault. Same team: v1.13 149-102 (1956, 2026 ± 45), v1.12
+  159-92 (1953, 2061 ± 47), v1.9 176-75 (1914, 2069 ± 48).
+- `ladder_fit.py`, which estimates opponents' strength too: v1.14 minus v1.13 +24 ± 70, minus v1.12 +10 ± 87. A ladder gain is suggested by
+  Showdown's ratings but not shown by the fit. Round 2 (Floette + Garchomp-Z) has started.
