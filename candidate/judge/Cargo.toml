@@ -1,0 +1,18 @@
+[package]
+name = "judge"
+version = "0.1.0"
+edition = "2021"
+description = "How much would a perfect judge of quick games win over our search at one second?"
+license = "AGPL-3.0-only"
+
+# `../lab/setup.sh` (or `../final/bar2/setup.sh`) puts the engines under `../lab/w`.
+[dependencies]
+lab = { path = "../lab" }
+salamence = { path = "../lab/w/mg/salamence" }
+vgc = { path = "../lab/w/mg/engine" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[workspace]

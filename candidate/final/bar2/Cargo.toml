@@ -1,0 +1,16 @@
+[package]
+name = "bar2"
+version = "0.1.0"
+edition = "2021"
+description = "Bar 2 of the final test: a copy exploiter and the student against g3 or Metagross v0.2, with clocks, in the simulator"
+license = "AGPL-3.0-only"
+
+[dependencies]
+lab = { path = "../../lab" }
+metagross = { path = "../../lab/w/mg/metagross" }
+salamence = { path = "../../lab/w/mg/salamence" }
+vgc = { path = "../../lab/w/mg/engine" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
