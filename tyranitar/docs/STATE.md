@@ -31,7 +31,7 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 ## Running now
 **v1.15, goal: beat Salamence v1.7** (side goal: learn new ladder opponents faster). v1.7 = `a8775b4bb`: v1.6 with Garchomp's `r8` as battle network
 (`salamence/nets/v17-battle.bin`, sha256 `dcc70495`; 51.5% ± 0.65 over v1.6's network in their simulator).
-- `S/w18`: arena with v1.14's code and `r8` (`root/`, `tgt/release/salamence-panel`). **Step 1, running at 18:06:** log loss of our judge against Salamence's
+- `S/w18`: arena with v1.14's code and `r8` (`root/`, `tgt/release/salamence-panel`). **Step 1** (running 18:06, ended by 18:06, result not yet given): log loss of our judge against Salamence's
   networks on new real positions (`S/w14/tgt/release/versus_net`, output to the terminal).
 - **Step 2, next:** swap matches at 2 s, same random fours, everything known, `S/w14/vteams.txt`, fresh seed 7501, 800 games each on the same games:
   (a) Salamence with `r8` against v1.14's moves; (b) the same with our judge in their search (`other=1`).
@@ -53,10 +53,7 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
   **Condition 2 (no worse within the error) met; condition 1 stays failed.** These and the 48.9% all lean about a point down, so a small loss against
   engines can't be ruled out.
 - **v1.14's refit checks** (real games of Dec 30: previews +1.09 ± 0.39 points a game, turns within the error): [PLAYER.md](PLAYER.md), v1.14.
-**Set aside in v1.14:** hidden sets (`TYR_EVEN` stays in the code, off), speeding up, and work on move choice (numbers in [DECISIONS.md](DECISIONS.md)): lessons from our own searches alone don't close
-the gap; a one-turn look on the shortlist dropped; `see=8` 50.2% ± 3.2 against six, so six stays; late widening (off, `00caae275`) gave more nodes, no
-better choices; the `regret` tool **fails its check** (a reference favours the arm that chooses as it does: not for comparing menus). Idea not built: a
-menu joining the network's actions with a few from the glance (`brief.net`). Pass rule: as v1.13's, against v1.13 (`S/te41`).
+**Set aside in v1.14** (hidden sets, speeding up, move-choice work; `regret` fails its check, so don't compare menus with it): [DECISIONS.md](DECISIONS.md).
 
 **v1.14 on the ladder** (Integrator, 15:42 UTC Dec 31): first normal-ladder round, Team S, 250 games: **145-105**, mean opponent 2090, performance
 **2151 ± 45**, peak 2309, no fault. Same team: v1.13 149-102 (opponents 1956, 2026 ± 45), v1.12 159-92 (1953, 2061 ± 47), v1.9 176-75 (1914, 2069 ±
