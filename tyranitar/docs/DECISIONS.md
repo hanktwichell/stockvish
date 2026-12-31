@@ -701,3 +701,10 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   0.0076 (same order); averages -0.0114 to -0.0137 ± 0.004.
 - Reading: all their networks judge measurably better than ours on new games (on Dec 28 best of one was level). Caution: `cand13`'s judge refits with
   lower loss gave nothing in matches. The swap matches (`S/w18/swap.sh`, running since 18:06) are read by the rule already fixed.
+
+## 2026-12-31: swap match (a) does not show the gap is in the turns (ended 20:28 UTC)
+- `mv`: Salamence v1.7's network and move choice against v1.14's moves, 800 games at 2 s, seed 7501, same random fours, everything known: 51.5% ± 3.1
+  for Salamence's side (2,231 / 2,043 ms a turn). By the rule fixed beforehand this is not clearly above 50%, so it does not show the gap is in the turns.
+- Caveat: the range is about 48.4 to 54.6, and Versus's full matches have Salamence v1.6 at only about 52% against us, so the match cannot rule out
+  that the whole (small) gap is in the turns either.
+- No decision yet on what to build. (b) `oj` (our judge in their search) has run since 20:28; v1.15's direction follows it.

@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-31 18:07 UTC
+Updated: 2026-12-31 20:28 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -35,20 +35,19 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
   4,475 newest ladder games (ours 0.4356): -0.0064, -0.0058, -0.0068 (± 0.0040); averaged with ours -0.0090, -0.0102 (`v17-battle`, `v15-preview`; ± 0.0021).
   Best of three, 14,915 of 1,787 (ours 0.4594): -0.0104, -0.0143, -0.0140 (± 0.008); averages -0.0114 to -0.0137 ± 0.004. **All their networks judge
   measurably better on new games** (Dec 28: best of one level). But `cand13`'s lower-loss judge refits gave nothing in matches.
-- **Step 2, running detached since 18:06:** `S/w18/swap.sh`, swap matches at 2 s, same random fours, everything known, `vteams.txt`, seed 7501, 800 games
-  each on the same games: (a) `mv`, Salamence with `r8` against v1.14's moves; then (b) `oj`, with our judge in their search (`other=1`). About 2 to 2.5 h
-  each; results `S/w18/mv.txt`, `oj.txt`, per game `.err`; pair with `S/w14/pair.py`. Run nothing heavy beside them.
+- **Step 2, swap matches** (`S/w18/swap.sh`: 2 s, same random fours, everything known, `vteams.txt`, seed 7501, 800 games on the same games).
+  **(a) `mv` ended 20:28:** Salamence's `r8` and move choice against v1.14's moves: **51.5% ± 3.1** for Salamence's side (2,231 / 2,043 ms a turn).
+  **(b) `oj`, running since 20:28** (our judge in their search, `other=1`; about 2 to 2.5 h): `S/w18/oj.txt`, marker `oj.done`; compare with
+  `python3 S/w14/pair.py S/w18/mv.err S/w18/oj.err`. Run nothing heavy beside it.
 - **Reading, fixed beforehand:** (a) clearly above 50%: the gap is in the turns; then (b) about as good as (a) means their move-choosing/search gains,
   (b) clearly lower means their judge does. (a) not above 50%: the gap is at preview, hidden information or the harness, not the turns.
+- **(a) is not clearly above 50%, so by that rule it does not show the gap is in the turns.** Caveat: its range is about 48.4 to 54.6, and Versus's full matches
+  have Salamence v1.6 at only about 52% against us, so it can't rule out the whole (small) gap being in the turns either. **Nothing decided on what to build;**
+  the direction follows (b).
 - **v1.15's pass rule:** as v1.13's with v1.14 (`S/te42`) to beat: z >= 2.80 over 1,600 games at 2 s, or z >= 1.977 over 3,200; no worse against Salamence
   v1.0 and Dragonite v1.7 on the same games; unit tests; 420-game safety run. The ladder route (ladder evidence plus at least 50% in 800 ladder-setup games) stays.
-- **v1.14's final build passed** (03:41 Dec 31, `S/w17/final.sh`: unit tests, 420 safety games with 0 errors).
-- **Live** (Integrator's report): its checks without AMX passed (tests, hashes, practice 15-0 closed and 2-0 open, slowest preview 7.66 s, move 2.04 s,
-  no fallback, timeout or crash; median 74,500 sims a move against v1.13's 85,000, few games). Sent to Versus too.
-- **The Integrator will send figures at 250 games: relay them to the owner.** It suggests sending a predictor refit only when a 250-game round is near
-  its end, since each switch cuts a round short: a suggestion, no schedule decided.
-- **The owner (about 03:25 Dec 31),** told plainly that it scored 48.9% ± 3.5 against v1.13: "yes, send v1.14 if the final build passes". **An owner's
-  exception to condition 1, not a pass.**
+- **v1.14 sent and live** (final build and the Integrator's checks passed; also sent to Versus) by the owner's exception to condition 1, not a pass ("yes, send v1.14 if
+  the final build passes"). The Integrator sends figures at 250 games a round: relay them to the owner. It suggests sending a refit near a round's end.
 - **v1.14 failed condition 1** (391-409, 48.9% ± 3.5 against v1.13; the rule was at least 50%) and met condition 2 (rivals no worse within the error). All lean
   about a point down, so a small loss against engines couldn't be ruled out then; Versus's matches since show level. Numbers: [DECISIONS.md](DECISIONS.md).
 - **v1.14's refit checks** (real games of Dec 30: previews +1.09 ± 0.39 points a game, turns within the error): [PLAYER.md](PLAYER.md), v1.14.
@@ -88,7 +87,7 @@ The owner's authorisation: **v1.15** ("yes, start on v1.15 with beating Salamenc
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. v1.15: read the swap matches (Running now). Relay the first round's figures; then the next rounds and the rest of Versus's new matches.
+1. v1.15: read swap match (b), then decide the direction (Running now). Relay the first round's figures; then the next rounds and the rest of Versus's new matches.
    Side goal: learn a new opponent quickly (daily refits, stronger learning from earlier games against the same account). Report known and new opponents
    separately in every refit test. Also: measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
 2. Follow the ladder. Still wanted: why gains in our tests don't show there.
