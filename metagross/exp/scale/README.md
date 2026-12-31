@@ -53,6 +53,6 @@ Both on round 1's 300,000 games: `t64` = n122 with `--turn`, 8,000 steps (the co
 - `t128`'s match: **equal time, without matrix tiles** (the ladder's machine), 400 ms a move, one thread a game, 2,000 games against n122; 50.5% or more goes on to 4,000 on a new seed with the range above 50%; then full time.
 - `t128` between 0.002 and 0.004 lower: 300,000 more games once, then the same limit. Under 0.002: dropped.
 
-**Speed without tiles** (Dec 31, 02:40 UTC). `net.rs` is now compiled at both widths (`net`, `wide`; `player::judge` takes the one a file needs), and `tile.rs` has a batched way for machines without matrix tiles (`Mat::go`,
+**Speed without tiles** (Dec 31, 02:27 UTC). `net.rs` is now compiled at both widths (`net`, `wide`; `player::judge` takes the one a file needs), and `tile.rs` has a batched way for machines without matrix tiles (`Mat::go`,
 512-bit instructions) that gives the same numbers as the plain code. First timings, beside a training run and so only rough (`bin/netpair`, µs a position in batches of 25, features included): n122 32 before, 25 to 35 after;
 wide 131 before, 63 to 90 after. To be measured again on an idle machine, before the match at equal time.
