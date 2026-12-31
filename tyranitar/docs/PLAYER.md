@@ -549,6 +549,15 @@ The networks that foresee what ladder opponents do and bring were days old, and 
 
 Replayed on the normal ladder's games of Dec 30, in points of win chance: **previews +1.09 a game (95% +0.70 to +1.48)**; turns +0.13 (-0.05 to +0.31), within the error. The gain for best of three wasn't measured.
 
+**The gain comes from opponents we had already met.** Those 1,523 games were against only 19 opponents, nearly all bots. Split afterwards by whether we had played them before that day:
+
+| opponents | games | v1.14 over v1.13 | v1.14 over no prediction |
+|---|---|---|---|
+| 17 met before | 977 | **+1.47** (+0.92 to +2.03) | +4.89 (+4.22 to +5.55) |
+| 2 new | 546 | +0.35 (-0.19 to +0.90) | -0.12 (-0.92 to +0.68) |
+
+Against the two new ones, counting on any prediction was worth nothing we can measure. The ranges here and above treat every game as separate; with so few opponents the true uncertainty is larger.
+
 **It missed the rule fixed beforehand, and the owner chose to send it anyway.** The rule asked for at least 50% against v1.13 at the ladder's settings; it scored 48.9%. Games between engines barely test how well ladder opponents are foreseen, but every result against engines leans about a point down, so a small loss there can't be ruled out:
 
 | against | games | v1.13 | v1.14 | difference |
