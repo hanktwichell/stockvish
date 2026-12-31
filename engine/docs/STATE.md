@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 21:58 UTC
+Updated: 2026-12-31 23:24 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -42,6 +42,12 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- 2026-12-31 23:24 UTC: **Versus, v1.16 closed against Salamence v1.7, final: 1,066-1,184** (47.4 ±2.0%, 2,250 games, no faults; Elo 1926 ±23, Salamence
+  1950 ±23). Both choose moves with the same engine, so the gap is in what we add. Not `um` (it measurably improves the guesses at
+  sets), nor `hb` and `by=` (memory only; `hb` isn't read by the mover). Never tested by a match: the look itself.
+  **Running: v1.16 without the look against v1.16**, closed sheets, no memory, 1,200 games (`/home/user/cache/v14/r24.sh`, outputs
+  `r24a_`/`r24b_`, then `r24_done`, about 3 h; rerun to resume). Rule, set before any game: 634 or more for "without" reopens
+  the look; anything less and it stays, as ladder games speak for it.
 - 2026-12-31 21:58 UTC: **`pvgrid=1` stays, although the ladder machine now has AMX.** Salamence's own test with tiles (its LOG.md, rule 2) gave
   49.3 ±1.5% against leaving it out: too small to see in a match of ours. Six trial games here with tiles and each setting: no faults.
   What comes next depends on Garchomp's "perfect judge" check (is the evaluation what holds the engines back?), 216 of 500 games
