@@ -1,0 +1,180 @@
+|t:|1798740557
+|gametype|doubles
+|player|p1|Opponent|backersf|1955
+|player|p2|StockvishTyranitar|265|1930
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798740565
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|177/177
+|switch|p2b: Dragapult|Dragapult, L50, F|163/163
+|turn|1
+|
+|t:|1798740568
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Dragapult|Shadow Ball|p1a: Sylveon
+|-damage|p1a: Sylveon|62/100
+|-unboost|p1a: Sylveon|spd|1
+|-damage|p2b: Dragapult|147/163|[from] item: Life Orb
+|move|p2a: Sneasler|Dire Claw|p1a: Sylveon
+|-supereffective|p1a: Sylveon|1
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|
+|upkeep
+|
+|t:|1798740568
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|turn|2
+|
+|t:|1798740570
+|switch|p2a: Rillaboom|Rillaboom, L50, F|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Kingambit
+|-status|p1b: Kingambit|brn
+|move|p1a: Salamence|Hyper Voice|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|97/175
+|-damage|p2b: Dragapult|78/163
+|
+|-heal|p2b: Dragapult|88/163|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|107/175|[from] Grassy Terrain
+|-damage|p1b: Kingambit|94/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798740572
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|88/100 brn
+|move|p2b: Dragapult|Draco Meteor|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|cant|p1b: Kingambit|flinch
+|
+|-heal|p2b: Dragapult|98/163|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|117/175|[from] Grassy Terrain
+|-heal|p1b: Kingambit|94/100 brn|[from] Grassy Terrain
+|-damage|p1b: Kingambit|88/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798740574
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p2b: Dragapult|Draco Meteor|p1a: Sneasler|[miss]
+|-miss|p2b: Dragapult|p1a: Sneasler
+|move|p2a: Rillaboom|Wood Hammer|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|23/100
+|-damage|p2a: Rillaboom|78/175|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-crit|p2b: Dragapult
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|-heal|p1a: Sneasler|29/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|88/175|[from] Grassy Terrain
+|-heal|p1b: Kingambit|94/100 brn|[from] Grassy Terrain
+|-damage|p1b: Kingambit|88/100 brn|[from] brn
+|upkeep
+|
+|t:|1798740578
+|switch|p2b: Garchomp|Garchomp, L50, M|193/193
+|turn|5
+|
+|t:|1798740580
+|switch|p2a: Sneasler|Sneasler, L50, M|177/177
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Sneasler|Fake Out|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|-heal|p1a: Sneasler|34/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|94/100 brn|[from] Grassy Terrain
+|-damage|p1b: Kingambit|88/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1798740583
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p2b: Garchomp|Dragon Pulse|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-heal|p1a: Sneasler|40/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798740583
+|switch|p1b: Salamence|Salamence-Mega, L50, F|100/100
+|turn|7
+|
+|t:|1798740586
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Garchomp|Dragon Pulse|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-crit|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|upkeep
+|turn|8
+|
+|t:|1798740588
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|1/100
+|move|p2b: Garchomp|Power Gem|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|StockvishTyranitar
