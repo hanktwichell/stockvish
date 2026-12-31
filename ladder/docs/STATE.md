@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 04:15 UTC
+Updated: 2026-12-31 05:10 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -93,7 +93,7 @@ All on this session's machine. Raw games are only there; results are pushed at e
 2. Send each round's result to its project at 250 games.
 3. Merge and switch versions **already approved** by the owner, once they pass: Dragonite v1.12 (one round, see above), Tyranitar v1.13 (both ladders), new Ditto versions (singles and doubles).
 4. Merge the Versus project's final match results; refit the ratings with `versus/elo.py`.
-5. **Garchomp test build:** the owner approved an early ladder test (Dec 31, 03:28 UTC, in the manager's session) on Stockvishy or Stockvish Bot, "whichever isn't playing as ditto". Neither is (Ditto has its own account); asked which, the owner answered "stockvish bot", after v1.15's 250 games. First round: normal ladder, one team, 250 games. If the checks aren't done when v1.15 reaches 250, v1.15 goes on with its next team until they are. Before the start: the builder's 600 fault-check games and hand-over page, then timing and practice here. No version number; any fault stops it; its games don't count for its final test.
+5. **Garchomp test build (`garchomp-test`, no version number):** built from `cbc8fc22c` in `$S/garchomp-test`, checked and armed on Dec 31, 05:10 UTC. It takes Stockvish Bot by itself when Dragonite v1.15's round reaches 250 (`setup/switch/g3-setup.js`): 250 normal-ladder games with `d-00`, own memory, then it stops. `guard.sh` has to run (log: `garchomp-guard.log`); it stops the account at any fault. Timing here: previews median 45.5 searches, slowest 7.06 s; slowest move 2.12 s; practice 10-2, no fault. After the first game check its recording (`rec/`), then tell its manager. What Stockvish Bot plays afterwards needs the owner's word.
 6. Start Stockvish 1.0 when its bot rank appears (`https://pokemonshowdown.com/users/stockvish10.json`, group 10).
 
 **Waits on the owner:** memory shared between more models; any other change in how a bot plays; publishing the Fair Play image.
