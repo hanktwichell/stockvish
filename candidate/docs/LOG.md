@@ -3546,7 +3546,7 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 
 ### The ladder build's fault check: passed (04:46 UTC)
 
-- `python3 candidate/match/clean.py candidate/results/phase1/cleann cleann 6`, one look, raw files committed first (2a2907987): **600 games of `g3p` against itself without tiles (300 closed, 300 open), 12,950 moves, no trouble**; slowest move 2,234 ms, slowest preview 6,991 ms. One program file in all (`780c3ff3`). Two turns were mended (our guess at a hidden set had closed moves that Showdown's request left open; the request decided), none odd. By the rule: passed.
+- `python3 candidate/match/clean.py candidate/results/phase1/cleann cleann 6`, one look, raw files committed first (2a2907987): **600 games of `g3p` against itself without tiles (300 closed, 300 open), 12,950 moves, no trouble**; slowest move 2,234 ms, slowest preview 6,991 ms. One program file in all (`780c3ff3`). Two turns, both in unit 1, were mended (what we took to be open to us didn't fit Showdown's request, so the request decided; which belief was wrong isn't in the log), none odd. By the rule: passed.
 - Most memory of one process: engine 220 MB, node 277 MB.
-- Track 4's machine had begun with the earlier script and was stopped after about 10 games of unit 4, then started afresh, because every unit was to come from one commit (81cc5b2d5). I've asked for the faults of those games too, without scores.
+- Track 4's machine had begun with the earlier script and was stopped after about 10 games of unit 4, then started afresh, because every unit was to come from one commit (81cc5b2d5). Those 10 finished games had no fault either (longest move 1,997 ms, preview 6,793 ms, counted by that session with `hunt.py`, no winners read); games cut off by the stop aren't in that count.
 - **What it doesn't show:** 600 games without a fault still allow about 1 in 200 (95%). The programs were warm, and nothing ran beside them.
