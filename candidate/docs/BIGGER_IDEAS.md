@@ -33,7 +33,7 @@ Asked for by the manager, without the January 7 limit. Nothing was played for th
 - **Better guesses at hidden sets:** the next step up in what we know added nothing (53.7 against 54.2).
 - **Not pretending the guess is true:** 49.3 ± 2.4 at full depth.
 - **Longer or wider search, exact endgames, tidier dice:** all causes together +0.72 ± 0.46.
-- **Choosing the four better:** 24 true games a plan found nothing among the plans we list. Plans outside the list are track 6.
+- **Choosing the four better:** 24 true games a plan found nothing among the plans we list. Searching the preview's table ten times as deep gave 50.30 ± 1.35 (track 6).
 - **More human games:** no larger set was found.
 - **Averaging our four engines' moves** (the integrator's test, points a turn on judged positions): 0.45 ± 0.31 better than the best single engine of its day, then 0.62 ± 0.31 worse than the next one. Four engines are also too slow for one core.
 

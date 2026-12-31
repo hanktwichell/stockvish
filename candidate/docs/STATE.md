@@ -21,7 +21,7 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **`g4` = `g3` and track 3's six repairs of what the search believes** (`PATCH=g4.patch bash build/build.sh DIR`). It passed its match against `g3` (Dec 30): 50.29 ± 0.69, **no harm, no gain shown**. **Its 4,000 clean games had no fault** (Dec 31, 04:33): 85,455 moves, slowest 2,335 ms, preview 6,959 ms (`results/phase1/cleang/`). Still to come: the strength test against Salamence v1.6 at 99% on new teams, read by Jan 7. Until then `g3` is the candidate.
 
-**Tracks 2, 3, 4 and 5 are closed** (dropped by their rules; track 3's repairs live on in `g4`). Track 6's 4,000 games are in, unread; track 1 has one arm of ten left. Their sessions read them by their own rules, due 18:00 UTC.
+**Tracks 2 to 6 are closed** (dropped by their rules; track 3's repairs live on in `g4`). **Track 6 too** (Dec 31, 11:08): searches ten times as deep in the preview table gave 50.30 ± 1.35, under its 51.0. Track 1 has one arm of ten left; its session reads it by its own rule, about 12:15 UTC.
 
 **The perfect-judge check runs on the machines of tracks 2, 4, 5 and 3** (parts 0, 2, 3, 1; since 10:14, 10:37, 10:43 and 10:49 UTC Dec 31, about 13 hours each). Is enough left in a better judge that 20 times more training games could bring 1.5 points? Rule, program and reader: [`../judge/`](../judge/README.md); bar 7.2 points a game in the middle; **one look, when all 2,000 games are there**: collect `candidate/tracks/N/raw/judge/judge.K.txt` from the four branches, commit them, then `python3 candidate/judge/read.py FILES`. A pass only puts 900 machine-hours before the manager; nothing of it can enter the build of Jan 8. The idea and two others: [`BIGGER_IDEAS.md`](BIGGER_IDEAS.md).
 

@@ -3655,3 +3655,11 @@ Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the cop
 ## Perfect-judge check: all four parts run (10:49 UTC)
 
 - Part 0 on track 2's machine (10:14), 2 on track 4's (10:37), 3 on track 5's (10:43), 1 on track 3's (10:49). Each first played the four trial games exactly as machine 0 did. One look, when all 2,000 games are there.
+
+
+## Track 6 (deeper searches in the preview's table): dropped at its ceiling (11:09 UTC)
+
+- `g3` with 400 steps a cell against `g3` with 40, 100 cells each, so about eight times the preview time; 4,000 simulator games, open sheets, 1,822 steps a move, development teams: **50.30 ± 1.35 [48.95, 51.65].** Rule: middle under 51.0 stops it. Recounted here from the raw file: the same. The real test is not played.
+- Expected +0.3; happened +0.3. More than +1.65 is ruled out for depth alone; closed sheets and more cells were not in it.
+- Described only: two previews of one position with other dice name the same four and leads in 69.4% ± 4.0 of the cases at 40 steps, 74.5% ± 6.0 at 400.
+- Branch `claude/garchomp-track-6`, f30b2b848; raw committed before reading. **Count: tracks 2 to 6 are closed. Open: track 1** (about 12:15).
