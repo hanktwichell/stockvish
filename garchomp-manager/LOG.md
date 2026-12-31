@@ -1170,3 +1170,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Asked:** "Do you approve these five changes to the final test?" **Answer:** "yes, i approve all five changes".
 - (1) Tyranitar v1.13 with 8,000 games in both its matches; (2) the exploiter part in the simulator; (3) any move within 3 s is fine; (4) refusals nobody could foresee are listed, not counted; (5) the student's 30 runs read as 15 pairs, told to be found after the entry test was read and to make both verdicts easier to reach.
 - **Next:** the builder writes them in, one commit for the rules only; I read it against the five points. Freeze on Jan 8. Bar 5 and best of three stay unplayed and are named beside every result.
+
+## 2026-12-31 04:36: rules commit read, g4's clean games recounted, two newer opponents
+- **Rules** (f02419b4f): read line by line, the five approved points and nothing more. Accepted, not frozen. 28380a90b takes the word "newest" out of what may be claimed.
+- **Newer releases:** Tyranitar v1.14 (fa6ba893b) went live 13 minutes before the owner's yes, whose question called v1.13 the newest; Metagross v0.4 (ef59aac2) came on Dec 30 after the first yes. By the rule accepted on Dec 30 later releases don't count, so v1.13 and v0.3 stay. The owner is told and can change it.
+- **g4's clean games** (f965b42bc), recounted: 4,000 games, 40 units, 85,455 moves, no fault, no refusal; slowest move 2,335 ms, preview 6,959 ms. Passed. Left for g4: the strength test at 99% on new teams. g3 stays the candidate.
+- **Ladder test:** 600 clean games of the portable build still running.
