@@ -1,0 +1,204 @@
+|t:|1798745410
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2336
+|player|p2|Opponent|265|2129
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798745419
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|165/165
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Delphox|Delphox, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1798745421
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Raichu|Fake Out|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798745423
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Delphox|Encore|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|
+|upkeep
+|
+|t:|1798745423
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1798745426
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|move|p2a: Sneasler|Fake Out|p1a: Ninetales
+|-crit|p1a: Ninetales
+|-damage|p1a: Ninetales|111/149
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Ninetales
+|-resisted|p1a: Ninetales|1
+|-damage|p1a: Ninetales|66/149
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798745428
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Ninetales|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Sneasler|43/100
+|-damage|p2b: Kingambit|79/100
+|move|p2a: Sneasler|Close Combat|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Ninetales
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798745429
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|165/165
+|turn|5
+|
+|t:|1798745431
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|62/165
+|move|p2a: Sneasler|Gunk Shot|p1a: Ceruledge|[miss]
+|-miss|p2a: Sneasler|p1a: Ceruledge
+|move|p1b: Raichu|Zap Cannon|p2b: Kingambit
+|-damage|p2b: Kingambit|1/100
+|-status|p2b: Kingambit|par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798745434
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798745436
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Sneasler|Gunk Shot|p1b: Ceruledge|[miss]
+|-miss|p2a: Sneasler|p1b: Ceruledge
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-weather|none
+|upkeep
+|
+|t:|1798745437
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|8
+|
+|t:|1798745439
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|cant|p2b: Kingambit|par
+|
+|upkeep
+|turn|9
+|
+|t:|1798745441
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Basculegion|Liquidation|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|
+|upkeep
+|turn|10
+|
+|t:|1798745443
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Kingambit|Iron Head|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798745446
+|move|p2a: Basculegion|Protect||[still]
+|-fail|p2a: Basculegion
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|StockvishDragonite
