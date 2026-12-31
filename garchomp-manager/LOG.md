@@ -1334,3 +1334,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision:** no second 24 hours of training against g4; the exploiters' results count for both builds. It says nothing about Showdown, where they differ on purpose.
 - **The copy's line in bar 2 is played by E1a** (tuning read once, no number shown). The builder reported its own slip openly: a script changed one line of the bench through a link, before any game; restored.
 - Machine 0 plays fault-search games until about 03:00 UTC.
+
+## 2026-12-31 20:39: the builder's machine came back on another processor
+- Restart at 20:35; no matrix tiles (AMX), so the fault search stops there. Kept: 600 more games of g4 without a fault (17,200 in this search by the builder's count, not recounted by me). Next look when the helpers go on.
+- It plays 600 games of g4 against itself in real Showdown instead (`cleanp`), the check g3 passed before its ladder round. No step toward the ladder by itself; that stays the owner's.
+- Track 1 and the perfect-judge check run elsewhere. One part of the latter is slower (about 05:00); the look stays on the morning of January 1.
