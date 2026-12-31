@@ -59,7 +59,7 @@ pub fn learn(a: &[Vec<TeamChoice>; 2], cells: &[(usize, usize, f64, f64)], kern:
 /// Solves the preview for `me` over weighted worlds. `subset`: only this many random options a side (self-play).
 /// `past`: what earlier games say of them and of our plans against them. `habit`: what people on the ladder pick.
 /// `wide`: a slower, better judge, asked about the likeliest world alone; where it differs from `net` there it corrects all worlds. The searches are `net`'s.
-pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, past: Option<&Past>, habit: Option<&Habit>, wide: Option<(&Net, &mut Store)>) -> Picked {
+pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, past: Option<&Past>, habit: Option<&Habit>, wide: Option<(&Net, &mut Store)>, look: Option<(f32, &Net, &mut Store)>) -> Picked {
     let t0 = Instant::now();
     let mut r = Xoshiro::new(seed);
     let mut sub = |n: usize| { let mut o = options(n); if subset > 0 && o.len() > subset { for i in 0..subset { let j = i + r.random((o.len() - i) as u32) as usize; o.swap(i, j); } o.truncate(subset); } o };
@@ -79,7 +79,16 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
     }
     // `m`: win chance of side 0 as known so far. `g` is the game played on it: an opponent met before partly does what it
     // did then (a shift of each of our options' values), and our options carry their earlier results.
-    let raw = g.m.clone(); let mut m = raw.clone();
+    let raw = g.m.clone();
+    // `look`: a second opinion of every start by a network that learnt from ladder games; the searches correct the first only
+    let eye: Option<(f32, Vec<f32>)> = look.map(|(share, n2, st2)| {
+        let mut l = vec![0f32; n[0] * k]; let mut all = 0f32;
+        for (w, b) in worlds { if all > 0.0 && t0.elapsed() * 2 > time { break; } for i in 0..n[0] { let row: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect(); for (j, v) in n2.values(&row.iter().collect::<Vec<_>>(), st2).into_iter().enumerate() { l[i * k + j] += w * v } } all += w; if st2.full() { *st2 = Store::new() } }
+        l.iter_mut().for_each(|x| *x /= all); (share, l)
+    });
+    let blend = |m: Vec<f32>| -> Vec<f32> { match &eye { Some((s, l)) => m.iter().zip(l).map(|(m, l)| (1.0 - s) * m + s * l).collect(), None => m } };
+    let mut m = blend(raw.clone());
+    if eye.is_some() { g.m.copy_from_slice(&m) }
     let trust = past.map_or(0.0, |x| x.trust(p.pgames, p.pmost)).max(if habit.is_some() { p.wont } else { 0.0 }); let bonus = past.map_or(vec![], |x| x.ours(&a[me]));
     let sign = if me == 0 { 1.0 } else { -1.0 };
     // what a strong player would do without being exact, from the game as it stands
@@ -128,7 +137,7 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
             // a searched value replaces the network's; one search of one world counts as much as the network's guess
             if !p.learn { m[bq] = (sum[bq] + raw[bq]) / (done[bq] as f32 + 1.0) }
             if refined % 4 == 0 {
-                if p.learn { let c: Vec<_> = (0..done.len()).filter(|&q| done[q] > 0).map(|q| (q / k, q % k, done[q] as f64, (sum[q] / done[q] as f32 - raw[q]) as f64)).collect(); m = learn(&a, &c, &KERN).iter().zip(&raw).map(|(d, r)| (r + d).clamp(0.0, 1.0)).collect() }
+                if p.learn { let c: Vec<_> = (0..done.len()).filter(|&q| done[q] > 0).map(|q| (q / k, q % k, done[q] as f64, (sum[q] / done[q] as f32 - raw[q]) as f64)).collect(); m = learn(&a, &c, &KERN).iter().zip(&raw).map(|(d, r)| (r + d).clamp(0.0, 1.0)).collect(); m = blend(m) }
                 for s in 0..2 { for q in g.reg[s].iter_mut() { *q *= 0.5 } } v = play(&mut g, &m, 200);
             }
         }
