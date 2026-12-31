@@ -1185,3 +1185,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Timing beside live games: 18 previews, median 45.5 searches (lowest 28), slowest 7.06 s; 38 moves twice, slowest 2.12 s. No `pvgrid=1` needed. Practice with the real client on a local server: 12 games, no fault, slowest move 2.56 s, preview 7.12 s, every choice recorded.
 - Its program was built with another compiler version than the one of the 600 clean games (same source and networks), so those games cover it by source, not by file. The guard stops the account at the first fault.
 - Starts by itself when the account's running round reaches 250, about 08:00 UTC. d-00, normal ladder, 250 games, up to 3 at once, own memory file.
+
+## 2026-12-31 06:24: comparison for the ladder round; idle helpers look for rare faults
+- **Comparison** (18112ce0f, builder's count, not recounted): 200 closed games of the ladder build against the human-like player. First guess right: both moves without targets 21.8% [18.8, 24.7], leads 13.0% [8.3, 17.7], leads and back 5.0% [2.0, 8.1]. The guess got 33.7% in the forecast, so it is too sure of itself against this player. A model, not a person: no lever.
+- **Helpers idle since about 02:42 to 05:30.** Proposed: clean games of g4 in units until Jan 3, stopping for anything with a date. Rule: every fault read by hand, mended in both builds if possible, no score read. Why: bar 6 falls with one fault in 118,600 games, and only 1 in about 6,700 is ruled out.
