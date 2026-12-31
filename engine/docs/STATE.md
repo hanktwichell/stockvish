@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 21:55 UTC
+Updated: 2026-12-31 21:58 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -42,6 +42,10 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- 2026-12-31 21:58 UTC: **`pvgrid=1` stays, although the ladder machine now has AMX.** Salamence's own test with tiles (its LOG.md, rule 2) gave
+  49.3 ±1.5% against leaving it out: too small to see in a match of ours. Six trial games here with tiles and each setting: no faults.
+  What comes next depends on Garchomp's "perfect judge" check (is the evaluation what holds the engines back?), 216 of 500 games
+  at 20:30 UTC, due about 10:00 UTC on Jan 1. v1.16's round with d-00 stood at 72-28 at about 21:55 UTC.
 - 2026-12-31 21:55 UTC: **v1.17 did not pass with open sheets: 595-605 against v1.16** (49.6 ±2.8% over 1,200 games; bar 600, set beforehand;
   no faults). Best of three stays with v1.16, and the best-of-three fault check is not run. The normal ladder's plan is
   unchanged: v1.17 passed its closed-sheet test (618-582) and follows v1.16's round with d-00. Both matches together:
