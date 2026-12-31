@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 15:20 UTC
+Updated: 2026-12-31 15:50 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -92,6 +92,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Versus:** v1.14's and v1.14.1's eight matches are final and merged; v1.15's two (salamence31, tyranitar29) have live pages.
 
 ## Next steps
+
+- **Tyranitar v1.14's round 1 is read:** Team S Snow 145-105, performance 2151 ± 45 against opponents of 2090 (v1.13 2026 ± 45 against 1956). Fit: +24 ± 70 over v1.13, +10 ± 87 over v1.12, so no proven gain. Round 2 (t-garchompz-floette) runs since 15:36 UTC.
 
 - **Metagross v0.4, Team A finished 110-140** (performance 1920 ± 47; v0.3 154-97, 1944 ± 46). `ladder_fit.py`: 91 ± 80 below v0.3, and 89 ± 85 below with Team S Snow. No fault found; one strong opponent beat it 54-12. Posted on PR 3. Round 3 (x-forge-floette-kingambit) runs since 14:14 UTC. Going back to v0.3 would need the owner's yes.
 
