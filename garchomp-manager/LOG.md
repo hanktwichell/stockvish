@@ -1240,3 +1240,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Rule (written before):** 1,000 games against Metagross v0.2 at full times; counts at 55 or more in the middle; one look, after the same-game check on all three machines.
 - **Result (raw f020374362, recounted by me):** 71.60 ± 2.42, 500 pairs. Counts. The builder had expected 58, far too low.
 - **Meaning:** both exploiters count in the final test. The copy scored between 62 and 72 against g3 in its tuning games at a fifth of the times. Bar 2 (at most 55) will almost surely read "not met"; the odds stay under 2 in 100. The 71.60 is against Metagross v0.2, not against us.
+
+## 2026-12-31 11:09: Track 6 (deeper searches at preview) dropped at its ceiling
+
+- **Rule (on its page before the run):** g3 with 400 steps a cell against g3 with 40, eight times the preview time, 4,000 games, open sheets; under 51.0 in the middle: stop.
+- **Result (raw on `claude/garchomp-track-6`, 6a16f483d, committed before reading; recounted by me):** 50.30 ± 1.35. Expected +0.3, happened +0.3.
+- **Decision:** dropped. Not covered: closed sheets, more cells instead of deeper ones. A gain up to about 1.6 with eight times the time isn't ruled out, but no real preview has that time.
+- **Belief now:** tracks 2 to 6 are closed; only track 1 is open, its last arm due about 12:15 UTC.
+- **Idle machine (track 6):** joins the fault search until something with a rule needs it.
