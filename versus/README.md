@@ -49,6 +49,13 @@ Commit messages from before that day use other numbers for some versions; the li
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
 games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
 
+## Dragonite v1.17 against the newest versions, closed sheets, without AMX
+
+Running since December 31, 2026: Dragonite v1.17 (`9b7b26e7`) against Salamence v1.7 (`a8775b4b`), Tyranitar v1.14 (`fa6ba893`) and Metagross v0.4 (`ef59aac2`), 2,250 games with closed sheets each, played like the rounds below.
+
+Dragonite v1.17 is v1.16 with one setting changed: at team preview, what its own network thinks of the matchup counts for 0.6 instead of 0.3. Its own test found it about as strong as v1.16 (618-582), so expect a small difference at most.
+It hasn't been tested with open sheets yet; v1.16 stays the newest there.
+
 ## Salamence v1.7 against the newest versions, without AMX
 
 Running since December 31, 2026: Salamence v1.7 (`a8775b4b`) against Dragonite v1.16 (`176bfa58`), Tyranitar v1.14 (`fa6ba893`) and Metagross (v0.4, `ef59aac2`, with closed sheets and v0.3, `54f7c92e`, with open ones):
@@ -61,7 +68,7 @@ Salamence v1.7 is v1.6 with a new battle network and a few repairs. Its own test
 Running since December 31, 2026: Dragonite v1.16 (`176bfa58`) against Tyranitar v1.14 (`fa6ba893`) and Metagross (v0.4, `ef59aac2`, with closed sheets and v0.3, `54f7c92e`, with open ones):
 2,250 games with closed sheets and 2,025 games in sets of three with open sheets for each pair, played like the rounds below. Its matches against Salamence v1.7 are in the section above.
 
-Dragonite v1.16 is v1.14.1 with a new mover: Salamence v1.7's program (`a8775b4b`), which has a new battle network. Unlike v1.15 it leaves every move to that mover. Its own test found it about as strong as v1.14.1 with open sheets too (621-579), so it is now the newest version in both formats.
+Dragonite v1.16 is v1.14.1 with a new mover: Salamence v1.7's program (`a8775b4b`), which has a new battle network. Unlike v1.15 it leaves every move to that mover. Its own test found it about as strong as v1.14.1 with open sheets too (621-579).
 
 - **Dragonite v1.16 beat Metagross v0.4 1,436-814 (63.8% ± 2.1) with closed sheets.** It did 11.2 points better (± 3.1) than v1.15 did. See `results/metagross20/RESULTS.md`.
 - **Dragonite v1.16 and Tyranitar v1.14 are close to level with closed sheets: 1,152-1,098 (Dragonite 51.2% ± 2.1).** It did 6.8 points better (± 3.0) than v1.15 did. See `results/tyranitar38/RESULTS.md`.
