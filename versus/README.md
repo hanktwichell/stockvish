@@ -74,6 +74,7 @@ Dragonite v1.16 is v1.14.1 with a new mover: Salamence v1.7's program (`a8775b4b
 
 - **Dragonite v1.16 beat Metagross v0.4 1,436-814 (63.8% ± 2.1) with closed sheets.** It did 11.2 points better (± 3.1) than v1.15 did. See `results/metagross20/RESULTS.md`.
 - **Dragonite v1.16 and Tyranitar v1.14 are close to level with closed sheets: 1,152-1,098 (Dragonite 51.2% ± 2.1).** It did 6.8 points better (± 3.0) than v1.15 did. See `results/tyranitar38/RESULTS.md`.
+- **Dragonite v1.16 beat Tyranitar v1.14 1,102-923 (54.4% ± 1.9) with open sheets**, and 370-305 in sets. It did 3.9 points better (± 2.9) than v1.14.1 did. See `results/tyranitar39/RESULTS.md`.
 
 ## Tyranitar v1.14 against the newest versions, without AMX
 
