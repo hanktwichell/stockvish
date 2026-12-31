@@ -1,0 +1,155 @@
+|t:|1798715017
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1922
+|player|p2|Opponent|backersf|2071
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798715026
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798715029
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Sylveon|Hyper Voice|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Indeedee|95/177
+|move|p1a: Indeedee|Psychic|p2a: Salamence
+|-damage|p2a: Salamence|70/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798715032
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Indeedee|41/177
+|move|p2b: Sylveon|Hyper Voice|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1798715035
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798715039
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|move|p2a: Salamence|Hyper Voice|p1a: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Basculegion|137/210
+|-damage|p1b: Dragonite|113/168
+|move|p2b: Sylveon|Hyper Voice|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Basculegion|32/210
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Basculegion|Last Respects|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|upkeep
+|
+|t:|1798715041
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798715043
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Basculegion|[spread] 
+|-activate|p1a: Basculegion|move: Protect
+|-activate|p1b: Sneasler|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798715046
+|move|p2b: Sylveon|Detect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Basculegion|Last Respects|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798715046
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|6
+|
+|t:|1798715048
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Sylveon|Quick Attack|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Sneasler|Dire Claw|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798715050
+|move|p2b: Sylveon|Quick Attack|p1b: Sneasler
+|-damage|p1b: Sneasler|92/155
+|move|p1b: Sneasler|Dire Claw|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|47/100
+|-damage|p1b: Sneasler|77/155|[from] item: Life Orb
+|move|p2a: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Sneasler
+|
+|win|Opponent
