@@ -1,5 +1,18 @@
 # For the integrator: Stockvish Salamence
 
+## v1.7
+- **Build it from commit `a8775b4bb`** (`a8775b4bbb6901786c6681964bb8af6df2a9ae80`), not from the tip or from main: that source made the program that was tested (sha256 `b42c12f9b069e629b1aa52a742d7e4da0b5b1ad86141311d34853cac39d31e3b` on the machine it was tested on; the folder it is built in changes the sum). It is the program you timed on December 31. Use the harness of the same commit: some of the repairs are in it.
+- **Settings: v1.6's and `:w8=battle`**:
+  - `SAL_SET="floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own:pvgrid=1:w8=battle"`; **`$SAL_NET` not set**
+  - player line, memory file and `pv=7200` as v1.6
+  - keep the folder it was built in: networks and habits are found from there
+- **8 bits need AVX-512 VNNI.** On a processor without it (a restart can move the machine to another one) the program uses the ordinary weights by itself. The network has the shape of v1.6's, so it should then be about as fast as v1.6; v1.7 can go on playing. Not tested separately.
+- New: battle network `nets/v17-battle.bin` (sha256 `dcc70495...`), made by Garchomp's builder with eight more rounds of self-play from ours; Dragonite's repairs `c9e44f272` and `87560e141` (Leech Seed, Glaive Rush, Destiny Bond, binding moves, Curse, Protect after Baton Pass; HP at the middle of its percentage, formes changed in battle, Mega's Trace); Garchomp's repair of two rare illegal answers.
+- Results without AMX: battle network against v1.6's in the simulator 51.5% +- 0.65 (16,000 games). In Showdown against Dragonite v1.15 and Tyranitar v1.13, 2,400 games at 1 s a move and 4 s of preview: 1,345 wins, v1.6 1,339 on the same games, +0.3 +- 2.6 points, **which does not show it to be stronger.** By the rule set beforehand (at least as many wins, no fault of its own) it passes.
+- No illegal answer, crash or time-out in the 2,400 games. Slowest at those settings: move 1.4 s, preview 4.3 s. On the ladder machine (yours, December 31): previews at most 7.35 s, median 72.5 searches.
+- To check there before any game: as v1.6, the preview's info line should end in `judge both`.
+- Not tested: people, open sheets and best of three in Showdown.
+
 ## v1.6
 - **Build it from commit `8b0896f8a`**, not from the tip or from main: that source made the program that was tested (sha256 `6f7ea2d67a5246ec18272791fb784fcfff9c4a14edcab554db53cce6af69806b` on the machine it was tested on; the folder it is built in changes the sum).
 - **For machines without AMX, such as the ladder's.** Same two networks as v1.5 (sums below), and one more setting, `pvgrid=1`:

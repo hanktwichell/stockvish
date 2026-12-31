@@ -881,3 +881,12 @@ changes in v1.7.
   played plans now, not less (0.51 against 0.41 log odds), and the drop is broad over teams (mean correlation 0.14 over
   12 teams before, 0.04 over 10 now). Not done: the split by "was it the search's favourite". Next there: the same games
   with `v17-battle.bin`, and `lshare=0.6`'s result, about 13:20 UTC. We don't build on the look before that.
+
+**v1.7's match: passed, level with v1.6** (13:25 UTC, Dec 31; all 4,800 games, read once). The candidate `a8775b4bb` won 1,345 of 2,400 and v1.6 1,339 on the same games: +0.25 [-2.4, +2.9] points. By the rule (at least as many wins, no fault of its own) **`a8775b4bb` is Salamence v1.7**. Showdown does not show it to be stronger; the case for that is the simulator's 51.5% +- 0.65.
+
+| Opponent | v1.7 | v1.6 | v1.7 minus v1.6 |
+|---|---|---|---|
+| Dragonite v1.15 | 703-497, 58.6% [55.9, 61.3] | 713-487, 59.4% [56.8, 62.0] | -0.8 [-4.5, +2.9] |
+| Tyranitar v1.13 | 642-558, 53.5% [50.9, 56.1] | 626-574, 52.2% [49.6, 54.8] | +1.3 [-2.4, +5.0] |
+
+No refused answer, crash or time-out on any side; slowest move 1.4 s, slowest preview 4.3 s.
