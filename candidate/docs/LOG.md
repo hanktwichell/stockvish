@@ -3736,3 +3736,12 @@ By the manager's word (15:56). Units 1801 to 2000 of `cleanh`: the same job, rul
 - **Passes if** no illegal move, stand-in move, timeout or crash, no move over 3 s, no preview over 8 s. Refusals for something hidden are listed. Any fault is read by hand. One look, after unit 6. No score is read.
 - **Expected:** no fault. **It doesn't mean** `g4` goes to the ladder; that is the owner's word, and `g3` stays the candidate. It says nothing about the speed of the ladder's own machine.
 - `pairs.sh` learns the job; the other jobs run as before, but the runner's fingerprint changes.
+
+## Dec 31, 22:48 UTC: g4 without tiles: 600 clean games, no fault: PASSED
+
+Job `cleanp`, read once by its rule. Raw: `results/phase1/cleanp/`, output `look.txt`.
+- 600 games, half closed and half open, 12,516 moves: no illegal or stand-in move, no timeout, no crash, no refusal, no turn mended or odd. Slowest move 2,432 ms, slowest preview 7,028 ms. Most memory: 158 MB for the program, 262 MB for the match's node.
+- As expected. `g4` now has the fault check `g3` had before its ladder round. **Not done for `g4`:** the timing check on the ladder's own machine, and the owner's word. `g3` stays the candidate.
+- 600 games without a fault only say: fewer than about 1 fault in 200 games (95%) for this program by itself.
+
+**Next on this machine: job `cleanq`,** units 2001 on: the fault search `cleanh` with the portable program and no tiles, same teams (development and the wide pool), same recordings, same rule: any fault is read by hand at once. It is another program file of the same code, so its games are shown beside the search's count, never added into it. Looks at the search's looks. Until Jan 3 or until the machine is needed. Expected: nothing.
