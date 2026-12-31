@@ -3586,3 +3586,9 @@ Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the cop
 - After the look I also printed the open and closed halves of each setting. Nothing was chosen from them.
 - **Entry test (rule unchanged, `final/bar2/README.md`):** against Metagross v0.2, development teams, full times, 1,000 games in 10 runs, seed 97100; counts at 55 or more in the middle. Expected 58 (54 to 62), 80% that it counts. One look, `read.py copy DIR`, when all ten runs are in.
 - **Where:** the idle machines of track 5 (runs 0 to 3), track 4 (4 to 7) and track 3 (8 and 9), each run whole on one machine, at most four at once, nothing beside it. So the fault search on the helpers needn't stop. By the speed of the settings about 4 hours.
+
+
+## 07:03: the copy's entry test: another program file on track 4's machine; the look waits for the same-game check
+
+- Track 4 reports program `3cff2c0f`, neither of the two known files (`aad78ad6`, `fc15473b`). Likeliest cause, not shown: the program contains its own source folder, and that machine's is another. Its games go on.
+- **Before the look:** all three machines run `samegame` after their games; every line must equal `final/bar2/samegame.txt`. If one differs, the manager is told before anything is read. What the check doesn't cover: it plays the student and both victims, not the copy's own few lines of asking and answering.
