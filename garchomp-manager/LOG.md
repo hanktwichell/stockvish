@@ -1202,3 +1202,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Found:** Salamence's v1.7 candidate (`a8775b4bb`) is v1.6 plus repairs plus our network r8 with 8 bits in battle: 51.5 ± 0.65 against v1.6's battle network over 16,000 games (their count, not recounted). Its match with v1.6 is due about 13:30 UTC.
 - **Meaning:** our 50.78 ± 0.68 over v1.6 doesn't show that we are better than v1.7. Expected: close to even. The final test stays as approved, against v1.6.
 - **Asked of the builder:** what still differs from v1.7 and what each part is worth; if v1.7 passes, a separate match of g4 against it with the rule written first; what could put us clearly above it by January 7. Also whether the third program file of the copy's entry test comes from the same commit and compiler.
+
+## 2026-12-31 08:34: The ladder round has begun
+
+- **Read:** the integrator's message: first ladder game of the Garchomp test build (`g3`) at 08:33 UTC. A win in 7 turns, all 9 decisions its own, no fault, slowest move 1,987 ms, preview 6,809 ms, recording complete.
+- **Rule (unchanged):** 250 games with team d-00 whatever the score; any fault stops it; nothing is tuned on the score and no strength is claimed. Same team before: Dragonite v1.14.1 181-69, v1.15 152-98 (integrator's counts).
