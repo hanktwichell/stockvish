@@ -1,7 +1,71 @@
 {
  "about": "Random singles ladder games, newest first. Written by ladder/record-random.js.",
- "updated": "2026-12-31T23:25:01.597Z",
+ "updated": "2026-12-31T23:35:21.470Z",
  "games": [
+  {
+   "room": "battle-gen9randombattle-2737175970",
+   "date": "2026-12-31T23:29:19Z",
+   "result": "loss",
+   "turns": 47,
+   "version": "ditto-singles-1.6",
+   "bot": "StockvishDitto",
+   "rating": 2405,
+   "ratingAfter": 2370,
+   "oppRating": 2069,
+   "opp": "0182b7b3a3",
+   "oppBot": null,
+   "ourTeam": [
+    "Infernape",
+    "Kingdra",
+    "Solgaleo",
+    "Uxie",
+    "Salamence",
+    "Gholdengo"
+   ],
+   "oppTeam": [
+    "Skeledirge",
+    "Granbull",
+    "Chi-Yu",
+    "Scyther",
+    "Appletun",
+    "Eternatus"
+   ],
+   "decisions": 55,
+   "missed": 0,
+   "replay": null
+  },
+  {
+   "room": "battle-gen9randombattle-2737174485",
+   "date": "2026-12-31T23:24:41Z",
+   "result": "win",
+   "turns": 32,
+   "version": "ditto-singles-1.6",
+   "bot": "StockvishDitto",
+   "rating": 2391,
+   "ratingAfter": 2405,
+   "oppRating": 2283,
+   "opp": "477bcd8316",
+   "oppBot": null,
+   "ourTeam": [
+    "Houndstone",
+    "Mabosstiff",
+    "Tentacruel",
+    "Swanna",
+    "Jolteon",
+    "Tropius"
+   ],
+   "oppTeam": [
+    "Muk",
+    "Ting-Lu",
+    "Diancie",
+    "Cinccino",
+    "Flamigo",
+    "Garchomp"
+   ],
+   "decisions": 38,
+   "missed": 0,
+   "replay": "https://replay.pokemonshowdown.com/gen9randombattle-2737174485"
+  },
   {
    "room": "battle-gen9randombattle-2737174104",
    "date": "2026-12-31T23:23:32Z",
@@ -30,6 +94,36 @@
     "Grimmsnarl"
    ],
    "decisions": 20,
+   "missed": 0,
+   "replay": null
+  },
+  {
+   "room": "battle-gen9randombattle-2737173666",
+   "date": "2026-12-31T23:22:12Z",
+   "result": "win",
+   "turns": 19,
+   "version": "ditto-singles-1.6",
+   "bot": "StockvishDitto",
+   "rating": 2386,
+   "ratingAfter": 2391,
+   "oppRating": 2059,
+   "opp": "6fa0a00145",
+   "oppBot": null,
+   "ourTeam": [
+    "Barraskewda",
+    "Magearna",
+    "Mewtwo",
+    "Regigigas",
+    "Blastoise"
+   ],
+   "oppTeam": [
+    "Exeggutor-Alola",
+    "Toxtricity",
+    "Cinccino",
+    "Diancie",
+    "Palkia-Origin"
+   ],
+   "decisions": 22,
    "missed": 0,
    "replay": null
   },
