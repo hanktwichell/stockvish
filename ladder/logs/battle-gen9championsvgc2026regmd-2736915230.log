@@ -1,0 +1,159 @@
+|t:|1798714602
+|gametype|doubles
+|player|p1|Opponent|2|1858
+|player|p2|StockvishMetagross|170|1933
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798714611
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798714617
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|196/207
+|cant|p2a: Kingambit|flinch
+|move|p1a: Dragapult|Dragon Darts|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|107/168
+|-anim|p1a: Dragapult|Dragon Darts|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|165/207
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798714622
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p2b: Dragonite|Dragon Pulse|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|71/100
+|move|p1b: Sneasler|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|
+|upkeep
+|turn|3
+|
+|t:|1798714630
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Dragonite
+|-damage|p2b: Dragonite|35/168
+|move|p2b: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|9/100
+|move|p2a: Basculegion|Liquidation|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798714637
+|switch|p1b: Dragapult|Dragapult, L50, M|100/100
+|move|p2a: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798714638
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798714643
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|move|p1a: Sneasler|Fake Out||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Fake Out|[of] p1a: Sneasler
+|move|p1b: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|move|p2a: Basculegion|Liquidation|p1a: Sneasler
+|-damage|p1a: Sneasler|8/100
+|
+|upkeep
+|turn|6
+|
+|t:|1798714645
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798714647
+|switch|p2a: Kingambit|Kingambit, L50, F|165/207
+|turn|7
+|
+|t:|1798714649
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Kingambit|Iron Head|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|68/100
+|cant|p1b: Basculegion|flinch
+|
+|upkeep
+|turn|8
+|
+|t:|1798714651
+|move|p2a: Kingambit|Low Kick|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p2b: Farigiraf|Psychic|p1b: Basculegion
+|-damage|p1b: Basculegion|25/100
+|move|p1b: Basculegion|Last Respects|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|68/207
+|
+|upkeep
+|turn|9
+|
+|t:|1798714653
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|StockvishMetagross
