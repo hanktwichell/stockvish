@@ -90,3 +90,9 @@ The limit is read on the same records as before (the last 2% of round 1's twelve
 
 While its games are played, the design is already in the engine (`src/pairs.rs`; `player::judge` sees from the file which network it is): `train/check.py` with `p128` on 3,000 recorded positions, win chance within 1e-6 and scores within 1e-5 of PyTorch,
 with tiles, without, and by the plain code. To be timed when the machine is idle.
+
+**Result (Dec 31, 14:35 UTC): passed. `q128` 0.3471 on round 1's held-out records (n122 0.3525; `p128` 0.3524, better by 0.0054 ± 0.0015).** Kept as `nets/q128.bin`, sha256 `2806b9e91a3c2010d5c967ce11d6940f96ee2cb74ddfa980b90c7c100b345073`.
+Same numbers in the engine to 1e-6. Idle, without tiles, features included, batches of 25/7/1: 66/75/124 µs a position against n122's 34/37/39 (103/114/149 before the places of fainted Pokémon were left out of the sums).
+
+## `q128` in play (the rule of `t128`'s matches, as set above)
+`match.sh`: 400 ms a move for both, no tiles, 2,000 games (seed 95). 50.5% or more: 4,000 more on seed 96, whose 95% range must lie above 50%. Then full time against v0.4 before it is offered for the ladder.

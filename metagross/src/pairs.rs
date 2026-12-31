@@ -45,44 +45,49 @@ pub struct Pairs {
 /// Token of a feature row (own four 0-3, the foe's 5-8).
 #[inline] fn tok(t: usize) -> usize { t + t / 4 }
 
-/// Attention within one position: ten rows of 3·D in, ten of D out. `bias`: [head][i], sixteen a row, dead places at -1e9.
+/// Attention within one position: its `n` live tokens' rows of 3·D in, as many of D out. `bias`: [head][place], sixteen a row; `live`: the places that hold a token.
 fn attend(qkv: &[f32], bias: &[[f32; 16]], live: u16, mix: &mut [f32]) {
-    assert!(qkv.len() == T * 3 * D && mix.len() == T * D && bias.len() == H * T);
+    let n = live.count_ones() as usize;
+    assert!(n <= T && qkv.len() == n * 3 * D && mix.len() == n * D && bias.len() == H * T);
     #[cfg(target_arch = "x86_64")]
     if crate::net::fast::ok() { unsafe { attend512(qkv.as_ptr(), bias, live, mix.as_mut_ptr()) } return; }
-    for hd in 0..H { for t in 0..T {
+    let at: Vec<usize> = (0..T).filter(|t| live >> t & 1 == 1).collect();
+    for hd in 0..H { for t in 0..n {
         let q = &qkv[t * 3 * D + hd * 16..][..16];
         let mut a = [0f32; T];
-        for u in 0..T { let k = &qkv[u * 3 * D + D + hd * 16..][..16]; a[u] = if live >> u & 1 == 1 { 0.25 * q.iter().zip(k).map(|(x, y)| x * y).sum::<f32>() + bias[hd * T + t][u] } else { f32::NEG_INFINITY } }
-        crate::judge::softmax(&mut a);
+        for u in 0..n { let k = &qkv[u * 3 * D + D + hd * 16..][..16]; a[u] = 0.25 * q.iter().zip(k).map(|(x, y)| x * y).sum::<f32>() + bias[hd * T + at[t]][at[u]] }
+        crate::judge::softmax(&mut a[..n]);
         let out = &mut mix[t * D + hd * 16..][..16];
         out.fill(0.0);
-        for u in 0..T { for i in 0..16 { out[i] += a[u] * qkv[u * 3 * D + 2 * D + hd * 16 + i] } }
+        for u in 0..n { for i in 0..16 { out[i] += a[u] * qkv[u * 3 * D + 2 * D + hd * 16 + i] } }
     } }
 }
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f")]
 unsafe fn attend512(qkv: *const f32, bias: &[[f32; 16]], live: u16, mix: *mut f32) {
     use std::arch::x86_64::*;
+    let n = live.count_ones() as usize;
+    let on: __mmask16 = (1u16 << n) - 1;
     for hd in 0..H {
         let mut kt = [[0f32; 16]; 16];
-        for u in 0..T { for i in 0..16 { kt[i][u] = *qkv.add(u * 3 * D + D + hd * 16 + i) } }
+        for u in 0..n { for i in 0..16 { kt[i][u] = *qkv.add(u * 3 * D + D + hd * 16 + i) } }
         let mut k = [_mm512_setzero_ps(); 16];
         for i in 0..16 { k[i] = _mm512_loadu_ps(kt[i].as_ptr()) }
         let mut v = [_mm512_setzero_ps(); T];
-        for u in 0..T { v[u] = _mm512_loadu_ps(qkv.add(u * 3 * D + 2 * D + hd * 16)) }
-        for t in 0..T {
-            if live >> t & 1 == 0 { _mm512_storeu_ps(mix.add(t * D + hd * 16), _mm512_setzero_ps()); continue; }
+        for u in 0..n { v[u] = _mm512_loadu_ps(qkv.add(u * 3 * D + 2 * D + hd * 16)) }
+        let mut left = live;
+        for t in 0..n {
+            let place = left.trailing_zeros() as usize; left &= left - 1;
             let q = qkv.add(t * 3 * D + hd * 16);
-            let mut a = _mm512_loadu_ps(bias[hd * T + t].as_ptr());
+            let mut a = _mm512_maskz_compress_ps(live, _mm512_loadu_ps(bias[hd * T + place].as_ptr()));
             for i in 0..16 { a = _mm512_fmadd_ps(_mm512_set1_ps(*q.add(i) * 0.25), k[i], a) }
-            let a = _mm512_mask_mov_ps(_mm512_set1_ps(-1e30), live, a);
-            let e = _mm512_maskz_mov_ps(live, crate::net::fast::exp(_mm512_max_ps(_mm512_sub_ps(a, _mm512_set1_ps(_mm512_reduce_max_ps(a))), _mm512_set1_ps(-80.0))));
+            let a = _mm512_mask_mov_ps(_mm512_set1_ps(-1e30), on, a);
+            let e = _mm512_maskz_mov_ps(on, crate::net::fast::exp(_mm512_max_ps(_mm512_sub_ps(a, _mm512_set1_ps(_mm512_reduce_max_ps(a))), _mm512_set1_ps(-80.0))));
             let w = _mm512_mul_ps(e, _mm512_set1_ps(1.0 / _mm512_reduce_add_ps(e)));
             let mut ws = [0f32; 16];
             _mm512_storeu_ps(ws.as_mut_ptr(), w);
             let mut o = _mm512_setzero_ps();
-            for u in 0..T { o = _mm512_fmadd_ps(_mm512_set1_ps(ws[u]), v[u], o) }
+            for u in 0..n { o = _mm512_fmadd_ps(_mm512_set1_ps(ws[u]), v[u], o) }
             _mm512_storeu_ps(mix.add(t * D + hd * 16), o);
         }
     }
@@ -148,17 +153,23 @@ impl Pairs {
         if fs.is_empty() { return vec![]; }
         let (np, nl) = (fs.len(), self.layers.len());
         let up = |r: usize| r.next_multiple_of(16);
-        let (r8, r10) = (np * 8, np * T);
+        // only the places that hold a Pokémon, and the fields, get rows: `mons` lists the first, `off` says where a position's rows start
+        let mons: Vec<(usize, usize)> = (0..np).flat_map(|p| (0..8).map(move |t| (p, t))).filter(|&(p, t)| fs[p].ids[t][0] > 0).collect();
+        let live: Vec<u16> = fs.iter().map(|f| (0..8).filter(|&t| f.ids[t][0] > 0).fold(1 << 4 | 1 << 9, |l, t| l | 1 << tok(t))).collect();
+        let mut off = vec![0usize; np + 1];
+        for p in 0..np { off[p + 1] = off[p] + live[p].count_ones() as usize }
+        let row = |p: usize, t: usize| off[p] + (live[p] & ((1 << t) - 1)).count_ones() as usize;
+        let (r8, r10) = (mons.len(), off[np]);
         let mut xh = vec![];
         // the Pokémon: what the set is through a layer of its own, plus all its numbers
         let (mut xs, mut s, mut xa, mut a, mut c) = (vec![0f32; up(r8) * 32], vec![0f32; up(r8) * ST], vec![0f32; up(r8) * F], vec![0f32; up(r8) * D], vec![0f32; up(r8) * D]);
-        for (p, f) in fs.iter().enumerate() { for t in 0..8 { let r = p * 8 + t; xs[r * 32..r * 32 + 24].copy_from_slice(&f.x[t][..24]); xs[r * 32 + 24..r * 32 + 32].copy_from_slice(&f.x[t][56..64]); xa[r * F..(r + 1) * F].copy_from_slice(&f.x[t]) } }
+        for (r, &(p, t)) in mons.iter().enumerate() { let x = &fs[p].x[t]; xs[r * 32..r * 32 + 24].copy_from_slice(&x[..24]); xs[r * 32 + 24..r * 32 + 32].copy_from_slice(&x[56..64]); xa[r * F..(r + 1) * F].copy_from_slice(x) }
         self.st1.go(r8, &xs, &mut xh, &mut s, exact);
-        for (p, f) in fs.iter().enumerate() { for t in 0..8 {
-            let o: &mut [f32; ST] = (&mut s[(p * 8 + t) * ST..(p * 8 + t + 1) * ST]).try_into().unwrap();
-            for k in 0..7 { let i = f.ids[t][k] as usize; if i > 0 { let e: &[f32; ST] = self.tab[k.min(3)][i * ST..(i + 1) * ST].try_into().unwrap(); for q in 0..ST { o[q] += e[q] } } }
+        for (r, &(p, t)) in mons.iter().enumerate() {
+            let o: &mut [f32; ST] = (&mut s[r * ST..(r + 1) * ST]).try_into().unwrap();
+            for k in 0..7 { let i = fs[p].ids[t][k] as usize; if i > 0 { let e: &[f32; ST] = self.tab[k.min(3)][i * ST..(i + 1) * ST].try_into().unwrap(); for q in 0..ST { o[q] += e[q] } } }
             for v in o.iter_mut() { *v = v.max(0.0) }
-        } }
+        }
         self.st2.go(r8, &s, &mut xh, &mut a, exact);
         self.inp.go(r8, &xa, &mut xh, &mut c, exact);
         // how the field stands, from either side
@@ -170,13 +181,11 @@ impl Pairs {
         }
         self.gin.go(np * 2, &gs, &mut xh, &mut go, exact);
         let mut h = vec![0f32; up(r10) * D];
-        let mut live = vec![0u16; np];
+        for (r, &(p, t)) in mons.iter().enumerate() { let o = &mut h[row(p, tok(t)) * D..][..D]; for q in 0..D { o[q] = a[r * D + q] + c[r * D + q] } }
         // the attention's biases, laid out as `rel`
         let mut bias = vec![[0f32; 16]; np * nl * H * T];
         for (p, f) in fs.iter().enumerate() {
-            live[p] = 1 << 4 | 1 << 9;
-            for t in 0..8 { if f.ids[t][0] > 0 { live[p] |= 1 << tok(t); let r = p * 8 + t; let o = &mut h[(p * T + tok(t)) * D..(p * T + tok(t) + 1) * D]; for q in 0..D { o[q] = a[r * D + q] + c[r * D + q] } } }
-            for i in 0..2 { h[(p * T + 5 * i + 4) * D..(p * T + 5 * i + 5) * D].copy_from_slice(&go[(2 * p + i) * D..(2 * p + i + 1) * D]) }
+            for i in 0..2 { h[row(p, 5 * i + 4) * D..][..D].copy_from_slice(&go[(2 * p + i) * D..(2 * p + i + 1) * D]) }
             let b = &mut bias[p * nl * H * T..(p + 1) * nl * H * T];
             b.copy_from_slice(&self.rel);
             for t in 0..8 { if f.ids[t][0] == 0 { continue; } for o in 0..4 {
@@ -193,7 +202,7 @@ impl Pairs {
         for (n, l) in self.layers.iter().enumerate() {
             for r in 0..r10 { layer_norm(&h[r * D..(r + 1) * D], &l.ln1, &mut y[r * D..(r + 1) * D]) }
             l.qkv.go(r10, &y, &mut xh, &mut qkv, exact);
-            for p in 0..np { attend(&qkv[p * T * 3 * D..(p + 1) * T * 3 * D], &bias[(p * nl + n) * H * T..(p * nl + n + 1) * H * T], live[p], &mut mix[p * T * D..(p + 1) * T * D]) }
+            for p in 0..np { attend(&qkv[off[p] * 3 * D..off[p + 1] * 3 * D], &bias[(p * nl + n) * H * T..(p * nl + n + 1) * H * T], live[p], &mut mix[off[p] * D..off[p + 1] * D]) }
             l.o.go(r10, &mix, &mut xh, &mut o, exact);
             for i in 0..r10 * D { h[i] += o[i] }
             for r in 0..r10 { layer_norm(&h[r * D..(r + 1) * D], &l.ln2, &mut y[r * D..(r + 1) * D]) }
@@ -202,8 +211,10 @@ impl Pairs {
             l.ff2.go(r10, &ff, &mut xh, &mut o, exact);
             for i in 0..r10 * D { h[i] += o[i] }
         }
-        for r in 0..r10 { let q = &mut y[r * D..(r + 1) * D]; if live[r / T] >> (r % T) & 1 == 1 { layer_norm(&h[r * D..(r + 1) * D], &self.lnf, q) } else { q.fill(0.0) } }
-        if let Some(k) = kept.as_mut() { k.extend_from_slice(&y[..r10 * D]) }
+        // back to ten places a position, the empty ones zero
+        let mut y = vec![0f32; np * T * D];
+        for p in 0..np { for t in 0..T { if live[p] >> t & 1 == 1 { layer_norm(&h[row(p, t) * D..][..D], &self.lnf, &mut y[(p * T + t) * D..][..D]) } } }
+        if let Some(k) = kept.as_mut() { k.extend_from_slice(&y) }
         // the value: each side's field and Pokémon beside the other's, both ways round
         let (mut vi, mut vh) = (vec![0f32; up(np * 2) * 4 * D], vec![0f32; up(np * 2) * VH]);
         for p in 0..np { for i in 0..2 {
