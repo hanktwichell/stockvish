@@ -51,7 +51,7 @@ games are played that way, and open sheets change who wins (Salamence does 6 to 
 
 ## Metagross v0.4 against the newest versions, closed sheets, without AMX
 
-Running since December 30, 2026: Metagross v0.4 (`ef59aac2`) against Dragonite v1.15 (`30ceec1c`), Salamence v1.6 (`8b0896f8`) and Tyranitar v1.13 (`b259b8a7`), 2,250 games with closed sheets for each pair,
+Played December 30 and 31, 2026: Metagross v0.4 (`ef59aac2`) against Dragonite v1.15 (`30ceec1c`), Salamence v1.6 (`8b0896f8`) and Tyranitar v1.13 (`b259b8a7`), 2,250 games with closed sheets for each pair,
 played like the round below.
 
 Metagross v0.4 replaced v0.3 on the normal ladder that day. It is v0.3 with a team preview that expects, for half, what ladder opponents tend to bring (`pk=0.5`), and a repair for the move Imprison.
@@ -59,6 +59,7 @@ That preview was learned from people on the ladder, so matches between engines m
 
 - **Salamence v1.6 beat Metagross v0.4 1,464-786 (65.1% ± 1.9) with closed sheets.** v0.4 did 1.8 points worse (± 2.5) than v0.3 did, which is within chance. See `results/metagross16/RESULTS.md`.
 - **Tyranitar v1.13 beat Metagross v0.4 1,278-972 (Metagross 43.2% ± 2.0) with closed sheets.** v0.4 did 3.9 points better (± 2.7) than v0.3 did. See `results/metagross17/RESULTS.md`.
+- **Dragonite v1.15 did slightly better than Metagross v0.4 with closed sheets: 1,184-1,066 (52.6% ± 2.2).** v0.4 did 1.2 points worse (± 2.9) than v0.3 did, which is within chance. See `results/metagross15/RESULTS.md`.
 
 ## Tyranitar v1.13 and Metagross v0.3 against the newest versions, without AMX
 
