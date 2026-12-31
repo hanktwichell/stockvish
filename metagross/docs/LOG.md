@@ -306,3 +306,9 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 08:28 UTC: the same network on half the games 0.3611: worse by 0.0087 ± 0.0019, so this design does gain from more games (n122 did not). 300,000 more played by 10:18 (`exp/scale/more.sh`), training on 600,000 since; limit still 0.3485.
 - 08:33 UTC (integrator, PR 3): v0.4's first ladder round, Team S, 250 games: **151-99**, no faults, performance 2078 (v0.3 141-109, 2076). The fit over all games puts it at -89 ± 85 against v0.3, +40 ± 88 against v0.2. No sign of a gain, possibly a small loss. Now Team A (v0.3: 154-97).
 - 08:35 UTC: that design built into the engine (`src/pairs.rs`), equal to PyTorch to 1e-6 in the win chance.
+- 14:35 UTC: `q128` (pair-facts design, 600,000 games) 0.3471 on unseen games, n122 0.3525: passed; `nets/q128.bin`.
+- 15:50 UTC: `q128` against n122 at equal time (400 ms, no tiles, seed 95): 49.6% ± 1.7 over 2,000 games: failed its 50.5%.
+- 16:57 UTC (integrator, PR 3): v0.4 on closed sheets against Dragonite v1.16: 814-1,436 (36.2% ± 2.1; 47.4% against v1.15); against Tyranitar v1.14 908-1,342 (40.4% ± 2.2). Ladder, Team A: 110-140 (v0.3 154-97), one strong opponent beat it 54-12. Now its third round.
+- 16:59 UTC: at equal numbers of steps `q128` wins 52.4% ± 1.3 (100 steps, 4,000 games) and 52.5% ± 1.8 (400, 2,000): it judges better, its cost ate that up.
+- 17:20 UTC: `q128` in 8-bit whole numbers without tiles (`tile.rs`, `Bytes`): held-out loss +0.00013, cost about 1.3 times n122's instead of 2.
+- 18:32 UTC: 8-bit `q128` against n122 at equal time (seed 99): **52.7% ± 1.8** over 2,000 games, passed. 4,000 more games on seed 100 started.

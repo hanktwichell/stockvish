@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2026-12-31 10:29 UTC
+Updated: 2026-12-31 18:40 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -9,8 +9,8 @@ v0.4 (opponent memory, ladder previews, closed sheets) plays the normal ladder a
 is no v1.0. Opponent memory helps against Salamence v1.1, v1.2 and v1.3 (+8 to +9 points each); done.
 Memory on open sheets: not shown. A better-weighed team preview: not shown. Expecting people's choices: not shown.
 Teaching the network the search's own judgement: no gain. A larger network does not learn it either. The parts of the memory apart: nothing to change.
-v0.4 on the ladder: Team S 151-99 (v0.3 141-109), no gain shown (rating fit -89 ± 85 against v0.3); Team A is being played. The integrator posts results on PR 3 (read them with `gh api`; no events arrive here).
-**Running for v0.5:** `bash exp/scale/more.sh` trains `q128`, a new design, on 600,000 games; started again by the same command after each 2 h limit; progress `data/scale/q128.train.txt`. Rule and next steps: end of `exp/scale/README.md`. The engine side is ready (`src/pairs.rs`).
+v0.4 on the ladder: Team S 151-99 (v0.3 141-109; rating fit -89 ± 85 against v0.3), Team A 110-140 (v0.3 154-97; -91 ± 80; one strong opponent beat it 54-12): it may be weaker than v0.3. The third round is being played. The integrator posts results on PR 3 (read them with `gh api`; no events arrive here).
+**Running for v0.5:** `nets/q128.bin`, a network of a new design, in 8-bit numbers, beat n122 at equal time 52.7% ± 1.8. Confirmation: `bash exp/scale/match.sh data/scale/q128.bin q128b 100 2000` (4,000 games; same command again after a 2 h stop; nothing heavy beside it; results `data/scale/log.txt`). Rule and next steps: end of `exp/scale/README.md`.
 v0.3 has a rare Imprison fault (illegal answers), mended in v0.4.
 
 ## Versions
@@ -35,7 +35,7 @@ question; post commit, player line, settings and files on PR 3, and test at the 
 **v0.5** (user, Dec 30: go on after v0.4). The swap test named our network, value and first guesses together, as the gap to the newest engines ([`../exp/swap/README.md`](../exp/swap/README.md)).
 Self-play on a larger scale: one round of 300,000 games, 50.3% ± 1.3, dropped ([`../exp/scale/README.md`](../exp/scale/README.md)). Both engines' networks on the same positions: at our size our value is as good as Salamence's, its wide network's is clearly better.
 A network of double width and n122 trained on: both no better on unseen games, dropped. On Metagross's own games Salamence's wide network still judges better (-0.0111 ± 0.0035), so our network misses something.
-Running since 04:26 UTC Dec 31: `exp/scale/pairs.sh`, a network of a new design (`train/pairs.py`) on the same games; rule at the end of `exp/scale/README.md`; start it again if it stops; progress `data/scale/p128.train.txt`.
+The new design (`train/pairs.py`, `src/pairs.rs`) on 600,000 games is the first since n122 that plays better: 52.4% ± 1.3 at equal steps, 52.7% ± 1.8 at equal time once in 8-bit numbers.
 User, Dec 31: "keep going until v0.5 is on the ladder". Already gained for v0.5: judging without matrix tiles 1.7 times as fast (`tile.rs`, `Mat::go`).
 
 **Learning from ladder games** is finished ([`../exp/ladder/README.md`](../exp/ladder/README.md)): `nets/ladder.bin` failed its repeat and is off; the preview model (`pk=0.5`) is v0.4.
@@ -43,7 +43,7 @@ User, Dec 31: "keep going until v0.5 is on the ladder". Already gained for v0.5:
 **Finished Dec 29-30:** the parts of the memory apart, nothing to change (`../results/memory/README.md`); a larger network taught the search's values, no closer to them, dropped; the network taught by the search's values, 50.3% ± 1.3, dropped (`../exp/distil/README.md`); expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
 ## Next steps
-1. The ladder games above, step by step by the rule. Search time and search settings gave nothing: these engines are limited by their networks.
+1. The confirmation above, `q64` (half width, `exp/scale/q64.sh`, when no timed match runs), then the better one at full time against v0.4, then PR 3.
 2. Smaller: a longer match against Salamence v1.3 (does it catch up as it learns us?); re-measure `blind=0.3` at full time (the integrator's suggestion).
 
 Waiting on others: the Commander patch (the owner of `engine/`); the exploiter limit (below, the owner).

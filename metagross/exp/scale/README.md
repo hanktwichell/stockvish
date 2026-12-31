@@ -114,3 +114,5 @@ Whichever does better against n122 goes on to full time against v0.4.
 
 **1 is built (Dec 31, 17:20 UTC; `tile.rs`, `Bytes`).** Held-out loss of `q128` in 8-bit whole numbers +0.00013 (limit 0.0005), win chance off by 0.0027 on average (`rounded.py`). With aligned weights and a better attention loop the network itself takes 37 µs a position
 against 48 at first; whole cost with features about 1.3 times n122's instead of 2. The match (seed 99) started then; `q64`'s training waits for it. `MG_NOBYTES=1` turns the rounding off.
+
+**Result (Dec 31, 18:32 UTC): the first match is passed. 8-bit `q128` against n122 at equal time (400 ms, no tiles, seed 99): 52.7% ± 1.8** (2,000 games; 52.6 and 52.7 in the two halves). The 4,000 games on seed 100 started at 18:33.
