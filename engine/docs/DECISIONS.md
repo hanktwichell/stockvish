@@ -137,3 +137,7 @@ handful of bots, and an interval from the number of games is too narrow. Set bef
 `lshare=0.6` instead of 0.3; nothing else changes. Both rules set beforehand are met: 618-582 against v1.16 (bar 600), and
 on 1,491 new ladder games the 0.6 mix tells who won better than 0.3 in 98% of resamples of opponents (bar 80%). The
 earlier 4,933 games showed no difference, so expect a small gain, if any. The commit titled "Dragonite v1.17".
+
+- 2026-12-31 21:55 UTC: **Best of three stays with v1.16.** v1.17 (`lshare=0.6`) scored 595-605 against it with open sheets, under the 600 of
+  1,200 set before the match. It keeps its place on the normal ladder, where closed sheets were tested (618-582). The next
+  improvement is to come from outside team preview: raising the look's share further isn't worth another match.
