@@ -1,0 +1,197 @@
+|t:|1798697877
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2116
+|player|p2|Opponent|265|2098
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798697885
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Delphox|atk|1
+|-unboost|p2b: Sylveon|atk|1
+|turn|1
+|
+|t:|1798697887
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2a: Delphox|Heat Wave|p1a: Glimmora|[spread] p1a
+|-start|p1b: Ceruledge|ability: Flash Fire
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|120/160
+|move|p1a: Glimmora|Power Gem|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|19/100
+|move|p2b: Sylveon|Hyper Voice|p1a: Glimmora|[spread] p1a,p1b
+|-resisted|p1a: Glimmora|1
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Glimmora|72/160
+|-damage|p1b: Ceruledge|118/150
+|
+|upkeep
+|turn|2
+|
+|t:|1798697889
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p2a: Delphox|Psychic|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798697892
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p1a: Glimmora|Sludge Bomb|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|26/100
+|move|p2b: Sylveon|Yawn|p1b: Ceruledge
+|-start|p1b: Ceruledge|move: Yawn|[of] p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798697892
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798697895
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Glimmora|Power Gem|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p1b: Ceruledge|Bitter Blade|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-end|p1b: Ceruledge|move: Yawn|[silent]
+|-status|p1b: Ceruledge|slp
+|upkeep
+|
+|t:|1798697895
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798697898
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|cant|p1b: Ceruledge|slp
+|move|p2a: Sneasler|Close Combat|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2a: Sneasler|87/100|[from] Spiky Shield|[of] p1a: Glimmora
+|move|p2b: Basculegion|Last Respects|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798697900
+|move|p1a: Glimmora|Spiky Shield||[still]
+|-fail|p1a: Glimmora
+|cant|p1b: Ceruledge|slp
+|move|p2a: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2b: Basculegion|Liquidation|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|upkeep
+|
+|t:|1798697900
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|7
+|
+|t:|1798697903
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p2b: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|63/189
+|
+|upkeep
+|turn|8
+|
+|t:|1798697905
+|move|p2a: Sneasler|Protect||[still]
+|-fail|p2a: Sneasler
+|move|p1a: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|move|p1b: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Staraptor|17/189|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|upkeep
+|turn|9
+|
+|t:|1798697908
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Kingambit|Iron Head|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798697910
+|move|p2b: Basculegion|Protect||[still]
+|-fail|p2b: Basculegion
+|move|p1a: Kingambit|Iron Head|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|StockvishMetagross

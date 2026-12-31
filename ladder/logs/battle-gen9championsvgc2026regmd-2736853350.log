@@ -1,0 +1,168 @@
+|t:|1798698751
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2074
+|player|p2|Opponent|265|2159
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798698759
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|184/184
+|switch|p1b: Ceruledge|Ceruledge, L50, M|182/182
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Delphox|Delphox, L50, M|100/100
+|turn|1
+|
+|t:|1798698761
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p2b: Delphox|Delphox-Mega, L50, M
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Delphox|Psychic|p1a: Kingambit
+|-immune|p1a: Kingambit
+|move|p2a: Basculegion|Liquidation|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798698763
+|move|p2b: Delphox|Protect|p2b: Delphox
+|-singleturn|p2b: Delphox|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|39/100
+|move|p2a: Basculegion|Liquidation|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Delphox
+|-activate|p2b: Delphox|move: Protect
+|
+|upkeep
+|
+|t:|1798698764
+|switch|p1b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Delphox|atk|1
+|turn|3
+|
+|t:|1798698767
+|move|p2b: Delphox|Encore|p1a: Kingambit
+|-start|p1a: Kingambit|Encore
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Delphox
+|-supereffective|p2b: Delphox|1
+|-damage|p2b: Delphox|0 fnt
+|faint|p2b: Delphox
+|move|p2a: Basculegion|Liquidation|p1b: Staraptor
+|-damage|p1b: Staraptor|96/182
+|
+|upkeep
+|
+|t:|1798698767
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|turn|4
+|
+|t:|1798698769
+|switch|p1b: Glimmora|Glimmora, L50, F|184/184
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Sylveon
+|-resisted|p2b: Sylveon|1
+|-damage|p2b: Sylveon|70/100
+|move|p2b: Sylveon|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Glimmora|1
+|-damage|p1a: Kingambit|111/207
+|-damage|p1b: Glimmora|137/184
+|
+|upkeep
+|turn|5
+|
+|t:|1798698771
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1b: Glimmora|Sludge Bomb|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|52/100
+|
+|-end|p1a: Kingambit|Encore
+|upkeep
+|turn|6
+|
+|t:|1798698773
+|move|p2a: Sneasler|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|94/207
+|move|p1b: Glimmora|Sludge Bomb|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|cant|p1a: Kingambit|flinch
+|
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798698773
+|switch|p2b: Basculegion|Basculegion, L50, M|39/100
+|turn|7
+|
+|t:|1798698775
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|-damage|p2b: Basculegion|26/100|[from] Spiky Shield|[of] p1b: Glimmora
+|
+|upkeep
+|turn|8
+|
+|t:|1798698778
+|move|p1a: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Glimmora|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|StockvishTyranitar

@@ -1,18 +1,18 @@
 {
  "stockvishtyranitar": {
   "account": "StockvishTyranitar",
-  "version": "tyranitar-1.13",
+  "version": "tyranitar-1.14",
   "queue": [
    {
     "file": "t-00.txt",
     "style": "mixed",
-    "why": "v1.12 went 159-92 with this team, its best finished round, so the two versions can be compared",
+    "why": "v1.13 went 148-102 and v1.12 159-92 with this team, so the versions can be compared",
     "pinned": true
    },
    {
     "file": "t-garchompz-floette.txt",
     "style": "mixed",
-    "why": "the team v1.12 was playing when v1.13 took over, with 85% of 800 games against simulated ladder opponents",
+    "why": "the team v1.13 was playing when v1.14 took over; v1.12 stood at 87-34 with it",
     "pinned": true
    },
    {
@@ -219,6 +219,19 @@
     "why": "149-50 on the ladder, our best record",
     "pinned": true
    }
-  ]
+  ],
+  "next": {
+   "version": "garchomp-test",
+   "from": "The Garchomp test build takes over from Dragonite v1.15 on Stockvish Bot, as the owner asked. ",
+   "notes": "An early test, no numbered version, on Stockvish Bot after Dragonite v1.15, as the owner asked: 250 games, whatever the score. It doesn’t count for Garchomp’s final test. Any fault stops it.",
+   "queue": [
+    {
+     "file": "d-00.txt",
+     "style": "its own",
+     "pinned": true,
+     "why": "Dragonite v1.14.1 and v1.15 have played 250 games each with this team on the same ladder"
+    }
+   ]
+  }
  }
 }

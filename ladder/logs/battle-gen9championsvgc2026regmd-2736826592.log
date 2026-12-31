@@ -1,0 +1,205 @@
+|t:|1798692983
+|gametype|doubles
+|player|p1|Stockvishy|101|2085
+|player|p2|Opponent|101|1993
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798692994
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Dondozo|Dondozo, L50, M|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798692997
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Dragonite|Heat Wave|p2a: Dondozo|[spread] p2a,p2b
+|-resisted|p2a: Dondozo|1
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Dondozo|89/100
+|-damage|p2b: Froslass|53/100
+|move|p1a: Basculegion|Last Respects|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|6/100
+|move|p2a: Dondozo|Order Up|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|128/168
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dondozo|96/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798693000
+|switch|p2b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Dondozo|Order Up|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dondozo|100/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798693002
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p1b: Dragonite|Protect||[still]
+|-fail|p1b: Dragonite
+|move|p2a: Dondozo|Order Up|p1a: Indeedee
+|-damage|p1a: Indeedee|101/177
+|-boost|p2a: Dondozo|atk|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798693005
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Dondozo|Order Up|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldstart|move: Trick Room|[of] p1a: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798693008
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Indeedee|Psychic|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1b: Dragonite|Dragon Pulse|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798693011
+|move|p1a: Indeedee|Psychic|p2a: Dondozo
+|-damage|p2a: Dondozo|79/100
+|move|p1b: Dragonite|Dragon Pulse|p2a: Dondozo
+|-damage|p2a: Dondozo|48/100
+|move|p2a: Dondozo|Order Up|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|-boost|p2a: Dondozo|atk|1
+|
+|-heal|p2a: Dondozo|54/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798693011
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|7
+|
+|t:|1798693013
+|move|p1b: Dragonite|Dragon Pulse|p2a: Dondozo
+|-damage|p2a: Dondozo|25/100
+|move|p1a: Sneasler|Close Combat|p2a: Dondozo
+|-damage|p2a: Dondozo|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Dondozo
+|-damage|p1a: Sneasler|140/155|[from] item: Life Orb
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798693014
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|8
+|
+|t:|1798693017
+|switch|p2b: Froslass|Froslass-Mega, L50, F|6/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Dragonite|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-damage|p1a: Basculegion|29/210
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|9
+|
+|t:|1798693019
+|switch|p2b: Tatsugiri|Tatsugiri, L50, F|100/100
+|move|p1a: Basculegion|Aqua Jet|p2b: Tatsugiri
+|-resisted|p2b: Tatsugiri|2
+|-damage|p2b: Tatsugiri|86/100
+|move|p1b: Dragonite|Dragon Pulse|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798693019
+|switch|p2a: Froslass|Froslass-Mega, L50, F|6/100
+|turn|10
+|
+|t:|1798693022
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1b: Dragonite|Dragon Pulse|p2b: Tatsugiri
+|-supereffective|p2b: Tatsugiri|1
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798693024
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|Stockvishy

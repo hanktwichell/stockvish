@@ -1,0 +1,148 @@
+|t:|1798697252
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2146
+|player|p2|Opponent|101|2101
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798697260
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|151/151
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798697263
+|switch|p1a: Staraptor|Staraptor, L50, M|182/182
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|158/182
+|move|p1b: Kingambit|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|14/100
+|move|p2a: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Kingambit|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798697264
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|2
+|
+|t:|1798697267
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Ninetales|Blizzard|p2b: Froslass|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Froslass|1
+|-damage|p2b: Froslass|72/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798697269
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Froslass|Blizzard|p1b: Ninetales|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-resisted|p1b: Ninetales|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Ninetales|145/178
+|faint|p1a: Staraptor
+|move|p1b: Ninetales|Encore|p2a: Kingambit
+|-start|p2a: Kingambit|Encore
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798697270
+|switch|p1a: Raichu|Raichu, L50, M|151/151
+|turn|4
+|
+|t:|1798697272
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Froslass|Blizzard|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-resisted|p1b: Ninetales|1
+|-damage|p1b: Ninetales|109/178
+|move|p1b: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-resisted|p2b: Froslass|1
+|-damage|p2a: Kingambit|68/100
+|-damage|p2b: Froslass|52/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798697274
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Kingambit|58/100|[from] item: Life Orb
+|move|p2b: Froslass|Shadow Ball|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798697276
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Froslass|Shadow Ball|p1b: Ninetales
+|-damage|p1b: Ninetales|43/178
+|move|p1b: Ninetales|Encore||[still]
+|-fail|p1b: Ninetales
+|
+|-weather|none
+|-end|p2a: Kingambit|Encore
+|upkeep
+|turn|7
+|
+|t:|1798697279
+|move|p2b: Froslass|Shadow Ball|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|win|Opponent

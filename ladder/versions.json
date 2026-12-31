@@ -1193,7 +1193,7 @@
    "kind": "tyranitar",
    "label": "Stockvish Tyranitar v1.13",
    "start": "2026-12-30T02:18:37Z",
-   "end": null,
+   "end": "2026-12-31T04:07:44Z",
    "accounts": [
     "StockvishTyranitar"
    ],
@@ -1202,7 +1202,7 @@
    "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
    "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "It beat v1.12 865-735 (54.1 ± 2.4%) over 1,600 Showdown games at 2 s a move: 53.1% with open team sheets and 55.0% with closed ones. On the same games as v1.12 it scored 10.0 ± 4.0 points more against Salamence v1.0 and 2.3 ± 3.8 more against Dragonite v1.7.",
-   "notes": "Took over from v1.12 on Dec 30 on both ladders, as the owner asked, with its memory of opponents.",
+   "notes": "Took over from v1.12 on Dec 30 on both ladders, as the owner asked, with its memory of opponents. Best of three went to v1.14 on Dec 31. It had not finished its round with Mega Floette + Mega Garchomp-Z when v1.14 took over.",
    "aces": {
     "account": "StockvishTyranitar",
     "per": 250,
@@ -1220,8 +1220,38 @@
       "team": "Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-30T21:30:54Z",
-      "end": null,
+      "end": "2026-12-31T04:07:44Z",
       "why": "the team v1.12 was playing when v1.13 took over, with 85% of 800 games against simulated ladder opponents"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-1.14",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.14",
+   "start": "2026-12-31T04:07:44Z",
+   "end": null,
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "fa6ba89",
+   "player": "v1.13 with its guesses at what ladder opponents bring and play learned again from newer games",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "On ladder games of Dec 30 it had not learned from, it guessed what the opponent brings right 26.6% of the time (v1.13: 8.0%) and their moves 37.1% (35.4%), worth about 1.1 points of win chance a game at team preview (0.7 to 1.5). It was not shown stronger against v1.13 itself: 391-409 over 800 games (48.9 ± 3.5%), under the 50% its session had set; the owner chose to send it anyway.",
+   "notes": "Took over from v1.13 on Dec 31 on both ladders, as the owner asked, with its memory of opponents.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team S (ladder Snow); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-31T04:07:44Z",
+      "end": null,
+      "why": "v1.13 went 148-102 and v1.12 159-92 with this team, so the versions can be compared"
      }
     ]
    }
@@ -1710,6 +1740,29 @@
    "team": "rotation of all 11 of our teams (teams/showdown-teams.txt)",
    "settings": "Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent as soon as the style picks it",
    "notes": "Goal: about 1,000 games per team, about 167 per team × style pair (11 teams × 6 styles, about 11,000 games). Engine versions pause on Stockvishy while it runs (Showdown allows one search per account). Its games are kept out of the engine versions' records. From v1.2's start the deck also deals v1.2's six engine-backed styles (11 teams × 12 styles). Styles refrozen at 7cbb24f from Stockvishy's next connection after 21:45 UTC: opponents' formes the styles don't know (e.g. Sinistcha-Masterpiece) now play as their base species instead of falling back to a random move. The choices themselves are unchanged. Refrozen at 3e88bd7 from 03:50 UTC Dec 21: an opponent's Mega Floette no longer breaks the opponent model (before, it made the style fall back to a random move). From Dec 21 (the owner): one combo at a time, 10 games at once, 250 games per combo; a combo that loses 126 games before 250 is marked unviable and dropped."
+  },
+  {
+   "version": "garchomp-test",
+   "kind": "garchomp",
+   "spec": "eng:2000:cts:pv=6800:ad:mem=mem-g3.json:mw=0.9/8@0.8:own:op:bk:tp=teams_md.json:again=700:path=garchomp-test",
+   "label": "Garchomp test build",
+   "start": null,
+   "end": null,
+   "accounts": [
+    "Stockvish Bot"
+   ],
+   "engine": "81cc5b2",
+   "player": "Salamence v1.6 with a new battle network, 6.8 s for team preview, and its own memory of opponents, empty at the start",
+   "team": "one team, 250 games",
+   "settings": "Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
+   "evidence": "On faster machines it beat Salamence v1.6 by 0.8 ± 0.7 points over 16,000 games; at this machine’s speed no gain has been shown (50.7 ± 0.7%, simulated). 600 games against itself without a fault.",
+   "notes": "An early test, no numbered version, on Stockvish Bot after Dragonite v1.15, as the owner asked: 250 games, whatever the score. It doesn’t count for Garchomp’s final test. Any fault stops it.",
+   "aces": {
+    "account": "Stockvish Bot",
+    "guest": true,
+    "per": 250,
+    "rounds": []
+   }
   }
  ],
  "rotation": [
@@ -2252,6 +2305,16 @@
    "date": "2026-12-30T21:30:54Z",
    "takes_effect": "now",
    "change": "StockvishTyranitar, round 2: Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads, mixed, for 250 games (the team v1.12 was playing when v1.13 took over, with 85% of 800 games against simulated ladder opponents)."
+  },
+  {
+   "date": "2026-12-31T04:07:44Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.14 takes over best of three on StockvishTyranitar, as the owner asked, with Team S and Tyranitar’s own spreads."
+  },
+  {
+   "date": "2026-12-31T04:07:44Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.14 takes over from v1.13, as the owner asked. StockvishTyranitar, round 1: Team S (ladder Snow); Tyranitar spreads, mixed, for 250 games (v1.13 went 148-102 and v1.12 159-92 with this team, so the versions can be compared)."
   }
  ]
 }

@@ -1,0 +1,170 @@
+|t:|1798698748
+|gametype|doubles
+|player|p1|Opponent|101|2014
+|player|p2|Stockvishy|101|2141
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798698757
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Kingambit|Kingambit, L50, F|183/183
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798698760
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|-damage|p1b: Regidrago|58/100
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798698760
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|184/184
+|turn|2
+|
+|t:|1798698762
+|switch|p2a: Annihilape|Annihilape, L50, M|215/215
+|move|p2b: Arcanine|Extreme Speed|p1b: Regidrago
+|-damage|p1b: Regidrago|29/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Arcanine|[spread] p2a,p2b
+|-damage|p2a: Annihilape|184/215
+|-damage|p2b: Arcanine|136/184
+|move|p1a: Sneasler|Close Combat|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Arcanine
+|
+|upkeep
+|
+|t:|1798698763
+|switch|p2b: Salamence|Salamence-Mega, L50, M|172/172
+|turn|3
+|
+|t:|1798698765
+|move|p1b: Regidrago|Dragon Energy|p2a: Annihilape|[spread] p2a,p2b
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Annihilape|150/215
+|-damage|p2b: Salamence|88/172
+|move|p1a: Sneasler|Rock Slide|p2a: Annihilape|[spread] p2a,p2b
+|-resisted|p2a: Annihilape|1
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Annihilape|138/215
+|-damage|p2b: Salamence|52/172
+|cant|p2b: Salamence|flinch
+|cant|p2a: Annihilape|flinch
+|
+|upkeep
+|turn|4
+|
+|t:|1798698767
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Salamence|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-damage|p2a: Annihilape|105/215
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|158/215|[from] item: Sitrus Berry
+|move|p2a: Annihilape|Drain Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|-heal|p2a: Annihilape|199/215|[from] drain|[of] p1b: Regidrago
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1798698768
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|turn|5
+|
+|t:|1798698770
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Salamence|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|64/100
+|-damage|p1b: Golisopod|67/100
+|move|p2a: Annihilape|Rage Fist|p1b: Golisopod
+|-damage|p1b: Golisopod|4/100
+|move|p1b: Golisopod|Leech Life|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|1/172
+|-heal|p1b: Golisopod|18/100|[from] drain|[of] p2b: Salamence
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|6
+|
+|t:|1798698773
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Golisopod|Aqua Jet|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p1a: Farigiraf|Psychic|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798698775
+|move|p1b: Golisopod|Sucker Punch|p2a: Annihilape
+|-damage|p2a: Annihilape|129/215
+|move|p1a: Farigiraf|Psychic|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|31/215
+|move|p2a: Annihilape|Drain Punch|p1b: Golisopod
+|-damage|p1b: Golisopod|1/100
+|-heal|p2a: Annihilape|47/215|[from] drain|[of] p1b: Golisopod
+|
+|upkeep
+|turn|8
+|
+|t:|1798698777
+|move|p1b: Golisopod|Leech Life|p2a: Annihilape
+|-resisted|p2a: Annihilape|2
+|-damage|p2a: Annihilape|15/215
+|-heal|p1b: Golisopod|10/100|[from] drain|[of] p2a: Annihilape
+|move|p1a: Farigiraf|Psychic|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|win|Opponent
