@@ -34,7 +34,7 @@ Salamence v1.6 (`8b0896f8a`) with our patch and our battle network `r8`. On clou
 export ENGINE=DIR/salamence/target/release/salamence-engine R8=/path/to/r8.bin REC=/path/to/recordings
 ```
 
-It sets `SAL_NOTILES=1`, the network and the settings of the clean games, and starts the unchanged program. **`REC` is an empty folder outside the repository.** Everything the harness tells the program is copied there, one file for each start: that is what the counts below are made from. If the copy can't be written, the program plays on. Expect about 0.1 MB a game. The files name rooms and sets, no players, and stay on your machine.
+It sets `SAL_NOTILES=1`, the network and the settings of the clean games, and starts the unchanged program. **`REC` is an empty folder outside the repository.** Everything the harness tells the program is copied there, one file for each start: that is what the counts below are made from. Without `REC` it refuses to start; if the copy can't be written, the program plays on and says so in its error output. **Before the first ladder game, play one practice game with your own client on a local server, not on the public one; after it and after the first ladder game, look for the new file:** `grep -c "^go " REC/*.txt` has to give at least the number of our choices in that game (more if one was asked again). A round without recordings can't be read later. Expect about 0.1 MB a game. The files name rooms and sets, no players, and stay on your machine.
 
 Closed sheets, the normal ladder:
 

@@ -3537,3 +3537,9 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - The words and the five: [`DECISIONS.md`](DECISIONS.md), Dec 31, 04:20. In rules and readers since f02419b4f. Both readers tried on made-up results: pass, fail and "not shown" come out as they must, among them two sets of student runs in which one team swings each run by 14 points (49 is a pass, 61 a fail by pairs; by runs neither would be).
 - **The entry test read again with the new reader:** 69.57 ± 3.77 by 15 pairs, ± 8.23 by 30 runs beside it, "COUNTS". Its verdict only asks for the middle.
 - **Found while checking:** Tyranitar v1.14 (`fa6ba893b`) went out at 04:07 UTC, 13 minutes before the yes, which called v1.13 the newest; Metagross v0.4 (`ef59aac2`) on Dec 30 at 16:55. By the rule neither is an opponent. Neither was shown stronger: v1.14 against v1.13 48.9 ± 3.5 (its predictors of ladder players were fitted again), v0.4 against Salamence v1.3 +0.8 (-4.4 to +6.1) over v0.3. The page says so and no longer promises "the newest version of each".
+
+### The ladder's start script records from the first game (04:37 UTC)
+
+- Asked for by the manager. `engine.sh` now refuses to start without `REC` (empty means on purpose without a recording) and says so in its error output when the folder can't be written; the program itself plays on.
+- **Proof:** four practice games through it with the ladder's lines (local Showdown, our human-like player): 26 choices of ours in the game files (7, 4, 7, 8), 26 recorded; 4 previews, 4 recorded; no trouble. The integrator repeats it with their own client on a local server before the first ladder game; that client I can't run here.
+- The manager read the rules of f02419b4f and 28380a90b (accepted, not frozen) and recounted `g4`'s clean games: passed. Opponents stay; releases are looked at once more on Jan 7.
