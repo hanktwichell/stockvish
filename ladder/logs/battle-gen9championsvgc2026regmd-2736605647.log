@@ -1,0 +1,197 @@
+|t:|1798657426
+|gametype|doubles
+|player|p1|Opponent|266|2011
+|player|p2|Stockvishy|101|2050
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798657435
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798657437
+|move|p2b: Raichu|Fake Out|p1b: Raichu
+|-damage|p1b: Raichu|88/100
+|move|p1a: Ninetales|Aurora Veil|p1a: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|cant|p1b: Raichu|flinch
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798657440
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Raichu|atk|1
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Ninetales|Encore|p2a: Kingambit
+|-start|p2a: Kingambit|Encore
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798657443
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798657445
+|switch|p1a: Raichu|Raichu, L50, F|88/100
+|move|p2b: Raichu|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|81/100
+|move|p1b: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|150/207
+|-damage|p1b: Basculegion|90/100|[from] item: Life Orb
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Raichu|87/100|[from] Grassy Terrain
+|-heal|p1b: Basculegion|96/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|162/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798657448
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|move|p1a: Raichu|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|158/207
+|cant|p2a: Kingambit|flinch
+|move|p1b: Basculegion|Wave Crash|p2a: Kingambit
+|-damage|p2a: Kingambit|41/207
+|-damage|p1b: Basculegion|76/100|[from] Recoil
+|-damage|p1b: Basculegion|66/100|[from] item: Life Orb
+|
+|-weather|none
+|-heal|p1a: Raichu|93/100|[from] Grassy Terrain
+|-heal|p1b: Basculegion|72/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|53/207|[from] Grassy Terrain
+|-end|p2a: Kingambit|Encore
+|upkeep
+|turn|6
+|
+|t:|1798657452
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Kingambit|33/207|[from] item: Life Orb
+|move|p2b: Incineroar|Throat Chop|p1a: Rillaboom
+|-damage|p1a: Rillaboom|72/100
+|-start|p1a: Rillaboom|Throat Chop|[silent]
+|
+|-heal|p1a: Rillaboom|78/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|45/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798657453
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|7
+|
+|t:|1798657456
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Ninetales|Blizzard|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|186/202
+|move|p1a: Rillaboom|High Horsepower|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|66/202
+|move|p2b: Incineroar|Flare Blitz|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Incineroar|13/202|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Incineroar|25/202|[from] Grassy Terrain
+|-heal|p2a: Kingambit|57/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798657456
+|switch|p1a: Raichu|Raichu, L50, F|93/100
+|turn|8
+|
+|t:|1798657460
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Kingambit|37/207|[from] item: Life Orb
+|move|p1b: Ninetales|Blizzard|p2b: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Kingambit|11/207
+|-damage|p2b: Incineroar|8/202
+|move|p2b: Incineroar|Flare Blitz|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|33/100
+|-damage|p2b: Incineroar|0 fnt|[from] Recoil
+|faint|p2b: Incineroar
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798657460
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|9
+|
+|t:|1798657462
+|switch|p2a: Raichu|Raichu, L50, F|167/167
+|move|p1b: Ninetales|Aurora Veil|p1b: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Basculegion|Last Respects|p1b: Ninetales
+|-crit|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|win|Stockvishy

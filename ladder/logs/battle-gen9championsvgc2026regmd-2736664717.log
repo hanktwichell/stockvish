@@ -1,0 +1,185 @@
+|t:|1798665955
+|gametype|doubles
+|player|p1|Opponent|266|1982
+|player|p2|StockvishDragonite|102|2217
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798665963
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|159/159
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798665966
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Whimsicott|Moonblast|p2b: Staraptor
+|-damage|p2b: Staraptor|95/192
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2a: Glimmora|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|29/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798665970
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|move|p2a: Glimmora|Sludge Bomb|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|2
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|move|p1b: Whimsicott|Moonblast|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|148/178
+|
+|upkeep
+|turn|3
+|
+|t:|1798665973
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Garchomp
+|-damage|p1b: Garchomp|81/100
+|-damage|p2b: Ceruledge|126/178|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2a: Glimmora|Sludge Bomb|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798665976
+|switch|p1a: Kingambit|Kingambit, L50, M|29/100
+|move|p2a: Glimmora|Earth Power|p1b: Garchomp
+|-damage|p1b: Garchomp|59/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-heal|p2b: Ceruledge|157/178|[from] drain|[of] p1a: Kingambit
+|faint|p1a: Kingambit
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|5/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|49/178|[from] item: Sitrus Berry
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|
+|t:|1798665976
+|switch|p1a: Whimsicott|Whimsicott, L50, F|1/100
+|turn|5
+|
+|t:|1798665981
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Garchomp
+|-damage|p1b: Garchomp|40/100
+|-damage|p2b: Ceruledge|27/178|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p1b: Garchomp|Rock Slide|p2a: Glimmora|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Glimmora|121/159
+|-damage|p2b: Ceruledge|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Ceruledge
+|move|p2a: Glimmora|Earth Power|p1b: Garchomp
+|-damage|p1b: Garchomp|21/100
+|
+|upkeep
+|
+|t:|1798665982
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798665984
+|switch|p1b: Floette|Floette-Mega, L50, F|100/100
+|-status|p1b: Floette|psn
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Whimsicott|Moonblast|p2b: Kingambit
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|65/207
+|move|p2a: Glimmora|Sludge Bomb|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|22/100 psn
+|
+|-damage|p1b: Floette|10/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798665987
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|move|p2a: Glimmora|Earth Power|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|upkeep
+|
+|t:|1798665988
+|switch|p1b: Garchomp|Garchomp, L50, F|21/100
+|-status|p1b: Garchomp|psn
+|turn|8
+|
+|t:|1798665990
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2b: Kingambit|40/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|move|p2a: Glimmora|Sludge Bomb|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798665992
+|move|p1a: Whimsicott|Moonblast|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|86/159
+|-unboost|p2a: Glimmora|spa|1
+|move|p2a: Glimmora|Power Gem|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|StockvishDragonite

@@ -1,0 +1,264 @@
+|t:|1798657833
+|gametype|doubles
+|player|p1|Opponent|101|1977
+|player|p2|Stockvish Bot|169|2096
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798657842
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798657845
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|108/192
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798657845
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|2
+|
+|t:|1798657848
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Whimsicott|Encore|p2b: Ceruledge
+|-start|p2b: Ceruledge|Encore
+|move|p2b: Ceruledge|Ally Switch||[still]
+|-fail|p2b: Ceruledge
+|move|p2a: Staraptor|Brave Bird|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798657851
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Whimsicott|Moonblast|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|148/178
+|move|p1b: Charizard|Heat Wave|p2a: Ceruledge|[spread] p2b
+|-start|p2a: Ceruledge|ability: Flash Fire
+|-damage|p2b: Staraptor|9/192
+|move|p2b: Staraptor|Brave Bird|p1b: Charizard
+|-damage|p1b: Charizard|35/100
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798657853
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798657855
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|125/207
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p2b: Ceruledge|Encore
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798657858
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Whimsicott|Encore|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1b: Charizard|Heat Wave|p2b: Ceruledge|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798657858
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|6
+|
+|t:|1798657861
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Basculegion|Liquidation|p1b: Farigiraf
+|-damage|p1b: Farigiraf|79/100
+|move|p1a: Whimsicott|Moonblast|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|116/178
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798657864
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Farigiraf|Psychic|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798657866
+|move|p1a: Whimsicott|Encore|p2a: Ceruledge
+|-start|p2a: Ceruledge|Encore
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|move|p2b: Basculegion|Liquidation|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|66/100
+|move|p1b: Farigiraf|Psychic|p2a: Ceruledge
+|-damage|p2a: Ceruledge|61/178
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|105/178|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|9
+|
+|t:|1798657868
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p1b: Farigiraf|Psychic|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798657870
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Farigiraf|Psychic|p2a: Ceruledge
+|-damage|p2a: Ceruledge|47/178
+|move|p2b: Basculegion|Last Respects|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|-end|p2a: Ceruledge|Encore
+|upkeep
+|
+|t:|1798657871
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, M|35/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|11
+|
+|t:|1798657873
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Charizard|Scorching Sands|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1b: Farigiraf|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|120/195
+|move|p2b: Basculegion|Last Respects|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1798657875
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Farigiraf|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|13
+|
+|t:|1798657877
+|move|p1b: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|50/195
+|move|p2a: Basculegion|Liquidation|p1b: Farigiraf
+|-damage|p1b: Farigiraf|61/100
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|14
+|
+|t:|1798657879
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|15
+|
+|t:|1798657881
+|move|p1b: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

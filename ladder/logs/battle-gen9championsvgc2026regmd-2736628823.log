@@ -1,0 +1,391 @@
+|t:|1798660723
+|gametype|doubles
+|player|p1|Opponent|266|1969
+|player|p2|Stockvish Bot|169|2125
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798660733
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798660736
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|23/100
+|-damage|p2b: Staraptor|144/192|[from] Recoil
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Floette|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798660738
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798660741
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|move|p2b: Basculegion|Aqua Jet|p1b: Garchomp
+|-damage|p1b: Garchomp|74/100
+|-damage|p2b: Basculegion|171/195|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p1a: Floette|Dazzling Gleam|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Kingambit|149/207
+|-damage|p2b: Basculegion|107/195
+|move|p2a: Kingambit|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|upkeep
+|
+|t:|1798660741
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|23/100
+|turn|3
+|
+|t:|1798660745
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Garchomp|Dragon Claw|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Garchomp|64/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798660745
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|turn|4
+|
+|t:|1798660747
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Ceruledge|atk|1
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|upkeep
+|turn|5
+|
+|t:|1798660749
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798660752
+|move|p1a: Staraptor|Protect||[still]
+|-fail|p1a: Staraptor
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Incineroar|Flare Blitz|p2b: Ceruledge
+|-start|p2b: Ceruledge|ability: Flash Fire
+|move|p2a: Kingambit|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|upkeep
+|
+|t:|1798660752
+|switch|p1a: Garchomp|Garchomp, L50, M|64/100
+|turn|7
+|
+|t:|1798660755
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Incineroar|Flare Blitz|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798660757
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Incineroar|Flare Blitz|p2a: Ceruledge
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|
+|upkeep
+|turn|9
+|
+|t:|1798660760
+|move|p2b: Kingambit|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2b: Kingambit|124/207|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|move|p2a: Ceruledge|Bitter Blade|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|82/100
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Incineroar|61/100|[from] Recoil
+|
+|upkeep
+|turn|10
+|
+|t:|1798660762
+|move|p2a: Ceruledge|Bitter Blade|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|42/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|67/100|[from] item: Sitrus Berry
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2a: Ceruledge|spa|1
+|
+|upkeep
+|turn|11
+|
+|t:|1798660765
+|move|p2a: Ceruledge|Bitter Blade|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|52/100
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2a: Ceruledge|spa|1
+|
+|upkeep
+|turn|12
+|
+|t:|1798660767
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798660769
+|move|p2a: Ceruledge|Bitter Blade|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|40/100
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2a: Ceruledge|spa|1
+|
+|upkeep
+|turn|14
+|
+|t:|1798660771
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Incineroar|Protect||[still]
+|-fail|p1b: Incineroar
+|
+|upkeep
+|turn|15
+|
+|t:|1798660773
+|move|p1b: Incineroar|Protect|p1b: Incineroar
+|-singleturn|p1b: Incineroar|Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Incineroar
+|-activate|p1b: Incineroar|move: Protect
+|
+|upkeep
+|turn|16
+|
+|t:|1798660775
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|17
+|
+|t:|1798660778
+|move|p2a: Ceruledge|Bitter Blade|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|31/100
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2a: Ceruledge|spa|1
+|
+|upkeep
+|turn|18
+|
+|t:|1798660780
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|19
+|
+|t:|1798660782
+|move|p2a: Ceruledge|Bitter Blade|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|24/100
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2a: Ceruledge|spa|1
+|
+|upkeep
+|turn|20
+|
+|t:|1798660784
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Incineroar|Protect||[still]
+|-fail|p1b: Incineroar
+|
+|upkeep
+|turn|21
+|
+|t:|1798660786
+|move|p2a: Ceruledge|Bitter Blade|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|17/100
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-unboost|p2a: Ceruledge|atk|0
+|-unboost|p2a: Ceruledge|spa|1
+|
+|upkeep
+|turn|22
+|
+|t:|1798660788
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|23
+|
+|t:|1798660790
+|move|p2a: Ceruledge|Bitter Blade|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|9/100
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-unboost|p2a: Ceruledge|atk|0
+|-unboost|p2a: Ceruledge|spa|0
+|
+|upkeep
+|turn|24
+|
+|t:|1798660792
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|25
+|
+|t:|1798660794
+|move|p2a: Ceruledge|Ally Switch||[still]
+|-fail|p2a: Ceruledge|move: Ally Switch
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-unboost|p2a: Ceruledge|atk|0
+|-unboost|p2a: Ceruledge|spa|0
+|
+|upkeep
+|turn|26
+|
+|t:|1798660797
+|move|p1b: Incineroar|Protect|p1b: Incineroar
+|-singleturn|p1b: Incineroar|Protect
+|move|p2a: Ceruledge|Ally Switch||[still]
+|-fail|p2a: Ceruledge
+|
+|upkeep
+|turn|27
+|
+|t:|1798660799
+|move|p2a: Ceruledge|Bitter Blade|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|2/100
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-unboost|p2a: Ceruledge|atk|0
+|-unboost|p2a: Ceruledge|spa|0
+|
+|upkeep
+|turn|28
+|
+|t:|1798660801
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|1/100
+|move|p1b: Incineroar|Parting Shot|p2a: Ceruledge
+|-unboost|p2a: Ceruledge|atk|0
+|-unboost|p2a: Ceruledge|spa|0
+|
+|upkeep
+|turn|29
+|
+|t:|1798660803
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Stockvish Bot

@@ -1,0 +1,179 @@
+|t:|1798678937
+|gametype|doubles
+|player|p1|Stockvishy|101|1993
+|player|p2|Opponent|lass-gen4dp|1759
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798678946
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|215/215
+|switch|p1b: Kingambit|Kingambit, L50, F|183/183
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798678948
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Sneasler|Fake Out|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Regidrago|Draco Meteor|p1a: Annihilape
+|-damage|p1a: Annihilape|79/215
+|-unboost|p2b: Regidrago|spa|2
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|132/215|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Rage Fist|p2b: Regidrago
+|-damage|p2b: Regidrago|57/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798678950
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Annihilape|Rage Fist|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|84/100
+|
+|upkeep
+|
+|t:|1798678951
+|switch|p1b: Salamence|Salamence, L50, F|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|3
+|
+|t:|1798678953
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798678955
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Sneasler|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|3/100
+|move|p2a: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|115/215
+|move|p1a: Annihilape|Drain Punch|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798678958
+|move|p2b: Kingambit|Sucker Punch|p1a: Annihilape
+|-damage|p1a: Annihilape|39/215
+|move|p2a: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|20/215
+|move|p1b: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Kingambit|66/100
+|faint|p2a: Sneasler
+|move|p1a: Annihilape|Drain Punch|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-heal|p1a: Annihilape|89/215|[from] drain|[of] p2b: Kingambit
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798678958
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|57/100
+|turn|6
+|
+|t:|1798678960
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Salamence|Hyper Voice|p2a: Charizard|[spread] p2a,p2b
+|-damage|p2a: Charizard|60/100
+|-damage|p2b: Regidrago|16/100
+|move|p1a: Annihilape|Rage Fist|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Charizard|Heat Wave|p1a: Annihilape|[spread] p1a,p1b
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Annihilape|0 fnt
+|-damage|p1b: Salamence|107/172
+|faint|p1a: Annihilape
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798678960
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|184/184
+|turn|7
+|
+|t:|1798678963
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Arcanine|Flare Blitz|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798678965
+|move|p1b: Salamence|Draco Meteor|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2a: Charizard
+|
+|win|Stockvishy

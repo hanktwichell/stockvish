@@ -1,0 +1,141 @@
+|t:|1798674983
+|gametype|doubles
+|player|p1|Opponent|acetrainerf|2038
+|player|p2|StockvishTyranitar|265|2014
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798674992
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sylveon|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798674994
+|switch|p2b: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|153/175
+|move|p1a: Sylveon|Hyper Voice|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-damage|p2b: Rillaboom|96/175
+|
+|-heal|p2b: Rillaboom|106/175|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798674998
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sneasler|Dire Claw|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|61/181
+|move|p2a: Floette|Dazzling Gleam|p1a: Sylveon|[spread] p1a,p1b
+|-damage|p1a: Sylveon|62/100
+|-damage|p1b: Sneasler|34/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|-damage|p2b: Rillaboom|67/175|[from] Recoil
+|
+|-heal|p1b: Sneasler|40/100|[from] Grassy Terrain
+|-heal|p2a: Floette|72/181|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|77/175|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798675000
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|3
+|
+|t:|1798675002
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Incineroar|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-damage|p2b: Incineroar|144/202
+|move|p1b: Sneasler|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-crit|p2b: Incineroar
+|-enditem|p2b: Incineroar|Chople Berry|[eat]
+|-enditem|p2b: Incineroar|Chople Berry|[weaken]
+|-damage|p2b: Incineroar|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Incineroar
+|
+|-heal|p1b: Sneasler|45/100|[from] Grassy Terrain
+|-heal|p2a: Floette|83/181|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798675004
+|switch|p2b: Dragapult|Dragapult, L50, M|163/163
+|turn|4
+|
+|t:|1798675006
+|move|p2b: Dragapult|Shadow Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Dragapult|147/163|[from] item: Life Orb
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Floette|Dazzling Gleam|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|-heal|p2b: Dragapult|157/163|[from] Grassy Terrain
+|-heal|p2a: Floette|94/181|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798675007
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798675009
+|move|p1a: Basculegion|Last Respects|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p2b: Dragapult|Draco Meteor|p1a: Basculegion
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1a: Basculegion
+|-damage|p2b: Dragapult|141/163|[from] item: Life Orb
+|
+|win|StockvishTyranitar

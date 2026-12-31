@@ -1,0 +1,157 @@
+|t:|1798663498
+|gametype|doubles
+|player|p1|Opponent|101|2103
+|player|p2|StockvishTyranitar|265|2018
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798663506
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|184/184
+|switch|p2b: Raichu|Raichu, L50, F|151/151
+|turn|1
+|
+|t:|1798663509
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Raichu
+|-damage|p2b: Raichu|6/151
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2a: Glimmora|Power Gem|p1a: Whimsicott
+|-damage|p1a: Whimsicott|34/100
+|
+|upkeep
+|
+|t:|1798663509
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|2
+|
+|t:|1798663512
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Whimsicott|Encore|p2a: Glimmora
+|-start|p2a: Glimmora|Encore
+|move|p1b: Tyranitar|Rock Slide|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Glimmora|114/184
+|-damage|p2b: Ceruledge|20/182
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|65/182|[from] item: Sitrus Berry
+|move|p2a: Glimmora|Power Gem|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Ceruledge|54/182|[from] Sandstorm
+|upkeep
+|
+|t:|1798663512
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|-status|p1a: Farigiraf|psn
+|turn|3
+|
+|t:|1798663514
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|6/151
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Tyranitar|Rock Slide|p2b: Ceruledge|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1a: Farigiraf|Psychic Noise|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|93/100 psn|[from] Sandstorm
+|-damage|p2b: Ceruledge|43/182|[from] Sandstorm
+|-damage|p1a: Farigiraf|81/100 psn|[from] psn
+|upkeep
+|
+|t:|1798663516
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|4
+|
+|t:|1798663518
+|move|p2b: Ceruledge|Protect||[still]
+|-fail|p2b: Ceruledge
+|move|p1b: Tyranitar|Rock Slide|p2b: Ceruledge|[spread] p2b
+|-miss|p1b: Tyranitar|p2a: Ninetales
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Ninetales|Blizzard|p1b: Tyranitar|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|37/100 psn
+|-damage|p1b: Tyranitar|66/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|62/100 psn|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Farigiraf|50/100g psn|[from] psn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798663519
+|switch|p2b: Glimmora|Glimmora, L50, F|114/184
+|turn|5
+|
+|t:|1798663521
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ninetales
+|-damage|p2a: Ninetales|103/178
+|-start|p2a: Ninetales|move: Heal Block
+|move|p2a: Ninetales|Blizzard|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|4/100 psn
+|-damage|p1b: Tyranitar|31/100
+|move|p1b: Tyranitar|Rock Slide|p2a: Ninetales|[spread] p2a
+|-activate|p2b: Glimmora|move: Protect
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Farigiraf|0 fnt|[from] psn
+|faint|p1a: Farigiraf
+|upkeep
+|turn|6
+|
+|t:|1798663523
+|move|p2b: Glimmora|Earth Power|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|win|StockvishTyranitar

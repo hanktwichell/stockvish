@@ -1,0 +1,153 @@
+|t:|1798667783
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2074
+|player|p2|Opponent|acetrainerf|2134
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798667792
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p1b: Incineroar|Incineroar, L50, M|202/202
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sylveon|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798667794
+|switch|p1b: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Rillaboom
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|130/175
+|move|p2a: Sylveon|Hyper Voice|p1a: Floette|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-damage|p1b: Rillaboom|78/175
+|
+|-heal|p1b: Rillaboom|88/175|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798667797
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Floette|Dazzling Gleam|p2a: Sylveon|[spread] p2a,p2b
+|-damage|p2a: Sylveon|58/100
+|-damage|p2b: Sneasler|30/100
+|move|p2a: Sylveon|Hyper Voice|p1a: Floette
+|-damage|p1a: Floette|76/181
+|
+|-heal|p2b: Sneasler|36/100|[from] Grassy Terrain
+|-heal|p1a: Floette|87/181|[from] Grassy Terrain
+|-heal|p2a: Sylveon|64/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798667798
+|switch|p1b: Dragapult|Dragapult, L50, M|163/163
+|turn|3
+|
+|t:|1798667803
+|move|p2a: Sylveon|Detect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p1b: Dragapult|Shadow Ball|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Dragapult|147/163|[from] item: Life Orb
+|move|p1a: Floette|Moonblast|p2a: Sylveon
+|-activate|p2a: Sylveon|move: Protect
+|
+|-heal|p1b: Dragapult|157/163|[from] Grassy Terrain
+|-heal|p1a: Floette|98/181|[from] Grassy Terrain
+|-heal|p2a: Sylveon|70/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798667804
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|turn|4
+|
+|t:|1798667806
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Dragapult|Shadow Ball|p2a: Sylveon
+|-damage|p2a: Sylveon|30/100
+|-damage|p1b: Dragapult|141/163|[from] item: Life Orb
+|move|p2b: Salamence|Double-Edge|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2b: Salamence|82/100|[from] Recoil
+|move|p2a: Sylveon|Hyper Voice|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|-heal|p2a: Sylveon|36/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798667808
+|switch|p1a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sylveon|atk|1
+|-unboost|p2b: Salamence|atk|1
+|turn|5
+|
+|t:|1798667811
+|move|p2b: Salamence|Double-Edge|p1a: Incineroar
+|-damage|p1a: Incineroar|118/202
+|-damage|p2b: Salamence|67/100|[from] Recoil
+|move|p2a: Sylveon|Hyper Beam|p1a: Incineroar|[miss]
+|-miss|p2a: Sylveon|p1a: Incineroar
+|move|p1a: Incineroar|Flare Blitz|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|44/100
+|-status|p2b: Salamence|brn
+|-damage|p1a: Incineroar|104/202|[from] Recoil
+|
+|-heal|p2a: Sylveon|42/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|116/202|[from] Grassy Terrain
+|-damage|p2b: Salamence|38/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798667814
+|move|p2b: Salamence|Double-Edge|p1a: Incineroar
+|-damage|p1a: Incineroar|71/202
+|-damage|p2b: Salamence|30/100 brn|[from] Recoil
+|move|p2a: Sylveon|Hyper Beam|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|-mustrecharge|p2a: Sylveon
+|faint|p1a: Incineroar
+|
+|win|Opponent

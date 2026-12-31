@@ -1,0 +1,181 @@
+diff --git a/engine/src/position.rs b/engine/src/position.rs
+index 0b52c8fb5..834f0fcd0 100644
+--- a/engine/src/position.rs
++++ b/engine/src/position.rs
+@@ -345,10 +345,18 @@ fn apply_volatile(m: &mut Mon, v: &str) {
+         "throatchop" => m.vol.throat_chop = num(a).max(1) as u8,
+         "healblock" => m.vol.heal_block = num(a).max(1) as u8,
+         "saltcure" => m.vol.salt_cure = true,
+-        "leechseed" => m.vol.leech_seed = None,
++        // "leechseed:SLOT", the slot it was planted from (":ally": on its own side). The sides are filled in by `link_sources`:
++        // here 0 = the other side, 1 = its own; an unknown slot is u8::MAX
++        "leechseed" => m.vol.leech_seed = Some(((b == Some("ally")) as u8, a.and_then(|x| x.parse().ok()).filter(|&x| x < 2).unwrap_or(u8::MAX))),
+         "focusenergy" => m.vol.focus_energy = true,
+         "substitute_hp" => m.vol.substitute = num(a) as u16,
+-        "partiallytrapped" => m.vol.partial_trap = num(a).max(1) as u8,
++        // "partiallytrapped:TURNS:SLOT", the slot of the one that bound it (`link_sources` fills in who that is)
++        "partiallytrapped" => {
++            m.vol.partial_trap = num(a).max(1) as u8;
++            m.vol.ptrap_source = Some((0, b.and_then(|x| x.parse().ok()).filter(|&x| x < 2).unwrap_or(u8::MAX)));
++        }
++        "curse" => m.vol.curse = true,
++        "destinybond" => m.vol.destiny_bond = true,
+         "aquaring" => m.vol.aqua_ring = true,
+         "ingrain" => m.vol.ingrain = true,
+         "torment" => m.vol.torment = true,
+@@ -453,6 +461,39 @@ fn link_commander(b: &mut Battle) {
+     }
+ }
+ 
++/// The HP behind a percentage. Showdown (Champions) shows floor(100 * hp / maxhp): the middle of the HPs shown as `pct`.
++/// The lowest of them ate a Sitrus Berry at a "50%" above half. `exact`: Showdown marked it as no more than `pct`.
++fn hp_shown_as(pct: f64, maxhp: u16, exact: bool) -> u16 {
++    let max = maxhp as f64;
++    if exact || pct.fract() != 0.0 {
++        return (pct * max / 100.0).round() as u16;
++    }
++    // (whole numbers throughout: 7 * 100 / 100 in floating point can land a hair above 7)
++    let (p, m) = (pct.clamp(0.0, 100.0) as u32, maxhp as u32);
++    // (1% also stands for anything under it)
++    let lo = if p <= 1 { p } else { (p * m).div_ceil(100) };
++    let hi = (((p + 1) * m).div_ceil(100).max(1) - 1).min(m);
++    ((lo + hi.max(lo) + 1) / 2) as u16
++}
++
++/// Who planted a Leech Seed or bound a Pokémon (Whirlpool...), once both sides are built: a slot the state's sender
++/// doesn't know is the first one with a living Pokémon in it.
++fn link_sources(b: &mut Battle) {
++    for s in 0..2 {
++        for i in 0..b.sides[s].n as usize {
++            let at = |from: usize, slot: u8| if slot < 2 { slot } else { (0..2).find(|&k| b.is_active_alive(Pos::new(from, k))).unwrap_or(0) as u8 };
++            let vol = &b.sides[s].mons[i].vol;
++            let seed = vol.leech_seed.map(|(own, slot)| {
++                let from = if own == 1 { s } else { 1 - s };
++                (from as u8, at(from, slot))
++            });
++            let bound = vol.ptrap_source.map(|(_, slot)| (1 - s as u8, b.sides[1 - s].active[at(1 - s, slot) as usize])).filter(|x| x.1 != NONE);
++            let vol = &mut b.sides[s].mons[i].vol;
++            (vol.leech_seed, vol.ptrap_source) = (seed, bound);
++        }
++    }
++}
++
+ /// Weather, terrain and screens set by a Pokémon whose item isn't known (`setters`: {effect: [side, index in its list]}):
+ /// 3 turns more where this guess gives it the item that makes them last 8 turns.
+ fn longer_effects(b: &mut Battle, v: &Value, src: &[Vec<usize>; 2]) {
+@@ -591,15 +632,17 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
+             if let Some(cid) = d.species_id(cur) {
+                 if cid != m.species && d.sp(cid).is_mega {
+                     let sp = d.sp(cid);
++                    let before = d.sp(m.species);
+                     m.species = cid;
+                     m.types = sp.types;
+                     let st = calc_stats_at(sp, &m.sp, &d.natures[m.nature as usize], m.level);
+                     m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
+                     // the Mega's own ability: the state's may be the one revealed before it Mega Evolved (an
+-                    // Intimidate on switch-in, then Mega Salamence's Aerilate)
++                    // Intimidate on switch-in, then Mega Salamence's Aerilate). One with Trace keeps what it copied.
++                    let trace = sp.abilities.first().is_some_and(|&a| d.ability(a).name == "Trace");
+                     let ab = d
+                         .ability_id(s(p, "ability"))
+-                        .filter(|a| sp.abilities.contains(a))
++                        .filter(|a| sp.abilities.contains(a) || (trace && !before.abilities.contains(a)))
+                         .or(sp.abilities.first().copied());
+                     if let Some(ab) = ab {
+                         m.ability = ab;
+@@ -607,7 +650,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
+                     }
+                     m.weight_hg = sp.weight_hg;
+                     m.can_mega = None;
+-                } else if cid != m.species && !d.sp(cid).is_mega && d.sp(cid).base_species == d.sp(m.species).name {
++                } else if cid != m.species && !d.sp(cid).is_mega && d.sp(cid).base_species == to_id(&d.sp(m.species).name) {
+                     // an in-battle forme of this Pokémon (Palafin-Hero, Mimikyu-Busted, Aegislash-Blade,
+                     // Morpeko-Hangry, Castform's weathers): the set is built from the out-of-battle species
+                     let sp = d.sp(cid);
+@@ -634,7 +677,8 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
+             if let Some(hp) = p.get("hp").and_then(|x| x.as_i64()).filter(|_| p.get("hpPercent").is_none()) {
+                 m.hp = hp.clamp(0, m.maxhp as i64) as u16;
+             } else if let Some(pct) = p.get("hpPercent").and_then(|x| x.as_f64()) {
+-                let hp = (pct / 100.0 * m.maxhp as f64).round() as i64;
++                let exact = p.get("hpExact").and_then(|x| x.as_bool()).unwrap_or(false);
++                let hp = hp_shown_as(pct, m.maxhp, exact) as i64;
+                 m.hp = if pct > 0.0 { hp.clamp(1, m.maxhp as i64) as u16 } else { 0 };
+             }
+             m.fainted = p.get("fainted").and_then(|x| x.as_bool()).unwrap_or(false) || m.hp == 0;
+@@ -711,6 +755,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
+         side_ref.order = [0, 1, 2, 3, 4, 5];
+     }
+     link_commander(&mut b);
++    link_sources(&mut b);
+     longer_effects(&mut b, v, &src);
+     b.request = match request {
+         "teampreview" => RequestKind::TeamPreview,
+@@ -950,6 +995,68 @@ mod tests {
+         v
+     }
+ 
++    /// A seeded Pokémon stays seeded, by the slot the log names, on either side.
++    #[test]
++    fn leech_seed_is_kept() {
++        let of = |vol: &str, foe0: u32| {
++            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
++                {"pokemon": [mon("Lopunny", "", &["protect"], Some(0), serde_json::json!({"volatiles": [vol]})), mon("Garchomp", "", &["protect"], Some(1), serde_json::json!({}))]},
++                {"pokemon": [mon("Whimsicott", "", &["leechseed"], Some(0), serde_json::json!({"hpPercent": foe0, "fainted": foe0 == 0})), mon("Kingambit", "", &["protect"], Some(1), serde_json::json!({"volatiles": [vol]}))]}]});
++            let b = from_json(&v).unwrap().battle;
++            [b.m(Pos::new(0, 0)).vol.leech_seed, b.m(Pos::new(1, 1)).vol.leech_seed]
++        };
++        assert_eq!(of("leechseed:1", 100), [Some((1, 1)), Some((0, 1))]);
++        assert_eq!(of("leechseed:0:ally", 100), [Some((0, 0)), Some((1, 0))]);
++        assert_eq!(of("leechseed", 100), [Some((1, 0)), Some((0, 0))]);
++        assert_eq!(of("leechseed", 0), [Some((1, 1)), Some((0, 0))]);
++        assert_eq!(of("yawn", 100), [None, None]);
++        // bound by the foe's second slot: stuck until that one leaves
++        let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
++            {"pokemon": [mon("Lopunny", "", &["protect"], Some(0), serde_json::json!({"volatiles": ["partiallytrapped:3:1", "curse"]})), mon("Garchomp", "", &["protect"], Some(1), serde_json::json!({})), mon("Sneasler", "", &["protect"], None, serde_json::json!({}))]},
++            {"pokemon": [mon("Whimsicott", "", &["leechseed"], Some(0), serde_json::json!({"volatiles": ["glaiverush", "destinybond"]})), mon("Kingambit", "", &["protect"], Some(1), serde_json::json!({}))]}]});
++        let b = from_json(&v).unwrap().battle;
++        let (l, w) = (&b.m(Pos::new(0, 0)).vol, &b.m(Pos::new(1, 0)).vol);
++        assert_eq!((l.partial_trap, l.ptrap_source, l.curse, w.glaive_rush, w.destiny_bond), (3, Some((1, b.sides[1].active[1])), true, 1, true));
++        assert!(!b.slot_options(0, 0, false).iter().any(|o| matches!(o, crate::sim::choice::SlotChoice::Switch(_))));
++        assert!(b.slot_options(0, 1, false).iter().any(|o| matches!(o, crate::sim::choice::SlotChoice::Switch(_))));
++    }
++
++    /// Every percentage comes back as an HP shown as that percentage, and above half unless marked as exactly half.
++    #[test]
++    fn a_percentage_is_the_middle_of_its_range() {
++        for max in 60..=260u32 {
++            for hp in 1..=max {
++                let pct = (100 * hp / max).max(1);
++                let got = hp_shown_as(pct as f64, max as u16, false) as u32;
++                assert!((100 * got / max).max(1) == pct || max < 100, "{hp}/{max} {pct}% -> {got}");
++                assert!(got.abs_diff(hp) <= 2, "{hp}/{max} -> {got}");
++                assert_eq!(got == max, hp == max || max < 100 && got == max);
++            }
++            if max > 100 {
++                assert!(hp_shown_as(50.0, max as u16, false) as u32 * 2 > max);
++            }
++            assert_eq!(hp_shown_as(50.0, max as u16, true) as u32, (max + 1) / 2);
++        }
++    }
++
++    /// In-battle formes and a Mega's Trace survive the rebuild.
++    #[test]
++    fn formes_and_trace_are_kept() {
++        let of = |now: &str, base: &str, ab: &str| {
++            let me = mon(base, "", &["protect"], Some(0), serde_json::json!({"species": to_id(now), "baseSpecies": to_id(base), "ability": ab}));
++            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [{"pokemon": [me]}, {"pokemon": [mon("Kingambit", "", &["protect"], Some(0), serde_json::json!({}))]}]});
++            let b = from_json(&v).unwrap().battle;
++            let m = &b.sides[0].mons[0];
++            (dex().sp(m.species).name.clone(), dex().ability(m.ability).name.clone())
++        };
++        for (base, now) in [("Palafin", "Palafin-Hero"), ("Mimikyu", "Mimikyu-Busted"), ("Aegislash", "Aegislash-Blade"), ("Morpeko", "Morpeko-Hangry")] {
++            assert_eq!(of(now, base, "").0, now);
++        }
++        assert_eq!(of("Alakazam-Mega", "Alakazam", "psychicsurge").1, "Psychic Surge");
++        assert_eq!(of("Alakazam-Mega", "Alakazam", "magicguard").1, "Trace");
++        assert_eq!(of("Salamence-Mega", "Salamence", "intimidate").1, "Aerilate");
++    }
++
+     /// Last Resort can be chosen once the log has shown every other move used since switching in.
+     #[test]
+     fn last_resort_after_the_others() {

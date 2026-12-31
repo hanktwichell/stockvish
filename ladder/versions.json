@@ -763,8 +763,16 @@
       "team": "Team S + Basculegion + Regidrago; Dragonite members",
       "style": "cautious",
       "start": "2026-12-30T03:33:38Z",
-      "end": null,
+      "end": "2026-12-30T20:26:23Z",
       "why": "v1.9, v1.12, v1.13 and v1.14.1 have played the same team, so the versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team S (ladder Snow); Dragonite spreads",
+      "style": "cautious",
+      "start": "2026-12-30T20:26:23Z",
+      "end": null,
+      "why": "v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared"
      }
     ]
    }
@@ -1204,8 +1212,16 @@
       "team": "Team S (ladder Snow); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-30T02:18:38Z",
-      "end": null,
+      "end": "2026-12-30T21:30:54Z",
       "why": "v1.12 went 159-92 with this team, its best finished round, so the two versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-30T21:30:54Z",
+      "end": null,
+      "why": "the team v1.12 was playing when v1.13 took over, with 85% of 800 games against simulated ladder opponents"
      }
     ]
    }
@@ -2226,6 +2242,16 @@
    "date": "2026-12-30T16:55:48Z",
    "takes_effect": "now",
    "change": "Metagross v0.4 takes over from v0.3. StockvishMetagross, round 1: Recommended S (ladder Snow), its own, for 250 games (v0.3 went 141-109 and v0.2 147-103 with this team, so the versions can be compared)."
+  },
+  {
+   "date": "2026-12-30T20:26:23Z",
+   "takes_effect": "now",
+   "change": "Stockvish Bot, round 2: Team S (ladder Snow); Dragonite spreads, cautious, for 250 games (v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared)."
+  },
+  {
+   "date": "2026-12-30T21:30:54Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 2: Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads, mixed, for 250 games (the team v1.12 was playing when v1.13 took over, with 85% of 800 games against simulated ladder opponents)."
   }
  ]
 }
