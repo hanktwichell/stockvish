@@ -37,8 +37,8 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
   5.6), hidden (480) 55.0 against 55.8 (-0.8 ± 5.7), both -0.7 ± 4.0; Dragonite v1.7 hidden (1,000) 62.8 against 63.7 (-0.9 ± 3.7), 1 logged error.
   **Condition 2 (no worse within the error) met; condition 1 stays failed.** These and the 48.9% all lean about a point down, so a small loss against
   engines can't be ruled out.
-- **Nothing is running.** Waiting for the owner's explicit answer on sending `cand17` anyway. **Yes:** version 1.14.0, docs, merge `origin/main`, build,
-  unit tests, 420-game safety run, then the Integrator. **No:** restore v1.13's four predictor files from `b259b8a74`.
+- **Nothing is running.** On an explicit yes to sending `cand17` anyway: 1.14.0, docs, merge `origin/main`, build, unit tests, 420-game safety run,
+  Integrator. On no: restore v1.13's four predictor files from `b259b8a74`.
 - **Best-of-three pair checked** on its newest 1,867 games (15,699 decisions; learned from the 3,467 new ones before them and older): moves `open.net`
   2.131 (first guess 35.3%) -> **1.988 ± 0.022** (39.0%); picks `open.picks` 3.756 (19.3%) -> **2.496** (38.6%).
 - **Owner (about 21:40 Dec 30),** asked about gains at previews, not turns: "yeah keep cooking", read by the session as: the preview gain counts **if
