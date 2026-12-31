@@ -18,6 +18,7 @@ Salamence v1.6 (`8b0896f8a`) with our patch and our battle network `r8`. On clou
 
 - Keep `DIR`: the program reads `v15-preview.bin`, `ladder.bin` and `habit.json` from `DIR/salamence/nets/`.
 - **Use the harness of this folder** (`DIR/engine/harness`, with your ladder changes on top). Only it knows `again=`.
+- **The portable program plays the same:** on 2,050 recorded turns and 202 previews, with the same seed, a fixed number of steps and no tiles, it gave word for word the answers of the program built for one processor ([`same.txt`](../results/phase1/portable/same.txt)).
 - One portable file is enough. The fast paths are chosen when it runs, so it also starts after a change of processor. **After such a change, time it again before it plays on.** Without `avx512_vnni` it still plays, but slower.
 
 | Network | From | sha256 |

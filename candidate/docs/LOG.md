@@ -3497,3 +3497,7 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - **Page:** [`LADDER_HANDOVER.md`](LADDER_HANDOVER.md), with what the round answers, fixed before its first game. Still open there: the clean games, the memory each program takes, the integrator's timing check.
 - **Its memory file is its own:** under `strace` the player opened no other memory. Team `d-00`: its six isn't among the 100 locked teams, nor is that of `team-00`.
 - **To be written before the round is read:** the program that counts how often the first guess is right.
+
+### 03:43 UTC, Dec 31: the portable program plays the same as the one built for this processor
+
+2,050 recorded turns and 202 previews of our own games, same seed, 200 steps, both without tiles: **no answer differs**. Both programs had the one test line that fixes the steps. Output: `results/phase1/portable/same.txt`, tool `repair/same.py`. So what is known about `g3`'s play holds for `g3p`; only its speed may differ.
