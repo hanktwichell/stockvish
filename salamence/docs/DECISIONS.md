@@ -347,3 +347,11 @@ entry that overturns one names it.
 - What: candidate = the repaired build `222b3263c`, with `r8` at 8 bits only if D70's test passes. It and v1.6 each play 600 pairs against Dragonite v1.15 and against Tyranitar v1.13 on `teams/final4.txt` (210 teams), real Showdown, closed sheets, no tiles, 1 s a move and 4 s preview. Pass: at least as many wins as v1.6 and no fault of its own; one look at the end; the difference reported with its interval.
 - Why: 1 s and 4 s are nearer to what the ladder machine gives (this one is two to four times as fast) and buy twice the games. "At least as many" doesn't show it is stronger.
 - Decided: session.
+
+## D74. `r8` is v1.7's battle network; the candidate is frozen (Dec 31, about 03:30, before the match). Settles D70; follows D73
+- What: `r8` passed (51.5% ± 0.65 over 16,000 games, lower end 50.9). It is `nets/v17-battle.bin`, the default battle network, with the new setting `w8=battle` (8 bits for it only, so the ladder and preview networks stay as in v1.6). Candidate frozen at `a8775b4bbb6901786c6681964bb8af6df2a9ae80`; settings v1.6's and `:w8=battle`. (D73's rule is logged as set at 22:00, not 22:05.)
+- Decided: session, by D70's rule.
+
+## D75. The owner: "keep going until v1.7 is on the ladder" (Dec 31, about 03:26)
+- What: if v1.7 passes its match it gets the number 1.7, HANDOFF.md is written, the integrator is asked to replace v1.6 on both ladders, and Versus, Dragonite and Garchomp are told.
+- Decided: owner (keep going); the steps follow D58 and D73.
