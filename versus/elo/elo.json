@@ -1,5 +1,5 @@
 {
- "updated": 1798736211,
+ "updated": 1798737708,
  "ref": "d15",
  "engines": [
   {
@@ -13,7 +13,7 @@
   {
    "key": "s14",
    "name": "Salamence v1.4",
-   "elo": 1943,
+   "elo": 1944,
    "pm": 20,
    "ladder": 1001,
    "matches": 13500,
@@ -53,10 +53,10 @@
    "name": "Dragonite v1.16",
    "elo": 1920,
    "pm": 24,
-   "ladder": 222,
+   "ladder": 232,
    "matches": 4500,
-   "only": 2171,
-   "onlypm": 47
+   "only": 2169,
+   "onlypm": 46
   },
   {
    "key": "d1141",
@@ -99,16 +99,6 @@
    "onlypm": 50
   },
   {
-   "key": "t114",
-   "name": "Tyranitar v1.14",
-   "elo": 1907,
-   "pm": 22,
-   "ladder": 292,
-   "matches": 9000,
-   "only": 2153,
-   "onlypm": 42
-  },
-  {
    "key": "t113",
    "name": "Tyranitar v1.13",
    "elo": 1907,
@@ -117,6 +107,16 @@
    "matches": 9000,
    "only": 2034,
    "onlypm": 37
+  },
+  {
+   "key": "t114",
+   "name": "Tyranitar v1.14",
+   "elo": 1906,
+   "pm": 22,
+   "ladder": 304,
+   "matches": 9000,
+   "only": 2147,
+   "onlypm": 41
   },
   {
    "key": "t112",
@@ -151,7 +151,7 @@
   {
    "key": "t19",
    "name": "Tyranitar v1.9",
-   "elo": 1863,
+   "elo": 1864,
    "pm": 20,
    "ladder": 269,
    "matches": 6750,
@@ -213,9 +213,9 @@
    "name": "Metagross v0.4",
    "elo": 1837,
    "pm": 22,
-   "ladder": 642,
+   "ladder": 653,
    "matches": 11250,
-   "only": 2018,
+   "only": 2021,
    "onlypm": 28
   },
   {
@@ -257,22 +257,22 @@
    "onlypm": 27
   },
   {
+   "key": "m02",
+   "name": "Metagross v0.2",
+   "elo": 1817,
+   "pm": 21,
+   "ladder": 535,
+   "matches": 9000,
+   "only": 1903,
+   "onlypm": 32
+  },
+  {
    "key": "t14",
    "name": "Tyranitar v1.4",
    "elo": 1817,
    "pm": 18,
    "ladder": 91,
    "matches": 4900
-  },
-  {
-   "key": "m02",
-   "name": "Metagross v0.2",
-   "elo": 1816,
-   "pm": 21,
-   "ladder": 535,
-   "matches": 9000,
-   "only": 1903,
-   "onlypm": 32
   },
   {
    "key": "m01",
@@ -402,7 +402,7 @@
    "key": "s17",
    "name": "Salamence v1.7",
    "elo": null,
-   "ladder": 51,
+   "ladder": 55,
    "matches": 0
   },
   {
