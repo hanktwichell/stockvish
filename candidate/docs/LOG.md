@@ -3720,3 +3720,6 @@ At 17:38 I wrote that the repairs aren't known to give much of the 2.8 points. T
 
 ## 18:21: g3 and g4 play the same games in the simulator: shown
 Rule and program of 15:59 ([`../final/twobuilds/`](../final/twobuilds/README.md)). All 24 runs alike for `g3`, `g4` and the trap build: 240 games, 2,701 pairs of choices, `bad632e27d9c1246`. The trap never sprang. The control, 304 steps instead of 300, played other games in every run looked at (`8724a982d8872fc1`). **Expected:** the same, 98 in 100. **Means:** no second 24 hours of training if `g4` is frozen, and what was measured with the exploiters for one counts for the other. **Doesn't mean** that they play alike in Showdown. Machine 0 goes to the fault search next, until track 1's first reading.
+
+## 18:21: machine 0 joins the fault search until track 1's drawer is read
+By the manager's word (15:56). Units 1801 to 2000 of `cleanh`: the same job, rule and looks, `g4` on both sides, seeds nobody has used; program `a7bb92fa` (this machine's build of `g4`), runner `9bd7a319`. A fault stops nothing by itself but is read at once. It ends after a unit when something with a rule needs the machine.
