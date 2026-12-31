@@ -1,12 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-31 17:29 UTC
+Updated: 2026-12-31 18:06 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. **v1.14.0 is on both ladders since 2026-12-31 04:07 UTC** (refitted ladder predictors, sent
-by an owner's exception), merged to `main`. v1.15 is not started or authorised; the owner is being asked. Nothing of ours is running.
+by an owner's exception), merged to `main`. **v1.15 is authorised and started**
+(owner, about 18:00 Dec 31: beating Salamence v1.7).
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -28,7 +29,14 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 `ladder.picks` 6e12217a8683, `open.net` 63b2a643b9a5, `open.picks` d9a990dfc576, the rest as v1.13.0.
 
 ## Running now
-**Nothing is running.**
+**v1.15, goal: beat Salamence v1.7** (side goal: learn new ladder opponents faster). v1.7 = `a8775b4bb`: v1.6 with Garchomp's `r8` as battle network
+(`salamence/nets/v17-battle.bin`, sha256 `dcc70495`; 51.5% ± 0.65 over v1.6's network in their simulator).
+- `S/w18`: arena with v1.14's code and `r8` (`root/`, `tgt/release/salamence-panel`). **Step 1, running at 18:06:** log loss of our judge against Salamence's
+  networks on new real positions (`S/w14/tgt/release/versus_net`, output to the terminal).
+- **Step 2, next:** swap matches at 2 s, same random fours, everything known, `S/w14/vteams.txt`, fresh seed 7501, 800 games each on the same games:
+  (a) Salamence with `r8` against v1.14's moves; (b) the same with our judge in their search (`other=1`).
+- **Reading, fixed beforehand:** (a) clearly above 50%: the gap is in the turns; then (b) about as good as (a) means their move-choosing/search gains,
+  (b) clearly lower means their judge does. (a) not above 50%: the gap is at preview, hidden information or the harness, not the turns.
 - **Final build passed, 03:41 UTC Dec 31** (`S/w17/final.sh`, `S/te42`): all unit tests in both suites; 420 safety games, 0 errors, slowest move
   2,030 ms, slowest preview 7,680 ms, 144 resets.
 - **Live** (Integrator's report): its checks without AMX passed (tests, hashes, practice 15-0 closed and 2-0 open, slowest preview 7.66 s, move 2.04 s,
@@ -84,14 +92,14 @@ now 1910 ± 22). Tables: `versus/results/tyranitar34` to `38`, `metagross18`, `1
 **Match settings** (Versus's): `TYR_TRUST=0.3/0.05/0.5/0.95` for open sheets, `0.65/0.05/0.2/0.95` for hidden; `TYR_TURN` and `TYR_LADDER` unset.
 
 ## Next steps
-The owner's authorisation: v1.14 is the last version asked for (nothing after it).
+The owner's authorisation: **v1.15** ("yes, start on v1.15 with beating Salamence v1.7"); sending it to the Integrator and laddering follow the standing rules.
 **Ladders (owner, Dec 29):** every new version that passes and is merged replaces the previous one on **both** ladders at once, no waiting for a
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Waiting for the owner's answer on v1.15 (not started, not authorised); relay the first round's figures; then the next rounds and the rest of Versus's new matches. Two proposed v1.15 goals, **not started**:
-   beating Salamence v1.7; learning a new opponent quickly (daily refits, stronger learning from earlier games against the same account). Report known and
-   new opponents separately in every future refit test. Also: measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
+1. v1.15: step 1, then the swap matches (Running now). Relay the first round's figures; then the next rounds and the rest of Versus's new matches.
+   Side goal: learn a new opponent quickly (daily refits, stronger learning from earlier games against the same account). Report known and new opponents
+   separately in every refit test. Also: measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
 2. Follow the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines. Longer thinking and memory gain nothing measurable on ladder turns
    (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.

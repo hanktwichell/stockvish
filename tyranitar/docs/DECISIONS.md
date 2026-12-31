@@ -679,3 +679,14 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - For v1.15 (an idea; not started, owner not yet answered): learn a new opponent quickly (daily refits and/or stronger learning from earlier games
   against the same account). Decided for future refit tests: always report known and new opponents separately. The other proposed goal is beating
   Salamence v1.7.
+
+## 2026-12-31: v1.15 started: beat Salamence v1.7 (owner, about 18:00 UTC)
+- The owner: "yes, start on v1.15 with beating Salamence v1.7". Faster learning of new ladder opponents is a side goal. Sending it to the Integrator
+  and laddering follow the standing rules.
+- Salamence v1.7 is `a8775b4bb`: v1.6 with Garchomp's `r8` as battle network (`salamence/nets/v17-battle.bin`, `dcc70495`; 51.5% ± 0.65 over v1.6's
+  network in their simulator).
+- Method, in `S/w18`: first the log loss of our judge against Salamence's networks on new real positions; then swap matches at 2 s (same random fours,
+  everything known, `S/w14/vteams.txt`, seed 7501, 800 games each on the same games): (a) Salamence with `r8` against v1.14's moves; (b) the same with
+  our judge in their search (`other=1`).
+- Reading fixed beforehand: (a) clearly above 50% = the gap is in the turns; then (b) about as good as (a) means their move-choosing/search gains, (b)
+  clearly lower means their judge does. (a) not above 50%: the gap is at preview, hidden information or the harness, not the turns.
