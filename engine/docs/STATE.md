@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 10:28 UTC
+Updated: 2026-12-31 13:17 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -40,6 +40,7 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+- **2026-12-31 13:17 UTC: v1.17 candidate (`lshare=0.6`) won 618 of 1,200 against v1.16** at ladder settings, closed sheets (328 of 600 as player A, 290 of 600 as player B; 51.5 ±2.8%), no fallbacks, errors or illegal choices. That meets the first condition (600), but level play would meet it half the time: it is no proof of a gain. **The second condition is open:** the 0.6 mix must tell who won at least as well as the 0.3 mix on 1,500 or more ladder games played after 09:30 UTC; 573 were on main at 13:16. Not frozen before that. Running: the look study's 4,933 games searched with v1.16's battle network (`v14/look/v17deep.sh`, local; writes `deep3_v17.tsv`), to see whether the network explains the searched preview's drop.
 - **Running: v1.17 candidate, v1.16 with `lshare=0.6` instead of 0.3, against v1.16** (2026-12-31 10:27 UTC; closed sheets, ladder time, 1,200 games, 600 from each seat, seeds 7001-7006 and 7101-7106; `/home/user/cache/v14/r21.sh`, about 2.8 h, then `r21_done`; rerun to resume). **Rule set before any game:** at least 600 of 1,200 without a fault, and on ladder games played after 2026-12-31 09:30 UTC (at least 1,500 of them, in neither study) the 0.6 mix must tell who won at least as well as 0.3. The share was picked after reading the study below, hence the second condition.
 - **The look on 4,933 ladder games it hadn't seen (Dec 28 10:12 to Dec 31 09:30 UTC).** How well each view of a plan goes with who won, between the same two teams (correlation, ±0.03 here, ±0.02 on the 10,499 games of Dec 25-28; there each day's look had seen only the days before):
 
