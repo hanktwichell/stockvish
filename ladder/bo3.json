@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-31T07:25:10.365Z",
+ "updated": "2026-12-31T07:26:18.746Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2736865948",
@@ -146,6 +146,87 @@
     }
    ],
    "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal"
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2736865087",
+   "date": "2026-12-31T07:19:20.000Z",
+   "result": "loss",
+   "wins": 1,
+   "losses": 2,
+   "version": "tyranitar-1.14",
+   "arm": "bo3-1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "rating": 1824,
+   "ratingAfter": 1800,
+   "oppRating": 1753,
+   "opp": "e9e65cb62b",
+   "oppBot": null,
+   "oppTeam": [
+    "Raichu",
+    "Primarina",
+    "Rillaboom",
+    "Staraptor",
+    "Farigiraf",
+    "Heatran"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Ceruledge",
+      "Staraptor",
+      "Kingambit",
+      "Raichu"
+     ],
+     "oppBrought": [
+      "Farigiraf",
+      "Heatran",
+      "Primarina",
+      "Rillaboom"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2736865089"
+    },
+    {
+     "result": "loss",
+     "turns": 8,
+     "ourBrought": [
+      "Ceruledge",
+      "Staraptor",
+      "Kingambit",
+      "Raichu"
+     ],
+     "oppBrought": [
+      "Primarina",
+      "Farigiraf",
+      "Rillaboom"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2736865572"
+    },
+    {
+     "result": "loss",
+     "turns": 10,
+     "ourBrought": [
+      "Ceruledge",
+      "Staraptor",
+      "Kingambit",
+      "Raichu"
+     ],
+     "oppBrought": [
+      "Primarina",
+      "Farigiraf",
+      "Heatran",
+      "Rillaboom"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2736866058"
+    }
+   ],
+   "archetype": "Mega Staraptor / Mega Raichu Y / Farigiraf / Heatran"
   },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2736864291",
