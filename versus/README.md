@@ -58,6 +58,7 @@ Metagross v0.4 replaced v0.3 on the normal ladder that day. It is v0.3 with a te
 That preview was learned from people on the ladder, so matches between engines may not show what it gains. There are no matches with open sheets: there v0.4 would play as v0.3 did, but for the repair, and the ladder still has v0.2.
 
 - **Salamence v1.6 beat Metagross v0.4 1,464-786 (65.1% ± 1.9) with closed sheets.** v0.4 did 1.8 points worse (± 2.5) than v0.3 did, which is within chance. See `results/metagross16/RESULTS.md`.
+- **Tyranitar v1.13 beat Metagross v0.4 1,278-972 (Metagross 43.2% ± 2.0) with closed sheets.** v0.4 did 3.9 points better (± 2.7) than v0.3 did. See `results/metagross17/RESULTS.md`.
 
 ## Tyranitar v1.13 and Metagross v0.3 against the newest versions, without AMX
 
