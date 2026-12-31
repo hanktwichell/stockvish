@@ -65,11 +65,12 @@ Dragonite v1.16 is v1.14.1 with a new mover: Salamence v1.7's program (`a8775b4b
 
 ## Tyranitar v1.14 against the newest versions, without AMX
 
-Running since December 31, 2026: Tyranitar v1.14 (`fa6ba893`) against Dragonite (v1.14.1, `669ed34f`, with open sheets and v1.15, `30ceec1c`, with closed ones), Salamence v1.6 (`8b0896f8`) and Metagross
+Played December 31, 2026: Tyranitar v1.14 (`fa6ba893`) against Dragonite (v1.14.1, `669ed34f`, with open sheets and v1.15, `30ceec1c`, with closed ones), Salamence v1.6 (`8b0896f8`) and Metagross
 (v0.3, `54f7c92e`, with open sheets and v0.4, `ef59aac2`, with closed ones): 2,025 games in sets of three with open sheets and 2,250 games with closed sheets for each pair, played like the two rounds below.
 
 Tyranitar v1.14 is v1.13 with its predictors of ladder players' moves and team previews fitted again on newer games; its search and its judge are v1.13's. Its own tests found it about as strong as v1.13 (48.9% ± 3.5 against it).
 With open sheets Metagross v0.4 would play as v0.3 did but for a repair, so v0.3 plays there, as against v1.13.
+In all six matches together it did as well as v1.13: from 2.6 points worse to 2.8 better, 0.2 worse on average.
 
 - **Dragonite v1.14.1 and Tyranitar v1.14 are level with open sheets: 1,023-1,002 (Dragonite 50.5% ± 2.0)**, and 336-339 in sets. Tyranitar did as well as v1.13 had (0.2 points better, ± 2.8). See `results/tyranitar36/RESULTS.md`.
 - **Salamence v1.6 and Tyranitar v1.14 are close to level with open sheets: 1,048-977 (Salamence 51.8% ± 1.9)**, and 353-322 in sets. Tyranitar did as well as v1.13 had (0.5 points worse, ± 2.9). See `results/tyranitar34/RESULTS.md`.
