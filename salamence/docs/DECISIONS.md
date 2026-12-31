@@ -355,3 +355,16 @@ entry that overturns one names it.
 ## D75. The owner: "keep going until v1.7 is on the ladder" (Dec 31, about 03:26)
 - What: if v1.7 passes its match it gets the number 1.7, HANDOFF.md is written, the integrator is asked to replace v1.6 on both ladders, and Versus, Dragonite and Garchomp are told.
 - Decided: owner (keep going); the steps follow D58 and D73.
+
+## D76. `a8775b4bb` is Salamence v1.7 (Dec 31, 13:25). Settles D73 and D74
+- Why: by D73's rule it passed: 1,345 of 2,400 against v1.6's 1,339 on the same games (+0.25 [-2.4, +2.9] points), no fault of its own. It is level in Showdown, not shown stronger; the case for that is the simulator's 51.5% ± 0.65. Release note in HANDOFF.md.
+- Decided: session, by the rule.
+
+## D77. v1.7 goes on the normal ladder when the side-by-side test ends, not before (Dec 31, after the match)
+- What: the integrator is asked to prepare v1.7 and put it in v1.6's place when the test of D66 ends (about 01:30-06:30 UTC Jan 1). Open: the owner is being asked whether to end that test early; the session recommends letting it finish. No answer yet.
+- Decided: session (D58, D75); the early end is the owner's to decide.
+
+## D78. Best of three stays with v1.6 until v1.7 passes its own open-sheet test (Dec 31, about 13:30, set before any game)
+- What: 2,000 sets against v1.6, seed `bo3c`. At least half of the sets and no fault of its own, one look at the end: v1.7 takes best of three over.
+- Why: v1.7 has not been tried with open sheets in sets; the same rule as for the normal ladder.
+- Decided: session.
