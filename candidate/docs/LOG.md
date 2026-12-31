@@ -3550,3 +3550,17 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - Most memory of one process: engine 220 MB, node 277 MB.
 - Track 4's machine had begun with the earlier script and was stopped after about 10 games of unit 4, then started afresh, because every unit was to come from one commit (81cc5b2d5). Those 10 finished games had no fault either (longest move 1,997 ms, preview 6,793 ms, counted by that session with `hunt.py`, no winners read); games cut off by the stop aren't in that count.
 - **What it doesn't show:** 600 games without a fault still allow about 1 in 200 (95%). The programs were warm, and nothing ran beside them.
+
+### The ladder's yardstick: how often our first guess is right against the human-like player (05:31 UTC)
+
+`compare.sh` on helper 5: 200 closed-sheet games of the ladder's build (`780c3ff3`) in real Showdown, development teams, a memory that starts empty for each pair of games. No fault, slowest move 2,180 ms, preview 6,928 ms. The score wasn't looked at. Raw and counts: `results/phase1/ladderref/`.
+
+| First guess | Right | Counted |
+|---|---|---|
+| Move, both Pokémon, without target | 21.8% [18.8, 24.7] | 937 turns |
+| Their two leads | 13.0% [8.3, 17.7] | 200 games |
+| Leads and back two | 5.0% [2.0, 8.1] | 199 games |
+
+- **We are too sure of ourselves against this player:** the first guess gets 33.7% in our forecast and is right 21.8% of the time. In 206 of 937 turns (22%) what they did wasn't among the moves we forecast at all; against our own engine that was 22 of 656 (3%).
+- Left out: 334 turns where a choice stayed hidden, 23 without a choice. Counted again here from the same files: the same. With the two games of a pair as one unit the intervals are the same to within 0.1 point.
+- Nothing is changed because of it: it is a yardstick for the ladder round, and no lever is opened from it.
