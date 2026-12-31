@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 09:12 UTC
+Updated: 2026-12-31 09:55 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -12,7 +12,7 @@ Dragonite v1.16 took over StockvishDragonite's normal ladder at 07:26 UTC Dec 31
 
 | Account | Normal ladder | Bo3 |
 |---|---|---|
-| StockvishDragonite | **Dragonite v1.16** (`176bfa587`) since 07:26 UTC Dec 31, round 1, new Team S, cautious, 250 games; then `d-00`, `x-garchompz-floette`, `x-team-a-fake-out`, team-01 (`setup/switch/d116-setup.js`). Program in `$S/v1.16`, mover in `$S/mover-1.7time` (both have to stay). Before: v1.14.1 183-67 with the new Team S, 181-69 with `d-00` | v1.14.1, greedy, new Team S since 02:47 UTC Dec 29 (`setup/switch/d1141-bo3-*`). Before: v1.13 43-14, v1.9 103-47 matches with it |
+| StockvishDragonite | **Dragonite v1.16** (`176bfa587`) since 07:26 UTC Dec 31, round 1, new Team S, cautious, 250 games; then `d-00`, `x-garchompz-floette`, `x-team-a-fake-out`, team-01 (`setup/switch/d116-setup.js`). Program in `$S/v1.16`, mover in `$S/mover-1.7time` (both have to stay). Before: v1.14.1 183-67 with the new Team S, 181-69 with `d-00` | **v1.16** since 09:48 UTC Dec 31, greedy, new Team S, arm `bo3-5` (`setup/switch/d116-bo3-*`, settings in `v116-bo3.json`). Before, with the same team: v1.14.1 248-124 matches, v1.13 43-14, v1.9 103-47 |
 | StockvishTyranitar | **Tyranitar v1.14** (`fa6ba893b`) since 04:08 UTC Dec 31, round 1, Team S with its own spreads (`t-00.txt`), 250 games; then `t-garchompz-floette`, team-01, `t-03`. Before: v1.13 (`b259b8a74`), 148-102 with Team S and 66-46 with Mega Floette + Mega Garchomp-Z (stopped) | v1.14, Team S with its own spreads, since 04:07 UTC Dec 31 (`setup/switch/t114-*`) |
 | StockvishSalamence | **v1.4 (`a2f16218e`) and v1.6 (`8b0896f8a`) side by side**, Team S Snow, 250 games each, since 01:34 UTC Dec 30 (see below). Waiting meanwhile: v1.6's round 2, Team A Fake Out (since 22:58 UTC Dec 29). Before: v1.6 with Team S Snow (170-80); v1.4 (`a2f16218e`) | v1.6, Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`), new memory of its own, since 07:46 UTC Dec 29. Before: v1.2 (`975289046`), 583-417 matches |
 | StockvishMetagross | Metagross v0.4 (`ef59aac25`), round 2, Team A (`team-01`), its own style, since 08:20 UTC Dec 31, 250 games; then `x-forge-floette-kingambit`, `x-garchompz-floette`, team-10, team-03. Round 1 (Team S Snow): 151-99 | v0.2 (`7c52c5f27`), Team S (v0.4 was not tested on open sheets) |
