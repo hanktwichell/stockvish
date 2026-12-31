@@ -1,0 +1,177 @@
+|t:|1798749885
+|gametype|doubles
+|player|p1|Opponent|102|1995
+|player|p2|StockvishTyranitar|265|2048
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798749893
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Dragapult|Dragapult, L50, M|163/163
+|turn|1
+|
+|t:|1798749900
+|switch|p2b: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-damage|p2b: Rillaboom|82/175
+|
+|-heal|p2b: Rillaboom|92/175|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798749904
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Floette|Dazzling Gleam|p1a: Basculegion|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Basculegion|37/100
+|
+|-heal|p1a: Basculegion|43/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|102/175|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798749908
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p1a: Basculegion|49/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|112/175|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798749909
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|turn|4
+|
+|t:|1798749914
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Floette|Moonblast|p1b: Froslass
+|-damage|p1b: Froslass|36/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Froslass|42/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|55/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|122/175|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798749918
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|84/100
+|move|p1b: Froslass|Blizzard|p2a: Floette|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|130/181
+|-damage|p2b: Rillaboom|18/175
+|move|p2a: Floette|Dazzling Gleam|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|6/100
+|-damage|p1b: Froslass|5/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regidrago|12/100|[from] Grassy Terrain
+|-heal|p1b: Froslass|11/100|[from] Grassy Terrain
+|-heal|p2a: Floette|141/181|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|28/175|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798749923
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p1a: Regidrago|Dragon Pulse|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Floette|Dazzling Gleam|p1b: Froslass|[spread] p1a
+|-activate|p1b: Froslass|move: Protect
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798749925
+|switch|p1a: Basculegion|Basculegion, L50, M|55/100
+|switch|p2b: Dragapult|Dragapult, L50, M|163/163
+|turn|7
+|
+|t:|1798749927
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Dragapult|Shadow Ball|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-damage|p2b: Dragapult|147/163|[from] item: Life Orb
+|move|p2a: Floette|Moonblast|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798749929
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Dragapult|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Dragapult|131/163|[from] item: Life Orb
+|
+|win|StockvishTyranitar

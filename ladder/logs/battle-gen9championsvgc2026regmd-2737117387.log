@@ -1,0 +1,218 @@
+|t:|1798749690
+|gametype|doubles
+|player|p1|Opponent|102|2029
+|player|p2|StockvishDragonite|102|2201
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798749699
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Ceruledge|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798749705
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Staraptor
+|-damage|p1a: Staraptor|68/100
+|move|p1b: Indeedee|Psychic|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798749710
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Staraptor|Brave Bird|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|166/207
+|-damage|p1a: Staraptor|60/100|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Heatran
+|-damage|p1b: Heatran|3/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798749716
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Staraptor|Roost|p1a: Staraptor
+|-heal|p1a: Staraptor|100/100
+|-singleturn|p1a: Staraptor|move: Roost
+|move|p1b: Heatran|Power Gem|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|64/178
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|108/178|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Bitter Blade|p1a: Staraptor
+|-damage|p1a: Staraptor|67/100
+|-heal|p2a: Ceruledge|139/178|[from] drain|[of] p1a: Staraptor
+|
+|upkeep
+|turn|4
+|
+|t:|1798749721
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Staraptor|Roost|p1a: Staraptor
+|-heal|p1a: Staraptor|100/100
+|-singleturn|p1a: Staraptor|move: Roost
+|move|p1b: Heatran|Power Gem|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|134/207
+|move|p2a: Kingambit|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|38/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798749727
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Staraptor|Roost|p1a: Staraptor
+|-heal|p1a: Staraptor|88/100
+|-singleturn|p1a: Staraptor|move: Roost
+|move|p1b: Heatran|Power Gem|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p2a: Kingambit|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|29/100
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798749732
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p1a: Staraptor|Roost|p1a: Staraptor
+|-heal|p1a: Staraptor|79/100
+|-singleturn|p1a: Staraptor|move: Roost
+|move|p2b: Ceruledge|Bitter Blade|p1a: Staraptor
+|-damage|p1a: Staraptor|50/100g
+|-heal|p2b: Ceruledge|167/178|[from] drain|[of] p1a: Staraptor
+|move|p2a: Kingambit|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|upkeep
+|
+|t:|1798749733
+|switch|p1a: Heatran|Heatran, L50, F|3/100
+|turn|7
+|
+|t:|1798749738
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Heatran|Flash Cannon|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|86/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|upkeep
+|
+|t:|1798749739
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|8
+|
+|t:|1798749743
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Ceruledge|7/178
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|move|p2a: Ceruledge|Bitter Blade|p1b: Indeedee
+|-damage|p1b: Indeedee|69/100
+|-heal|p2a: Ceruledge|34/178|[from] drain|[of] p1b: Indeedee
+|-damage|p2a: Ceruledge|5/178|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|turn|9
+|
+|t:|1798749747
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Kingambit|52/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p1a: Regidrago|Dragon Energy|p2a: Ninetales|[spread] p2b
+|-immune|p2a: Ninetales
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1a: Regidrago|80/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798749747
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|turn|10
+|
+|t:|1798749749
+|switch|p2b: Ceruledge|Ceruledge, L50, F|5/178
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798749751
+|move|p1a: Regidrago|Protect||[still]
+|-fail|p1a: Regidrago
+|move|p2b: Ceruledge|Shadow Sneak|p2a: Ninetales
+|-damage|p2a: Ninetales|118/149
+|move|p2a: Ninetales|Blizzard|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|StockvishDragonite

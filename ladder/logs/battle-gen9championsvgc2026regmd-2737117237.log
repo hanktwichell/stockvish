@@ -1,0 +1,273 @@
+|t:|1798749666
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2027
+|player|p2|Opponent|101|1979
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798749674
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p1b: Rillaboom|Rillaboom, L50, M|175/175
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798749677
+|switch|p1b: Sneasler|Sneasler, L50, F|177/177
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Kingambit|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-activate|p2b: Froslass|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798749680
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Floette|Moonblast|p2b: Froslass
+|-damage|p2b: Froslass|44/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|50/100g|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798749681
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798749683
+|switch|p1b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Froslass|atk|1
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Sneasler|Fake Out|p1b: Incineroar
+|-damage|p1b: Incineroar|183/202
+|move|p2b: Froslass|Blizzard|p1a: Floette|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|153/202
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|56/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|165/202|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798749686
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Incineroar|Fake Out|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Sneasler|[spread] 
+|-activate|p2a: Sneasler|move: Protect
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|62/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|177/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798749689
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Incineroar
+|-damage|p1b: Incineroar|122/202
+|move|p1b: Incineroar|Parting Shot|p2a: Sneasler
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2a: Sneasler|spa|1
+|
+|t:|1798749691
+|switch|p1b: Rillaboom|Rillaboom, L50, M|175/175|[from] Parting Shot
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798749693
+|move|p1b: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|81/100
+|cant|p2a: Sneasler|flinch
+|move|p1a: Floette|Dazzling Gleam|p2b: Dondozo|[spread] p2a,p2b
+|-damage|p2a: Sneasler|30/100
+|-damage|p2b: Dondozo|70/100
+|move|p2b: Dondozo|Rock Slide|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Floette|157/181
+|-damage|p1b: Rillaboom|151/175
+|
+|-weather|none
+|-heal|p2b: Dondozo|77/100|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1798749696
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|61/175
+|move|p1a: Floette|Dazzling Gleam|p2a: Sneasler|[spread] p2a
+|-activate|p2b: Dondozo|move: Protect
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Rillaboom|High Horsepower|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|83/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798749696
+|switch|p2a: Froslass|Froslass-Mega, L50, F|62/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|turn|8
+|
+|t:|1798749698
+|switch|p1b: Incineroar|Incineroar, L50, F|122/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Dondozo|atk|1
+|move|p2a: Froslass|Blizzard|p1a: Floette|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Floette|106/181
+|-damage|p1b: Incineroar|90/202
+|move|p1a: Floette|Moonblast|p2b: Dondozo
+|-damage|p2b: Dondozo|14/100
+|move|p2b: Dondozo|Rock Slide|p1b: Incineroar|[spread] p1a,p1b
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Floette|90/181
+|-damage|p1b: Incineroar|54/202
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|20/100y|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798749700
+|move|p2a: Froslass|Blizzard|p1a: Floette|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Floette|42/181
+|-damage|p1b: Incineroar|23/202
+|-status|p1a: Floette|frz
+|cant|p1a: Floette|frz
+|move|p2b: Dondozo|Rock Slide|p1a: Floette|[spread] p1a,p1b
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Floette|24/181 frz
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|26/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798749702
+|switch|p1b: Sneasler|Sneasler, L50, F|177/177
+|turn|10
+|
+|t:|1798749705
+|move|p2a: Froslass|Blizzard|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Floette|0 fnt
+|-damage|p1b: Sneasler|99/177
+|faint|p1a: Floette
+|move|p1b: Sneasler|Rock Slide|p2b: Dondozo|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|26/100
+|-damage|p2b: Dondozo|11/100
+|move|p2b: Dondozo|Order Up|p1b: Sneasler
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|27/177
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|17/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798749705
+|switch|p1a: Rillaboom|Rillaboom, L50, M|61/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|11
+|
+|t:|1798749707
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Dondozo
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|32/100|[from] Grassy Terrain
+|-heal|p1b: Sneasler|38/177|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|71/175|[from] Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1798749709
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|none
+|-heal|p2a: Froslass|38/100|[from] Grassy Terrain
+|-heal|p1b: Sneasler|49/177|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|81/175|[from] Grassy Terrain
+|upkeep
+|turn|13
+|
+|t:|1798749711
+|move|p2a: Froslass|Protect||[still]
+|-fail|p2a: Froslass
+|move|p1a: Rillaboom|Grassy Glide|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|StockvishTyranitar

@@ -1,0 +1,152 @@
+|t:|1798750624
+|gametype|doubles
+|player|p1|Opponent|102|2019
+|player|p2|StockvishTyranitar|265|2107
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798750631
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|175/175
+|switch|p2b: Garchomp|Garchomp, L50, F|193/193
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798750646
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|detailschange|p1a: Delphox|Delphox-Mega, L50, M
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Delphox
+|-damage|p1a: Delphox|79/100
+|cant|p1a: Delphox|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798750652
+|move|p2b: Incineroar|Fake Out|p1a: Delphox
+|-damage|p1a: Delphox|64/100
+|cant|p1a: Delphox|flinch
+|move|p2a: Rillaboom|Wood Hammer|p1b: Sylveon
+|-damage|p1b: Sylveon|4/100
+|-damage|p2a: Rillaboom|119/175|[from] Recoil
+|move|p1b: Sylveon|Hyper Voice|p2b: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|67/175
+|-damage|p2b: Incineroar|130/202
+|
+|-heal|p2a: Rillaboom|77/175|[from] Grassy Terrain
+|-heal|p1b: Sylveon|10/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|142/202|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798750657
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|82/100
+|move|p1a: Delphox|Encore|p2b: Incineroar
+|-start|p2b: Incineroar|Encore
+|move|p2b: Incineroar|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p2b: Incineroar
+|
+|-heal|p2a: Rillaboom|87/175|[from] Grassy Terrain
+|-heal|p1b: Kingambit|88/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|154/202|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798750662
+|switch|p2a: Garchomp|Garchomp, L50, F|193/193
+|switch|p2b: Sneasler|Sneasler, L50, M|177/177
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Delphox|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Garchomp
+|-damage|p2a: Garchomp|70/193
+|-damage|p1b: Kingambit|76/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|
+|-heal|p2a: Garchomp|82/193|[from] Grassy Terrain
+|-heal|p1b: Kingambit|82/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798750664
+|switch|p2b: Incineroar|Incineroar, L50, F|154/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|5
+|
+|t:|1798750672
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Incineroar|Fake Out|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p1a: Delphox|Psychic|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|-heal|p2b: Incineroar|166/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798750672
+|switch|p2a: Rillaboom|Rillaboom, L50, F|87/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1798750674
+|move|p2a: Rillaboom|Fake Out|p1a: Delphox
+|-damage|p1a: Delphox|43/100
+|cant|p1a: Delphox|flinch
+|move|p1b: Basculegion|Liquidation|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|-heal|p2a: Rillaboom|97/175|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798750676
+|move|p2a: Rillaboom|Grassy Glide|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|16/100
+|move|p1a: Delphox|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|42/175
+|move|p1b: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent
