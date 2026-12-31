@@ -292,3 +292,6 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 16:55 UTC: v0.4 (`ef59aac25`) replaced v0.3 on the normal ladder after the integrator's checks (40 practice games 37-3 without faults; speed as v0.3's). First: Team S, 250 games. v0.3 stood at 18-16 in its seventh round.
 - 21:59 UTC: v0.5 begins. Versus's records of v0.3: about a point of win chance lost a turn through turn 5 in all four matches; the preview costs only against Salamence closed (-5.3 ± 0.6). Swap test of search, value and move choice started (`exp/swap/README.md`).
 - 23:29 UTC: swap test done: as we are 46.4 ± 2.4 against Salamence's v1.5 battle network, their value +0.3 ± 3.3, their first guesses +0.3 ± 3.2, both +4.1 ± 3.3. The gap is the network as a whole, not the search. Self-play on a larger scale started (`exp/scale/README.md`); `gen` got `odd=`, `more=` and several `hnet=`. The 5 GB of games of `exp/distil` were deleted for room (`run.sh` there makes them again).
+
+## 2026-12-31
+- 01:50 UTC: self-play on a larger scale, round 1 (300,000 games, 8,000 steps of 2,048): 50.3% ± 1.3 against n122 over 4,000 games, held-out loss unchanged. Dropped by the rule. Next: both engines' networks on the same positions (`exp/scale/README.md`).

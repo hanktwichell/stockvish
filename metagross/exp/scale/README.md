@@ -16,3 +16,17 @@ The scale and the previews at random are learned from Salamence's log (its round
 For information only: the kept network in the swap test's `mg` arm, same 600 pairs.
 
 `run.sh ROUND` does a round and carries on where it stopped; output in `data/scale/`.
+
+## Result (Dec 31, 01:50 UTC): round 1 dropped, rounds ended
+| | n122 | round 1 |
+|---|---|---|
+| Held-out loss of the result, whole / value-only records | 0.3551 / 0.3525 | 0.3549 / 0.3525 |
+| Held-out loss of the choices | 1.2041 | 1.2063 |
+| Match, 4,000 games | | **50.3% ± 1.3** |
+
+Under 50.5%: dropped by the rule. Six times the examples did not move the loss on unseen games at all, while the loss on what it learned from fell from 0.349 to 0.341: it learned those games by heart and nothing else.
+So neither amount nor variety of self-play is what holds this network back.
+
+## Next: what Salamence's network sees that ours does not (measuring only)
+`panel/src/bin/eyes.rs`: both engines' networks on the same positions of 5,000 games between the two: loss of the result, and loss of each engine's searched choices. It also reports the best that scoring the two
+slots apart could do: our network scores a joint choice as the sum of its two halves, theirs has a term for the pair.

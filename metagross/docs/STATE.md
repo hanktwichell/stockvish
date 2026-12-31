@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2026-12-30 23:29 UTC
+Updated: 2026-12-31 01:58 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -31,8 +31,8 @@ question; post commit, player line, settings and files on PR 3, and test at the 
 
 ## Running now
 **v0.5** (user, Dec 30: go on after v0.4). The swap test named our network, value and first guesses together, as the gap to the newest engines ([`../exp/swap/README.md`](../exp/swap/README.md)).
-Running since 23:29 UTC Dec 30: self-play on a larger scale, [`../exp/scale/README.md`](../exp/scale/README.md) (plan and rule). `exp/scale/run.sh 1` in the background, a bit over two hours a round, longer than a background
-command may run: start the same command again until it prints "match 1". Progress in `data/scale/log.txt`. Needs `data/pool` (`pools.py`, from `salamence/train/pool` on `main`) and `data/train_teams.txt`.
+Self-play on a larger scale: one round of 300,000 games, 50.3% ± 1.3, dropped ([`../exp/scale/README.md`](../exp/scale/README.md)). Now measuring what Salamence's network sees that ours does not, same file, last part
+(`panel/src/bin/eyes.rs`, built and run in `/home/user/w/swap/metagross/panel`; output `data/eyes/a.csv`).
 
 **Learning from ladder games** is finished ([`../exp/ladder/README.md`](../exp/ladder/README.md)): `nets/ladder.bin` failed its repeat and is off; the preview model (`pk=0.5`) is v0.4.
 
