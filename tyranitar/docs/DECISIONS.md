@@ -690,3 +690,14 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   our judge in their search (`other=1`).
 - Reading fixed beforehand: (a) clearly above 50% = the gap is in the turns; then (b) about as good as (a) means their move-choosing/search gains, (b)
   clearly lower means their judge does. (a) not above 50%: the gap is at preview, hidden information or the harness, not the turns.
+
+## 2026-12-31: v1.15's pass rule, and the judge comparison (about 18:06 UTC)
+- Pass rule: as v1.13's, with v1.14 (`S/te42`) as the version to beat: z >= 2.80 over 1,600 games at 2 s, or z >= 1.977 over 3,200; no worse against
+  Salamence v1.0 and Dragonite v1.7 on the same games; unit tests and the 420-game safety run. The ladder route (ladder evidence plus at least 50% in
+  800 ladder-setup games) also stays.
+- Judge comparison (`versus_net`), log loss minus ours, negative = better. Best of one, 37,053 positions of 4,475 newest ladder games (ours 0.4356):
+  `v15-battle` -0.0064 ± 0.0039, `v17-battle` -0.0058 ± 0.0040, `v15-preview` -0.0068 ± 0.0040; averaged with ours -0.0090 ± 0.0020 (`v17-battle`),
+  -0.0102 ± 0.0021 (`v15-preview`). Best of three, 14,915 positions of 1,787 games (ours 0.4594): -0.0104 ± 0.0078, -0.0143 ± 0.0083, -0.0140 ±
+  0.0076 (same order); averages -0.0114 to -0.0137 ± 0.004.
+- Reading: all their networks judge measurably better than ours on new games (on Dec 28 best of one was level). Caution: `cand13`'s judge refits with
+  lower loss gave nothing in matches. The swap matches (`S/w18/swap.sh`, running since 18:06) are read by the rule already fixed.
