@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 13:57 UTC
+Updated: 2026-12-31 14:03 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -40,7 +40,13 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
-- **Running: does the model of what ladder players bring (`habit.json`, Salamence's, in our mover's preview) get better when retrained?** (2026-12-31 13:57 UTC; `/home/user/cache/v14/habit/`: `go.sh`, a few minutes, then `python3 fit.py`.) The one in use was fitted on 13,673 games to about Dec 26; there are 20,729 before Dec 28 10:12 now. Rule, set before any number: size and epoch are picked on Dec 27-28 only; the retrained one goes on if, on the 4,933 games after Dec 28 10:12, it gives what they really brought a better mean log chance than the one in use, with the 95% interval (by opponent) above 0 over all games, and not worse against opponents not met before. Then a no-harm match against v1.16 (600 of 1,200).
+- **2026-12-31 14:03 UTC: what we know about the ladder's players at team preview is close to used up; three ideas dropped.** 4,933 games after Dec 28 10:12, intervals by opponent (35 of them):
+  - Retrained pick model: +0.39 ±0.25 in mean log chance by itself, so it met its written rule, but that rule left out the memory of earlier games the bots also use. With a memory like theirs beside both: +0.006 ±0.034. Dropped without a match.
+  - Retuned memory of what each opponent brought (weights for age, our team, their results, half credit for the same leads): +0.027 ±0.034. Not shown, not built.
+  - Our own past results with the same plan against the same opponent, added to the preview's win chance: 0.129 against 0.115 (±0.030) correlation with who won. Not shown.
+  - Worth knowing: 88% of these games were against an opponent met 20 or more times before with the same six.
+  - Next: nothing is running. Waits for 1,500 ladder games after Dec 31 09:30 UTC (573 at 13:16) for the v1.17 candidate's second condition, and v1.16's 250 games.
+- Finished (result above): does the model of what ladder players bring (`habit.json`, Salamence's, in our mover's preview) get better when retrained? (2026-12-31 13:57 UTC; `/home/user/cache/v14/habit/`: `go.sh`, a few minutes, then `python3 fit.py`.) The one in use was fitted on 13,673 games to about Dec 26; there are 20,729 before Dec 28 10:12 now. Rule, set before any number: size and epoch are picked on Dec 27-28 only; the retrained one goes on if, on the 4,933 games after Dec 28 10:12, it gives what they really brought a better mean log chance than the one in use, with the 95% interval (by opponent) above 0 over all games, and not worse against opponents not met before. Then a no-harm match against v1.16 (600 of 1,200).
 - **2026-12-31 13:57 UTC, CORRECTION: the searched preview did not get worse. The "drop" from 0.144 to 0.034 written below was a fault of the study.** The new games were searched with an old copy of the study tool `lookdeep`, whose bug (it left out part of the opponent's plans in some games and gave those too low a value, down to 0) had been fixed on Dec 28; 421 of the 4,933 games were hit. The live bots don't use that tool. Found by searching the old games again with the same copy: they fell to 0.052 too. Searched again with the fixed tool (correlation with who won between the same two teams, ±0.029):
 
   | | v1.14.1's preview network | v1.16's battle network |
