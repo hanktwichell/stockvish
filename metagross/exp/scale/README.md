@@ -56,3 +56,7 @@ Both on round 1's 300,000 games: `t64` = n122 with `--turn`, 8,000 steps (the co
 **Speed without tiles** (Dec 31, 02:27 UTC). `net.rs` is now compiled at both widths (`net`, `wide`; `player::judge` takes the one a file needs), and `tile.rs` has a batched way for machines without matrix tiles (`Mat::go`,
 512-bit instructions) that gives the same numbers as the plain code. First timings, beside a training run and so only rough (`bin/netpair`, µs a position in batches of 25, features included): n122 32 before, 25 to 35 after;
 wide 131 before, 63 to 90 after. To be measured again on an idle machine, before the match at equal time.
+
+**Result (Dec 31, 04:08 UTC): both dropped by the rule.** Loss on the held-out value-only records: n122 0.3525, `t64` 0.3525, `t128` 0.3530; on what they learned from `t128` went down to 0.336. No matches played.
+Neither games, training, width nor the exchanged places move it. Left: what the network is shown, or a bias in the comparison above, where half the moves were Salamence's own. Checked next with `eyes ... own` (Metagross plays both sides).
+Speed without tiles on an idle machine (µs a position, batches of 25 / 7 / 1): n122 49.5 / 51.0 / 52.7 before, **28.9 / 27.1 / 31.2** after. The gain is real and holds for the network we play with.

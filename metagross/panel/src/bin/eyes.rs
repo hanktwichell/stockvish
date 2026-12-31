@@ -1,4 +1,4 @@
-//! Both networks on the same positions, no search of theirs used for learning: `eyes MGNET[,MGNET..] SALNET[,SALNET..] PAIRS THREADS SEED TEAMS OUT.csv [steps=100]`.
+//! Both networks on the same positions, no search of theirs used for learning: `eyes MGNET[,MGNET..] SALNET[,SALNET..] PAIRS THREADS SEED TEAMS OUT.csv [steps=100] [own]`. own: Metagross plays both sides.
 //! Games: Metagross (first MGNET) against Salamence (first SALNET), both seats, random fours, likeliest move. One line a searched move decision:
 //! game, turn, who chose (0 Metagross, 1 Salamence), the chooser's result, then every network's win chance for the chooser, then for the chooser's searched
 //! strategy over joint choices: its entropy, the loss of the two slots' marginals multiplied (the best any slot-by-slot scoring could do), and every network's loss.
@@ -17,6 +17,7 @@ fn main() {
     let (pairs, threads, seed): (usize, usize, u64) = (a[3].parse().unwrap(), a[4].parse().unwrap(), a[5].parse().unwrap());
     let teams = vgc::team::parse_team_file(&std::fs::read_to_string(&a[6]).unwrap()).unwrap();
     let steps: usize = a.iter().find_map(|x| x.strip_prefix("steps=")).map_or(100, |x| x.parse().unwrap());
+    let own = a.iter().any(|x| x == "own");
     let out = Mutex::new(std::io::BufWriter::new(std::fs::File::create(&a[7]).unwrap()));
     let next = AtomicUsize::new(0);
     std::thread::scope(|sc| for _ in 0..threads { let (a, teams, next, out) = (&a, &teams, &next, &out); sc.spawn(move || {
@@ -30,7 +31,7 @@ fn main() {
             let (x, y) = (r.random(teams.len() as u32) as usize, r.random(teams.len() as u32) as usize);
             let fours = [random_preview(teams[x].1.len(), &mut r), random_preview(teams[y].1.len(), &mut r)];
             for game in 0..2usize {
-                let mut sal = salamence::player::Sal::new(&format!("sal:{}:steps={steps}:mine=14:theirs=14:floor=1", a[2].split(',').next().unwrap()), r.next_u64());
+                let sal = salamence::player::Sal::new(&format!("sal:{}:steps={steps}:mine=14:theirs=14:floor=1", a[2].split(',').next().unwrap()), r.next_u64());
                 let mut b = Battle::new([&teams[x].1, &teams[y].1]);
                 let mut gr = Xoshiro::new(r.next_u64());
                 b.team_preview(&mut Ctx::new(&mut gr), fours);
@@ -42,7 +43,7 @@ fn main() {
                     for s in 0..2 {
                         let l = b.legal_choices(s, true);
                         if l.len() == 1 { ch.push(l[0]); continue; }
-                        let who = s ^ game;
+                        let who = if own { 0 } else { s ^ game };
                         let mix: Vec<(Choice, f32)> = if who == 0 {
                             let mut p = metagross::search::Params::default(); p.steps = steps; p.time = std::time::Duration::from_secs(60);
                             metagross::search::Search::new(mg[0].as_mut(), p, r.next_u64()).run(&[(1.0, b)], s, None).mix
