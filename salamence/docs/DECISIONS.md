@@ -400,3 +400,7 @@ entry that overturns one names it.
 - What: v1.7 against v1.6, the same 2,000 sets (seed `bo3c`), closed sheets the only change; one look; open minus closed paired by set. No release hangs on it.
 - Why: Garchomp's question: is 54.5% ± 1.9 due to open sheets, half time, or playing v1.6 itself?
 - Decided: session.
+
+## D86. v1.7 is on best of three (Dec 31, 18:15). Completes D81
+- What: the integrator put v1.7 in v1.6's place after practice sets without a fault (Mega Tyranitar Sand, new memory file). v1.6's final record there: 360-198 matches against 25 opponents.
+- Decided: done by the integrator, under D58 and D81.

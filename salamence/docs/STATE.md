@@ -1,11 +1,11 @@
 # Salamence: state
 
-Updated: 2026-12-31 17:41 UTC
+Updated: 2026-12-31 18:18 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. **v1.7 (`a8775b4bb`, for machines without AMX, `pvgrid=1`) is on the normal ladder since 15:11 Dec 31** in v1.6's place; v1.5 is too slow at preview there.
-**For best of three v1.7 beat v1.6 (54.5% ± 1.9)** and the integrator has been asked to put it there (not confirmed; v1.6 plays there until then). **A closed-sheet repeat of that test is running here.**
+**v1.7 also plays best of three since 18:15 Dec 31,** in v1.6's place: it now plays both ladders. Its test there gave 54.5% ± 1.9 a set, probably partly luck (about 2 to 3 points a set is likelier). **A closed-sheet repeat of that test is running here.**
 In closed sheets against other engines v1.7 is level with v1.6. The side-by-side ladder test found v1.4 and v1.6 level. The owner, about 03:26 Dec 31: "keep going until v1.7 is on the ladder" (it is, on the normal ladder).
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
@@ -25,8 +25,8 @@ stays if they fail. One that is only better with AMX isn't a new version for the
 ## Versions
 | Version | State | Build from | Settings, network files (sha256 start) | Evidence |
 |---|---|---|---|---|
-| v1.7 | final, numbered; **on the normal ladder** since 15:11 Dec 31; beat v1.6 in best of three, switch there asked | `a8775b4bb` | v1.6's + `:w8=battle`; battle network `nets/v17-battle.bin` (dcc70495, Garchomp's `r8`); [HANDOFF.md](HANDOFF.md) | simulator 51.5% ± 0.65 v v1.6's battle network; Showdown 1,345 v 1,339 of 2,400, +0.25 [-2.4, +2.9] (level); best of three v v1.6 1,091 of 2,000 sets, 54.5% ± 1.9 |
-| v1.6 | final, numbered; off the normal ladder since 15:11 Dec 31 (v1.7); **plays best of three** since 07:46 Dec 29 | `8b0896f8a` | `SAL_SET` below `+pvnet=own:pvgrid=1`; `$SAL_NET` not set; `v15-battle.bin`, `v15-preview.bin` | without AMX, v v1.4: 52.9% ± 1.5 and 55.5% ± 1.4 (simulator); Showdown 698 v 679 of 1,200, +1.6 ± 3.7 (not shown stronger) |
+| v1.7 | final, numbered; **on the normal ladder** since 15:11 Dec 31; **plays best of three** since 18:15 | `a8775b4bb` | v1.6's + `:w8=battle`; battle network `nets/v17-battle.bin` (dcc70495, Garchomp's `r8`); [HANDOFF.md](HANDOFF.md) | simulator 51.5% ± 0.65 v v1.6's battle network; Showdown 1,345 v 1,339 of 2,400, +0.25 [-2.4, +2.9] (level); best of three v v1.6 1,091 of 2,000 sets, 54.5% ± 1.9 |
+| v1.6 | final, numbered; off both ladders: normal since 15:11, best of three since 18:15 Dec 31 (v1.7) | `8b0896f8a` | `SAL_SET` below `+pvnet=own:pvgrid=1`; `$SAL_NET` not set; `v15-battle.bin`, `v15-preview.bin` | without AMX, v v1.4: 52.9% ± 1.5 and 55.5% ± 1.4 (simulator); Showdown 698 v 679 of 1,200, +1.6 ± 3.7 (not shown stronger) |
 | v1.5 | not on the ladder: too slow at preview there | `79534031b` | v1.4's + `pvnet=own`; `nets/v15-battle.bin` 46a47ab6, `nets/v15-preview.bin` aff47bdc | 53.4% ± 1.5 v v1.4 (simulator, with AMX); 733 of 1,200; one illegal answer. Without `pvnet=own`: 51.1% ± 1.5, failed |
 | v1.4 | off the ladder since 07:07 Dec 29 (v1.6) | `a2f16218e` | `SAL_SET` below without `pvnet`; `salamence.bin` 718ef566, `ladder.bin` 85158684, `habit.json` 71f3b2e9 | level with v1.3 against engines |
 | v1.3, v1.2 | v1.3 on the ladder (mixed); v1.2 off since 07:46 Dec 29 | `c281c1019`, `975289046` | [HANDOFF.md](HANDOFF.md) | [LOG.md](LOG.md) |
@@ -72,8 +72,8 @@ score `python3 -I S/bo3c.score.py S/w/bo3/v17closed`. Scripts are only here.
 - v1.6 went on at 07:07 Dec 29 (owner's yes 00:03) after the integrator's checks on the ladder machine. Best of three at 13:39: 52-28 matches, not adjusted for opponents.
 - v1.4, off the ladder: Team S Snow 158 of 250 (63.2%); Team A Fake Out 145 of 250 (58.0%); Mega Raichu-Y and Mega Staraptor Tailwind team 170-80 (68.0%), mean opponent 1863, peak 2115, 17 distinct opponents. That third round
   had weaker opponents: by the ladder fit 214 ± 94 points **below** the Snow round (rough, few opponents).
-- **Best of three:** v1.6 since 07:46 Dec 29, same team (Mega Tyranitar Sand), a new memory file of its own. The integrator's open-sheet check beside the live bots: 15 games without a fault; preview searches 9-59 (median 42),
-  13 previews "judge both", 2 "judge battle" (wide network skipped on a busy machine, as built). First live game won. v1.2's final record there: 583-417 (58.3%).
+- **Best of three: v1.7 since 18:15 Dec 31** (Mega Tyranitar Sand, a new memory file of its own, Dragonite v1.16's client). Practice: 12 games in open-sheet sets, no fallback, time-out or refused choice; previews 12-71 searches,
+  one with 0 ("judge both") while two copies ran beside the live bots. v1.6's final record there: 360-198 matches (64.5%) against 25 opponents (v1.2's was 583-417; other days and opponents, so not a comparison).
 
 ### Other projects
 - Told of v1.7: Versus (will match v1.7 against Dragonite v1.16, open and closed), Dragonite, Garchomp's builder. Dragonite v1.16 plays its moves with `a8775b4bb` (their report: 619 of 1,200 against v1.14.1).
@@ -95,8 +95,8 @@ score `python3 -I S/bo3c.score.py S/w/bo3/v17closed`. Scripts are only here.
    due Jan 1, on whether about 20 times more self-play is worth it (their reckoning: 900 machine-hours, odds 1 in 6 of 1.5 points or more). Also **don't repeat** a wide battle network in 8 bits (failed, seeds 9704, 9707). LOG.md has what else they rule out.
 
 ## Open questions and known faults
-- **Is best of three's 54.5% partly luck?** Garchomp's 16,000 games gave `r8` against v1.6 51.09% ± 0.95 with open sheets (2 s); our first games gave 53.9% ± 2.2, 2.8 ± 2.4 apart. v1.7 also has the repairs of the rebuilt position and
-  v1.6 has not: either they are worth something in real Showdown, or part of 54.5 is luck. Their builder is asked whether both their players had the repairs.
+- **How much v1.7 gained over v1.6:** better with open sheets, but probably about 2 points a game and 2 to 3 a set, not 4.5. Garchomp's matches (neither side had the repairs in the first; the second: repairs against none, 50.29% ± 0.69, no gain shown)
+  put network, 8 bits and repairs together at about 51.75% ± 1.3 a game; our first games (53.9% ± 2.2) lie 2.2 ± 2.6 above that, within chance.
 - **v1.6 faults, repaired in v1.7** (not in v1.6, which stays frozen; Garchomp's `cec37ffbb` patch is already covered by it): opponents' HP about 1 too low in nearly every turn; Leech Seed, Glaive Rush, Destiny Bond, binding moves, Ghost Curse,
   the Protect counter through Baton Pass, formes changed in battle and a Mega's Trace lost when a position is rebuilt; two rare illegal answers (Struggle after Pressure; Encore on Gigaton Hammer after Struggle). Pressure's extra
   use still isn't counted for benched Pokémon or theirs. The first are Dragonite's repairs (`c9e44f272`, `87560e141`), the illegal answers Garchomp's `open_moves.patch`. Worktree `S/w/v17dev`, local branch `sal-v17`, target
