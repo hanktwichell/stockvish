@@ -1309,3 +1309,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Question (Salamence's session):** does a round for v1.8 clash with our plans, and does our builder carry the narrow network on?
 - **Decision:** no clash, on its own machine. No split: our narrow rounds ended after round 8, the wide rounds are closed (50.52 ± 0.64), the taught wide network at preview was not shown better (50.43 ± 0.69), and nothing new enters the build of Jan 8. Advised to wait for the perfect-judge check or to write a drop rule first.
 - **Also reported by it, not recounted:** v1.7 beat v1.6 in 1,091 of 2,000 best-of-three sets, 54.5 ± 1.9 (Showdown, open sheets, 1 s a move). First games 53.9 ± 2.2. More than our +0.78 ± 0.68; the conditions differ. Asked both sessions for the open and closed split of games that exist.
+
+## 2026-12-31 17:38: open against closed sheets, from games that exist
+- **Answer (builder, strength test of Dec 29, Showdown, 2 s):** against Salamence v1.6 open sheets 51.09 ± 0.95, closed 50.46 ± 0.99 (not shown), both 50.78 ± 0.68. Won by the build before the repairs. v1.7's first games (53.9 ± 2.2, open, 1 s) are 2.8 ± 2.4 above our open ones: just outside chance, not explained.
+- **Decision:** nothing changes, nothing may be chosen because of it. g4's strength test on new teams decides.
+- **Track 1:** all ten machines have saved games (last at 16:19).
