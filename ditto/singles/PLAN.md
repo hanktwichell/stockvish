@@ -390,3 +390,8 @@ Size did bring something: from searched games and `around` alone it stands as ne
 **`h9`, its rule before its training** (`then9.sh`, by itself): `h8` trained on as `h6` was from `h5`: `quick` (3 million positions), `around`, rounds 7 and 8, here also round 9 (01 to 79); two passes at 1e-3, some three hours. And `m89`, the average of `h8` and `h9`, since `m67` played better than `h6`.
 Both judged beside `m67` on the five files and on distance. The one of the two with the lower result loss goes on if its result loss or its distance is better with its whole range and none of result, policy, distance is worse with its whole range.
 Then the match (`mh9.sh`) as written for `h8`: against 1.6's exact spec, 0.6 s a choice, up to three runs of 6,600 s (seeds 15001-15004, 15101-15104, 15201-15204), the second and third only if the first is not below 50%, read together: whole 95% interval above 50%, clean local server run, `cargo test`: 1.7. No added games.
+
+### `h9` passes the judge on all three (Dec 31, 15:17 UTC)
+
+Less `m67` (1.6): result, policy, distance: `h9` **-0.0048 ±0.0020, -0.0134 ±0.0009, -21.0 ±6.4** (252.7 against 273.7; root 15.9 against 16.5); `m89` -0.0029 ±0.0015, -0.0165 ±0.0011, -14.6 ±5.9. `h9` has the lower result loss and meets the rule; the engine reads it as the trainer does (0 of 10,000 off).
+The first network since `h1` better on all three at once. Its match against 1.6 (`mh9.sh`, 0.6 s a choice, seeds 15001-15004 first) began 15:17 UTC. If it passes, the ladder machine's lines a move with it are to be looked at: it costs some twice as much a line.
