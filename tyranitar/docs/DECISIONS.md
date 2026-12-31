@@ -637,3 +637,10 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   worse within the error. With the 48.9% own match all lean about a point down, so a small loss against engines can't be ruled out.
 - Not sent. On an explicit yes: version 1.14.0, docs, merge `origin/main`, build, unit tests, 420-game safety run, then the Integrator. On no: restore
   v1.13's four predictor files from `b259b8a74`.
+
+## 2026-12-31: send v1.14 if the final build passes, as an exception to condition 1 (owner, about 03:25 UTC; as relayed by the session)
+- Told plainly that it scored 48.9% ± 3.5 against v1.13, the owner answered: "yes, send v1.14 if the final build passes". This is an exception, not a
+  pass. It settles the open question above; the restore of v1.13's files is not needed unless the build fails and the owner says so.
+- Final build rule: all unit tests pass; 420-game safety run with no errors or illegal moves and no overlong decisions. Then the Integrator (merge,
+  no-AMX timing and its checks, replace v1.13 on both ladders, same settings) and Versus; on a failure it is not sent and the owner is told.
+- The 1 logged error in cand17's Dragonite games was Dragonite v1.7's own illegal move under Imprison, not ours.

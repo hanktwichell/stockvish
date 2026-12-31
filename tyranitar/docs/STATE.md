@@ -1,17 +1,18 @@
 # Tyranitar: state
 
-Updated: 2026-12-31 01:16 UTC
+Updated: 2026-12-31 03:29 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. **v1.13.0 is on both ladders since 2026-12-30 02:18 UTC** (our own move-choosing network),
-merged to `main`. The v1.14 candidate `cand17` (refitted ladder predictors) **failed one condition** of its tests; whether to send it anyway
-**waits for the owner's explicit answer**. Nothing is running. **v1.13 stays on both ladders.**
+merged to `main`. **v1.14.0** (refitted ladder predictors) failed one condition of its tests; the owner said to send it anyway **if the final build
+passes**, and that build's checks are running. **v1.13 stays on both ladders until then.**
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
 |---|---|---|---|---|
+| v1.14.0 | **owner's exception, final checks running**; not sent yet | `8bed8831f` (with `origin/main` merged, `3c1138e65`); `S/te42` | v1.13's code with four refitted predictors | 391-409 (48.9% ± 3.5) against v1.13: failed condition 1; rivals within the error |
 | v1.13.0 | **in play on both ladders** since 02:18 Dec 30; the baseline for v1.14 (`S/te41`) | `b259b8a74`, merged to `main` as `8c0ebfd11` | v1.12 with `data/moves.net` embedded, `see=6`, `first=24`; ladder settings as v1.12's | 865-735 (54.1% ± 2.4, z 3.25) against v1.12 at 2 s; more below |
 | v1.12.0 | replaced on both ladders by v1.13 | `fb5280ef8` (`main`: `c4cf797ed`) | ladder settings below | [PLAYER.md](PLAYER.md), v1.12 |
 | v1.11.0 | old; the baseline in part of the figures below | `61d36946a` | [PLAYER.md](PLAYER.md) | 888-712 (55.5% ± 2.4) against v1.10 |
@@ -29,20 +30,22 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 `ladder.picks` 6e12217a8683, `open.net` 63b2a643b9a5, `open.picks` d9a990dfc576, the rest as v1.13.0.
 
 ## Running now
-**v1.14 candidate `cand17`** = v1.13's code with **four refitted predictors** (`376dcc5e9`, `S/cand17`). **Failed, not released, not sent.**
+**`S/w17/final.sh` running** detached (03:25 UTC Dec 31 on): builds `S/te42` (v1.14.0), both unit test suites (`S/exp15/tests2.log`, `tests3.log`), then
+the 420-game safety run (`S/gateR.sh`; log `S/ready/gateR.log`, marker `S/ready/gateR.done`; files of those names from Dec 30 are v1.13's until rewritten).
+- **Rule:** all unit tests pass; in 420 games no errors or illegal moves and no overlong decisions. **Passes:** message the Integrator (merge, no-AMX
+  timing and its checks, replace v1.13 on both ladders with the same settings) and Versus. **Fails:** don't send, tell the owner.
+- **The owner (about 03:25 Dec 31),** told plainly that it scored 48.9% ± 3.5 against v1.13: "yes, send v1.14 if the final build passes". **An owner's
+  exception to condition 1, not a pass.**
+- v1.14.0's version bump, [PLAYER.md](PLAYER.md) and README are committed. `cand17` below is its engine (`376dcc5e9`, `S/cand17`).
 - **Done 23:38 UTC Dec 30, 800 ladder-setup games against v1.13:** 391-409, **48.9% ± 3.5** (open 48.8 ± 4.9, hidden 49.0 ± 4.9, no errors;
   `python3 S/w17/own.py`). The rule fixed beforehand was at least 50%, no margin. Within the error, so not shown weaker either. No extra games to turn
   it. The ladder evidence is unchanged: previews **+1.09 ± 0.39** points a game, turns within the error.
 - **Done 01:15 UTC Dec 31, rival games on v1.13's games** (`python3 S/w17/pass.py C17 cand17`): Salamence v1.0 open (480) 54.8 against 55.4% (-0.6 ±
-  5.6), hidden (480) 55.0 against 55.8 (-0.8 ± 5.7), both -0.7 ± 4.0; Dragonite v1.7 hidden (1,000) 62.8 against 63.7 (-0.9 ± 3.7), 1 logged error.
+  5.6), hidden (480) 55.0 against 55.8 (-0.8 ± 5.7), both -0.7 ± 4.0; Dragonite v1.7 hidden (1,000) 62.8 against 63.7 (-0.9 ± 3.7), 1 logged error (Dragonite's own illegal move under Imprison, not ours).
   **Condition 2 (no worse within the error) met; condition 1 stays failed.** These and the 48.9% all lean about a point down, so a small loss against
   engines can't be ruled out.
-- **Nothing is running.** On an explicit yes to sending `cand17` anyway: 1.14.0, docs, merge `origin/main`, build, unit tests, 420-game safety run,
-  Integrator. On no: restore v1.13's four predictor files from `b259b8a74`.
 - **Best-of-three pair checked** on its newest 1,867 games (15,699 decisions; learned from the 3,467 new ones before them and older): moves `open.net`
   2.131 (first guess 35.3%) -> **1.988 ± 0.022** (39.0%); picks `open.picks` 3.756 (19.3%) -> **2.496** (38.6%).
-- **Owner (about 21:40 Dec 30),** asked about gains at previews, not turns: "yeah keep cooking", read by the session as: the preview gain counts **if
-  `cand17` passes all other tests**. It didn't, so that doesn't apply.
 - **Real-game check, done 21:05** (`real.sh`: `br.txt`, `rep.txt`; Dec 30 games, networks that never saw them): previews, 1,523 games, refitted
   against current picks, both at 86% with memory: **+1.09 points a game** (95% +0.70 to +1.48). Turns, 9,208 of 1,519 games, `m4` over `ladder.net`:
   own judge +0.13 (-0.05 to +0.31), the first engine's +0.09 (-0.08 to +0.27), played out +0.08 (-0.17 to +0.33) points a turn: all ahead, **none
@@ -91,7 +94,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Get the owner's answer on `cand17` and act as under Running now. Tell the owner that hidden sets are dropped.
+1. Read `final.sh`'s results by the rule above and act on it. Tell the owner that hidden sets are dropped.
 2. Follow v1.13 on the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
@@ -109,7 +112,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 |---|---|---|
 | `S/exp13`, `S/exp14`: **not pushed**, the failed `cand13`'s and `cand14`'s source and builds (`cand14`: `trust: 1.5` in `choose_worlds`); `exp13/head`: `replies_h` | 25 MB for `exp13` when last measured | source only by writing it again |
 | `S/exp15/tyranitar`: `cand15`'s source (now on the branch); build `S/cand15`; `S/v11/go15.sh`, `S/v13/match15.py`, `q15.sh`, `pass.py`, `final.sh`; `S/te41` | size not measured | from `c9c32516a`: embed `moves.net`, `see: 6, first: 24` |
-| `S/w17`: ladder rows for the refit check (made from public ladder games; may hold players' names, never commit) | size not measured | `go*.sh`, `fit*.sh`, `real.sh`, `ship.sh`, `queue.sh`, `own.sh`, `ship2.sh`, `b3/` (replays, holds players' names) and the new networks, with `S/tgt12`'s `decisions` and `picks` |
+| `S/w17`: ladder rows for the refit check (made from public ladder games; may hold players' names, never commit) | size not measured | `go*.sh`, `fit*.sh`, `real.sh`, `ship.sh`, `queue.sh`, `own.sh`, `ship2.sh`, `final.sh`, `b3/` (replays, holds players' names) and the new networks, with `S/tgt12`'s `decisions` and `picks` |
 | `S/w16`: private harness copy, `patch.py`, `p2.py`, `run*.sh`, `read.py`, `guess*.js`, `prior.js`, outputs `m/`; `S/tz1e` | size not measured | `patch.py` and small edits on a copy of `engine/harness`; `tz1e` from `804102837` |
 | `S/w15`: lesson rows `s1.rows`, networks `b1.net`, `q1.net`, `big.py`, `gen.sh`, `ceil.sh`, copies of `moves` and `regret`, `r1.sh`, `r2.sh`, `m1.sh`, `m2.sh` and outputs; `S/exp16`: their build | about 0.4 GB | rows: about 1 h with `src/bin/moves.rs` (seed 101) |
 | `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py`, `swap*.sh` with their patched arena (the `:other` and `stray` work; `panel15`, `panel16`, `pol/`) | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |
