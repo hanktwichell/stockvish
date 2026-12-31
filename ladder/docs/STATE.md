@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 12:55 UTC
+Updated: 2026-12-31 14:05 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -92,6 +92,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Versus:** v1.14's and v1.14.1's eight matches are final and merged; v1.15's two (salamence31, tyranitar29) have live pages.
 
 ## Next steps
+
+- **Salamence v1.7** (`a8775b4bb`, merged Dec 31; `salamence-v1.7` folder, client v1.16's) is tested here and waits for the side-by-side test of v1.4 and v1.6 to end. `sal17-switch.sh` (detached, log `sal17-switch.log`) then puts it in v1.6's place on the normal ladder by itself, first with Team S Snow. If the machine restarts before that: start `sal17-switch.sh` again, detached. Best of three stays with v1.6. Practice: 16-0, every decision its own. An earlier run at low priority went 10-0 with one move timed out after 7 s; starvation is the likely cause, not proven, so watch its first games.
 1. Repeat the combined-bot test on newer games (see above).
 2. Send each round's result to its project at 250 games.
 3. Merge and switch versions **already approved** by the owner, once they pass: Dragonite v1.12 (one round, see above), Tyranitar v1.13 (both ladders), new Ditto versions (singles and doubles).

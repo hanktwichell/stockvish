@@ -15,20 +15,25 @@ use vgc::state::*;
 pub fn net(path: &str) -> &'static Net {
     static N: OnceLock<Mutex<HashMap<String, &'static Net>>> = OnceLock::new();
     let mut m = N.get_or_init(Default::default).lock().unwrap();
-    m.entry(path.to_string()).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
+    m.entry(format!("{} {path}", crate::big::eight())).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
 }
 
-pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub grid: bool, pub wide: Option<(&'static Net, Store)>, pub belief: Belief, pub habit: Option<Habit>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
+pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub grid: bool, pub wide: Option<(&'static Net, Store)>, pub look: Option<(&'static Net, Store)>, pub lshare: f32, pub belief: Belief, pub habit: Option<Habit>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
 impl Sal {
     pub fn new(spec: &str, seed: u64) -> Sal {
         let mut it = spec.split(':'); it.next();
-        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, grid: false, wide: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
+        // w8=1: 8-bit weights for every network; w8=battle: for the battle network only
+        let all = spec.split(':').any(|x| x == "w8=1") || std::env::var("SAL_EIGHT").map_or(false, |x| x != "0");
+        crate::big::EIGHT.set(all || spec.split(':').any(|x| x == "w8=battle"));
+        let battle = net(it.next().expect("a network"));
+        crate::big::EIGHT.set(all);
+        let mut s = Sal { net: battle, p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, grid: false, wide: None, look: None, lshare: 0.3, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
         s.p.time = Duration::from_millis(100);
         for kv in it {
             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
             let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
             match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
-                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "pn" => s.p.pn = f() as usize, "pvgrid" => s.grid = f() > 0.0, "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
+                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "look" => s.look = Some((net(v), Store::new())), "lshare" => s.lshare = f(), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "pn" => s.p.pn = f() as usize, "pvgrid" => s.grid = f() > 0.0, "w8" => (), "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
         }
         s.belief.odds[3] = (1.0 - s.belief.odds[0] - s.belief.odds[1] - s.belief.odds[2]).max(0.0);
         s
@@ -52,7 +57,7 @@ impl Player for Sal {
     fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
         let mut p = self.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12; p.time = Duration::from_millis(200);
         let (n, st, w) = match self.wide.as_mut() { Some((n, st)) if !self.grid => (*n, st, None), w => (self.net, &mut self.st, w.map(|(n, st)| (*n, st))) };
-        let f = crate::preview::preview(n, st, &[(1.0, *b)], side, Duration::from_millis(self.pv), &p, self.psub, self.r.next_u64(), None, self.habit.as_ref(), w);
+        let f = crate::preview::preview(n, st, &[(1.0, *b)], side, Duration::from_millis(self.pv), &p, self.psub, self.r.next_u64(), None, self.habit.as_ref(), w, self.look.as_mut().map(|(n, st)| (self.lshare, &**n, st)));
         crate::preview::take(&f.mix, self.pfloor, &mut self.r)
     }
     fn observe(&mut self, _: &Battle, _: usize, c: Choice) { for m in std::mem::take(&mut self.seen) { self.belief.saw(&[(1.0, &m)], |x| *x == c) } }
@@ -60,3 +65,16 @@ impl Player for Sal {
     fn last_value(&self) -> Option<f32> { self.last }
 }
 pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> { if spec.starts_with("sal:") { Box::new(Sal::new(spec, seed)) } else { vgc::search::player::from_spec(spec, seed) } }
+
+#[cfg(test)]
+mod tests {
+    /// `w8=battle` rounds the battle network alone: the same file is a different network from `w8=1`'s only for the others.
+    #[test]
+    fn eight_bits_for_the_battle_network_only() {
+        let n = |x: &str| format!("{}/nets/{x}.bin", env!("CARGO_MANIFEST_DIR"));
+        let of = |w: &str| { let s = super::Sal::new(&format!("sal:{}:pvnet={}{w}", n("v17-battle"), n("v17-battle")), 1); (s.net as *const _ as usize, s.wide.unwrap().0 as *const _ as usize) };
+        let (none, battle, all) = (of(""), of(":w8=battle"), of(":w8=1"));
+        assert_eq!(none.0, none.1); assert_eq!(battle.1, none.1); assert_eq!(all.0, all.1); assert_eq!(battle.0, all.0);
+        if std::is_x86_feature_detected!("avx512vnni") && std::is_x86_feature_detected!("avx512bw") { assert_ne!(battle.0, battle.1); }
+    }
+}
