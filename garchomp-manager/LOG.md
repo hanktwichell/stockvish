@@ -1344,3 +1344,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Recounted by me from one line a set (ffc0d4363 on Salamence's branch), 1,000 pairs a run:** open 54.55 ± 1.90, closed 53.85 ± 1.89, open minus closed +0.70 ± 2.68. Its rule: open sheets aren't shown to matter. Both runs together 54.20 ± 1.34 of sets, first games alone 52.65 ± 1.47 (my own sum, not planned beforehand).
 - **Conditions:** Showdown, 1 s a move (half time), same teams in both runs; the interval doesn't cover other teams.
 - **Belief now:** g4, the same engine but for rounding, is probably also better than v1.6. The strength test at full time on new teams still has to show it; this doesn't replace it and no choice rests on it.
+
+## 2026-12-31 22:50: g4's 600 games in real Showdown, no fault
+- **Rule (pushed before the first game) and result, from the builder's output:** 600 games against itself, 12,516 moves, no illegal or stand-in move, no timeout, crash or refusal; slowest move 2,432 ms (bar 3 s), preview 7,028 ms (bar 8 s). Passed. Alone it only says fewer than about 1 fault in 200 games.
+- **Not done:** the timing check on the ladder's machine, and the owner's word for any ladder play. Machine 0 goes on with a fault search without tiles, counted separately.
