@@ -666,3 +666,7 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   159-92 (1953, 2061 ± 47), v1.9 176-75 (1914, 2069 ± 48).
 - `ladder_fit.py`, which estimates opponents' strength too: v1.14 minus v1.13 +24 ± 70, minus v1.12 +10 ± 87. A ladder gain is suggested by
   Showdown's ratings but not shown by the fit. Round 2 (Floette + Garchomp-Z) has started.
+
+## 2026-12-31: v1.14 against Dragonite v1.16, hidden sheets (Versus, 16:53 UTC)
+- 1,098-1,152, 48.8% ± 2.1 over 2,250 games, no faults (55.6% against Dragonite v1.15). Versus says v1.16 leaves every choice to Salamence v1.7's
+  program, so in effect this measures us against Salamence v1.7. `versus/results/tyranitar38`. v1.15 still waits for the owner.

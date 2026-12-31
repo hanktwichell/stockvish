@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-31 15:42 UTC
+Updated: 2026-12-31 16:53 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -80,8 +80,10 @@ at 0.5 s has not held at 2 s: read the `leaks` tool at 2 s.
 | Metagross v0.3 / v0.4 | v0.3: 54.1 (55.5) | v0.4: 59.6 (56.8) |
 
 Each difference ± 2.6 to 2.9, mean -0.2: **v1.14 is level with v1.13 against engines**; the feared one-point loss didn't show. Elo 1909 ± 23 (v1.13
-now 1910 ± 22). Tables: `versus/results/tyranitar34` to `37`, `metagross18`, `19` on `main`. **Versus is now running v1.14 against Dragonite v1.16 and
-Salamence v1.7**, both formats.
+now 1910 ± 22). Tables: `versus/results/tyranitar34` to `38`, `metagross18`, `19`.
+- **Dragonite v1.16, hidden** (16:53 UTC, final): 1,098-1,152, **48.8% ± 2.1** over 2,250 games, no faults (v1.14 against v1.15: 55.6). Versus says v1.16
+  leaves every choice to Salamence v1.7's program, so in effect this measures us against Salamence v1.7. Still to come: Dragonite v1.16 open, Salamence
+  v1.7 both formats.
 **Match settings** (Versus's): `TYR_TRUST=0.3/0.05/0.5/0.95` for open sheets, `0.65/0.05/0.2/0.95` for hidden; `TYR_TURN` and `TYR_LADDER` unset.
 
 ## Next steps
@@ -90,7 +92,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Waiting for the owner's answer on v1.15 (not started, not authorised); relay the first round's figures; then the next rounds and Versus's two new matches. Ideas, **not started**: regular predictor refits
+1. Waiting for the owner's answer on v1.15 (not started, not authorised); relay the first round's figures; then the next rounds and the rest of Versus's new matches. Ideas, **not started**: regular predictor refits
    (they go stale in about 3 days); measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
 2. Follow the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines. Longer thinking and memory gain nothing measurable on ladder turns
