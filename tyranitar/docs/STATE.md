@@ -14,7 +14,6 @@ by an owner's exception), merged to `main`. v1.15 is not started or authorised; 
 | v1.14.0 | **live on both ladders** (best of three 04:07, normal 04:08 Dec 31); owner's exception. `S/te42` | `fa6ba893b`, merged to `main` as `7d2fe15bf` | v1.13's code with four refitted predictors; settings and memory files as v1.13 | 391-409 (48.9% ± 3.5) against v1.13: failed condition 1; rivals within the error |
 | v1.13.0 | replaced by v1.14 on both ladders. `S/te41` | `b259b8a74` (`main`: `8c0ebfd11`) | v1.12 with `data/moves.net` embedded, `see=6`, `first=24` | 865-735 (54.1% ± 2.4, z 3.25) against v1.12 at 2 s |
 | v1.12.0 | replaced on both ladders by v1.13 | `fb5280ef8` (`main`: `c4cf797ed`) | ladder settings below | [PLAYER.md](PLAYER.md), v1.12 |
-| v1.11.0 | old; the baseline in part of the figures below | `61d36946a` | [PLAYER.md](PLAYER.md) | 888-712 (55.5% ± 2.4) against v1.10 |
 | `cand13` | **failed and dropped**, not sent; the number v1.13 goes to the next engine version that passes | none (not pushed) | see [DECISIONS.md](DECISIONS.md) | 798-802 against v1.12 at 2 s a move |
 | `cand14` | second v1.13 candidate, **failed and dropped** (03:13 Dec 29), not sent | none (not pushed) | v1.12 with the move search's trust 0.5 -> 1.5 | 763-837 (47.7% ± 2.4) against v1.12 at 2 s |
 
