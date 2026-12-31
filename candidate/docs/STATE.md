@@ -1,10 +1,10 @@
 # Garchomp: state
 
-Updated: Dec 31, 08:37 UTC (Salamence's v1.7 candidate is the same engine as g4: SALAMENCE_17.md; copy's entry test on tracks 3, 4, 5; fault search `cleanh` on helpers 1 to 8)
+Updated: Dec 31, 10:49 UTC (perfect-judge check on tracks 2, 3, 4, 5; both entry tests of bar 2 count; fault search clean after 8,000 games)
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
-Garchomp is the attempt to build the strongest VGC doubles bot. **It beats the newest Salamence (v1.6), by a little:** 50.78 ± 0.68 [50.09, 51.46] over 16,000 games in real Showdown on 75 fresh teams, first try, recounted by the manager (Dec 29). The only wording to use: "The build of `0afe0c6af` beats Salamence v1.6 on fresh teams at 2 s on machines with AMX, by 0.8 ± 0.7 points, both sheet kinds together. Closed sheets alone: not shown." That is about one game in 130. It isn't the final test and not a version yet; nothing is shown against people, nor at the ladder machine's number of steps (50.66 ± 0.69, missed by a hair).
+Garchomp is the attempt to build the strongest VGC doubles bot. **It beats the newest Salamence (v1.6), by a little:** 50.78 ± 0.68 [50.09, 51.46] over 16,000 games in real Showdown on 75 fresh teams, first try, recounted by the manager (Dec 29). The only wording to use: "The build of `0afe0c6af` beats Salamence v1.6 on fresh teams at 2 s on machines with AMX, by 0.8 ± 0.7 points, both sheet kinds together. Closed sheets alone: not shown." That is about one game in 130. **Salamence's v1.7 candidate has taken over that gain: it and our `g4` are the same engine** ([`SALAMENCE_17.md`](SALAMENCE_17.md)); its own match against v1.6 is due about 13:30 UTC, Dec 31. It isn't the final test and not a version yet; nothing is shown against people, nor at the ladder machine's number of steps (50.66 ± 0.69, missed by a hair).
 **14 levers have failed, 1 is kept** (the small network after eight rounds of self-play, `r8`, `dcc70495`: 51.54 ± 0.65 against Salamence's at one second in the simulator). Failed: planning for an opponent who can't see our sets, the judge taught from finished games, averaging judges at preview, the habit reader, keeping what won before, the three switches, drawing moves, longer searches in training games, answering everybody's likeliest reply, telling an engine in time, rehearsing plans at preview, the wide network as a teacher, the taught wide network itself (`w4`), the wide network's own practice games. Numbers: [`LOG.md`](LOG.md).
 **The final test as written: about 1 in 100 for bar 1, well under 1 in 100 for all six** ([`FINAL_TEST.md`](FINAL_TEST.md)). Bar 2 is not met (exact copy: 65.9 ± 1.6 against us, 59 when we draw our moves; allowed: 55) and no way is known that keeps bar 1.
 The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; aim and six bars are unchanged. Eight helper sessions; up to eight more since Dec 30.
@@ -21,11 +21,15 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **`g4` = `g3` and track 3's six repairs of what the search believes** (`PATCH=g4.patch bash build/build.sh DIR`). It passed its match against `g3` (Dec 30): 50.29 ± 0.69, **no harm, no gain shown**. **Its 4,000 clean games had no fault** (Dec 31, 04:33): 85,455 moves, slowest 2,335 ms, preview 6,959 ms (`results/phase1/cleang/`). Still to come: the strength test against Salamence v1.6 at 99% on new teams, read by Jan 7. Until then `g3` is the candidate.
 
-**Tracks 2, 3, 4 and 5 are closed** (dropped by their rules; track 3's repairs live on in `g4`). Tracks 1 and 6 still measure their ceilings.
+**Tracks 2, 3, 4 and 5 are closed** (dropped by their rules; track 3's repairs live on in `g4`). Track 6's 4,000 games are in, unread; track 1 has one arm of ten left. Their sessions read them by their own rules, due 18:00 UTC.
 
-**Bar 2: the student exploiter passed its entry test** (Dec 31, 04:05): 69.57 ± 8.23 against Metagross v0.2, needed 55 (`results/phase1/student2/`). **The copy's settings are chosen** (Dec 31: 6 questions of 1 s, trust 0.75; `results/phase1/copytune/`). **Its entry test plays** on the machines of track 5 (runs 0-3), track 4 (4-7) and track 3 (8-9); read once, `read.py copy DIR`, when all ten are in.
+**The perfect-judge check runs on the machines of tracks 2, 4, 5 and 3** (parts 0, 2, 3, 1; since 10:14, 10:37, 10:43 and 10:49 UTC Dec 31, about 13 hours each). Is enough left in a better judge that 20 times more training games could bring 1.5 points? Rule, program and reader: [`../judge/`](../judge/README.md); bar 7.2 points a game in the middle; **one look, when all 2,000 games are there**: collect `candidate/tracks/N/raw/judge/judge.K.txt` from the four branches, commit them, then `python3 candidate/judge/read.py FILES`. A pass only puts 900 machine-hours before the manager; nothing of it can enter the build of Jan 8. The idea and two others: [`BIGGER_IDEAS.md`](BIGGER_IDEAS.md).
 
-**An early ladder test of `g3` is approved** (the owner, Dec 31, 03:28 UTC, in the manager's session: "yeah put it on stockvishy or stockvish bot, whichever isn't playing as ditto"). Page for the integrator: [`LADDER_HANDOVER.md`](LADDER_HANDOVER.md). **The fault check passed** (Dec 31, 04:46): 600 games in the ladder machine's mode, no fault (`results/phase1/cleann/`). Left before it plays, on Stockvish Bot after Dragonite v1.15's 250 games: the integrator's timing check and one practice game on a local server. The count of our first guesses: [`../ladder/`](../ladder/README.md); against our human-like player it is right on 21.8% of the shown moves, 13.0% of the leads, 5.0% of leads and back two (200 games).
+**The fault search of `g4`** (`cleanh`, helpers 1 to 8, until Jan 3): 8,000 games, no fault (Dec 31, 10:17; `results/phase1/cleanh/`). A look each 8,000 games, or at once on a fault.
+
+**Bar 2: both exploiters passed their entry tests and count.** Against Metagross v0.2, needed 55: the student 69.57 ± 3.77 by 15 pairs of runs (`results/phase1/student2/`), the exact copy **71.60 ± 2.42** (6 questions of 1 s, trust 0.75; read Dec 31, 10:43; `results/phase1/copy2/`). Bar 2 is as good as certainly not met.
+
+**An early ladder test of `g3` runs since 08:33 UTC, Dec 31**, on Stockvish Bot, 250 games, then it stops (the owner's yes: 03:28; the integrator runs it, its `ladder/docs/STATE.md` has the state). Any fault stops it. No strength claim, nothing tuned on the score. Page: [`LADDER_HANDOVER.md`](LADDER_HANDOVER.md). The count of our first guesses: [`../ladder/`](../ladder/README.md).
 
 **On machine 0 until Dec 31, 13:31: E1b's training** (`S/learnrun/r`, W = `S/sw`, output `S/learnrun/out.txt`; start again with the same command after a stop: `cd S/learnrun/r; bash candidate/final/bar2/learn.sh S/sw none 24`). **Nobody reads its scores.**
 
@@ -72,7 +76,7 @@ Bar odds (Dec 29): [`FINAL_TEST.md`](FINAL_TEST.md).
 - Finished tests are in the log only, their raw files under `../results/phase1/`.
 
 ## Also owed
-- Before the final test: the copy's entry test, and E1b (`final/bar2/learn.sh`, 24 h, its scores not read before the final test, only on a machine nobody needs).
+- Before the final test: E1b (`final/bar2/learn.sh`, 24 h, its scores not read before the final test, only on a machine nobody needs).
 - `store.py own:W:N clear` on every helper at the very end.
 - Jan 3: check the newest engines and count fresh teams again (`lab/fresh.py`); look at the best-of-three forecast.
 - Tell the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them (Salamence knows).
@@ -81,7 +85,7 @@ Bar odds (Dec 29): [`FINAL_TEST.md`](FINAL_TEST.md).
 **Usage allowance is shared by all sessions:** one or two reading agents at a time, no fan-out while helpers run.
 
 **Waiting on the owner**
-- Four points (the manager asks): Tyranitar v1.13 with 8,000 games in both its matches; bar 2 in the simulator; any answer up to 3 s is fine; refusals for hidden things are listed, not counted. The ladder part.
+- Whether "better than Salamence" means v1.6 or always the newest (the manager asks). The ladder part of the final test.
 - Copies of our older engines inside the bot (builder's advice: no). A measurement against about ten strong players. The engine's name.
 - Not allowed without a new word from the owner: money, rented hardware, more ladder play, pull requests, merging.
 

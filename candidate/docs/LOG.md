@@ -3650,3 +3650,8 @@ Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the cop
 - **Bar 2** needs at most 55 against `g3` with the whole interval. "Not met" is as good as certain; I leave the odds of a pass under 2 in 100.
 - Clocks: the exploiter about 10 s a move, as allowed to it; its victim 2.0 s, preview up to 8,001 ms in this bench program (not `g3` on Showdown).
 - **Perfect-judge check:** parts 0 and 2 run (tracks 2 and 4, the same program); parts 3 and 1 were ordered at 10:38 and 10:43 (tracks 5 and 3).
+
+
+## Perfect-judge check: all four parts run (10:49 UTC)
+
+- Part 0 on track 2's machine (10:14), 2 on track 4's (10:37), 3 on track 5's (10:43), 1 on track 3's (10:49). Each first played the four trial games exactly as machine 0 did. One look, when all 2,000 games are there.
