@@ -85,4 +85,4 @@ Began 08:33 UTC, December 31: 250 games, any fault stops it. The integrator writ
 
 ## Tracks (December 31, 12:30 UTC)
 
-Tracks 2 to 6 are closed. Track 1 is open for one team throughout (+6.71 ± 2.88 at its ceiling); three habit players come next, a failure ends it. The perfect-judge check (`candidate/judge/`, bar 7.2) is read on January 1. The fault search found nothing in 8,000 games at its first look.
+Tracks 2 to 6 are closed. Track 1 is open for one team throughout (+6.71 ± 2.88 at its ceiling); three habit players come next, a failure ends it. The perfect-judge check (`candidate/judge/`, bar 7.2) is read on January 1. The fault search found nothing in 8,000 games at its first look. Second look: 16,600 games, no fault. Expected reads of the three players (UTC): drawer about 03:00 Jan 1, copy of people about 16:00 Jan 1, switcher about 08:00 Jan 2; one look each, only with all 80,000 games a side saved.
