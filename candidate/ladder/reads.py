@@ -49,6 +49,13 @@ def games(files):
                 g['seen'] |= set(d['seen'])
     return out
 
+def join(a, b):
+    """One game recorded in two parts, because the connection broke off: a turn told in both counts once, as the first part has it."""
+    if (b['first'] or 0) < (a['first'] or 0): a, b = b, a
+    had = {m['turn'] for m in a['moves']}
+    return {'pre': a['pre'] or b['pre'], 'moves': a['moves'] + [m for m in b['moves'] if m['turn'] not in had], 'none': a['none'] + b['none'], 'lead': a['lead'] or b['lead'],
+            'seen': a['seen'] | b['seen'], 'first': a['first'] if a['first'] is not None else b['first']}
+
 def show(title, gs):
     """gs: (opponent, game)."""
     print(f'\n{title}: {len(gs)} games, {len({o for o, _ in gs})} opponents')
@@ -78,8 +85,7 @@ def main(a):
     by = {}
     for (f, k), g in all_.items():
         room = k.rsplit(':', 1)[0]
-        assert room not in by, 'two recorded games of one room'
-        by[room] = g
+        by[room] = join(by[room], g) if room in by else g
     met, rows, miss = collections.Counter(), [], 0
     for room, opp, grp in who:
         met[opp] += 1

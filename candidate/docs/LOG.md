@@ -3707,3 +3707,13 @@ At 17:38 I wrote that the repairs aren't known to give much of the 2.8 points. T
 ## 17:52: E1b's tuning read: E1a plays E1. And a mistake of mine in the script for "g3 = g4"
 - **The reader printed "E1 is played by E1a"** (raw first: `7761ac4d1`). No number was shown. As written beforehand it makes no difference: the same network and settings. E1a's entry test stands for both.
 - **The first start of `twobuilds/run.sh` stopped after 20 seconds, before any game.** In that checkout `lab/w` is a link to the bench, so the "copy" was the bench itself, and the script changed one line in its preview (a fixed number of searches instead of the clock). **Nothing was played or built with it apart from the unfinished check itself:** the tuning games had ended six seconds earlier. The line is put back, and the bench has its known fingerprint again (`1a9d346ce507d609`). The script now copies the bench itself, refuses to change a file outside its folder and compares the original before and after. The rule is unchanged; started again.
+
+## 18:06: the ladder round's one reading (from the integrator, through the manager)
+249 of the 250 games of `g3` on Stockvish Bot; one is left out, because a reconnection split its recording and `reads.py` stopped there. All 9 opponents were bots. How often our first guess of what they do was right:
+
+| | Move | Leads | Leads and back |
+|---|---|---|---|
+| First meetings, 9 games | 22.2% of 54 | 11.1% of 9 | 12.5% of 8 |
+| Later meetings, 240 games | 32.3% of 1,515 (first guess given 38.2%, what they did 21.5%, not in the forecast 132) | 48.3% of 240 | 40.4% of 228 |
+
+**What it shows:** nothing about people, and nine first meetings say nothing. The later ones don't prove that learning works: bots that repeat themselves give the same picture, and no twin that doesn't learn played beside it. No intervals, too few opponents. The round is closed and nothing is tuned on it. Left for a later round: `reads.py` should join a game split by a reconnection.
