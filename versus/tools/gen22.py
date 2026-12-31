@@ -1,4 +1,4 @@
-# Dragonite v1.16 against the newest Tyranitar and Metagross with closed sheets, without AMX. Its settings are v1.14.1's of salamence30 with w8=battle and its own mover (engine/docs/STATE.md on its branch, "v1.16's");
+# Dragonite v1.16 against the newest Tyranitar and Metagross without AMX; tyranitar38 and metagross20 have closed sheets, gen23.py's open ones. Its settings are v1.14.1's of salamence30 with w8=battle and its own mover (engine/docs/STATE.md on its branch, "v1.16's");
 # the other side is that of tyranitar37 and metagross15, unchanged
 import os,re
 D,M='176bfa5873ad36b7cb98d5c6538432e20885bb7f','a8775b4bbb6901786c6681964bb8af6df2a9ae80'
