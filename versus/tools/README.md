@@ -7,6 +7,7 @@ Copies of the scripts the Versus session runs from a scratch folder. They contai
 - `fin2.py` (closed sheets), `fin3.py` (open sheets): score, error, teams drawn afresh; a second games.jsonl gives the pairing-by-pairing difference
 - `done.sh NAME NOTES TITLE open|closed`: RESULTS.md (`putin.py`), README line, links (`relink.py`), commit, push, page check (`chk6.js`)
 - `relink.py`: the list of current matches (`CUR`) that every page links to
+- `gen21.py`: made the run.sh and match.json of Tyranitar v1.14's round
 - `gen20.py`: made the run.sh and match.json of Metagross v0.4's round
 - `gent.py`, `gent2.py`, `genm.py`: made the run.sh and match.json of the rounds with Tyranitar v1.11 and Metagross v0.2
 - `notes-*-example.md`: the "How to read it" notes put into a RESULTS.md
