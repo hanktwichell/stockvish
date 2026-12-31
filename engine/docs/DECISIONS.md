@@ -104,3 +104,6 @@ v1.14.1 with the position repairs won 262 of 600 against v1.14.1; the rule asked
 
 ## 2026-12-30 23:27 UTC: the control match is void; the seats are swapped instead
 v1.14.1 against itself gave exactly 50 of 100 six times, because `battle.js` told the winner by name and both players had the same one: always p1. That says nothing about the setup. Only matches of a version against itself were affected. Instead of repeating it, the candidate plays 600 new games as player B: that tests the seat and the candidate at once (the reading, set beforehand, is in STATE.md). The candidate stays failed unless the setup proves unfair.
+
+## 2026-12-31 01:33 UTC: the match setup is fair; the repairs alone are not v1.16
+With the scoring repaired, player A won 1,004 of 2,000 when v1.14.1 played itself. The candidate's 572 of 1,200 is therefore its result: it missed its rule and shows no gain. Neither failed candidate gets another match. The repairs stay (they match Showdown) and go into the next candidate together with something that should add strength. A match is now also read against the known noise: 600 games give ±4 points, so a single 44% isn't proof of a harmful change.
