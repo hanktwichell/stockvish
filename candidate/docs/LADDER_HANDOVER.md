@@ -1,6 +1,6 @@
 # Hand-over: Garchomp `g3` for an early ladder test
 
-For the integrator, who starts it. **The fault check has passed; your timing check has to pass before it plays** (below). The owner's words, Dec 31, 03:28 UTC, in the manager's session: "yeah put it on stockvishy or stockvish bot, whichever isn't playing as ditto". That covers `g3`, one account and the normal ladder. It doesn't cover `g4`, other accounts, tournaments or best of three. The games don't count toward the final test.
+For the integrator, who starts it. **The fault check has passed; your timing check has to pass before it plays** (below). The owner's words, Dec 31, 03:28 UTC, in the manager's session: "yeah put it on stockvishy or stockvish bot, whichever isn't playing as ditto". **The account: Stockvish Bot,** after Dragonite v1.15's 250 games there (the owner to the integrator, Dec 31: "stockvish bot"; recorded in `ladder/docs/STATE.md`, 9e5cbba5e on main). Order: timing check, practice game, first ladder game. The yes covers `g3`, one account and the normal ladder. It doesn't cover `g4`, other accounts, tournaments or best of three. The games don't count toward the final test.
 
 ## What it is
 
