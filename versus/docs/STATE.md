@@ -1,14 +1,14 @@
 # Versus: state
 
-Updated: 2026-12-31 13:58 UTC
+Updated: 2026-12-31 16:25 UTC
 Branch: `claude/optimistic-fermi-8y2jab` · Folder: `versus/` · Session: "Stockvish - Intra-engine battles"
 
 ## In short
 
 Versus plays the newest versions of the engines against each other on 15 teams (225 pairings), shows the games live on the site, reports
-final scores and keeps the engine Elo page. **The Tyranitar v1.14 round is complete**, written up and in the Elo (`cf033bacd`). **Ten matches
-are running**: four of Dragonite v1.16 and six of **Salamence v1.7** (final, current in place of v1.6; its open-sheet use waits on its own
-test, decision 51). Next: finish each as it ends.
+final scores and keeps the engine Elo page. The Tyranitar v1.14 round is complete and in the Elo. **`metagross20` is finished** (Dragonite v1.16 beat
+Metagross v0.4 1,436-814). **Nine matches are running**: three of Dragonite v1.16 and six of **Salamence v1.7** (final, current in place of
+v1.6; its open-sheet use waits on its own test, decision 51). Next: finish `tyranitar38`, then each other match as it ends.
 
 ## Versions
 
@@ -31,26 +31,25 @@ All matches use the file of real teams without our 15 teams (checksum in
 
 ## Running now
 
-Pushed counts are from the match branches' last commit messages, 13:53 to 13:57 UTC Dec 31. All without AMX.
+Pushed counts are from the match branches' last commit messages, 16:20 to 16:22 UTC Dec 31. All without AMX.
 
 | Match | Seats | Sheets | Games pushed | Due | Session | Compare with |
 |---|---|---|---|---|---|---|
-| `tyranitar38` | Dragonite v1.16 v. Tyranitar v1.14 | closed | 1,712 of 2,250 | about 16:00 | `session_012Cc21WtCFTuUiLgirfaTab` | `tyranitar37` |
-| `metagross20` | Dragonite v1.16 v. Metagross v0.4 | closed | 1,822 of 2,250 | about 16:00 | `session_012Cc21VdSCqjJG29tweeseg` | `metagross15` |
-| `tyranitar39` | Dragonite v1.16 v. Tyranitar v1.14 | open | 268 of 2,025 | about 21:00 to 22:00 | `session_012Cc21YPnWPgP2i6szL28EN` | `tyranitar36` |
-| `metagross21` | Dragonite v1.16 v. Metagross v0.3 | open | 290 of 2,025 | about 21:00 to 22:00 | `session_012Cc21XUZDbcGGxeJ9HzJ5F` | `metagross9` |
-| `salamence32` | Dragonite v1.16 v. Salamence v1.7 | closed | 56 of 2,250 | about 22:00 to 23:00 | `session_012Cc21XFD3UaCwp49ct8Rgn` | `salamence30` |
-| `salamence33` | Dragonite v1.16 v. Salamence v1.7 | open | 32 of 2,025 | about 22:00 to 23:00 | `session_012Cc21WrqtKBYn2bFg27D43` | `salamence29` |
-| `tyranitar40` | Salamence v1.7 v. Tyranitar v1.14 | open | 67 of 2,025 | about 22:00 to 23:00 | `session_012Cc21ZaAsRTPBEWLpyQ7TX` | `tyranitar34` |
-| `tyranitar41` | Salamence v1.7 v. Tyranitar v1.14 | closed | 46 of 2,250 | about 22:00 to 23:00 | `session_012Cc21VF6JAYDpwXbAcK69W` | `tyranitar35` |
-| `metagross22` | Salamence v1.7 v. Metagross v0.3 | open | 71 of 2,025 | about 22:00 to 23:00 | `session_012Cc21Vpg8UD8HJhz9WKDBv` | `metagross11` |
-| `metagross23` | Salamence v1.7 v. Metagross v0.4 | closed | 74 of 2,250 | about 22:00 to 23:00 | `session_012Cc21XzAwVTqzeUhjCZPfn` | `metagross16` |
+| `tyranitar38` | Dragonite v1.16 v. Tyranitar v1.14 | closed | 2,194 of 2,250 | about 16:35 | `session_012Cc21WtCFTuUiLgirfaTab` | `tyranitar37` |
+| `tyranitar39` | Dragonite v1.16 v. Tyranitar v1.14 | open | 924 of 2,025 | about 21:00 to 22:00 | `session_012Cc21YPnWPgP2i6szL28EN` | `tyranitar36` |
+| `metagross21` | Dragonite v1.16 v. Metagross v0.3 | open | 936 of 2,025 | about 21:00 to 22:00 | `session_012Cc21XUZDbcGGxeJ9HzJ5F` | `metagross9` |
+| `salamence32` | Dragonite v1.16 v. Salamence v1.7 | closed | 824 of 2,250 | about 22:00 to 23:00 | `session_012Cc21XFD3UaCwp49ct8Rgn` | `salamence30` |
+| `salamence33` | Dragonite v1.16 v. Salamence v1.7 | open | 836 of 2,025 | about 22:00 to 23:00 | `session_012Cc21WrqtKBYn2bFg27D43` | `salamence29` |
+| `tyranitar40` | Salamence v1.7 v. Tyranitar v1.14 | open | 708 of 2,025 | about 22:00 to 23:00 | `session_012Cc21ZaAsRTPBEWLpyQ7TX` | `tyranitar34` |
+| `tyranitar41` | Salamence v1.7 v. Tyranitar v1.14 | closed | 673 of 2,250 | about 22:00 to 23:00 | `session_012Cc21VF6JAYDpwXbAcK69W` | `tyranitar35` |
+| `metagross22` | Salamence v1.7 v. Metagross v0.3 | open | 711 of 2,025 | about 22:00 to 23:00 | `session_012Cc21Vpg8UD8HJhz9WKDBv` | `metagross11` |
+| `metagross23` | Salamence v1.7 v. Metagross v0.4 | closed | 725 of 2,250 | about 22:00 to 23:00 | `session_012Cc21XzAwVTqzeUhjCZPfn` | `metagross16` |
 
 - Each on branch `claude/versus-<name>`; the command and setup line are in the header of `results/<name>/run.sh`, steps in `RUNNING.md`. A
   match cut off goes on as `RUNNING.md` says.
 - **Rule, set beforehand:** all games are played, no early reading. Each is compared pairing by pairing with the match in the last column
   (closed: `tools/fin2.py`; open: `tools/fin3.py`).
-- Dry tests clean for all of them. `tyranitar38`, `metagross20` started 07:11 UTC, `tyranitar39`, `metagross21` 12:53. The six v1.7 matches
+- Dry tests clean for all of them. `tyranitar38` started 07:11 UTC, `tyranitar39`, `metagross21` 12:53. The six v1.7 matches
   started 13:43 to 13:49, set up with `tools/gen24.py` at `e8880fbe3`; open ones 2,025 games, closed 2,250, 8 to 9 hours.
 - **Expected in `games.jsonl` for the v1.16 matches:** `moved.dragonite` equals `decisions[0]`; `preview.dragonite` is `35 both`.
 - **`35 battle` in a preview:** the mover times its bigger preview network first (`preview::quick`) and leaves it out for that preview when
@@ -60,16 +59,20 @@ Pushed counts are from the match branches' last commit messages, 13:53 to 13:57 
 
 ## Next steps
 
-1. **As each of the ten ends:** "Finishing a match" below (`chk_all.sh`, notes, `done.sh`, handoff update, tell the owner).
+1. **As each of the nine ends:** "Finishing a match" below (`chk_all.sh`, notes, `done.sh`, handoff update, tell the owner).
 2. **About 18:00 UTC, Salamence v1.7's open-sheet test** (on Salamence's branch, its D78): if it fails, v1.6 stays the current open-sheet version
    and the open-sheet links go back to its matches (decision 51).
-3. **Closed matches into the Elo** (`MATCHES` in `elo.py`): `('d116','t114')` `tyranitar38`, `('d116','m04')` `metagross20`, `('d116','s17')`
+3. **Closed matches into the Elo** (`MATCHES` in `elo.py`): `('d116','m04')` `metagross20` (finished, not in yet: it goes in together with
+   `tyranitar38`), `('d116','t114')` `tyranitar38`, `('d116','s17')`
    `salamence32`, `('s17','t114')` `tyranitar41`, `('s17','m04')` `metagross23`; score Salamence's and Metagross's side as the existing lines
    do (`'salamence'`, `'metagross'`). Open-sheet matches are not in the Elo.
-4. **Merge:** requested for `cf033bacd`; not on `main` when this was written.
+4. **Merge:** `main` has everything up to `cf033bacd` (merge `2333caea2`); `metagross20`'s result (`3d2bcb9f11`) is not on it yet.
 5. **When another version of an engine is final,** match it against the newest of the others, without asking (decision 4).
 
 ## Latest results and Elo
+
+**`metagross20`** (closed sheets, without AMX): Dragonite v1.16 **1,436-814** Metagross v0.4 (63.8% ± 2.1); 11.2 ± 3.1 points better than v1.15
+did on the same pairings (`metagross15`). No trouble. See `results/metagross20/RESULTS.md`.
 
 **Tyranitar v1.14's round, complete:** over its six matches it is level with v1.13 (mean -0.2 points). The last two, closed sheets, without AMX:
 
@@ -128,11 +131,9 @@ Current values: `elo/elo.json` (also refreshed on `main`).
 
 ## Only on this machine
 
-- The scratch folder's working copies of the finishing scripts; copies are in `versus/tools/`. They hold the scratch path (`S=...`): change it.
-  `chk_all.sh NAME PLANNED [OLD]` is only here: it pulls, runs `take.sh`, `fin2.py` (`PLANNED` 2250) or `fin3.py` against `OLD`, `report.py`, and
-  counts `preview` and `moved` in `games.jsonl`; a few minutes to write again.
-  `done.sh` also expects in that folder the report as `r.md` and the README bullet as `bullet.md`, written by hand or with `report.py` for
-  each match. `chk6.js` needs Playwright.
+- The scratch folder's working copies of the finishing scripts; copies, `chk_all.sh` included, are in `versus/tools/`. They hold the scratch
+  path (`S=...`): change it. `done.sh` also expects in that folder the report as `r.md` and the README bullet as `bullet.md`, written by hand
+  or with `report.py` for each match. `chk6.js` needs Playwright.
 - Builds in `/tmp/w`, where present: made again with `setup.sh` (about 10 minutes).
 
 Match games and hourly memory copies are on the match branches.
