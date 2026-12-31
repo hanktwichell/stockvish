@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 15:50 UTC
+Updated: 2026-12-31 17:20 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -18,7 +18,7 @@ Dragonite v1.16 took over StockvishDragonite's normal ladder at 07:26 UTC Dec 31
 | StockvishMetagross | Metagross v0.4 (`ef59aac25`), round 2, Team A (`team-01`), its own style, since 08:20 UTC Dec 31, 250 games; then `x-forge-floette-kingambit`, `x-garchompz-floette`, team-10, team-03. Round 1 (Team S Snow): 151-99 | v0.2 (`7c52c5f27`), Team S (v0.4 was not tested on open sheets) |
 | StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: **Ditto singles v1.6** (`f31f1b824`) since 09:02 UTC Dec 31 (`setup/switch/singles16-switch.sh`), v1.5 (`37f5c79c8`, 475-320, performance 2324 ± 27, peak 2493) from 03:11 UTC Dec 30, v1.4 (`e76db8861`) from 06:19 UTC Dec 29, v1.3 (`476681597`) from 09:38 UTC Dec 28, v1.2 (`1149bb506`) from 00:33 UTC Dec 28, v1.1 (`df56bfe21`) from 09:27 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
 | Stockvishy | **Idle since 12:49 UTC Dec 31, waiting for the owner.** All 750 games are done (Dragonite v1.14.1, cautious, 250 each): d-09 (Mega Salamence + Kingambit, Dragonite spreads) 155-95, performance 2084 ± 46; x-match-basculegion 147-103, 2053 ± 45; Team A 128-122, 1994 ± 45. Suggested next: Dragonite v1.16 with d-09, 250 games. Not started: the owner was asked and has not answered |
-| Stockvish Bot | **Garchomp test build** since 08:33 UTC Dec 31, Team S with Dragonite spreads (`d-00`), 250 games, then it stops and the owner says what plays next (`ace.sh stockvishbot`, `garchomp-test/guard.sh` has to run). Before: Dragonite v1.15, 176-74 with the new Team S, 152-98 with `d-00` | none |
+| Stockvish Bot | **Idle since 17:11 UTC Dec 31, waiting for the owner.** The Garchomp test build finished its 250 games: 165-85 (Team S Snow, Dragonite spreads), 2,914 of 2,914 decisions its own, no fault, slowest move 2.1 s, slowest preview 7.4 s. Its one planned reading runs now (`garchomp-test/after.sh`, output `reads-out/`); send the printed totals to its manager |
 | Stockvish 1.0 | Idle until it has Showdown's bot rank | none |
 
 Exact settings of each: `scripts/ladder/setup/` (refreshed at every results save).
@@ -92,6 +92,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Versus:** v1.14's and v1.14.1's eight matches are final and merged; v1.15's two (salamence31, tyranitar29) have live pages.
 
 ## Next steps
+
+- **Who we meet (measured Dec 31):** by the opponents' current rank, 91-100% of our normal-ladder games on six sampled days were against accounts with Showdown's bot rank, and the number of different opponents fell from 104 (Dec 24) to 15 (Dec 31, five of them 85% of the games). So ladder ratings compare us with a few bots, not people, and 250 games count for less than they look. The cause isn't known.
 
 - **Tyranitar v1.14's round 1 is read:** Team S Snow 145-105, performance 2151 ± 45 against opponents of 2090 (v1.13 2026 ± 45 against 1956). Fit: +24 ± 70 over v1.13, +10 ± 87 over v1.12, so no proven gain. Round 2 (t-garchompz-floette) runs since 15:36 UTC.
 
