@@ -3525,3 +3525,15 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - **Tried** on 101 recorded games of our own (against our engine with Salamence's network: 36.3% [32.2, 40.3] of the shown moves, 28.7% of the leads, 17.0% of leads and back two) and on 4 games through `engine.sh` itself. Not on older ladder games, as I had promised: what the engine was told wasn't recorded in them.
 - **The page was wrong on one point, mended before any ladder game:** the simulator's 12% and 34% count a guess as right only with its target and Mega Evolution. The harness reports neither, so the ladder's counts will look better than those for that reason alone. `compare.sh` gives the numbers to hold against: 200 games of the ladder's program against our human-like player, counted in the same way. No strength is read from them.
 - A Pokémon we knock out before it moves shows nothing, so turns that went well for us are missing more often. The page says so.
+
+### Clean games of `g4`: no fault (04:35 UTC)
+
+- `python3 candidate/match/clean.py candidate/results/phase1/cleang cleang 40`, one look, raw files committed first (f965b42bc): **4,000 games, 85,455 moves, no trouble of any kind**, none mended or odd, slowest move 2,335 ms, slowest preview 6,959 ms, no pair begun again. Condition met.
+- Program files: `a8a2a077` (units 1 to 20), `5b0040e4` (21 to 32, 35, 38), `e86c0c89` (33, 34, 36, 37, 39, 40). Runner: 38 units `cc39b80d`, 2 `64967ac9` (`pairs.sh` with the new job `cleann` or without).
+- **Next for `g4`:** the strength test at 99% on new teams. Until it is passed, `g3` is the candidate. No gain of `g4` over `g3` is shown.
+
+### Five changes to the final test accepted (04:35 UTC)
+
+- The words and the five: [`DECISIONS.md`](DECISIONS.md), Dec 31, 04:20. In rules and readers since f02419b4f. Both readers tried on made-up results: pass, fail and "not shown" come out as they must, among them two sets of student runs in which one team swings each run by 14 points (49 is a pass, 61 a fail by pairs; by runs neither would be).
+- **The entry test read again with the new reader:** 69.57 ± 3.77 by 15 pairs, ± 8.23 by 30 runs beside it, "COUNTS". Its verdict only asks for the middle.
+- **Found while checking:** Tyranitar v1.14 (`fa6ba893b`) went out at 04:07 UTC, 13 minutes before the yes, which called v1.13 the newest; Metagross v0.4 (`ef59aac25`) on Dec 30 at 16:55. By the rule neither is an opponent. Neither was shown stronger: v1.14 against v1.13 48.9 ± 3.5 (its predictors of ladder players were fitted again), v0.4 against Salamence v1.3 +0.8 (-4.4 to +6.1) over v0.3. The page says so and no longer promises "the newest version of each".
