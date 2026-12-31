@@ -896,3 +896,16 @@ No refused answer, crash or time-out on any side; slowest move 1.4 s, slowest pr
 **Withdrawn: the preview's drop on new ladder games wasn't real** (Dragonite's session, 13:56 UTC, Dec 31). It had searched the new games with an old copy of its tool that left out part of the opponent's plans in 421 of the 4,933. Discard the numbers of 10:28 UTC and the lead for v1.8 drawn from them. With the repaired tool, same games, +-0.029: search alone 0.098 with `v15-preview.bin` and 0.101 with `v17-battle.bin`; with 0.3 look 0.104 and 0.106; 0.6 look 0.101 and 0.102; look alone 0.087. So the search is the best single judge, the two networks are level at it, and the look adds next to nothing. Dragonite v1.16 with `lshare=0.6` won 618 of 1,200 against v1.16 (51.5 +- 2.8). **Mixing the look into our preview isn't worth a version by itself.**
 
 **v1.7 on the ladder machine, first practice** (integrator, 13:46 UTC): 10 wins of 10 at low priority beside the live bots, 9 of 10 previews "judge both", but one move timed out after 7 s and a fallback was played; early previews had 0-26 searches. Starvation is the likely cause, not proven; nothing in the engine is known to overrun. Repeated at normal priority; v1.7 goes nowhere until that is clean.
+
+**v1.7 is cleared on the ladder machine** (integrator, 14:01 UTC, Dec 31): second practice at normal priority 16 wins of 16, all 144 decisions its own, no time-outs, 15 of 16 previews "judge both", median about 56 preview searches, move steps median 1,356. On main as `7dc97be53`.
+
+**v1.4 and v1.6 side by side on the ladder: level** (ended 15:08 UTC, Dec 31; Team S Snow, one account, 250 games each; read once, records and fit repeated here from main's `ladder/games.json`).
+
+| Version | Record | Mean opponent | Performance |
+|---|---|---|---|
+| v1.6 | 175-75 | 2044 | 2208 +- 49 |
+| v1.4 | 168-82 | 2039 | 2178 +- 48 |
+
+v1.6 minus v1.4: **+23 +- 66** points of rating. The rule asked for v1.4 back only with the whole interval under 0, so v1.6 stood. Not shown better or worse.
+
+**v1.7 plays the normal ladder** since 15:11 UTC, Dec 31, in v1.6's place, first with Team S Snow, 250 games. v1.6's round with Team A Fake Out was cut short at 22-16. Best of three stays with v1.6 until v1.7's test there is read.
