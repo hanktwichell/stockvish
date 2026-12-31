@@ -1,5 +1,9 @@
 # Salamence's v1.7 candidate and our g4
 
+**Added Dec 31, 13:30 UTC: the candidate is now Salamence v1.7** (`a8775b4bb`, unchanged). Its match, read once by its own rule ("at least as many wins, no fault"): 1,345 of 2,400 against v1.6's 1,339 on the same games, +0.25 [-2.4, +2.9] points; no fault. Showdown shows it level with v1.6; a gain of our size (0.8 ± 0.7) fits inside that interval, so the two results don't contradict each other. **Wording now in force:** "Garchomp's `0afe0c6af` beat Salamence v1.6 by 0.8 ± 0.7 points on fresh teams. Salamence v1.7 has taken over that gain: it and Garchomp's `g4` are the same engine but for the rounding of two networks. Garchomp isn't shown to be better than v1.7, and isn't expected to be."
+
+**Two things that match touches in our final test.** (1) Its opponents were Dragonite v1.15 and Tyranitar v1.13, two of our five fixed ones: closed sheets, 1 s a move, 58.6% [55.9, 61.3] and 53.5% [50.9, 56.1], by an engine that is `g4` but for rounding. So a hint of two of bar 1's eight matches is known before the freeze. It isn't our result, and no choice of ours may rest on it. (2) Its 210 teams (`salamence/teams/final4.txt`) are no longer unseen for this engine; they don't count as new teams for `g4`'s strength test.
+
 Written Dec 31, 08:40 UTC, for the manager's three questions of 08:19. No game was played for it. v1.7's candidate: `a8775b4bb`. Its match against v1.6 is due about 13:30 UTC; nothing here depends on how it ends.
 
 **In short, bad news first: `g4` and v1.7's candidate are the same engine.** If v1.7 passes, we have nothing that is stronger than the newest Salamence, and nothing in hand that I expect to change that by January 7.
