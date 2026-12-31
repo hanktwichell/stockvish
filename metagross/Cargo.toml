@@ -13,9 +13,6 @@ path = "src/lib.rs"
 name = "metagross-engine"
 path = "src/main.rs"
 
-[features]
-big = []
-
 [dependencies]
 vgc = { path = "../engine" }
 serde_json = "1"

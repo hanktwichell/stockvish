@@ -50,8 +50,17 @@ pub fn softmax(p: &mut [f32]) {
     for v in p.iter_mut() { *v /= t }
 }
 
-pub struct NetJudge<'a> { pub net: &'a Net, pub n: u64, pub exact: bool, /** Keep the tokens of judged positions for `see_kept` (`MG_NOKEEP=1`: off). */ pub keep: bool, nomemo: bool }
-impl<'a> NetJudge<'a> { pub fn new(net: &'a Net) -> Self { NetJudge { net, n: 0, exact: false, keep: std::env::var("MG_NOKEEP").is_err(), nomemo: false } }
+/// What `NetJudge` asks of a network, whatever its width (`net.rs`).
+pub trait Eval: Sync {
+    /// Numbers kept of a position for `scores`.
+    const KEEP: usize;
+    /// The viewer's chance of winning, and the options' scores if `policy`.
+    fn one(&self, f: &Feat, policy: bool) -> (f32, [Vec<f32>; 4]);
+    fn many(&self, fs: &[Feat], kept: Option<&mut Vec<f32>>) -> Vec<f32>;
+    fn scores(&self, f: &Feat, h: &[f32]) -> [Vec<f32>; 4];
+}
+pub struct NetJudge<'a, N: Eval = Net> { pub net: &'a N, pub n: u64, pub exact: bool, /** Keep the tokens of judged positions for `see_kept` (`MG_NOKEEP=1`: off). */ pub keep: bool, nomemo: bool }
+impl<'a, N: Eval> NetJudge<'a, N> { pub fn new(net: &'a N) -> Self { NetJudge { net, n: 0, exact: false, keep: std::env::var("MG_NOKEEP").is_err(), nomemo: false } }
     /// The features of a position. (A judge told to do without the damage memory says so each time: the switch is the thread's.)
     fn feat(&self, b: &Battle, policy: bool) -> Feat {
         if !self.nomemo { return Feat::new(b, 0, policy); }
@@ -61,15 +70,15 @@ impl<'a> NetJudge<'a> { pub fn new(net: &'a Net) -> Self { NetJudge { net, n: 0,
         f
     }
 }
-impl<'a> Judge for NetJudge<'a> {
+impl<'a, N: Eval> Judge for NetJudge<'a, N> {
     fn see(&mut self, b: &Battle, policy: bool) -> Seen {
         self.n += 1;
         if b.ended { return Seen { value: terminal(b), legal: Default::default(), prior: Default::default() }; }
         let mut f = self.feat(b, policy);
-        let o = self.net.eval(&f, policy);
-        if !policy { return Seen { value: o.value, legal: Default::default(), prior: Default::default() }; }
-        let prior = [joint(&f, &o.logits, 0), joint(&f, &o.logits, 1)];
-        Seen { value: o.value, legal: std::mem::take(&mut f.legal), prior }
+        let (value, logits) = self.net.one(&f, policy);
+        if !policy { return Seen { value, legal: Default::default(), prior: Default::default() }; }
+        let prior = [joint(&f, &logits, 0), joint(&f, &logits, 1)];
+        Seen { value, legal: std::mem::take(&mut f.legal), prior }
     }
     fn count(&self) -> u64 { self.n }
     fn exact(&mut self, on: bool) { self.exact = on }
@@ -79,7 +88,7 @@ impl<'a> Judge for NetJudge<'a> {
         if self.exact { return ts.iter().map(|t| self.see(t, false).value).collect(); }
         self.batch(ts, None)
     }
-    fn keeps(&self) -> usize { if self.keep && !self.exact { crate::net::TRUNK } else { 0 } }
+    fn keeps(&self) -> usize { if self.keep && !self.exact { N::KEEP } else { 0 } }
     fn values_kept(&mut self, ts: &[Battle], kept: &mut Vec<f32>) -> Vec<f32> {
         if self.keeps() == 0 { return self.values(ts); }
         self.batch(ts, Some(kept))
@@ -88,30 +97,30 @@ impl<'a> Judge for NetJudge<'a> {
         self.n += 1;
         if b.ended { return Seen { value: terminal(b), legal: Default::default(), prior: Default::default() }; }
         let mut f = self.feat(b, true);
-        let logits = self.net.options(&f, kept);
+        let logits = self.net.scores(&f, kept);
         let prior = [joint(&f, &logits, 0), joint(&f, &logits, 1)];
         // the value is not asked for again: the search has it from the batch
         Seen { value: 0.5, legal: std::mem::take(&mut f.legal), prior }
     }
 }
 
-impl<'a> NetJudge<'a> {
+impl<'a, N: Eval> NetJudge<'a, N> {
     fn batch(&mut self, ts: &[Battle], kept: Option<&mut Vec<f32>>) -> Vec<f32> {
         self.n += ts.len() as u64;
         let live: Vec<usize> = (0..ts.len()).filter(|&i| !ts[i].ended).collect();
         let fs: Vec<Feat> = live.iter().map(|&i| self.feat(&ts[i], false)).collect();
         let mut out: Vec<f32> = ts.iter().map(|t| if t.ended { terminal(t) } else { 0.0 }).collect();
         match kept {
-            None => for (i, x) in live.into_iter().zip(self.net.values(&fs)) { out[i] = x },
+            None => for (i, x) in live.into_iter().zip(self.net.many(&fs, None)) { out[i] = x },
             Some(kept) => {
                 // a place for every position, ended ones included, so that the search can count
-                let mut k = Vec::with_capacity(fs.len() * crate::net::TRUNK);
-                let v = self.net.values_kept(&fs, Some(&mut k));
+                let mut k = Vec::with_capacity(fs.len() * N::KEEP);
+                let v = self.net.many(&fs, Some(&mut k));
                 let base = kept.len();
-                kept.resize(base + ts.len() * crate::net::TRUNK, 0.0);
+                kept.resize(base + ts.len() * N::KEEP, 0.0);
                 for (q, (i, x)) in live.into_iter().zip(v).enumerate() {
                     out[i] = x;
-                    kept[base + i * crate::net::TRUNK..base + (i + 1) * crate::net::TRUNK].copy_from_slice(&k[q * crate::net::TRUNK..(q + 1) * crate::net::TRUNK]);
+                    kept[base + i * N::KEEP..base + (i + 1) * N::KEEP].copy_from_slice(&k[q * N::KEEP..(q + 1) * N::KEEP]);
                 }
             }
         }

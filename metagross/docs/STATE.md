@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2026-12-31 02:36 UTC
+Updated: 2026-12-31 02:19 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -32,7 +32,7 @@ question; post commit, player line, settings and files on PR 3, and test at the 
 ## Running now
 **v0.5** (user, Dec 30: go on after v0.4). The swap test named our network, value and first guesses together, as the gap to the newest engines ([`../exp/swap/README.md`](../exp/swap/README.md)).
 Self-play on a larger scale: one round of 300,000 games, 50.3% ± 1.3, dropped ([`../exp/scale/README.md`](../exp/scale/README.md)). Both engines' networks on the same positions: at our size our value is as good as Salamence's, its wide network's is clearly better.
-Running since 02:36 UTC Dec 31: `exp/scale/wide.sh`, a network of double width grown from n122, on the same games (rule at the end of that README; start it again if it stops; progress in `data/scale/t64.train.txt`, `t128.train.txt`).
+Running since 02:19 UTC Dec 31: `exp/scale/wide.sh`, a network of double width grown from n122, on the same games (rule at the end of that README; start it again if it stops; progress in `data/scale/t64.train.txt`, `t128.train.txt`).
 
 **Learning from ladder games** is finished ([`../exp/ladder/README.md`](../exp/ladder/README.md)): `nets/ladder.bin` failed its repeat and is off; the preview model (`pk=0.5`) is v0.4.
 

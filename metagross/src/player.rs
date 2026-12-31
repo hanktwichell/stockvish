@@ -5,6 +5,7 @@
 //! network pass of their own, as before the batch kept its tokens), nomemo (features without the memory of damage numbers).
 use crate::judge::*;
 use crate::net::Net;
+use crate::wide::Net as Wide;
 use crate::preview;
 use crate::search::*;
 use std::collections::HashMap;
@@ -15,6 +16,13 @@ use vgc::search::player::Player;
 use vgc::sim::choice::{Choice, TeamChoice};
 use vgc::state::*;
 
+/// Whether a file holds the wide network (a file that can't be read is left to `net` to complain about).
+fn is_wide(path: &str) -> bool { static N: OnceLock<Mutex<HashMap<String, bool>>> = OnceLock::new(); *N.get_or_init(Default::default).lock().unwrap().entry(path.to_string()).or_insert_with(|| crate::net::width(path) == Some(crate::wide::D)) }
+pub fn wide(path: &str) -> &'static Wide {
+    static N: OnceLock<Mutex<HashMap<String, &'static Wide>>> = OnceLock::new();
+    let mut m = N.get_or_init(Default::default).lock().unwrap();
+    m.entry(path.to_string()).or_insert_with(|| Box::leak(Box::new(Wide::load(path).unwrap_or_else(|e| panic!("{e}")))))
+}
 pub fn net(path: &str) -> &'static Net {
     static N: OnceLock<Mutex<HashMap<String, &'static Net>>> = OnceLock::new();
     let mut m = N.get_or_init(Default::default).lock().unwrap();
@@ -23,7 +31,7 @@ pub fn net(path: &str) -> &'static Net {
 /// Habits learned in this process, by the learner's name.
 pub fn habits() -> &'static Mutex<HashMap<String, crate::habit::Habit>> { static H: OnceLock<Mutex<HashMap<String, crate::habit::Habit>>> = OnceLock::new(); H.get_or_init(Default::default) }
 /// The judge a name stands for.
-pub fn judge(name: &str) -> Box<dyn Judge + Send> { if name == "rules" { Box::new(Rules { n: 0 }) } else { Box::new(NetJudge::new(net(name))) } }
+pub fn judge(name: &str) -> Box<dyn Judge + Send> { if name == "rules" { Box::new(Rules { n: 0 }) } else if is_wide(name) { Box::new(NetJudge::new(wide(name))) } else { Box::new(NetJudge::new(net(name))) } }
 
 pub struct Mg { pub judge: Box<dyn Judge + Send>, pub p: Params, pub floor: f32, /** `rel=`, `sharp=`: see `search::take_with`. */ pub rel: f32, pub sharp: f32, /** `near=D`: see `search::take_near`. */ pub near: f32, /** `tiep=B`, `tiem=B`: see `search::take_tie` (by first guesses, by the win chance against the opponent's first guesses). */ pub tiep: f32, pub tiem: f32, pub pfloor: f32, pub pv: u64, pub psteps: usize, pub pm: usize, pub policy: bool, r: Xoshiro, last: Option<f32>,
     /// `habit=CAP`: learn the opponent's habits (`habit.rs`), kept for the whole run under this player's own settings, and let them weigh at most CAP.

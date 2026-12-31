@@ -7,11 +7,9 @@ use crate::feat::*;
 use std::collections::HashMap;
 use std::io::Read;
 
-/// The width. Built with `--features big` it is the wider network (128 wide, 8 heads), which reads only files trained at that width.
-#[cfg(not(feature = "big"))]
-pub const D: usize = 64;
-#[cfg(feature = "big")]
-pub const D: usize = 128;
+/// The width. This file is compiled twice (`lib.rs`): as `net`, 64 wide, and as `wide`, 128 wide with 8 heads. Each reads only files of its width;
+/// `player::judge` looks at the file and takes the right one.
+pub const D: usize = if module_path!().len() == "metagross::wide".len() { 128 } else { 64 };
 pub const HEADS: usize = D / 16;
 pub const FF: usize = 2 * D;
 pub const PH: usize = 128;
@@ -222,6 +220,28 @@ mod fast {
     }
 }
 
+/// The width a network file was trained at.
+pub fn width(path: &str) -> Option<usize> {
+    let raw = std::fs::read(path).ok()?;
+    let u = |at: usize| -> Option<usize> { Some(u32::from_le_bytes(raw.get(at..at + 4)?.try_into().ok()?) as usize) };
+    if raw.get(..4)? != b"MGN1" { return None; }
+    let mut at = 8;
+    for _ in 0..u(4)? {
+        let l = u(at)?; let name = raw.get(at + 4..at + 4 + l)?; at += 4 + l;
+        let nd = u(at)?; let dims: Vec<usize> = (0..nd).map(|i| u(at + 4 + 4 * i)).collect::<Option<_>>()?; at += 4 + 4 * nd;
+        if name == b"pos" { return dims.get(1).copied(); }
+        at += 4 * dims.iter().product::<usize>();
+    }
+    None
+}
+
+impl crate::judge::Eval for Net {
+    const KEEP: usize = TRUNK;
+    fn one(&self, f: &Feat, policy: bool) -> (f32, [Vec<f32>; 4]) { let o = self.eval(f, policy); (o.value, o.logits) }
+    fn many(&self, fs: &[Feat], kept: Option<&mut Vec<f32>>) -> Vec<f32> { self.values_kept(fs, kept) }
+    fn scores(&self, f: &Feat, h: &[f32]) -> [Vec<f32>; 4] { self.options(f, h) }
+}
+
 impl Net {
     pub fn load(path: &str) -> Result<Net, String> {
         let mut raw = vec![];
@@ -242,6 +262,7 @@ impl Net {
             t.insert(name, (dims, data));
         }
         let get = |k: &str| -> Result<(Vec<usize>, Vec<f32>), String> { t.get(k).cloned().ok_or(format!("{path}: no tensor {k}")) };
+        if get("pos")?.0[1] != D { return Err(format!("{path}: {} wide, not {D}", get("pos")?.0[1])); }
         // PyTorch keeps a linear layer as [out][in]; here it is [in][out]
         let tr = |k: &str| -> Result<Vec<f32>, String> { let (d, w) = get(k)?; let (o, i) = (d[0], d[1]); let mut r = vec![0f32; o * i]; for a in 0..o { for b in 0..i { r[b * o + a] = w[a * i + b] } } Ok(r) };
         let lin2 = |k: &str| -> Result<(Vec<f32>, Vec<f32>), String> { Ok((tr(&format!("{k}.weight"))?, get(&format!("{k}.bias"))?.1)) };
@@ -270,30 +291,31 @@ impl Net {
             v1: lin2("v1")?, v2: lin2("v2")?, ps: row(0, D), pt: row(D, D), pm, pf: row(2 * D + pe, OF), pb: p1b, p2: lin2("p2")?, name: path.to_string(), tl: Default::default() })
     }
 
-    /// The viewer's chance of winning in each of many positions at once. With matrix tiles the linear layers of the whole batch go
-    /// through `tile.rs` (16-bit floats: values differ from `eval`'s in the third decimal at most); without, one `eval` each.
+    /// The viewer's chance of winning in each of many positions at once. The linear layers of the whole batch go through
+    /// `tile.rs`: with matrix tiles in 16-bit floats (values differ from `eval`'s in the third decimal at most), else with 512-bit instructions; without either, one `eval` each.
     pub fn values(&self, fs: &[Feat]) -> Vec<f32> { self.values_kept(fs, None) }
 
     /// `values`, and if `kept` is given each position's tokens as the heads read them (`TRUNK` numbers a position, appended):
     /// with them `options` scores the position's choices later without a second pass.
     pub fn values_kept(&self, fs: &[Feat], mut kept: Option<&mut Vec<f32>>) -> Vec<f32> {
-        use crate::tile::{halves, Mat};
+        use crate::tile::Mat;
         let tl = self.tl.get_or_init(|| {
-            if !crate::tile::have() || D % 32 != 0 || F % 32 != 0 { return None; }
+            if !crate::tile::batches() || D % 32 != 0 || F % 32 != 0 { return None; }
             Some(Tl { inp: Mat::new(&self.inp.0, &self.inp.1, F, D), layers: self.layers.iter().map(|l| [Mat::new(&l.qkv.0, &l.qkv.1, D, 3 * D), Mat::new(&l.o.0, &l.o.1, D, D), Mat::new(&l.ff1.0, &l.ff1.1, D, FF), Mat::new(&l.ff2.0, &l.ff2.1, FF, D)]).collect() })
         });
-        if tl.is_none() || fs.len() < 3 {
+        if tl.is_none() || (fs.len() < 3 && crate::tile::have()) || fs.is_empty() {
             return fs.iter().map(|f| { let h = self.trunk(f); if let Some(k) = kept.as_mut() { k.extend_from_slice(h.as_flattened()) } self.value(&h).0 }).collect();
         }
         let tl = tl.as_ref().unwrap();
         const T: usize = 9;
         let rows = fs.len() * T;
-        let pad = (rows + 15) / 16 * 16;
+        let pad = if crate::tile::have() { (rows + 15) / 16 * 16 } else { rows };
         let mut xh = vec![0u16; pad * FF.max(F)];
         let mut h = vec![0f32; pad * D];
         // in: the eight Pokémon tokens through the tiles, the field token by hand
-        for (p, f) in fs.iter().enumerate() { for t in 0..8 { halves(&f.x[t], &mut xh[(p * T + t) * F..(p * T + t + 1) * F]) } }
-        tl.inp.apply(pad, &xh, &mut h);
+        let mut xs = vec![0f32; pad * F];
+        for (p, f) in fs.iter().enumerate() { xs[p * T * F..(p * T + 8) * F].copy_from_slice(f.x.as_flattened()) }
+        tl.inp.go(pad, &xs, &mut xh, &mut h);
         for (p, f) in fs.iter().enumerate() {
             for t in 0..8 {
                 let r = &mut h[(p * T + t) * D..(p * T + t + 1) * D];
@@ -316,18 +338,14 @@ impl Net {
         let mut o = vec![0f32; pad * D];
         for (l, m) in self.layers.iter().zip(&tl.layers) {
             for r in 0..rows { layer_norm(&h[r * D..(r + 1) * D], &l.ln1, &mut y[r * D..(r + 1) * D]) }
-            halves(&y, &mut xh[..pad * D]);
-            m[0].apply(pad, &xh, &mut qkv);
+            m[0].go(pad, &y, &mut xh, &mut qkv);
             for p in 0..fs.len() { attend(&qkv[p * T * 3 * D..(p + 1) * T * 3 * D], &mut mix[p * T * D..(p + 1) * T * D]) }
-            halves(&mix, &mut xh[..pad * D]);
-            m[1].apply(pad, &xh, &mut o);
+            m[1].go(pad, &mix, &mut xh, &mut o);
             for i in 0..rows * D { h[i] += o[i] }
             for r in 0..rows { layer_norm(&h[r * D..(r + 1) * D], &l.ln2, &mut y[r * D..(r + 1) * D]) }
-            halves(&y, &mut xh[..pad * D]);
-            m[2].apply(pad, &xh, &mut ff);
+            m[2].go(pad, &y, &mut xh, &mut ff);
             for v in ff.iter_mut() { if *v < 0.0 { *v = 0.0 } }
-            halves(&ff, &mut xh[..pad * FF]);
-            m[3].apply(pad, &xh, &mut o);
+            m[3].go(pad, &ff, &mut xh, &mut o);
             for i in 0..rows * D { h[i] += o[i] }
         }
         let mut res = Vec::with_capacity(fs.len());

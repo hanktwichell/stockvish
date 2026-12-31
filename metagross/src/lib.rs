@@ -4,6 +4,9 @@ pub mod feat;
 pub mod habit;
 pub mod judge;
 pub mod net;
+/// The same network at twice the width (see `net::D`).
+#[path = "net.rs"]
+pub mod wide;
 pub mod rec;
 pub mod search;
 pub mod setmem;

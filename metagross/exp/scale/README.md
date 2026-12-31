@@ -44,7 +44,7 @@ loss (entropy 0.91 and 0.84, best product of slots 1.15 and 1.18), but both netw
 - At our size our value is as good as its battle network's. **A wide network judges clearly better**, from the same kind of games.
 - Search time buys us little (5 s against 2 s: nothing), so a slower, better network may cost nothing in play. Our own wide trials began from nothing and had at most 90,000 games or stopped early.
 
-## A wide network grown from n122 (rule written Dec 31, 02:35 UTC, before any training)
+## A wide network grown from n122 (rule written Dec 31, 02:18 UTC, before any training)
 `widen.py` doubles n122's width without changing what it computes (128 wide, 8 heads, 3 layers). `turn.py` shows each record in a random one of its 16 equal views (left and right exchanged; checked against the engine's own
 features by `turncheck`), against learning by heart. n122 itself is nearly even between views already (0.3525 to 0.3533, mean of all 16: 0.3527), so this is for training only.
 Both on round 1's 300,000 games: `t64` = n122 with `--turn`, 8,000 steps (the control: is it the width or the turning?); `t128` = the wide one with `--turn`, 10,000 steps.
@@ -52,3 +52,7 @@ Both on round 1's 300,000 games: `t64` = n122 with `--turn`, 8,000 steps (the co
 - `t64`'s match: 4,000 games at 100 steps against n122, 50.5% or more to go on, then 8,000 on a new seed with the range above 50%.
 - `t128`'s match: **equal time, without matrix tiles** (the ladder's machine), 400 ms a move, one thread a game, 2,000 games against n122; 50.5% or more goes on to 4,000 on a new seed with the range above 50%; then full time.
 - `t128` between 0.002 and 0.004 lower: 300,000 more games once, then the same limit. Under 0.002: dropped.
+
+**Speed without tiles** (Dec 31, 02:40 UTC). `net.rs` is now compiled at both widths (`net`, `wide`; `player::judge` takes the one a file needs), and `tile.rs` has a batched way for machines without matrix tiles (`Mat::go`,
+512-bit instructions) that gives the same numbers as the plain code. First timings, beside a training run and so only rough (`bin/netpair`, µs a position in batches of 25, features included): n122 32 before, 25 to 35 after;
+wide 131 before, 63 to 90 after. To be measured again on an idle machine, before the match at equal time.
