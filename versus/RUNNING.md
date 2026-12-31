@@ -54,7 +54,10 @@ Each time the match command ends, count the lines of `versus/results/NAME/games.
 - After a restart of the machine, look at what is still there and start both commands again. If the results are gone, restore them first:
   `versus/results/NAME/saved/` on your branch has hourly copies of `games.jsonl` and the memory files (these belong in `versus/results/NAME/mem/`). Run `setup.sh`
   again if `/tmp/w` is gone.
-- A few fallbacks in `trouble` are no reason to stop; count them.
+- After a restart the machine can have another processor, and the Salamence and Metagross programs, built for the old one, then crash (`SIGILL` in `why`, or
+  `moverFailed` in Dragonite's trouble). So after any restart play the short test of step 2 again before going on. If it shows this: stop the match, run `cargo clean --release`
+  in `/tmp/w/s…/salamence` and `/tmp/w/m…/metagross`, run `setup.sh` again and repeat the test. If the match itself has rows with `SIGILL` or `moverFailed`, report which before you go on.
+- A few fallbacks in `trouble` from other causes are no reason to stop; count them.
 
 ## 5. Finish
 
