@@ -1,7 +1,53 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-31T07:26:18.746Z",
+ "updated": "2026-12-31T07:28:36.353Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2736866844",
+   "date": "2026-12-31T07:26:48.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 0,
+   "version": "tyranitar-1.14",
+   "arm": "bo3-1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "rating": 1800,
+   "ratingAfter": null,
+   "oppRating": 1580,
+   "opp": "9d08865348",
+   "oppBot": null,
+   "oppTeam": [
+    "Tyranitar",
+    "Staraptor",
+    "Excadrill",
+    "Gholdengo",
+    "Milotic",
+    "Sinistcha"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 11,
+     "ourBrought": [
+      "Raichu",
+      "Kingambit",
+      "Ceruledge",
+      "Staraptor"
+     ],
+     "oppBrought": [
+      "Excadrill",
+      "Milotic",
+      "Sinistcha",
+      "Tyranitar"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2736866845"
+    }
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo"
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2736865948",
    "date": "2026-12-31T07:22:54.000Z",
