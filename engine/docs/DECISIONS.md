@@ -132,3 +132,8 @@ handful of bots, and an interval from the number of games is too narrow. Set bef
   mix in at least 80% of the resamples. Otherwise it is dropped.
 - v1.16's round is compared with v1.14.1's on the opponents both met, with the interval from resampling opponents.
 - The earlier look study's ±0.029 counted games, so its true uncertainty is larger.
+
+## 2026-12-31 19:15 UTC: v1.17 frozen, v1.16 with twice the weight on the preview look
+`lshare=0.6` instead of 0.3; nothing else changes. Both rules set beforehand are met: 618-582 against v1.16 (bar 600), and
+on 1,491 new ladder games the 0.6 mix tells who won better than 0.3 in 98% of resamples of opponents (bar 80%). The
+earlier 4,933 games showed no difference, so expect a small gain, if any. The commit titled "Dragonite v1.17".
