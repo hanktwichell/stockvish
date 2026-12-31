@@ -1,0 +1,152 @@
+|t:|1798699870
+|gametype|doubles
+|player|p1|Opponent|266|2035
+|player|p2|StockvishSalamence|102|2224
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798699879
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798699882
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Focus Blast|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Whimsicott|Moonblast|p2b: Raichu
+|-damage|p2b: Raichu|58/137
+|move|p2a: Ninetales|Blizzard|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798699883
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|2
+|
+|t:|1798699885
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Floette|Light of Ruin|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798699888
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|58/137
+|move|p1b: Whimsicott|Moonblast|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1a: Floette|Dazzling Gleam|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|103/150
+|move|p2b: Ceruledge|Bitter Blade|p1a: Floette
+|-damage|p1a: Floette|50/100g
+|-heal|p2b: Ceruledge|144/150|[from] drain|[of] p1a: Floette
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798699889
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|turn|4
+|
+|t:|1798699892
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798699895
+|move|p1b: Whimsicott|Encore|p2b: Ceruledge
+|-start|p2b: Ceruledge|Encore
+|move|p1a: Floette|Moonblast|p2a: Ninetales
+|-damage|p2a: Ninetales|21/150
+|move|p2a: Ninetales|Blizzard|p1b: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Floette|24/100
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p2b: Ceruledge|Bitter Blade|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1a: Floette
+|faint|p1a: Floette
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798699896
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|turn|6
+|
+|t:|1798699898
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Garchomp|Rock Slide|p2a: Ninetales|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|193/207
+|
+|upkeep
+|turn|7
+|
+|t:|1798699900
+|move|p2b: Kingambit|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|56/100
+|-damage|p2b: Kingambit|168/207|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p2a: Ninetales|Freeze-Dry|p1a: Garchomp
+|-supereffective|p1a: Garchomp|2
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|win|StockvishSalamence
