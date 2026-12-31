@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-30 20:00 UTC
+Updated: 2026-12-31 04:06 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -23,13 +23,15 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **Tracks 2, 3, 4 and 5 are closed** (dropped by their rules; track 3's repairs live on in `g4`). Tracks 1 and 6 still measure their ceilings.
 
-**On the helpers since 19:53: the student exploiter's entry test** (`final/bar2/play.sh ... student`, runs 0 to 29, about 5 to 6 hours, files `swarm/b2.student.FROM.txt.xz`; read once: `python3 candidate/final/bar2/read.py student DIR`). **On track 5's machine: the copy's six settings** (`tune.sh`, about 12 hours; `read.py tune DIR`).
+**Bar 2: the student exploiter passed its entry test** (Dec 31, 04:05): 69.57 ± 8.23 against Metagross v0.2, needed 55 (`results/phase1/student2/`). **On track 5's machine: the copy's six settings** (`tune.sh`, one after the other; read once, `read.py tune DIR`); then the copy's entry test, which can be shared among the helpers.
+
+**An early ladder test of `g3` is approved** (the owner, Dec 31, 03:28 UTC, in the manager's session: "yeah put it on stockvishy or stockvish bot, whichever isn't playing as ditto"). Page for the integrator: [`LADDER_HANDOVER.md`](LADDER_HANDOVER.md). Before it: 600 clean games in the ladder machine's mode (`cleann`, units 1 to 3 on track 3's machine, 4 to 6 on track 4's, files `candidate/tracks/N/raw/cleann/` on their branches; `clean.py DIR cleann 6`), then the integrator's timing check. The integrator starts it. I still have to write the program that counts how often the first guess is right, before the round is read. It is not bar 5.
 
 **On machine 0 until Dec 31, 13:31: E1b's training** (`S/learnrun/r`, W = `S/sw`, output `S/learnrun/out.txt`; start again with the same command after a stop: `cd S/learnrun/r; bash candidate/final/bar2/learn.sh S/sw none 24`). **Nobody reads its scores.**
 
 **On machine 0, before:**
 - **Strong habit players** ([`../habit/`](../habit/README.md)): **stopped by the rule** (Dec 30, 06:20): only four of twelve count (1, 2, 4, 8), six were needed. Using the four is a change of the final test, the owner's choice. No Showdown games of them until then.
-- **The student exploiter** ([`../student/`](../student/README.md)): **counts** (09:28): 64.6 ± 8.1, learning +6.1 ± 3.9. Bar 2's second line can be played, once it has reached 55 at 10 s against 2 s too.
+- **The student exploiter** ([`../student/`](../student/README.md)): **counts** (09:28): 64.6 ± 8.1, learning +6.1 ± 3.9. Bar 2's second line can be played: it also reached 55 at 10 s against 2 s (Dec 31).
 
 **Next, in the manager's order (21:12 and 21:22):**
 1. The clean games: done.

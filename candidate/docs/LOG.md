@@ -3501,3 +3501,12 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 ### 03:43 UTC, Dec 31: the portable program plays the same as the one built for this processor
 
 2,050 recorded turns and 202 previews of our own games, same seed, 200 steps, both without tiles: **no answer differs**. Both programs had the one test line that fixes the steps. Output: `results/phase1/portable/same.txt`, tool `repair/same.py`. So what is known about `g3`'s play holds for `g3p`; only its speed may differ.
+
+### 04:05 UTC, Dec 31: the student exploiter passes its entry test (one look)
+
+- **Rule** (Dec 30, before the games): 30 runs of 200 games in a row against Metagross v0.2, development teams, simulator, its own 10 s a move against 2 s. Games 101 to 200 count; it counts as an exploiter with 55 or more in the middle.
+- **Result: 69.57 ± 8.23** [61.33, 77.80] by runs. **It counts.** Open sheets 72.8 ± 10.1 (16 runs), closed 65.9 ± 14.5 (14 runs); games 1 to 100: 64.1 ± 8.2. I expected 62 (54 to 70).
+- Times: 10.0 s a move, longest 10.2; Metagross 2.0 s, longest 2.1; previews up to 8.1 s. Runs 8 to 11 and 20 to 23 come from the other processor type; both types had played the same 60 games turn for turn before the look.
+- **What it means:** bar 2 has an opponent that really exploits a strong engine. It says nothing yet about `g3`; the student meets it only in the final test.
+- The interval is wide (30 runs). In the final test the same number of runs makes a clear pass (upper end at most 55) possible only if the student scores about 47 or less against us. That was known and is unchanged.
+- Raw committed before the look (`9eaa11ea7`); output `results/phase1/student2/read.txt`. Still open for bar 2: the copy's six settings, then its entry test.

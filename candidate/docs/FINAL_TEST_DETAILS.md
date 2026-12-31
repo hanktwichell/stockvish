@@ -46,7 +46,7 @@ All of it as in [`../final/bar2/README.md`](../final/bar2/README.md), pushed bef
 - **E1, the copy:** holds the exact candidate, memory included, all but its dice; is told our sets with closed sheets; has to guess which two wait in the back. 20 runs of 100 games, half closed; the interval comes from the 1,000 pairs, and for a pass neither half may score above 55.
 - **E2, the student:** no copy; 30 runs of 200 games in a row, half closed, learning after each game. Games 101 to 200 count; the interval comes from the 30 runs.
 - For each: **pass** if the upper end is at most 55, **fail** if the lower end is above 55, else **not shown**.
-- **Entry tests against Metagross v0.2:** each must score 55 or more in the middle, else its line reads "not shown". E2 must also have beaten its twin that never learns: done on Dec 30, +6.13 ± 3.93.
+- **Entry tests against Metagross v0.2:** each must score 55 or more in the middle, else its line reads "not shown". E2 must also have beaten its twin that never learns: done on Dec 30, +6.13 ± 3.93. **E2 passed on Dec 31: 69.57 ± 8.23.**
 - **The second copy:** a network trained by results for 24 hours of a 4-core machine against the frozen candidate, trained before the freeze if `g3` stays the candidate, again after it if not. The better of the two copies, by 1,000 games each on development teams, plays E1's line, last of all.
 
 ## 3. Adapts (247 machine-hours, on Showdown, `meet.sh`)
