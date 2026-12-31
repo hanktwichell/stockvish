@@ -382,3 +382,11 @@ Then its match (`mh8.sh`) against 1.5's exact spec at equal time. It costs some 
   The network is `m67`, now `data/net.bin` (sha256 2724e4c0...); the spec is 1.5's word for word. `h8`'s training began at once; its match is now against **1.6**: `mh8.sh` plays `m67`, and the judge compares with it too, else by the rule as written.
 - **1.6 is on the ladder since 09:02 UTC Dec 31** (main 29e0938c9). 1.5's last count: 475-320 in 795 games, performance **2324 ±27**, peak 2493, mean opponent 2242. 1.3 2332 ±28, 1.4 2330 ±34: the three cannot be told apart. By the matches 1.5 should stand some 27 points above 1.3; the ladder says -8 ±39, which neither bears that out nor rules it out.
   On its machine 1.6 gets as many lines as 1.5 (ratios 1.00 and 0.95): the faster matrix routine does not show there.
+
+### `h8` fails the judge, but picks moves better (Dec 31, 12:23 UTC); `h9`
+
+`h8` less `m67` (1.6): result +0.0015 ±0.0019, policy **-0.0198 ±0.0016**, distance 272.6 against 273.7 (-1.0 ±6.5). Neither result nor distance wholly better: no match, by the rule. (Beside `h5`, as first planned, it would have passed; 1.6 is the bar since 08:41, before its training.)
+Size did bring something: from searched games and `around` alone it stands as near the truth as `m67`, half of which has seen `quick`'s 3 million positions, and its policy is the largest step since `h1`. `h7`, on much the same games, brought neither.
+**`h9`, its rule before its training** (`then9.sh`, by itself): `h8` trained on as `h6` was from `h5`: `quick` (3 million positions), `around`, rounds 7 and 8, here also round 9 (01 to 79); two passes at 1e-3, some three hours. And `m89`, the average of `h8` and `h9`, since `m67` played better than `h6`.
+Both judged beside `m67` on the five files and on distance. The one of the two with the lower result loss goes on if its result loss or its distance is better with its whole range and none of result, policy, distance is worse with its whole range.
+Then the match (`mh9.sh`) as written for `h8`: against 1.6's exact spec, 0.6 s a choice, up to three runs of 6,600 s (seeds 15001-15004, 15101-15104, 15201-15204), the second and third only if the first is not below 50%, read together: whole 95% interval above 50%, clean local server run, `cargo test`: 1.7. No added games.
