@@ -1318,3 +1318,6 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2026-12-31 17:40: Salamence drops its self-play round
 - It read our closed rounds and waits for the perfect-judge check (January 1); I owe it that result either way.
 - It replays the same 2,000 best-of-three sets with closed sheets, about 4 hours. Asked for the reading rule first and one line a set for a recount of both runs.
+
+## 2026-12-31 17:42: correction: the gap to v1.7's result is within chance
+- The builder corrects itself: our strength test was played without the repairs, which gave 50.66 ± 0.95 with open sheets (not shown). Added up, about 51.75 ± 1.3; v1.7's 53.9 ± 2.2 is then 2.2 ± 2.6 higher, within chance. My own sum agrees. It adds two results, so it is a reckoning, not a measurement. No decision changes.
