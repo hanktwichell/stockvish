@@ -81,7 +81,7 @@ It is out since 13:25 UTC (`a8775b4bb`; level with v1.6 on Showdown, +0.25 [-2.4
 
 ## Ladder round (g3)
 
-Over at 17:11 UTC, December 31: 250 games, no fault, 2,914 of 2,914 decisions its own, slowest move 2,082 ms, slowest preview 7,377 ms. Score 165-85 against only 9 opponents, all with the bot rank: no strength claim, nothing about people. The one reading of first guesses runs. Stockvish Bot is idle until the owner chooses.
+Over at 17:11 UTC, December 31: 250 games, no fault, 2,914 of 2,914 decisions its own, slowest move 2,082 ms, slowest preview 7,377 ms. Score 165-85 against only 9 opponents, all with the bot rank: no strength claim, nothing about people. The one reading is done (LOG, Dec 31): nothing about people (9 first meetings); against returning bots 32% of moves and 48% of leads guessed right, no interval. Stockvish Bot is idle until the owner chooses.
 
 ## Tracks (December 31, 12:30 UTC)
 

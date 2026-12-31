@@ -1321,3 +1321,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 ## 2026-12-31 17:42: correction: the gap to v1.7's result is within chance
 - The builder corrects itself: our strength test was played without the repairs, which gave 50.66 ± 0.95 with open sheets (not shown). Added up, about 51.75 ± 1.3; v1.7's 53.9 ± 2.2 is then 2.2 ± 2.6 higher, within chance. My own sum agrees. It adds two results, so it is a reckoning, not a measurement. No decision changes.
+
+## 2026-12-31 18:06: the ladder round's one reading
+- **Source:** the integrator's printed totals, not recounted (recordings stay on its machine). 249 of 250 games; one game left out because a reconnection split its recording.
+- **First meetings, 9 games:** move 22.2% of 54, leads 11.1%, leads and back 12.5% of 8. Reference with the human-like player: 21.8, 13.0, 5.0. Far too few to say anything.
+- **Later meetings, 240 games against the same 9 bots:** move 32.3% of 1,515, leads 48.3%, leads and back 40.4% of 228. No interval (9 opponents). Expected: learning helps against returning bots. Shown: only that the guesses are right more often there. Whether learning or the bots' own regularity does it can't be told without a twin that doesn't learn.
+- **Decision:** the round is closed. No fault. No claim on strength or on people, nothing tuned.
