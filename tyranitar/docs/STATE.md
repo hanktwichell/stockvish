@@ -52,12 +52,7 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
   5.6), hidden (480) 55.0 against 55.8 (-0.8 ± 5.7), both -0.7 ± 4.0; Dragonite v1.7 hidden (1,000) 62.8 against 63.7 (-0.9 ± 3.7), 1 logged error (Dragonite's own illegal move under Imprison, not ours).
   **Condition 2 (no worse within the error) met; condition 1 stays failed.** These and the 48.9% all lean about a point down, so a small loss against
   engines can't be ruled out.
-- **Real-game check, done 21:05** (`real.sh`: `br.txt`, `rep.txt`; Dec 30 games, networks that never saw them): previews, 1,523 games, refitted
-  against current picks, both at 86% with memory: **+1.09 points a game** (95% +0.70 to +1.48). Turns, 9,208 of 1,519 games, `m4` over `ladder.net`:
-  own judge +0.13 (-0.05 to +0.31), the first engine's +0.09 (-0.08 to +0.27), played out +0.08 (-0.17 to +0.33) points a turn: all ahead, **none
-  outside the error**. By the rule fixed beforehand (gain at preview or turns, no judge clearly against) the refit is the candidate.
-- **Refits checked** (from games before Dec 30, on all of Dec 30's): moves `ladder.net` 2.172 -> `m4` **2.0685 ± 0.027**; picks `ladder.picks` 3.982 ->
-  `p2` **2.977**. **Caution:** `cand13`'s refits gave small gains on replayed turns and none in games.
+- **v1.14's refit checks** (real games of Dec 30: previews +1.09 ± 0.39 points a game, turns within the error): [PLAYER.md](PLAYER.md), v1.14.
 **Set aside in v1.14:** hidden sets (`TYR_EVEN` stays in the code, off), speeding up, and work on move choice (numbers in [DECISIONS.md](DECISIONS.md)): lessons from our own searches alone don't close
 the gap; a one-turn look on the shortlist dropped; `see=8` 50.2% ± 3.2 against six, so six stays; late widening (off, `00caae275`) gave more nodes, no
 better choices; the `regret` tool **fails its check** (a reference favours the arm that chooses as it does: not for comparing menus). Idea not built: a
