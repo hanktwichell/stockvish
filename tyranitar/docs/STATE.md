@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-31 22:52 UTC
+Updated: 2026-12-31 23:19 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -34,17 +34,23 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 - **Step 1 done** (`versus_net`, log loss against ours, negative = better; `v15-battle`, `v17-battle` = `r8`, `v15-preview`). Best of one, 37,053 positions of
   4,475 newest ladder games (ours 0.4356): -0.0064, -0.0058, -0.0068 (± 0.0040); averaged with ours -0.0090, -0.0102 (`v17-battle`, `v15-preview`; ± 0.0021).
   Best of three, 14,915 of 1,787 (ours 0.4594): -0.0104, -0.0143, -0.0140 (± 0.008); averages -0.0114 to -0.0137 ± 0.004. **All their networks judge
-  measurably better on new games** (Dec 28: best of one level). But `cand13`'s lower-loss judge refits gave nothing in matches.
+  measurably better on new games** (Dec 28: best of one level). **Corrected since:** on two wider sets `v17-battle` alone is level with ours (-0.0015 ± 0.0047,
+  3,615 best-of-one games; +0.0002 ± 0.0042, 5,334 best-of-three); what holds on every set is the average of the two, theirs with ours (-0.0055 to -0.0137).
 - **Step 2, swap matches** (2 s, same 800 games, seed 7501, everything known; scores are Salamence's side against v1.14): (a) `mv`, their `r8` and move choice:
   **51.5% ± 3.1**; (b) `oj`, ended 22:48, their search and moves with OUR judge: **48.2% ± 3.1**; (a) minus (b) **+3.2 ± 4.1**: within the error, nothing proven.
 - **Reading fixed beforehand:** (a) is not clearly above 50%, so it does not show the gap is in the turns (nor rules it out: (a)'s range is about 48.4 to 54.6).
-- **First candidate, a judgement call, not decided by the rule:** a judge refit plus a move-network refit from the same data, because (b) points the same way
-  as step 1's log loss. Caution: earlier lower-loss judges gave nothing in matches.
-- **Running since about 22:52:** `S/w18/fit.sh` (logs `gen.log`, `jr.log`, `mr.log`; marker `fit.done`; estimate 30-40 min). 100,000 quick games by
-  `v17-battle`'s policy (seed 12, `a.rows`; `a.rows.says` = result and mean win chance of `v17-battle`, `v15-battle`, `v15-preview`); `jr.net` = `judge.net`
-  refitted (`judge18.py`: 0.35 our judge, the rest 0.9 their mean, 0.1 result); then `mr.net` = `moves.net` refitted on `v17-battle`'s policy.
-- **Reading:** `jr.net` goes to a match only if its log loss on the new real ladder positions (`versus_net`) beats `judge.net`'s by more than the error; `mr.net`
-  only if it agrees clearly better with `v17-battle`'s choices on held-out positions. Then 800-game screens at 2 s against v1.14 (same fours), then the pass rule.
+- **First candidate (a judgement call, not the rule):** refit the judge and the move network. `S/w18/fit.sh` done: `mr.net` (`moves.net` on 814,000 positions of
+  `v17-battle`'s quick games; 25,188 held out: same first choice 54.5 -> 58.2%, six likeliest 75.3 -> 76.9%) met its reading. First judge `jr.net` (quick games only;
+  log loss against ours -0.0023 ± 0.0016 newest best of one, -0.0025 ± 0.0040 `b4`, +0.0008 ± 0.0020 larger best of three) dropped for `js.net`.
+- **`js.net`** (`S/w18/real.sh`, `judge18.py`, `label_net.rs`): from `jr.net` on REAL recorded positions (246,825 ladder and best of three, twice; about 675,000 of
+  engine matches; 450,000 quick), target 0.85 the mean judgement (logits) of ours and the three Salamence networks, 0.15 the result; test games left out by id.
+  Against ours: newest best of one (4,475 games) **-0.0081 ± 0.0021**; `b4` (1,787) -0.0172 ± 0.0065; `gax` (663) -0.0064 ± 0.0052; best of three `c0` (3,467)
+  -0.0066 ± 0.0036; `c1` (1,867) +0.0012 ± 0.0032. Sets overlap. **Lesson: teach the judge on real positions, not quick games.**
+- **Running since about 23:19:** `S/w18/screen.sh` (`panel18`, 2 s, everything known, same random fours, seed 7601, 800 games each, about 2 to 2.5 h each):
+  `jm` = `js.net` + `mr.net` against v1.14, then `m` = `mr.net` alone, same games. `jm.txt`, `m.txt`, markers `.done`; pair:
+  `python3 S/w14/pair.py S/w18/jm.err S/w18/m.err`. Run nothing heavy beside it.
+- **Reading, fixed before the screen:** the better arm goes on to the full pass rule if clearly above 50%. If neither is, but the better is over 50%: 800 more games
+  for it on a new seed, read the total. Otherwise neither goes on. Caution: earlier lower-loss judges gave nothing in matches.
 - **v1.15's pass rule:** as v1.13's with v1.14 (`S/te42`) to beat: z >= 2.80 over 1,600 games at 2 s, or z >= 1.977 over 3,200; no worse against Salamence
   v1.0 and Dragonite v1.7 on the same games; unit tests; 420-game safety run. The ladder route (ladder evidence plus at least 50% in 800 ladder-setup games) stays.
 - **v1.14 sent and live** (final build and the Integrator's checks passed; also sent to Versus) by the owner's exception to condition 1, not a pass ("yes, send v1.14 if
@@ -81,7 +87,7 @@ The owner's authorisation: **v1.15** ("yes, start on v1.15 with beating Salamenc
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. v1.15: read the refits (`fit.done`), then screens (Running now). Relay ladder rounds and the rest of Versus's new matches.
+1. v1.15: read the screens (Running now). Relay ladder rounds and the rest of Versus's new matches.
    Side goal: learn a new opponent quickly (daily refits, stronger learning from earlier games against the same account). Report known and new opponents
    separately in every refit test. Also: measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
 2. Follow the ladder. Still wanted: why gains in our tests don't show there.
@@ -101,7 +107,7 @@ The owner's authorisation: **v1.15** ("yes, start on v1.15 with beating Salamenc
 |---|---|---|
 | `S/exp13`, `S/exp14`: **not pushed**, the failed `cand13`'s and `cand14`'s source and builds (`cand14`: `trust: 1.5` in `choose_worlds`); `exp13/head`: `replies_h` | 25 MB for `exp13` when last measured | source only by writing it again |
 | `S/exp15/tyranitar`: `cand15`'s source (now on the branch); build `S/cand15`; `S/v11/go15.sh`, `S/v13/match15.py`, `q15.sh`, `pass.py`, `final.sh`; `S/te41` | size not measured | from `c9c32516a`: embed `moves.net`, `see: 6, first: 24` |
-| `S/w18`: arena (`root/`, `tgt/`), `swap.sh`, `fit.sh`, `judge18.py`, swap results `mv.*`, `oj.*`, rows `a.rows`, new `jr.net`, `mr.net` | `a.rows` 3.8 GB | rows: a few minutes (`fit.sh`'s first step, seed 12); swaps about 2.5 h each |
+| `S/w18`: `jr.net`, `js.net`, `mr.net`, `label_net`, `panel18`, arena (`root/`, `tgt/`, incl. `rows.rs` with the judgement output), scripts (`judge18.py`), `*.pos`, results; `S/w14/root/.../label_net.rs`. **None pushed** | `lad.pos` 0.6 GB, others not measured | `fit.sh`, `real.sh` (training positions; `a.rows` was deleted); swaps and screens about 2.5 h each |
 | `S/w17`: ladder rows for the refit check (made from public ladder games; may hold players' names, never commit) | size not measured | `go*.sh`, `fit*.sh`, `real.sh`, `ship.sh`, `queue.sh`, `own.sh`, `ship2.sh`, `final.sh`, `b3/` (replays, holds players' names) and the new networks, with `S/tgt12`'s `decisions` and `picks` |
 | `S/w16`: private harness copy, `patch.py`, `p2.py`, `run*.sh`, `read.py`, `guess*.js`, `prior.js`, outputs `m/`; `S/tz1e` | size not measured | `patch.py` and small edits on a copy of `engine/harness`; `tz1e` from `804102837` |
 | `S/w15`: lesson rows `s1.rows`, networks `b1.net`, `q1.net`, `big.py`, `gen.sh`, `ceil.sh`, copies of `moves` and `regret`, `r1.sh`, `r2.sh`, `m1.sh`, `m2.sh` and outputs; `S/exp16`: their build | about 0.4 GB | rows: about 1 h with `src/bin/moves.rs` (seed 101) |
@@ -119,7 +125,7 @@ The owner's authorisation: **v1.15** ("yes, start on v1.15 with beating Salamenc
 | Engine builds `S/te*` (`te42` = v1.14.0, `te41` = v1.13.0, `te40` = v1.12.0 merged build, `te36` = v1.11, `te28` = v1.10), 660 MB together; `S/de7` (Dragonite v1.7), `S/sal` (Salamence v1.0) | 16 MB, 136 MB | rebuild from the commits |
 
 ## How to work on it
-**Disk nearly full (1.5 GB free at 22:52 Dec 31, `S/w18/a.rows` is 3.8 GB). Never run a bare `git fetch` or `git fetch origin`** (whole history; an interrupted one left 2.9 GB); only
+**Disk nearly full (4.4 GB free at 23:18 Dec 31). Never run a bare `git fetch` or `git fetch origin`** (whole history; an interrupted one left 2.9 GB); only
 `git fetch origin main`.
 Machine used: 4 cores, 15 GB. Timed matches need it alone, 4 games at a time. Showdown checkout: `/home/user/smogon/pokemon-showdown`.
 ```bash

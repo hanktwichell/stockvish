@@ -724,3 +724,18 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Dragonite v1.16: open 923-1,102 (45.6% ± 1.9), sets 305-370; closed 1,098-1,152 (48.8 ± 2.1).
 - Ladder round 2 (Floette + Garchomp-Z): 139-112, opponents 2018, performance 2059 ± 46, peak 2163, 12 opponents; `ladder_fit` -14 ± 82 vs v1.13,
   -147 ± 91 vs v1.12 (counts games, not opponents; new AMX machine from 19:56, about twice the searches).
+
+## 2026-12-31: judge refit on real positions (js.net), and the screens' reading (about 23:19 UTC)
+- `mr.net` (`moves.net` refitted on 814,000 positions of `v17-battle`'s quick games): 25,188 held out, same first choice 54.5 -> 58.2%, six likeliest
+  75.3 -> 76.9%. Met its reading; goes to a match.
+- `jr.net` (quick games only), log loss against ours: newest best of one -0.0023 ± 0.0016, `b4` -0.0025 ± 0.0040, larger best of three
+  +0.0008 ± 0.0020. Dropped for `js.net`.
+- `js.net`: from `jr.net` on real recorded positions plus engine-match and quick ones, target 0.85 the mean judgement of ours and the three Salamence
+  networks, 0.15 the result, test games left out by id. Newest best of one -0.0081 ± 0.0021, `b4` -0.0172 ± 0.0065, `gax` -0.0064 ± 0.0052, `c0`
+  -0.0066 ± 0.0036, `c1` +0.0012 ± 0.0032 (sets overlap). Lesson: teach the judge on real positions, not quick games.
+- Correction to the two entries above that say all their networks judge measurably better: `v17-battle` alone is level with ours on two wider sets
+  (-0.0015 ± 0.0047 on 3,615 best-of-one games, +0.0002 ± 0.0042 on 5,334 best-of-three); what holds on every set is the average of the two
+  (-0.0055 to -0.0137).
+- Screens (`S/w18/screen.sh`, seed 7601, 800 games each on the same games, 2 s): `jm` = `js.net` + `mr.net` against v1.14, then `m` = `mr.net` alone.
+- Reading, fixed now: the better arm goes on to the full v1.15 pass rule if clearly above 50%. If neither is clearly above but the better is over 50%,
+  800 more games for that arm on a new seed and read the total. Otherwise neither goes on. Caution: earlier lower-loss judges gave nothing in matches.
