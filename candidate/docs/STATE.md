@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: Dec 31, 07:00 UTC (copy's settings chosen, its entry test on tracks 3, 4, 5; fault search `cleanh` on helpers 1 to 8, rule in LOG.md)
+Updated: Dec 31, 08:37 UTC (Salamence's v1.7 candidate is the same engine as g4: SALAMENCE_17.md; copy's entry test on tracks 3, 4, 5; fault search `cleanh` on helpers 1 to 8)
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short

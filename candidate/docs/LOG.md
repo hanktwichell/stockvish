@@ -3592,3 +3592,11 @@ Ordered by the manager (Dec 31, 06:24). The eight helpers are idle until the cop
 
 - Track 4 reports program `3cff2c0f`, neither of the two known files (`aad78ad6`, `fc15473b`). Likeliest cause, not shown: the program contains its own source folder, and that machine's is another. Its games go on.
 - **Before the look:** all three machines run `samegame` after their games; every line must equal `final/bar2/samegame.txt`. If one differs, the manager is told before anything is read. What the check doesn't cover: it plays the student and both victims, not the copy's own few lines of asking and answering.
+
+
+## 08:37: g4 and Salamence's v1.7 candidate are the same engine (page for the manager, no game)
+
+- [`SALAMENCE_17.md`](SALAMENCE_17.md): v1.7's candidate (`a8775b4bb`) took over `r8`, 8 bits in battle and the same repairs. Both programs with `w8=1` answer 944 recorded choices at 300 steps identically, to every probability; with v1.7's own `w8=battle` 218 differ, less than another seed gives (366).
+- **So if v1.7 passes, we have nothing stronger than the newest Salamence.** I advise against 16,000 games of g4 against it: expected 50.0, and a pass would mostly be luck. The manager decides.
+- How the check was made: both sources with one line changed, so that `STEPS` fixes the number of steps (the shipped programs always play by the clock); `SAL_SEED=5`, previews left out; the game's lines are a recorded input of ours from Dec 30's comparison.
+- **Track 4's third program file:** same commit, same compiler; here the same source gives another file in another folder on the same machine (`aad78ad6`, `86a65fd8`). `samegame` still comes before the look.
