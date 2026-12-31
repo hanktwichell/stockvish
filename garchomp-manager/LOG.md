@@ -1293,3 +1293,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Belief:** this training found nothing. It doesn't show that g3 is hard to exploit. Bar 2 stays almost surely "not met" (under 2 in 100).
 - **Decision:** the 1,000 tuning games finish; the entry test 71.60 ± 2.42 stands for both names. No second 24 hours if g3 and g4 are shown to make the same moves on the same seeds (at least 200 games, preview covered too), by Jan 3; otherwise 24 hours against g4, starting by Jan 4.
 - **Track 1 at 15:56:** results seen from five machines; helpers 1, 3, 4 and 8 have pushed nothing since 13:34 to 13:42. The builder says all ten play; asked it to confirm.
+
+## 2026-12-31 16:00: track 1 is five hours later; the g3 = g4 test is written down
+- **Track 1's new times (builder, 16:00):** drawer about 03:00 UTC Jan 1 (said 22:00 before), people's copy about 16:00 Jan 1, switcher about 08:00 Jan 2. Basis: helper 4 had 2,600 of 16,000 games after 2.1 hours, about 13 hours in all; my own sum agrees. Six machines have saved games, helper 4 runs by its record, helpers 1, 3 and 8 are not confirmed. Nothing is read before all 80,000 a side are there.
+- **g3 = g4:** rule read before the test (`candidate/final/twobuilds/README.md`): 240 games, preview covered, a trap build and a control that has to differ. Accepted. It covers the simulator only, which is where bar 2 is played. Starts about 18:00 UTC.
