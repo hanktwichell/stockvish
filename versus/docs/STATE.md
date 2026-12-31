@@ -1,15 +1,16 @@
 # Versus: state
 
-Updated: 2026-12-31 21:44 UTC
+Updated: 2026-12-31 21:55 UTC
 Branch: `claude/optimistic-fermi-8y2jab` · Folder: `versus/` · Session: "Stockvish - Intra-engine battles"
 
 ## In short
 
 Versus plays the newest versions of the engines against each other on 15 teams (225 pairings), shows the games live on the site, reports
 final scores and keeps the engine Elo page. **Dragonite v1.17 is final for closed sheets**; its three closed-sheet matches started 19:37 UTC
-(`salamence34`, `tyranitar42`, `metagross24`). **All of v1.16's matches are finished, checked and written up**; the last, `salamence32` (closed),
-ended Dragonite 1,066-1,184 Salamence v1.7. **Seven matches are running**: three of v1.17 and four of Salamence v1.7. Next: each match as it
-ends, one Elo refit tonight, and v1.17's own open-sheet result on Dragonite's side (due about 22:15 UTC).
+(`salamence34`, `tyranitar42`, `metagross24`). **All of v1.16's matches are finished, checked and written up.** `metagross22` (Salamence v1.7,
+open) is finished, checked and written up too. **Six matches are running**: three of v1.17 and three of Salamence v1.7. Next: each match as it
+ends; when `tyranitar40`, `tyranitar41` and `metagross23` are in, one Elo refit, merge request and result messages; and v1.17's own
+open-sheet result on Dragonite's side (due about 22:15 UTC).
 
 ## Versions
 
@@ -33,17 +34,16 @@ All matches use the file of real teams without our 15 teams (checksum in
 
 ## Running now
 
-Pushed counts are from the match branches' commit messages, about 21:44 UTC Dec 31. All without AMX. Due times in UTC.
+Pushed counts are from the match branches' commit messages, about 21:55 UTC Dec 31. All without AMX. Due times in UTC.
 
 | Match | Seats | Sheets | Games pushed | Due | Session | Compare with |
 |---|---|---|---|---|---|---|
-| `tyranitar40` | Salamence v1.7 v. Tyranitar v1.14 | open | 1,966 of 2,025 | about 22:00 to 23:00 | `session_012Cc21ZaAsRTPBEWLpyQ7TX` | `tyranitar34` |
-| `tyranitar41` | Salamence v1.7 v. Tyranitar v1.14 | closed | 2,030 of 2,250 | about 22:00 to 23:00 | `session_012Cc21VF6JAYDpwXbAcK69W` | `tyranitar35` |
-| `metagross22` | Salamence v1.7 v. Metagross v0.3 | open | 2,004 of 2,025 | about 22:00 to 23:00 | `session_012Cc21Vpg8UD8HJhz9WKDBv` | `metagross11` |
-| `metagross23` | Salamence v1.7 v. Metagross v0.4 | closed | 2,110 of 2,250 | about 22:00 to 23:00 | `session_012Cc21XzAwVTqzeUhjCZPfn` | `metagross16` |
-| `salamence34` | Dragonite v1.17 v. Salamence v1.7 | closed | 651 of 2,250 | about 04:00 to 05:00 Jan 1 | title "Versus match: salamence34, ..." | `salamence32` (final) |
-| `tyranitar42` | Dragonite v1.17 v. Tyranitar v1.14 | closed | 535 of 2,250 | about 04:00 to 05:00 Jan 1 | title "Versus match: tyranitar42, ..." | `tyranitar38` |
-| `metagross24` | Dragonite v1.17 v. Metagross v0.4 | closed | 568 of 2,250 | about 04:00 to 05:00 Jan 1 | title "Versus match: metagross24, ..." | `metagross20` |
+| `tyranitar40` | Salamence v1.7 v. Tyranitar v1.14 | open | 1,999 of 2,025 | about 22:00 to 23:00 | `session_012Cc21ZaAsRTPBEWLpyQ7TX` | `tyranitar34` |
+| `tyranitar41` | Salamence v1.7 v. Tyranitar v1.14 | closed | 2,072 of 2,250 | about 22:00 to 23:00 | `session_012Cc21VF6JAYDpwXbAcK69W` | `tyranitar35` |
+| `metagross23` | Salamence v1.7 v. Metagross v0.4 | closed | 2,133 of 2,250 | about 22:00 to 23:00 | `session_012Cc21XzAwVTqzeUhjCZPfn` | `metagross16` |
+| `salamence34` | Dragonite v1.17 v. Salamence v1.7 | closed | 700 of 2,250 | about 04:00 to 05:00 Jan 1 | title "Versus match: salamence34, ..." | `salamence32` (final) |
+| `tyranitar42` | Dragonite v1.17 v. Tyranitar v1.14 | closed | 577 of 2,250 | about 04:00 to 05:00 Jan 1 | title "Versus match: tyranitar42, ..." | `tyranitar38` |
+| `metagross24` | Dragonite v1.17 v. Metagross v0.4 | closed | 612 of 2,250 | about 04:00 to 05:00 Jan 1 | title "Versus match: metagross24, ..." | `metagross20` |
 
 - Each on branch `claude/versus-<name>`; the command and setup line are in the header of `results/<name>/run.sh`, steps in `RUNNING.md`. A
   match cut off goes on as `RUNNING.md` says.
@@ -52,9 +52,7 @@ Pushed counts are from the match branches' commit messages, about 21:44 UTC Dec 
 - **The three v1.17 matches** (decision 54) were set up with `tools/gen25.py` at `19d007302` (now on `main`) and test what v1.17 scores against
   the newest three. All started 19:37 UTC with clean tests; their branches are pushing. Expected in `games.jsonl`: `moved.dragonite` equals
   `decisions[0]`; previews `35 both`.
-- Dry tests clean for all. The v1.7 matches still running
-  against Tyranitar and Metagross started 13:43 to 13:49, set up with `tools/gen24.py` at `e8880fbe3`; open ones 2,025 games, closed 2,250, 8 to 9 hours.
-- **Expected in `games.jsonl` for the v1.16 matches:** `moved.dragonite` equals `decisions[0]`; `preview.dragonite` is `35 both`.
+- Dry tests clean for all. The v1.7 matches still running against Tyranitar and Metagross started 13:43 to 13:49, set up with `tools/gen24.py` at `e8880fbe3`; open ones 2,025 games, closed 2,250, 8 to 9 hours.
 - **`35 battle` in a preview:** the mover times its bigger preview network first (`preview::quick`) and leaves it out for that preview when
   the machine is busy. Seen in 2 of 11 dry games (two matches sharing this machine), 0 of 2,546 games of the v1.16 matches at 12:39, and 17
   games of `tyranitar34` (Salamence v1.6, slower processor), 1 of 2,250 of `tyranitar38`. Harmless when rare.
@@ -62,20 +60,25 @@ Pushed counts are from the match branches' commit messages, about 21:44 UTC Dec 
 
 ## Next steps
 
-1. **As each of the seven ends:** "Finishing a match" below (`chk_all.sh`, notes, `done.sh`, handoff update, tell the owner).
-2. **Closed matches into the Elo** (`MATCHES` in `elo.py`; `d117` is already in its `NAMES` and `style`). **Tonight, one refit** adding
-   `('d116','s17')` `salamence32` (final, waiting for it), `('s17','t114')` `tyranitar41` and `('s17','m04')` `metagross23` together. Later:
-   `('d117','s17')` `salamence34`, `('d117','t114')` `tyranitar42`, `('d117','m04')` `metagross24`. Score Salamence's and Metagross's side as the
-   existing lines do (`'salamence'`, `'metagross'`). Open-sheet matches are not in the Elo.
+1. **As each of the six ends:** "Finishing a match" below (`chk_all.sh`, notes, `done.sh`, handoff update, tell the owner).
+2. **When `tyranitar40`, `tyranitar41` and `metagross23` are in:** one Elo refit, then one merge request to the integrator and the result messages
+   to the engine sessions, covering `salamence32` and `metagross22` too (neither sent yet). Refit (`MATCHES` in `elo.py`; `d117` is already in
+   its `NAMES` and `style`): add `('d116','s17')` `salamence32`, `('s17','t114')` `tyranitar41` and `('s17','m04')` `metagross23` together.
+   Later: `('d117','s17')` `salamence34`, `('d117','t114')` `tyranitar42`, `('d117','m04')` `metagross24`. Score Salamence's and Metagross's side
+   as the existing lines do (`'salamence'`, `'metagross'`). Open-sheet matches (`metagross22`, `tyranitar40`) are not in the Elo.
 3. **If v1.17 passes its open-sheet match** (result due about 22:15 UTC, Dragonite's session; bar 600 of 1,200; 900 played at its state file's last push), set up its open-sheet matches here.
 4. **When another version of an engine is final,** match it against the newest of the others, without asking (decision 4).
 5. **Passed on:** the merge of `115ef2007` (`tyranitar39`, `metagross21`) is on `main` (`00efc7eee`), and Tyranitar's session has been told of
-   `tyranitar39`. The owner has been told of every finished match up to `metagross21`, and of `salamence32` at this update.
+   `tyranitar39`. The owner has been told of every finished match, `salamence32` and `metagross22` included.
 
 ## Latest results and Elo
 
+**`metagross22`** (open sheets, without AMX): Salamence v1.7 **1,155-870** Metagross v0.3 (57.0% ± 1.9 for Salamence), sets 392-283; +1.1 ± 2.7
+points against v1.6 in the same pairings (`metagross11`). Detail in `results/metagross22/RESULTS.md`. Not in the Elo.
+
 **`salamence32`** (closed sheets, without AMX): Dragonite v1.16 **1,066-1,184** Salamence v1.7 (47.4% ± 2.0 for Dragonite); +0.2 ± 2.7 points
-against v1.14.1 v. Salamence v1.6 in the same pairings (`salamence30`). Not yet in the Elo (next step 2).
+against v1.14.1 v. Salamence v1.6 in the same pairings (`salamence30`). Not yet in the Elo (next step 2); not yet sent
+to the integrator or the engine sessions.
 
 Open sheets (not in the Elo), Dragonite v1.16, all without AMX; detail in each `results/<name>/RESULTS.md`:
 
