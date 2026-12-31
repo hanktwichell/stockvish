@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 19:15 UTC
+Updated: 2026-12-31 21:55 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -42,6 +42,21 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- 2026-12-31 21:55 UTC: **v1.17 did not pass with open sheets: 595-605 against v1.16** (49.6 ±2.8% over 1,200 games; bar 600, set beforehand;
+  no faults). Best of three stays with v1.16, and the best-of-three fault check is not run. The normal ladder's plan is
+  unchanged: v1.17 passed its closed-sheet test (618-582) and follows v1.16's round with d-00. Both matches together:
+  1,213-1,187, so the bigger share of the look is worth little or nothing in matches between engines. Nothing is running here now.
+- 2026-12-31 21:16 UTC: **Versus, v1.16 with open sheets, final** (2,025 games each in sets of three, no faults): Tyranitar v1.14 1,102-923
+  (54.4 ±1.9%; v1.14.1 50.5%, so +3.9 ±2.9), Metagross v0.3 1,178-847 (58.2 ±2.6%; v1.14.1 56.0%, +2.1 ±3.3), Salamence v1.7
+  1,018-1,007 (50.3 ±2.1%; v1.14.1 49.7% against Salamence v1.6). In `versus/results/` tyranitar39, metagross21, salamence33.
+  v1.16 closed against Salamence v1.7 is still to come; v1.17's three closed matches are due about 04:00-05:00 UTC.
+- 2026-12-31 21:16 UTC: **the ladder machine changed at 19:56 UTC on 2026-12-31** (integrator): a 2.1 GHz Xeon with AMX, before a 2.8 GHz one
+  without. Searches a preview went from 61 to about 125, a move's from 1,724 to about 3,170. v1.16's round with d-00 runs on the
+  new machine from about game 32, while v1.14.1's and v1.15's rounds were all on the old one: a difference between
+  them can be the machine's. `r22.sh` (v1.17 against v1.16, open sheets, 1,200 games, bar 600) has played 900.
+- 2026-12-31 19:55 UTC: **v1.17 passed the integrator's checks and is on main.** It takes the normal ladder by itself when v1.16's
+  round with d-00 ends (24-6 after 30 games): new Team S first, then d-00. Versus plays it closed against Salamence v1.7,
+  Tyranitar v1.14 and Metagross v0.4, and waits for the open-sheet result below; best of three stays with v1.16 until then.
 - 2026-12-31 19:15 UTC: **v1.17 is frozen** (the commit titled "Dragonite v1.17"). Fault check: 86 games with book and memory, 754
   decisions, all by the engine, no fallbacks or errors, slowest 8.01 s (44-2 against the simple heuristic player).
   Best of three: v1.17 goes there only after 1,200 open-sheet games against v1.16 (bar 600), running now (local
