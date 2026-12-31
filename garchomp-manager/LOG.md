@@ -1223,3 +1223,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Read:** `candidate/docs/BIGGER_IDEAS.md` (76ab1cd0d). The builder knows of nothing its own numbers let reach 1.5 points against strangers with the same teams. One idea isn't ruled out: a judge taught by about 20 times more games, 1 in 10 by its own reckoning, about 900 machine-hours.
 - **Decision:** only its check (about 75 machine-hours) is approved, on the idle track machines; the fault search keeps its helpers. A wider team screen helps all the owner's bots alike and is another project's field: no work now. Reading a player within the first game waits for track 1's told arm.
 - **Found:** the bar of +3 doesn't fit the page. Half of a perfect judge, halved again at one second, is about +0.75, not 1.5. The bar becomes 6 or the page shows why the second halving doesn't apply; written before the first game. Also asked: a small part replayed at one second, only new games counted, the interval by game.
+
+## 2026-12-31 10:08: Rule of the perfect-judge check accepted
+
+- **Read:** `candidate/judge/README.md` (f75bacfc4), pushed before the first game that counts; four trial games had been seen. Bar **7.2 points a game**, up from 3: 1.5 divided by the 21% of the remaining error that 20 times more games would remove. That share is measured from one step (five times the games: 12% [4, 19]) and carried on, which is a guess.
+- **Accepted:** 2,000 games, one turn each, interval by game, one look, only new games counted, development teams, seed 95100. A pass is only a reason to talk about the 900 machine-hours. Not a pure upper limit; the page says why.
+- **Builder expects** 4 (1 to 9), 1 in 5 to pass. Read on January 1.
