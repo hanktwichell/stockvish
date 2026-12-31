@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 18:20 UTC
+Updated: 2026-12-31 18:57 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,11 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- 2026-12-31 18:57 UTC: **v1.17's condition 2 is met.** On 1,491 usable ladder games since 09:30 UTC (13 opponents), correlation
+  with who won within the same matchup: search alone 0.104, 0.3 look 0.132, 0.6 look 0.146, look alone 0.150. The 0.6 mix
+  beats the 0.3 mix in 98% of 4,000 resamples of whole opponents (96% within one version too; the rule asked 80%). With the
+  match (618-582) it is likely a small gain, not a proven one. Running: its fault check, 86 games with book and
+  memory (`v14/v17f.sh`, then `v17f_done`); clean, it is frozen. v1.17 = v1.16's spec with `lshare=0.6`, same mover.
 - 2026-12-31 18:20 UTC: v1.16's first ladder round with the new Team S is over: 141-109 over 250 games but only 9 opponents
   (v1.14.1: 183-67 over 13). On the four opponents both met it won 5 points less, interval over opponents -52 to +4:
   no verdict. 75 of its games (38-37) were against one bot v1.14.1 met four times. The matches between engines
