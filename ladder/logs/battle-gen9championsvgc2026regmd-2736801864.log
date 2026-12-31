@@ -1,0 +1,130 @@
+|t:|1798688279
+|gametype|doubles
+|player|p1|Stockvishy|101|2026
+|player|p2|Opponent|101|1941
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Aerodactyl, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798688306
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|202/202
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Sylveon|atk|1
+|turn|1
+|
+|t:|1798688319
+|move|p1b: Sneasler|Gunk Shot|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p1a: Incineroar|Throat Chop|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|30/100
+|-start|p2a: Farigiraf|Throat Chop|[silent]
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|54/100|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798688332
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|2
+|
+|t:|1798688346
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|move|p2a: Farigiraf|Helping Hand|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Incineroar|Throat Chop|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|15/202
+|-damage|p2b: Garchomp|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798688347
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798688358
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-enditem|p2a: Kingambit|Focus Sash
+|-damage|p2a: Kingambit|1/100
+|-damage|p1a: Incineroar|0 fnt|[from] Recoil
+|faint|p1a: Incineroar
+|move|p2a: Kingambit|Low Kick|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|142/172
+|move|p1b: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Garchomp|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798688362
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798688366
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1b: Salamence|Draco Meteor|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798688370
+|move|p1a: Basculegion|Last Respects|p2b: Garchomp
+|-damage|p2b: Garchomp|25/100
+|move|p2b: Garchomp|Dragon Claw|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|33/172
+|-damage|p2b: Garchomp|16/100|[from] item: Life Orb
+|move|p1b: Salamence|Draco Meteor|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2b: Garchomp
+|
+|win|Stockvishy
