@@ -1,0 +1,141 @@
+|t:|1798738435
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2207
+|player|p2|Opponent|265|2303
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798738444
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798738446
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Incineroar|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|82/100
+|cant|p2b: Sneasler|flinch
+|move|p2a: Salamence|Hyper Voice|p1a: Floette|[spread] p1a,p1b
+|-damage|p1a: Floette|127/173
+|-damage|p1b: Incineroar|99/172
+|move|p1a: Floette|Dazzling Gleam|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Sneasler|10/100
+|faint|p2a: Salamence
+|
+|upkeep
+|
+|t:|1798738447
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|turn|2
+|
+|t:|1798738449
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Sylveon|Protect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Sylveon|[spread] 
+|-activate|p2a: Sylveon|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798738452
+|move|p1b: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Floette|Moonblast|p2a: Sylveon
+|-damage|p2a: Sylveon|35/100
+|move|p2a: Sylveon|Hyper Voice|p1a: Floette|[spread] p1a,p1b
+|-damage|p1a: Floette|51/173
+|-damage|p1b: Basculegion|66/205
+|
+|upkeep
+|
+|t:|1798738453
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798738455
+|move|p1b: Basculegion|Aqua Jet|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|83/100
+|move|p2b: Basculegion|Aqua Jet|p1a: Floette
+|-damage|p1a: Floette|1/173
+|move|p1a: Floette|Dazzling Gleam|p2a: Sylveon|[spread] p2a,p2b
+|-damage|p2a: Sylveon|0 fnt
+|-damage|p2b: Basculegion|21/100
+|faint|p2a: Sylveon
+|
+|upkeep
+|turn|5
+|
+|t:|1798738457
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798738460
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Floette|Protect||[still]
+|-fail|p1a: Floette
+|move|p1b: Kingambit|Iron Head|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798738462
+|move|p2b: Basculegion|Aqua Jet|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p1b: Kingambit|Iron Head|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|win|StockvishMetagross

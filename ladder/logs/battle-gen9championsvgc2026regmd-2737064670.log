@@ -1,0 +1,161 @@
+|t:|1798741242
+|gametype|doubles
+|player|p1|Opponent|backersf|2098
+|player|p2|StockvishMetagross|170|2117
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798741251
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798741257
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|174/204
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Floette|Dazzling Gleam|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sylveon|58/100
+|-damage|p1b: Sneasler|25/100
+|move|p1a: Sylveon|Hyper Voice|p2a: Floette|[spread] p2a,p2b
+|-damage|p2a: Floette|92/173
+|-damage|p2b: Rillaboom|69/204
+|
+|-heal|p1b: Sneasler|31/100|[from] Grassy Terrain
+|-heal|p2a: Floette|102/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|81/204|[from] Grassy Terrain
+|-heal|p1a: Sylveon|64/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798741263
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Floette|Moonblast|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|
+|-heal|p2a: Floette|112/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|93/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798741266
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|3
+|
+|t:|1798741271
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Kingambit|Iron Head|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p2a: Floette|122/173|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798741274
+|switch|p2a: Rillaboom|Rillaboom, L50, F|93/204
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Salamence|Double-Edge|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Kingambit|Iron Head|p2a: Rillaboom
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|upkeep
+|
+|t:|1798741274
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Salamence|atk|1
+|turn|5
+|
+|t:|1798741280
+|move|p2a: Incineroar|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|94/100
+|move|p1b: Salamence|Double-Edge|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|17/187
+|-damage|p1b: Salamence|69/100|[from] Recoil
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|-heal|p2b: Sneasler|28/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798741283
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Incineroar|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Incineroar|109/172
+|move|p2a: Incineroar|Throat Chop|p1b: Salamence
+|-damage|p1b: Salamence|34/100
+|-start|p1b: Salamence|Throat Chop|[silent]
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798741286
+|switch|p2a: Floette|Floette-Mega, L50, F|122/173
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Sneasler|Rock Slide|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|win|StockvishMetagross

@@ -1,0 +1,210 @@
+|t:|1798736823
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2101
+|player|p2|Opponent|265|2310
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798736832
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Salamence|atk|1
+|turn|1
+|
+|t:|1798736835
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Incineroar|Fake Out|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p1a: Floette|Dazzling Gleam|p2b: Salamence|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798736837
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Kingambit|Iron Head|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|149/207
+|move|p1b: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|27/100
+|-damage|p1b: Incineroar|130/172|[from] Recoil
+|
+|upkeep
+|turn|3
+|
+|t:|1798736840
+|move|p2b: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|107/207
+|-damage|p1b: Incineroar|51/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|94/172|[from] item: Sitrus Berry
+|move|p2a: Kingambit|Iron Head|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|25/172
+|move|p1b: Incineroar|Parting Shot|p2b: Salamence
+|-unboost|p2b: Salamence|atk|1
+|-unboost|p2b: Salamence|spa|1
+|
+|t:|1798736841
+|switch|p1b: Floette|Floette-Mega, L50, F|173/173|[from] Parting Shot
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Kingambit|Iron Head|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|1/100
+|-damage|p1a: Kingambit|87/207|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1798736843
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Kingambit|67/207|[from] item: Life Orb
+|move|p1b: Floette|Dazzling Gleam|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|
+|t:|1798736844
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798736846
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Floette|Dazzling Gleam|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Basculegion|42/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Kingambit|47/207|[from] item: Life Orb
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798736846
+|switch|p2b: Salamence|Salamence-Mega, L50, F|100/100
+|turn|6
+|
+|t:|1798736849
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Floette|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|8/207
+|move|p1a: Kingambit|Iron Head|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798736851
+|switch|p1b: Incineroar|Incineroar, L50, M|25/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Salamence|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Kingambit|Sucker Punch|p2b: Salamence
+|-damage|p2b: Salamence|52/100
+|-damage|p1a: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p1a: Kingambit
+|move|p2a: Sneasler|Gunk Shot|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p2b: Salamence|Hyper Voice|p1: Kingambit|[notarget]
+|-fail|p2b: Salamence
+|
+|upkeep
+|
+|t:|1798736851
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|switch|p1a: Floette|Floette-Mega, L50, F|173/173
+|-ability|p1a: Floette|Fairy Aura
+|turn|8
+|
+|t:|1798736853
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Sneasler|Gunk Shot|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p1b: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|turn|9
+|
+|t:|1798736855
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798736858
+|move|p2b: Salamence|Protect||[still]
+|-fail|p2b: Salamence
+|move|p1b: Basculegion|Last Respects|p2b: Salamence
+|-crit|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|StockvishMetagross

@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 13:57 UTC
+Updated: 2026-12-31 17:13 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -40,6 +40,20 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- 2026-12-31 17:13 UTC: nearly all recent ladder games are against a few bots (integrator), so v1.17's condition 2 and
+  v1.16's round will be read by resampling opponents; the stricter rule is in DECISIONS.md.
+- 2026-12-31 16:53 UTC: Versus finished v1.16's first two matches, closed sheets, 2,250 games each, no faults:
+  Tyranitar v1.14 1,152-1,098 (51.2 ±2.1%; v1.15 had 44.4%), Metagross v0.4 1,436-814 (63.8 ±2.1%; v1.15 52.6%).
+  Elo with the ladder: v1.16 1920 ±24, v1.14.1 1917 ±22, v1.15 1857 ±22, so v1.16 is level with v1.14.1. Open sheets
+  and Salamence v1.7 are still running. v1.17's condition 2 has about 1,170 of its 1,500 games.
+- **2026-12-31 14:03 UTC: what we know about the ladder's players at team preview is close to used up; three ideas dropped.** 4,933 games after Dec 28 10:12, intervals by opponent (35 of them):
+  - Retrained pick model: +0.39 ±0.25 in mean log chance by itself, so it met its written rule, but that rule left out the memory of earlier games the bots also use. With a memory like theirs beside both: +0.006 ±0.034. Dropped without a match.
+  - Retuned memory of what each opponent brought (weights for age, our team, their results, half credit for the same leads): +0.027 ±0.034. Not shown, not built.
+  - Our own past results with the same plan against the same opponent, added to the preview's win chance: 0.129 against 0.115 (±0.030) correlation with who won. Not shown.
+  - Worth knowing: 88% of these games were against an opponent met 20 or more times before with the same six.
+  - Next: nothing is running. Waits for 1,500 ladder games after Dec 31 09:30 UTC (573 at 13:16) for the v1.17 candidate's second condition, and v1.16's 250 games.
+- Finished (result above): does the model of what ladder players bring (`habit.json`, Salamence's, in our mover's preview) get better when retrained? (2026-12-31 13:57 UTC; `/home/user/cache/v14/habit/`: `go.sh`, a few minutes, then `python3 fit.py`.) The one in use was fitted on 13,673 games to about Dec 26; there are 20,729 before Dec 28 10:12 now. Rule, set before any number: size and epoch are picked on Dec 27-28 only; the retrained one goes on if, on the 4,933 games after Dec 28 10:12, it gives what they really brought a better mean log chance than the one in use, with the 95% interval (by opponent) above 0 over all games, and not worse against opponents not met before. Then a no-harm match against v1.16 (600 of 1,200).
 - **2026-12-31 13:57 UTC, CORRECTION: the searched preview did not get worse. The "drop" from 0.144 to 0.034 written below was a fault of the study.** The new games were searched with an old copy of the study tool `lookdeep`, whose bug (it left out part of the opponent's plans in some games and gave those too low a value, down to 0) had been fixed on Dec 28; 421 of the 4,933 games were hit. The live bots don't use that tool. Found by searching the old games again with the same copy: they fell to 0.052 too. Searched again with the fixed tool (correlation with who won between the same two teams, ±0.029):
 
   | | v1.14.1's preview network | v1.16's battle network |
@@ -49,7 +63,7 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
   | 0.6 look | 0.101 | 0.102 |
   | look alone | 0.087 | 0.087 |
 
-  So the search is the best single judge again, the look adds little, and **0.6 is no better than 0.3**: the reason for the v1.17 candidate is gone, and only its match (618-582) speaks for it. Its second condition stays as set; the fixed tool decides it. No search for a cause is needed any more. Nothing is running.
+  So the search is the best single judge again, the look adds little, and **0.6 is no better than 0.3**: the reason for the v1.17 candidate is gone, and only its match (618-582) speaks for it. Its second condition stays as set; the fixed tool decides it. No search for a cause is needed any more.
 - **2026-12-31 13:17 UTC: v1.17 candidate (`lshare=0.6`) won 618 of 1,200 against v1.16** at ladder settings, closed sheets (328 of 600 as player A, 290 of 600 as player B; 51.5 ±2.8%), no fallbacks, errors or illegal choices. That meets the first condition (600), but level play would meet it half the time: it is no proof of a gain. **The second condition is open:** the 0.6 mix must tell who won at least as well as the 0.3 mix on 1,500 or more ladder games played after 09:30 UTC; 573 were on main at 13:16. Not frozen before that. Finished: the look study's 4,933 games searched with v1.16's battle network (`v14/look/v17deep.sh`, local; writes `deep3_v17.tsv`), to see whether the network explains the searched preview's drop.
 - **Running: v1.17 candidate, v1.16 with `lshare=0.6` instead of 0.3, against v1.16** (2026-12-31 10:27 UTC; closed sheets, ladder time, 1,200 games, 600 from each seat, seeds 7001-7006 and 7101-7106; `/home/user/cache/v14/r21.sh`, about 2.8 h, then `r21_done`; rerun to resume). **Rule set before any game:** at least 600 of 1,200 without a fault, and on ladder games played after 2026-12-31 09:30 UTC (at least 1,500 of them, in neither study) the 0.6 mix must tell who won at least as well as 0.3. The share was picked after reading the study below, hence the second condition.
 - **The look on 4,933 ladder games it hadn't seen (Dec 28 10:12 to Dec 31 09:30 UTC).** How well each view of a plan goes with who won, between the same two teams (correlation, ±0.03 here, ±0.02 on the 10,499 games of Dec 25-28; there each day's look had seen only the days before):

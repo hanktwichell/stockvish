@@ -1,0 +1,150 @@
+|t:|1798741289
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2046
+|player|p2|Opponent|backersf|2111
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798741297
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|177/177
+|switch|p1b: Dragapult|Dragapult, L50, M|163/163
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798741302
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|move|p1b: Dragapult|Draco Meteor|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|-unboost|p1b: Dragapult|spa|2
+|faint|p2b: Salamence
+|-damage|p1b: Dragapult|147/163|[from] item: Life Orb
+|move|p1a: Sneasler|Dire Claw|p2a: Sylveon
+|-supereffective|p2a: Sylveon|1
+|-damage|p2a: Sylveon|35/100
+|move|p2a: Sylveon|Hyper Voice|p1b: Dragapult|[spread] p1a,p1b
+|-supereffective|p1b: Dragapult|1
+|-crit|p1b: Dragapult
+|-damage|p1a: Sneasler|80/177
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|upkeep
+|
+|t:|1798741305
+|switch|p1b: Rillaboom|Rillaboom, L50, F|175/175
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1798741310
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Sneasler|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|146/175
+|cant|p1b: Rillaboom|flinch
+|move|p1a: Sneasler|Dire Claw|p2a: Kingambit
+|-immune|p2a: Kingambit
+|
+|-heal|p1a: Sneasler|91/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|156/175|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798741315
+|switch|p1b: Garchomp|Garchomp, L50, M|193/193
+|move|p1a: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|71/100
+|move|p2b: Sneasler|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|67/193
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|59/100|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-status|p1b: Garchomp|psn|[from] ability: Poison Touch|[of] p2b: Sneasler
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|10/177
+|
+|-heal|p1a: Sneasler|21/177|[from] Grassy Terrain
+|-heal|p2b: Sneasler|65/100|[from] Grassy Terrain
+|-heal|p1b: Garchomp|79/193 psn|[from] Grassy Terrain
+|-damage|p1b: Garchomp|55/193 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798741318
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Kingambit|Sucker Punch|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|29/100
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2b: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p2b: Sneasler|70/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|35/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798741321
+|switch|p1a: Rillaboom|Rillaboom, L50, F|156/175
+|turn|5
+|
+|t:|1798741324
+|switch|p2b: Sylveon|Sylveon, L50, F|35/100
+|move|p1a: Rillaboom|Fake Out|p2b: Sylveon
+|-damage|p2b: Sylveon|20/100y
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|71/175
+|
+|-heal|p1a: Rillaboom|81/175|[from] Grassy Terrain
+|-heal|p2b: Sylveon|25/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|41/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798741327
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Sylveon|Hyper Beam|p1a: Rillaboom
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-mustrecharge|p2b: Sylveon
+|faint|p1a: Rillaboom
+|
+|win|Opponent

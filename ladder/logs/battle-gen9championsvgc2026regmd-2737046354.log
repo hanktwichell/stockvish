@@ -1,0 +1,207 @@
+|t:|1798738487
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1986
+|player|p2|Opponent|101|1912
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798738495
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p1b: Incineroar|Incineroar, L50, M|202/202
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798738499
+|switch|p1a: Dragapult|Dragapult, L50, M|163/163
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2a: Sneasler|Fake Out|p1b: Incineroar
+|-damage|p1b: Incineroar|183/202
+|cant|p1b: Incineroar|flinch
+|move|p2b: Golisopod|Leech Life|p1b: Incineroar
+|-damage|p1b: Incineroar|98/202
+|
+|upkeep
+|turn|2
+|
+|t:|1798738502
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Sneasler
+|-status|p2a: Sneasler|brn
+|move|p2a: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-enditem|p1b: Incineroar|Chople Berry|[eat]
+|-enditem|p1b: Incineroar|Chople Berry|[weaken]
+|-damage|p1b: Incineroar|57/202
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-status|p1b: Incineroar|psn|[from] ability: Poison Touch|[of] p2a: Sneasler
+|move|p1b: Incineroar|Parting Shot|p2a: Sneasler
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2a: Sneasler|spa|1
+|
+|t:|1798738504
+|switch|p1b: Floette|Floette-Eternal, L50, F|181/181|[from] Parting Shot
+|move|p2b: Golisopod|Swords Dance|p2b: Golisopod
+|-boost|p2b: Golisopod|atk|2
+|
+|-damage|p2a: Sneasler|94/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798738508
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Dragapult|Will-O-Wisp|p2b: Golisopod
+|-status|p2b: Golisopod|brn
+|move|p2a: Sneasler|Dire Claw|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|141/181
+|move|p1b: Floette|Calm Mind|p1b: Floette
+|-boost|p1b: Floette|spa|1
+|-boost|p1b: Floette|spd|1
+|move|p2b: Golisopod|Swords Dance|p2b: Golisopod
+|-boost|p2b: Golisopod|atk|2
+|
+|-damage|p2a: Sneasler|88/100 brn|[from] brn
+|-damage|p2b: Golisopod|94/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798738511
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p1a: Dragapult|Shadow Ball|p2b: Golisopod
+|-damage|p2b: Golisopod|50/100g brn
+|-damage|p1a: Dragapult|147/163|[from] item: Life Orb
+|move|p2a: Sneasler|Coaching|p2b: Golisopod
+|-boost|p2b: Golisopod|atk|1
+|-boost|p2b: Golisopod|def|1
+|move|p2b: Golisopod|Leech Life|p1a: Dragapult
+|-resisted|p1a: Dragapult|1
+|-damage|p1a: Dragapult|30/163
+|-heal|p2b: Golisopod|89/100 brn|[from] drain|[of] p1a: Dragapult
+|
+|-damage|p2a: Sneasler|82/100 brn|[from] brn
+|-damage|p2b: Golisopod|83/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798738513
+|move|p2b: Golisopod|Sucker Punch|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|85/181
+|move|p1a: Dragapult|Shadow Ball|p2b: Golisopod
+|-damage|p2b: Golisopod|40/100 brn
+|-damage|p1a: Dragapult|14/163|[from] item: Life Orb
+|move|p2a: Sneasler|Dire Claw|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|43/181
+|move|p1b: Floette|Moonblast|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|-damage|p2a: Sneasler|77/100 brn|[from] brn
+|upkeep
+|
+|t:|1798738514
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|6
+|
+|t:|1798738516
+|move|p1a: Dragapult|Shadow Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Dragapult|0 fnt|[from] item: Life Orb
+|faint|p1a: Dragapult
+|move|p1b: Floette|Dazzling Gleam|p2b: Farigiraf
+|-damage|p2b: Farigiraf|29/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|54/100|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798738518
+|switch|p2a: Torkoal|Torkoal, L50, M|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, M|175/175
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1798738520
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Torkoal|Heat Wave|p1b: Floette|[spread] p1a
+|-activate|p1b: Floette|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|41/175
+|move|p1a: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Farigiraf|60/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|51/175|[from] Grassy Terrain
+|-heal|p1b: Floette|54/181|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798738522
+|switch|p1a: Incineroar|Incineroar, L50, M|57/202 psn
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Torkoal|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|move|p2a: Torkoal|Heat Wave|p1b: Floette|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|8/202 psn
+|-damage|p1b: Floette|5/181
+|move|p2b: Farigiraf|Psychic|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Farigiraf|66/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|20/202 psn|[from] Grassy Terrain
+|-damage|p1a: Incineroar|0 fnt|[from] psn
+|faint|p1a: Incineroar
+|upkeep
+|
+|t:|1798738524
+|switch|p1a: Rillaboom|Rillaboom, L50, M|51/175
+|turn|9
+|
+|t:|1798738526
+|move|p2a: Torkoal|Weather Ball|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent

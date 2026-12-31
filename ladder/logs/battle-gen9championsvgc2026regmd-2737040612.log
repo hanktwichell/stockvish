@@ -1,0 +1,159 @@
+|t:|1798737607
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2092
+|player|p2|Opponent|backersf|1953
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798737615
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|177/177
+|switch|p1b: Dragapult|Dragapult, L50, F|163/163
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798737618
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|move|p1b: Dragapult|Shadow Ball|p2a: Sylveon
+|-damage|p2a: Sylveon|60/100
+|-unboost|p2a: Sylveon|spd|1
+|-damage|p1b: Dragapult|147/163|[from] item: Life Orb
+|move|p1a: Sneasler|Dire Claw|p2a: Sylveon
+|-supereffective|p2a: Sylveon|1
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|
+|upkeep
+|
+|t:|1798737619
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798737623
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Dragapult
+|-activate|p1b: Dragapult|move: Protect
+|
+|-heal|p1b: Dragapult|157/163|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798737626
+|switch|p1a: Sneasler|Sneasler, L50, F|177/177
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Sneasler|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|146/177
+|move|p1b: Dragapult|Draco Meteor|p2a: Basculegion
+|-damage|p2a: Basculegion|21/100
+|-unboost|p1b: Dragapult|spa|2
+|-damage|p1b: Dragapult|141/163|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|-heal|p1a: Sneasler|157/177|[from] Grassy Terrain
+|-heal|p2a: Basculegion|28/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798737628
+|switch|p1b: Garchomp|Garchomp, L50, F|193/193
+|turn|4
+|
+|t:|1798737631
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Sneasler|Rock Slide|p2b: Sneasler|[spread] 
+|-activate|p2a: Basculegion|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p1a: Sneasler|168/177|[from] Grassy Terrain
+|-heal|p2a: Basculegion|34/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798737634
+|move|p1a: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|61/100
+|move|p1b: Garchomp|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sneasler|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|54/193
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|
+|-heal|p1a: Sneasler|177/177|[from] Grassy Terrain
+|-heal|p2b: Sneasler|67/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798737637
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|turn|6
+|
+|t:|1798737640
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Rock Slide|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Sneasler|1
+|-damage|p2a: Salamence|76/100
+|-damage|p2b: Sneasler|49/100
+|move|p1b: Garchomp|Dragon Pulse|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|cant|p2b: Sneasler|flinch
+|
+|-heal|p2b: Sneasler|55/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798737642
+|move|p1a: Sneasler|Close Combat|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Sneasler
+|
+|win|StockvishTyranitar
