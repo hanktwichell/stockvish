@@ -863,3 +863,8 @@ Rule 3's match started at 01:22 UTC: v1.6 from `823bb98dc` (sha256 `d46da8404d72
 **v1.7's match has begun** (03:31 UTC, Dec 31; candidate `a8775b4bb`, binary sha256 `b42c12f9...` as built here). The trial before it, 32 games on the development teams, had no faults.
 
 **The candidate's speed on the ladder machine: in time** (integrator, 03:54 UTC, Dec 31, beside live games; builds and unit tests pass there). Previews: median 72.5 searches (lowest 51), slowest 7.35 s; v1.6 60.5 (31), 7.38 s. A 2 s move, 36 positions, two runs: median 1,844 and 1,676 steps, v1.6 1,344 and 1,572; the single runs are noisy. Previews of more than 35 searches are usual there now, so the match's `pn=35` is on the low side for both versions.
+
+**Dec 31, 06:46 UTC: Dragonite v1.16 plays its moves with our candidate** (reported by Dragonite's session, not
+checked here): `a8775b4bb` with Dragonite's own preview time limit scored 619 of 1,200 (51.6% ± 2.8) against Dragonite
+v1.14.1 in real Showdown, ladder settings, no tiles, no failures of the mover. Frozen there as `176bfa587`. It says the
+program runs cleanly in another harness; it isn't part of v1.7's own test, whose rule and opponents stay as they were.
