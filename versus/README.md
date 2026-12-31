@@ -58,7 +58,7 @@ With open sheets it lost its own test to v1.16 narrowly (595-605), so v1.16 stay
 
 ## Salamence v1.7 against the newest versions, without AMX
 
-Running since December 31, 2026: Salamence v1.7 (`a8775b4b`) against Dragonite v1.16 (`176bfa58`), Tyranitar v1.14 (`fa6ba893`) and Metagross (v0.4, `ef59aac2`, with closed sheets and v0.3, `54f7c92e`, with open ones):
+Played December 31, 2026: Salamence v1.7 (`a8775b4b`) against Dragonite v1.16 (`176bfa58`), Tyranitar v1.14 (`fa6ba893`) and Metagross (v0.4, `ef59aac2`, with closed sheets and v0.3, `54f7c92e`, with open ones):
 2,250 games with closed sheets and 2,025 games in sets of three with open sheets for each pair, played like the rounds below.
 
 Salamence v1.7 is v1.6 with a new battle network and a few repairs. Its own test found it level with v1.6. Dragonite v1.16 lets this same program make its moves, so those two differ mostly in team preview and in how they remember opponents.
