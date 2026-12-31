@@ -133,7 +133,7 @@ Dragonite v1.15 1864 ± 22, Metagross v0.4 1852 ± 23, v0.3 1852 ± 22. `elo.py`
 
 - **`style=` in v1.16's matches:** their `run.sh` has `style=greedy` (taken from `salamence30`, v1.14.1's). `tools/gen22.py` changes only the
   mover and `w8=battle` on Dragonite's side. Dragonite's state file gives `cautious` for v1.16 on the ladder, and v1.15's matches were changed
-  to `cautious` (decision 33). Reason for `greedy` here not given.
+  to `cautious` (decision 33). Harmless: `style=` only counts when Dragonite chooses a move itself (Dragonite's STATE.md at 176bfa587, below v1.16's spec), and here the mover chooses every one; a row with `moved.dragonite` below `decisions[0]` would be the exception.
 - **Salamence v1.5 fault:** a Zoroark on its own team can lead to an illegal move. Look at the fallbacks for teams with one.
 - **Dragonite's movers:** v1.13's moves are Salamence v1.4's, v1.14's v1.5's (patched), v1.14.1's v1.6's (patched), v1.16's the
   Salamence v1.7 candidate's (patched).
