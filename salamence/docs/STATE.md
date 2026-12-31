@@ -1,6 +1,6 @@
 # Salamence: state
 
-Updated: 2026-12-31 03:32 UTC
+Updated: 2026-12-31 05:26 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
@@ -40,16 +40,18 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-### On this machine: v1.7's Showdown match (`S/v17.final4.sh 12`, detached; started about 03:31 Dec 31, about 6 hours; **nothing heavy beside it**)
+### On this machine: v1.7's Showdown match (`S/v17.final4.sh 12`, detached; started about 03:31 Dec 31, now due about 13:10-13:30 Dec 31; **nothing heavy beside it**)
 Candidate, frozen: `a8775b4bbb6901786c6681964bb8af6df2a9ae80`, clean build in `S/w/v17cand` (binary sha256 `b42c12f9...`), settings v1.6's + `:w8=battle` (in `S/w/v17.set`): the repaired build with `r8` in battle, 8 bits there only
 (the preview cells v1.6 fills with the battle network use `r8`). Before the match: tests passed, 32 trial games on development teams without a fault.
 Candidate and v1.6, ladder settings, each v Dragonite v1.15 (`30ceec1c2`) and Tyranitar v1.13 (`b259b8a74`) with Versus's settings: 600 pairs each (2,400 games a version), same teams and seeds, locked `teams/final4.txt`
 (210 teams), real Showdown, closed, no tiles, `pn=35`, main's book at `66fb19504`, 1 s a move, 4 s preview, 50 pairs of each in turn.
-- Results `S/w/v17/final4/`, marker `done`; rerun `S/v17.final4.sh 12` to carry on. Not pushed. One look, at the end; per opponent `salamence/match/compare.py`.
+- Results `S/w/v17/final4/`, marker `done`; to carry on a stopped match rerun `S/v17.final4.sh 12`, detached. Not pushed. One look, at the end; per opponent `salamence/match/compare.py`.
+- 942 of 4,800 games at 05:26, no faults on either side; scores not read. Fault watch that prints no scores: `S/v17.fault.py` (`-v` lists every trouble entry).
+- **Speed on the ladder machine: in time** (integrator, 03:54 Dec 31): previews at most 7.35 s, median 72.5 searches (v1.6 60.5); steps at least about v1.6's (noisy single runs). The match's `pn=35` is on the low side for both.
 - **Rule, set before any game (22:00 Dec 30): at least as many wins as v1.6 and no fault of its own** (a refused answer the request shows, crash, time-out). Report the difference with its interval ("at least as many" doesn't show it is stronger).
 - **If it passes:** number 1.7, HANDOFF.md, ask the integrator to replace v1.6 on both ladders, tell Versus, Dragonite and Garchomp.
 
-### On the ladder machine: v1.4 and v1.6 side by side, since 01:34 Dec 30 (owner: "yes, run v1.4 and v1.6 side by side")
+### On the ladder machine: v1.4 and v1.6 side by side, since 01:34 Dec 30, expected end 01:30-06:30 Jan 1 (owner: "yes, run v1.4 and v1.6 side by side")
 Normal ladder, Team S Snow, 250 new games each, one account, a shuffled deck with one game of each per round, up to 5 at once, one shared memory file learning every half hour from all our bots' closed-sheet games, arm `side`.
 Practice first: 10 games, no faults. A time-limited exception to always replacing the old version; v1.6's Fake Out round waits; best of three stays with v1.6.
 - **Read once, at 250 each: `S/side.read.sh`** (prints only counts before that). It renames arm `side`'s versions to `salamence-1.4-side` and `-1.6-side` before `ladder_fit.py --cmp`, or earlier rounds would be added. Not pushed.
@@ -95,7 +97,7 @@ Practice first: 10 games, no faults. A time-limited exception to always replacin
 1. Read the side-by-side test by its rule when both have 250. Report ladder results to the owner.
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
-4. **v1.7:** read the match (Running now) by its rule; if it passes, the steps listed there. The owner's request holds until v1.7 is on the ladder.
+4. **v1.7:** read the match (Running now) by its rule; if it passes, the steps listed there, and ask the owner whether to stop the side-by-side test early (recommendation: let it finish). The owner's request holds until v1.7 is on the ladder.
 
 ## Open questions and known faults
 - **v1.6 faults, repaired in v1.7's candidate** (not in v1.6, which stays frozen; Garchomp's `cec37ffbb` patch is already covered by it): opponents' HP about 1 too low in nearly every turn; Leech Seed, Glaive Rush, Destiny Bond, binding moves, Ghost Curse,
