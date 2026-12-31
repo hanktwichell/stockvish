@@ -1,0 +1,170 @@
+|t:|1798732280
+|gametype|doubles
+|player|p1|Opponent|102|1973
+|player|p2|StockvishTyranitar|265|2123
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798732288
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|177/177
+|switch|p2b: Dragapult|Dragapult, L50, M|163/163
+|turn|1
+|
+|t:|1798732299
+|switch|p2b: Rillaboom|Rillaboom, L50, F|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Delphox|Psychic|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798732302
+|switch|p2a: Dragapult|Dragapult, L50, M|163/163
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798732310
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|1/100
+|move|p1a: Delphox|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Dragapult|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Dragapult|122/163
+|-damage|p2b: Rillaboom|79/175
+|move|p2a: Dragapult|Shadow Ball|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|7/100
+|-damage|p2a: Dragapult|106/163|[from] item: Life Orb
+|move|p1b: Basculegion|Last Respects|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|-heal|p1b: Basculegion|7/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|89/175|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798732311
+|switch|p2a: Garchomp|Garchomp, L50, F|193/193
+|turn|3
+|
+|t:|1798732318
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Delphox
+|-activate|p1a: Delphox|move: Protect
+|move|p2a: Garchomp|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-heal|p2b: Rillaboom|99/175|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798732318
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798732325
+|move|p1b: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|65/175
+|cant|p2b: Rillaboom|flinch
+|move|p1a: Delphox|Heat Wave|p2a: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Garchomp|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Garchomp|154/193
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Garchomp|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2a: Garchomp|166/193|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798732328
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Delphox|Encore|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|-heal|p2a: Garchomp|178/193|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798732330
+|move|p1a: Delphox|Encore|p2a: Garchomp
+|-start|p2a: Garchomp|Encore
+|move|p2a: Garchomp|Protect||[still]
+|-fail|p2a: Garchomp
+|
+|upkeep
+|turn|7
+|
+|t:|1798732332
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1a: Delphox|Encore|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798732334
+|move|p2a: Garchomp|Protect||[still]
+|-fail|p2a: Garchomp
+|move|p1a: Delphox|Psychic|p2a: Garchomp
+|-damage|p2a: Garchomp|72/193
+|
+|-end|p2a: Garchomp|Encore
+|upkeep
+|turn|9
+|
+|t:|1798732336
+|detailschange|p2a: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2a: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Delphox|Psychic|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|win|Opponent

@@ -1,0 +1,224 @@
+|t:|1798731680
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2011
+|player|p2|Opponent|101|1972
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798731688
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Ceruledge|Ceruledge, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798731691
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Ceruledge|atk|1
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|140/172
+|
+|-heal|p1b: Incineroar|150/172|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798731695
+|move|p1b: Incineroar|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|95/100
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Floette|Dazzling Gleam|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|76/100
+|-damage|p2b: Kingambit|41/100
+|cant|p2b: Kingambit|flinch
+|
+|-heal|p1b: Incineroar|160/172|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|82/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|47/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798731701
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Incineroar|128/172|[from] Recoil
+|
+|-heal|p1b: Incineroar|138/172|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|89/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798731703
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798731707
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Basculegion|Liquidation|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|142/205
+|move|p2a: Ceruledge|Bitter Blade|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|104/205
+|-heal|p2a: Ceruledge|99/100|[from] drain|[of] p1b: Basculegion
+|
+|-heal|p1b: Basculegion|116/205|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|100/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798731712
+|move|p1b: Basculegion|Flip Turn|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|9/100
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|34/100|[from] item: Sitrus Berry
+|
+|t:|1798731713
+|switch|p1b: Incineroar|Incineroar, L50, F|138/172|[from] Flip Turn
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p2b: Basculegion|Last Respects|p1a: Floette
+|-damage|p1a: Floette|95/173
+|move|p1a: Floette|Dazzling Gleam|p2a: Ceruledge|[spread] p2a,p2b
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|1/100
+|-damage|p2b: Basculegion|14/100
+|move|p2a: Ceruledge|Bitter Blade|p1a: Floette
+|-damage|p1a: Floette|47/173
+|-heal|p2a: Ceruledge|13/100|[from] drain|[of] p1a: Floette
+|
+|-heal|p2b: Basculegion|20/100y|[from] Grassy Terrain
+|-heal|p1a: Floette|57/173|[from] Grassy Terrain
+|-heal|p1b: Incineroar|148/172|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|19/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798731715
+|switch|p1b: Basculegion|Basculegion, L50, M|116/205
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Basculegion|Liquidation|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|86/205
+|-heal|p2a: Ceruledge|28/100|[from] drain|[of] p1b: Basculegion
+|
+|upkeep
+|turn|7
+|
+|t:|1798731718
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|30/205
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1a: Floette|Moonblast|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|upkeep
+|
+|t:|1798731722
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|8
+|
+|t:|1798731726
+|switch|p1b: Incineroar|Incineroar, L50, F|148/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Brave Bird|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2a: Staraptor|89/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798731726
+|switch|p1a: Basculegion|Basculegion, L50, M|30/205
+|turn|9
+|
+|t:|1798731729
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Incineroar|Flare Blitz|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798731733
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|28/100
+|move|p2a: Staraptor|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|2/172
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|45/172|[from] item: Sitrus Berry
+|move|p1b: Incineroar|Flare Blitz|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1b: Incineroar|27/172|[from] Recoil
+|
+|win|StockvishMetagross

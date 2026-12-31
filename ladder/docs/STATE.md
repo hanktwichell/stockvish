@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 14:05 UTC
+Updated: 2026-12-31 15:50 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -14,7 +14,7 @@ Dragonite v1.16 took over StockvishDragonite's normal ladder at 07:26 UTC Dec 31
 |---|---|---|
 | StockvishDragonite | **Dragonite v1.16** (`176bfa587`) since 07:26 UTC Dec 31, round 1, new Team S, cautious, 250 games; then `d-00`, `x-garchompz-floette`, `x-team-a-fake-out`, team-01 (`setup/switch/d116-setup.js`). Program in `$S/v1.16`, mover in `$S/mover-1.7time` (both have to stay). Before: v1.14.1 183-67 with the new Team S, 181-69 with `d-00` | **v1.16** since 09:48 UTC Dec 31, greedy, new Team S, arm `bo3-5` (`setup/switch/d116-bo3-*`, settings in `v116-bo3.json`). Before, with the same team: v1.14.1 249-126 matches, v1.13 43-14, v1.9 103-47 |
 | StockvishTyranitar | **Tyranitar v1.14** (`fa6ba893b`) since 04:08 UTC Dec 31, round 1, Team S with its own spreads (`t-00.txt`), 250 games; then `t-garchompz-floette`, team-01, `t-03`. Before: v1.13 (`b259b8a74`), 148-102 with Team S and 66-46 with Mega Floette + Mega Garchomp-Z (stopped) | v1.14, Team S with its own spreads, since 04:07 UTC Dec 31 (`setup/switch/t114-*`) |
-| StockvishSalamence | **v1.4 (`a2f16218e`) and v1.6 (`8b0896f8a`) side by side**, Team S Snow, 250 games each, since 01:34 UTC Dec 30 (see below). Waiting meanwhile: v1.6's round 2, Team A Fake Out (since 22:58 UTC Dec 29). Before: v1.6 with Team S Snow (170-80); v1.4 (`a2f16218e`) | v1.6, Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`), new memory of its own, since 07:46 UTC Dec 29. Before: v1.2 (`975289046`), 583-417 matches |
+| StockvishSalamence | **v1.7 (`a8775b4bb`)**, Team S Snow, round 1 since 15:11 UTC Dec 31. Before: v1.4 and v1.6 side by side (168-82 and 175-75) | v1.6, Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`), new memory of its own, since 07:46 UTC Dec 29. Before: v1.2 (`975289046`), 583-417 matches |
 | StockvishMetagross | Metagross v0.4 (`ef59aac25`), round 2, Team A (`team-01`), its own style, since 08:20 UTC Dec 31, 250 games; then `x-forge-floette-kingambit`, `x-garchompz-floette`, team-10, team-03. Round 1 (Team S Snow): 151-99 | v0.2 (`7c52c5f27`), Team S (v0.4 was not tested on open sheets) |
 | StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: **Ditto singles v1.6** (`f31f1b824`) since 09:02 UTC Dec 31 (`setup/switch/singles16-switch.sh`), v1.5 (`37f5c79c8`, 475-320, performance 2324 ± 27, peak 2493) from 03:11 UTC Dec 30, v1.4 (`e76db8861`) from 06:19 UTC Dec 29, v1.3 (`476681597`) from 09:38 UTC Dec 28, v1.2 (`1149bb506`) from 00:33 UTC Dec 28, v1.1 (`df56bfe21`) from 09:27 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
 | Stockvishy | **Idle since 12:49 UTC Dec 31, waiting for the owner.** All 750 games are done (Dragonite v1.14.1, cautious, 250 each): d-09 (Mega Salamence + Kingambit, Dragonite spreads) 155-95, performance 2084 ± 46; x-match-basculegion 147-103, 2053 ± 45; Team A 128-122, 1994 ± 45. Suggested next: Dragonite v1.16 with d-09, 250 games. Not started: the owner was asked and has not answered |
@@ -93,7 +93,11 @@ All on this session's machine. Raw games are only there; results are pushed at e
 
 ## Next steps
 
-- **Salamence v1.7** (`a8775b4bb`, merged Dec 31; `salamence-v1.7` folder, client v1.16's) is tested here and waits for the side-by-side test of v1.4 and v1.6 to end. `sal17-switch.sh` (detached, log `sal17-switch.log`) then puts it in v1.6's place on the normal ladder by itself, first with Team S Snow. If the machine restarts before that: start `sal17-switch.sh` again, detached. Best of three stays with v1.6. Practice: 16-0, every decision its own. An earlier run at low priority went 10-0 with one move timed out after 7 s; starvation is the likely cause, not proven, so watch its first games.
+- **Tyranitar v1.14's round 1 is read:** Team S Snow 145-105, performance 2151 ± 45 against opponents of 2090 (v1.13 2026 ± 45 against 1956). Fit: +24 ± 70 over v1.13, +10 ± 87 over v1.12, so no proven gain. Round 2 (t-garchompz-floette) runs since 15:36 UTC.
+
+- **Metagross v0.4, Team A finished 110-140** (performance 1920 ± 47; v0.3 154-97, 1944 ± 46). `ladder_fit.py`: 91 ± 80 below v0.3, and 89 ± 85 below with Team S Snow. No fault found; one strong opponent beat it 54-12. Posted on PR 3. Round 3 (x-forge-floette-kingambit) runs since 14:14 UTC. Going back to v0.3 would need the owner's yes.
+
+- **Salamence v1.7** plays the normal ladder on StockvishSalamence since 15:11 UTC Dec 31 (round 1: Team S Snow, 250 games; folder `salamence-v1.7`, client v1.16's, chosen in `ace.sh`). Best of three stays with v1.6. `sxs.sh` and `sal17-switch.sh` are finished: don't start them again. **The side-by-side test is read:** v1.6 175-75 (2208 ± 49), v1.4 168-82 (2178 ± 48); fit +23 ± 66, so level, and the rule kept v1.6. A practice move of v1.7 once timed out on a starved machine: look at `timeouts` in its log.
 1. Repeat the combined-bot test on newer games (see above).
 2. Send each round's result to its project at 250 games.
 3. Merge and switch versions **already approved** by the owner, once they pass: Dragonite v1.12 (one round, see above), Tyranitar v1.13 (both ladders), new Ditto versions (singles and doubles).

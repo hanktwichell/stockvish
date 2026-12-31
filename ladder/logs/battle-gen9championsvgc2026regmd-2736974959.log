@@ -1,0 +1,177 @@
+|t:|1798727170
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2132
+|player|p2|Opponent|2|2140
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798727173
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|turn|1
+|
+|t:|1798727181
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Sylveon|[spread] p2a
+|-immune|p2b: Sylveon
+|-damage|p2a: Farigiraf|19/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|44/100|[from] item: Sitrus Berry
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798727183
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|turn|2
+|
+|t:|1798727188
+|detailschange|p2a: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p2a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2a: Tatsugiri|Special Order|boost
+|-boost|p2a: Tatsugiri|spa|1
+|move|p2a: Tatsugiri|Protect|p2a: Tatsugiri
+|-singleturn|p2a: Tatsugiri|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Sylveon|[spread] 
+|-activate|p2a: Tatsugiri|move: Protect
+|-immune|p2b: Sylveon
+|move|p1b: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|6/100
+|move|p2b: Sylveon|Hyper Voice|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|11/277
+|-damage|p1b: Kingambit|120/207
+|
+|upkeep
+|turn|3
+|
+|t:|1798727193
+|move|p2b: Sylveon|Quick Attack|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2a: Tatsugiri|Muddy Water|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798727193
+|switch|p1a: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798727198
+|move|p2a: Tatsugiri|Protect|p2a: Tatsugiri
+|-singleturn|p2a: Tatsugiri|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Tatsugiri
+|-activate|p2a: Tatsugiri|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798727199
+|switch|p2b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|5
+|
+|t:|1798727203
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Tatsugiri
+|-crit|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|60/100
+|move|p1b: Basculegion|Last Respects|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|0 fnt
+|faint|p2a: Tatsugiri
+|move|p2b: Torkoal|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|107/195
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798727205
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Basculegion|Last Respects|p2b: Torkoal
+|-damage|p2b: Torkoal|24/100
+|move|p2b: Torkoal|Earth Power|p1a: Basculegion
+|-damage|p1a: Basculegion|23/195
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798727207
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Ceruledge|Bitter Blade|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Torkoal|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|38/178
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|82/178|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798727209
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Torkoal|Earth Power|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798727211
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Torkoal
+|-supereffective|p2b: Torkoal|1
+|-damage|p2b: Torkoal|6/100
+|move|p2b: Torkoal|Earth Power|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|10
+|
+|t:|1798727213
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Torkoal
+|-damage|p2b: Torkoal|0 fnt
+|faint|p2b: Torkoal
+|
+|win|StockvishDragonite

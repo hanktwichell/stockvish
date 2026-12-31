@@ -1,0 +1,200 @@
+|t:|1798731487
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2072
+|player|p2|Opponent|101|1974
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798731495
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p1b: Rillaboom|Rillaboom, L50, M|175/175
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798731498
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Rillaboom|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|85/100
+|cant|p2a: Ninetales|flinch
+|move|p1a: Floette|Moonblast|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Kingambit|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|11/181
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Floette|22/181|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798731501
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|2
+|
+|t:|1798731506
+|switch|p1b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Staraptor|Brave Bird|p1b: Incineroar
+|-damage|p1b: Incineroar|127/202
+|-damage|p2a: Staraptor|86/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Floette|33/181|[from] Grassy Terrain
+|-heal|p1b: Incineroar|139/202|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798731509
+|switch|p1a: Sneasler|Sneasler, L50, M|177/177
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Incineroar|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|95/100
+|cant|p2b: Kingambit|flinch
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|45/177
+|-damage|p2a: Staraptor|63/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|56/177|[from] Grassy Terrain
+|-heal|p1b: Incineroar|151/202|[from] Grassy Terrain
+|-heal|p2b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798731513
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Incineroar|Flare Blitz|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|62/100
+|-damage|p1b: Incineroar|127/202|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|67/177|[from] Grassy Terrain
+|-heal|p2a: Basculegion|68/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|139/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798731515
+|switch|p1b: Floette|Floette-Mega, L50, F|33/181
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Kingambit
+|move|p2a: Basculegion|Liquidation|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|-weather|none
+|-heal|p1a: Sneasler|78/177|[from] Grassy Terrain
+|-heal|p2a: Basculegion|74/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798731517
+|switch|p1b: Rillaboom|Rillaboom, L50, M|175/175
+|switch|p2b: Staraptor|Staraptor-Mega, L50, M|63/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|6
+|
+|t:|1798731524
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|21/100
+|move|p2b: Staraptor|Brave Bird|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|
+|-heal|p1a: Sneasler|89/177|[from] Grassy Terrain
+|-heal|p2a: Basculegion|80/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798731524
+|switch|p1b: Incineroar|Incineroar, L50, F|139/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|turn|7
+|
+|t:|1798731527
+|move|p1a: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|52/100
+|-status|p2a: Basculegion|slp
+|cant|p2a: Basculegion|slp
+|move|p1b: Incineroar|Parting Shot|p2a: Basculegion
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2a: Basculegion|spa|1
+|
+|-heal|p1a: Sneasler|100/177|[from] Grassy Terrain
+|-heal|p2a: Basculegion|58/100 slp|[from] Grassy Terrain
+|-heal|p1b: Incineroar|151/202|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798731530
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|-curestatus|p2a: Basculegion|slp|[msg]
+|move|p2a: Basculegion|Last Respects|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|92/202
+|move|p1b: Incineroar|Throat Chop|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|StockvishTyranitar

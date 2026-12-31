@@ -1,0 +1,172 @@
+|t:|1798728040
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2001
+|player|p2|Opponent|102|1983
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798728049
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798728057
+|move|p1a: Rillaboom|Fake Out|p2a: Whimsicott
+|-damage|p2a: Whimsicott|77/100
+|cant|p2a: Whimsicott|flinch
+|move|p1b: Sneasler|Rock Slide|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Whimsicott|45/100
+|-damage|p2b: Kingambit|91/100
+|move|p2b: Kingambit|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|120/204
+|
+|-heal|p2a: Whimsicott|51/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|132/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|97/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798728066
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Rillaboom|Grassy Glide|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|21/100
+|move|p1b: Sneasler|Dire Claw|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|2
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|move|p2b: Kingambit|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|51/204
+|
+|-heal|p2b: Kingambit|100/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|63/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798728067
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798728074
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|77/100
+|move|p2a: Regidrago|Draco Meteor|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Kingambit|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2a: Regidrago|83/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798728074
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|turn|4
+|
+|t:|1798728079
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Regidrago|Draco Meteor|p1b: Sneasler|[miss]
+|-miss|p2a: Regidrago|p1b: Sneasler
+|move|p1b: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Kingambit
+|move|p1a: Floette|Moonblast|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798728080
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|turn|5
+|
+|t:|1798728083
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Charizard|Heat Wave|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Floette|76/173
+|move|p1a: Floette|Moonblast|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|56/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Floette|86/173|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798728085
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798728087
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798728089
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Charizard
+|-crit|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|win|StockvishMetagross
