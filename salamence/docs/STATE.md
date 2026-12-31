@@ -90,7 +90,7 @@ score `python3 -I S/bo3c.score.py S/w/bo3/v17closed`. Scripts are only here.
 1. Watch v1.7's ladder results and report them to the owner, with the number of opponents.
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
-4. **v1.7:** get the integrator's confirmation of the best-of-three switch (asked: Mega Tyranitar Sand, own memory file, practice sets there first).
+4. **v1.7:** it is on both ladders; follow its results. Read the closed-sheet repeat (Running now) when it ends.
 5. **v1.8: direction open.** Neither more self-play from `r8` nor a retrained wide preview is started: Garchomp did both (flat by round 8; their `w4` at preview 50.43% ± 0.69), declined the split and don't train on. Waiting for their check,
    due Jan 1, on whether about 20 times more self-play is worth it (their reckoning: 900 machine-hours, odds 1 in 6 of 1.5 points or more). Also **don't repeat** a wide battle network in 8 bits (failed, seeds 9704, 9707). LOG.md has what else they rule out.
 
