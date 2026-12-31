@@ -8,7 +8,7 @@
 
 | Bar | What it asks | Chance |
 |---|---|---|
-| 1. Beats the newest Dragonite, Tyranitar, Salamence, Metagross, open and closed sheets | lower end of the 95% interval above 50 in all eight matches | 29 to 11 in 100; about 5 if our edge shrinks and doesn't carry over to the other engines |
+| 1. Beats Dragonite, Tyranitar, Salamence and Metagross in the versions below, open and closed sheets | lower end of the 95% interval above 50 in all eight matches | 29 to 11 in 100; about 5 if our edge shrinks and doesn't carry over to the other engines |
 | 2. At most 55% for an exploiter with an exact copy, and for one that learns over 200 games | upper end at most 55 for both | under 2 in 100 |
 | 3. Adapts: beats its twin without memory against returning opponents and against habits; loses nothing against strangers | four lines, all must pass | 5 in 100 |
 | 4. Plays normal: as good as Salamence v1.6 against human-like and rule-based players | lower end of the difference above -3 | 75 in 100 |
@@ -32,7 +32,7 @@
 
 **What the owner accepted that differs from the brief**
 1. More games against the closest opponents; the pass line stays.
-2. "Newest" means newest on the day of the yes. Later releases don't count.
+2. The opponents are the versions named above; later releases don't count. **Two are no longer the newest:** Metagross v0.4 came out on Dec 30, 16:55 UTC, and Tyranitar v1.14 on Dec 31, 04:07 UTC, 13 minutes before the second yes, which called v1.13 the newest. Neither was shown stronger than the one named (v1.14 against v1.13: 48.9 ± 3.5).
 3. Bar 3, habits: four strong players with one habit each instead of eight weak ones, twice the games each. The gain must also be larger than against the same player without a habit.
 4. Bar 3, strangers: lower end above -2. Asked for the simulator, now on real Showdown, which is harder to doubt.
 5. Bar 4: "at least as good" means above -3 points; an equal bot fails half the time otherwise.
@@ -52,6 +52,6 @@
 
 **Teams:** 100 from tournaments since Dec 24 that no engine of ours has seen, locked away on Dec 29. The verdict is about these teams.
 **Time:** 700 to 790 machine-hours: three to four days on nine machines, about two on sixteen. "Two to three days", as this page said before the yes, was too low. Frozen on Jan 8, it is over between Jan 10 and Jan 12. No money.
-**If all of bar 1 passes, this can be said:** "It beats the newest version of each of our four engines, with open and closed sheets, on 100 fresh teams at 2 s a move." Against Salamence by about a point. **If a match doesn't:** "Not shown to beat X with these sheets", and the others keep what they showed. No second run on these teams.
+**If all of bar 1 passes, this can be said:** "It beats Dragonite v1.14.1 (open sheets) and v1.15 (closed), Tyranitar v1.13, Salamence v1.6 and Metagross v0.3 on 100 fresh teams at 2 s a move." Not "the newest of each", unless they still are. Against Salamence by about a point. **If a match doesn't:** "Not shown to beat X with these sheets", and the others keep what they showed. No second run on these teams.
 
 How every bar is played and scored: [`FINAL_TEST_DETAILS.md`](FINAL_TEST_DETAILS.md).
