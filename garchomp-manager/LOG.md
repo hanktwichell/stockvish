@@ -1280,3 +1280,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Meaning:** our newest build and v1.7 are the same engine but for the rounding of two networks. We beat v1.6 by 0.8 ± 0.7; we aren't shown to beat v1.7 and don't expect to.
 - **Known before the freeze:** v1.7 scored 58.6% [55.9, 61.3] against Dragonite v1.15 and 53.5% [50.9, 56.1] against Tyranitar v1.13, closed sheets, 1 s. Two of bar 1's eight matches are hinted at; no choice of ours rests on it.
 - **Accepted:** Salamence's 210 new teams count as spent for g4's strength test.
+
+## 2026-12-31 13:45: Fault search, second look: no fault in 16,600 games
+
+- **Raw 2eb327d89, recounted by me with my own script:** same games, moves and times as the builder's look, no fault. Under one in 5,500 games (95%), one in 6,800 with g4's earlier 4,000. It is g4 against itself: faults that only other engines bring out aren't covered.
+- Paused while track 1 uses the machines.
