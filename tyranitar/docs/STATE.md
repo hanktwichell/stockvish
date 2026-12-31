@@ -12,7 +12,7 @@ passes**, and that build's checks are running. **v1.13 stays on both ladders unt
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
 |---|---|---|---|---|
-| v1.14.0 | **owner's exception, final checks running**; not sent yet | `8bed8831f` (with `origin/main` merged, `3c1138e65`); `S/te42` | v1.13's code with four refitted predictors | 391-409 (48.9% ± 3.5) against v1.13: failed condition 1; rivals within the error |
+| v1.14.0 (`cand17`) | **owner's exception, final checks running**; not sent yet | `8bed8831f` (with `origin/main` merged, `3c1138e65`); `S/te42` | v1.13's code with four refitted predictors | 391-409 (48.9% ± 3.5) against v1.13: failed condition 1; rivals within the error |
 | v1.13.0 | **in play on both ladders** since 02:18 Dec 30; the baseline for v1.14 (`S/te41`) | `b259b8a74`, merged to `main` as `8c0ebfd11` | v1.12 with `data/moves.net` embedded, `see=6`, `first=24`; ladder settings as v1.12's | 865-735 (54.1% ± 2.4, z 3.25) against v1.12 at 2 s; more below |
 | v1.12.0 | replaced on both ladders by v1.13 | `fb5280ef8` (`main`: `c4cf797ed`) | ladder settings below | [PLAYER.md](PLAYER.md), v1.12 |
 | v1.11.0 | old; the baseline in part of the figures below | `61d36946a` | [PLAYER.md](PLAYER.md) | 888-712 (55.5% ± 2.4) against v1.10 |
@@ -36,7 +36,6 @@ the 420-game safety run (`S/gateR.sh`; log `S/ready/gateR.log`, marker `S/ready/
   timing and its checks, replace v1.13 on both ladders with the same settings) and Versus. **Fails:** don't send, tell the owner.
 - **The owner (about 03:25 Dec 31),** told plainly that it scored 48.9% ± 3.5 against v1.13: "yes, send v1.14 if the final build passes". **An owner's
   exception to condition 1, not a pass.**
-- v1.14.0's version bump, [PLAYER.md](PLAYER.md) and README are committed. `cand17` below is its engine (`376dcc5e9`, `S/cand17`).
 - **Done 23:38 UTC Dec 30, 800 ladder-setup games against v1.13:** 391-409, **48.9% ± 3.5** (open 48.8 ± 4.9, hidden 49.0 ± 4.9, no errors;
   `python3 S/w17/own.py`). The rule fixed beforehand was at least 50%, no margin. Within the error, so not shown weaker either. No extra games to turn
   it. The ladder evidence is unchanged: previews **+1.09 ± 0.39** points a game, turns within the error.
