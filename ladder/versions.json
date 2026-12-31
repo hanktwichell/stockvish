@@ -1193,7 +1193,7 @@
    "kind": "tyranitar",
    "label": "Stockvish Tyranitar v1.13",
    "start": "2026-12-30T02:18:37Z",
-   "end": null,
+   "end": "2026-12-31T04:07:44Z",
    "accounts": [
     "StockvishTyranitar"
    ],
@@ -1202,7 +1202,7 @@
    "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
    "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "It beat v1.12 865-735 (54.1 ± 2.4%) over 1,600 Showdown games at 2 s a move: 53.1% with open team sheets and 55.0% with closed ones. On the same games as v1.12 it scored 10.0 ± 4.0 points more against Salamence v1.0 and 2.3 ± 3.8 more against Dragonite v1.7.",
-   "notes": "Took over from v1.12 on Dec 30 on both ladders, as the owner asked, with its memory of opponents.",
+   "notes": "Took over from v1.12 on Dec 30 on both ladders, as the owner asked, with its memory of opponents. Best of three went to v1.14 on Dec 31. It had not finished its round with Mega Floette + Mega Garchomp-Z when v1.14 took over.",
    "aces": {
     "account": "StockvishTyranitar",
     "per": 250,
@@ -1220,8 +1220,38 @@
       "team": "Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-30T21:30:54Z",
-      "end": null,
+      "end": "2026-12-31T04:07:44Z",
       "why": "the team v1.12 was playing when v1.13 took over, with 85% of 800 games against simulated ladder opponents"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-1.14",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.14",
+   "start": "2026-12-31T04:07:44Z",
+   "end": null,
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "fa6ba89",
+   "player": "v1.13 with its guesses at what ladder opponents bring and play learned again from newer games",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "On ladder games of Dec 30 it had not learned from, it guessed what the opponent brings right 26.6% of the time (v1.13: 8.0%) and their moves 37.1% (35.4%), worth about 1.1 points of win chance a game at team preview (0.7 to 1.5). It was not shown stronger against v1.13 itself: 391-409 over 800 games (48.9 ± 3.5%), under the 50% its session had set; the owner chose to send it anyway.",
+   "notes": "Took over from v1.13 on Dec 31 on both ladders, as the owner asked, with its memory of opponents.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team S (ladder Snow); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-31T04:07:44Z",
+      "end": null,
+      "why": "v1.13 went 148-102 and v1.12 159-92 with this team, so the versions can be compared"
      }
     ]
    }
@@ -2252,6 +2282,16 @@
    "date": "2026-12-30T21:30:54Z",
    "takes_effect": "now",
    "change": "StockvishTyranitar, round 2: Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads, mixed, for 250 games (the team v1.12 was playing when v1.13 took over, with 85% of 800 games against simulated ladder opponents)."
+  },
+  {
+   "date": "2026-12-31T04:07:44Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.14 takes over best of three on StockvishTyranitar, as the owner asked, with Team S and Tyranitar’s own spreads."
+  },
+  {
+   "date": "2026-12-31T04:07:44Z",
+   "takes_effect": "now",
+   "change": "Tyranitar v1.14 takes over from v1.13, as the owner asked. StockvishTyranitar, round 1: Team S (ladder Snow); Tyranitar spreads, mixed, for 250 games (v1.13 went 148-102 and v1.12 159-92 with this team, so the versions can be compared)."
   }
  ]
 }
