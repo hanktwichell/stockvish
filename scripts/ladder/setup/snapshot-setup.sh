@@ -6,7 +6,7 @@ mkdir -p $D/bo3 $D/teamfiles $D/patches $D/engines $D/switch
 cp $S/ace-queue.json $S/grid.json $S/ace-stockvish{dragonite,tyranitar,salamence,metagross,bot}.json $D/
 cp $S/bo3/stockvish{dragonite,tyranitar,salamence,metagross}.json $D/bo3/
 cp $S/ditto/current.json $D/ditto-current.json
-cp $S/vishy.json $S/vishy.sh $S/vishy-setup.js $D/
+cp $S/start-all.sh $D/ 2>/dev/null; cp $S/vishy.json $S/vishy.sh $S/vishy-setup.js $D/
 cp $S/sxs.json $S/sxs.sh $S/sxs-setup.js $D/ 2>/dev/null
 cp $S/teamfiles/*.txt $D/teamfiles/
 cp $S/{grid-next,shared-links,arms}.js $S/{fix-mem-loop,shared-mem-loop,crashwatch,snapshot-setup}.sh $D/ 2>/dev/null

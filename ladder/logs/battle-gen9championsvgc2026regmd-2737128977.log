@@ -1,0 +1,138 @@
+|t:|1798751688
+|gametype|doubles
+|player|p1|Opponent|101|2067
+|player|p2|StockvishTyranitar|265|2105
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798751695
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Sneasler|Sneasler, L50, M|177/177
+|turn|1
+|
+|t:|1798751698
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Charizard|atk|1
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Charizard|Weather Ball|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|123/202
+|move|p2a: Floette|Dazzling Gleam|p1b: Charizard|[spread] p1a,p1b
+|-resisted|p1b: Charizard|1
+|-damage|p1a: Whimsicott|31/100
+|-damage|p1b: Charizard|72/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798751701
+|move|p2b: Incineroar|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|54/100
+|cant|p1b: Charizard|flinch
+|move|p1a: Whimsicott|Moonblast|p2b: Incineroar
+|-damage|p2b: Incineroar|42/202
+|move|p2a: Floette|Dazzling Gleam|p1a: Whimsicott|[spread] p1a,p1b
+|-resisted|p1b: Charizard|1
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Charizard|29/100
+|faint|p1a: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798751701
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|3
+|
+|t:|1798751704
+|move|p1b: Charizard|Heat Wave|p2b: Incineroar|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Floette|84/181
+|-damage|p2b: Incineroar|0 fnt
+|-status|p2a: Floette|brn
+|faint|p2b: Incineroar
+|move|p1a: Farigiraf|Psychic Noise|p2a: Floette
+|-crit|p2a: Floette
+|-damage|p2a: Floette|9/181 brn
+|-start|p2a: Floette|move: Heal Block
+|move|p2a: Floette|Moonblast|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Floette|0 fnt|[from] brn
+|faint|p2a: Floette
+|upkeep
+|
+|t:|1798751706
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|175/175
+|switch|p2b: Sneasler|Sneasler, L50, M|177/177
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798751708
+|move|p1b: Kingambit|Sucker Punch|p2a: Rillaboom
+|-damage|p2a: Rillaboom|90/175
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Farigiraf|Psychic Noise|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Rillaboom|High Horsepower|p1a: Farigiraf
+|-damage|p1a: Farigiraf|63/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Farigiraf|70/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|100/175|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798751710
+|move|p2a: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2a: Rillaboom|48/175|[from] Recoil
+|
+|win|StockvishTyranitar
