@@ -932,3 +932,21 @@ v1.6 minus v1.4: **+23 +- 66** points of rating. The rule asked for v1.4 back on
 - Open minus closed, paired by set over 1,000 pairs: **+0.7 +- 2.7**. It holds 0, so by the rule open sheets aren't shown to matter.
 - So v1.7 beats v1.6 head to head with either kind of sheet. By the rule the level result against the other engines (+0.25, -2.4 to +2.9) then comes from the opponents or the time; but its interval also holds a gain of 2 points a game, about what the head-to-head games show, so chance alone could explain it.
 - Every set of both runs, without the games' logs: `match/results/bo3_v17_v16.tsv` (pair, set of the pair, seed, sheets, v1.7's team, v1.6's team, whether v1.7 won the set, winner of each game).
+
+**Versus's round of v1.7 is complete** (23:20 UTC, Dec 31; read in their result pages, `versus/results/` on `claude/optimistic-fermi-8y2jab`, not recounted). 2 s a move, previews of 35 searches, no AMX, 15 teams, 225 pairings; v1.7's share, and v1.6's in the same pairings:
+
+| Opponent | Sheets | v1.7 | v1.6 | Difference |
+|---|---|---|---|---|
+| Dragonite v1.16 | closed | 1,184-1,066, 52.6 +- 2.0 | | |
+| Dragonite v1.16 | open | 1,007-1,018, 49.7 +- 2.1 | | |
+| Tyranitar v1.14 | closed | 1,229-1,021, 54.6 +- 2.0 | 52.0 | +2.6 +- 2.7 |
+| Tyranitar v1.14 | open | 1,081-944, 53.4 +- 2.2 | 51.8 | +1.6 +- 2.9 |
+| Metagross v0.4 | closed | 1,509-741, 67.1 +- 2.0 | 65.1 | +2.0 +- 2.5 |
+| Metagross v0.3 | open | 1,155-870, 57.0 +- 1.9 | 55.9 | +1.1 +- 2.7 |
+
+- Each difference is within chance. The four together, weighted by their intervals, give **+1.8 +- 1.3** (our own sum, not planned beforehand; the same 15 teams in all four, so it says nothing of other teams). That fits the 2 points a game seen head to head.
+- Dragonite v1.16 plays v1.7's moves, so level or a little ahead is what is expected there.
+- Elo 1950 +- 23 (v1.6 1936 +- 21). No fallback; in 7 games with closed sheets against Dragonite and 6 against Metagross one preview ran without its wide network.
+- The brief's 65% isn't met against Dragonite or Tyranitar. Dragonite v1.17 against v1.7, closed, is still being played.
+
+**v1.7 on the ladder so far** (integrator, 22:13 UTC, Dec 31; counts only): Team S Snow 110-52 of 162, 65-31 before the machine change and 45-21 after, 6 opponents in each part. Best of three 33-6 against 2 opponents. No fallback, time-out or refused choice. To be read at 250 games.
