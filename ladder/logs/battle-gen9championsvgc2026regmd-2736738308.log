@@ -1,0 +1,171 @@
+|t:|1798677480
+|gametype|doubles
+|player|p1|Stockvishy|101|1988
+|player|p2|Opponent|acetrainerf|2023
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798677488
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798677491
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Sneasler
+|-damage|p1b: Sneasler|91/155
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798677491
+|switch|p1b: Raichu|Raichu, L50, F|167/167
+|turn|2
+|
+|t:|1798677496
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Raichu|Encore|p1a: Kingambit
+|-start|p1a: Kingambit|Encore
+|move|p1b: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798677496
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1798677499
+|move|p2b: Sneasler|Fake Out|p1b: Raichu
+|-damage|p1b: Raichu|132/167
+|-status|p1b: Raichu|psn|[from] ability: Poison Touch|[of] p2b: Sneasler
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Raichu|Encore||[still]
+|-fail|p2a: Raichu
+|cant|p1b: Raichu|flinch
+|
+|-damage|p1b: Raichu|112/167 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798677501
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p2a: Raichu|Encore|p1b: Raichu
+|-start|p1b: Raichu|Encore
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|9/100
+|-status|p2b: Sneasler|par
+|move|p2b: Sneasler|Close Combat|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798677501
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798677504
+|move|p2a: Raichu|Encore||[still]
+|-fail|p2a: Raichu
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|
+|upkeep
+|
+|t:|1798677505
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|6
+|
+|t:|1798677508
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Raichu|Encore|p1a: Basculegion
+|-start|p1a: Basculegion|Encore
+|move|p1a: Basculegion|Last Respects|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|64/100
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798677510
+|move|p2b: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|9/195
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Raichu|Encore|p1b: Kingambit
+|-start|p1b: Kingambit|Encore
+|move|p1a: Basculegion|Last Respects|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|32/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798677512
+|move|p2b: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Raichu|Encore||[still]
+|-fail|p2a: Raichu
+|
+|upkeep
+|turn|9
+|
+|t:|1798677515
+|move|p1b: Kingambit|Sucker Punch|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Opponent
