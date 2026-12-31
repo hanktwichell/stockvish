@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 20:08 UTC
+Updated: 2026-12-31 20:22 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -93,7 +93,7 @@ All on this session's machine. Raw games are only there; results are pushed at e
 
 ## Next steps
 
-- **The machine changed at 19:56 UTC Dec 31** (container restart): now a 2.1 GHz Xeon **with AMX** (CPU hash 90d38fdb), before 2.8 GHz without. All playing engines ran on it at once with their old fast builds and were restarted at 19:58; a few games in progress at 19:55 may have been lost. Rounds under way then (Dragonite v1.16 d-00, Tyranitar v1.14 round 2, Salamence v1.7 round 1, Metagross v0.4 round 3, Ditto) are played on two machines: say so when reading them.
+- **The machine changed at 19:56 UTC Dec 31** (container restart): now a 2.1 GHz Xeon **with AMX** (CPU hash 90d38fdb), before 2.8 GHz without. All playing engines ran on it at once with their old fast builds and were restarted at 19:58; a few games in progress at 19:55 may have been lost. Rounds under way then (Dragonite v1.16 d-00, Tyranitar v1.14 round 2, Salamence v1.7 round 1, Metagross v0.4 round 3, Ditto) are played on two machines: say so when reading them. **A second restart at 20:17 UTC** moved us to a 2.3 GHz Xeon, also with AMX (hash c9999ec8); the bots were back at about 20:19. After any restart: try the engines, then `bash $S/start-all.sh` (in the setup folder), which starts all that should be playing.
 
 - **Dragonite v1.17** (`9b7b26e77`, folder `v1.17`, settings `v117.json`: v1.16's with lshare 0.6) is merged and tested here (same speed as v1.16, practice 10-1 without a fault, 83 client tests pass). It is queued (`next` of stockvishdragonite in `ace-queue.json`) and takes over the normal ladder by itself when v1.16's round 2 (d-00) ends, first with the new Team S. Best of three stays with v1.16 until v1.17's open-sheet test.
 
