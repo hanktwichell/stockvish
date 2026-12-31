@@ -54,7 +54,7 @@ games are played that way, and open sheets change who wins (Salamence does 6 to 
 Running since December 31, 2026: Dragonite v1.17 (`9b7b26e7`) against Salamence v1.7 (`a8775b4b`), Tyranitar v1.14 (`fa6ba893`) and Metagross v0.4 (`ef59aac2`), 2,250 games with closed sheets each, played like the rounds below.
 
 Dragonite v1.17 is v1.16 with one setting changed: at team preview, what its own network thinks of the matchup counts for 0.6 instead of 0.3. Its own test found it about as strong as v1.16 (618-582), so expect a small difference at most.
-It hasn't been tested with open sheets yet; v1.16 stays the newest there.
+With open sheets it lost its own test to v1.16 narrowly (595-605), so v1.16 stays the version for those and v1.17 plays closed sheets only.
 
 ## Salamence v1.7 against the newest versions, without AMX
 
