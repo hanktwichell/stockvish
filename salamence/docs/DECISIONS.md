@@ -376,3 +376,17 @@ entry that overturns one names it.
 ## D80. The preview lead for v1.8 is withdrawn (Dec 31, 13:56)
 - What: the drop reported at 10:28 wasn't real (Dragonite's tool left out part of the opponent's plans). Mixing the look into our preview adds next to nothing and isn't built as a version by itself.
 - Decided: session, on Dragonite's session's correction.
+
+## D81. v1.7 passed for best of three; the integrator is asked to switch (Dec 31, 17:35). Settles D78
+- Why: by D78's rule: 1,091 of 2,000 sets against v1.6 (54.5% ± 1.9), no fault. Stronger than v1.6 head to head with open sheets; level with it in closed sheets against other engines.
+- What: the integrator is asked to put v1.7 in v1.6's place there (Mega Tyranitar Sand, own memory file) after practice sets. Not yet confirmed.
+- Decided: session, by the rule and the owner's standing instruction (D58).
+
+## D82. Ladder results are reported with the number of opponents (Dec 31)
+- Why: over 90% of normal-ladder games are against bots, few of them; v1.4 and v1.6 side by side met the same 14 opponents, so that comparison speaks for those only.
+- Decided: session.
+
+## D83. Proposed direction for v1.8, not started: more self-play from `r8` (Dec 31, about 17:40)
+- What: more self-play from `r8`, with the wide preview network retrained on its play. Garchomp's builder and manager are asked first whether they are training on from `r8`, for its data, and whether a split suits them (they the narrow battle network, we the wide preview). No answer yet.
+- Why: `r8` is the one thing that gave a shown gain. A wide battle network in 8 bits was already tried and failed (seeds 9704 and 9707) and isn't repeated.
+- Decided: proposed by the session; not decided until they answer.
