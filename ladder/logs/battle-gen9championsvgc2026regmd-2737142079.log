@@ -1,0 +1,211 @@
+|t:|1798753882
+|gametype|doubles
+|player|p1|Opponent|102|1967
+|player|p2|StockvishMetagross|170|2073
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798753891
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-block|p2b: Rillaboom|ability: Flower Veil|[of] p2a: Floette
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798753901
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Heatran|atk|1
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798753907
+|move|p2b: Incineroar|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|93/100
+|move|p1a: Regidrago|Draco Meteor|p2b: Incineroar
+|-crit|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Incineroar
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|cant|p1b: Heatran|flinch
+|move|p2a: Floette|Dazzling Gleam|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Heatran|81/100
+|faint|p1a: Regidrago
+|
+|-heal|p1b: Heatran|87/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798753908
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798753913
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Staraptor|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-damage|p1b: Heatran|73/100
+|move|p1b: Heatran|Flash Cannon|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|93/173
+|move|p2a: Floette|Dazzling Gleam|p1a: Staraptor|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-resisted|p1b: Heatran|2
+|-damage|p1b: Heatran|60/100
+|
+|-heal|p1b: Heatran|66/100|[from] Grassy Terrain
+|-heal|p2a: Floette|103/173|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798753916
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|72/100
+|move|p1a: Staraptor|Brave Bird|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1b: Heatran|Heat Wave|p2a: Floette|[spread] 
+|-activate|p2a: Floette|move: Protect
+|-miss|p1b: Heatran|p2b: Sneasler
+|
+|-heal|p1b: Heatran|72/100|[from] Grassy Terrain
+|-heal|p2a: Floette|113/173|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798753920
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|move|p2a: Floette|Dazzling Gleam|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-heal|p2a: Floette|123/173|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798753921
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|6
+|
+|t:|1798753924
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Whimsicott|Charm|p1a: Staraptor
+|-boost|p1a: Staraptor|atk|2
+|move|p2b: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|43/100
+|-status|p1a: Staraptor|slp
+|cant|p1a: Staraptor|slp
+|
+|upkeep
+|turn|7
+|
+|t:|1798753927
+|cant|p1a: Staraptor|slp
+|move|p1b: Whimsicott|Encore|p2a: Floette
+|-start|p2a: Floette|Encore
+|move|p2a: Floette|Protect||[still]
+|-fail|p2a: Floette
+|move|p2b: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|11/100 slp
+|
+|upkeep
+|turn|8
+|
+|t:|1798753930
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|-curestatus|p1a: Staraptor|slp|[msg]
+|move|p1a: Staraptor|Roost|p1a: Staraptor
+|-heal|p1a: Staraptor|61/100
+|-singleturn|p1a: Staraptor|move: Roost
+|move|p2b: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|29/100
+|
+|-heal|p1a: Staraptor|35/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798753934
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Whimsicott
+|-damage|p1b: Whimsicott|78/100
+|cant|p1b: Whimsicott|flinch
+|move|p2b: Sneasler|Dire Claw|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|2
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|upkeep
+|turn|10
+|
+|t:|1798753936
+|move|p1a: Staraptor|Roost|p1a: Staraptor
+|-heal|p1a: Staraptor|85/100
+|-singleturn|p1a: Staraptor|move: Roost
+|move|p2b: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|57/100
+|move|p2a: Rillaboom|Wood Hammer|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2a: Rillaboom|168/204|[from] Recoil
+|
+|win|StockvishMetagross
