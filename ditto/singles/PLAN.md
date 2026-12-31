@@ -357,3 +357,21 @@ The judge let `h6` through and the match did not: the judge only saves matches t
 **Averages, their rule before any is measured**: `h5`, `h6` and `h7` come from the same weights, so their weights can be averaged: no games, no cost in speed. Tried: `m56` (h5, h6), `m57` (h5, h7), `m67` (h6, h7), `m567` (all three). Judged beside `h5` as `h7` was.
 The one with the lowest result loss goes on, if its result loss is better than `h5`'s with its whole 95% range **and** neither its policy loss nor its distance is worse with its whole range (stricter than for `h6`, which was let through and played no better; and four are tried).
 Then the match as `h7`'s would have been (seeds 13001-13004, 13101-13104). Beside them `h2` (128 wide, 3 layers) is put to the distance test, for understanding only: whether size brings a nearer judgement.
+**Measured** (`mean.py`, new), less `h5`: result, policy, distance
+
+| | result | policy | distance |
+|---|---|---|---|
+| `h6` | -0.0053 ±0.0026 | +0.0004 ±0.0004 | -21.2 ±6.9 |
+| `m56` | -0.0039 ±0.0013 | +0.0020 ±0.0003 | -15.6 ±3.6 |
+| `m57` | -0.0004 ±0.0005 | +0.0007 ±0.0004 | -2.5 ±1.9 |
+| **`m67`** | **-0.0043 ±0.0014** | **-0.0001 ±0.0004** | **-16.2 ±4.3** |
+| `m567` | -0.0032 ±0.0010 | +0.0011 ±0.0004 | -12.4 ±3.0 |
+| `h1`, `h3` | | | +27.4 ±6.6, +13.1 ±4.5 |
+| `h2` | | | **+13.2 ±8.5** |
+
+By the rule `m67` plays (the engine reads it as the trainer does, 0 of 10,000 off). It lies between `h6` and `h7`, and `h6` judged as well and did not win, so little is expected.
+**Match** (`mm67.sh`): 1.5's exact spec with either network, 0.3 s, two runs of 6,600 s (seeds 13001-13004, 13101-13104), the second only if the first is not below 50%, read together: whole 95% interval above 50%, clean local server run, `cargo test`: 1.6. No added games.
+
+**What `h2` says**: on the same games as `h1` the larger network stands nearer the truth by some 14 points of squared distance, as much as round 7 brought `h3`. It was dropped for its result loss alone, before this measure was there. And `h7` learnt nothing from games the smaller network had seen the like of. So size may count now that there are more and better games.
+**`h8`, its rule before its training** (`then8.sh`, by itself after `m67`'s match): 128 wide, 3 layers, from `h2`'s weights, three passes over rounds 6 to 9 and `around` (6.2 million positions; no `quick`: `h6` learnt positions from it and no play), at 1e-3; some four hours. Judged beside `h5` on the five files and on distance: result loss or distance better with its whole range, none of result, policy, distance worse with its whole range.
+Then its match (`mh8.sh`) against 1.5's exact spec at equal time. It costs some twice as much a line, and at 0.3 s that weighs more than at the ladder's 2 s, so 0.6 s a choice: up to three runs of 6,600 s (seeds 14001-14004, 14101-14104, 14201-14204), the second and third only if the first is not below 50%, read together: whole 95% interval above 50%, clean local server run, `cargo test`: 1.6. No added games.
