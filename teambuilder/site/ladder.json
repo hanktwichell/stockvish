@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 202,
+  "up": 203,
   "at": "2026-12-31T18"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,17 +128,17 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 3171,
+    "games": 3181,
     "weak": [
      {
-      "mon": "Tatsugiri",
+      "mon": "Dondozo",
       "w": 120,
       "l": 111,
       "pts": -6
      },
      {
-      "mon": "Dondozo",
-      "w": 119,
+      "mon": "Tatsugiri",
+      "w": 121,
       "l": 111,
       "pts": -6
      },
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 5019,
+    "games": 5024,
     "weak": [
      {
       "mon": "Armarouge",
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 5019,
+    "games": 5024,
     "weak": [
      {
       "mon": "Armarouge",
@@ -702,7 +702,7 @@
     }
    ],
    "foes": {
-    "games": 632,
+    "games": 640,
     "weak": [
      {
       "mon": "Excadrill",
@@ -732,14 +732,8 @@
     "good": [
      {
       "mon": "Farigiraf",
-      "w": 64,
-      "l": 34,
-      "pts": 8
-     },
-     {
-      "mon": "Raichu",
-      "w": 53,
-      "l": 20,
+      "w": 66,
+      "l": 35,
       "pts": 8
      },
      {
@@ -749,10 +743,16 @@
       "pts": 7
      },
      {
-      "mon": "Primarina",
-      "w": 58,
-      "l": 32,
-      "pts": 6
+      "mon": "Regidrago",
+      "w": 100,
+      "l": 67,
+      "pts": 7
+     },
+     {
+      "mon": "Raichu",
+      "w": 54,
+      "l": 22,
+      "pts": 7
      }
     ]
    },
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 5019,
+    "games": 5024,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 5019,
+    "games": 5024,
     "weak": [
      {
       "mon": "Armarouge",
@@ -2721,9 +2721,9 @@
       "pts": 7
      },
      {
-      "mon": "Farigiraf",
+      "mon": "Garchomp",
       "w": 51,
-      "l": 29,
+      "l": 25,
       "pts": 7
      }
     ]
@@ -3039,7 +3039,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-31T21:40:46.000Z",
+ "trialsTo": "2026-12-31T21:51:10.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3401,27 +3401,27 @@
     "games": 2033,
     "weak": [
      {
-      "mon": "Tatsugiri",
-      "w": 71,
-      "l": 108,
-      "pts": -13
-     },
-     {
       "mon": "Dondozo",
       "w": 71,
       "l": 108,
       "pts": -13
      },
      {
-      "mon": "Froslass",
-      "w": 170,
-      "l": 191,
+      "mon": "Tatsugiri",
+      "w": 71,
+      "l": 108,
+      "pts": -13
+     },
+     {
+      "mon": "Kangaskhan",
+      "w": 32,
+      "l": 37,
       "pts": -7
      },
      {
-      "mon": "Gardevoir",
-      "w": 35,
-      "l": 40,
+      "mon": "Torkoal",
+      "w": 70,
+      "l": 67,
       "pts": -7
      }
     ],
@@ -3575,7 +3575,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1095,
+    "games": 1101,
     "weak": [
      {
       "mon": "Froslass",
@@ -3584,13 +3584,13 @@
       "pts": -7
      },
      {
-      "mon": "Tatsugiri",
+      "mon": "Dondozo",
       "w": 72,
       "l": 47,
       "pts": -6
      },
      {
-      "mon": "Dondozo",
+      "mon": "Tatsugiri",
       "w": 72,
       "l": 47,
       "pts": -6
@@ -3760,15 +3760,15 @@
       "pts": -8
      },
      {
-      "mon": "Salamence",
-      "w": 54,
-      "l": 100,
-      "pts": -7
-     },
-     {
       "mon": "Delphox",
       "w": 51,
       "l": 96,
+      "pts": -7
+     },
+     {
+      "mon": "Salamence",
+      "w": 54,
+      "l": 100,
       "pts": -7
      }
     ],
@@ -3924,27 +3924,27 @@
     "games": 2033,
     "weak": [
      {
-      "mon": "Tatsugiri",
-      "w": 71,
-      "l": 108,
-      "pts": -13
-     },
-     {
       "mon": "Dondozo",
       "w": 71,
       "l": 108,
       "pts": -13
      },
      {
-      "mon": "Froslass",
-      "w": 170,
-      "l": 191,
+      "mon": "Tatsugiri",
+      "w": 71,
+      "l": 108,
+      "pts": -13
+     },
+     {
+      "mon": "Kangaskhan",
+      "w": 32,
+      "l": 37,
       "pts": -7
      },
      {
-      "mon": "Gardevoir",
-      "w": 35,
-      "l": 40,
+      "mon": "Torkoal",
+      "w": 70,
+      "l": 67,
       "pts": -7
      }
     ],
@@ -4107,15 +4107,15 @@
       "pts": -11
      },
      {
-      "mon": "Indeedee-F",
-      "w": 12,
-      "l": 18,
-      "pts": -9
-     },
-     {
       "mon": "Tyranitar",
       "w": 7,
       "l": 13,
+      "pts": -9
+     },
+     {
+      "mon": "Indeedee-F",
+      "w": 12,
+      "l": 18,
       "pts": -9
      },
      {
@@ -4267,17 +4267,17 @@
    },
    "sim": null,
    "foes": {
-    "games": 3171,
+    "games": 3181,
     "weak": [
      {
-      "mon": "Tatsugiri",
+      "mon": "Dondozo",
       "w": 120,
       "l": 111,
       "pts": -6
      },
      {
-      "mon": "Dondozo",
-      "w": 119,
+      "mon": "Tatsugiri",
+      "w": 121,
       "l": 111,
       "pts": -6
      },
@@ -4444,7 +4444,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 5019,
+    "games": 5024,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4620,17 +4620,17 @@
    },
    "sim": null,
    "foes": {
-    "games": 3171,
+    "games": 3181,
     "weak": [
      {
-      "mon": "Tatsugiri",
+      "mon": "Dondozo",
       "w": 120,
       "l": 111,
       "pts": -6
      },
      {
-      "mon": "Dondozo",
-      "w": 119,
+      "mon": "Tatsugiri",
+      "w": 121,
       "l": 111,
       "pts": -6
      },
@@ -4818,9 +4818,9 @@
       "pts": -12
      },
      {
-      "mon": "Garchomp",
-      "w": 65,
-      "l": 68,
+      "mon": "Kangaskhan",
+      "w": 14,
+      "l": 22,
       "pts": -11
      }
     ],
