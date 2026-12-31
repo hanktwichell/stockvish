@@ -1,0 +1,144 @@
+|t:|1798697005
+|gametype|doubles
+|player|p1|Stockvishy|101|2123
+|player|p2|Opponent|101|2070
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798697014
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|215/215
+|switch|p1b: Raichu|Raichu, L50, F|161/161
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798697017
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|93/100
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|cant|p2a: Regidrago|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798697020
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Froslass|Shadow Ball|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|101/215
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|154/215|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|61/100
+|-heal|p1a: Annihilape|199/215|[from] drain|[of] p2a: Regidrago
+|move|p2a: Regidrago|Draco Meteor|p1a: Annihilape
+|-damage|p1a: Annihilape|27/215
+|-unboost|p2a: Regidrago|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798697022
+|move|p1b: Raichu|Zap Cannon|p2b: Froslass
+|-damage|p2b: Froslass|40/100
+|-status|p2b: Froslass|par
+|move|p1a: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|28/100
+|-heal|p1a: Annihilape|72/215|[from] drain|[of] p2a: Regidrago
+|move|p2a: Regidrago|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|40/161
+|-unboost|p2a: Regidrago|spa|2
+|move|p2b: Froslass|Blizzard|p1a: Annihilape|[spread] p1a,p1b
+|-damage|p1a: Annihilape|14/215
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798697023
+|switch|p1b: Rillaboom|Rillaboom, L50, M|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798697025
+|cant|p2b: Froslass|par
+|move|p1a: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-heal|p1a: Annihilape|54/215|[from] drain|[of] p2a: Regidrago
+|faint|p2a: Regidrago
+|move|p1b: Rillaboom|Wood Hammer|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-damage|p1b: Rillaboom|176/199|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Annihilape|67/215|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|188/199|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798697026
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798697029
+|move|p2a: Sneasler|Fake Out|p1b: Rillaboom
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|141/199
+|move|p1a: Annihilape|Drain Punch|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-heal|p1a: Annihilape|171/215|[from] drain|[of] p2b: Kingambit
+|faint|p2b: Kingambit
+|cant|p1b: Rillaboom|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Annihilape|184/215|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|153/199|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798697031
+|move|p2a: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|157/215
+|move|p1a: Annihilape|Rage Fist|p2a: Sneasler
+|-enditem|p2a: Sneasler|Focus Sash
+|-damage|p2a: Sneasler|1/100
+|move|p1b: Rillaboom|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Stockvishy
