@@ -96,3 +96,10 @@ Same numbers in the engine to 1e-6. Idle, without tiles, features included, batc
 
 ## `q128` in play (the rule of `t128`'s matches, as set above)
 `match.sh`: 400 ms a move for both, no tiles, 2,000 games (seed 95). 50.5% or more: 4,000 more on seed 96, whose 95% range must lie above 50%. Then full time against v0.4 before it is offered for the ladder.
+
+**Result (Dec 31, 15:50 UTC): 49.6% ± 1.7 (50.1 and 49.1 in the two halves): under 50.5%, so `q128` does not replace n122 in battle at equal time.**
+
+## Is it the judging or the cost? (written Dec 31, before the runs)
+Same two networks, same fours, equal numbers of steps instead of equal time, each 4,000 games at 100 steps (seed 97) and 2,000 at 400 steps (seed 98). Measuring only: neither puts anything on the ladder.
+- 95% range above 50% at either: it judges better and its cost eats that up. Next is a cheaper network of the design (64 wide, same 600,000 games), and `q128` for the team preview, each with its own rule.
+- Not above 50% at both: a better forecast of the result does not make better play here, and no further network of this kind is trained for battle.
