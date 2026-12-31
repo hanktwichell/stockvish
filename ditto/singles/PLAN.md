@@ -407,3 +407,4 @@ It judges better by every measure and plays level at equal time, with some half 
 2. Range holds 50% and its upper end is below 53%: judgement as now measured is worth little in play against ourselves. No more networks trained for these measures; next is what the search does with them, and play against people.
 3. Neither: unclear; a second run of the same length (seeds 16101-16104), read together, and then the nearer of the two.
 - **`eq9`, first run (16001-16004)**: 51.8% ±2.5 (1,266 games, 380 against 186 ms a choice), [49.3, 54.3]: the third case, unclear. The second run (16101-16104) began 22:43 UTC Dec 31, to be read together with it.
+- **1.6 on the ladder at 291 games** (23:17 UTC Dec 31): 182-109, performance **2382 ±47**, mean opponent 2273, peak 2496. Best first figures of any version; 58 ±54 above 1.5 (2324 ±27), a hint only: 1.3 and 1.4 also looked better or worse early than they ended. Its machine changed twice during these games (19:56, 20:17 UTC).
