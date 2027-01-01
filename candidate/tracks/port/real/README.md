@@ -1,0 +1,37 @@
+# The reader on real Showdown (`g5`, a trial): checks, and the rule of its real test
+
+**What it is.** `g4` and one thing more: what a *returning* opponent replies to our six with theirs, learned from Showdown's log alone. It is the measured form `seen` of [`../README.md`](../README.md), carried over by track 1's `PORT.md`. Patch: `../../../build/g5.patch`. Switch: `rd=DIR` in the harness's spec; without it nothing new is sent and the program plays as `g4`. It isn't a candidate and doesn't go to the ladder.
+
+**What it can't do:** anything against somebody met for the first time. What a pass is worth: [`../../../docs/READER_MATCH.md`](../../../docs/READER_MATCH.md).
+
+## Checks
+| Check | Needed | Result |
+|---|---|---|
+| The log read on real Showdown (`reading.js`), 12,000 games of random play, tournament teams | none wrong | **passed**: 210,380 replies, none wrong; whole 54%, in part 40%, nothing 6% |
+| The same in 200 first games between engines | none wrong | **passed**: whole 62%, in part 33%, nothing 5%; no option of ours fits: open 5%, closed 9% |
+| A first meeting is `g4` (`first.sh`): 200 recordings, 2,343 decisions, 60 steps, fixed seed, previews left out | none differs, also with a broken file | **passed** |
+| The measured learner's sums, bit for bit (`same.py`): 20 runs of 100 games, open and closed, written out and read in again after every game | no difference | running, see the log |
+| Extra time | under 5 ms a move, under 2 s after a game | 0.05 ms a move; after game 100 not seen yet |
+| The runner: stop and go on, both arms, two seconds a move | no fault | to be tried |
+
+Two errors came out in the first check and were mended before it was passed: a team with a Zoroark after its unmasking, and a Tatsugiri swallowed by Dondozo while it had chosen a switch.
+
+## The real test. Rule written Jan 1, 2027, before any counted game and before any score of `copy2` or `switcher2`
+**Played only if** both of those hold and the manager says go. The two tests against fooling ([`../fool/`](../fool/README.md)) come after it; track 1's `PORT.md` had them before it, but they cost several times as much and are less likely to end the road.
+- **Who:** the reader (`g5` with `rd=`) and its twin (the same program without it), both with `g4`'s own memory, 2 s a move, 6.8 s at preview. Against Metagross's search with n76 and Salamence's with a64, which remember nothing.
+- **How many:** 40 runs of 100 games for each arm, 20 against each engine, one pair of development teams throughout a run, then an empty memory. Two runs have the same teams with the sides swapped and count as one. Half open, half closed sheets. Both arms of a run play at the same time on the same machine, with the same teams, seats and seeds (920101 and 920102). 8,000 games in all, ten machines.
+- **The number:** the reader's share of points less its twin's, over both engines. **Under +1 in the middle: the reader is dropped.** +1 or more: on to the deciding match. One look, `read_real.py`, when all ten parts say ALL DONE and the raw files are committed.
+- **A fault** of the port (a move refused that could have been foreseen, a timeout, a crash, a move over 3 s, a preview over 8 s, a reply read wrongly) stops the road until it is explained, whatever the number.
+- **Nothing is added:** no second form, no other length, no more games near the line.
+- **Expected:** +2.5 (-1 to +6), interval about ± 2.6. Odds that it goes on: 75%. With a true gain of +3.7 it would nearly always, with none still about one time in five. So a pass here shows little; it only keeps a clear failure out of the deciding match.
+
+Play: `bash real.sh PART WORKDIR [HUBW]`. Trial: `TRY=1`. Read: `python3 read_real.py DIR`.
+
+| File | Use |
+|---|---|
+| `read.rs` | the learner, the same file as in the patch |
+| `truth.js`, `reading.js` | what the opponent really chose against what the log was read as |
+| `first.sh` | first meetings, `g5` against `g4` |
+| `same.py` | makes the program that compares `read.rs` with `../src/reader.rs` after every step |
+| `series.js`, `real.sh`, `read_real.py` | one run, a machine's part, the one look |
+| `meetings.py` | how often the same two sixes met again on the ladder; prints no name |

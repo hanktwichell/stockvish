@@ -3802,3 +3802,21 @@ Part 0 has played `ceil1` since 02:02 UTC; parts 1 to 9 ordered at 02:05. The ol
 - **Means:** seeing less costs part of the gain, not all. The check sorts out a clear loss and doesn't prove +3; redrawing the pairs of runs puts the middle under +3 in a fifth of the cases.
 - **Doesn't mean** anything for changing teams (bar 1), people, or 2 seconds on Showdown.
 - **Next:** `copy2` ordered at 05:02 on all ten machines, about 7 to 8 hours, then `switcher2`. Meanwhile I write the Showdown port by track 1's `PORT.md` on machine 0. With a gain like this one, the port's test (+1 in the middle of 4,000 games a side) and the deciding match (99% lower end above 0) will be hard to pass: I now give the whole road to the build of Jan 8 about 15 in 100.
+
+
+## 05:50: the reader ported to Showdown (`g5.patch`, a trial, not a candidate); what it would mean for the deciding match and bar 2
+**Done by track 1's `PORT.md`, on `g4`, pushed at `5a8398d2b`** ([`../tracks/port/real/`](../tracks/port/real/)). Nothing of it is counted or kept before `copy2` and `switcher2` hold.
+| Check | Result |
+|---|---|
+| The log read on real Showdown, 12,000 games of random play on tournament teams | 210,380 replies, none read wrongly; whole 54%, in part 40%, nothing 6% |
+| The same in 200 first games between engines | none wrong; whole 62%, in part 33%, nothing 5%; no option of ours fits: open 5%, closed 9% (simulator 4.4%) |
+| A first meeting is `g4`: 200 recordings, 2,343 decisions at fixed steps and seed | none differs, also with a broken file |
+| The same sums as the measured learner, bit for bit, written out and read in again after every game | 900 of 2,000 games so far, no difference; still running |
+| Extra time | 0.05 ms a move; after a game 0 to 3 ms, after game 100 not seen yet |
+- **Two errors of mine found by the first check and mended before it was passed:** a team with a Zoroark read as "nobody there" once unmasked, and a Tatsugiri swallowed by Dondozo while it had chosen a switch.
+- **Not yet tried:** two seconds a move, and the runner of the real test.
+- **Seen on the way, left alone:** on Showdown `g3` and `g4` forget their view of a turn when a replacement is asked for within it. So their guess at the kind of player learns nothing from turns in which one of ours fell; the simulator's twin always learns. `g4` stays as it is.
+
+**Page on the deciding match** ([`READER_MATCH.md`](READER_MATCH.md)), written before any score of `copy2`. For somebody met for the first time the reader changes nothing. My first version said many ladder opponents are our own engines; wrong, none of the 457 is, corrected before the commit.
+
+**`cleanq`, the fault search without tiles:** unit 2013 clean, so 1,000 games, no fault (slowest move 2,593 ms, preview 7,127 ms over all). Stopped before unit 2014 to free machine 0 for building. A count, not a look.

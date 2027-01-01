@@ -1,0 +1,31 @@
+#!/bin/bash
+# run.sh STAGE PART WORKDIR [HUBW]: part PART (0 to 9) of a test against fooling (README.md; STAGE copy or student), on one of our machines; WORKDIR is a folder of its own. Fixed steps, but previews go by the clock: nothing else may compute beside it.
+# Parts belong to branches as in ../run.sh: 0 claude/garchomp-track-1, 1 to 8 claude/garchomp-helper-1 to 8 (they name HUBW, the work folder whose keep/ holds everything on their branch), 9 claude/garchomp-track-6.
+# Makes the bench (../setup.sh) and the program (make.py), plays a small fixed set and stops if it comes out differently here (TRY=1: ends there; SUM=1: prints it), then whole runs, both arms on this machine. Goes on after a stop. Shows no score.
+# Raw files go unread to the machine's own branch every hour and at the end. ALL DONE is written only once the branch holds the same bytes as this machine.
+set -e; cd "$(dirname "$0")"; H=$PWD; G=${1:?}; K=${2:?}; W=${3:?}; V=; unset SHOW KEEP WATCH SHEETS FIRST STEPS ASTEPS VMS; [[ $W = /* && ${4:-/} = /* ]] || { echo "full paths, please"; exit 1; }; mkdir -p "$W/logs"; [ $(nproc) -ge 4 ]; [[ $K =~ ^[0-9]$ && $G =~ ^(copy|student)$ ]]
+RO=$(git rev-parse --show-toplevel); case $K in 0) ME=claude/garchomp-track-1;; 9) ME=claude/garchomp-track-6;; *) ME=claude/garchomp-helper-$K;; esac
+if [ "$TRY$SUM" = "" ]; then if [ $K = 0 ] || [ $K = 9 ]; then [ "$(git branch --show-current)" = $ME ] || { echo "part $K is played on $ME"; exit 1; }
+  else V=${4:?a helper needs HUBW}; [ -s $V/keep/status.txt ] || { echo "$V/keep/status.txt isn't there"; exit 1; }; git fetch -q origin +refs/heads/$ME:refs/fool/me; [ "$(git cat-file -p refs/fool/me:swarm/status.txt | head -1)" = "$(head -1 $V/keep/status.txt)" ] || { echo "$V/keep is not the folder of $ME"; exit 1; }
+    for f in $(git -C $RO ls-tree -r --name-only refs/fool/me -- swarm/ | sed 's,^swarm/,,'); do [ -e $V/keep/$f ] || { echo "$f stands on $ME but not in $V/keep: saving would delete it"; exit 1; }; done; fi; fi
+[ "$SMALL" = 1 ] || { grep -q amx_tile /proc/cpuinfo && grep -q avx512_vnni /proc/cpuinfo; } || { echo "no AMX or no VNNI"; exit 1; }
+exec 8> $W/lock; flock -n 8 || { echo "already running here"; exit 1; }
+if [ "$SMALL" != 1 ]; then bash ../setup.sh $W/target $W/nets > $W/logs/setup.txt 2>&1 8>&- || { tail -5 $W/logs/setup.txt; exit 1; }; fi; python3 make.py $W/src; [ "$(cat $W/src/c/t/x/src/*.rs | sha256sum | cut -c1-16)" = "$(cat src.sum)" ] || { echo "not the program of src.sum"; exit 1; }
+RUSTFLAGS="-C target-cpu=native" CARGO_TARGET_DIR=$W/target cargo build --release --manifest-path $W/src/c/t/x/Cargo.toml > $W/logs/build.txt 2>&1 8>&- || { tail -5 $W/logs/build.txt; exit 1; }; P=$W/target/release/fool; export NETS=$W/nets; TE=$H/../../../lab/w/mg/metagross/teams/dev.txt
+# the exploiters have five times the victim's steps in all, as they have 10 s against 2 s in bar 2: the copy asks six times with half the victim's steps and searches 3,600 of its own
+go() { local a=$1 v=$2 s=$3 x; if [ $a = copy ]; then x="copy:asks=6:askms=$((s / 2)):trust=0.75:pvasks=$4:pvaskms=300:steps=$((2 * s))"; else x=student; fi; STEPS=$s ASTEPS=$((5 * s)) AMS=$((5 * s)) $P $v $x $TE same:$5 $6 $7 $8 $9; }
+# the same program? previews without a clock, 60 steps, trial seed; everything but the times
+C=$(mktemp -d $W/same.XXXX); Y=$(for a in copy student; do for v in twin read; do VPV=0 APV=1 go $a $v 60 0 5 4 4 920900 $C/$a.$v; sort -n -k1,1 -k2,2 $C/$a.$v | awk '{$7 = $8 = $9 = $11 = $12 = $13 = $14 = ""; print}' | sha256sum | cut -c1-16; done; done)
+[ "$SUM" != 1 ] || { echo "$Y"; exit 0; }; [ "$Y" = "$(cat same.sum)" ] || { echo "PLAYS DIFFERENTLY: $Y, wanted $(cat same.sum)"; exit 1; }; [ "$TRY" != 1 ] || { echo "same program"; exit 0; }
+read -r _ R T _ Z < <(grep "^$G " size.txt); [ -n "$Z" ]; N=$((R / 10)); [ $((N % 4)) = 0 ]
+idle() { awk '/^cpu /{print $5 + $6, $2 + $3 + $4 + $5 + $6 + $7 + $8 + $9}' /proc/stat; }; read -r a b < <(idle); sleep 10; read -r c d < <(idle); [ $((10 * (c - a))) -ge $((9 * (d - b))) ] || { echo "something computes here"; ps -eo pcpu,etime,args --sort=-pcpu | head -5 | cut -c1-120; exit 1; }
+A=$((K * N)); E=$((A + N)); O=$W/fool/$G; mkdir -p $O; say() { echo "$(date -u '+%d %H:%M') fool $*" | tee -a $O/$G.$K.status; }
+save() { local r=$O/send f p; mkdir -p $r; cp $O/$G.$K.status $r/; for a in twin read; do xz -9c $O/$G.$K.$a.txt > $r/$G.$K.$a.txt.xz; done
+  if [ -n "$V" ]; then p=swarm/fool; mkdir -p $V/keep; for f in $r/$G.$K.*; do cp $f $r/fool.${f##*/}; done; p=swarm; python3 $RO/candidate/lab/swarm/hub.py $V $RO $ME $ME put $r/fool.$G.$K.* >> $W/push.txt 2>&1 || return 1
+  else for f in $r/$G.$K.*; do cp $f $r/fool.${f##*/}; done; p=candidate/tracks/1/raw/fool; mkdir -p $RO/$p; cp $r/fool.$G.$K.* $RO/$p/; git -C $RO add $p; git -C $RO diff --cached --quiet -- $p || git -C $RO commit -qm "Garchomp: raw games of a test against fooling, $G part $K, unread" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" -- $p 2>> $W/push.txt || return 1; git -C $RO push -q origin HEAD:refs/heads/$ME 2>> $W/push.txt || return 1; fi
+  git fetch -q origin +refs/heads/$ME:refs/fool/me 2>> $W/push.txt || return 1; for f in $r/fool.$G.$K.*; do [ "$(git cat-file -p refs/fool/me:$p/${f##*/} 2>/dev/null | sha256sum)" = "$(sha256sum < $f)" ] || return 1; done; }
+last() { local i; for i in 1 2 3 4 5 6; do save && return; [ $i = 6 ] || sleep ${PAUSE:-300}; done; return 1; }
+say "$G part $K starts, runs $A to $((E - 1)), $(sha256sum $P | cut -c1-12)"; touch $O/$G.$K.{twin,read}.txt; at=$SECONDS
+for ((x = A; x < E; x += 4)); do for v in twin read; do FIRST=$x VPV=300 APV=$([ $G = copy ] && echo 1300 || echo 350) go $G $v 1800 3 $T $((x + 4)) 4 $Z $O/$G.$K.$v.txt 2>> $O/err.txt || { say "FAILED $v"; save || true; exit 1; }; done; say "runs to $((x + 3))"; [ $((SECONDS - at)) -lt ${EVERY:-3600} ] || { save || say "saving failed, tried again later"; at=$SECONDS; }; done
+for v in twin read; do [ "$(wc -l < $O/$G.$K.$v.txt)" = $((N * T)) ] || { say "FAILED count $v"; exit 1; }; done; say "all games played, $G part $K"
+last || { echo "NOT ON THE BRANCH: start the same command again; no game is played twice"; exit 1; }; say "ALL DONE $G part $K"; last

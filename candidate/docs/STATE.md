@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: Jan 1, 05:05 UTC (track 1's new form: gain +3.71 ± 1.80, goes on narrowly; `copy2` ordered on ten machines; Garchomp goes back to Stockvish Bot; perfect-judge check: two of four parts in)
+Updated: Jan 1, 05:50 UTC (the reader ported to Showdown on `g4`, a trial; its checks pass so far; `copy2` plays on ten machines until about 13:00; `cleanq` 1,000 games without a fault)
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short

@@ -1,10 +1,10 @@
-# The reader's deciding match, written before any score of `copy2` or `switcher2` was seen (Jan 1, 2027, 05:45 UTC)
+# The reader's deciding match, written before any score of `copy2` or `switcher2` was seen (Jan 1, 2027, 05:40 UTC)
 
 Asked by the manager: how many games against one opponent, and what a pass would change on Jan 8. The reader is track 1's form `seen` (what an opponent replies to our six with theirs, learned from Showdown's log alone), ported onto `g4` in [`candidate/tracks/port/real/`](../tracks/port/real/).
 
 **Bad news first**
 - **For an opponent met for the first time a pass changes nothing.** The build then chooses every move as `g4` does (checked line by line, below). In the second and third game nearly nothing: it starts from the search's own move and leaves it only once leaving it has paid.
-- So it does nothing for bar 1, nothing for bar 2, and nothing for "better than Salamence on new teams".
+- So it does nothing for bar 1 and nothing for "better than Salamence on new teams". **For bar 2 it does matter**, for better or worse (section 5; the first version of this page said "nothing", which was wrong).
 - Shown so far: +3.71 ± 1.80 in the simulator, against two engines that remember nothing. Alone against Metagross's search: +1.30 ± 2.25, not shown. Alone with closed sheets: +2.48 ± 2.62, not shown. A repeat of that size would land under +3 about one time in five.
 - No person was among the opponents.
 
@@ -25,18 +25,36 @@ Counted from the 22,457 recorded ladder games of all our bots, Dec 20 to 27 (`me
 | The account Stockvish Bot alone (1,035 games) | 18.0% | 82.0% | 62.1% | 28.1% | 6.3% | 0.9% | 0.0% |
 
 - **This surprised me.** Our ladder is small: over all accounts two games in five are the eleventh meeting or later, on Stockvish Bot's account more than one in four. Games against someone met at most twice before are a third of all.
-- *If* the stretches above were true, which is not shown, the reader would be worth about 2.4 points on average over such a ladder: 1.7 in three games of four, 4 to 5 in the rest.
+- What the reader would be worth over such a ladder isn't said here: it would rest on stretches of games nobody tested.
 - **Against that:** three games in four were against accounts marked as bots, 457 opponents in all, none of them our own accounts. What they remember isn't known; the measured ones remember nothing. Every new six of ours starts from nothing. Two thirds of these games come from one account that played day and night; the others alone: see the last line of `meetings.py`. What the reader is worth against people isn't known.
 
 ## 3. What else a pass would carry
 - **Bar 3, returning opponents:** 200 games a side against each of six on one pair of teams. That is the one line of the final test where it could count. Beyond 100 games it was never measured; the program keeps the turns of the last 100.
-- **`g4`'s strength test needn't be repeated for the build with the reader.** There every pair has new teams, so there is never anything to read, and the two programs play alike. This rests on the check of first meetings. What is needed for the new build: 600 clean games with timing, and its own unit in the final test's rehearsal.
+- **`g4`'s strength test holds for the build with the reader on the manager's two conditions** (Jan 1, 05:41 UTC): (a) no pair of sixes comes back within one memory anywhere in that test, counted over its list of games before it starts; (b) the exact frozen program passes the check of first meetings again and plays 600 clean games with timing. If `g4` fails the test, the reader doesn't rescue it.
+- **Condition (a) isn't met by itself.** As `pairs.js` draws (80 units, 50 pairs a memory), 77 of 8,000 pairs come back with 75 teams, 416 with 30. So the strength test will draw without repeats inside a memory; that goes into its rule before its first game.
 
-## 4. Order and hours, if `copy2` (about 13:00 UTC today) and `switcher2` (tonight) hold
+## 5. Bar 2 with the reader (asked by the manager, Jan 1, 05:41 UTC)
+| Line | Does the reader play there? | Needed for a build with it |
+|---|---|---|
+| **E1, the copy** | **Hardly.** New teams every two games (`change:100`), and the reader files by both sixes. Counted from the seed: in 4 of the 2,000 games it has met this pair before (runs 1 and 4, once each, both sides) | No training again: `g3`, `g4` and a build with the reader play the same first meetings, so E1b's 24 hours count for it, **if** that is shown by games as it was for `g4` (minutes). Its copy must hold the reader too |
+| **E2, the student** | **Yes, from game 2 on.** 200 games on one pair of teams; games 101 to 200 count | Nothing trained: the student learns inside its run. Its entry test was against Metagross v0.2 and stands. New is the victim's program: built, being tried |
+
+- **What the reader does to E2's line isn't known.** The test against fooling with the student measures it before Jan 8, in the simulator at fixed steps.
+- **A hole in the final test:** no line has a copy that holds the reader play it many games on the same teams. Only the other test against fooling does that.
+- **Hours:** bar 2 itself doesn't get longer. Before the freeze: about three hours of mine, and the two tests against fooling, which were due anyway.
+- **It fits**, if `switcher2` is read tonight; the dates are in section 6.
+
+## 6. Order and hours, if `copy2` (about 13:00 UTC today) and `switcher2` (about 22:30 UTC) hold
 | Step | Size | Hours on ten machines | Dropped if |
 |---|---|---|---|
-| Real test, real Showdown, against Metagross's search and Salamence's | 4,000 games a side, 40 runs | about 3 | middle under +1 |
-| Two tests against fooling, simulator | 20,000 games a side each (proposal) | not known yet | more than 2 points more against the reader (middle) |
+| Real test, real Showdown, against Metagross's search and Salamence's ([rule](../tracks/port/real/README.md)) | 4,000 games a side, 40 runs | about 3 | middle under +1 |
+| Against fooling, the copy, simulator ([rule](../tracks/port/fool/README.md)) | 8,000 games a side | about 5 | more than 2 points more against the reader (middle) |
+| Against fooling, the student, simulator | 16,000 games a side, 8,000 count | about 10 | the same |
 | Deciding match | 16,000 games a side | about 12 | lower 99% end not above 0 |
 
-Last start of the deciding match: Jan 4. I still give the whole road about 15 in 100.
+- **30 hours in all:** from tonight 22:30 to about Jan 3, 05:00 UTC. The last start of the deciding match is Jan 4, so there is a day to spare. `g4`'s strength test, about 12 hours on the same machines, comes after it or beside it on others.
+- **The hours of the two tests against fooling are reckoned, not measured:** from the stages played so far, with exploiters that search five times as long as the victim. A trial on one of our fast machines will tell.
+- **The real test goes first,** other than in track 1's paper: it costs a third as much and is likelier to end the road.
+- **When to give up:** if a deciding match can't start by Jan 4, or if anything above fails, `g4` without the reader is frozen on Jan 8. A reader that passes too late isn't squeezed in.
+
+I still give the whole road about 15 in 100.

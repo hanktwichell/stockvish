@@ -17,3 +17,5 @@ Matches with it: `../match/pairs.sh`.
 4,100 clean games of `g3` in real Showdown (Dec 30): no fault. Raw: `../results/phase1/clean3/`.
 
 **`g4`** (Dec 30): `PATCH=g4.patch bash build.sh DIR`: `g3` and track 3's repairs of what the search believes (Leech Seed, binding moves, Glaive Rush, Curse, Destiny Bond; formes taken in battle; the opponent's health behind a shown percentage; Trace on a Mega). Takes `g3`'s place only by the rule in `../docs/LOG.md` (job `repair1`).
+
+**`g5`** (Jan 1): `PATCH=g5.patch bash build.sh DIR`: **a trial, not a candidate, not for the ladder.** `g4` and the reader: what a returning opponent replies to our six with theirs, learned from Showdown's log alone, one file for each opponent and pair of sixes. On with `rd=DIR` in the harness's spec; without it the program is sent nothing new and plays as `g4`. Where it comes from, its checks and its rule: [`../tracks/port/real/`](../tracks/port/real/README.md).
