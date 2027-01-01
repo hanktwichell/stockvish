@@ -1,0 +1,167 @@
+|t:|1798801868
+|gametype|doubles
+|player|p1|Opponent|101|1992
+|player|p2|StockvishMetagross|170|1909
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798801876
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798801880
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Kingambit|Sucker Punch|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|111/189
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|move|p1a: Froslass|Blizzard|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Kingambit|171/207
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798801881
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|2
+|
+|t:|1798801884
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Raichu|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|87/100
+|cant|p1b: Kingambit|flinch
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798801886
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|61/100
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798801887
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|turn|4
+|
+|t:|1798801889
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|48/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|55/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798801891
+|move|p2b: Raichu|Protect||[still]
+|-fail|p2b: Raichu
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Dondozo|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|38/100
+|move|p1a: Dondozo|Earthquake|p2a: Ninetales|[spread] p2a,p2b
+|-activate|p1b: Kingambit|move: Protect
+|-supereffective|p2b: Raichu|1
+|-damage|p2a: Ninetales|125/150
+|-damage|p2b: Raichu|41/137
+|
+|-weather|none
+|-heal|p1a: Dondozo|44/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798801893
+|move|p1b: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Kingambit|77/100|[from] item: Life Orb
+|move|p2a: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|upkeep
+|
+|t:|1798801893
+|switch|p1a: Sneasler|Sneasler, L50, M|61/100
+|turn|7
+|
+|t:|1798801896
+|move|p2a: Ninetales|Blizzard|p1a: Sneasler|[spread] p1b
+|-miss|p2a: Ninetales|p1a: Sneasler
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|59/100
+|-status|p1b: Kingambit|frz
+|move|p1a: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|win|Opponent
