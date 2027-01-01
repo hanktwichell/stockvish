@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-01 11:16 UTC
+Updated: 2027-01-01 11:19 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,14 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- 2027-01-01 11:19 UTC: **Running: is the preview book still worth having?** (`/home/user/cache/v14/bk/go.sh`, resumes by file, about 3.5 hours, `done` when over.) The new Team S's book was worked
+  out on Dec 27 with our own moves and preview; since v1.14 the preview is Salamence's searched one, and the book was never compared with it. v1.17 with the book (B) and without (N)
+  against v1.17 on three lists the ladder meets often (f14 300 games an arm, f24 150, f07 150; closed sheets, ladder time, tiles on, no memory, same seeds).
+  Rule, set before any game: N at least 3 points ahead over all 600 = confirm on new seeds, then drop the book; otherwise it stays. Limits:
+  the opponents pick as our engine does, not as the real ones do; the error is about ±5.5 points, so only a large effect shows.
+  The ladder gives no answer: new Team S with v1.16 went 62-56 with a page and 81-53 without, but against different opponents.
+  Retuning the team again isn't planned: two retunes on met teams gained nothing (ENGINE.md, Dec 27).
 
 - 2027-01-01 11:16 UTC: **Reading repeat opponents turn by turn: closed again.** `pers.py`: over 29,825 games in time order, an opponent's own earlier games make
   their next action only slightly easier to predict (log loss 1.437 against 1.458 for regulars met 100 times or more). It had been tried
