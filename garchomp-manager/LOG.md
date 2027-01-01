@@ -1506,3 +1506,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Hole 1:** crashes or timeouts of the other engine are neither shown nor stopped; they give away points. **Hole 2:** a machine frozen in mid-game (six of ten parts stood still today) would look like a fault of ours, or cost the opponent the game unseen. Both sent to the builder with a proposal; my go for the real test now depends on them, also for the deciding match and `g4`'s strength test.
 - **Not checked by me:** the log reading in 12,000 real Showdown games and that first meetings play as `g4`. Both stay the builder's word.
 - **Pushing:** the builder has a tool for hourly unread copies since 18:17 (`1d5d3fa2d8`, `hourly.sh`); I read it, it copies whole lines only and shows no score. Why four parts looked empty: the runner saves only after a whole block of about 92 runs.
+
+## 2027-01-01 18:25: pushing order carried out; `switcher2` will be later
+- **Checked on the branches:** all eight helpers, both tracks with parts and the four spare machines hold hourly copies since 18:18 to 18:20; STATE and DECISIONS are from 18:21 (twelve missing entries added), pages of all six tracks from 18:20 to 18:21.
+- **Later:** from the copies' line counts, the spare runs still to come and about 1,250 games an hour I get the slowest parts (2, 6, 7) done about 01:30 to 02:00 UTC, the builder says about 01:30; not 23:45. Reading and recount after that, so about 02:00 to 03:00. More spare runs for the machines that get free first are fine by me under the conditions of 07:53 (Jan 1): who plays what is written down before the first game, no score seen.
+- The builder took on both holes in the real test's runner (its DECISIONS, 18:18).
