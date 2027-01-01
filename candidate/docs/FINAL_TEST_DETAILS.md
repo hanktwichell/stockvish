@@ -69,5 +69,11 @@ With *n* machines, machine *k* plays units ⌊(k-1)·U/n⌋+1 to ⌊k·U/n⌋ of
 
 **Before the first game:** this file read by the manager as frozen; the 16,000 clean games read; every runner tried in miniature with development teams and other seeds; the readers tried on made-up results; `whole.py` without a difference; the hashes above checked on every machine.
 
+## Proposed on Jan 1, NOT accepted yet: three additions for bars 1, 3, 4 and 6
+They need the owner's yes, like every change of this test. Found while testing the reader: our machines sometimes stand still, and nothing above says what happens then. Built and tried on invented results (`../final/read.py`, `madeup.py`), so that they can be used or taken out.
+1. **The machine stands still.** A small program beside the match that knows no score (`../match/clock.py`) notes it. A game with a gap of more than one second in it is void by that record alone, whoever won, and is played again from the memories before it. Without this, a machine that sleeps for four seconds looks like a slow move of ours and bar 6 fails through nobody's fault. *This one can only help us, in bar 6.*
+2. **The other side breaks.** A crash, timeout, restart or stand-in move of an opponent (or of the player beside ours in bars 3 and 4) is listed, and no score is shown until all are explained in writing. Then a line passes only if it also passes without those games. *This one can only make a pass harder.*
+3. **The program that plays the games breaks.** The game is played again and listed in the same way; in our player or in neither it also counts as a fault in bar 6. *Harder too.*
+
 ## Against strong humans (needs the owner's yes, not part of this run)
 Ten invited players with a proven record (top cut at a regional or better, or the ladder's top 100) who know they face a bot, ten best-of-three sets each with open sheets, on two different days, after studying 20 of its games. In half the sets the player picks both teams. 100 sets give about ± 10 points: a true 60% is shown only half the time, a true 65% nearly nine times in ten. Reported by player and by day, not as a pass line.

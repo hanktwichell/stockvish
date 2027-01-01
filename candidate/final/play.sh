@@ -34,14 +34,15 @@ export A=$V/g3/engine B=$V/$D/engine REF=$V/m02/engine A_KEY=new B_KEY=old A_SPE
 case $D in v16) bins="$OLD_BIN";; d1141|d115) bins="$V/$D/engine/target/release/engine $V/$([ $D = d115 ] && echo s16e || echo s16d)/salamence/target/release/salamence-engine";; t1*) bins=$V/$D/tyranitar/ladder/target/release/tyranitar-engine;; m03) bins=$V/m03/metagross/target/release/metagross-engine;; esac
 for f in $NEW_BIN $bins; do [ -x $f ] || die "not built: $f"; done; whole "$A_SPEC" $V/g3; whole "$B_SPEC" $V/$D; sum() { sha256sum "$@" | cut -c1-8 | tr '\n' ' ' | sed 's/ $//'; }
 head=$(git -C $V/$D rev-parse HEAD); hub status "final $T$JOB: starts, units $FROM to $TO, ours $(sum $NEW_BIN), $D ${head:0:9} $(sum $bins)"
+export CLOCK=$G/clock.$FROM.jsonl; python3 $M/clock.py $CLOCK 9>&- & CW=$!; trap "kill $CW 2>/dev/null" EXIT; sleep 1      # notes when the machine stands still, knowing no score; such a pair is void and played again (../match/pairs.js)
 for u in $(seq $FROM $TO); do n=f1.$T$JOB.$u; [ -s $W/keep/$n.txz ] && continue; o=$G/$u; mkdir -p $o
-  python3 - $o/match.json "$JOB" $u $k "$SEED-$u" $P "$(sum $NEW_NET)" "$(sum $NEW_BIN)" "$NEW_SET" "$head" "$(sum $bins)" "$(sha256sum $TEAMS | cut -c1-8)" "$(cat $M/pairs.js $H/play.sh $M/netof.sh $M/warm.txt | sha256sum | cut -c1-8)" <<'P' || die "match.json"
+  python3 - $o/match.json "$JOB" $u $k "$SEED-$u" $P "$(sum $NEW_NET)" "$(sum $NEW_BIN)" "$NEW_SET" "$head" "$(sum $bins)" "$(sha256sum $TEAMS | cut -c1-8)" "$(cat $M/pairs.js $H/play.sh $M/netof.sh $M/warm.txt $M/clock.py $M/clock.js $M/died.py | sha256sum | cut -c1-8)" <<'P' || die "match.json"
 import sys, json, os
 f, job, u, k, seed, p, net, prog, st, head, bins, teams, run = sys.argv[1:]; V = os.environ['A'].rsplit('/g3/', 1)[0]
 json.dump(dict(job=job, unit=int(u), sheets=k, seed=seed, pairs=int(p), net=net, program=prog, set=st, opponent=head, opponent_programs=bins, teams=teams, runner=run, a_spec=os.environ['A_SPEC'].replace(V, 'V'), b_spec=os.environ['B_SPEC'].replace(V, 'V'), old_set=os.environ['OLD_SET'], tyr_trust=os.environ.get('TYR_TRUST')), open(f, 'w'))
 P
-  for t in 1 2 3; do [ "$(cat $o/games.*.jsonl 2>/dev/null | wc -l)" -ge $((2 * P)) ] && break; seq 0 1 | OUT=$o SEED=$SEED-$u xargs -P 2 -I{} sh -c "node '$M/pairs.js' {} 2 2>> '$o/err.{}.log'" > $W/logs/f1.$JOB.$u.txt 2>&1 9>&-; done
+  for t in 1 2 3; do [ "$(cat $o/games.*.jsonl 2>/dev/null | wc -l)" -ge $((2 * P)) ] && break; seq 0 1 | OUT=$o SEED=$SEED-$u xargs -P 2 -I{} sh -c "b='$o/begun.{}.jsonl'; while n=\$(cat \$b 2>/dev/null | wc -l); node '$M/pairs.js' {} 2 2>> '$o/err.{}.log'; r=\$?; [ \$r = 75 ]; do :; done; [ \$r = 0 ] || python3 '$M/died.py' \$b \$n \$r; exit \$r" > $W/logs/f1.$JOB.$u.txt 2>&1 9>&-; done
   [ "$(cat $o/games.*.jsonl | wc -l)" = $((2 * P)) ] || die "unit $u: $(tail -c 300 $W/logs/f1.$JOB.$u.txt $o/err.*.log | tr '\n' ' ')"
-  python3 $M/hunt.py unit $o $s > $W/logs/f1.$JOB.unit.txt 2>&1 || die "unit $u: $(tail -1 $W/logs/f1.$JOB.unit.txt)"
-  tar -C $G -cJf $G/$n.txz $(cd $G; ls $u/match.json $u/games.*.jsonl $u/begun.*.jsonl $u/faults.json $u/err.*.log) && hub put $G/$n.txz; [ "$ME" = none ] && cp $G/$n.txz $W/keep/; rm -f $o/logs.*.jsonl; hub status "final $T$JOB: unit $u of $TO done, $(cat $W/logs/f1.$JOB.unit.txt)"; done
+  cp $CLOCK $o/clock.jsonl; python3 $M/hunt.py unit $o $s > $W/logs/f1.$JOB.unit.txt 2>&1 || die "unit $u: $(tail -1 $W/logs/f1.$JOB.unit.txt)"
+  tar -C $G -cJf $G/$n.txz $(cd $G; ls $u/match.json $u/games.*.jsonl $u/begun.*.jsonl $u/clock.jsonl $(ls $u/void.*.jsonl 2>/dev/null) $u/faults.json $u/err.*.log) && hub put $G/$n.txz; [ "$ME" = none ] && cp $G/$n.txz $W/keep/; rm -f $o/logs.*.jsonl; hub status "final $T$JOB: unit $u of $TO done, $(cat $W/logs/f1.$JOB.unit.txt)"; done
 hub status "final $T$JOB: ALL DONE, units $FROM to $TO"

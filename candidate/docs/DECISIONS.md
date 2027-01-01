@@ -225,3 +225,9 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Jan 1, 18:18: two holes in the real test's runner must be closed before its first counted game
 - **What:** (1) a crash, timeout, restart or fallback of the *other* engine is shown for each arm and stops the test until explained, like ours; (2) what happens to a game during which the machine stood still is written down beforehand and decided without the score. The same for the deciding match and `g4`'s strength test. Rule, size, seeds and bar of the real test stay. **Who:** the manager, who had read and tried the runner; the earlier go for the real test now depends on both.
+
+## Jan 1, 19:17: the go for the real test's runner, once a third hole is closed
+- **What:** the manager tried both readers on results of their own and found them right, and one hole: if the program that plays the games breaks by itself, the game was played again with hardly a trace. Such a break must be written down, shown, and counted as a fault; once that is in and tried, the runner has its go without asking again. The test starts only if `switcher2` holds, its games count only after the manager's recount; no go yet for `g4`'s strength test. **Done:** `5b51b845fd`, tried by 20:05 (`LOG.md`). **Who:** the manager.
+
+## Jan 1, 20:05: three additions to the final test, proposed, NOT decided
+- **What:** void games when the machine stands still, faults of the other side listed and left out in a second score, breaks of the runner counted ([`FINAL_TEST_DETAILS.md`](FINAL_TEST_DETAILS.md), section "Proposed"). **Who decides:** the owner; until a yes stands here they are not part of the test.

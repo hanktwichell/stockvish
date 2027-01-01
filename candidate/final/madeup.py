@@ -9,7 +9,8 @@ def put(d, job, u, m, files):
     with tarfile.open(f'{d}/f1.{job}.{u}.txz', 'w') as t:
         for n, s in [('match.json', json.dumps(m)), *files]: b = s.encode(); i = tarfile.TarInfo(f'{u}/{n}'); i.size = len(b); t.addfile(i, io.BytesIO(b))
 def lines(x): return ''.join(json.dumps(y) + '\n' for y in x)
-def game(**k): return dict(turns=8, slow=[2100, 2100], slowPv=[6900, 6900], moves=[9, 9], quick=[0, 0], mean=[1900, 1900], why=[], **k)
+CLOCK = json.dumps({'start': 1000}) + '\n' + json.dumps({'from': 5000, 'to': 5600, 'gap': 600, 'forward': 600}) + '\n'
+def game(**k): return dict(at=[2000 + 100000 * k['g'], 90000 + 100000 * k['g']], turns=8, slow=[2100, 2100], slowPv=[6900, 6900], moves=[9, 9], quick=[0, 0], mean=[1900, 1900], why=[], **k)
 def base(job, u, **k): return dict(job=job, unit=u, seed=f'final-1-{job}-{u}', net='dcc70495', set=BASIC + ':w8=1', teams=TEAMS, runner='r', **k)
 def bar1(d, truth, luck=0.0, team=0.0, memory=0.0, seed=1):
     """truth: our chance in points, for all matches or by name; team, memory: how much it swings with the team's name and the unit's half"""
@@ -21,7 +22,7 @@ def bar1(d, truth, luck=0.0, team=0.0, memory=0.0, seed=1):
             for a in range(100):
                 i, j = r.sample(names, 2); q = p + half[a % 2] + good[i] + good[j]      # which two teams it is changes how our engine does against theirs
                 for c in (0, 1): g.append(game(pair=a, g=c, teams=[i, j] if c == 0 else [j, i], p1='new', winner='new' if r.random() * 100 < q else 'old', trouble=dict(new={}, old={})))
-            put(d, job, u, base(job, u, sheets=s, pairs=100, program='f1a46446', opponent=FROZEN.get(e) or FROZEN[f'{e}_{s}']), [('games.0.jsonl', lines(g)), ('begun.0.jsonl', '')])
+            put(d, job, u, base(job, u, sheets=s, pairs=100, program='f1a46446', opponent=FROZEN.get(e) or FROZEN[f'{e}_{s}']), [('games.0.jsonl', lines(g)), ('begun.0.jsonl', ''), ('clock.jsonl', CLOCK), ('void.0.jsonl', '')])
 def bars(d, gain, linked=0.0, seed=1):
     """gain: our arm's gain over the other in points, by job (hab: with a habit, hab0: without); linked: how much the gain swings from run to run"""
     r = random.Random(seed); os.makedirs(d, exist_ok=True)
@@ -33,22 +34,22 @@ def bars(d, gain, linked=0.0, seed=1):
             for g in range(GAMES2[job]):
                 t = r.sample(names, 2)
                 for a in rows: rows[a].append(game(arm=a, pair=a, g=g, names=0, teams=t, p1='us', winner='us' if r.random() * 100 < 60 + (w if a == 'cand' else 0) else 'them', trouble=dict(us={}, them={})))
-            put(d, job, u, base(job, u, sheets='open', games=GAMES2[job], foe=foe, programs='f1a46446 x', arms={a: '' for a in rows}), [(f'{k}.{a}.jsonl', lines(rows[a]) if k == 'games' else '') for a in rows for k in ('games', 'begun')])
-def read(d, bar):
-    x = subprocess.run([sys.executable, HERE + '/read.py', d, bar], capture_output=True, text=True); return x.returncode, x.stdout, x.stderr
+            put(d, job, u, base(job, u, sheets='open', games=GAMES2[job], foe=foe, programs='f1a46446 x', arms={a: '' for a in rows}), [(f'{k}.{a}.jsonl', lines(rows[a]) if k == 'games' else '') for a in rows for k in ('games', 'begun')] + [('clock.jsonl', CLOCK), ('void.cand.jsonl', '')])
+def read(d, bar, **env):
+    x = subprocess.run([sys.executable, HERE + '/read.py', d, bar], capture_output=True, text=True, env={**os.environ, **env}); return x.returncode, x.stdout, x.stderr
 bad = 0
-def want(name, d, bar, ok, show=True):
+def want(name, d, bar, ok, show=True, **env):
     """ok: a pattern the output must have, or None: must refuse without a verdict"""
-    global bad; c, o, e = read(d, bar); last = o.strip().splitlines()[-1] if o.strip() else ''; good = (c != 0 and 'BAR ' not in o) if ok is None else (c == 0 and re.search(ok, o, re.S) is not None); bad += not good
+    global bad; c, o, e = read(d, bar, **env); last = o.strip().splitlines()[-1] if o.strip() else ''; good = (c != 0 and 'BAR ' not in o) if ok is None else (c == 0 and re.search(ok, o, re.S) is not None); bad += not good
     print(('as it must   ' if good else 'WRONG        ') + f'{name}: ' + (last if c == 0 else 'refused: ' + e.strip().splitlines()[-1])[:230]); 
     if not good: print(o[-3000:], e[-1500:])
 def damage(d, job, u, change):
     """a copy of the unit with one thing changed; put back afterwards by the caller"""
     p = f'{d}/f1.{job}.{u}.txz'; old = open(p, 'rb').read()
     with tarfile.open(p) as t: x = {n.split('/', 1)[1]: t.extractfile(n).read().decode() for n in t.getnames()}
-    m = json.loads(x.pop('match.json')); k = next(n for n in x if n.startswith('games')); g = [json.loads(l) for l in x[k].splitlines()]; change(m, g); x[k] = lines(g); put(d, job, u, m, x.items()); return p, old
-def hurt(name, d, bar, job, u, change, ok):
-    p, old = damage(d, job, u, change); want(name, d, bar, ok); open(p, 'wb').write(old)
+    m = json.loads(x.pop('match.json')); k = next(n for n in x if n.startswith('games')); g = [json.loads(l) for l in x[k].splitlines()]; change(m, g, x) if change.__code__.co_argcount == 3 else change(m, g); x[k] = lines(g); put(d, job, u, m, x.items()); return p, old
+def hurt(name, d, bar, job, u, change, ok, **env):
+    p, old = damage(d, job, u, change); want(name, d, bar, ok, **env); open(p, 'wb').write(old)
 E1, E3 = D + '/one', D + '/two'
 bar1(E1, 54); want('bar 1, truth 54 everywhere', E1, '1', r'BAR 1: PASS \[')
 hurt('one game missing', E1, '1', 'met-open', 3, lambda m, g: g.pop(), None)
@@ -66,6 +67,21 @@ hurt('one hidden refusal of ours', E1, '1', 'sal-open', 3, lambda m, g: g[0]['tr
 hurt('one move of 3.2 s', E1, '1', 'sal-open', 3, lambda m, g: g[0].update(slow=[3200, 0]), r'NOT CLEAN')
 hurt('one preview of 8.0 s', E1, '1', 'sal-open', 3, lambda m, g: g[0].update(slowPv=[8000, 0]), r'NOT CLEAN')
 hurt('one quick answer', E1, '1', 'sal-open', 3, lambda m, g: g[0].update(quick=[1, 0]), r'under 1 s \(fine\): 1 of.*   clean\n')
+G = lambda a, z: json.dumps({'from': a, 'to': z, 'gap': z - a, 'forward': z - a}) + '\n'
+hurt('the opponent crashes once: no score', E1, '1', 'tyr-open', 3, lambda m, g: g[0]['trouble']['old'].update(crashes=1), None)
+hurt('the same, explained: a score, and one without that pair', E1, '1', 'tyr-open', 3, lambda m, g: g[0]['trouble']['old'].update(crashes=1), r'without 1 pairs in which.*BAR 1: PASS \[', EXPLAINED='page.md')
+def lucky(m, g):
+    for x in g: x['trouble']['old'] = {'crashes': 1}; x['winner'] = 'new'
+U = [(u, *damage(E1, 'met-open', u, lucky)) for u in range(1, 11)]; want('a match won only through crashes of the opponent', E1, '1', None); [open(p, 'wb').write(old) for _, p, old in U]
+def some(m, g):      # 54 in 100 with the crashes, 50 without
+    for x in g: x['winner'] = 'new' if x['pair'] < 8 or x['g'] else 'old'; x['trouble']['old'] = {'crashes': 1} if x['pair'] < 8 else {}
+U = [(u, *damage(E1, 'met-open', u, some)) for u in range(1, 11)]; want('the same in 8 pairs of 100, explained: 54, but 50 without them', E1, '1', r'met-open, 2,000 games: 54.00.*without 80 pairs.*: 50.00.*BAR 1: NOT SHOWN', EXPLAINED='page.md'); [open(p, 'wb').write(old) for _, p, old in U]
+hurt('the machine stood still in a counted game', E1, '1', 'sal-open', 3, lambda m, g, x: x.update({'clock.jsonl': x['clock.jsonl'] + G(50000, 60000)}), None)
+hurt('a game nobody watched', E1, '1', 'sal-open', 3, lambda m, g, x: x.update({'clock.jsonl': ''}), None)
+hurt('a void pair with its gap', E1, '1', 'sal-open', 3, lambda m, g, x: x.update({'clock.jsonl': x['clock.jsonl'] + G(91000, 101000), 'void.0.jsonl': json.dumps(dict(pair=0, g=1, at=90500, until=101500)) + '\n'}), r"played again\): \{'sal-open': 1\}.*BAR 1: PASS")
+hurt('a void pair without one', E1, '1', 'sal-open', 3, lambda m, g, x: x.update({'void.0.jsonl': json.dumps(dict(pair=0, g=1, at=90500, until=101500)) + '\n'}), None)
+died = lambda **k: lambda m, g, x: x.update({next(n for n in x if n.startswith('begun')): json.dumps(dict(pair=4, g=1, died='made up', **k)) + '\n'})
+hurt('the runner breaks: no score', E1, '1', 'sal-open', 3, died(), None); hurt('the same in our player, explained: not clean', E1, '1', 'sal-open', 3, died(side='new'), r'without 1 pairs.*faults 1; .*counted as faults: 1.*NOT CLEAN', EXPLAINED='page.md'); hurt('the same in theirs: clean', E1, '1', 'sal-open', 3, died(side='old'), r'without 1 pairs.*faults 0.*   clean\n', EXPLAINED='page.md')
 x = [f'{E1}/f1.met-closed.7.txz']; os.rename(x[0], x[0] + '.away'); want('one unit missing', E1, '1', None); os.rename(x[0] + '.away', x[0])
 bar1(E1, {'*': 54, 'sal-open': 50}, seed=2); want('bar 1, 54, but 50 against Salamence open', E1, '1', r'BAR 1: (NOT SHOWN|FAIL)')
 bar1(E1, {'*': 54, 'tyr-closed': 45}, seed=3); want('bar 1, 54, but 45 against Tyranitar closed', E1, '1', r'BAR 1: FAIL')
@@ -76,6 +92,9 @@ bars(E3, full); want('bar 3, all true', E3, '3', r'BAR 3: PASS'); want('bar 4, s
 hurt('arms with other teams', E3, '3', 'str', 3, lambda m, g: g[0].update(teams=['T98', 'T99']), None)
 hurt('an arm one game short', E3, '3', 'hab', 3, lambda m, g: g.pop(), None)
 hurt('a habit under another number', E3, '3', 'hab', 3, lambda m, g: m.update(foe='hab4'), None)
+hurt('a stranger crashes against the twin, explained', E3, '3', 'str', 3, lambda m, g: g[0]['trouble']['them'].update(crashes=1), r'without the games.*11,999 games a side.*BAR 3: PASS', EXPLAINED='page.md'); hurt('the same, not explained', E3, '3', 'str', 3, lambda m, g: g[0]['trouble']['them'].update(crashes=1), None)
+def beside(m, g, x): k = 'games.best.jsonl'; l = [json.loads(y) for y in x[k].splitlines()]; l[3]['trouble']['us'] = {'timeouts': 1}; x[k] = lines(l)
+hurt('the best engine beside ours has a timeout', E3, '4', 'nor', 3, beside, None); hurt('the same, explained', E3, '4', 'nor', 3, beside, r'2,999 games a side.*faults 0.*BAR 4: PASS', EXPLAINED='page.md')
 bars(E3, dict(full, hab0=6), seed=2); want('bar 3, gains as much without a habit', E3, '3', r'BAR 3: (NOT SHOWN|FAIL)')
 bars(E3, dict(full, str=-6, nor=-9), seed=3); want('bar 3, loses 6 to strangers', E3, '3', r'BAR 3: FAIL'); want('bar 4, 9 points worse', E3, '4', r'BAR 4: FAIL')
 bars(E3, dict(full, ret=0), seed=4); want('bar 3, no gain against returning opponents', E3, '3', r'BAR 3: (NOT SHOWN|FAIL)')

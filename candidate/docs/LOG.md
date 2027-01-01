@@ -3986,3 +3986,14 @@ The free machines were sent to an older `spare.sh` that ignores `CHUNK=32` and w
 
   Expected: all ten parts done about 00:05 instead of 01:40. 320 runs, the same program, seeds and steps.
 - **The manager tried both readers on results of their own** (19:17): numbers, intervals, refusals right. One hole found: if the program that plays the games breaks by itself (not the machine, not an engine), the game was played again with hardly a trace. Closed in `5b51b845fd`: every start, game and break is written down (`begun.*`), a break is a fault and hides the score until explained; 28 and 15 invented cases right. The trial in real games with a program made to throw runs next. The manager's go for the real test's runner stands on that condition.
+
+
+**20:03 UTC Jan 1: the third hole is closed and tried: a break of the program that plays the games.** Code `5b51b845fd`, scripts and raw files `results/phase1/still/` (d, e, f, `throw.js`). Expected: every break leaves a line and counts as a fault, the game is played again once, nothing counts twice.
+- `real.sh` / `series.js`, 3 games a run, trial seed: made to throw in mid-game in our player, in the other engine's, and outside of any promise (nothing can catch that). All three written down, the last one by `match/died.py` ("ended with exit 1 without a word"); 48 of 48 games; `read_real.py` shows "broke by itself: 3" with run, game and whose player, and no number until explained; then both numbers.
+- `pairs.sh`, unit 9003: two breaks, both written down; its status line now says "A FAULT: THE RUNNER BROKE 2 times"; 12 of 12 games.
+- Invented cases: 28 of 28 (real test) and 15 of 15 (strength test).
+- **So the manager's condition for the runner of the real test is met.** The test itself waits for `switcher2`.
+
+**20:03 UTC Jan 1: the final test had the same three holes.** Its rules say nothing about a machine that stands still, a crash of the other side, or a break of the runner; its reader never showed the other side's faults. Three additions are written into `FINAL_TEST_DETAILS.md` as **proposed, not accepted** (the owner's yes is needed), built into `../final/` and tried: `read.py` on 21 more invented cases, all as they must; `meet.js` with a standstill of 5 s, a break in our player and a kill: 5 of 5 games, each in the memory once. `play.sh` and `meet.sh` as a whole not tried with it (they need AMX, which this machine lacks). One of the three (void games) can help us in bar 6, the other two only make a pass harder.
+
+**20:03 UTC Jan 1: `switcher2`.** Two more spare jobs in: part 2 (1296 to 1415, track 2, commit caf0ecf22a, added 19:46) and part 9 (4564 to 4719, track 4, commit a9cbaaaf6f, added 19:51), 2,400 and 3,120 games each, none missing or double, unread. All five orders of the extra split are running or waiting behind their jobs. Machine 0's fault search: unit 2041 without a fault (3,700 games), goes on from 2042.
