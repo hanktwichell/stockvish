@@ -4052,3 +4052,7 @@ The go waits for the trial on a machine with AMX and for the manager's own made-
 - All 14 machines had sent their copies between 20:50 and 21:27, none stands still. Nobody has seen a score.
 - `final/madeup.py` with the build named in `ours.sh`: all cases as they must be, three new ones among them (another build in one unit, the other build's program under our name, no build named: all refused).
 - Fault search on machine 0: unit 2045 without a fault (slowest move 2,535 ms), 41 units counted, 4,100 games. On from 2046.
+
+**21:32 UTC, Jan 1: two trials ordered for after `switcher2`; one of them wrongly.**
+- **Track 3** tries the deciding match's runner with real games (`tracks/port/decide/try.sh`, commit d8c4e0bb55; Dragonite v1.12, Tyranitar v1.10, 48 games, trial seed) after its spare runs. Confirmed.
+- **Track 2** was to try the final test's programs (`final/tryall.sh`) and declined, rightly: the tracks' rules forbid the five fixed opponents "in any game, fit or look", and that trial plays them. I had overlooked it. The manager is asked: an exception for this one trial (about 40 games, no score shown, nothing chosen on it), a helper instead, or only the older engines. Until it answers none of those games is played.
