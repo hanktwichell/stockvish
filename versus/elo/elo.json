@@ -1,17 +1,7 @@
 {
- "updated": 1798787140,
+ "updated": 1798787682,
  "ref": "d15",
  "engines": [
-  {
-   "key": "s17",
-   "name": "Salamence v1.7",
-   "elo": 1950,
-   "pm": 22,
-   "ladder": 350,
-   "matches": 9000,
-   "only": 2257,
-   "onlypm": 40
-  },
   {
    "key": "gtest",
    "name": "Garchomp test build",
@@ -21,6 +11,16 @@
    "matches": 0,
    "only": 2262,
    "onlypm": 46
+  },
+  {
+   "key": "s17",
+   "name": "Salamence v1.7",
+   "elo": 1949,
+   "pm": 22,
+   "ladder": 352,
+   "matches": 9000,
+   "only": 2254,
+   "onlypm": 40
   },
   {
    "key": "s15",
@@ -53,7 +53,7 @@
   {
    "key": "s16",
    "name": "Salamence v1.6",
-   "elo": 1935,
+   "elo": 1934,
    "pm": 21,
    "ladder": 539,
    "matches": 13500,
@@ -81,9 +81,9 @@
   {
    "key": "d117",
    "name": "Dragonite v1.17",
-   "elo": 1922,
+   "elo": 1921,
    "pm": 23,
-   "ladder": 4,
+   "ladder": 6,
    "matches": 6750
   },
   {
@@ -119,7 +119,7 @@
   {
    "key": "d113",
    "name": "Dragonite v1.13",
-   "elo": 1912,
+   "elo": 1911,
    "pm": 23,
    "ladder": 251,
    "matches": 4500,
@@ -131,9 +131,9 @@
    "name": "Tyranitar v1.14",
    "elo": 1909,
    "pm": 22,
-   "ladder": 758,
+   "ladder": 762,
    "matches": 13500,
-   "only": 2100,
+   "only": 2099,
    "onlypm": 26
   },
   {
@@ -207,16 +207,6 @@
    "onlypm": 24
   },
   {
-   "key": "d112",
-   "name": "Dragonite v1.12",
-   "elo": 1846,
-   "pm": 22,
-   "ladder": 250,
-   "matches": 4500,
-   "only": 2043,
-   "onlypm": 45
-  },
-  {
    "key": "m03",
    "name": "Metagross v0.3",
    "elo": 1846,
@@ -225,6 +215,16 @@
    "matches": 6750,
    "only": 1972,
    "onlypm": 18
+  },
+  {
+   "key": "d112",
+   "name": "Dragonite v1.12",
+   "elo": 1845,
+   "pm": 22,
+   "ladder": 250,
+   "matches": 4500,
+   "only": 2043,
+   "onlypm": 45
   },
   {
    "key": "d17",
@@ -430,14 +430,14 @@
    "key": "m05",
    "name": "Metagross v0.5",
    "elo": null,
-   "ladder": 39,
+   "ladder": 51,
    "matches": 0
   },
   {
    "key": "gg4",
    "name": "Garchomp test build 2",
    "elo": null,
-   "ladder": 21,
+   "ladder": 25,
    "matches": 0
   },
   {
