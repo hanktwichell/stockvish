@@ -1,5 +1,5 @@
 # Track 2: where it stands, for whoever takes over
-As of **Jan 1, 2027, 19:28 UTC**. Updated at every decision. Newest at `git log origin/claude/garchomp-track-2`. Reports go only to the builder (session_012Cc21XYDz7tqqmuCY71YFC), priority `later`; the rules are `../README.md`.
+As of **Jan 1, 2027, 19:46 UTC**. Updated at every decision. Newest at `git log origin/claude/garchomp-track-2`. Reports go only to the builder (session_012Cc21XYDz7tqqmuCY71YFC), priority `later`; the rules are `../README.md`.
 
 ## The idea of this track: over
 "Tell the judge what a Mega will do" was **dropped on Dec 30, 14:43 UTC** at its ceiling test, and the builder confirmed it. Line (a) failed (-9.7% [-47.8, +44.8], asked +5%; a weak test), line (c) passed (4.4% [+1.5, +7.1], asked 2%); both were needed. Page and rule: `PAGE.md`. Result: `LOG.md`, `result.txt`. Raw: `raw/*.xz`. Averaging today's and the evolved board isn't followed up (builder: about 0.3 points at equal steps, and the second network call costs more). Nothing of it is open.
@@ -12,8 +12,8 @@ Since then this machine plays jobs for the builder. **Nobody reads a score in th
 | Perfect-judge check, part 0 (500 games) | done Jan 1, 06:10; **unread, stays so until the builder reads it with track 3's part** | `raw/judge/` (`7f697d610`) |
 | Spare runs `copy2` 788 to 799 | done, sent, used by the builder | `raw/spare/` (`3ec9ec255`) |
 | Spare runs `switcher2` 824 to 943 (helper 1) | done, sent, checked by the builder | `raw/spare/` (`13ea5f879`) |
-| Spare runs `switcher2` **1296 to 1415 (helper 2)** | **playing since 17:00**, about 19:50; wanted by about 21:45 | hourly copy in `raw/hourly/` |
-| Spare runs `switcher2` **432 to 471 (track 1)** | follows by itself, about 20:45; wanted by about 22:20 | as above |
+| Spare runs `switcher2` 1296 to 1415 (helper 2) | done 19:44, sent | `raw/spare/` (`caf0ecf22`) |
+| Spare runs `switcher2` **432 to 471 (track 1)** | playing since 19:44, about 20:45; wanted by about 22:20 | hourly copy in `raw/hourly/` |
 | Spare runs `switcher2` **792 to 823 (helper 1)** | waits for the one before, about 21:25; wanted by 22:30 | as above |
 | Spare runs `switcher2` **1252 to 1295 (helper 2)** | after that, about 22:25; wanted by 22:55 | as above |
 | Fault search of `g4`, job `cleanh`, units 2601 to 2800 | **paused** after unit 2618; 18 units, 1,800 games, no fault | `raw/cleanh/`, unopened |
