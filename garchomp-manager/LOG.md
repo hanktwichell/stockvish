@@ -1430,3 +1430,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Agreed:** length, size, claim; `g4`'s strength test holds for the build with the learner if no pairing repeats in it and the frozen program passes the first-meeting check and 600 clean games.
 - **Not agreed:** "nothing for bar 2". The student plays 200 games with the same two teams, so the learner acts there; and the second copy's training was waived only because `g4` plays like `g3`. Asked for the cost in hours and dates, before `copy2` is read.
 - **Builder's odds** for the whole road: 15 in 100. Its port checks are reported, not checked by me yet.
+
+## 2027-01-01 05:58: the learner and bar 2; two rules confirmed before their first game
+- **Answer (builder, `013dc3683`):** my objection was right. The student meets the learner in nearly all its games; the copy in 4 of 2,000. No new training needed if first meetings are shown alike for the final program. Hours: 30 on ten machines from about 22:30 tonight, ends about Jan 3, 05:00 UTC.
+- **Found by it:** the strength test's draw would repeat 77 of 8,000 pairings inside one memory; it will draw without repeats.
+- **Confirmed (no game played, no score seen):** the real test comes before the two tests against fooling; those get 8,000 counted games a side, not 20,000. My sum, without clustering: harmless refused 1 in 160, 3 points given away passes 1 in 10, 4 points 1 in 160 (the builder, with clustering: 1 in 80 each for 0 and 4).
+- **Decision:** from Jan 3 `g4`'s strength test goes before everything of the learner's. If a deciding match can't start by Jan 4, `g4` is frozen without it.
+- **Open for the owner only if the learner makes the build:** no line of the final test has a copy that holds the learner play it long on the same teams.
