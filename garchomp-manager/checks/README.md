@@ -9,3 +9,4 @@ Small programs I use to recount the builder's results from raw files. Kept here 
 
 **How `switcher2` is recounted:** take all ten parts (`candidate/tracks/1/raw/strangers/switcher2.K.{seen,twin}.txt.xz`) from the one commit on track 1's branch that the builder names; unpack them; compare with the machines' own files (helpers: `swarm/`; parts 0 and 9: tracks 1 and 6); run the program; compare the spare files (`candidate/tracks/N/raw/spare/switcher2.FIRST-END.ARM.txt.xz`, runs FIRST to END-1) byte for byte with the same runs of the ten parts.
 - `fake_real.py DIR CASE`: made-up results for the builder's `read_real.py` (cases: none, foe, gapedge, gapin, back, deadclock, voidgame) and my own sum beside it. Works with the form of `9d062907fe`, which wants a clock record.
+- `fake_decide.py DIR CASE`: the same for the deciding match's `read_decide.py` (cases: none, null, thin, foe, foeonly, died, killed, missing, swap).

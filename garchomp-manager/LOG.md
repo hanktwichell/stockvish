@@ -1546,3 +1546,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Written by the builder before any score (`e9ad8c0b21`, `candidate/tracks/port/decide/`): 16,000 games a side, 99%, lower end above 0, Dragonite v1.12 and Tyranitar v1.10 without a memory. Same as READER_MATCH.md. No objection; the sentence of a pass must also name the development teams. No go yet: a trial on an AMX machine and my own try of its reading program come first.
 - The builder now gives the reader's whole road 15 in 100 (20 before).
 - `switcher2`: all parts expected about 00:20 UTC. Fault search: 3,900 games on machine 0, no fault (the builder).
+
+## 2027-01-01 21:00: reading program of the deciding match tried
+- `read_decide.py` at `152c5a5dc3` on nine made-up results of my own: number, 99% interval and the number without the faulty games equal my sums. No gain and a thin gain (+1.21 ± 1.58) are dropped; a lead that comes from the other engine's timeouts alone is dropped; a break of the runner stops; a kill from outside doesn't; a missing game and swapped runs are refused. The sentence of a pass now names the development teams.
+- Left before a go: the trial on an AMX machine, and everything before it in the order.
