@@ -56,7 +56,6 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
   v1.0 and Dragonite v1.7 on the same games; unit tests; 420-game safety run. The ladder route (ladder evidence plus at least 50% in 800 ladder-setup games) stays.
 - **v1.14 sent and live** (final build and the Integrator's checks passed; also sent to Versus) by the owner's exception to condition 1, not a pass ("yes, send v1.14 if
   the final build passes"). The Integrator sends figures at 250 games a round: relay them to the owner. It suggests sending a refit near a round's end.
-
 **v1.14 on the ladder** (Integrator). Round 1, Team S (15:42 Dec 31): **145-105**, opponents 2090, performance **2151 ± 45**, peak 2309, no fault (v1.13 with
 it 149-102, v1.12 159-92, v1.9 176-75; `ladder_fit`: v1.14 minus v1.13 +24 ± 70, minus v1.12 +10 ± 87). Round 2, Floette + Garchomp-Z: **139-112**, opponents
 2018, performance 2059 ± 46, peak 2163, 12 opponents; `ladder_fit` -14 ± 82 vs v1.13, -147 ± 91 vs v1.12 (counts games, not opponents; few opponents; from
@@ -64,7 +63,6 @@ it 149-102, v1.12 159-92, v1.9 176-75; `ladder_fit`: v1.14 minus v1.13 +24 ± 70
 12 opponents (top four 80% of games), no faults; v1.12 with it 155-95 (1858, 1951 ± 46); `ladder_fit` v1.14 minus v1.12 +66 ± 89 (not settled). Also reported:
 Dragonite v1.14.1 128-122 (1994 ± 45), Metagross v0.4 110-140 (1920 ± 47). Round 4 (Team A-Volcarona, tuned spreads `t-03`) started 06:29 Jan 1.
 **No ladder gain shown.**
-**v1.13.0's own checks, all met** (timings, matches, safety): [PLAYER.md](PLAYER.md); code `c9c32516a`, final `b259b8a74`. A gain seen only at 0.5 s has not held at 2 s: read `leaks` at 2 s.
 **v1.14 in Versus's matches** (reported 13:57 UTC Dec 31; no faults; our score, v1.13's in the same pairing in brackets):
 
 | against | open (2,025 games) | hidden (2,250) |
