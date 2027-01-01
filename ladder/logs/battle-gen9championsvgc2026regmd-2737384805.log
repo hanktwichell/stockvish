@@ -1,0 +1,125 @@
+|t:|1798808570
+|gametype|doubles
+|player|p1|Opponent|169|2060
+|player|p2|Stockvish Bot|2|2162
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798808577
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|159/159
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798808595
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2a: Glimmora|Power Gem|p1a: Farigiraf
+|-damage|p1a: Farigiraf|50/100g
+|move|p1b: Tatsugiri|Muddy Water|p2a: Glimmora|[spread] p2b
+|-miss|p1b: Tatsugiri|p2a: Glimmora
+|-damage|p2b: Kingambit|102/207
+|-unboost|p2b: Kingambit|accuracy|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p1a: Farigiraf|Thunderbolt|p2a: Glimmora
+|-damage|p2a: Glimmora|115/159
+|-status|p2a: Glimmora|par
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798808596
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|turn|2
+|
+|t:|1798808609
+|cant|p2a: Glimmora|par
+|move|p2b: Kingambit|Sucker Punch|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|move|p1a: Sylveon|Hyper Voice|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|70/159 par
+|-damage|p2b: Kingambit|20/207
+|
+|upkeep
+|
+|t:|1798808610
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|3
+|
+|t:|1798808621
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Sylveon|Hyper Voice|p2a: Glimmora|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|24/159 par
+|move|p2a: Glimmora|Power Gem|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798808623
+|move|p2b: Kingambit|Sucker Punch|p1a: Sylveon
+|-resisted|p1a: Sylveon|1
+|-damage|p1a: Sylveon|53/100
+|move|p1a: Sylveon|Hyper Voice|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Glimmora
+|faint|p2b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798808624
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sylveon|atk|1
+|turn|5
+|
+|t:|1798808626
+|move|p2b: Ninetales|Blizzard|p1a: Sylveon
+|-damage|p1a: Sylveon|15/100
+|move|p2a: Staraptor|Brave Bird|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|-damage|p2a: Staraptor|182/192|[from] Recoil
+|
+|win|Stockvish Bot
