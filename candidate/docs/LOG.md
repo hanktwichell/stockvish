@@ -3745,3 +3745,10 @@ Job `cleanp`, read once by its rule. Raw: `results/phase1/cleanp/`, output `look
 - 600 games without a fault only say: fewer than about 1 fault in 200 games (95%) for this program by itself.
 
 **Next on this machine: job `cleanq`,** units 2001 on: the fault search `cleanh` with the portable program and no tiles, same teams (development and the wide pool), same recordings, same rule: any fault is read by hand at once. It is another program file of the same code, so its games are shown beside the search's count, never added into it. Looks at the search's looks. Until Jan 3 or until the machine is needed. Expected: nothing.
+
+## Jan 1, 00:10 UTC: track 1's strangers' test, stage 1 of 3 (the drawer): HOLDS
+**Learn less twin +0.21 ± 0.32 [-0.11, 0.52]** over 80,000 games a side, 400 pairs of runs; needed: lower end -1 or more. Read once by track 1 at 00:08 (raw `b77a5ecb1`, output `cb489c0a1` on `claude/garchomp-track-1`, copied to `results/phase1/strangers/`). **Recounted by me** with a program of my own from the files of the ten branches: same numbers, same hashes, no game missing or double (helper 1's container had restarted at 22:51).
+- **Expected:** -0.8. **Happened:** better; no harm beyond a tenth of a point can be seen.
+- **Means:** against a player who draws its moves, reading it costs next to nothing, in the simulator at 1,800 steps. **No gain shown**, and none was asked for.
+- **Doesn't mean** that the learner notices a player who can't be read: its trust climbs to 5.1 of 7 and it changes a fifth of the predicted turns. Against this opponent both sides win 89%, which also leaves less to lose. Copy and switcher are the harder stages.
+- Parts took 8 to 11 hours, not 13. **Stage 2, the copy, started on all ten machines** (track 1 and track 6 at once, the helpers after their running unit of the fault search). Expected about noon; the switcher then until about 04:00 on Jan 2.
