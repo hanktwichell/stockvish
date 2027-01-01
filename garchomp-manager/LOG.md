@@ -1455,3 +1455,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Builder:** doubles can't be compared game for game, because previews go by the clock. Checked in `run.sh` (previews of 100 ms, steps fixed): right, my condition was wrong.
 - **Decision:** if the slower machine has begun one of those runs, its own counts and the spare one is left out unopened. The spare raw files must stand byte for byte in parts 5 and 9; I compare them in my recount.
 - The belief gap was passed to Salamence's session as information, with "no gain shown".
+
+## 2027-01-01 07:53: Salamence repaired the belief gap; its trial of the wide network
+- Salamence's session confirms the gap in its code and has repaired it (`59f7311d1`, `claude/determined-brown-qly6k4`, with a test). Not measured in games; goes into its next version. **Decision:** our plan stays: nothing changes in `g4`; the builder may take this repair over after Jan 8.
+- Its trial of the wide network as a second opinion: best of six settings 52.0 ± 1.6 (2,400 games each), a pick of the best, no proof; second round on new games is running. It sends the result either way.
