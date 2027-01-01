@@ -1398,3 +1398,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Question (Salamence's session):** it builds v1.8 at the owner's word, as it says, with our `w4` at the positions a search step expands from; may it use `wr1` too, and where is it?
 - **Answer:** yes, `claude/garchomp-helper-8`, `swarm/wr1.bin`; its checksum is the one in our log (`cb68851a`). Told it the limits: 48 steps a move, own parent, round 2 missed its bar, never played at one second; two networks screened are two tries.
 - **For us:** nothing changes. The final test's Salamence stays v1.6.
+
+## 2027-01-01 04:47: the test build plays and is on the Elo page
+- **Playing:** `g3` on Stockvish Bot since 04:43 UTC, no game limit, guard and recording on (integrator's report). First game over at 04:46: a win, 7 of 7 decisions its own, slowest move 1,998 ms, slowest preview 6,810 ms. The ladder machine's processor changed on Dec 31; timing checked again first, slowest preview 6.83 s.
+- **Elo page:** row live, read by me at 04:47: 1949 ± 63, ladder only 2262 ± 46, 250 games. Level with Salamence v1.7, with the wider range: no claim of being the strongest.
+- **Next:** `g4`, as its own entry (key such as `garchomp-g4`), when the builder's hand-over page is ready. Settle there whether it keeps `g3`'s memory file.

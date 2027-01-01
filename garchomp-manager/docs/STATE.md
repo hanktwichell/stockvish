@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2027-01-01 04:35 UTC
+Updated: 2027-01-01 04:47 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -81,7 +81,7 @@ It is out since 13:25 UTC (`a8775b4bb`; level with v1.6 on Showdown, +0.25 [-2.4
 
 ## Ladder round (g3)
 
-Over at 17:11 UTC, December 31: 250 games, no fault, 2,914 of 2,914 decisions its own, slowest move 2,082 ms, slowest preview 7,377 ms. Score 165-85 against only 9 opponents, all with the bot rank: no strength claim, nothing about people. The one reading is done (LOG, Dec 31): nothing about people (9 first meetings); against returning bots 32% of moves and 48% of leads guessed right, no interval. On January 1 the owner put it back: `g3` plays Stockvish Bot without a game limit, and newer builds replace it after their checks (DECISIONS, January 1). Asked of the integrator at 04:33 UTC; start not yet confirmed.
+Over at 17:11 UTC, December 31: 250 games, no fault, 2,914 of 2,914 decisions its own, slowest move 2,082 ms, slowest preview 7,377 ms. Score 165-85 against only 9 opponents, all with the bot rank: no strength claim, nothing about people. The one reading is done (LOG, Dec 31): nothing about people (9 first meetings); against returning bots 32% of moves and 48% of leads guessed right, no interval. On January 1 the owner put it back: `g3` plays Stockvish Bot without a game limit, and newer builds replace it after their checks (DECISIONS, January 1). Playing since 04:43 UTC, first game a win without a fault; on the Elo page at 1949 ± 63 (wide, 9 opponents).
 
 ## Tracks (December 31, 12:30 UTC)
 
