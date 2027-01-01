@@ -1,0 +1,157 @@
+|t:|1798803994
+|gametype|doubles
+|player|p1|Opponent|169|1855
+|player|p2|StockvishMetagross|170|1904
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798804002
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Tatsugiri|atk|1
+|turn|1
+|
+|t:|1798804018
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2b: Staraptor|Close Combat|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|39/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Tatsugiri|Baton Pass|p1b: Tatsugiri
+|
+|t:|1798804018
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100|[from] Baton Pass
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|20/100y
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|45/100|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798804035
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Torkoal|Eruption|p2a: Kingambit|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Farigiraf|Psychic Noise|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798804046
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1b: Torkoal|Eruption|p2a: Ceruledge|[spread] p2b
+|-start|p2a: Ceruledge|ability: Flash Fire
+|-damage|p2b: Staraptor|2/189
+|move|p1a: Farigiraf|Psychic Noise|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-crit|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798804046
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|4
+|
+|t:|1798804055
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Torkoal|Eruption|p2b: Ninetales|[spread] 
+|-activate|p2b: Ninetales|move: Protect
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-damage|p2a: Ceruledge|102/150
+|-start|p2a: Ceruledge|move: Heal Block
+|cant|p2a: Ceruledge|move: Heal Block|Bitter Blade
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798804064
+|switch|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, F|39/100
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Torkoal|Eruption|p2a: Ceruledge|[spread] p2b
+|-activate|p2a: Ceruledge|move: Protect
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-end|p2a: Ceruledge|move: Heal Block
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798804064
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798804069
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Tatsugiri|Muddy Water|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Kingambit|102/207
+|-damage|p2b: Ceruledge|0 fnt
+|-unboost|p2a: Kingambit|accuracy|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|faint|p2b: Ceruledge
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|move|p1b: Torkoal|Eruption|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

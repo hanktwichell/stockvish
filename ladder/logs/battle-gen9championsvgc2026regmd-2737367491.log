@@ -1,0 +1,122 @@
+|t:|1798804100
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2161
+|player|p2|Opponent|backersf|2107
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798804108
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798804111
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Fake Out|p2a: Salamence
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p2a: Salamence|86/100
+|cant|p2a: Salamence|flinch
+|move|p1a: Indeedee|Psychic|p2a: Salamence
+|-damage|p2a: Salamence|56/100
+|move|p2b: Sylveon|Hyper Voice|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|95/177
+|-damage|p1b: Sneasler|64/155
+|
+|upkeep
+|turn|2
+|
+|t:|1798804113
+|move|p1a: Indeedee|Helping Hand|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Sneasler|Dire Claw|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Sylveon|Hyper Voice|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|17/177
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798804114
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798804116
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Dire Claw|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Sneasler|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|move|p1b: Basculegion|Liquidation|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Sylveon|Hyper Voice|p1b: Basculegion
+|-damage|p1b: Basculegion|81/210
+|
+|upkeep
+|
+|t:|1798804119
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|turn|4
+|
+|t:|1798804123
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Sylveon|Detect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Dragonite|Heat Wave|p2b: Sylveon|[spread] p2a
+|-activate|p2b: Sylveon|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|47/100
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798804128
+|move|p1a: Dragonite|Heat Wave|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Sylveon|76/100
+|faint|p2a: Kingambit
+|move|p1b: Basculegion|Last Respects|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|win|StockvishSalamence

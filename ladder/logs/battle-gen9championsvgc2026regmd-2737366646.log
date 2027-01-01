@@ -1,0 +1,180 @@
+|t:|1798803865
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2168
+|player|p2|Opponent|backersf|2098
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798803873
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798803875
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Raichu|Zap Cannon|p1a: Indeedee
+|-damage|p1a: Indeedee|78/177
+|-status|p1a: Indeedee|par
+|move|p1b: Sneasler|Dire Claw|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798803876
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1798803879
+|cant|p1a: Indeedee|par
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|23/155
+|-status|p1b: Sneasler|par
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798803880
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|turn|3
+|
+|t:|1798803882
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Raichu|Zap Cannon|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|move|p2b: Sneasler|Dire Claw|p1b: Dragonite
+|-damage|p1b: Dragonite|135/168
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishSalamence|move: Tailwind
+|
+|upkeep
+|
+|t:|1798803882
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798803885
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Dragonite|Heat Wave|p2b: Sneasler|[spread] 
+|-activate|p2a: Raichu|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Basculegion|Liquidation|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798803887
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Dragonite|Heat Wave|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|42/100
+|-damage|p2b: Sneasler|43/100
+|-status|p2a: Kingambit|brn
+|move|p1a: Basculegion|Liquidation|p2a: Kingambit
+|-damage|p2a: Kingambit|3/100 brn
+|move|p2b: Sneasler|Dire Claw|p1b: Dragonite
+|-damage|p1b: Dragonite|60/168
+|
+|-damage|p2a: Kingambit|0 fnt|[from] brn
+|faint|p2a: Kingambit
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798803888
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|100/100
+|turn|6
+|
+|t:|1798803891
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-sideend|p1: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798803893
+|move|p2b: Sneasler|Protect||[still]
+|-fail|p2b: Sneasler
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Raichu|Zap Cannon|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|upkeep
+|turn|8
+|
+|t:|1798803895
+|move|p2a: Raichu|Encore|p1a: Basculegion
+|-start|p1a: Basculegion|Encore
+|move|p1a: Basculegion|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|54/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798803898
+|move|p1a: Basculegion|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|6/100
+|move|p2a: Raichu|Zap Cannon|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|-status|p1a: Basculegion|par
+|
+|upkeep
+|turn|10
+|
+|t:|1798803901
+|move|p1a: Basculegion|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|win|StockvishSalamence
