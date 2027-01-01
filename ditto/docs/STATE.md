@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2027-01-01 13:32 UTC
+Updated: 2027-01-01 13:35 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -9,7 +9,7 @@ singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random b
 Singles 1.6 (`m67`, the average of `h6`'s and `h7`'s weights) has played on the ladder since 09:02 UTC Dec 31 (main `29e0938c9`); at 291 games performance 2382 +-47, not settled.
 Doubles development is on hold until Jan 3, 2027 (owner).
 A rebuild of the singles engine, **Stockvish Zoroark** (goal 2800, owner, Jan 1), has its own session ("Stockvish Engine - Zoroark", branch `claude/stockvish-zoroark`, folder `zoroark/`), started by this one. Ditto singles goes on here.
-Better judgement is worth little against ourselves (`eq9`), and `own.5` failed its match: 1.6 stays. `mates=1` (guesses of the foe's team by the generator's rules) goes into the next version. Nothing is running; the next singles lever is being chosen.
+Better judgement is worth little against ourselves (`eq9`), and `own.5` failed its match: 1.6 stays. `mates=1` (guesses of the foe's team by the generator's rules) goes into the next version. Running: a half-hour check (`kinds.sh`) of whether 1.6 misjudges a kind of choice against people.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -31,7 +31,13 @@ Better judgement is worth little against ourselves (`eq9`), and `own.5` failed i
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-Nothing of Ditto's is running (13:32 UTC Jan 1).
+### 1. Singles: does 1.6 misjudge a kind of choice? (`kinds.sh`)
+- **Why**: on the choices judged in `rep1` and `rep2` people choose worse than 1.6 at every stage of the game and every win chance (1.5 to 7 points where they differ), so there is no stage to copy from them. Left: the kind of choice (switch, attack, other move, each with Terastallization or not).
+- **Command**: `bash ditto/singles/train/scripts/kinds.sh` ([kinds.sh](../singles/train/scripts/kinds.sh)); binary `kinds1` in the lab folder repeats 1.6's searches with the same seeds and writes each choice's kind.
+- **Where and when**: this machine; started 13:35 UTC Jan 1, about half an hour.
+- **Output**: `sp/rep1.kinds`, `sp/rep2.kinds`, `sp/kinds.out` (ends "stopped: kinds over") in the lab folder, not pushed. **If cut off**: run it again.
+- **Rule, before the figures** ([PLAN](../singles/PLAN.md), last section): for pairs of 1.6's two first choices of different kinds, how far its own figures' gap is from the gap against people's real replies. A correction by kind is fitted on `rep2` only and tried once on `rep1`;
+  it goes on only with 0.1 points a choice or more there and a 95% range above nothing (then new replays, then a match not below 50.0%). Else kinds are out and nothing is refitted.
 
 Last run, the harm check of `mates=1` ([ma1.sh](../singles/train/scripts/ma1.sh), 1.6's settings at 400 lines): begun again at 11:41 UTC after a restart of the machine cut the first start off, same seeds and rule.
 49.2% +-1.4 over 3,844 games ([47.8, 50.6]). Not wholly below 50%, so by the rule `mates=1` ([guess.rs](../singles/src/guess.rs)) goes into the next version. **No rating gain is shown or claimed, and a small loss (up to some 15 points) is not ruled out**;
@@ -40,7 +46,7 @@ the case is the bits alone (a shown set 2.059 to 2.048 bits, the next unseen spe
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: choose the next lever**; put `mates=1` into the next version; follow 1.6's ladder figures as the integrator sends them.
+1. **Singles: read `kinds.sh`'s files** by the rule and record it in PLAN, then choose the next lever; put `mates=1` into the next version; follow 1.6's ladder figures as the integrator sends them.
 2. **Singles: test Zoroark's second model of people** independently, once Zoroark ("Stockvish Engine - Zoroark") has pushed weights, commit, command and rule, probably the evening of Jan 1 (UTC): on Ditto's four cores, on the replays rated 1800+, leaving out games it learned from (games whose number % 20 = 0 are never learned from).
    Its first model gave +0.17 +-0.12 points a choice over 1.6 (its own bar: 0.3); the second learns from 50,000 games or more.
 3. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
@@ -94,7 +100,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 | What | Size | How to make it again |
 |---|---|---|
 | (Not only here: `m67.pt`, `h9.pt`, `h9.bin` are pushed to `ditto/singles/data/seed/`, for Zoroark to start from) | 16 MB | |
-| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/rep2.*`, `games15.jsonl`, `sp/eq9*.out`, `sp/mo1.out`, `sp/ma1.out`, `arena20` | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `rep2`: three, `eq9`: two runs of 1 h 50 min |
+| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/rep2.*`, `games15.jsonl`, `sp/eq9*.out`, `sp/mo1.out`, `sp/ma1.out`, `arena20`, `sp/rep*.kinds`, `sp/kinds.out`, `kinds1` | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `rep2`: three, `eq9`: two runs of 1 h 50 min |
 | `/home/user/cache/sin/sp/f2.pt` (`f2.bin` is `net.bin` as of `1149bb506`, same weights) | 7 MB | training command in [PLAN](../singles/PLAN.md), "How `f1` and `f2` were made"; needs the games below |
 | Same folder: other networks (r0-r3, k1, k2, f0, f1, s1, w1, b0-b2) | in the 8 GB | r3 and f2 are in the repository's history; the rest only by training again |
 | Same folder: `f3a` to `f3d`, `f4` (none passed) | 7 MB each | [tr5.sh](../singles/train/scripts/tr5.sh), [tr5b.sh](../singles/train/scripts/tr5b.sh), [tr6.sh](../singles/train/scripts/tr6.sh); needs the games below |
