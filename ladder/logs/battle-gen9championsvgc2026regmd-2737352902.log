@@ -1,0 +1,189 @@
+|t:|1798800034
+|gametype|doubles
+|player|p1|Opponent|101|1982
+|player|p2|Stockvish Bot|2|2225
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798800041
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|165/165
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|turn|1
+|
+|t:|1798800044
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|10/100
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798800046
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Ceruledge|Shadow Sneak||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Shadow Sneak|[of] p2b: Ceruledge
+|move|p1b: Golisopod|Aqua Jet|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Raichu|Zap Cannon|p1a: Farigiraf
+|-damage|p1a: Farigiraf|44/100
+|-status|p1a: Farigiraf|par
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|68/100 par|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1798800047
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|3
+|
+|t:|1798800049
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|66/165
+|move|p2a: Raichu|Zap Cannon|p1b: Golisopod
+|-damage|p1b: Golisopod|50/100y
+|-status|p1b: Golisopod|par
+|move|p2b: Ninetales|Encore|p1b: Golisopod
+|-start|p1b: Golisopod|Encore
+|cant|p1a: Farigiraf|par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798800052
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|move|p2b: Ninetales|Blizzard|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Farigiraf|31/100 par
+|-damage|p1b: Primarina|85/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|90/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798800054
+|switch|p1a: Golisopod|Golisopod-Mega, L50, F|50/100y par
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Kingambit|Iron Head|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|96/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798800057
+|move|p1a: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|111/207
+|-heal|p1a: Golisopod|76/100 par|[from] drain|[of] p2a: Kingambit
+|move|p2a: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|37/100
+|move|p1b: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|38/207
+|-damage|p2b: Ninetales|82/149
+|move|p2b: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798800057
+|switch|p1b: Farigiraf|Farigiraf, L50, M|31/100 par
+|turn|7
+|
+|t:|1798800060
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Golisopod|Leech Life|p2b: Ninetales
+|-resisted|p2b: Ninetales|1
+|-damage|p2b: Ninetales|32/149
+|-heal|p1a: Golisopod|90/100 par|[from] drain|[of] p2b: Ninetales
+|move|p1b: Farigiraf|Thunderbolt|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|73/100 par
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-weather|none
+|upkeep
+|
+|t:|1798800060
+|switch|p1b: Sneasler|Sneasler, L50, F|10/100
+|turn|8
+|
+|t:|1798800062
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|66/165
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Sneasler|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|33/165
+|-status|p2b: Raichu|psn|[from] ability: Poison Touch|[of] p1b: Sneasler
+|move|p1a: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-heal|p1a: Golisopod|84/100 par|[from] drain|[of] p2a: Kingambit
+|faint|p2a: Kingambit
+|
+|-damage|p2b: Raichu|13/165 psn|[from] psn
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798800063
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|32/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|9
+|
+|t:|1798800065
+|move|p1a: Golisopod|Aqua Jet|p2a: Ninetales
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p1b: Sneasler|Rock Slide|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|win|Opponent
