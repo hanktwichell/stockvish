@@ -428,3 +428,10 @@ Replays rated 1800 and above, 1,380 games of the half the people's policy has no
 - People's policy as the foe does not help: so no better policy of people either (case 2 is out).
 - By case 1 `own.5` goes on. The search's foe answers each choice of ours too well (it knows our hand and learns what we choose); drawn from the policy half the time it does so less. One of ten tried, so its true gain is likelier below 0.11 than above.
 **Second run** (`rep2.sh`, three hours from 02:40 UTC): replays rated 1500 to 1799, same half; 1.6, `own.5`, and `habit=1` for understanding only. By the rule `own.5`'s printed 95% range must be above nothing; then its match against 1.6, with its own rule. Else it is out and case 3 applies.
+
+### `replies`, second run (Jan 1, 05:37 UTC): `own.5` holds on other replays
+
+23,197 choices of 1,587 games rated 1500 to 1799: `own.5` **+0.097 ±0.061** points a choice, its printed range above nothing: passed. Always drawn from our policy (`own1`) +0.110 ±0.077, no better told apart; drawing by shares -0.11 to -0.28, best figure -0.25 ±0.06, the person's choice -1.70 ±0.13 (-1.29 ±0.14 at 1800 and above: stronger people do choose better by this measure, as it should be).
+**Match against 1.6, its rule before any of its games** (`mo1.sh`): 1.6's exact spec with and without `foe=` its own network`:habit=0.5`, 0.6 s a choice (some 3,000 lines; the replays were judged at 800, the ladder has some 6,400), up to three runs of 6,600 s (seeds 17001-17004, 17101-17104, 17201-17204), the second and third only if the first is not below 48%, read together.
+Here the case for the change is made by people's replies on two sets of games, as with `read=0.3`; the match asks what it costs against ourselves, where the foe does answer as the plain search expects. So **not** "range above 50%" as for networks: **50.0% or more over all games together**, a clean local server run and `cargo test`: 1.7. Below 50.0%: not released as it is. No added games.
+This is a softer test than the networks had, and it is said so wherever 1.7 is described: a change worth nothing would pass it one time in two; that it is worth something rests on the replays.
