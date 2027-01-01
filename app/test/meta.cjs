@@ -49,6 +49,21 @@ const shot = process.env.META_SHOTS;
       await page.setViewportSize({ width, height: 900 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `the page scrolls sideways at ${width}`);
     }
+    // The opening book prepares for the field of the switches, and an old one says what it was made for.
+    await page.selectOption('#format', 'gen9championsvgc2026regmd');
+    await page.waitForFunction(() => S.curated?.field?.views);
+    const book = async (teams, weight) => { await page.click('[data-tab=meta]'); await page.click(`[data-vr-teams=${teams}]`); if (weight) await page.click(`[data-vr-weight="${weight}"]`);
+      return page.evaluate(() => { const f = Coach.drawn(S.curated.field); return { setting: f.setting, all: f.teams.length, teams: Coach.field({ field: f }).map(t => t.species.join()) }; }); };
+    const two = await book('day2', 3), none = await book('off'), six = await book('all', 6);
+    for (const b of [two, none, six]) { assert.equal(b.teams.length, 8); assert.ok(b.all >= 80); }
+    assert.deepEqual(six.setting, { teams: 'all', weight: 6 }); assert.notDeepEqual(two.teams, none.teams); assert.notDeepEqual(two.teams, six.teams);
+    await page.evaluate(() => { S.my.team = [{ species: 'Garchomp', item: '', moves: [] }]; localStorage.setItem('vgc.book', JSON.stringify({ key: `${S.format}|Garchomp@:`, at: 1, setting: { teams: 'day2', weight: 3 }, note: 'Teams', rows: [{ species: ['Garchomp'], name: 'x', paste: '', lead: ['a', 'b'], back: ['c', 'd'], win: 50, margin: 5, first: { lead: ['a', 'b'], share: 50 }, weak: null, several: false }] })); });
+    await page.click('[data-tab=coach]');
+    assert.match(await page.textContent('#coach-field'), /Atlanta, Victory Road all teams ×6/);
+    assert.match(await page.textContent('#book-old'), /made for another field, Victory Road Day 2 only ×3.*now, Victory Road all teams ×6/);
+    if (shot) await page.screenshot({ path: `${shot}-book.png`, fullPage: true });
+    await book('day2', 3); await page.click('[data-tab=coach]'); assert.equal(await page.locator('#book-old').count(), 0); assert.equal(await page.locator('.opening').count(), 1);
+    await page.click('[data-tab=meta]');
     // A pick goes to the finder's test, in the forecast's regulation, against the forecast's field.
     await page.click('[data-vr-teams=all]'); await page.click('[data-vr-weight="6"]');
     await page.click('[data-meta-test="0"]');

@@ -160,7 +160,7 @@ about a major. The forecaster stays the frozen one: a weight of three is the eve
 repeated until it weighs what its whole challenge does. The page opens with Day 2 only at three
 (`DEFAULT` in `victoryroad.py`; the owner's choice, 27 December), and everything on the tab follows the
 switches: the pairs, the items' worth, the teams to bring, and the field that "Test against this field" and the Team Finder
-play (`fieldAs` in `src/engine/teamfinder.ts`; the opening book keeps the default's). Teams are rated against that setting's field, with the challenges' results counted as
+play (`fieldAs` in `src/engine/teamfinder.ts`) and the opening book prepares for (`drawn` in `web/coach.js`). Teams are rated against that setting's field, with the challenges' results counted as
 often as its weight says (every team's record, not only Day 2's, whose players all did well). The
 forecast on record has every setting, so Atlanta will judge them all; the plain frozen forecaster is all teams at one.
 
