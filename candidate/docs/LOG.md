@@ -3752,3 +3752,13 @@ Job `cleanp`, read once by its rule. Raw: `results/phase1/cleanp/`, output `look
 - **Means:** against a player who draws its moves, reading it costs next to nothing, in the simulator at 1,800 steps. **No gain shown**, and none was asked for.
 - **Doesn't mean** that the learner notices a player who can't be read: its trust climbs to 5.1 of 7 and it changes a fifth of the predicted turns. Against this opponent both sides win 89%, which also leaves less to lose. Copy and switcher are the harder stages.
 - Parts took 8 to 11 hours, not 13. **Stage 2, the copy, started on all ten machines** (track 1 and track 6 at once, the helpers after their running unit of the fault search). Expected about noon; the switcher then until about 04:00 on Jan 2.
+
+
+## 01:21: track 1 gets a new form that sees only Showdown's log; the old copy stage gives way (rule before the first game)
+**Why:** a fault found on paper by track 1, no score of the copy stage seen: its learner was told every exact choice, which real Showdown doesn't tell, and named moves by place. Manager's word, 00:17: check the gain again with the new form, and let only the form we could ship hold the strangers' test.
+- **Built and checked** ([`../tracks/port/`](../tracks/port/README.md)): on real Showdown not one wrong reading in about 188,000 places; with nothing hidden it plays the old form's games bit for bit. What is left of 6,548 replies: 66% whole, 25% in part, 9% useless.
+- **Order changed by me:** the check of the gain comes first and on all ten machines instead of mine alone. Mine has lost its matrix tiles and needs 6.5 s a game, about 29 hours for these 16,000 games. Ten machines take a few hours, and if the gain is gone, the long stages aren't played at all.
+- **Rule:** gain +3 or more in the middle, else the track ends; then copy and switcher, lower end -1 or more each. Seeds 910111, 910112, 910042, 910043. Expected +5 (0 to 9), -0.3, -0.8.
+- **Trial for the speed:** seed 910995, stopped after 80 games, no score looked at.
+
+**The fault search without tiles (`cleanq`) stopped at the same time:** units 2001 to 2004 complete, 400 games, no fault, slowest move 2,593 ms, slowest preview 7,127 ms. Unit 2005 was stopped by me after 76 games without a fault, because I had been building programs beside it; it counts for nothing.
