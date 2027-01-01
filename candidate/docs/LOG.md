@@ -3901,3 +3901,7 @@ Its commit `0c0818a24`, 1,600 games a file, checksums the same here, unread. Hel
 
 ## 12:06: the split of `switcher2`, a tool for it
 [`split.py`](../tracks/port/split.py) takes the speeds measured in `copy2` and looks for the earliest end at which the four free machines (tracks 2, 3, 4, 5) have each job done half an hour before the slower part wants it. With the speeds so far: all parts done after 9.9 hours, where the slowest part alone would need 16. The split itself is written here, with the final speeds, before the first game of `switcher2`, and only if `copy2` holds.
+
+
+## 12:06: all spare runs of `copy2` are in
+Helper 4 added runs 384 to 399 (1,600 games a file, checksums the same, program not stopped, its count at 367). Parts 4, 5 and 9 now hold spare runs: 16, 24 and 12 of them. Left: the last chunks of nine parts, until about 13:45 UTC.
