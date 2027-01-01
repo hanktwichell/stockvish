@@ -24,8 +24,9 @@ Who plays what is fixed in the log before the first game: with ten machines eigh
 | `read_decide.py DIR` | the one look |
 | `madeup.py` | tries the one look on invented results: 30 cases, all right (Jan 1, 21:05) |
 | `try.sh` | the trial with real games |
+| `flow.sh DIR` | `decide.sh` and [`../real/real.sh`](../real/real.sh) from the first run to ALL DONE with a stand-in for the games and a GitHub in a folder: sending, void games, a break, a kill, the change of engine (Jan 1, 22:57: all as it must) |
 
 ## Still to do before it may start
-- A trial with real games on a machine with AMX: `bash try.sh WHO WORKDIR` (both engines, both kinds of sheets, a standstill and a restart on purpose, no score shown).
+- A trial with real games on a machine with AMX: `bash try.sh WHO WORKDIR` (both engines, both kinds of sheets, a standstill and a restart on purpose, no score shown). First try, track 3, Jan 1, 22:42 to 22:51: ended by a fault of `decide.sh` after the first run without a void game; mended, to be tried again.
 - Done: the manager has tried `read_decide.py` on nine made-up results of its own, all right (Jan 1, 21:00; `garchomp-manager/checks/fake_decide.py` on its branch).
 - The manager has fixed the rule (Jan 1, 20:59) and has given **no go yet**.
