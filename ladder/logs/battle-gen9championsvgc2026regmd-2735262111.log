@@ -1,0 +1,148 @@
+|t:|1798409881
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1951
+|player|p2|Opponent|2|1980
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798409890
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798409892
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1a: Raichu|Fake Out|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798409894
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Kingambit|Sucker Punch|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|
+|upkeep
+|
+|t:|1798409894
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798409896
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Sneasler|Close Combat|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p2b: Kingambit|Iron Head|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2b: Kingambit|87/100|[from] Spiky Shield|[of] p1a: Glimmora
+|
+|upkeep
+|turn|4
+|
+|t:|1798409898
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|81/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p2a: Sneasler|Close Combat|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p1b: Glimmora|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|9/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798409900
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Glimmora|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|18/100
+|
+|upkeep
+|
+|t:|1798409901
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|-status|p2a: Basculegion|psn
+|turn|6
+|
+|t:|1798409903
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|165/207
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|44/100 psn
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-damage|p2a: Basculegion|31/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798409905
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798409907
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|StockvishMetagross

@@ -1,0 +1,176 @@
+|t:|1798557442
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1889
+|player|p2|Opponent|102|1862
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798557451
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p1b: Rillaboom|Rillaboom, L50, F|198/198
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798557455
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Sneasler|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|159/187
+|move|p1a: Floette|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|69/187
+|
+|-heal|p1b: Sneasler|80/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798557457
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|2
+|
+|t:|1798557459
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Froslass|Blizzard|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Floette|127/181
+|-damage|p1b: Sneasler|0 fnt
+|-status|p1a: Floette|frz
+|faint|p1b: Sneasler
+|cant|p1a: Floette|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Floette|138/181 frz|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798557462
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798557464
+|cant|p1a: Floette|frz
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|11/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Kingambit|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|17/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798557465
+|switch|p1a: Rillaboom|Rillaboom, L50, F|198/198
+|turn|4
+|
+|t:|1798557467
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|move|p1a: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|96/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|cant|p2a: Kingambit|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Kingambit|207/207|[from] Grassy Terrain
+|-heal|p2a: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798557469
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Rillaboom|High Horsepower|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|98/198
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|110/198|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798557472
+|move|p1b: Kingambit|Sucker Punch|p2b: Heatran
+|-damage|p2b: Heatran|68/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Rillaboom|High Horsepower|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|31/100
+|move|p2b: Heatran|Heat Wave|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Rillaboom|2/198
+|-damage|p1b: Kingambit|13/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798557475
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Heatran|Earth Power|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|8
+|
+|t:|1798557477
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Heatran|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Opponent

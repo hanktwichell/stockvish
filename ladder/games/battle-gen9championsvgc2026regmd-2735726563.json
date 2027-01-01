@@ -1,0 +1,286 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735726563",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-28T22:14:31.000Z",
+ "version": "tyranitar-1.12",
+ "arm": "ace3",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735726563",
+ "us": {
+  "name": "StockvishTyranitar",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1928,
+  "ratingAfter": 1907,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Dragonite",
+   "Sneasler",
+   "Basculegion",
+   "Farigiraf"
+  ],
+  "leads": [
+   "Dragonite",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Protect",
+     "Dragon Pulse"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Liquidation",
+     "Protect",
+     "Aqua Jet"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Psychic"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1912,
+  "preview": [
+   "Regidrago",
+   "Sneasler",
+   "Basculegion",
+   "Golisopod",
+   "Heatran",
+   "Staraptor"
+  ],
+  "brought": [
+   "Regidrago",
+   "Heatran",
+   "Golisopod",
+   "Sneasler"
+  ],
+  "leads": [
+   "Regidrago",
+   "Heatran"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Heatran",
+    "moves": [
+     "Flash Cannon"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Golisopod",
+    "moves": [
+     "Leech Life",
+     "Sucker Punch"
+    ],
+    "item": "Golisopite",
+    "ability": null,
+    "mega": "Golisopod-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7500:ad:mem=mem-tyranitar-v1.8.json:mw=0.9/4:own:op:tp:path=tyranitar-v1.12/tyranitar-engine",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5623",
+   "engine": true,
+   "info": [
+    "playouts 6 value 0.683 met 14 results 4"
+   ],
+   "policy": [
+    {
+     "choice": "team 5623",
+     "p": 1
+    }
+   ],
+   "memory": 4
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 mega, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 81888 nodes 402 worlds 8 depth 2.5 value 0.920 trust 0.95 ladder 0.97"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.093",
+    "sims 112718 nodes 599 worlds 8 depth 2.6 value 0.823 trust 0.93 ladder 0.93"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 2, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.093",
+    "sims 145472 nodes 1597 worlds 8 depth 2.1 value -0.016 trust 0.93 ladder 0.93"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 2 2",
+     "p": 0.477
+    },
+    {
+     "choice": "move 4, move 4",
+     "p": 0.467
+    },
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 0.056
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "pass, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.093",
+    "sims 109304 nodes 27666 worlds 8 depth 2.9 value -0.050 trust 0.93 ladder 0.93"
+   ],
+   "policy": [
+    {
+     "choice": "move 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.092",
+    "sims 71460 nodes 8060 worlds 8 depth 2.1 value -0.050 trust 0.93 ladder 0.92"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

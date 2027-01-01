@@ -1,0 +1,160 @@
+|t:|1798642417
+|gametype|doubles
+|player|p1|Stockvish Bot|169|2187
+|player|p2|Opponent|acetrainerf|2033
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798642427
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1798642429
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|move|p2b: Kingambit|Sucker Punch|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|10/178
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|54/178|[from] item: Sitrus Berry
+|move|p1a: Regidrago|Dragon Energy|p2a: Sylveon|[spread] p2b
+|-immune|p2a: Sylveon
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|66/100
+|move|p1b: Ceruledge|Bitter Blade|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|-heal|p1b: Ceruledge|123/178|[from] drain|[of] p2b: Kingambit
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798642432
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798642435
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2a: Sylveon|Hyper Voice|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Ceruledge|move: Protect
+|-damage|p1a: Kingambit|110/207
+|
+|upkeep
+|turn|3
+|
+|t:|1798642439
+|switch|p1b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sylveon|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p2b: Basculegion|Last Respects|p1b: Staraptor
+|-immune|p1b: Staraptor
+|move|p2a: Sylveon|Hyper Voice|p1b: Staraptor|[spread] p1a,p1b
+|-damage|p1a: Kingambit|19/207
+|-damage|p1b: Staraptor|66/192
+|move|p1a: Kingambit|Iron Head|p2a: Sylveon
+|-supereffective|p2a: Sylveon|1
+|-crit|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|
+|upkeep
+|
+|t:|1798642440
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|turn|4
+|
+|t:|1798642443
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2a: Raichu|Zap Cannon|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|
+|t:|1798642445
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|turn|5
+|
+|t:|1798642450
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-damage|p2b: Basculegion|20/100r
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvish Bot|move: Tailwind
+|move|p2b: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|69/277
+|
+|upkeep
+|turn|6
+|
+|t:|1798642454
+|move|p2b: Basculegion|Aqua Jet|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|40/277
+|move|p1a: Regidrago|Dragon Energy|p2a: Raichu|[spread] p2a,p2b
+|-damage|p2a: Raichu|88/100
+|-damage|p2b: Basculegion|10/100
+|move|p1b: Staraptor|Close Combat|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Raichu
+|
+|upkeep
+|turn|7
+|
+|t:|1798642456
+|switch|p1a: Ceruledge|Ceruledge, L50, F|123/178
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|47/178
+|
+|upkeep
+|turn|8
+|
+|t:|1798642459
+|switch|p1a: Regidrago|Regidrago, L50|40/277
+|move|p1b: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Staraptor|59/192|[from] Recoil
+|
+|win|Stockvish Bot

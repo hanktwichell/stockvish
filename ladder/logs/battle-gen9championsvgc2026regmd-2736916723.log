@@ -1,0 +1,139 @@
+|t:|1798714954
+|gametype|doubles
+|player|p1|Opponent|265|2239
+|player|p2|StockvishDragonite|102|2225
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798714958
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798714960
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Regidrago|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|35/100
+|move|p1a: Kingambit|Iron Head|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2a: Regidrago|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|7/277
+|
+|upkeep
+|turn|2
+|
+|t:|1798714962
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sylveon|Hyper Voice|p2a: Ceruledge|[spread] p2a,p2b
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|136/178
+|-damage|p2b: Kingambit|122/207
+|move|p2b: Kingambit|Iron Head|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|3/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798714965
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|11/100
+|
+|upkeep
+|
+|t:|1798714965
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798714968
+|move|p1b: Basculegion|Aqua Jet|p2b: Kingambit
+|-damage|p2b: Kingambit|82/207
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|42/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|upkeep
+|
+|t:|1798714968
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|5
+|
+|t:|1798714970
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2a: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|upkeep
+|
+|t:|1798714971
+|switch|p1a: Kingambit|Kingambit, L50, M|11/100
+|turn|6
+|
+|t:|1798714973
+|switch|p2b: Regidrago|Regidrago, L50|7/277
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Basculegion|Liquidation|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798714975
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|StockvishDragonite

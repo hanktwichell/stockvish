@@ -1,0 +1,109 @@
+|t:|1798720571
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1939
+|player|p2|Opponent|backersf|2067
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798720579
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798720581
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Dragonite|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Dragonite|145/168
+|move|p1a: Dragonite|Dragon Pulse|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|17/100
+|move|p2b: Sylveon|Hyper Voice|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|upkeep
+|
+|t:|1798720582
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798720584
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Sylveon|Hyper Voice|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Basculegion|99/210
+|-damage|p1b: Sneasler|53/155
+|move|p1b: Sneasler|Rock Slide|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Sylveon|78/100
+|faint|p2a: Salamence
+|-damage|p1b: Sneasler|38/155|[from] item: Life Orb
+|move|p1a: Basculegion|Last Respects|p2b: Sylveon
+|-damage|p2b: Sylveon|3/100
+|
+|upkeep
+|
+|t:|1798720584
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798720586
+|move|p2a: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2b: Sylveon|Hyper Voice|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798720588
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|4
+|
+|t:|1798720590
+|move|p2b: Sylveon|Hyper Beam|p1a: Indeedee
+|-damage|p1a: Indeedee|2/177
+|-mustrecharge|p2b: Sylveon
+|move|p2a: Kingambit|Iron Head|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Kingambit|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|win|Opponent

@@ -1,0 +1,163 @@
+|t:|1798378713
+|gametype|doubles
+|player|p1|StockvishDragonite|102|1838
+|player|p2|Opponent|266|1924
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798378723
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Heatran|atk|1
+|turn|1
+|
+|t:|1798378732
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p1a: Heatran|Flash Cannon|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|25/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798378739
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|57/189
+|-damage|p2b: Basculegion|77/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798378746
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|move|p1b: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|27/100
+|-damage|p1b: Staraptor|25/189|[from] Recoil
+|move|p1a: Regidrago|Dragon Energy|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|66/100
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Regidrago|250/277|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798378747
+|switch|p2b: Froslass|Froslass-Mega, L50, F|25/100
+|turn|4
+|
+|t:|1798378753
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Staraptor|Close Combat|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798378757
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Froslass|Shadow Ball|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Heatran|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|76/198
+|move|p1a: Heatran|Earth Power|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798378758
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|6
+|
+|t:|1798378762
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p2a: Heatran|Earth Power|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798378765
+|switch|p1b: Kingambit|Kingambit, L50, F|193/193
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Heatran|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|upkeep
+|turn|8
+|
+|t:|1798378767
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|StockvishDragonite

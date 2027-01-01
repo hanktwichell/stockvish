@@ -1,0 +1,171 @@
+|t:|1798374288
+|gametype|doubles
+|player|p1|Stockvishy|170|1787
+|player|p2|Opponent|169|1793
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798374302
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-fail|p1a: Metagross|unboost|[from] ability: Clear Body|[of] p1a: Metagross
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798374307
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2a: Delphox|Heat Wave|p1b: Regidrago|[spread] p1b
+|-activate|p1a: Metagross|move: Protect
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|234/277
+|move|p2b: Salamence|Draco Meteor|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|-unboost|p2b: Salamence|spa|2
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1798374310
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|turn|2
+|
+|t:|1798374312
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|move|p1b: Sneasler|Rock Tomb|p2b: Sylveon
+|-damage|p2b: Sylveon|78/100
+|-unboost|p2b: Sylveon|spe|1
+|move|p2a: Delphox|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Metagross|Stomping Tantrum|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|9/100
+|
+|upkeep
+|
+|t:|1798374313
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|turn|3
+|
+|t:|1798374315
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Metagross|Psychic Fangs|p2a: Delphox
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p2b: Sylveon|Hyper Voice|p1a: Metagross|[spread] p1a,p1b
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|116/155
+|-damage|p1b: Whimsicott|41/137
+|
+|upkeep
+|
+|t:|1798374318
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798374322
+|move|p1b: Whimsicott|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|58/100
+|move|p1a: Metagross|Psychic Fangs|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sylveon|Hyper Voice|p1b: Whimsicott|[spread] p1a,p1b
+|-resisted|p1a: Metagross|1
+|-crit|p1a: Metagross
+|-damage|p1a: Metagross|62/155
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|upkeep
+|
+|t:|1798374326
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Metagross|atk|1
+|turn|5
+|
+|t:|1798374329
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Sylveon|Quick Attack|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|move|p2a: Salamence|Draco Meteor|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798374331
+|move|p2b: Sylveon|Quick Attack|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|54/155
+|move|p1a: Metagross|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p2a: Salamence|Draco Meteor|p1a: Metagross|[miss]
+|-miss|p2a: Salamence|p1a: Metagross
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798374334
+|move|p2a: Salamence|Hyper Voice|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|14/155
+|move|p1a: Metagross|Psychic Fangs|p2a: Salamence
+|-damage|p2a: Salamence|62/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798374336
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798374338
+|move|p2a: Salamence|Draco Meteor|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1a: Metagross
+|
+|win|Opponent

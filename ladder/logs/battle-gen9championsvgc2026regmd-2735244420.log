@@ -1,0 +1,154 @@
+|t:|1798406992
+|gametype|doubles
+|player|p1|Opponent|169|1912
+|player|p2|StockvishDragonite|102|2057
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798407020
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798407023
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Kingambit|Sucker Punch|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|141/192
+|move|p1a: Staraptor|Brave Bird|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|15/192
+|-damage|p1a: Staraptor|77/100|[from] Recoil
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|41/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798407026
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|32/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Staraptor|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|7/100
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|move|p1a: Staraptor|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|
+|upkeep
+|
+|t:|1798407028
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798407031
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Basculegion|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798407032
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798407035
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/195
+|move|p1a: Basculegion|Last Respects|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-crit|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p2b: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|14/100
+|
+|-heal|p2b: Basculegion|13/195|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|19/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798407036
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798407038
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|105/207
+|
+|-heal|p2b: Basculegion|25/195|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|25/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|117/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798407041
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|StockvishDragonite

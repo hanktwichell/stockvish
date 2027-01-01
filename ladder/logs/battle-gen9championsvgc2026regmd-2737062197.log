@@ -1,0 +1,157 @@
+|t:|1798740866
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1965
+|player|p2|Opponent|266|1771
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798740874
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|163/163
+|switch|p1b: Garchomp|Garchomp, L50, M|193/193
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798740881
+|switch|p1a: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Garchomp|[spread] p1a
+|-activate|p1b: Garchomp|move: Protect
+|-damage|p1a: Rillaboom|82/175
+|move|p2b: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|20/175
+|
+|-heal|p1a: Rillaboom|30/175|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798740883
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Rillaboom|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|83/100
+|move|p2b: Basculegion|Aqua Jet|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|4/175
+|move|p1b: Garchomp|Dragon Pulse|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-heal|p1a: Rillaboom|14/175|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798740884
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|turn|3
+|
+|t:|1798740887
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Basculegion|Aqua Jet|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Garchomp|Power Gem|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|24/100
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|30/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798740888
+|switch|p1a: Dragapult|Dragapult, L50, F|163/163
+|turn|4
+|
+|t:|1798740893
+|move|p1b: Garchomp|Dragon Pulse|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p1a: Dragapult|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|28/100
+|-damage|p1a: Dragapult|147/163|[from] item: Life Orb
+|move|p2b: Basculegion|Last Respects|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|35/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798740894
+|switch|p1a: Sneasler|Sneasler, L50, F|177/177
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1798740897
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Sneasler|Fake Out|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|41/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798740900
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|59/100
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p1b: Garchomp|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798740902
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|20/100y
+|move|p1b: Garchomp|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|StockvishTyranitar

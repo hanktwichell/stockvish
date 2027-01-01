@@ -1,0 +1,214 @@
+|t:|1798452238
+|gametype|doubles
+|player|p1|Opponent|265|1920
+|player|p2|StockvishTyranitar|265|1951
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798452246
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798452270
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|67/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|136/207
+|-damage|p2b: Dragonite|59/168
+|-damage|p1b: Regidrago|57/100|[from] item: Life Orb
+|move|p2b: Dragonite|Heat Wave|p1a: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-resisted|p1b: Regidrago|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Regidrago|44/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798452284
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|move|p1a: Whimsicott|Moonblast|p2b: Farigiraf
+|-damage|p2b: Farigiraf|166/224
+|-unboost|p2b: Farigiraf|spa|1
+|move|p1b: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Regidrago|34/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798452286
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798452299
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Regidrago|Draco Meteor|p2b: Farigiraf|[miss]
+|-miss|p1b: Regidrago|p2b: Farigiraf
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|4
+|
+|t:|1798452306
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Farigiraf|Psychic|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p2a: Basculegion|Last Respects|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798452307
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|turn|5
+|
+|t:|1798452312
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Farigiraf|Psychic|p1b: Regidrago
+|-damage|p1b: Regidrago|14/100
+|move|p1a: Farigiraf|Psychic|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Regidrago|Draco Meteor|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Farigiraf
+|-damage|p1b: Regidrago|5/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798452313
+|switch|p2b: Dragonite|Dragonite-Mega, L50, M|59/168
+|turn|6
+|
+|t:|1798452316
+|move|p1a: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|132/210
+|move|p1b: Regidrago|Draco Meteor|p2a: Basculegion
+|-damage|p2a: Basculegion|6/210
+|-unboost|p1b: Regidrago|spa|2
+|-damage|p1b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1b: Regidrago
+|move|p2a: Basculegion|Liquidation|p1a: Farigiraf
+|-damage|p1a: Farigiraf|47/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|72/100|[from] item: Sitrus Berry
+|move|p2b: Dragonite|Dragon Pulse|p1a: Farigiraf
+|-damage|p1a: Farigiraf|25/100
+|
+|upkeep
+|
+|t:|1798452317
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1798452319
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Farigiraf|Psychic|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|8
+|
+|t:|1798452321
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Dragonite|Heat Wave|p1b: Basculegion|[spread] p1b
+|-activate|p1a: Farigiraf|move: Protect
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|85/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798452324
+|move|p1a: Farigiraf|Helping Hand|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Basculegion|Aqua Jet|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|13/168
+|move|p2b: Dragonite|Heat Wave|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Basculegion|72/100
+|faint|p1a: Farigiraf
+|
+|upkeep
+|turn|10
+|
+|t:|1798452326
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798452328
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798452330
+|move|p2b: Dragonite|Protect||[still]
+|-fail|p2b: Dragonite
+|move|p1b: Basculegion|Aqua Jet|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|win|Opponent

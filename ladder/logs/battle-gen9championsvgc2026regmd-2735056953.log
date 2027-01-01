@@ -1,0 +1,220 @@
+|t:|1798373185
+|gametype|doubles
+|player|p1|Opponent|169|1818
+|player|p2|Stockvishy|170|1768
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798373202
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1b: Salamence|Intimidate|boost
+|-fail|p2a: Metagross|unboost|[from] ability: Clear Body|[of] p2a: Metagross
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798373209
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|120/155
+|move|p1a: Delphox|Heat Wave|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|24/155
+|move|p2a: Metagross|Stomping Tantrum|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|15/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798373216
+|switch|p2a: Whimsicott|Whimsicott, L50, M|137/137
+|move|p1b: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-supereffective|p2b: Sneasler|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/137
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Delphox|Heat Wave|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|upkeep
+|
+|t:|1798373219
+|switch|p2a: Metagross|Metagross-Mega, L50|24/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|3
+|
+|t:|1798373221
+|move|p1b: Salamence|Hyper Voice|p2b: Indeedee|[spread] p2a,p2b
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|-damage|p2b: Indeedee|114/177
+|faint|p2a: Metagross
+|move|p1a: Delphox|Psychic|p2b: Indeedee
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|74/177
+|move|p2b: Indeedee|Psychic|p1b: Salamence
+|-damage|p1b: Salamence|55/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798373231
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Delphox|Psychic|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798373233
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p1b: Sylveon|Detect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Indeedee|Psychic|p1a: Delphox
+|-activate|p1a: Delphox|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798373235
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Delphox|Psychic|p2b: Indeedee
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|29/177
+|move|p2b: Indeedee|Psychic|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|
+|upkeep
+|
+|t:|1798373240
+|switch|p1a: Salamence|Salamence-Mega, L50, F|55/100
+|turn|7
+|
+|t:|1798373244
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|8
+|
+|t:|1798373246
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Basculegion|Last Respects|p2b: Indeedee
+|-immune|p2b: Indeedee
+|move|p2b: Indeedee|Psychic|p1a: Salamence
+|-damage|p1a: Salamence|23/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798373249
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1b: Basculegion|Liquidation|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798373252
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p1a: Sylveon|Detect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2b: Indeedee|Psychic|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798373254
+|move|p1b: Basculegion|Protect||[still]
+|-fail|p1b: Basculegion
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Sylveon|Yawn|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|12
+|
+|t:|1798373256
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Basculegion|Last Respects|p2b: Indeedee
+|-immune|p2b: Indeedee
+|move|p1a: Sylveon|Yawn|p2b: Indeedee
+|-start|p2b: Indeedee|move: Yawn|[of] p1a: Sylveon
+|
+|upkeep
+|turn|13
+|
+|t:|1798373259
+|switch|p1a: Salamence|Salamence-Mega, L50, F|23/100
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Protect
+|
+|-end|p2b: Indeedee|move: Yawn|[silent]
+|-status|p2b: Indeedee|slp
+|upkeep
+|turn|14
+|
+|t:|1798373261
+|cant|p2b: Indeedee|slp
+|move|p1a: Salamence|Draco Meteor|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2b: Indeedee
+|
+|win|Opponent

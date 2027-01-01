@@ -1,0 +1,158 @@
+|t:|1798719560
+|gametype|doubles
+|player|p1|Opponent|101|2034
+|player|p2|StockvishMetagross|170|2045
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798719568
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798719571
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|71/100
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|48/100
+|move|p1a: Dondozo|Earthquake|p2a: Basculegion|[spread] p1b,p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p1b: Froslass|33/100
+|-damage|p2a: Basculegion|158/210
+|-damage|p2b: Sneasler|28/155
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|77/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798719574
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p1b: Froslass|Shadow Ball|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|159/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|83/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798719576
+|move|p2a: Kingambit|Sucker Punch|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|55/100
+|-damage|p2b: Sneasler|13/155|[from] item: Life Orb
+|move|p1a: Dondozo|Earthquake|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Kingambit|89/207
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|62/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798719577
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|turn|4
+|
+|t:|1798719580
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Kingambit|Sucker Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|52/100
+|move|p1a: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|97/168
+|-boost|p1a: Dondozo|atk|1
+|move|p2b: Dragonite|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|31/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|37/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798719582
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|28/100
+|move|p1a: Dondozo|Order Up|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|
+|-weather|none
+|-heal|p1a: Dondozo|34/100|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798719585
+|move|p1a: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-boost|p1a: Dondozo|atk|1
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Dondozo
+|-damage|p1a: Dondozo|15/100
+|
+|-heal|p1a: Dondozo|22/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798719585
+|switch|p2b: Basculegion|Basculegion, L50, M|158/210
+|turn|7
+|
+|t:|1798719588
+|move|p1a: Dondozo|Earthquake|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Basculegion
+|
+|win|Opponent

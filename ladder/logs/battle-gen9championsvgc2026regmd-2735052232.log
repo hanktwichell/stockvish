@@ -1,0 +1,208 @@
+|t:|1798371956
+|gametype|doubles
+|player|p1|Opponent|170|1759
+|player|p2|Stockvishy|170|1757
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798371965
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|1
+|
+|t:|1798371968
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Sneasler|Rock Slide|p2b: Basculegion|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-damage|p2a: Farigiraf|189/226
+|move|p1b: Froslass|Shadow Ball|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|cant|p2a: Farigiraf|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798371972
+|move|p1b: Froslass|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|4/210
+|move|p1a: Sneasler|Rock Slide|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|152/226
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|cant|p2a: Farigiraf|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798371974
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1798371977
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Froslass|Blizzard|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Farigiraf|44/226
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|100/226|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798371979
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Farigiraf|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|58/100
+|move|p1b: Froslass|Blizzard|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|1/226
+|-damage|p2b: Kingambit|153/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798371983
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Archaludon
+|-damage|p1b: Archaludon|64/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Farigiraf|Psychic|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|49/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-enditem|p1b: Archaludon|Sitrus Berry|[eat]
+|-heal|p1b: Archaludon|74/100|[from] item: Sitrus Berry
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798371986
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|36/100
+|move|p2a: Farigiraf|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Archaludon|Aura Sphere|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|59/207
+|
+|upkeep
+|
+|t:|1798371986
+|switch|p1a: Froslass|Froslass-Mega, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|turn|7
+|
+|t:|1798371988
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Archaludon|Aura Sphere|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798371989
+|switch|p2b: Farigiraf|Farigiraf, L50, F|1/226
+|turn|8
+|
+|t:|1798371991
+|move|p1a: Froslass|Blizzard|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Sneasler|52/155
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|move|p2a: Sneasler|Rock Slide|p1a: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Froslass|57/100
+|-damage|p1b: Archaludon|70/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Aura Sphere|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|19/155
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798371993
+|switch|p1a: Basculegion|Basculegion, L50, M|58/100
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798371996
+|move|p2a: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|27/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Basculegion|Wave Crash|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Basculegion|55/100|[from] Recoil
+|
+|win|Opponent

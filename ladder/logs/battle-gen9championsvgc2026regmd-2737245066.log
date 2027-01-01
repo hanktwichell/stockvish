@@ -1,0 +1,150 @@
+|t:|1798772898
+|gametype|doubles
+|player|p1|Opponent|101|2160
+|player|p2|StockvishMetagross|170|2083
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798772906
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|turn|1
+|
+|t:|1798772909
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Froslass|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Tyranitar|93/177
+|-damage|p2b: Sneasler|94/187
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798772909
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|turn|2
+|
+|t:|1798772913
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Froslass|Blizzard|p2b: Sneasler|[spread] 
+|-activate|p2a: Tyranitar|move: Protect
+|-miss|p1b: Froslass|p2b: Sneasler
+|move|p2b: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|67/100
+|-status|p1a: Dondozo|slp
+|cant|p1a: Dondozo|slp
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Froslass|93/100|[from] Sandstorm
+|-damage|p2b: Sneasler|83/187|[from] Sandstorm
+|-damage|p1a: Dondozo|61/100 slp|[from] Sandstorm
+|-heal|p1a: Dondozo|67/100 slp|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798772916
+|move|p1b: Froslass|Blizzard|p2b: Sneasler|[spread] p2a
+|-miss|p1b: Froslass|p2b: Sneasler
+|-damage|p2a: Tyranitar|51/177
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|21/100 slp
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Tyranitar|Rock Slide|p1b: Froslass|[spread] p1a,p1b
+|-supereffective|p1b: Froslass|1
+|-crit|p1b: Froslass
+|-damage|p1a: Dondozo|0 fnt
+|-damage|p1b: Froslass|0 fnt
+|faint|p1a: Dondozo
+|faint|p1b: Froslass
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|72/187|[from] Sandstorm
+|upkeep
+|
+|t:|1798772917
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|turn|4
+|
+|t:|1798772919
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Tatsugiri
+|-activate|p1a: Tatsugiri|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|61/187|[from] Sandstorm
+|-damage|p1a: Tatsugiri|93/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|195/207|[from] Sandstorm
+|-heal|p2b: Sneasler|72/187|[from] Grassy Terrain
+|-heal|p1a: Tatsugiri|100/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798772921
+|switch|p2a: Tyranitar|Tyranitar-Mega, L50, F|51/177
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Tatsugiri
+|-activate|p1a: Tatsugiri|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|61/187|[from] Sandstorm
+|-damage|p1a: Tatsugiri|93/100|[from] Sandstorm
+|-heal|p2b: Sneasler|72/187|[from] Grassy Terrain
+|-heal|p1a: Tatsugiri|100/100|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|62/177|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798772923
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|move|p2b: Sneasler|Close Combat|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Tatsugiri
+|
+|win|StockvishMetagross

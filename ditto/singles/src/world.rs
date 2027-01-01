@@ -15,7 +15,8 @@ use std::collections::HashMap;
 pub struct Did { pub mv: Option<(MoveId, bool)>, pub to: Option<u8>, pub over: bool }
 /// What the foe's choices say of its sets: how things stood when it last chose, turns not read yet, and by row and set (`guess::Pool::class`) the logarithm of its odds.
 #[derive(Clone, Default)]
-pub struct Read { pub start: Option<Box<Known>>, pub todo: Vec<(Box<Known>, Did)>, pub odds: HashMap<(u8, u32), f32>, did: Did, moved: bool }
+pub struct Read { pub start: Option<Box<Known>>, /// Of each: what both sides chose, and what was seen.
+    pub todo: Vec<(Box<Known>, [Did; 2], crate::replay::Saw)>, pub odds: HashMap<(u8, u32), f32>, did: [Did; 2], moved: bool, saw: crate::replay::Saw }
 /// What a player knows, kept up to date from what the server tells it.
 #[derive(Clone)]
 pub struct Known { pub me: SideId, /// Only watching, with exact HP (a replay): nobody's requests.
@@ -30,7 +31,7 @@ impl Known {
     pub fn event(&mut self, e: &BattleEvent) {
         match e { BattleEvent::Turn { .. } => self.over = false, BattleEvent::Upkeep => self.over = true, BattleEvent::Move { move_id, .. } => self.last_move = Some(*move_id), _ => {} }
         let before = match e { BattleEvent::Move { .. } => [0, 1].map(|s| self.log.sides[s].slots[0].choice_move), _ => [None; 2] };
-        self.log.apply(e); self.note(e);
+        self.log.apply(e); self.note(e); let at = match e { BattleEvent::Switch { actor, .. } | BattleEvent::Drag { actor, .. } => Some(actor), BattleEvent::Damage { target, .. } | BattleEvent::Heal { target, .. } => Some(target), _ => None }.and_then(|a| { let w = self.log.row_of_actor(a)?; let h = self.log.sides[a.pos.side.index()].mon(w)?.hp; Some((h.hp as f32 / h.max.max(1) as f32, w)) }); self.read.saw.event(e, at);
         match e {
             BattleEvent::Move { .. } => for s in 0..2 { let a = &self.log.sides[s].slots[0]; if let (Some(x), Some(y), Some(w)) = (before[s], a.last_move, a.row) && x != y { self.not[s][w as usize & 7] |= NOT_CHOICE } },
             BattleEvent::Upkeep => for s in 0..2 { let d = &self.log.sides[s]; if let Some((w, m)) = d.active(0) && !m.is_fainted() && m.hp.is_known() && m.hp.hp < m.hp.max && m.item == Item::Unknown && !d.slots[0].volatiles.has(PublicVolatiles::HEAL_BLOCK) { self.not[s][w as usize & 7] |= NOT_LEFTOVERS }
@@ -42,20 +43,22 @@ impl Known {
     }
     /// Keeps track of what the foe chose. Before anyone moves, a switch is a choice; later it is something else's doing.
     fn note(&mut self, e: &BattleEvent) {
-        let foe = self.me.foe(); let d = &mut self.read.did;
+        let side = match e { BattleEvent::Terastallize { actor, .. } | BattleEvent::Cant { actor, .. } | BattleEvent::CantNoPp { actor, .. } | BattleEvent::Switch { actor, .. } => actor.pos.side, BattleEvent::Move { user, .. } => user.pos.side,
+            BattleEvent::Turn { .. } => { let d = std::mem::take(&mut self.read.did); let w = std::mem::take(&mut self.read.saw); self.read.moved = false; if let Some(s) = self.read.start.take() { self.read.todo.push((s, d, w)) } return }
+            BattleEvent::Upkeep => { for d in &mut self.read.did { d.over = true } return } _ => return };
+        let d = &mut self.read.did[side.index()];
         match e {
-            BattleEvent::Turn { .. } => { let d = std::mem::take(d); self.read.moved = false; if let Some(s) = self.read.start.take() { self.read.todo.push((s, d)) } }
-            BattleEvent::Terastallize { actor, .. } if actor.pos.side == foe => d.mv = Some((Default::default(), true)),
-            BattleEvent::Move { user, move_id, from, .. } => { if user.pos.side == foe && !d.over { if from.is_none() { d.mv = Some((*move_id, d.mv.is_some_and(|m| m.1))) } d.over = true } self.read.moved = true }
-            BattleEvent::Cant { actor, .. } | BattleEvent::CantNoPp { actor, .. } => { if actor.pos.side == foe { d.over = true } self.read.moved = true }
-            BattleEvent::Upkeep => d.over = true,
-            BattleEvent::Switch { actor, .. } if actor.pos.side == foe => { if !self.read.moved && !d.over { d.to = self.log.row_of_actor(actor) } d.over = true }
+            BattleEvent::Terastallize { .. } => d.mv = Some((Default::default(), true)),
+            BattleEvent::Move { move_id, from, .. } => { if !d.over { if from.is_none() { d.mv = Some((*move_id, d.mv.is_some_and(|m| m.1))) } d.over = true } self.read.moved = true }
+            BattleEvent::Cant { .. } | BattleEvent::CantNoPp { .. } => { d.over = true; self.read.moved = true }
+            BattleEvent::Switch { actor, .. } => { if !self.read.moved && !d.over { d.to = self.log.row_of_actor(actor) } d.over = true }
             _ => {}
         }
     }
     pub fn request(&mut self, o: OwnOverlay) {
         self.team.observe(&o); self.own = o;
-        if matches!(self.own.request, OwnRequest::Move) && !self.watch { let r = std::mem::take(&mut self.read); let c = Box::new(self.clone()); self.read = Read { start: Some(c), ..r } }
+        if matches!(self.own.request, OwnRequest::Move) && !self.watch { let r = std::mem::take(&mut self.read); let c = Box::new(self.clone()); let of = |s: usize| { let d = &self.log.sides[s]; let w = d.slots[0].row.unwrap_or(0); (d.mon(w).map_or(0.0, |m| m.hp.hp as f32 / m.hp.max.max(1) as f32), w) }; let (x, y) = (of(0), of(1));
+            self.read = Read { start: Some(c), did: Default::default(), moved: false, saw: crate::replay::Saw::start([x.0, y.0], [x.1, y.1]), ..r } }
     }
     pub fn view(&self) -> PlayerView<'_> { PlayerView::new(self.me, &self.log, &self.own).with_team(&self.team) }
     pub fn mine(&self) -> &PublicSide { self.log.side(self.me) }

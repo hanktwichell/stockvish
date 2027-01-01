@@ -1,0 +1,188 @@
+|t:|1798760534
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2065
+|player|p2|Opponent|backersf|2044
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798760543
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sylveon|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798760545
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|90/204
+|move|p2a: Sylveon|Hyper Voice|p1a: Floette|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-damage|p1b: Rillaboom|23/204
+|
+|-heal|p1b: Rillaboom|35/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798760548
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|75/100
+|cant|p2b: Sneasler|flinch
+|move|p1a: Floette|Dazzling Gleam|p2a: Sylveon|[spread] p2a,p2b
+|-damage|p2a: Sylveon|58/100
+|-damage|p2b: Sneasler|5/100
+|move|p2a: Sylveon|Hyper Voice|p1a: Floette|[spread] p1a,p1b
+|-damage|p1a: Floette|100/173
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2b: Sneasler|10/100|[from] Grassy Terrain
+|-heal|p1a: Floette|110/173|[from] Grassy Terrain
+|-heal|p2a: Sylveon|64/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798760549
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798760555
+|move|p2a: Sylveon|Detect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p1b: Sneasler|Rock Slide|p2b: Sneasler|[spread] p2b
+|-activate|p2a: Sylveon|move: Protect
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Floette|Dazzling Gleam|p2a: Sylveon
+|-activate|p2a: Sylveon|move: Protect
+|
+|-heal|p1a: Floette|120/173|[from] Grassy Terrain
+|-heal|p2a: Sylveon|70/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798760557
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|4
+|
+|t:|1798760561
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Sylveon|Quick Attack|p1a: Floette
+|-damage|p1a: Floette|98/173
+|move|p1b: Sneasler|Dire Claw|p2a: Sylveon
+|-supereffective|p2a: Sylveon|1
+|-damage|p2a: Sylveon|3/100
+|move|p2b: Salamence|Double-Edge|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2b: Salamence|82/100|[from] Recoil
+|
+|-heal|p2a: Sylveon|9/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798760561
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sylveon|atk|1
+|-unboost|p2b: Salamence|atk|1
+|turn|5
+|
+|t:|1798760564
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Sylveon|Detect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p1a: Incineroar|Throat Chop|p2a: Sylveon
+|-activate|p2a: Sylveon|move: Protect
+|
+|-heal|p2a: Sylveon|15/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798760570
+|move|p1b: Sneasler|Rock Slide|p2b: Salamence|[spread] p2a,p2b
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Sylveon|0 fnt
+|-damage|p2b: Salamence|55/100
+|faint|p2a: Sylveon
+|cant|p2b: Salamence|flinch
+|move|p1a: Incineroar|Throat Chop|p2b: Salamence
+|-damage|p2b: Salamence|17/100
+|-start|p2b: Salamence|Throat Chop|[silent]
+|
+|upkeep
+|
+|t:|1798760571
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|7
+|
+|t:|1798760573
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p1a: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|14/100
+|-damage|p1a: Incineroar|114/172|[from] Recoil
+|move|p2a: Kingambit|Low Kick|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-enditem|p1a: Incineroar|Chople Berry|[eat]
+|-enditem|p1a: Incineroar|Chople Berry|[weaken]
+|-damage|p1a: Incineroar|58/172
+|
+|-end|p2b: Salamence|Throat Chop|[silent]
+|upkeep
+|turn|8
+|
+|t:|1798760575
+|move|p2a: Kingambit|Sucker Punch|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|19/172
+|move|p1b: Sneasler|Dire Claw|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p1a: Incineroar|Throat Chop|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|StockvishMetagross

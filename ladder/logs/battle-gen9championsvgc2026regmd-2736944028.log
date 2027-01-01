@@ -1,0 +1,156 @@
+|t:|1798721190
+|gametype|doubles
+|player|p1|Opponent|101|2176
+|player|p2|Stockvish Bot|169|2342
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798721197
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p2b: Raichu|Raichu, L50, M|165/165
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798721200
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Raichu
+|-damage|p2b: Raichu|39/165
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2a: Ninetales|Blizzard|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798721201
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|2
+|
+|t:|1798721203
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1b: Charizard|Heat Wave|p2a: Ceruledge|[spread] 
+|-activate|p2b: Raichu|move: Protect
+|-start|p2a: Ceruledge|ability: Flash Fire
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798721205
+|move|p2b: Raichu|Protect||[still]
+|-fail|p2b: Raichu
+|move|p1a: Whimsicott|Moonblast|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1b: Charizard|Scorching Sands|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|66/178
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|110/178|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Bitter Blade|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|40/100
+|-heal|p2a: Ceruledge|166/178|[from] drain|[of] p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798721206
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798721208
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2b: Kingambit
+|move|p1b: Charizard|Heat Wave|p2a: Ceruledge|[spread] p2b
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Ceruledge|Bitter Blade|p1a: Farigiraf
+|-damage|p1a: Farigiraf|21/100
+|-heal|p2a: Ceruledge|178/178|[from] drain|[of] p1a: Farigiraf
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|46/100|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798721209
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|5
+|
+|t:|1798721211
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Ninetales|Encore|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798721211
+|switch|p1a: Whimsicott|Whimsicott, L50, M|1/100
+|turn|6
+|
+|t:|1798721213
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Charizard|Ancient Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|78/178
+|move|p2b: Ninetales|Blizzard|p1a: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Charizard|8/100
+|faint|p1a: Whimsicott
+|move|p2a: Ceruledge|Bitter Blade|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|-heal|p2a: Ceruledge|86/178|[from] drain|[of] p1b: Charizard
+|faint|p1b: Charizard
+|
+|win|Stockvish Bot

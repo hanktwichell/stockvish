@@ -1,0 +1,487 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735257641",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-27T22:05:49.000Z",
+ "version": "tyranitar-1.12",
+ "arm": "ace1",
+ "result": "loss",
+ "turns": 15,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735257641",
+ "us": {
+  "name": "StockvishTyranitar",
+  "side": "p1",
+  "team": "Team A-Volcarona (run6 built-04); Tyranitar spreads",
+  "ratingBefore": 1937,
+  "ratingAfter": 1918,
+  "preview": [
+   "Volcarona",
+   "Farigiraf",
+   "Kingambit",
+   "Basculegion",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Volcarona",
+   "Dragonite",
+   "Kingambit",
+   "Sneasler"
+  ],
+  "leads": [
+   "Volcarona",
+   "Dragonite"
+  ],
+  "revealed": [
+   {
+    "species": "Volcarona",
+    "moves": [
+     "Quiver Dance",
+     "Struggle Bug",
+     "Protect",
+     "Rage Powder"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Dragon Pulse",
+     "Protect"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Low Kick"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1959,
+  "preview": [
+   "Froslass",
+   "Tatsugiri",
+   "Dondozo",
+   "Sneasler",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Froslass",
+   "Rillaboom",
+   "Dondozo",
+   "Tatsugiri"
+  ],
+  "leads": [
+   "Froslass",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Froslass",
+    "moves": [
+     "Protect",
+     "Blizzard"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "High Horsepower",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Dondozo",
+    "moves": [
+     "Protect",
+     "Order Up",
+     "Earthquake"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tatsugiri",
+    "moves": [
+     "Muddy Water"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7500:ad:mem=mem-tyranitar-v1.8.json:mw=0.9/4:own:op:tp:path=tyranitar-v1.12/tyranitar-engine",
+  "decisions": 17,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1536",
+   "engine": true,
+   "info": [
+    "playouts 6 value 0.372 met 0 results 0"
+   ],
+   "policy": [
+    {
+     "choice": "team 1536",
+     "p": 1
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 4, switch 3",
+   "engine": true,
+   "info": [
+    "sims 105316 nodes 592 worlds 8 depth 2.2 value 0.510 trust 0.93 ladder 0.89"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, switch 3",
+     "p": 0.506
+    },
+    {
+     "choice": "move 2, move 2 mega",
+     "p": 0.34
+    },
+    {
+     "choice": "move 2, switch 3",
+     "p": 0.096
+    },
+    {
+     "choice": "move 4, move 2 mega",
+     "p": 0.058
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.083",
+    "sims 77109 nodes 435 worlds 8 depth 2.4 value 0.424 trust 0.93 ladder 0.83"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 1 1",
+     "p": 0.901
+    },
+    {
+     "choice": "move 2, move 1 2",
+     "p": 0.099
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.084",
+    "sims 95740 nodes 932 worlds 8 depth 2.6 value 0.339 trust 0.93 ladder 0.84"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 1 1",
+     "p": 0.789
+    },
+    {
+     "choice": "move 1, switch 3",
+     "p": 0.211
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.085",
+    "sims 133257 nodes 1311 worlds 8 depth 2.3 value 0.364 trust 0.93 ladder 0.85"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.421
+    },
+    {
+     "choice": "move 2, move 1 2",
+     "p": 0.371
+    },
+    {
+     "choice": "move 2, move 4 2",
+     "p": 0.14
+    },
+    {
+     "choice": "move 2, move 3 1",
+     "p": 0.068
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2, move 4 2",
+   "engine": true,
+   "info": [
+    "belief 0.085",
+    "sims 141509 nodes 1377 worlds 8 depth 2.4 value 0.324 trust 0.93 ladder 0.85"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 4 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 1, switch 3",
+   "engine": true,
+   "info": [
+    "belief 0.088",
+    "sims 134058 nodes 1304 worlds 8 depth 2.9 value 0.274 trust 0.93 ladder 0.88"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 7,
+   "preview": false,
+   "choice": "move 2, move 1 1 mega",
+   "engine": true,
+   "info": [
+    "belief 0.091",
+    "sims 145384 nodes 1294 worlds 8 depth 2.7 value 0.394 trust 0.93 ladder 0.91"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 1 1 mega",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 8,
+   "preview": false,
+   "choice": "move 2, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.090",
+    "sims 151422 nodes 1142 worlds 8 depth 2.6 value 0.250 trust 0.93 ladder 0.90"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 4",
+     "p": 0.721
+    },
+    {
+     "choice": "move 3, move 1 2",
+     "p": 0.279
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 9,
+   "preview": false,
+   "choice": "move 3, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.091",
+    "sims 147899 nodes 1091 worlds 8 depth 2.7 value 0.252 trust 0.93 ladder 0.91"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 1 2",
+     "p": 0.554
+    },
+    {
+     "choice": "move 3, move 3",
+     "p": 0.446
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 10,
+   "preview": false,
+   "choice": "move 2, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.092",
+    "sims 160482 nodes 1124 worlds 8 depth 2.8 value 0.339 trust 0.93 ladder 0.92"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 11,
+   "preview": false,
+   "choice": "move 2, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.092",
+    "sims 133465 nodes 721 worlds 8 depth 2.5 value 0.394 trust 0.93 ladder 0.92"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 11,
+   "preview": false,
+   "choice": "switch 4, switch 3",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": false
+  },
+  {
+   "turn": 12,
+   "preview": false,
+   "choice": "move 1 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.091",
+    "sims 165886 nodes 1050 worlds 8 depth 2.6 value 0.470 trust 0.93 ladder 0.91"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 13,
+   "preview": false,
+   "choice": "move 1 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.091",
+    "sims 217756 nodes 2426 worlds 8 depth 2.9 value 0.555 trust 0.93 ladder 0.91"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 14,
+   "preview": false,
+   "choice": "move 4, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.092",
+    "sims 123363 nodes 24057 worlds 8 depth 3.1 value 0.744 trust 0.93 ladder 0.92"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 15,
+   "preview": false,
+   "choice": "move 1 1, pass",
+   "engine": true,
+   "info": [
+    "belief 0.086",
+    "sims 17285 nodes 7525 worlds 8 depth 2.1 value -0.007 trust 0.91 ladder 0.86"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

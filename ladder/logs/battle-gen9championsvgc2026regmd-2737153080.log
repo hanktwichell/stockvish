@@ -1,0 +1,139 @@
+|t:|1798755731
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2101
+|player|p2|Opponent|102|1962
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798755739
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Dragapult|Dragapult, L50, M|165/165
+|switch|p2a: Delphox|Delphox, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|turn|1
+|
+|t:|1798755746
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Dragapult|Shadow Ball|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|upkeep
+|
+|t:|1798755746
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1798755753
+|move|p1b: Rillaboom|Fake Out|p2b: Sylveon
+|-damage|p2b: Sylveon|85/100
+|move|p1a: Sneasler|Dire Claw|p2a: Delphox
+|-crit|p2a: Delphox
+|-damage|p2a: Delphox|8/100
+|move|p2a: Delphox|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|cant|p2b: Sylveon|flinch
+|
+|-heal|p2b: Sylveon|91/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798755753
+|switch|p1a: Garchomp|Garchomp, L50, M|183/183
+|turn|3
+|
+|t:|1798755758
+|detailschange|p1a: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1a: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Delphox
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p1a: Garchomp|Dragon Pulse|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|-heal|p2b: Sylveon|97/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798755758
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798755761
+|move|p1a: Garchomp|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|13/100
+|move|p2a: Sneasler|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|86/204
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Rillaboom|Wood Hammer|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Rillaboom|79/204|[from] Recoil
+|move|p2b: Sylveon|Hyper Voice|p1a: Garchomp|[spread] p1a,p1b
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|9/183
+|-damage|p1b: Rillaboom|10/204
+|
+|-heal|p1b: Rillaboom|22/204|[from] Grassy Terrain
+|-heal|p2b: Sylveon|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798755761
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798755763
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|move|p2b: Sylveon|Quick Attack|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|move|p2a: Basculegion|Liquidation|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Opponent

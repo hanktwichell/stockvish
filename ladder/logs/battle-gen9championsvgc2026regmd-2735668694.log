@@ -1,0 +1,180 @@
+|t:|1798487535
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2063
+|player|p2|Opponent|170|1804
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Camerupt, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798487543
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|turn|1
+|
+|t:|1798487546
+|switch|p1b: Farigiraf|Farigiraf, L50, F|224/224
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Raichu|Zap Cannon|p1a: Dragonite
+|-damage|p1a: Dragonite|120/168
+|-status|p1a: Dragonite|par
+|move|p1a: Dragonite|Heat Wave|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|69/100
+|-damage|p2b: Raichu|65/100
+|move|p2a: Farigiraf|Psychic|p1b: Farigiraf
+|-resisted|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|193/224
+|
+|upkeep
+|turn|2
+|
+|t:|1798487549
+|move|p2a: Farigiraf|Helping Hand|p2b: Raichu
+|-singleturn|p2b: Raichu|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|24/224
+|-status|p1b: Farigiraf|par
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|80/224 par|[from] item: Sitrus Berry
+|cant|p1b: Farigiraf|par
+|
+|upkeep
+|turn|3
+|
+|t:|1798487551
+|move|p2b: Raichu|Zap Cannon|p1a: Dragonite
+|-damage|p1a: Dragonite|29/168 par
+|move|p1a: Dragonite|Dragon Pulse|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Farigiraf|Psychic|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|cant|p1b: Farigiraf|par
+|
+|upkeep
+|
+|t:|1798487553
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Farigiraf|Grassy Seed
+|-boost|p2a: Farigiraf|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798487556
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Farigiraf|Helping Hand|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Rillaboom|U-turn|p1a: Kingambit
+|-damage|p1a: Kingambit|166/207
+|
+|t:|1798487556
+|switch|p2b: Farigiraf|Farigiraf, L50, F|69/100|[from] U-turn
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|57/100
+|
+|-heal|p2b: Farigiraf|75/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|63/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|178/207|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|94/224 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798487558
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|move|p1a: Kingambit|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p1b: Farigiraf|108/224 par|[from] Grassy Terrain
+|-heal|p1a: Kingambit|190/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798487559
+|switch|p2a: Farigiraf|Farigiraf, L50, F|75/100
+|turn|6
+|
+|t:|1798487561
+|move|p1b: Farigiraf|Helping Hand|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|move|p2b: Rillaboom|Wood Hammer|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|113/207
+|-damage|p2b: Rillaboom|87/100|[from] Recoil
+|
+|-heal|p1b: Farigiraf|122/224 par|[from] Grassy Terrain
+|-heal|p1a: Kingambit|125/207|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|93/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798487563
+|move|p1b: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|57/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|14/100
+|move|p2b: Rillaboom|U-turn|p1a: Kingambit
+|-damage|p1a: Kingambit|88/207
+|
+|-heal|p1b: Farigiraf|136/224 par|[from] Grassy Terrain
+|-heal|p1a: Kingambit|100/207|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|19/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798487565
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|cant|p1b: Farigiraf|par
+|move|p2b: Rillaboom|U-turn|p1a: Sneasler
+|-resisted|p1a: Sneasler|2
+|-damage|p1a: Sneasler|139/155
+|
+|-heal|p1b: Farigiraf|150/224 par|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|25/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|148/155|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798487568
+|switch|p1a: Kingambit|Kingambit, L50, F|100/207
+|move|p1b: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|StockvishTyranitar

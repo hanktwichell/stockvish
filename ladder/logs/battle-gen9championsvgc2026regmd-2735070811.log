@@ -1,0 +1,149 @@
+|t:|1798376536
+|gametype|doubles
+|player|p1|Opponent|266|1796
+|player|p2|StockvishTyranitar|265|1957
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798376544
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|172/172
+|turn|1
+|
+|t:|1798376553
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gardevoir|Hyper Voice|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|89/207
+|-damage|p2b: Dragonite|88/172
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Kingambit|Iron Head|p1b: Gardevoir
+|-supereffective|p1b: Gardevoir|1
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|
+|upkeep
+|
+|t:|1798376556
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798376561
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|31/100
+|move|p1a: Whimsicott|Moonblast|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p1b: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Regidrago|22/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798376563
+|switch|p2a: Farigiraf|Farigiraf, L50, F|227/227
+|turn|3
+|
+|t:|1798376566
+|move|p1a: Whimsicott|Moonblast|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1b: Regidrago|Draco Meteor|p2a: Farigiraf
+|-damage|p2a: Farigiraf|23/227
+|-unboost|p1b: Regidrago|spa|2
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|79/227|[from] item: Sitrus Berry
+|-damage|p1b: Regidrago|12/100|[from] item: Life Orb
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798376566
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|4
+|
+|t:|1798376569
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Farigiraf|Psychic|p1a: Whimsicott
+|-damage|p1a: Whimsicott|45/100
+|move|p2b: Basculegion|Liquidation|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Farigiraf
+|-damage|p2a: Farigiraf|15/227
+|
+|-sideend|p1: Opponent|move: Tailwind
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798376571
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p2a: Farigiraf|Psychic|p1a: Whimsicott
+|-crit|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p2b: Basculegion|Liquidation|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|upkeep
+|
+|t:|1798376571
+|switch|p1b: Regidrago|Regidrago, L50|12/100
+|turn|6
+|
+|t:|1798376574
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2a: Farigiraf|Psychic|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798376576
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Basculegion|Last Respects|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|StockvishTyranitar

@@ -1,0 +1,146 @@
+|t:|1798412259
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1948
+|player|p2|Opponent|2|1995
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798412268
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|197/197
+|switch|p1b: Dragonite|Dragonite, L50, F|172/172
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|1
+|
+|t:|1798412270
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798412272
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1b: Dragonite|Heat Wave|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Sylveon|move: Protect
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|82/100
+|move|p1a: Kingambit|Iron Head|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798412274
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Dragonite|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Basculegion|63/100
+|-damage|p2b: Kingambit|34/100
+|-status|p2b: Kingambit|brn
+|move|p1a: Kingambit|Iron Head|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|14/100 brn
+|move|p2a: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|121/207
+|
+|-damage|p2b: Kingambit|7/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798412277
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798412277
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Dragonite|atk|1
+|turn|5
+|
+|t:|1798412279
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Salamence|Hyper Voice|p1b: Dragonite|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|85/207
+|-damage|p1b: Dragonite|144/172
+|move|p1b: Dragonite|Dragon Pulse|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|upkeep
+|
+|t:|1798412279
+|switch|p2a: Kingambit|Kingambit, L50, M|7/100 brn
+|turn|6
+|
+|t:|1798412282
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-damage|p2a: Kingambit|1/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798412284
+|switch|p1b: Basculegion|Basculegion, L50, M|197/197
+|move|p1a: Kingambit|Sucker Punch|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|StockvishTyranitar

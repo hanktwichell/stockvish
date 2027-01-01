@@ -1,0 +1,150 @@
+|t:|1798372279
+|gametype|doubles
+|player|p1|Opponent|169|1795
+|player|p2|StockvishTyranitar|265|1961
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798372291
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|172/172
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798372296
+|switch|p2a: Farigiraf|Farigiraf, L50, F|227/227
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Rillaboom|Fake Out||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Fake Out|[of] p1a: Rillaboom
+|move|p1b: Garchomp|Dragon Claw|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|77/172
+|-damage|p1b: Garchomp|90/100|[from] item: Life Orb
+|move|p2b: Dragonite|Dragon Pulse|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|upkeep
+|
+|t:|1798372297
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|turn|2
+|
+|t:|1798372300
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1b: Floette|Dazzling Gleam|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Farigiraf|139/227
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1a: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1a: Rillaboom|77/100|[from] Recoil
+|
+|-heal|p1a: Rillaboom|83/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798372302
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798372305
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Basculegion|atk|1
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Kingambit|Iron Head|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-crit|p1b: Incineroar
+|-damage|p1b: Incineroar|60/100
+|
+|-heal|p1a: Rillaboom|89/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|66/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798372308
+|move|p1b: Incineroar|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|200/207
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-crit|p2b: Basculegion
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/197
+|move|p2b: Basculegion|Liquidation|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|6/100
+|-unboost|p1b: Incineroar|def|1
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|31/100|[from] item: Sitrus Berry
+|cant|p2a: Kingambit|flinch
+|
+|-heal|p1a: Rillaboom|95/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|13/197|[from] Grassy Terrain
+|-heal|p1b: Incineroar|37/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798372312
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|101/207
+|move|p1b: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Incineroar|21/100|[from] Recoil
+|
+|-heal|p1a: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|25/197|[from] Grassy Terrain
+|-heal|p1b: Incineroar|27/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798372314
+|move|p1a: Rillaboom|Wood Hammer|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Rillaboom|96/100|[from] Recoil
+|
+|win|Opponent

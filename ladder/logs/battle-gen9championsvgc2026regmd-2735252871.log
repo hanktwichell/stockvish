@@ -1,0 +1,149 @@
+|t:|1798408368
+|gametype|doubles
+|player|p1|Opponent|169|1927
+|player|p2|StockvishTyranitar|265|1940
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798408376
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Volcarona|Volcarona, L50, F|192/192
+|switch|p2b: Dragonite|Dragonite, L50, F|172/172
+|turn|1
+|
+|t:|1798408380
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Dondozo|Wave Crash|p2a: Volcarona
+|-supereffective|p2a: Volcarona|1
+|-damage|p2a: Volcarona|0 fnt
+|-damage|p1a: Dondozo|83/100|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|faint|p2a: Volcarona
+|-damage|p1a: Dondozo|55/100|[from] Recoil
+|move|p2b: Dragonite|Dragon Pulse|p1a: Dondozo
+|-crit|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|upkeep
+|
+|t:|1798408381
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|turn|2
+|
+|t:|1798408383
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2a: Sneasler|Dire Claw|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|50/100g
+|-status|p1b: Tatsugiri|par
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p1b: Tatsugiri|Dragon Pulse|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|93/172
+|
+|upkeep
+|turn|3
+|
+|t:|1798408386
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Tatsugiri
+|move|p2b: Dragonite|Dragon Pulse|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|upkeep
+|
+|t:|1798408386
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|4
+|
+|t:|1798408388
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Golisopod
+|-damage|p1a: Golisopod|34/100
+|move|p1a: Golisopod|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|32/155
+|
+|upkeep
+|turn|5
+|
+|t:|1798408390
+|move|p1a: Golisopod|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Dragonite|Dragon Pulse|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|move|p1b: Heatran|Flash Cannon|p2b: Dragonite
+|-crit|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798408392
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|turn|6
+|
+|t:|1798408394
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Basculegion|Liquidation|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798408396
+|move|p1b: Heatran|Flamethrower|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|155/197
+|move|p2a: Basculegion|Last Respects|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|StockvishTyranitar

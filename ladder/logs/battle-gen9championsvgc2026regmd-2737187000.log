@@ -1,0 +1,138 @@
+|t:|1798761807
+|gametype|doubles
+|player|p1|Opponent|102|2018
+|player|p2|StockvishMetagross|170|1974
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798761815
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|turn|1
+|
+|t:|1798761827
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Sylveon|[spread] p1a
+|-activate|p1b: Sylveon|move: Protect
+|-damage|p1a: Sneasler|27/100
+|move|p2b: Incineroar|Flare Blitz|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798761841
+|move|p1a: Sneasler|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|143/172
+|move|p2a: Floette|Dazzling Gleam|p1b: Sylveon|[spread] p1a,p1b
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Sylveon|61/100
+|faint|p1a: Sneasler
+|cant|p2b: Incineroar|flinch
+|move|p1b: Sylveon|Hyper Voice|p2b: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Floette|88/173
+|-damage|p2b: Incineroar|23/172
+|
+|upkeep
+|
+|t:|1798761842
+|switch|p1a: Delphox|Delphox, L50, M|100/100
+|turn|3
+|
+|t:|1798761849
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Delphox|Delphox-Mega, L50, M
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1a: Delphox|Heat Wave|p2b: Incineroar|[spread] p2b
+|-miss|p1a: Delphox|p2a: Floette
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Floette|Dazzling Gleam|p1a: Delphox|[spread] p1a,p1b
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|73/100
+|-damage|p1b: Basculegion|36/100
+|
+|upkeep
+|
+|t:|1798761850
+|switch|p2b: Dragapult|Dragapult, L50, F|165/165
+|turn|4
+|
+|t:|1798761855
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p2b: Dragapult|Shadow Ball|p1a: Delphox
+|-activate|p1a: Delphox|move: Protect
+|move|p1b: Basculegion|Last Respects|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p2a: Floette|Moonblast|p1b: Basculegion
+|-crit|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798761856
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Sylveon|Sylveon, L50, F|61/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|5
+|
+|t:|1798761861
+|move|p1a: Delphox|Heat Wave|p2a: Floette|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|37/173
+|-damage|p2b: Rillaboom|84/204
+|move|p2a: Floette|Moonblast|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|move|p2b: Rillaboom|Wood Hammer|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|13/100
+|-damage|p2b: Rillaboom|52/204|[from] Recoil
+|
+|-heal|p2a: Floette|47/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|64/204|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798761864
+|move|p2b: Rillaboom|Grassy Glide|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|
+|win|StockvishMetagross

@@ -1,0 +1,108 @@
+|t:|1798373942
+|gametype|doubles
+|player|p1|Opponent|101|1725
+|player|p2|Stockvishy|170|1718
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798373951
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798373961
+|switch|p2b: Whimsicott|Whimsicott, L50, F|137/137
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2a: Metagross|Psychic Fangs|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Garchomp|Earthquake|p2b: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Metagross|1
+|-resisted|p2b: Whimsicott|1
+|-crit|p2b: Whimsicott
+|-damage|p2a: Metagross|59/155
+|-damage|p2b: Whimsicott|77/137
+|
+|upkeep
+|
+|t:|1798373963
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|turn|2
+|
+|t:|1798373970
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Metagross|Psychic Fangs|p1b: Garchomp
+|-damage|p1b: Garchomp|27/100
+|-damage|p2a: Metagross|40/155|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p1b: Garchomp|Earthquake|p2b: Whimsicott|[spread] p1a,p2a,p2b
+|-resisted|p1a: Whimsicott|1
+|-supereffective|p2a: Metagross|1
+|-resisted|p2b: Whimsicott|1
+|-damage|p1a: Whimsicott|72/100
+|-damage|p2a: Metagross|0 fnt
+|-damage|p2b: Whimsicott|39/137
+|faint|p2a: Metagross
+|
+|upkeep
+|
+|t:|1798373972
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798373977
+|move|p2a: Sneasler|Dire Claw|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-crit|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p2b: Whimsicott|Moonblast|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|upkeep
+|
+|t:|1798373979
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1798373981
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|
+|win|Stockvishy

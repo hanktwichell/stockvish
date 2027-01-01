@@ -1,0 +1,326 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735898291",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-29T06:50:49.000Z",
+ "version": "metagross-0.3",
+ "arm": "ace4",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735898291",
+ "us": {
+  "name": "StockvishMetagross",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 2015,
+  "ratingAfter": 1987,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Indeedee-F",
+   "Sneasler",
+   "Basculegion",
+   "Dragonite"
+  ],
+  "leads": [
+   "Indeedee-F",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Indeedee-F",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Liquidation",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Dragon Pulse",
+     "Heat Wave"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1858,
+  "preview": [
+   "Regidrago",
+   "Sneasler",
+   "Basculegion",
+   "Floette-Eternal",
+   "Heatran",
+   "Golisopod"
+  ],
+  "brought": [
+   "Regidrago",
+   "Sneasler",
+   "Basculegion",
+   "Golisopod"
+  ],
+  "leads": [
+   "Regidrago",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Gunk Shot"
+    ],
+    "item": "White Herb",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Golisopod",
+    "moves": [],
+    "item": "Golisopite",
+    "ability": null,
+    "mega": "Golisopod-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:ad:mem=mem-metagross-v0.3.json:bk:own:tp=teams_md.json:path=metagross-v0.3/metagross-engine",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 4635",
+   "engine": true,
+   "info": [
+    "worlds 2 searches 142 value 0.494 past 2.0 lean 0.50 own 2 left 164"
+   ],
+   "policy": [
+    {
+     "choice": "team 4635",
+     "p": 0.692
+    },
+    {
+     "choice": "team 5613",
+     "p": 0.218
+    },
+    {
+     "choice": "team 2513",
+     "p": 0.09
+    }
+   ],
+   "memory": 2
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 2, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 101471 steps 1237 worlds 6 depth 1.6 value 0.714 left 38"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 0.726,
+     "v": 0.715
+    },
+    {
+     "choice": "move 2 2, move 2",
+     "p": 0.149,
+     "v": 0.714
+    },
+    {
+     "choice": "switch 4, move 3 1",
+     "p": 0.125,
+     "v": 0.711
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 4, switch 3",
+   "engine": true,
+   "info": [
+    "sims 106614 steps 262 worlds 6 depth 1.8 value 0.346 left 39"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, switch 3",
+     "p": 1,
+     "v": 0.346
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1 mega, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 129435 steps 1318 worlds 6 depth 1.5 value 0.367 left 50"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1 mega, move 2 2",
+     "p": 0.513,
+     "v": 0.367
+    },
+    {
+     "choice": "move 3 mega, move 2 2",
+     "p": 0.293,
+     "v": 0.366
+    },
+    {
+     "choice": "move 2 1 mega, move 3 2",
+     "p": 0.191,
+     "v": 0.367
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 4, move 4",
+   "engine": true,
+   "info": [
+    "sims 176095 steps 3912 worlds 5 depth 1.1 value 0.187 left 71"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 4",
+     "p": 0.305,
+     "v": 0.188
+    },
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.285,
+     "v": 0.187
+    },
+    {
+     "choice": "move 1, move 4",
+     "p": 0.132,
+     "v": 0.187
+    },
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.118,
+     "v": 0.186
+    },
+    {
+     "choice": "move 4, move 3 2",
+     "p": 0.114,
+     "v": 0.187
+    },
+    {
+     "choice": "move 3, move 3 2",
+     "p": 0.045,
+     "v": 0.185
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "pass, move 4",
+   "engine": true,
+   "info": [
+    "sims 209593 steps 69670 worlds 6 depth 0.2 value 0.000 left 67"
+   ],
+   "policy": [
+    {
+     "choice": "move 4",
+     "p": 1,
+     "v": 0
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 253638 steps 45208 worlds 6 depth 0.3 value 0.015 left 67"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2",
+     "p": 1,
+     "v": 0.015
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

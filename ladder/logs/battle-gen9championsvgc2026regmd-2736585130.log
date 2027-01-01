@@ -1,0 +1,171 @@
+|t:|1798654493
+|gametype|doubles
+|player|p1|Opponent|266|1977
+|player|p2|StockvishDragonite|102|2221
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798654502
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|165/165
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798654505
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Raichu
+|-damage|p2a: Raichu|86/165
+|move|p2a: Raichu|Zap Cannon|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798654507
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Staraptor|Close Combat|p2b: Ninetales
+|-damage|p2b: Ninetales|67/149
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Raichu|Zap Cannon|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|19/100
+|-status|p1b: Staraptor|par
+|move|p2b: Ninetales|Blizzard|p1b: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-supereffective|p1b: Staraptor|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798654507
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|3
+|
+|t:|1798654510
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, F|178/178
+|move|p1b: Heatran|Heat Wave|p2b: Ninetales|[spread] p2b
+|-start|p2a: Ceruledge|ability: Flash Fire
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798654510
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798654513
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Regidrago
+|-damage|p1a: Regidrago|73/100
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Heatran|Heat Wave|p2a: Ceruledge|[spread] p2b
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|37/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798654513
+|switch|p1a: Whimsicott|Whimsicott, L50, F|1/100
+|turn|5
+|
+|t:|1798654516
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|50/100y
+|move|p1b: Heatran|Heat Wave|p2a: Ceruledge|[spread] p2b
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798654516
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|86/165
+|turn|6
+|
+|t:|1798654518
+|move|p2b: Raichu|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|45/100
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p1b: Heatran|flinch
+|move|p2a: Ceruledge|Bitter Blade|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|upkeep
+|turn|7
+|
+|t:|1798654520
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|22/100
+|move|p1b: Heatran|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|upkeep
+|turn|8
+|
+|t:|1798654523
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|StockvishDragonite

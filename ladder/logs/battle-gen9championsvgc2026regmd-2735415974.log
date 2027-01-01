@@ -1,0 +1,112 @@
+|t:|1798438403
+|gametype|doubles
+|player|p1|Opponent|169|1941
+|player|p2|StockvishTyranitar|265|2140
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Rhyperior, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798438411
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|178/178
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798438413
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Ninetales|96/178
+|-damage|p2b: Kingambit|99/207
+|move|p2a: Ninetales|Blizzard|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|60/100
+|-damage|p1b: Indeedee|60/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Kingambit|65/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798438414
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|2
+|
+|t:|1798438416
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|move|p1b: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p1a: Gardevoir|Expanding Force|p2b: Ceruledge
+|-damage|p2b: Ceruledge|16/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|61/182|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798438418
+|switch|p2a: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|3
+|
+|t:|1798438420
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|125/182
+|-status|p2a: Staraptor|par
+|move|p1a: Gardevoir|Expanding Force|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2a: Staraptor
+|faint|p2b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798438422
+|switch|p2a: Kingambit|Kingambit, L50, F|65/207
+|turn|4
+|
+|t:|1798438424
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|win|Opponent

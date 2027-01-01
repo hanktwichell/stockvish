@@ -1,0 +1,228 @@
+|t:|1798774413
+|gametype|doubles
+|player|p1|Opponent|169|1790
+|player|p2|StockvishMetagross|170|1891
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798774421
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798774424
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|High Horsepower|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|79/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Tyranitar|[spread] p2a,p2b
+|-resisted|p2b: Excadrill|1
+|-damage|p2a: Tyranitar|101/177
+|-damage|p2b: Excadrill|97/187
+|move|p2a: Tyranitar|Rock Slide|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Golisopod|1
+|-damage|p1a: Golisopod|30/100
+|-damage|p1b: Regidrago|60/100
+|-activate|p1a: Golisopod|ability: Emergency Exit
+|
+|t:|1798774425
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Regidrago|54/100|[from] Sandstorm
+|-damage|p1a: Basculegion|93/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798774427
+|move|p1a: Basculegion|Aqua Jet|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p1b: Regidrago|Dragon Energy|p2a: Tyranitar
+|-damage|p2a: Tyranitar|47/177
+|move|p2a: Tyranitar|Knock Off|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|-enditem|p1a: Basculegion|Focus Sash|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1a: Basculegion
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Regidrago|48/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798774430
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798774432
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Sneasler|Fake Out|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|129/187
+|move|p1b: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Tyranitar|13/177
+|-damage|p2b: Sneasler|53/187
+|move|p2a: Tyranitar|Rock Slide|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|70/100
+|-damage|p1b: Regidrago|9/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|42/187|[from] Sandstorm
+|-damage|p1b: Regidrago|2/100|[from] Sandstorm
+|-damage|p1a: Sneasler|64/100|[from] Sandstorm
+|-heal|p2b: Sneasler|53/187|[from] Grassy Terrain
+|-heal|p1b: Regidrago|9/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|70/100|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|24/177|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798774434
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a,p2b
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|192/207
+|-damage|p2b: Sneasler|40/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|29/187|[from] Sandstorm
+|-damage|p1b: Regidrago|2/100|[from] Sandstorm
+|-damage|p1a: Sneasler|64/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|180/207|[from] Sandstorm
+|-heal|p2b: Sneasler|40/187|[from] Grassy Terrain
+|-heal|p1b: Regidrago|9/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|70/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|192/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798774437
+|move|p2b: Sneasler|Rock Slide|p1b: Regidrago|[spread] p1a
+|-miss|p2b: Sneasler|p1b: Regidrago
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|43/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|182/207
+|-damage|p2b: Sneasler|27/187
+|move|p1a: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|none
+|-heal|p2b: Sneasler|38/187|[from] Grassy Terrain
+|-heal|p1b: Regidrago|15/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|49/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798774438
+|switch|p2a: Tyranitar|Tyranitar-Mega, L50, F|24/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|6
+|
+|t:|1798774440
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Tyranitar|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Tyranitar|12/177
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|27/187|[from] Sandstorm
+|-damage|p1b: Regidrago|9/100|[from] Sandstorm
+|-damage|p1a: Sneasler|43/100|[from] Sandstorm
+|-heal|p2b: Sneasler|38/187|[from] Grassy Terrain
+|-heal|p1b: Regidrago|15/100|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|23/177|[from] Grassy Terrain
+|-heal|p1a: Sneasler|49/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798774443
+|move|p2b: Sneasler|Rock Slide|p1b: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|31/100
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2a: Tyranitar|Knock Off|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-enditem|p1a: Sneasler|White Herb|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1a: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|27/187|[from] Sandstorm
+|-heal|p2b: Sneasler|38/187|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|34/177|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798774444
+|switch|p1a: Golisopod|Golisopod, L50, F|30/100
+|turn|8
+|
+|t:|1798774447
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Golisopod|Aqua Jet|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|27/187|[from] Sandstorm
+|upkeep
+|turn|9
+|
+|t:|1798774449
+|move|p1a: Golisopod|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Tyranitar|Knock Off|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|StockvishMetagross

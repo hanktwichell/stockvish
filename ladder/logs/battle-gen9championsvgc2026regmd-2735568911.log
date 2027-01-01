@@ -1,0 +1,141 @@
+|t:|1798472732
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1897
+|player|p2|Opponent|2|1734
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|teampreview|4
+|
+|t:|1798472740
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798472742
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Regidrago|Dragon Energy|p1b: Dragonite|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Farigiraf|85/224
+|-damage|p1b: Dragonite|59/168
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|141/224|[from] item: Sitrus Berry
+|move|p2b: Sneasler|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|12/224
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Dragonite|Dragon Pulse|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1a: Farigiraf|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798472743
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1798472745
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Golisopod|Leech Life|p1a: Kingambit
+|-damage|p1a: Kingambit|107/207
+|
+|upkeep
+|turn|3
+|
+|t:|1798472747
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p2b: Basculegion|Last Respects|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|move|p2a: Golisopod|Leech Life|p1a: Kingambit
+|-damage|p1a: Kingambit|14/207
+|
+|upkeep
+|
+|t:|1798472750
+|switch|p1b: Farigiraf|Farigiraf, L50, M|12/224
+|turn|4
+|
+|t:|1798472752
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Farigiraf|Psychic|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Golisopod
+|-damage|p2a: Golisopod|71/100
+|move|p2a: Golisopod|Leech Life|p1a: Kingambit
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|-heal|p2a: Golisopod|75/100|[from] drain|[of] p1a: Kingambit
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798472752
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798472755
+|move|p2b: Basculegion|Protect||[still]
+|-fail|p2b: Basculegion
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Golisopod
+|-activate|p2a: Golisopod|move: Protect
+|move|p1b: Farigiraf|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|turn|6
+|
+|t:|1798472757
+|move|p1b: Farigiraf|Helping Hand|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Golisopod|Protect||[still]
+|-fail|p2a: Golisopod
+|move|p1a: Basculegion|Last Respects|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|
+|win|StockvishTyranitar

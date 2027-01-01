@@ -68,6 +68,9 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Coach tab:** what to do next, an opening book for your team against the teams the next major should bring, your puzzles, and the habits your reviews keep finding ([DESIGN.md](DESIGN.md#the-coach-tab)).
 - **Reviews use your own team** when you've pasted it, so they no longer recommend moves you don't run.
 
+- **Play:** whole battles against bots with a character of their own and against the versions of our engines, on one difficulty scale ([DESIGN.md](DESIGN.md#playing-against-the-bots)).
+- **How to play this team:** the plan, each Pokémon's job and your lead against the common teams, for any team ([DESIGN.md](DESIGN.md#the-coach-tab)).
+- **Why this lead** uses what a best-of-three has shown of their stat points.
 - **The meta forecast:** what people will bring to the next major, what does well against it, and every Champions major so far. Blind-tested on 16 majors: 88.6% of team slots right ([META.md](META.md)). The Team Finder tests against the forecast field, 94 real teams.
 - **Fair play:** a tab that compares a player's choices with what strong people and engines do in the same positions, and says how unusual they are. With it, how accurate the best tournament players are, and what a match gives away about stat points ([DESIGN.md](DESIGN.md#fair-play), [BENCHMARKS.md](BENCHMARKS.md#fair-play)).
 - **The opponent's stat points over a best-of-three:** worked out from saved replays and from hits and turn orders added on the board, shown as ranges, and up to three likely spreads of each Pokémon for the engines to play with for the rest of the set ([DESIGN.md](DESIGN.md#their-stat-points)).
@@ -94,8 +97,13 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Rate teams nobody has played yet: join the matchup ratings with the finder's simulated games, and check on later majors whether both together say more than either.
    - Battle logs of large online tournaments, if enough players' replays are public.
 
+0. **Playing against the bots, next steps.**
+   - Teams of the bots' own for older regulations; there they play tournament lists.
+   - Ratings against people: the bots are measured against each other and our engines only.
+   - A rating of your own from your results.
+
+
 0. **The coach, next steps.**
-   - Use what a best-of-three has shown of their stat points in **Why this lead** too.
    - The guided review of a watched match on real recordings: so far it is tested on drawn screens.
 
 0. **Watching a match, next steps.**

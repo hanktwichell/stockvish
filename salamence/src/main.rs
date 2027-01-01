@@ -2,7 +2,7 @@
 //! it: `harness/engine_player.js` with `path=.../salamence`. The harness follows the battle; `vgc::position` turns its
 //! state into full positions with the hidden sets drawn from what is known; Salamence decides.
 //!
-//! $SAL_NET: the network (default: `nets/salamence.bin` by the binary's crate). $SAL_SET: `key=value:...` as in `player.rs`.
+//! $SAL_NET: the network (default: `nets/v17-battle.bin` by the binary's crate). $SAL_SET: `key=value:...` as in `player.rs`.
 use salamence::{past::{self, Past}, player::Sal, preview, search::*};
 use serde_json::Value;
 use std::collections::HashMap;
@@ -102,29 +102,46 @@ impl Table {
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
         let mut p = self.s.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12;
         let left = Duration::from_millis(ms.saturating_sub(60)).saturating_sub(t0.elapsed());
-        let f = preview::preview(self.s.net, &mut self.s.st, &w, me, left, &p, 0, self.r.next_u64(), past.as_ref(), self.s.habit.as_ref());
+        let wide = self.s.wide.as_mut().map_or(false, |(n, st)| preview::quick(n, st, if self.s.grid { &w[..1] } else { &w }, left));
+        let (n, st, x) = match self.s.wide.as_mut() { Some((n, st)) if wide && !self.s.grid => (*n, st, None), x => (self.s.net, &mut self.s.st, x.filter(|_| wide).map(|(n, st)| (*n, st))) };
+        let left = Duration::from_millis(ms.saturating_sub(60)).saturating_sub(t0.elapsed());
+        let f = preview::preview(n, st, &w, me, left, &p, 0, self.r.next_u64(), past.as_ref(), self.s.habit.as_ref(), x, self.s.look.as_mut().map(|(n, st)| (self.s.lshare, &**n, st)));
         let c = preview::take(&f.mix, self.s.pfloor, &mut self.r);
         let ix = &v[0].1.source_index[1 - me]; let six = list(&self.state, 1 - me).iter().map(name).collect();
         if self.theirs.len() > 40 { self.theirs.remove(0); }
         self.theirs.push(Theirs { six, guess: f.guess.iter().map(|(c, p)| (c.0.map(|i| ix[i as usize] as u8), *p)).collect() });
         let mut l: Vec<_> = f.mix.iter().filter(|x| x.1 > 0.005).collect(); l.sort_by(|a, b| b.1.total_cmp(&a.1));
         let pol: Vec<String> = l.iter().map(|(c, p)| format!("{{\"choice\":\"{}\",\"p\":{p:.3}}}", team_choice_string(&v[0].1, &c.0))).collect();
-        Ok(format!("info worlds {} searches {} value {:.3}\nbestmove {}\npolicy [{}]", w.len(), f.refined, f.value, team_choice_string(&v[0].1, &c.0), pol.join(",")))
+        Ok(format!("info worlds {} searches {} value {:.3} judge {}\nbestmove {}\npolicy [{}]", w.len(), f.refined, f.value, if !wide { "battle" } else if self.s.grid { "both" } else { "wide" }, team_choice_string(&v[0].1, &c.0), pol.join(",")))
     }
     /// The slots' choices Showdown's request allows, when the state says.
     fn allowed(&self) -> Vec<Vec<String>> { self.state.get("options").and_then(|x| x.as_array()).map(|x| x.iter().map(|l| l.as_array().into_iter().flatten().filter_map(|y| y.as_str().map(str::to_string)).collect()).collect()).unwrap_or_default() }
     fn go(&mut self, ms: u64, game: &str) -> Result<String, String> {
         let t0 = Instant::now();
         self.backs(game);
-        let v = self.guesses(self.worlds)?;
-        let me = v[0].1.side; let b = v[0].1.battle;
-        let text = |c: &Choice| b.choice_string(me, c);
+        let mut v = self.guesses(self.worlds)?;
+        let me = v[0].1.side;
         let opts = self.allowed();
-        let fits = |c: &Choice| -> bool { let s = text(c); let mut p = s.split(", ").map(str::trim); opts.iter().all(|l| (l.len() == 1 && l[0] == "pass") || p.next().map_or(false, |x| l.iter().any(|y| y == x))) };
-        let legal = b.legal_choices(me, false);
-        let open: Vec<Choice> = legal.iter().filter(|c| fits(c)).copied().collect();
+        let mended = fitting(&v[0].1.battle, me, &opts).is_empty();
+        // (first a seal: a guessed set of theirs with Imprison may close moves that the request leaves open)
+        if mended {
+            let was: Vec<Battle> = v.iter().map(|q| q.1.battle).collect();
+            let mut s = v[0].1.battle; unseal(&mut s, me);
+            if fitting(&s, me, &opts).is_empty() { for q in &mut v { relock(&mut q.1.battle, me, &opts) } }
+            if fitting(&v[0].1.battle, me, &opts).is_empty() { for q in &mut v { unseal(&mut q.1.battle, me) } }
+            // (last, only where all that left nothing: a Struggle we didn't expect, a move we thought barred for being the last one used, or one of each)
+            if fitting(&v[0].1.battle, me, &opts).is_empty() {
+                let fix = |mut b: Battle, bar: bool, none: bool| { if bar { unbar(&mut b, me, &opts) } if none { starve(&mut b, me, &opts) } b };
+                let fits = |b: Battle| !fitting(&b, me, &opts).is_empty();
+                if fits(fix(was[0], false, true)) { for (q, b) in v.iter_mut().zip(was) { q.1.battle = fix(b, false, true) } }
+                else if let Some(none) = [false, true].into_iter().find(|&n| fits(fix(v[0].1.battle, true, n))) { for q in &mut v { q.1.battle = fix(q.1.battle, true, none) } }
+            }
+        }
+        let b = v[0].1.battle;
+        let text = |c: &Choice| b.choice_string(me, c);
+        let open = fitting(&b, me, &opts);
         let odd = open.is_empty();
-        let open = if odd { legal } else { open };
+        let open = if odd { b.legal_choices(me, false) } else { open };
         if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), text))); }
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
         let mut p = self.s.p.clone(); p.steps = 0;
@@ -143,11 +160,45 @@ impl Table {
         let c = take(&f.mix, self.s.floor, &mut self.r);
         let mut l: Vec<_> = f.mix.iter().zip(&f.each).filter(|x| x.0 .1 > 0.005).collect(); l.sort_by(|a, b| b.0 .1.total_cmp(&a.0 .1));
         let pol: Vec<String> = l.iter().map(|((c, p), v)| format!("{{\"choice\":\"{}\",\"p\":{p:.3},\"v\":{v:.3}}}", text(c))).collect();
-        Ok(format!("info sims {} steps {} worlds {} depth {:.1} value {:.3}{}\nbestmove {}\npolicy [{}]", f.sims, f.steps, w.len(), f.depth, f.value, if odd { " odd" } else { "" }, text(&c), pol.join(",")))
+        Ok(format!("info sims {} steps {} worlds {} depth {:.1} value {:.3}{}\nbestmove {}\npolicy [{}]", f.sims, f.steps, w.len(), f.depth, f.value, if odd { " odd" } else if mended { " mended" } else { "" }, text(&c), pol.join(",")))
     }
 }
+/// Our choices that Showdown's request allows too.
+fn fitting(b: &Battle, me: usize, opts: &[Vec<String>]) -> Vec<Choice> {
+    b.legal_choices(me, false).into_iter().filter(|c| {
+        // `choice_string` leaves out the pass of an empty slot on a move, but writes it when replacing
+        let s = b.choice_string(me, c); let all: Vec<&str> = s.split(", ").map(str::trim).collect(); let full = all.len() == opts.len(); let mut p = all.into_iter();
+        opts.iter().all(|l| (!full && l.len() == 1 && l[0] == "pass") || p.next().map_or(false, |x| l.iter().any(|y| y == x)))
+    }).collect()
+}
+/// When none of our choices is one the request allows, what we remember of our own locks is wrong: the request says what is open.
+fn relock(b: &mut Battle, me: usize, opts: &[Vec<String>]) {
+    for (slot, l) in opts.iter().enumerate().take(2) {
+        let p = Pos::new(me, slot);
+        let choice = b.mon(p).map_or(false, |m| vgc::dex::dex().item(m.item).is_choice);
+        let Some(m) = b.mon_mut(p) else { continue };
+        let mut open: Vec<usize> = l.iter().filter_map(|x| x.strip_prefix("move ")?.split(' ').next()?.parse::<usize>().ok()).map(|x| x - 1).collect(); open.dedup();
+        let u = &mut m.vol; u.encore_turns = 0; u.choice_lock = None; u.disable_turns = 0; u.taunt_turns = 0; u.throat_chop = 0; u.heal_block = 0; u.torment = false;
+        if let [i] = open[..] { if i < m.nmoves as usize { if choice { m.vol.choice_lock = Some(m.moves[i]) } else { m.vol.encore_turns = 1; m.vol.encore_move = i as u8 } } }
+    }
+}
+/// A move that can't be used twice in a row and that the request leaves open wasn't the last one used: `vgc::position` takes an encored move for it, even after a turn of Struggle.
+fn unbar(b: &mut Battle, me: usize, opts: &[Vec<String>]) {
+    for (slot, l) in opts.iter().enumerate().take(2) {
+        let Some(m) = b.mon_mut(Pos::new(me, slot)) else { continue };
+        let Some(id) = m.last_move else { continue };
+        let Some(i) = m.moves[..m.nmoves as usize].iter().position(|&x| x == id) else { continue };
+        if vgc::dex::dex().mv(id).has(vgc::dex::flags::CANTUSETWICE) && l.iter().any(|x| x.split(' ').nth(1) == Some(&(i + 1).to_string()) && x.starts_with("move ")) { m.last_move = None }
+    }
+}
+/// A slot whose only choice is a move without a target, when nothing else explains it, has to Struggle: none of its moves is left (our count of uses leaves out what a foe's Pressure took).
+fn starve(b: &mut Battle, me: usize, opts: &[Vec<String>]) {
+    for (slot, l) in opts.iter().enumerate().take(2) { if l.len() == 1 && l[0] == "move 1" { if let Some(m) = b.mon_mut(Pos::new(me, slot)) { m.pp = [0; 4] } } }
+}
+/// Takes Imprison's seal off our moves. Showdown hides a true seal from our last active Pokémon: it then refuses the move and asks again.
+fn unseal(b: &mut Battle, me: usize) { for slot in 0..2 { if let Some(m) = b.mon_mut(Pos::new(1 - me, slot)) { m.vol.imprison = false } } }
 fn main() {
-    let path = std::env::var("SAL_NET").unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/salamence.bin").into());
+    let path = std::env::var("SAL_NET").unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v17-battle.bin").into());
     let set = std::env::var("SAL_SET").unwrap_or_default();
     let seed = std::env::var("SAL_SEED").ok().and_then(|x| x.parse().ok()).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
     let num = |k: &str, d: usize| set.split(':').find_map(|x| x.strip_prefix(k)).map_or(d, |x| x.parse().unwrap());
@@ -170,7 +221,7 @@ fn main() {
             "endgame" | "newgame" => { let w = rest.split_whitespace().last().unwrap_or("-"); t.games.remove(w); continue; }
             _ => format!("info error unknown command {cmd}"),
         };
-        if say.contains(" odd") || say.contains("info error") { eprintln!("{say}"); }
+        if say.contains(" odd") || say.contains(" mended") || say.contains("info error") { eprintln!("{say}"); }
         writeln!(out, "{say}").ok(); out.flush().ok();
     }
 }
@@ -181,7 +232,7 @@ mod tests {
     /// The worlds' share with one turn of sleep less is a third, whether or not `vgc::position` draws the length too.
     #[test]
     fn a_third_of_the_worlds_wake_a_turn_early() {
-        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/salamence.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 6, pworlds: 4, past: true, mend: true, games: HashMap::new(), theirs: vec![] };
+        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 6, pworlds: 4, past: true, mend: true, games: HashMap::new(), theirs: vec![] };
         for (slept, moves, left, share) in [(0, ["Protect", "Fake Out"], 3, 1.0 / 3.0), (1, ["Protect", "Fake Out"], 2, 1.0 / 3.0), (2, ["Protect", "Fake Out"], 1, 0.0), (1, ["Rest", "Fake Out"], 2, 0.0)] {
             let mon = |sp: &str, st: &str| serde_json::json!({"species": sp, "active": true, "hpPercent": 100, "status": st, "statusTurns": slept, "moves": moves});
             t.state = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
@@ -193,5 +244,82 @@ mod tests {
             } }
             for e in early { assert!((e / all - share).abs() < 0.03, "{slept} turns asleep, {moves:?}: {} of the worlds, not {share}", e / all) }
         }
+    }
+    /// Moves we think sealed by Imprison but which the request leaves open are played, not Struggle.
+    #[test]
+    fn the_request_overrules_a_seal() {
+        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
+        for (theirs, pp, right) in [(["Psychic", "Protect", "Trick Room", "Imprison"], [5, 5, 5, 0], vec!["move 1", "move 2", "move 3"]), (["Expanding Force", "Protect", "Trick Room", "Imprison"], [0, 5, 5, 0], vec!["move 2", "move 3"])] {
+            let right: Vec<&str> = right.into_iter().map(|x| if x == "move 1" { "move 1 1" } else { x }).collect();
+            t.state = serde_json::json!({"side": 0, "request": "move", "turn": 26, "options": [right, ["pass"]], "sides": [
+                {"pokemon": [{"species": "Farigiraf", "active": 0, "hpPercent": 60, "status": "", "item": "sitrusberry", "moves": ["Psychic", "Protect", "Trick Room", "Sunny Day"], "pp": pp, "volatiles": []}]},
+                {"pokemon": [{"species": "Farigiraf", "active": 0, "hpPercent": 60, "status": "", "item": "colburberry", "moves": theirs, "volatiles": ["imprison"]}]}]});
+            let say = t.go(200, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap();
+            assert!(t.state["options"][0].as_array().unwrap().iter().any(|x| x == best), "{say}"); assert!(say.contains(" mended"), "{say}");
+        }
+    }
+    /// The same with an ally beside: the sealed slot has one move left, which our guess at theirs seals too, and the ally's choice must be allowed as well. (Garchomp's test.)
+    #[test]
+    fn the_request_overrules_a_seal_beside_an_ally() {
+        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
+        let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 70, "status": "", "item": item, "moves": moves, "volatiles": vol});
+        let options = [vec!["move 4 -2"], vec!["move 1", "move 2"]];
+        t.state = serde_json::json!({"side": 0, "request": "move", "turn": 7, "options": options, "sides": [
+            {"pokemon": [mon("Farigiraf", 0, "sitrusberry", ["Psychic", "Trick Room", "Protect", "Helping Hand"], &[]), mon("Sinistcha", 1, "colburberry", ["Rage Powder", "Matcha Gotcha", "Protect", "Trick Room"], &[])]},
+            {"pokemon": [mon("Farigiraf", 0, "sitrusberry", ["Psychic", "Helping Hand", "Protect", "Imprison"], &["imprison"]), mon("Rillaboom", 1, "assaultvest", ["Fake Out", "Grassy Glide", "Wood Hammer", "High Horsepower"], &[])]}]});
+        for _ in 0..10 {
+            let say = t.go(100, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap();
+            let (a, b) = best.split_once(", ").unwrap(); assert!(options[0].contains(&a) && options[1].contains(&b), "{say}"); assert!(say.contains(" mended"), "{say}");
+        }
+    }
+    /// A lock remembered wrongly must not lead to a choice Showdown refuses: its request decides.
+    #[test]
+    fn the_request_overrules_a_wrong_lock() {
+        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
+        let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 100, "status": "", "item": item, "moves": moves, "volatiles": vol});
+        for (vol, right, want) in [("encore:2:protect", vec!["move 1 1", "move 1 2"], "move 1 "), ("encore:2:protect", vec!["move 1 1", "move 1 2", "move 3 1", "move 3 2"], "move "), ("encore:2:dragonclaw", vec!["move 1 1", "move 1 2"], "move 1 ")] {
+            t.state = serde_json::json!({"side": 0, "request": "move", "turn": 3, "options": [["move 4"], right], "sides": [
+                {"pokemon": [mon("Incineroar", 0, "sitrusberry", ["Flare Blitz", "Knock Off", "Parting Shot", "Protect"], &["lastmove:protect", "encore:2:protect"]), mon("Garchomp", 1, "lifeorb", ["Dragon Claw", "Earthquake", "Poison Jab", "Protect"], &["lastmove:protect", vol])]},
+                {"pokemon": [mon("Sneasler", 0, "whiteherb", ["Fake Out", "Close Combat", "Dire Claw", "Protect"], &[]), mon("Kingambit", 1, "blackglasses", ["Kowtow Cleave", "Iron Head", "Sucker Punch", "Protect"], &[])]}]});
+            let say = t.go(200, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap();
+            let (a, b) = best.split_once(", ").unwrap();
+            assert_eq!(a, "move 4", "{say}"); assert!(right_has(&t.state, b) && b.starts_with(want), "{say}");
+            assert_eq!(say.contains(" mended"), !vol.ends_with("dragonclaw"), "{say}"); assert!(!say.contains(" odd"), "{say}");
+        }
+        fn right_has(v: &Value, b: &str) -> bool { v["options"][1].as_array().unwrap().iter().any(|x| x == b) }
+    }
+    /// The request lists nothing but Struggle while we count one use left (a foe's Pressure took it): Struggle it is, and the partner chooses beside it.
+    #[test]
+    fn a_struggle_we_did_not_expect() {
+        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
+        let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], pp: [u8; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 100, "status": "", "item": item, "moves": moves, "pp": pp, "volatiles": vol});
+        let pult = |pp: [u8; 4]| mon("Dragapult", 1, "choicescarf", ["Shadow Ball", "Draco Meteor", "Flamethrower", "U-turn"], pp, &["lastmove:dracometeor", "choicelock:dracometeor"]);
+        let cat = mon("Incineroar", 0, "sitrusberry", ["Flare Blitz", "Knock Off", "Parting Shot", "Protect"], [16, 20, 20, 8], &[]);
+        for (pp, alone) in [([16, 1, 16, 20], true), ([16, 1, 16, 20], false), ([16, 0, 16, 20], false)] {
+            let beside: Vec<&str> = if alone { vec!["pass"] } else { vec!["move 1 1", "move 1 2", "move 2 1", "move 2 2", "move 3 1", "move 3 2", "move 4"] };
+            let mut gone = cat.clone(); if alone { gone["fainted"] = true.into(); gone["hpPercent"] = 0.into(); }
+            t.state = serde_json::json!({"side": 0, "request": "move", "turn": 10, "options": [beside, ["move 1"]], "sides": [
+                {"pokemon": [gone, pult(pp)]},
+                {"pokemon": [{"species": "Farigiraf", "active": 0, "hpPercent": 60, "status": "", "item": "sitrusberry", "moves": ["Twin Beam", "Trick Room", "Protect", "Helping Hand"], "volatiles": []}, {"species": "Garchomp", "active": 1, "hpPercent": 60, "status": "", "item": "lifeorb", "moves": ["Earth Power", "Draco Meteor", "Power Gem", "Protect"], "volatiles": []}]}]});
+            let say = t.go(200, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap();
+            let last = best.split(", ").last().unwrap(); assert_eq!(last, "move 1", "{say}"); assert!(!say.contains(" odd"), "{say}");
+            if !alone { let first = best.split(", ").next().unwrap(); assert!(t.state["options"][0].as_array().unwrap().iter().any(|x| x == first), "{say}"); }
+        }
+    }
+    /// Encore on Gigaton Hammer: a turn of Struggle, then the Hammer is open again and the only choice.
+    #[test]
+    fn an_encored_hammer_after_a_struggle() {
+        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
+        let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], pp: [u8; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 60, "status": "", "item": item, "moves": moves, "pp": pp, "volatiles": vol});
+        t.state = serde_json::json!({"side": 0, "request": "move", "turn": 10, "options": [["move 2 1", "move 2 2", "move 2 -2"], ["move 1", "move 2 1", "move 2 2", "move 2 -1", "move 3 1", "move 3 2", "move 3 -1", "move 4"]], "sides": [
+            {"pokemon": [mon("Tinkaton", 0, "assaultvest", ["Fake Out", "Gigaton Hammer", "Play Rough", "Knock Off"], [12, 5, 12, 20], &["fakeoutused", "lastmove:struggle", "movesused:fakeout,gigatonhammer,playrough", "encore:1:gigatonhammer"]), mon("Charizard", 1, "charizarditey", ["Heat Wave", "Weather Ball", "Scorching Sands", "Protect"], [10, 11, 12, 7], &["lastmove:protect", "protect_count:1"])]},
+            {"pokemon": [{"species": "Salamence", "active": 0, "hpPercent": 24, "status": "", "item": "salamencite", "moves": ["Hyper Voice", "Draco Meteor", "Tailwind", "Protect"], "volatiles": []}]}]});
+        let say = t.go(200, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap(); let (a, b) = best.split_once(", ").unwrap();
+        for (i, x) in [a, b].iter().enumerate() { assert!(t.state["options"][i].as_array().unwrap().iter().any(|y| y == x), "{say}"); }
+        assert!(say.contains(" mended") && !say.contains(" odd"), "{say}");
+        // with a Struggle beside it that we didn't expect either
+        t.state["options"][1] = serde_json::json!(["move 1"]);
+        let say = t.go(200, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap(); let (a, b) = best.split_once(", ").unwrap();
+        assert!(a.starts_with("move 2 ") && b == "move 1" && !say.contains(" odd"), "{say}");
     }
 }

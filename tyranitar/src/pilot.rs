@@ -121,7 +121,7 @@ pub const WIDE: Width = Width { one: 9, joint: 10, deep: false, rounds: 1 };
 
 pub const BEST: Width = Width { one: 7, joint: 49, deep: false, rounds: 0 };
 /// One Pokémon's actions with a rough score each, best first
-fn singles(b: &Battle, p: usize, w: usize, out: &mut Vec<(Act, f32)>) {
+pub(crate) fn singles(b: &Battle, p: usize, w: usize, out: &mut Vec<(Act, f32)>) {
     out.clear();
     if !b.up(p) || b.m(p).v.commanding { out.push((Act::Pass, 0.0)); return; }
     let m = b.m(p); let s = side(p); let f = foes(p); let a = ally(p);

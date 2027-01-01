@@ -1,0 +1,146 @@
+|t:|1798709929
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1942
+|player|p2|Opponent|2|1928
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798709937
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Dragapult|Dragapult, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798709947
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Dragapult|Dragon Darts|p1b: Dragonite
+|-activate|p1a: Farigiraf|move: Protect
+|move|p2b: Sneasler|Close Combat|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798709953
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Dragapult|Dragon Darts|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|105/168
+|-anim|p2a: Dragapult|Dragon Darts|p1a: Farigiraf
+|-damage|p1a: Farigiraf|133/224
+|move|p2b: Sneasler|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Farigiraf
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Dragonite|Dragon Pulse|p2b: Sneasler
+|-damage|p2b: Sneasler|38/100
+|
+|upkeep
+|
+|t:|1798709954
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798709959
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Dragapult|Dragon Darts|p1a: Basculegion
+|-damage|p1a: Basculegion|108/210
+|-anim|p2a: Dragapult|Dragon Darts|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|176/207
+|
+|upkeep
+|turn|4
+|
+|t:|1798709964
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Basculegion|Aqua Jet|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|80/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|upkeep
+|turn|5
+|
+|t:|1798709971
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|58/207
+|-damage|p2b: Basculegion|60/100|[from] Recoil
+|move|p2a: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798709971
+|switch|p1b: Dragonite|Dragonite-Mega, L50, F|105/168
+|turn|6
+|
+|t:|1798709976
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|move|p2b: Basculegion|Wave Crash|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|42/168
+|-damage|p2b: Basculegion|50/100g|[from] Recoil
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|upkeep
+|turn|7
+|
+|t:|1798709978
+|move|p1b: Dragonite|Heat Wave|p2a: Kingambit|[spread] p2a
+|-miss|p1b: Dragonite|p2b: Basculegion
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|45/100
+|move|p2b: Basculegion|Wave Crash|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|-damage|p2b: Basculegion|43/100|[from] Recoil
+|
+|win|Opponent

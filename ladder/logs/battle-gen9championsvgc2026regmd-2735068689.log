@@ -1,0 +1,156 @@
+|t:|1798376051
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1916
+|player|p2|Opponent|265|1764
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Latios, L50, M|
+|teampreview|4
+|
+|t:|1798376077
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, M|192/192
+|switch|p1b: Dragonite|Dragonite, L50, F|172/172
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Latios|Latios, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Volcarona|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|1
+|
+|t:|1798376087
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Staraptor|Close Combat|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|149/172
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Latios|Draco Meteor|p1b: Dragonite|[miss]
+|-miss|p2b: Latios|p1b: Dragonite
+|move|p1b: Dragonite|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|61/100
+|move|p1a: Volcarona|Quiver Dance|p1a: Volcarona
+|-boost|p1a: Volcarona|spa|1
+|-boost|p1a: Volcarona|spd|1
+|-boost|p1a: Volcarona|spe|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798376098
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Volcarona|Struggle Bug|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Staraptor|2
+|-supereffective|p2b: Latios|1
+|-damage|p2a: Staraptor|57/100
+|-damage|p2b: Latios|45/100
+|-boost|p2a: Staraptor|spa|1
+|-unboost|p2b: Latios|spa|1
+|move|p2a: Staraptor|Brave Bird|p1a: Volcarona
+|-supereffective|p1a: Volcarona|1
+|-damage|p1a: Volcarona|0 fnt
+|-damage|p2a: Staraptor|41/100|[from] item: Rocky Helmet|[of] p1a: Volcarona
+|faint|p1a: Volcarona
+|-damage|p2a: Staraptor|7/100|[from] Recoil
+|move|p2b: Latios|Draco Meteor|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|
+|upkeep
+|
+|t:|1798376100
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1798376110
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Latios
+|-damage|p2b: Latios|0 fnt
+|faint|p2b: Latios
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|
+|upkeep
+|
+|t:|1798376111
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|turn|4
+|
+|t:|1798376121
+|move|p1a: Sneasler|Dire Claw|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|26/100
+|-status|p2b: Primarina|par
+|move|p1b: Dragonite|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Primarina|13/100 par
+|faint|p2a: Staraptor
+|move|p2b: Primarina|Moonblast|p1a: Sneasler
+|-damage|p1a: Sneasler|61/155
+|
+|-heal|p2b: Primarina|19/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798376122
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1798376132
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Dragonite|Heat Wave|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Primarina|1
+|-crit|p2b: Primarina
+|-damage|p2a: Rillaboom|57/100
+|-damage|p2b: Primarina|1/100 par
+|move|p2a: Rillaboom|High Horsepower|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Primarina|Moonblast|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|17/172
+|
+|-heal|p1a: Sneasler|70/155|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|63/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|6/100 par|[from] Grassy Terrain
+|-heal|p2b: Primarina|12/100 par|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798376143
+|move|p2a: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|22/155
+|move|p1a: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1b: Dragonite|Heat Wave|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|win|StockvishTyranitar

@@ -1,0 +1,151 @@
+|t:|1798719525
+|gametype|doubles
+|player|p1|Opponent|101|2043
+|player|p2|StockvishTyranitar|265|2262
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798719532
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|178/178
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798719536
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|50/100g
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Primarina|move: Protect
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798719536
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|2
+|
+|t:|1798719539
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|move|p2b: Staraptor|Close Combat|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|77/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Freeze-Dry|p1a: Golisopod
+|-supereffective|p1a: Golisopod|1
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798719540
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|turn|3
+|
+|t:|1798719542
+|move|p1a: Primarina|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|84/182
+|move|p1b: Farigiraf|Psychic|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|22/182
+|move|p2a: Ninetales|Freeze-Dry|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|34/100
+|move|p2b: Staraptor|Brave Bird|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2b: Staraptor|1/182|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798719544
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|move|p2b: Staraptor|Close Combat|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798719546
+|move|p1b: Farigiraf|Protect||[still]
+|-fail|p1b: Farigiraf
+|move|p2a: Ninetales|Blizzard|p1b: Farigiraf
+|-damage|p1b: Farigiraf|47/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|71/100|[from] item: Sitrus Berry
+|move|p2b: Staraptor|Brave Bird|p1b: Farigiraf
+|-damage|p1b: Farigiraf|30/100
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|
+|-weather|none
+|upkeep
+|
+|t:|1798719549
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|6
+|
+|t:|1798719551
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798719553
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|win|StockvishTyranitar

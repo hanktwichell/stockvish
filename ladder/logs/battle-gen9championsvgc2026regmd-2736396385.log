@@ -1,0 +1,237 @@
+|t:|1798618755
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2006
+|player|p2|Opponent|2|1920
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798618764
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|184/184
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Gengar|Gengar, L50, M|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-item|p2b: Incineroar|Air Balloon
+|turn|1
+|
+|t:|1798618767
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p2b: Incineroar|Fake Out|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|173/184
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p2a: Gengar|Perish Song|p2a: Gengar
+|-start|p1a: Glimmora|perish3|[silent]
+|-start|p1b: Kingambit|perish3|[silent]
+|-start|p2a: Gengar|perish3|[silent]
+|-start|p2b: Incineroar|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|cant|p1a: Glimmora|flinch
+|move|p1b: Kingambit|Iron Head|p2a: Gengar
+|-damage|p2a: Gengar|17/100
+|
+|-start|p2a: Gengar|perish3
+|-start|p1a: Glimmora|perish3
+|-start|p2b: Incineroar|perish3
+|-start|p1b: Kingambit|perish3
+|upkeep
+|turn|2
+|
+|t:|1798618771
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p2b: Incineroar|Protect|p2b: Incineroar
+|-singleturn|p2b: Incineroar|Protect
+|move|p1a: Glimmora|Earth Power|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Incineroar
+|-activate|p2b: Incineroar|move: Protect
+|
+|-start|p2a: Gengar|perish2
+|-start|p1a: Glimmora|perish2
+|-start|p2b: Incineroar|perish2
+|-start|p1b: Kingambit|perish2
+|upkeep
+|turn|3
+|
+|t:|1798618776
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-status|p2a: Rillaboom|psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Glimmora|Earth Power|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|85/100 psn
+|move|p2b: Incineroar|Parting Shot|p2a: Rillaboom
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2a: Rillaboom|spa|1
+|
+|t:|1798618776
+|switch|p2b: Gengar|Gengar-Mega, L50, M|17/100|[from] Parting Shot
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2b: Gengar
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|-heal|p1a: Glimmora|184/184|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|91/100 psn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|78/100 psn|[from] psn
+|-start|p1a: Glimmora|perish1
+|-start|p1b: Kingambit|perish1
+|upkeep
+|
+|t:|1798618777
+|switch|p2b: Politoed|Politoed, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|4
+|
+|t:|1798618780
+|switch|p1a: Raichu|Raichu, L50, F|151/151
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-item|p2a: Incineroar|Air Balloon
+|switch|p1b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Politoed|atk|1
+|move|p2b: Politoed|Weather Ball|p1b: Staraptor
+|-damage|p1b: Staraptor|67/182
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798618785
+|switch|p2a: Rillaboom|Rillaboom, L50, M|78/100 psn
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Politoed|Protect|p2b: Politoed
+|-singleturn|p2b: Politoed|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Politoed
+|-activate|p2b: Politoed|move: Protect
+|move|p1b: Staraptor|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|46/100 psn
+|-unboost|p1b: Staraptor|def|1
+|-unboost|p1b: Staraptor|spd|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Rillaboom|52/100 psn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|39/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798618788
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Raichu|Zap Cannon|p2b: Politoed
+|-supereffective|p2b: Politoed|1
+|-damage|p2b: Politoed|1/100
+|-status|p2b: Politoed|par
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|26/100 par|[from] item: Sitrus Berry
+|move|p2a: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|105/207
+|move|p2b: Politoed|Weather Ball|p1b: Kingambit
+|-damage|p1b: Kingambit|6/207
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Rillaboom|45/100 psn|[from] Grassy Terrain
+|-heal|p1b: Kingambit|18/207|[from] Grassy Terrain
+|-heal|p2b: Politoed|32/100 par|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|33/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798618794
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2b: Politoed|Weather Ball|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Rillaboom|39/100 psn|[from] Grassy Terrain
+|-heal|p2b: Politoed|38/100 par|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|26/100 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798618796
+|switch|p1b: Glimmora|Glimmora, L50, F|184/184
+|turn|8
+|
+|t:|1798618799
+|move|p2b: Politoed|Protect|p2b: Politoed
+|-singleturn|p2b: Politoed|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Politoed
+|-activate|p2b: Politoed|move: Protect
+|move|p1b: Glimmora|Power Gem|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|none
+|upkeep
+|
+|t:|1798618800
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|-item|p2a: Incineroar|Air Balloon
+|turn|9
+|
+|t:|1798618803
+|move|p2a: Incineroar|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|122/151
+|cant|p1a: Raichu|flinch
+|move|p1b: Glimmora|Sludge Bomb|p2b: Politoed
+|-damage|p2b: Politoed|0 fnt
+|faint|p2b: Politoed
+|
+|upkeep
+|turn|10
+|
+|t:|1798618806
+|move|p1a: Raichu|Focus Blast|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|41/100
+|-enditem|p2a: Incineroar|Air Balloon
+|move|p1b: Glimmora|Power Gem|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|StockvishTyranitar

@@ -1,0 +1,169 @@
+|t:|1798634381
+|gametype|doubles
+|player|p1|Opponent|acetrainerf|1921
+|player|p2|Stockvishy|101|2106
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798634392
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1798634395
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2a: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|71/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Salamence|Double-Edge|p2b: Raichu
+|-damage|p2b: Raichu|79/167
+|-damage|p1a: Salamence|84/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798634396
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798634399
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Salamence|Double-Edge|p2b: Incineroar
+|-damage|p2b: Incineroar|112/202
+|-damage|p1a: Salamence|68/100|[from] Recoil
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798634401
+|move|p2b: Incineroar|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|76/100
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|154/207
+|-damage|p2b: Incineroar|70/202
+|cant|p1b: Sneasler|flinch
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|-damage|p2a: Kingambit|134/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798634403
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798634405
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|79/167
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Raichu
+|-damage|p2b: Raichu|13/167
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798634407
+|move|p2b: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|62/100
+|move|p1a: Basculegion|Aqua Jet|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|cant|p1b: Sneasler|flinch
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|upkeep
+|
+|t:|1798634408
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|6
+|
+|t:|1798634410
+|switch|p2b: Incineroar|Incineroar, L50, M|70/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Basculegion|Last Respects|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|10/202
+|
+|upkeep
+|turn|7
+|
+|t:|1798634412
+|move|p2b: Incineroar|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|38/100
+|move|p1a: Basculegion|Aqua Jet|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|cant|p1b: Sneasler|flinch
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Kingambit|114/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798634413
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|8
+|
+|t:|1798634415
+|move|p2b: Basculegion|Aqua Jet|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvishy

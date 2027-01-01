@@ -1,0 +1,274 @@
+|t:|1798649438
+|gametype|doubles
+|player|p1|Opponent|2|1927
+|player|p2|StockvishSalamence|102|2216
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798649446
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|-item|p1b: Incineroar|Air Balloon
+|turn|1
+|
+|t:|1798649449
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2a: Raichu|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|95/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798649453
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|197/207
+|move|p2a: Raichu|Zap Cannon|p1a: Gengar
+|-damage|p1a: Gengar|22/100
+|-status|p1a: Gengar|par
+|move|p1a: Gengar|Perish Song|p1a: Gengar
+|-start|p1a: Gengar|perish3|[silent]
+|-start|p1b: Rillaboom|perish3|[silent]
+|-start|p2a: Raichu|perish3|[silent]
+|-start|p2b: Kingambit|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|cant|p2b: Kingambit|flinch
+|
+|-heal|p1a: Gengar|28/100 par|[from] Grassy Terrain
+|-heal|p2b: Kingambit|207/207|[from] Grassy Terrain
+|-start|p2a: Raichu|perish3
+|-start|p1b: Rillaboom|perish3
+|-start|p1a: Gengar|perish3
+|-start|p2b: Kingambit|perish3
+|upkeep
+|turn|3
+|
+|t:|1798649456
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Gengar|Sludge Bomb|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Kingambit|Iron Head|p1a: Gengar
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|
+|-start|p2a: Raichu|perish2
+|-start|p1b: Rillaboom|perish2
+|-start|p2b: Kingambit|perish2
+|upkeep
+|
+|t:|1798649457
+|switch|p1a: Politoed|Politoed, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|turn|4
+|
+|t:|1798649460
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Politoed|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1b: Rillaboom|High Horsepower|p2b: Staraptor
+|-immune|p2b: Staraptor
+|move|p1a: Politoed|Weather Ball|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|85/189
+|
+|-weather|Snowscape|[upkeep]
+|-start|p1b: Rillaboom|perish1
+|upkeep
+|turn|5
+|
+|t:|1798649465
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Raichu|atk|1
+|-item|p1b: Incineroar|Air Balloon
+|move|p2a: Ninetales|Blizzard|p1a: Politoed|[spread] p1a,p1b
+|-resisted|p1a: Politoed|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Politoed|84/100
+|-damage|p1b: Incineroar|87/100
+|-enditem|p1b: Incineroar|Air Balloon
+|move|p1a: Politoed|Ice Beam|p2b: Raichu
+|-damage|p2b: Raichu|92/137
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Raichu|100/137|[from] Grassy Terrain
+|-heal|p1a: Politoed|90/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|93/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798649469
+|move|p1b: Incineroar|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|69/137
+|cant|p2b: Raichu|flinch
+|move|p2a: Ninetales|Freeze-Dry|p1a: Politoed
+|-supereffective|p1a: Politoed|1
+|-damage|p1a: Politoed|32/100
+|-enditem|p1a: Politoed|Sitrus Berry|[eat]
+|-heal|p1a: Politoed|57/100|[from] item: Sitrus Berry
+|move|p1a: Politoed|Ice Beam|p2b: Raichu
+|-damage|p2b: Raichu|25/137
+|-status|p2b: Raichu|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798649474
+|move|p1b: Incineroar|Protect|p1b: Incineroar
+|-singleturn|p1b: Incineroar|Protect
+|cant|p2b: Raichu|frz
+|move|p2a: Ninetales|Blizzard|p1b: Incineroar|[spread] p1a
+|-activate|p1b: Incineroar|move: Protect
+|-resisted|p1a: Politoed|1
+|-damage|p1a: Politoed|43/100
+|move|p1a: Politoed|Weather Ball|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798649475
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|8
+|
+|t:|1798649477
+|move|p2a: Ninetales|Encore|p1b: Incineroar
+|-start|p1b: Incineroar|Encore
+|move|p1b: Incineroar|Protect||[still]
+|-fail|p1b: Incineroar
+|move|p1a: Politoed|Perish Song|p1a: Politoed
+|-start|p1a: Politoed|perish3|[silent]
+|-start|p1b: Incineroar|perish3|[silent]
+|-start|p2a: Ninetales|perish3|[silent]
+|-start|p2b: Kingambit|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Politoed
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|
+|-weather|none
+|-start|p2a: Ninetales|perish3
+|-start|p1b: Incineroar|perish3
+|-start|p2b: Kingambit|perish3
+|upkeep
+|
+|t:|1798649478
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|9
+|
+|t:|1798649480
+|switch|p2a: Staraptor|Staraptor, L50, M|85/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|move|p1b: Incineroar|Protect|p1b: Incineroar
+|-singleturn|p1b: Incineroar|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|200/207
+|cant|p2b: Kingambit|flinch
+|
+|-heal|p1b: Incineroar|99/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|207/207|[from] Grassy Terrain
+|-start|p1b: Incineroar|perish2
+|-start|p2b: Kingambit|perish2
+|upkeep
+|turn|10
+|
+|t:|1798649483
+|move|p1b: Incineroar|Protect||[still]
+|-fail|p1b: Incineroar
+|move|p1a: Rillaboom|Grassy Glide|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|57/189
+|move|p2a: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|4/100
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p1b: Incineroar|100/100|[from] Grassy Terrain
+|-end|p1b: Incineroar|Encore
+|-start|p1b: Incineroar|perish1
+|-start|p2b: Kingambit|perish1
+|upkeep
+|
+|t:|1798649483
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|11
+|
+|t:|1798649485
+|move|p2a: Ninetales|Freeze-Dry|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|177/207
+|move|p1b: Incineroar|Throat Chop|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|162/207
+|-start|p2b: Kingambit|Throat Chop|[silent]
+|move|p2b: Kingambit|Kowtow Cleave|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|78/150
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|87/150|[from] Grassy Terrain
+|-heal|p2b: Kingambit|174/207|[from] Grassy Terrain
+|-start|p1b: Incineroar|perish0
+|-start|p2b: Kingambit|perish0
+|faint|p1b: Incineroar
+|faint|p2b: Kingambit
+|
+|win|StockvishSalamence

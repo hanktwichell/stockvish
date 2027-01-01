@@ -1,0 +1,127 @@
+|t:|1798376429
+|gametype|doubles
+|player|p1|Opponent|169|1659
+|player|p2|Stockvishy|170|1736
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798376459
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798376485
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Basculegion|Wave Crash|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|122/210
+|-damage|p1a: Basculegion|85/100|[from] Recoil
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Primarina|Ice Beam|p2b: Dragonite
+|-supereffective|p2b: Dragonite|2
+|-damage|p2b: Dragonite|76/168
+|
+|upkeep
+|turn|2
+|
+|t:|1798376511
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|move|p2b: Dragonite|Dragon Pulse|p1a: Charizard
+|-damage|p1a: Charizard|28/100
+|move|p2a: Basculegion|Liquidation|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Primarina|Ice Beam|p2b: Dragonite
+|-supereffective|p2b: Dragonite|2
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|upkeep
+|
+|t:|1798376522
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1798376529
+|move|p2b: Sneasler|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|14/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|136/155|[from] ability: Rough Skin|[of] p1a: Garchomp
+|-damage|p2b: Sneasler|121/155|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|move|p1b: Primarina|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1798376530
+|switch|p1a: Basculegion|Basculegion, L50, M|85/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|turn|4
+|
+|t:|1798376557
+|move|p2b: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|-damage|p2b: Sneasler|106/155|[from] item: Life Orb
+|move|p1a: Basculegion|Flip Turn|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Farigiraf|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|45/100
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798376560
+|move|p1a: Basculegion|Flip Turn|p2a: Farigiraf
+|-damage|p2a: Farigiraf|144/224
+|move|p2a: Farigiraf|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|7/100
+|
+|upkeep
+|turn|6
+|
+|t:|1798376563
+|move|p1a: Basculegion|Flip Turn|p2a: Farigiraf
+|-damage|p2a: Farigiraf|60/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|116/224|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Stockvishy

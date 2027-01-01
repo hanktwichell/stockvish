@@ -1,0 +1,172 @@
+|t:|1798733518
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2048
+|player|p2|Opponent|170|2075
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798733526
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798733529
+|move|p1a: Rillaboom|Fake Out|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|61/100
+|cant|p2b: Sneasler|flinch
+|move|p2a: Kingambit|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|119/204
+|move|p1b: Kingambit|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|-heal|p1a: Rillaboom|131/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798733529
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|2
+|
+|t:|1798733531
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Rillaboom|5/204
+|-damage|p1b: Kingambit|161/207
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|60/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-damage|p2b: Salamence|22/100
+|-damage|p1b: Kingambit|141/207|[from] item: Life Orb
+|
+|-heal|p2a: Kingambit|66/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|153/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798733532
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798733534
+|move|p1a: Sneasler|Dire Claw|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|105/187
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|27/100
+|-damage|p1b: Kingambit|133/207|[from] item: Life Orb
+|
+|-heal|p1a: Sneasler|116/187|[from] Grassy Terrain
+|-heal|p2a: Kingambit|33/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|145/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798733534
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798733536
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|-damage|p1b: Kingambit|125/207|[from] item: Life Orb
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p2b: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|40/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|137/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798733537
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|turn|5
+|
+|t:|1798733540
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Kingambit|Iron Head|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Kingambit|117/207|[from] item: Life Orb
+|
+|-heal|p2b: Basculegion|12/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|129/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798733542
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798733544
+|move|p2b: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|83/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Kingambit|63/207|[from] item: Life Orb
+|
+|win|StockvishMetagross

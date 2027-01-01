@@ -1,0 +1,107 @@
+|t:|1798393503
+|gametype|doubles
+|player|p1|Stockvishy|170|1773
+|player|p2|Opponent|170|1584
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Camerupt, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798393512
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Dragapult|Dragapult, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798393515
+|move|p1b: Kingambit|Sucker Punch|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|79/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Dragapult|Will-O-Wisp|p1b: Kingambit|[miss]
+|-miss|p2a: Dragapult|p1b: Kingambit
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798393516
+|switch|p2b: Camerupt|Camerupt, L50, M|100/100
+|turn|2
+|
+|t:|1798393520
+|detailschange|p2b: Camerupt|Camerupt-Mega, L50, M
+|-mega|p2b: Camerupt|Camerupt|Cameruptite
+|move|p2b: Camerupt|Protect|p2b: Camerupt
+|-singleturn|p2b: Camerupt|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Dragapult|Draco Meteor|p1a: Arcanine|[miss]
+|-miss|p2a: Dragapult|p1a: Arcanine
+|move|p1a: Arcanine|Head Smash|p2a: Dragapult
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|upkeep
+|
+|t:|1798393520
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|3
+|
+|t:|1798393523
+|move|p1a: Arcanine|Head Smash|p2b: Camerupt
+|-damage|p2b: Camerupt|28/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1b: Kingambit|167/207|[from] item: Life Orb
+|move|p2b: Camerupt|Ancient Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|52/202
+|
+|upkeep
+|turn|4
+|
+|t:|1798393525
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Camerupt|Protect|p2b: Camerupt
+|-singleturn|p2b: Camerupt|Protect
+|move|p1b: Kingambit|Brick Break|p2b: Camerupt
+|-activate|p2b: Camerupt|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798393527
+|move|p2b: Camerupt|Protect||[still]
+|-fail|p2b: Camerupt
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Arcanine|Head Smash|p2b: Camerupt
+|-damage|p2b: Camerupt|0 fnt
+|faint|p2b: Camerupt
+|
+|win|Stockvishy

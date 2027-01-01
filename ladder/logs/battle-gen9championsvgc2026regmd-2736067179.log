@@ -1,0 +1,191 @@
+|t:|1798562021
+|gametype|doubles
+|player|p1|Opponent|1|1836
+|player|p2|StockvishSalamence|102|1998
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798562029
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798562065
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Basculegion|Wave Crash|p2a: Ninetales
+|-damage|p2a: Ninetales|72/150
+|-damage|p1b: Basculegion|86/100|[from] Recoil
+|move|p2b: Staraptor|Close Combat|p1a: Pelipper
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|64/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Pelipper|Weather Ball|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|46/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798562098
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Basculegion|Wave Crash|p2a: Kingambit
+|-damage|p2a: Kingambit|131/207
+|-damage|p1b: Basculegion|73/100|[from] Recoil
+|move|p2b: Staraptor|Brave Bird|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2b: Staraptor|160/189|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798562100
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|3
+|
+|t:|1798562123
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Staraptor|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|67/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Golisopod|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|102/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798562125
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|turn|4
+|
+|t:|1798562147
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|25/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Aura Sphere|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798562148
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|46/150
+|turn|5
+|
+|t:|1798562165
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Archaludon
+|move|p2a: Ninetales|Encore|p1a: Golisopod
+|-start|p1a: Golisopod|Encore
+|move|p1a: Golisopod|Protect||[still]
+|-fail|p1a: Golisopod
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798562167
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798562169
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2b: Staraptor|Close Combat|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-end|p1a: Golisopod|Encore
+|upkeep
+|turn|8
+|
+|t:|1798562176
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Golisopod
+|-damage|p1a: Golisopod|53/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2b: Staraptor|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|22/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|upkeep
+|turn|9
+|
+|t:|1798562184
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|46/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798562192
+|move|p2b: Staraptor|Brave Bird|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|-damage|p2b: Staraptor|88/189|[from] Recoil
+|
+|win|StockvishSalamence

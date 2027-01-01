@@ -1,0 +1,221 @@
+|t:|1798727805
+|gametype|doubles
+|player|p1|Opponent|265|2345
+|player|p2|Stockvish Bot|169|2351
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798727812
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|165/165
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798727814
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Raichu|Fake Out|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|2
+|
+|t:|1798727817
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Delphox|Encore|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Sneasler|Close Combat|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|
+|upkeep
+|turn|3
+|
+|t:|1798727820
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Delphox|Psychic|p2b: Raichu
+|-damage|p2b: Raichu|50/165
+|move|p2b: Raichu|Zap Cannon|p1a: Delphox
+|-damage|p1a: Delphox|37/100
+|-status|p1a: Delphox|par
+|
+|upkeep
+|turn|4
+|
+|t:|1798727822
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|move|p2b: Raichu|Zap Cannon|p1b: Sylveon
+|-damage|p1b: Sylveon|55/100
+|-status|p1b: Sylveon|par
+|move|p2a: Ceruledge|Bitter Blade|p1b: Sylveon
+|-damage|p1b: Sylveon|2/100 par
+|move|p1a: Delphox|Psychic|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1798727823
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798727826
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Delphox|Heat Wave|p2b: Kingambit|[spread] 
+|-activate|p2a: Ceruledge|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|cant|p1b: Sylveon|par
+|
+|upkeep
+|turn|6
+|
+|t:|1798727829
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|move|p2b: Kingambit|Iron Head|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|upkeep
+|
+|t:|1798727829
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1798727831
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Sneasler|Fake Out|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Basculegion|Last Respects|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798727834
+|move|p1b: Basculegion|Aqua Jet|p2b: Kingambit
+|-damage|p2b: Kingambit|167/207
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|38/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798727835
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|9
+|
+|t:|1798727837
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798727839
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Sneasler|Close Combat|p2b: Staraptor
+|-crit|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Staraptor
+|
+|upkeep
+|turn|11
+|
+|t:|1798727841
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Sneasler|Gunk Shot|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|133/178
+|
+|upkeep
+|turn|12
+|
+|t:|1798727843
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Ceruledge|Bitter Blade|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798727845
+|move|p1a: Sneasler|Protect||[still]
+|-fail|p1a: Sneasler
+|move|p2a: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-heal|p2a: Ceruledge|178/178|[from] drain|[of] p1a: Sneasler
+|faint|p1a: Sneasler
+|
+|win|Stockvish Bot

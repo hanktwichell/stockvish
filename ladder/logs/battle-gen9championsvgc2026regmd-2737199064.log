@@ -1,0 +1,171 @@
+|t:|1798764075
+|gametype|doubles
+|player|p1|Opponent|169|1793
+|player|p2|StockvishMetagross|170|1955
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798764083
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798764085
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Sneasler|Fake Out|p2a: Floette
+|-damage|p2a: Floette|145/173
+|move|p2b: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|76/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2b
+|-immune|p2a: Floette
+|-damage|p2b: Rillaboom|83/204
+|cant|p2a: Floette|flinch
+|
+|-heal|p1a: Sneasler|82/100|[from] Grassy Terrain
+|-heal|p2a: Floette|155/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|95/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798764087
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|45/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Floette|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p1a: Sneasler|51/100|[from] Grassy Terrain
+|-heal|p2a: Floette|165/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798764088
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798764092
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Sneasler
+|move|p1b: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2b
+|-immune|p2a: Floette
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p2a: Floette|173/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798764093
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|4
+|
+|t:|1798764096
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Incineroar|Fake Out|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p1b: Regidrago|Dragon Energy|p2b: Incineroar|[spread] p2b
+|-immune|p2a: Floette
+|-damage|p2b: Incineroar|30/172
+|move|p2a: Floette|Moonblast|p1a: Basculegion
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-unboost|p1a: Basculegion|spa|1
+|
+|-heal|p1a: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|40/172|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798764099
+|move|p1a: Basculegion|Aqua Jet|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p1b: Regidrago|Dragon Energy|p2a: Floette
+|-immune|p2a: Floette
+|move|p2a: Floette|Dazzling Gleam|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1a: Basculegion
+|faint|p1b: Regidrago
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798764100
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|6
+|
+|t:|1798764102
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Floette|Moonblast|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|53/100
+|move|p1a: Golisopod|Swords Dance|p1a: Golisopod
+|-boost|p1a: Golisopod|atk|2
+|
+|upkeep
+|turn|7
+|
+|t:|1798764106
+|move|p2a: Floette|Moonblast|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|7/100
+|move|p1a: Golisopod|Leech Life|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|47/173
+|-heal|p1a: Golisopod|42/100|[from] drain|[of] p2a: Floette
+|
+|upkeep
+|turn|8
+|
+|t:|1798764108
+|move|p1a: Golisopod|Aqua Jet|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|win|Opponent

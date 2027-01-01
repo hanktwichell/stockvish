@@ -1,0 +1,118 @@
+|t:|1798376657
+|gametype|doubles
+|player|p1|Stockvishy|170|1730
+|player|p2|Opponent|266|1788
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798376666
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|167/167
+|switch|p1b: Incineroar|Incineroar, L50, M|202/202
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798376676
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Rillaboom|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|141/167
+|move|p2b: Basculegion|Wave Crash|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|14/202
+|-damage|p2b: Basculegion|68/100|[from] Recoil
+|cant|p1a: Raichu|flinch
+|move|p1b: Incineroar|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Incineroar|0 fnt|[from] Recoil
+|faint|p1b: Incineroar
+|
+|-heal|p2b: Basculegion|74/100|[from] Grassy Terrain
+|-heal|p1a: Raichu|151/167|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798376679
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798376683
+|move|p2a: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|51/167
+|move|p2b: Basculegion|Wave Crash|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Basculegion|65/100|[from] Recoil
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798376684
+|switch|p1a: Sneasler|Sneasler, L50, M|155/155
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|3
+|
+|t:|1798376690
+|move|p1b: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|78/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Staraptor|51/100|[from] Recoil
+|
+|upkeep
+|turn|4
+|
+|t:|1798376693
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|68/195
+|-damage|p2b: Staraptor|29/100|[from] Recoil
+|move|p1b: Basculegion|Liquidation|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Stockvishy

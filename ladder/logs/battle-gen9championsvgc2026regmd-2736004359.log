@@ -1,0 +1,212 @@
+|t:|1798551931
+|gametype|doubles
+|player|p1|Opponent|169|1884
+|player|p2|StockvishMetagross|170|2016
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Registeel, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798551939
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798551941
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|33/100
+|move|p1b: Raichu|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|55/207
+|move|p1a: Ninetales|Aurora Veil|p1a: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798551944
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Basculegion|atk|1
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798551946
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|100/100
+|move|p2a: Kingambit|Low Kick|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|40/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|64/100|[from] item: Sitrus Berry
+|move|p1a: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Incineroar|55/100|[from] Recoil
+|move|p2b: Basculegion|Liquidation|p1b: Ninetales
+|-damage|p1b: Ninetales|75/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798551947
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|turn|4
+|
+|t:|1798551949
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Incineroar|Darkest Lariat|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Ninetales|Blizzard|p2a: Farigiraf|[spread] 
+|-activate|p2a: Farigiraf|move: Protect
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798551951
+|move|p2a: Farigiraf|Psychic|p1b: Ninetales
+|-damage|p1b: Ninetales|48/100
+|move|p1a: Incineroar|Darkest Lariat|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|40/210
+|move|p2b: Basculegion|Liquidation|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|5/100
+|move|p1b: Ninetales|Blizzard|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Farigiraf|167/224
+|-damage|p2b: Basculegion|6/210
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798551953
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p1b: Ninetales|Blizzard|p2b: Basculegion|[spread] p2a
+|-miss|p1b: Ninetales|p2b: Basculegion
+|-damage|p2a: Farigiraf|112/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|168/224|[from] item: Sitrus Berry
+|move|p2b: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|66/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|7
+|
+|t:|1798551956
+|switch|p1b: Incineroar|Incineroar, L50, M|5/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p2a: Farigiraf|Psychic|p1a: Regidrago
+|-damage|p1a: Regidrago|39/100
+|move|p2b: Basculegion|Last Respects|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p1a: Regidrago|Draco Meteor|p2a: Farigiraf
+|-damage|p2a: Farigiraf|17/224
+|-unboost|p1a: Regidrago|spa|2
+|
+|upkeep
+|
+|t:|1798551956
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|48/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|8
+|
+|t:|1798551960
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Farigiraf|Psychic|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p1a: Regidrago|Draco Meteor|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798551960
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|9
+|
+|t:|1798551962
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Ninetales|Protect||[still]
+|-fail|p1b: Ninetales
+|move|p2a: Farigiraf|Psychic|p1a: Regidrago
+|-damage|p1a: Regidrago|5/100
+|move|p2b: Dragonite|Heat Wave|p1a: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-supereffective|p1b: Ninetales|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1a: Regidrago
+|faint|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798551962
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|33/100
+|turn|10
+|
+|t:|1798551965
+|move|p2a: Farigiraf|Psychic|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|win|StockvishMetagross

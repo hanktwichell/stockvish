@@ -1,0 +1,183 @@
+|t:|1798730669
+|gametype|doubles
+|player|p1|Opponent|102|2005
+|player|p2|StockvishMetagross|170|2137
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798730678
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1798730689
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Heatran|Flash Cannon|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Incineroar|Parting Shot|p1b: Heatran
+|-unboost|p1b: Heatran|atk|1
+|-unboost|p1b: Heatran|spa|1
+|
+|t:|1798730689
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204|[from] Parting Shot
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|
+|upkeep
+|turn|2
+|
+|t:|1798730696
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Gardevoir|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-crit|p2a: Floette
+|-crit|p2b: Rillaboom
+|-damage|p2a: Floette|44/173
+|-damage|p2b: Rillaboom|44/204
+|move|p1b: Heatran|Flash Cannon|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p2b: Rillaboom|High Horsepower|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-heal|p2b: Rillaboom|56/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798730698
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|turn|3
+|
+|t:|1798730701
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Gardevoir
+|-damage|p1a: Gardevoir|30/100
+|move|p2a: Basculegion|Flip Turn|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|t:|1798730702
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172|[from] Flip Turn
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1b: Regidrago|atk|1
+|
+|-heal|p2b: Rillaboom|68/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798730702
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|turn|4
+|
+|t:|1798730706
+|move|p2a: Incineroar|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|85/100
+|move|p1a: Whimsicott|Moonblast|p2a: Incineroar
+|-damage|p2a: Incineroar|108/172
+|cant|p1b: Regidrago|flinch
+|move|p2b: Rillaboom|High Horsepower|p1b: Regidrago
+|-damage|p1b: Regidrago|46/100
+|
+|-heal|p1b: Regidrago|53/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|118/172|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|80/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798730710
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Rillaboom|Wood Hammer|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-heal|p1b: Regidrago|59/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|92/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798730714
+|move|p2a: Basculegion|Aqua Jet|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|46/100
+|move|p1a: Whimsicott|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|126/205
+|move|p1b: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2a,p2b
+|-crit|p2b: Rillaboom
+|-damage|p2a: Basculegion|32/205
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Regidrago|36/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798730714
+|switch|p2b: Incineroar|Incineroar, L50, F|118/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|7
+|
+|t:|1798730716
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|82/100
+|move|p1a: Whimsicott|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Incineroar|Throat Chop|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798730718
+|move|p1a: Whimsicott|Moonblast|p2b: Incineroar
+|-damage|p2b: Incineroar|52/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|95/172|[from] item: Sitrus Berry
+|move|p1b: Regidrago|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1b: Regidrago|26/100|[from] item: Life Orb
+|
+|win|Opponent

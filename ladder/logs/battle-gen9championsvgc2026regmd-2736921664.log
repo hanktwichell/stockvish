@@ -1,0 +1,193 @@
+|t:|1798716143
+|gametype|doubles
+|player|p1|Opponent|backersf|2119
+|player|p2|Stockvish Bot|169|2343
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798716150
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798716152
+|switch|p2b: Raichu|Raichu, L50, M|165/165
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-damage|p1b: Sneasler|43/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798716154
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p1a: Raichu|Focus Blast|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798716156
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Ceruledge|Bitter Blade|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798716157
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798716159
+|switch|p2b: Raichu|Raichu, L50, M|165/165
+|move|p1a: Raichu|Zap Cannon|p2b: Raichu
+|-activate|p2b: Raichu|ability: Lightning Rod
+|-ability|p2b: Raichu|Lightning Rod|boost
+|-boost|p2b: Raichu|spa|1
+|move|p2a: Ninetales|Blizzard|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Raichu|53/100
+|-damage|p1b: Basculegion|80/100
+|move|p1b: Basculegion|Wave Crash|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Basculegion|54/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798716159
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|turn|5
+|
+|t:|1798716162
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Ninetales
+|-damage|p2a: Ninetales|44/149
+|-status|p2a: Ninetales|par
+|move|p2a: Ninetales|Blizzard|p1a: Raichu|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-damage|p1a: Raichu|4/100
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798716164
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-immune|p2b: Staraptor
+|cant|p2a: Ninetales|par
+|
+|upkeep
+|turn|7
+|
+|t:|1798716166
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|
+|t:|1798716167
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|turn|8
+|
+|t:|1798716169
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|92/100
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|5/100
+|-damage|p2b: Staraptor|158/192|[from] Recoil
+|move|p1b: Basculegion|Wave Crash|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|-damage|p1b: Basculegion|0 fnt|[from] Recoil
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798716170
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|4/100
+|turn|9
+|
+|t:|1798716172
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Raichu|Zap Cannon|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798716174
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1b: Raichu|Zap Cannon|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent

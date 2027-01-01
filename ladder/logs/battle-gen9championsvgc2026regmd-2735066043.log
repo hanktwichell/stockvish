@@ -1,0 +1,230 @@
+|t:|1798375422
+|gametype|doubles
+|player|p1|Opponent|265|1694
+|player|p2|StockvishDragonite|102|1901
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Talonflame, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798375433
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Talonflame|Talonflame, L50, F|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2a: Heatran|Heatran, L50, M|198/198
+|switch|p2b: Whimsicott|Whimsicott, L50, F|137/137
+|-ability|p1b: Gardevoir|Flash Fire|Trace|[from] ability: Trace|[of] p2a: Heatran
+|turn|1
+|
+|t:|1798375438
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2a: Heatran|Heat Wave|p1a: Basculegion|[spread] p1a
+|-activate|p1b: Gardevoir|move: Protect
+|-resisted|p1a: Basculegion|1
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|66/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798375442
+|switch|p1b: Talonflame|Talonflame, L50, F|100/100
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Whimsicott|Encore||[still]
+|-fail|p2b: Whimsicott
+|move|p1a: Basculegion|Liquidation|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|91/137
+|
+|upkeep
+|turn|3
+|
+|t:|1798375446
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1b: Talonflame|Brave Bird|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|move|p1a: Basculegion|Liquidation|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|151/227
+|
+|upkeep
+|turn|4
+|
+|t:|1798375452
+|switch|p2b: Kingambit|Kingambit, L50, M|193/193
+|move|p1b: Talonflame|Protect|p1b: Talonflame
+|-singleturn|p1b: Talonflame|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798375456
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Psychic Terrain
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798375459
+|switch|p2a: Whimsicott|Whimsicott, L50, F|91/137
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Basculegion|Liquidation|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798375461
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Kingambit|161/193|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p1a: Basculegion|Liquidation|p2b: Kingambit
+|-damage|p2b: Kingambit|71/193
+|
+|upkeep
+|
+|t:|1798375464
+|switch|p1b: Talonflame|Talonflame, L50, F|100/100
+|turn|8
+|
+|t:|1798375467
+|switch|p2b: Basculegion|Basculegion, L50, M|151/227
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Talonflame|Tailwind|p1b: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Whimsicott|Moonblast|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798375470
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Talonflame|Flare Blitz|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|-damage|p1b: Talonflame|80/100|[from] Recoil
+|move|p1a: Basculegion|Last Respects|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798375472
+|switch|p2a: Kingambit|Kingambit, L50, M|71/193
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen1|[silent]
+|turn|10
+|
+|t:|1798375474
+|move|p1b: Talonflame|Protect|p1b: Talonflame
+|-singleturn|p1b: Talonflame|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798375476
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|27/193
+|move|p1b: Talonflame|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-end|p2a: Kingambit|fallen1|[silent]
+|-damage|p1b: Talonflame|74/100|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798375478
+|switch|p1a: Gardevoir|Gardevoir-Mega, L50, M|100/100
+|switch|p2a: Heatran|Heatran, L50, M|198/198
+|turn|12
+|
+|t:|1798375482
+|move|p1b: Talonflame|Protect|p1b: Talonflame
+|-singleturn|p1b: Talonflame|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Gardevoir|Thunderbolt|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Heatran|Flash Cannon|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|8/100
+|
+|upkeep
+|turn|13
+|
+|t:|1798375484
+|move|p2b: Basculegion|Aqua Jet|p1b: Talonflame
+|-supereffective|p1b: Talonflame|1
+|-damage|p1b: Talonflame|0 fnt
+|faint|p1b: Talonflame
+|move|p1a: Gardevoir|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Heatran|Earth Power|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|win|StockvishDragonite

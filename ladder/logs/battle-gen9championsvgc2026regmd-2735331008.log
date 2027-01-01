@@ -1,0 +1,157 @@
+|t:|1798421751
+|gametype|doubles
+|player|p1|Opponent|169|1955
+|player|p2|StockvishTyranitar|265|2035
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798421759
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|178/178
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798421762
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Brave Bird|p1a: Primarina
+|-damage|p1a: Primarina|27/100
+|-damage|p2b: Staraptor|137/182|[from] Recoil
+|move|p2a: Ninetales|Freeze-Dry|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798421762
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798421765
+|move|p1b: Sneasler|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|157/178
+|move|p1a: Regidrago|Dragon Energy|p2b: Staraptor|[spread] p2b
+|-immune|p2a: Ninetales
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798421767
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|3
+|
+|t:|1798421769
+|move|p1a: Regidrago|Dragon Energy|p2a: Ninetales|[spread] p2b
+|-immune|p2a: Ninetales
+|-damage|p2b: Ceruledge|47/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|92/182|[from] item: Sitrus Berry
+|move|p1b: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|31/178
+|move|p2a: Ninetales|Blizzard|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|6/100
+|-damage|p1b: Sneasler|47/100
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-heal|p2b: Ceruledge|130/182|[from] drain|[of] p1b: Sneasler
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798421769
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|turn|4
+|
+|t:|1798421772
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Golisopod
+|-damage|p1b: Golisopod|81/100
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Regidrago|Dragon Energy|p2b: Ceruledge|[spread] p2b
+|-immune|p2a: Ninetales
+|-damage|p2b: Ceruledge|121/182
+|move|p2a: Ninetales|Blizzard|p1b: Golisopod|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Golisopod|64/100
+|faint|p1a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798421774
+|move|p1b: Golisopod|Sucker Punch|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Ninetales|Blizzard|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|42/100
+|
+|-weather|none
+|upkeep
+|
+|t:|1798421774
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798421776
+|move|p2a: Ninetales|Encore|p1b: Golisopod
+|-start|p1b: Golisopod|Encore
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Golisopod
+|-damage|p1b: Golisopod|1/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798421778
+|move|p1b: Golisopod|Sucker Punch|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|179/207
+|move|p2a: Ninetales|Encore||[still]
+|-fail|p2a: Ninetales
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|win|StockvishTyranitar

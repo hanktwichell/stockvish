@@ -1,0 +1,201 @@
+|t:|1798757188
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2095
+|player|p2|Opponent|265|2204
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798757199
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Dragapult|Dragapult, L50, F|165/165
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|turn|1
+|
+|t:|1798757201
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Dragapult|Will-O-Wisp|p2b: Salamence|[miss]
+|-miss|p1b: Dragapult|p2b: Salamence
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798757201
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798757203
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Dragapult|[spread] p1a
+|-activate|p1b: Dragapult|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|82/204
+|move|p2a: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|upkeep
+|
+|t:|1798757204
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798757208
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183
+|move|p2b: Salamence|Hyper Voice|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|17/187
+|-damage|p1b: Garchomp|108/183
+|move|p1a: Sneasler|Rock Slide|p2b: Salamence|[spread] p2a,p2b
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Basculegion|72/100
+|-damage|p2b: Salamence|61/100
+|move|p2a: Basculegion|Liquidation|p1b: Garchomp
+|-damage|p1b: Garchomp|6/183
+|-damage|p2a: Basculegion|59/100|[from] ability: Rough Skin|[of] p1b: Garchomp
+|
+|-heal|p1a: Sneasler|28/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|65/100|[from] Grassy Terrain
+|-heal|p1b: Garchomp|17/183|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798757210
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Salamence|Draco Meteor|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Basculegion|Last Respects|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|-heal|p1a: Sneasler|39/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|72/100|[from] Grassy Terrain
+|-heal|p1b: Garchomp|28/183|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798757213
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Basculegion|Aqua Jet|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|2/183
+|move|p1a: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|41/100
+|move|p1b: Garchomp|Dragon Pulse|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|-heal|p1a: Sneasler|50/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|47/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798757213
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|6
+|
+|t:|1798757217
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-heal|p1a: Sneasler|61/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|53/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798757218
+|switch|p1b: Dragapult|Dragapult, L50, F|165/165
+|turn|7
+|
+|t:|1798757220
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|59/100
+|-status|p2b: Sneasler|slp
+|move|p1b: Dragapult|Shadow Ball|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|cant|p2b: Sneasler|slp
+|
+|upkeep
+|turn|8
+|
+|t:|1798757223
+|-curestatus|p2b: Sneasler|slp|[msg]
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Sneasler|Rock Slide|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|14/100
+|move|p1b: Dragapult|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|
+|upkeep
+|turn|9
+|
+|t:|1798757227
+|move|p2b: Sneasler|Protect||[still]
+|-fail|p2b: Sneasler
+|move|p1a: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|16/100
+|move|p1b: Dragapult|Shadow Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Dragapult|133/165|[from] item: Life Orb
+|
+|win|StockvishMetagross

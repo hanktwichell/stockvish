@@ -1,0 +1,191 @@
+|t:|1798443011
+|gametype|doubles
+|player|p1|Opponent|lady|1840
+|player|p2|StockvishSalamence|102|2080
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798443019
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1b: Staraptor|Intimidate|boost
+|-fail|p2a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2a: Dragonite
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798443022
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|83/100
+|cant|p1a: Regidrago|flinch
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Staraptor|73/100|[from] Recoil
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|
+|upkeep
+|
+|t:|1798443023
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798443025
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|move|p2a: Dragonite|Heat Wave|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|86/100
+|-damage|p1b: Staraptor|46/100
+|move|p2b: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|20/100y
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-heal|p1a: Primarina|26/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798443028
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|63/210
+|-damage|p1b: Staraptor|20/100y|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-heal|p1a: Primarina|32/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798443031
+|move|p2b: Basculegion|Aqua Jet|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Primarina|Moonblast|p2a: Farigiraf
+|-damage|p2a: Farigiraf|146/224
+|move|p2a: Farigiraf|Psychic|p1a: Primarina
+|-damage|p1a: Primarina|2/100
+|
+|-heal|p1a: Primarina|8/100|[from] item: Leftovers
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|
+|t:|1798443031
+|switch|p1b: Regidrago|Regidrago, L50|83/100
+|turn|5
+|
+|t:|1798443034
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Basculegion|Aqua Jet|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|85/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|43/224
+|-damage|p2b: Basculegion|0 fnt
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|99/224|[from] item: Sitrus Berry
+|faint|p2b: Basculegion
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-heal|p2a: Farigiraf|113/224|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|91/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|89/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798443034
+|switch|p2b: Dragonite|Dragonite-Mega, L50, F|168/168
+|turn|6
+|
+|t:|1798443037
+|switch|p1b: Primarina|Primarina, L50, F|8/100
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|move|p2b: Dragonite|Heat Wave|p1b: Primarina|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Rillaboom|46/100
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-heal|p2a: Farigiraf|127/224|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|52/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798443037
+|switch|p1b: Regidrago|Regidrago, L50|89/100
+|turn|7
+|
+|t:|1798443040
+|move|p2a: Farigiraf|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|28/100
+|move|p1a: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1a: Rillaboom|7/100|[from] Recoil
+|move|p2b: Dragonite|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-heal|p1a: Rillaboom|13/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798443042
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|
+|-heal|p1a: Rillaboom|19/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798443044
+|move|p1a: Rillaboom|Wood Hammer|p2b: Dragonite
+|-resisted|p2b: Dragonite|2
+|-damage|p2b: Dragonite|154/168
+|-damage|p1a: Rillaboom|16/100|[from] Recoil
+|move|p2b: Dragonite|Heat Wave|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|StockvishSalamence

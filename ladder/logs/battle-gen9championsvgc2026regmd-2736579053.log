@@ -1,0 +1,159 @@
+|t:|1798653648
+|gametype|doubles
+|player|p1|Opponent|101|1861
+|player|p2|Stockvish Bot|169|2082
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798653653
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798653659
+|switch|p2a: Ceruledge|Ceruledge, L50, F|178/178
+|move|p1a: Sneasler|Fake Out|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1b: Sylveon|Hyper Voice|p2a: Ceruledge|[spread] p2a,p2b
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|142/178
+|-damage|p2b: Kingambit|108/207
+|move|p2b: Kingambit|Iron Head|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798653665
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Sylveon|Yawn|p2a: Kingambit
+|-start|p2a: Kingambit|move: Yawn|[of] p1b: Sylveon
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798653670
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|19/100
+|-heal|p2b: Ceruledge|178/178|[from] drain|[of] p1a: Sneasler
+|move|p1b: Sylveon|Yawn|p2b: Ceruledge
+|-start|p2b: Ceruledge|move: Yawn|[of] p1b: Sylveon
+|
+|upkeep
+|
+|t:|1798653673
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798653678
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p1a: Sneasler|Gunk Shot|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|107/195
+|move|p2a: Basculegion|Liquidation|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798653684
+|move|p1b: Sylveon|Quick Attack|p2a: Basculegion
+|-damage|p2a: Basculegion|74/195
+|move|p1a: Sneasler|Gunk Shot|p2b: Regidrago|[miss]
+|-miss|p1a: Sneasler|p2b: Regidrago
+|move|p2b: Regidrago|Dragon Pulse|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Basculegion|Last Respects|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|upkeep
+|
+|t:|1798653684
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Delphox|Delphox, L50, M|100/100
+|turn|6
+|
+|t:|1798653689
+|detailschange|p1b: Delphox|Delphox-Mega, L50, M
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Regidrago|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|39/100
+|move|p1b: Delphox|Psychic|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|upkeep
+|
+|t:|1798653690
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|turn|7
+|
+|t:|1798653694
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Delphox
+|-supereffective|p1b: Delphox|1
+|-damage|p1b: Delphox|32/100
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Delphox
+|-supereffective|p1b: Delphox|1
+|-damage|p1b: Delphox|0 fnt
+|faint|p1b: Delphox
+|
+|upkeep
+|turn|8
+|
+|t:|1798653696
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Stockvish Bot

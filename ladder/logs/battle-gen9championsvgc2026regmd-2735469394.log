@@ -1,0 +1,183 @@
+|t:|1798452425
+|gametype|doubles
+|player|p1|Opponent|170|1778
+|player|p2|StockvishSalamence|102|2000
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798452435
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Volcarona|Volcarona, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798452477
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Basculegion|Liquidation|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|73/100
+|-unboost|p1b: Rillaboom|def|1
+|
+|-heal|p1b: Rillaboom|79/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798452518
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|move|p1a: Raichu|Zap Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|121/224
+|-status|p2a: Farigiraf|par
+|move|p2b: Sneasler|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Raichu
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1b: Rillaboom|85/100|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|135/224 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798452520
+|switch|p1a: Volcarona|Volcarona, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798452562
+|move|p1a: Volcarona|Protect|p1a: Volcarona
+|-singleturn|p1a: Volcarona|Protect
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|-damage|p1b: Rillaboom|50/100g|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2b: Basculegion|14/210|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|149/224 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798452562
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|4
+|
+|t:|1798452605
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Volcarona|Flamethrower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|33/207
+|move|p1b: Incineroar|Throat Chop|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|9/207
+|-start|p2b: Kingambit|Throat Chop|[silent]
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-heal|p2a: Farigiraf|163/224 par|[from] Grassy Terrain
+|-heal|p2b: Kingambit|21/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798452645
+|move|p2a: Farigiraf|Helping Hand|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Volcarona|Protect|p1a: Volcarona
+|-singleturn|p1a: Volcarona|Protect
+|move|p2b: Kingambit|Low Kick|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|22/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|47/100|[from] item: Sitrus Berry
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Incineroar|43/100|[from] Recoil
+|
+|-heal|p2a: Farigiraf|177/224 par|[from] Grassy Terrain
+|-heal|p1b: Incineroar|49/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798452646
+|switch|p2b: Basculegion|Basculegion, L50, M|14/210
+|turn|6
+|
+|t:|1798452688
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Basculegion|Aqua Jet|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p1a: Volcarona|Struggle Bug|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2a: Farigiraf|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Farigiraf|115/224 par
+|-damage|p2b: Basculegion|0 fnt
+|-unboost|p2a: Farigiraf|spa|1
+|faint|p2b: Basculegion
+|
+|upkeep
+|turn|7
+|
+|t:|1798452690
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Volcarona|Quiver Dance|p1a: Volcarona
+|-boost|p1a: Volcarona|spa|1
+|-boost|p1a: Volcarona|spd|1
+|-boost|p1a: Volcarona|spe|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798452692
+|move|p2a: Farigiraf|Psychic|p1a: Volcarona
+|-damage|p1a: Volcarona|85/100
+|move|p1a: Volcarona|Struggle Bug|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Opponent

@@ -1,0 +1,158 @@
+|t:|1798437221
+|gametype|doubles
+|player|p1|Opponent|2|2054
+|player|p2|StockvishTyranitar|265|2132
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798437229
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|1
+|
+|t:|1798437231
+|switch|p2a: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|94/182
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798437233
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Sylveon
+|-damage|p1a: Sylveon|84/100
+|move|p2a: Staraptor|Brave Bird|p1b: Salamence
+|-damage|p1b: Salamence|47/100
+|-damage|p2a: Staraptor|152/182|[from] Recoil
+|
+|upkeep
+|turn|3
+|
+|t:|1798437235
+|switch|p2a: Raichu|Raichu, L50, M|151/151
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Raichu|1
+|-damage|p2a: Raichu|116/151
+|-damage|p2b: Ceruledge|27/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|72/182|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798437237
+|move|p2a: Raichu|Fake Out|p1b: Salamence
+|-damage|p1b: Salamence|40/100
+|cant|p1b: Salamence|flinch
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sylveon
+|-damage|p1a: Sylveon|48/100
+|-heal|p2b: Ceruledge|105/182|[from] drain|[of] p1a: Sylveon
+|move|p1a: Sylveon|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Raichu|38/151
+|-damage|p2b: Ceruledge|65/182
+|
+|upkeep
+|turn|5
+|
+|t:|1798437239
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Sylveon|Quick Attack|p2a: Kingambit
+|-damage|p2a: Kingambit|186/207
+|move|p1b: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|145/207
+|
+|upkeep
+|turn|6
+|
+|t:|1798437241
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Ceruledge|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p1a: Sylveon|Hyper Voice|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|
+|t:|1798437244
+|switch|p2b: Staraptor|Staraptor-Mega, L50, M|152/182
+|turn|7
+|
+|t:|1798437246
+|move|p1b: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Kingambit|103/207
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1a: Sylveon|Hyper Voice|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798437249
+|switch|p2a: Raichu|Raichu, L50, M|38/151
+|turn|8
+|
+|t:|1798437251
+|move|p2a: Raichu|Fake Out|p1a: Sylveon
+|-damage|p1a: Sylveon|41/100
+|move|p1b: Salamence|Draco Meteor|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2a: Raichu
+|
+|win|Opponent

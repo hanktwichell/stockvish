@@ -1,0 +1,145 @@
+|t:|1798663696
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2145
+|player|p2|Opponent|acetrainerf|2009
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798663705
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|turn|1
+|
+|t:|1798663707
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Ninetales|Blizzard|p2a: Salamence|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|82/100
+|move|p2b: Kingambit|Iron Head|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|135/178
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798663710
+|switch|p1a: Raichu|Raichu, L50, F|165/165
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Salamence|Double-Edge|p1a: Raichu
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|90/165
+|-damage|p2a: Salamence|86/100|[from] Recoil
+|move|p2b: Kingambit|Iron Head|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798663712
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Raichu|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|79/100
+|cant|p2b: Kingambit|flinch
+|move|p1b: Ninetales|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Basculegion|81/100
+|-damage|p2b: Kingambit|63/100
+|-status|p2a: Basculegion|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798663714
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|cant|p2a: Basculegion|frz
+|move|p1a: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1b: Ninetales|Freeze-Dry|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798663715
+|switch|p2a: Salamence|Salamence-Mega, L50, M|86/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|turn|5
+|
+|t:|1798663718
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Sylveon
+|-damage|p2b: Sylveon|53/100
+|-status|p2b: Sylveon|par
+|move|p1b: Ninetales|Blizzard|p2b: Sylveon|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-damage|p2b: Sylveon|23/100 par
+|move|p2b: Sylveon|Hyper Voice|p1a: Raichu|[spread] p1a,p1b
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Ninetales|68/149
+|faint|p1a: Raichu
+|
+|-weather|none
+|upkeep
+|
+|t:|1798663718
+|switch|p1a: Ceruledge|Ceruledge, L50, F|135/178
+|turn|6
+|
+|t:|1798663721
+|move|p1b: Ninetales|Freeze-Dry|p2a: Salamence
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|-heal|p1a: Ceruledge|157/178|[from] drain|[of] p2b: Sylveon
+|faint|p2b: Sylveon
+|
+|win|StockvishDragonite

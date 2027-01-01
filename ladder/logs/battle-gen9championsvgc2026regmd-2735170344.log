@@ -1,0 +1,162 @@
+|t:|1798395084
+|gametype|doubles
+|player|p1|StockvishDragonite|102|1980
+|player|p2|Opponent|2|2105
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798395095
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|198/198
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798395097
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p2a: Basculegion|Aqua Jet|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|115/137
+|move|p1a: Heatran|Heat Wave|p2b: Salamence|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Salamence|1
+|-damage|p2a: Basculegion|77/100
+|-damage|p2b: Salamence|77/100
+|move|p2b: Salamence|Hyper Voice|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Heatran|166/198
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|upkeep
+|
+|t:|1798395100
+|switch|p1b: Kingambit|Kingambit, L50, M|193/193
+|-activate|p1b: Kingambit|ability: Supreme Overlord
+|-start|p1b: Kingambit|fallen1|[silent]
+|turn|2
+|
+|t:|1798395103
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|move|p1a: Heatran|Flash Cannon|p2b: Salamence
+|-damage|p2b: Salamence|22/100
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sylveon
+|-resisted|p2a: Sylveon|1
+|-damage|p2a: Sylveon|65/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798395105
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|move|p2a: Sylveon|Protect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p1a: Heatran|Flash Cannon|p2a: Sylveon
+|-activate|p2a: Sylveon|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sylveon
+|-activate|p2a: Sylveon|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798395108
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Heatran
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Sylveon|Yawn|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|
+|t:|1798395109
+|switch|p1a: Basculegion|Basculegion, L50, M|227/227
+|turn|5
+|
+|t:|1798395111
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|45/100
+|move|p1b: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|2/100
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|-end|p1b: Kingambit|fallen1|[silent]
+|move|p2a: Sylveon|Yawn|p1a: Basculegion
+|-start|p1a: Basculegion|move: Yawn|[of] p2a: Sylveon
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798395113
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Sneasler|Gunk Shot|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2a: Sylveon|Hyper Voice|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-end|p1a: Basculegion|move: Yawn|[silent]
+|-status|p1a: Basculegion|slp
+|upkeep
+|turn|7
+|
+|t:|1798395115
+|cant|p1a: Basculegion|slp
+|move|p2b: Sneasler|Gunk Shot|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|139/227 slp
+|move|p2a: Sylveon|Hyper Voice|p1a: Basculegion
+|-damage|p1a: Basculegion|7/227 slp
+|
+|upkeep
+|turn|8
+|
+|t:|1798395118
+|cant|p1a: Basculegion|slp
+|move|p2a: Sylveon|Quick Attack|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

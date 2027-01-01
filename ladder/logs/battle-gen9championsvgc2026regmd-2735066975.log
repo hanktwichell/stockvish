@@ -1,0 +1,141 @@
+|t:|1798375647
+|gametype|doubles
+|player|p1|Opponent|101|1739
+|player|p2|StockvishDragonite|102|1896
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798375658
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|1
+|
+|t:|1798375662
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2b: Basculegion|Wave Crash|p1a: Kingambit
+|-damage|p1a: Kingambit|27/100
+|-damage|p2b: Basculegion|177/227|[from] Recoil
+|move|p1b: Sneasler|Rock Tomb|p2b: Basculegion
+|-damage|p2b: Basculegion|119/227
+|-unboost|p2b: Basculegion|spe|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798375666
+|move|p2b: Basculegion|Aqua Jet|p1b: Sneasler
+|-damage|p1b: Sneasler|49/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Whimsicott|Moonblast|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798375667
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|turn|3
+|
+|t:|1798375670
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Whimsicott|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Floette|Dazzling Gleam|p2a: Whimsicott|[spread] p2a,p2b
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Whimsicott|29/137
+|-damage|p2b: Heatran|176/198
+|
+|upkeep
+|
+|t:|1798375671
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|turn|4
+|
+|t:|1798375673
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|29/100
+|move|p1a: Garchomp|Earthquake|p2a: Whimsicott|[spread] p2a
+|-activate|p1b: Floette|move: Protect
+|-activate|p2b: Heatran|move: Protect
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|
+|t:|1798375675
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Floette|atk|1
+|turn|5
+|
+|t:|1798375677
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|166/189|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|move|p1b: Floette|Moonblast|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Heatran|Flash Cannon|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|19/100
+|-unboost|p1b: Floette|spd|1
+|
+|upkeep
+|
+|t:|1798375678
+|switch|p2a: Basculegion|Basculegion, L50, M|119/227
+|turn|6
+|
+|t:|1798375680
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|win|StockvishDragonite

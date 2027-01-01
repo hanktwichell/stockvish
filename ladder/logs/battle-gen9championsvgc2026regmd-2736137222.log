@@ -1,0 +1,201 @@
+|t:|1798572228
+|gametype|doubles
+|player|p1|Opponent|169|1927
+|player|p2|StockvishDragonite|102|2165
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798572298
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|turn|1
+|
+|t:|1798572313
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Primarina|atk|1
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Close Combat|p2a: Ninetales
+|-damage|p2a: Ninetales|89/149
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|48/100
+|move|p1b: Primarina|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Ninetales|19/149
+|-damage|p2b: Staraptor|89/192
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|54/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798572329
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Brave Bird|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|-damage|p2b: Staraptor|55/192|[from] Recoil
+|move|p1a: Staraptor|Brave Bird|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-crit|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1a: Staraptor|90/100|[from] Recoil
+|move|p2a: Ninetales|Blizzard|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|20/100y
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798572344
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798572359
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798572374
+|switch|p1a: arcaninehisui|Arcanine-Hisui, L50, M|100/100
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Rillaboom|Grassy Glide|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|140/178
+|move|p2a: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|44/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|50/100g|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|151/178|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798572390
+|move|p1a: arcaninehisui|Protect|p1a: arcaninehisui
+|-singleturn|p1a: arcaninehisui|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|13/195
+|move|p2a: Basculegion|Aqua Jet|p1a: arcaninehisui
+|-activate|p1a: arcaninehisui|move: Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: arcaninehisui
+|-activate|p1a: arcaninehisui|move: Protect
+|
+|-weather|none
+|-heal|p1b: Rillaboom|56/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|25/195|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|162/178|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798572405
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: arcaninehisui|Flare Blitz|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-heal|p1b: Rillaboom|62/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|37/195|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|173/178|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798572420
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Rillaboom|Grassy Glide|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|135/178
+|move|p1a: arcaninehisui|Head Smash|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p2b: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2b: Basculegion|49/195|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798572421
+|switch|p1b: Staraptor|Staraptor-Mega, L50, F|20/100y
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|19/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|8
+|
+|t:|1798572436
+|move|p2b: Basculegion|Aqua Jet|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2a: Ninetales|Encore|p1a: arcaninehisui
+|-start|p1a: arcaninehisui|Encore
+|move|p1a: arcaninehisui|Head Smash|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798572438
+|move|p2a: Ninetales|Blizzard|p1a: arcaninehisui
+|-resisted|p1a: arcaninehisui|1
+|-damage|p1a: arcaninehisui|68/100
+|-status|p1a: arcaninehisui|frz
+|-curestatus|p1a: arcaninehisui|frz|[msg]
+|move|p1a: arcaninehisui|Head Smash|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|win|Opponent

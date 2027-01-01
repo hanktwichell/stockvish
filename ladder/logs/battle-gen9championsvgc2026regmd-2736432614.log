@@ -1,0 +1,185 @@
+|t:|1798627845
+|gametype|doubles
+|player|p1|Opponent|1|1924
+|player|p2|StockvishSalamence|102|2214
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798627853
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|1
+|
+|t:|1798627856
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|86/100
+|cant|p1b: Sneasler|flinch
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|upkeep
+|turn|2
+|
+|t:|1798627859
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Ceruledge|Ally Switch||[still]
+|-fail|p2a: Ceruledge
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798627862
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-damage|p1b: Sneasler|47/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798627862
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|turn|4
+|
+|t:|1798627865
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|upkeep
+|turn|5
+|
+|t:|1798627868
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Raichu|Zap Cannon|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|40/100
+|-status|p1b: Dondozo|par
+|move|p1b: Dondozo|Earthquake|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Raichu|1
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Ceruledge|6/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|43/150|[from] item: Sitrus Berry
+|faint|p2a: Raichu
+|
+|-heal|p1b: Dondozo|47/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798627869
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|6
+|
+|t:|1798627872
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|19/100 par
+|move|p1b: Dondozo|Rock Slide|p2a: Ninetales|[spread] 
+|-activate|p2b: Ceruledge|move: Protect
+|-miss|p1b: Dondozo|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|25/100 par|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798627874
+|move|p2a: Ninetales|Freeze-Dry|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|move|p2b: Ceruledge|Bitter Blade|p1a: Tatsugiri
+|-resisted|p1a: Tatsugiri|2
+|-damage|p1a: Tatsugiri|75/100
+|-heal|p2b: Ceruledge|61/150|[from] drain|[of] p1a: Tatsugiri
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798627875
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|8
+|
+|t:|1798627878
+|detailschange|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|move|p2a: Ninetales|Freeze-Dry|p1a: Tatsugiri
+|-supereffective|p1a: Tatsugiri|2
+|-crit|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|move|p2b: Ceruledge|Bitter Blade|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|20/100y
+|-heal|p2b: Ceruledge|143/150|[from] drain|[of] p1b: Kingambit
+|move|p1b: Kingambit|Iron Head|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|81/150
+|-damage|p1b: Kingambit|11/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798627880
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Ninetales|Blizzard|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|StockvishSalamence

@@ -1,0 +1,186 @@
+|t:|1798495352
+|gametype|doubles
+|player|p1|Opponent|169|1946
+|player|p2|StockvishMetagross|170|2026
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798495360
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798495363
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Farigiraf|80/224
+|-damage|p2b: Dragonite|39/168
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|136/224|[from] item: Sitrus Berry
+|move|p2b: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Heatran|Heat Wave|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Farigiraf|67/224
+|-damage|p2b: Dragonite|8/168
+|
+|upkeep
+|
+|t:|1798495364
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1798495366
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1b: Heatran|Flash Cannon|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|upkeep
+|
+|t:|1798495367
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798495370
+|move|p2a: Farigiraf|Protect||[still]
+|-fail|p2a: Farigiraf
+|move|p1a: Sneasler|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Farigiraf
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2b: Basculegion|Last Respects|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Heatran|Heat Wave|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|152/210
+|
+|upkeep
+|
+|t:|1798495370
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798495373
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Basculegion|Aqua Jet|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-crit|p1b: Heatran
+|-damage|p1b: Heatran|29/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Heatran|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Kingambit|61/207
+|-damage|p2b: Basculegion|109/210
+|move|p2a: Kingambit|Low Kick|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|upkeep
+|turn|5
+|
+|t:|1798495375
+|move|p2b: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|81/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|51/100
+|move|p1a: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-heal|p1a: Golisopod|68/100|[from] drain|[of] p2a: Kingambit
+|faint|p2a: Kingambit
+|
+|upkeep
+|turn|6
+|
+|t:|1798495377
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|
+|upkeep
+|turn|7
+|
+|t:|1798495379
+|move|p2b: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|50/100y
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|
+|upkeep
+|turn|8
+|
+|t:|1798495382
+|move|p2b: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|31/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|
+|upkeep
+|turn|9
+|
+|t:|1798495385
+|move|p2b: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|12/100
+|move|p1a: Golisopod|Leech Life|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|34/210
+|-heal|p1a: Golisopod|33/100|[from] drain|[of] p2b: Basculegion
+|
+|upkeep
+|turn|10
+|
+|t:|1798495387
+|move|p2b: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|15/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|
+|upkeep
+|turn|11
+|
+|t:|1798495389
+|move|p2b: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|StockvishMetagross

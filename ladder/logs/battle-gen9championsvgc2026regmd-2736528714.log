@@ -1,0 +1,161 @@
+|t:|1798646242
+|gametype|doubles
+|player|p1|Opponent|acetrainerf|1903
+|player|p2|StockvishMetagross|170|1961
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798646250
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|turn|1
+|
+|t:|1798646255
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a
+|-immune|p1b: Sylveon
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|69/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798646257
+|move|p1a: Kingambit|Sucker Punch|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|28/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|72/178|[from] item: Sitrus Berry
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a
+|-immune|p1b: Sylveon
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|37/100
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sylveon
+|-damage|p1b: Sylveon|42/100
+|-heal|p2b: Ceruledge|127/178|[from] drain|[of] p1b: Sylveon
+|move|p1b: Sylveon|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Ceruledge|85/178
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798646258
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sylveon|atk|1
+|turn|3
+|
+|t:|1798646261
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Sylveon|Detect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798646261
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|turn|4
+|
+|t:|1798646265
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|-damage|p2a: Staraptor|166/192|[from] Recoil
+|
+|upkeep
+|
+|t:|1798646266
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798646268
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Basculegion|Aqua Jet|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|14/192
+|-status|p2b: Staraptor|par
+|cant|p2b: Staraptor|par
+|
+|upkeep
+|
+|t:|1798646269
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798646272
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|17/100
+|move|p1a: Raichu|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|turn|7
+|
+|t:|1798646274
+|move|p1b: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent

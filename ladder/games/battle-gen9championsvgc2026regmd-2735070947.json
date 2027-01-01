@@ -1,0 +1,222 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735070947",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-27T13:02:47.000Z",
+ "version": "1.5",
+ "arm": "cautious",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735070947",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+  "ratingBefore": 1749,
+  "ratingAfter": 1762,
+  "preview": [
+   "Salamence",
+   "Annihilape",
+   "Raichu",
+   "Arcanine-Hisui",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Raichu",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Raichu",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon",
+     "Focus Blast"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1625,
+  "preview": [
+   "Charizard",
+   "Dragapult",
+   "Sneasler",
+   "Basculegion",
+   "Primarina",
+   "Garchomp"
+  ],
+  "brought": [
+   "Primarina",
+   "Garchomp",
+   "Charizard",
+   "Basculegion"
+  ],
+  "leads": [
+   "Primarina",
+   "Garchomp"
+  ],
+  "revealed": [
+   {
+    "species": "Primarina",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Garchomp",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Charizard",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=cautious:te=5:op:hb:tp",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3624",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.676",
+    "oppbring {\"mons\":[{\"name\":\"Charizard\",\"lead\":0.326,\"bring\":0.779},{\"name\":\"Dragapult\",\"lead\":0.374,\"bring\":0.542},{\"name\":\"Sneasler\",\"lead\":0.532,\"bring\":0.768},{\"name\":\"Basculegion\",\"lead\":0.179,\"bring\":0.604},{\"name\":\"Primarina\",\"lead\":0.232,\"bring\":0.479},{\"name\":\"Garchomp\",\"lead\":0.357,\"bring\":0.828}],\"leads\":[{\"lead\":[\"Dragapult\",\"Sneasler\"],\"p\":0.141},{\"lead\":[\"Sneasler\",\"Primarina\"],\"p\":0.129},{\"lead\":[\"Charizard\",\"Garchomp\"],\"p\":0.125},{\"lead\":[\"Sneasler\",\"Garchomp\"],\"p\":0.099},{\"lead\":[\"Charizard\",\"Sneasler\"],\"p\":0.096}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3624",
+     "p": 0.9
+    },
+    {
+     "choice": "team 3612",
+     "p": 0.1
+    }
+   ],
+   "memory": 3
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1 mega, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 38688 rows 78 cols 62 dets 4 value 0.718 time 4045 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1 mega, move 1 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.959",
+    "sims 21344 rows 46 cols 54 dets 4 value 0.805 time 2876 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 3 2",
+     "p": 0.646
+    },
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 0.353
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.959",
+    "sims 26253 rows 47 cols 41 dets 4 value 0.996 time 2015 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 2 1",
+     "p": 0.994
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.805",
+    "sims 15384 rows 40 cols 40 dets 4 value 0.981 time 2057 human 0.724"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 2 1",
+     "p": 0.998
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+|t:|1798477254
+|gametype|doubles
+|player|p1|Opponent|169|1885
+|player|p2|StockvishMetagross|170|1942
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798477308
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|1
+|
+|t:|1798477326
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Sneasler|Fake Out|p2b: Milotic
+|-damage|p2b: Milotic|166/202
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|4/100
+|-status|p1b: Sneasler|par
+|cant|p2b: Milotic|flinch
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p2b: Milotic|178/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798477352
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p1a: Farigiraf|Thunderbolt|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|190/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798477374
+|move|p1b: Sneasler|Close Combat|p2b: Milotic
+|-damage|p2b: Milotic|36/202
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-status|p2b: Milotic|psn|[from] ability: Poison Touch|[of] p1b: Sneasler
+|move|p1a: Farigiraf|Thunderbolt|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-crit|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|move|p2a: Raichu|Zap Cannon|p1a: Farigiraf
+|-damage|p1a: Farigiraf|25/100
+|-status|p1a: Farigiraf|par
+|
+|upkeep
+|
+|t:|1798477375
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1798477402
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|21/207
+|move|p1a: Farigiraf|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Raichu|64/137
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Raichu|Zap Cannon|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|-heal|p1b: Sneasler|10/100 par|[from] Grassy Terrain
+|-heal|p2a: Raichu|72/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798477405
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|5
+|
+|t:|1798477415
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Charizard|Scorching Sands|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|-heal|p2a: Raichu|80/137|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798477429
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Raichu|Protect||[still]
+|-fail|p2a: Raichu
+|move|p2b: Arcanine|Head Smash|p1b: Basculegion
+|-damage|p1b: Basculegion|15/100
+|move|p1a: Charizard|Heat Wave|p2b: Arcanine|[spread] p2a,p2b
+|-resisted|p2b: Arcanine|2
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Arcanine|135/172
+|faint|p2a: Raichu
+|move|p1b: Basculegion|Last Respects|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|win|Opponent

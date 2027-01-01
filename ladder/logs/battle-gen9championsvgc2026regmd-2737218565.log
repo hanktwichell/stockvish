@@ -1,0 +1,166 @@
+|t:|1798767763
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2059
+|player|p2|Opponent|1|1957
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798767771
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798767783
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Kangaskhan|Fake Out|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-crit|p1b: Gholdengo
+|-damage|p1b: Gholdengo|159/183
+|cant|p1b: Gholdengo|flinch
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Farigiraf|93/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|195/207|[from] Sandstorm
+|-damage|p2a: Kangaskhan|93/100|[from] Sandstorm
+|-heal|p2b: Farigiraf|100/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|207/207|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|170/183|[from] Grassy Terrain
+|-heal|p2a: Kangaskhan|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798767797
+|switch|p2b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|move|p1a: Rillaboom|High Horsepower|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|63/100
+|move|p1b: Gholdengo|Make It Rain|p2a: Kangaskhan|[spread] p2a,p2b
+|-resisted|p2b: Torkoal|1
+|-damage|p2a: Kangaskhan|0 fnt
+|-damage|p2b: Torkoal|50/100g
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Kangaskhan
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Torkoal|56/100|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|181/183|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798767799
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|turn|3
+|
+|t:|1798767809
+|switch|p1b: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2b: Torkoal|Eruption|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Tyranitar|1
+|-damage|p1a: Rillaboom|69/207
+|-damage|p1b: Tyranitar|155/177
+|move|p2a: Sylveon|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1a: Rillaboom|6/207
+|-damage|p1b: Tyranitar|51/177
+|move|p1a: Rillaboom|High Horsepower|p2b: Torkoal
+|-supereffective|p2b: Torkoal|1
+|-damage|p2b: Torkoal|5/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Torkoal|0 fnt|[from] Sandstorm
+|-damage|p2a: Sylveon|93/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|0 fnt|[from] Sandstorm
+|faint|p2b: Torkoal
+|faint|p1a: Rillaboom
+|-heal|p2a: Sylveon|100/100|[from] Grassy Terrain
+|-heal|p1b: Tyranitar|62/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798767809
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1a: Gholdengo|Gholdengo, L50|181/183
+|turn|4
+|
+|t:|1798767815
+|switch|p1b: Excadrill|Excadrill, L50, M|187/187
+|move|p2a: Sylveon|Hyper Voice|p1b: Excadrill|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-resisted|p1b: Excadrill|1
+|-damage|p1a: Gholdengo|140/183
+|-damage|p1b: Excadrill|134/187
+|move|p2b: Farigiraf|Thunderbolt|p1a: Gholdengo
+|-damage|p1a: Gholdengo|97/183
+|move|p1a: Gholdengo|Make It Rain|p2b: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2a: Sylveon|1
+|-damage|p2a: Sylveon|0 fnt
+|-damage|p2b: Farigiraf|16/100
+|-unboost|p1a: Gholdengo|spa|2
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|40/100|[from] item: Sitrus Berry
+|faint|p2a: Sylveon
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Farigiraf|34/100|[from] Sandstorm
+|-heal|p2b: Farigiraf|40/100|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|108/183|[from] Grassy Terrain
+|-heal|p1b: Excadrill|145/187|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798767817
+|switch|p1a: Tyranitar|Tyranitar, L50, M|62/177
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Farigiraf|Thunderbolt|p1a: Tyranitar
+|-damage|p1a: Tyranitar|33/177
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Farigiraf|34/100|[from] Sandstorm
+|-heal|p2b: Farigiraf|40/100|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|44/177|[from] Grassy Terrain
+|-heal|p1b: Excadrill|156/187|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798767819
+|switch|p1a: Gholdengo|Gholdengo, L50|108/183
+|move|p1b: Excadrill|Iron Head|p2b: Farigiraf
+|-damage|p2b: Farigiraf|5/100
+|move|p2b: Farigiraf|Psychic Noise|p1b: Excadrill
+|-resisted|p1b: Excadrill|1
+|-damage|p1b: Excadrill|120/187
+|-start|p1b: Excadrill|move: Heal Block
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Farigiraf|0 fnt|[from] Sandstorm
+|faint|p2b: Farigiraf
+|
+|win|StockvishMetagross

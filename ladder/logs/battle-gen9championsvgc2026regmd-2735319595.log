@@ -1,0 +1,162 @@
+|t:|1798419729
+|gametype|doubles
+|player|p1|Opponent|169|2023
+|player|p2|StockvishMetagross|170|1962
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798419737
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798419739
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Metagross|Psychic Fangs|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798419740
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798419742
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Metagross|Psychic Fangs|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798419745
+|switch|p1a: Milotic|Milotic, L50, F|100/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Milotic
+|-damage|p1a: Milotic|50/100g
+|move|p2b: Basculegion|Last Respects|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|
+|-heal|p1a: Milotic|56/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798419745
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|100/100
+|turn|4
+|
+|t:|1798419747
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|-heal|p1a: Milotic|62/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798419749
+|move|p1b: Arcanine|Protect||[still]
+|-fail|p1b: Arcanine
+|move|p2a: Kingambit|Low Kick|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/100
+|move|p1a: Milotic|Scald|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|178/210
+|-status|p2b: Basculegion|brn
+|move|p2b: Basculegion|Liquidation|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-heal|p1a: Milotic|68/100|[from] item: Leftovers
+|-damage|p2b: Basculegion|165/210 brn|[from] brn
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798419750
+|switch|p1b: Indeedee|Indeedee, L50, M|100/100
+|turn|6
+|
+|t:|1798419752
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p1b: Indeedee|Trick|p2a: Kingambit
+|-activate|p1b: Indeedee|move: Trick|[of] p2a: Kingambit
+|-item|p2a: Kingambit|Choice Scarf|[from] move: Trick
+|-item|p1b: Indeedee|Chople Berry|[from] move: Trick
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|
+|-heal|p1a: Milotic|74/100|[from] item: Leftovers
+|-damage|p2b: Basculegion|152/210 brn|[from] brn
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|7
+|
+|t:|1798419754
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|-heal|p1a: Milotic|80/100|[from] item: Leftovers
+|-damage|p2b: Basculegion|139/210 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1798419756
+|move|p2b: Basculegion|Last Respects|p1a: Milotic
+|-damage|p1a: Milotic|46/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|win|StockvishMetagross

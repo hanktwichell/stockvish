@@ -1,0 +1,270 @@
+|t:|1798571605
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2096
+|player|p2|Opponent|169|1985
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|teampreview|4
+|
+|t:|1798571614
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798571619
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|90/100
+|move|p1a: Ninetales|Blizzard|p2a: Tyranitar|[spread] 
+|-activate|p2b: Excadrill|move: Protect
+|-miss|p1a: Ninetales|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Ninetales|140/149|[from] Sandstorm
+|-damage|p1b: Ceruledge|167/178|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798571625
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|move|p2b: Excadrill|Rock Slide|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1a: Staraptor|122/192
+|-damage|p1b: Ceruledge|107/178
+|cant|p1b: Ceruledge|flinch
+|move|p2a: Tyranitar|Rock Slide|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1a: Staraptor|24/192
+|-damage|p1b: Ceruledge|21/178
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|65/178|[from] item: Sitrus Berry
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|12/192|[from] Sandstorm
+|-damage|p1b: Ceruledge|54/178|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798571631
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|140/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Close Combat|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|79/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2b: Excadrill|Rock Slide|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1b: Ninetales|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Ninetales|104/149
+|faint|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798571632
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798571638
+|switch|p1b: Ceruledge|Ceruledge, L50, F|54/178
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1a: Basculegion|Aqua Jet|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|18/100
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Excadrill|Rock Slide|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1a: Basculegion|160/195
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798571639
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|104/149
+|turn|5
+|
+|t:|1798571644
+|switch|p2b: Tyranitar|Tyranitar, L50, F|90/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|move|p1a: Basculegion|Aqua Jet|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|48/100
+|move|p1b: Ninetales|Encore|p2a: Golisopod
+|-start|p2a: Golisopod|Encore
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Ninetales|95/149|[from] Sandstorm
+|-damage|p1a: Basculegion|148/195|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1798571646
+|move|p1a: Basculegion|Aqua Jet|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|7/100
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p1b: Ninetales|Blizzard|p2a: Golisopod|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|64/100
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Ninetales|86/149|[from] Sandstorm
+|-damage|p1a: Basculegion|136/195|[from] Sandstorm
+|upkeep
+|
+|t:|1798571647
+|switch|p2b: Excadrill|Excadrill, L50, M|18/100
+|turn|7
+|
+|t:|1798571649
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|move|p1a: Basculegion|Aqua Jet|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|85/100
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p1b: Ninetales|Blizzard|p2b: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-supereffective|p2b: Regidrago|1
+|-damage|p2a: Golisopod|49/100
+|-damage|p2b: Regidrago|11/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Regidrago|5/100|[from] Sandstorm
+|-damage|p1b: Ninetales|77/149|[from] Sandstorm
+|-damage|p1a: Basculegion|124/195|[from] Sandstorm
+|-end|p2a: Golisopod|Encore
+|upkeep
+|turn|8
+|
+|t:|1798571654
+|move|p1a: Basculegion|Aqua Jet|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1b: Ninetales|Encore|p2a: Golisopod
+|-start|p2a: Golisopod|Encore
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Ninetales|68/149|[from] Sandstorm
+|-damage|p1a: Basculegion|112/195|[from] Sandstorm
+|upkeep
+|
+|t:|1798571654
+|switch|p2b: Excadrill|Excadrill, L50, M|18/100
+|turn|9
+|
+|t:|1798571658
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|
+|-weather|none
+|upkeep
+|turn|10
+|
+|t:|1798571661
+|move|p1a: Basculegion|Aqua Jet|p2a: Golisopod
+|-damage|p2a: Golisopod|32/100
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p1b: Ninetales|Blizzard|p2a: Golisopod|[miss]
+|-miss|p1b: Ninetales|p2a: Golisopod
+|
+|-end|p2a: Golisopod|Encore
+|upkeep
+|turn|11
+|
+|t:|1798571663
+|move|p1a: Basculegion|Aqua Jet|p2a: Golisopod
+|-damage|p2a: Golisopod|17/100
+|move|p1b: Ninetales|Encore|p2a: Golisopod
+|-start|p2a: Golisopod|Encore
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|
+|-end|p2a: Golisopod|Encore
+|upkeep
+|turn|12
+|
+|t:|1798571665
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Golisopod
+|-activate|p2a: Golisopod|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798571667
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Golisopod
+|-activate|p2a: Golisopod|move: Protect
+|
+|upkeep
+|turn|14
+|
+|t:|1798571669
+|move|p1b: Ninetales|Encore|p1a: Basculegion
+|-start|p1a: Basculegion|Encore
+|move|p1a: Basculegion|Last Respects|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|
+|win|StockvishDragonite

@@ -1,0 +1,166 @@
+|t:|1798732590
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2092
+|player|p2|Opponent|102|1941
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798732599
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Heatran|atk|1
+|turn|1
+|
+|t:|1798732609
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Incineroar|Fake Out|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|92/100
+|move|p2a: Gardevoir|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|111/204
+|-damage|p1b: Incineroar|57/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|100/172|[from] item: Sitrus Berry
+|cant|p2b: Heatran|flinch
+|
+|-heal|p2b: Heatran|98/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|110/172|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|123/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798732616
+|move|p1a: Rillaboom|Fake Out|p2a: Gardevoir
+|-damage|p2a: Gardevoir|75/100
+|cant|p2a: Gardevoir|flinch
+|move|p2b: Heatran|Heat Wave|p1b: Incineroar|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Incineroar|69/172
+|faint|p1a: Rillaboom
+|move|p1b: Incineroar|Parting Shot|p2b: Heatran
+|-unboost|p2b: Heatran|atk|1
+|-unboost|p2b: Heatran|spa|1
+|
+|t:|1798732617
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205|[from] Parting Shot
+|
+|-heal|p2a: Gardevoir|81/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798732617
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|turn|3
+|
+|t:|1798732622
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Gardevoir
+|-activate|p2a: Gardevoir|move: Protect
+|move|p2b: Heatran|Flash Cannon|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|89/173
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|
+|-heal|p2a: Gardevoir|86/100|[from] Grassy Terrain
+|-heal|p1a: Floette|99/173|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798732625
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Basculegion|Wave Crash|p2a: Staraptor
+|-damage|p2a: Staraptor|41/100
+|-damage|p1b: Basculegion|169/205|[from] Recoil
+|move|p2b: Heatran|Flash Cannon|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|49/173
+|move|p1a: Floette|Dazzling Gleam|p2a: Staraptor|[spread] p2a,p2b
+|-crit|p2a: Staraptor
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Heatran|86/100
+|faint|p2a: Staraptor
+|
+|-heal|p1b: Basculegion|181/205|[from] Grassy Terrain
+|-heal|p2b: Heatran|92/100|[from] Grassy Terrain
+|-heal|p1a: Floette|59/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798732626
+|switch|p2a: Gardevoir|Gardevoir-Mega, L50, M|86/100
+|turn|5
+|
+|t:|1798732628
+|move|p1b: Basculegion|Wave Crash|p2a: Gardevoir
+|-damage|p2a: Gardevoir|1/100
+|-damage|p1b: Basculegion|141/205|[from] Recoil
+|move|p2a: Gardevoir|Hyper Voice|p1a: Floette|[spread] p1a,p1b
+|-crit|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1a: Floette
+|faint|p1b: Basculegion
+|move|p2b: Heatran|Flash Cannon|p1: Floette|[notarget]
+|-fail|p2b: Heatran
+|
+|-heal|p2a: Gardevoir|6/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|98/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798732631
+|switch|p1a: Incineroar|Incineroar, L50, F|69/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Heatran|atk|1
+|turn|6
+|
+|t:|1798732633
+|move|p1a: Incineroar|Fake Out|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|move|p2b: Heatran|Earth Power|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-crit|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|win|Opponent

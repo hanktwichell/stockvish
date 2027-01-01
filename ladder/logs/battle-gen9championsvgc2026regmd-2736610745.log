@@ -1,0 +1,166 @@
+|t:|1798658124
+|gametype|doubles
+|player|p1|Opponent|1|1932
+|player|p2|StockvishTyranitar|265|2039
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Venusaur, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798658194
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Venusaur|Venusaur, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|184/184
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|1
+|
+|t:|1798658210
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Venusaur|Leaf Storm|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Venusaur
+|-supereffective|p1b: Venusaur|1
+|-enditem|p1b: Venusaur|Focus Sash
+|-damage|p1b: Venusaur|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798658225
+|switch|p2a: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Venusaur|atk|1
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Venusaur
+|-damage|p1b: Venusaur|0 fnt
+|faint|p1b: Venusaur
+|move|p1a: Garchomp|Rock Slide|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Staraptor|114/182
+|-damage|p2b: Ceruledge|122/182
+|
+|upkeep
+|
+|t:|1798658240
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1798658255
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Charizard
+|-damage|p1b: Charizard|75/100
+|move|p1a: Garchomp|Rock Slide|p2b: Ceruledge|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|60/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|105/182|[from] item: Sitrus Berry
+|move|p1b: Charizard|Heat Wave|p2b: Ceruledge|[spread] 
+|-activate|p2a: Staraptor|move: Protect
+|-start|p2b: Ceruledge|ability: Flash Fire
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798658271
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2b: Ceruledge|Bitter Blade|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p1a: Garchomp|Earthquake|p2a: Staraptor|[spread] p2b
+|-activate|p1b: Charizard|move: Protect
+|-immune|p2a: Staraptor
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798658272
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|5
+|
+|t:|1798658287
+|move|p1b: Charizard|Protect||[still]
+|-fail|p1b: Charizard
+|move|p2a: Staraptor|Brave Bird|p1b: Charizard
+|-damage|p1b: Charizard|11/100
+|-damage|p2a: Staraptor|75/182|[from] Recoil
+|move|p2b: Ninetales|Blizzard|p1b: Charizard|[spread] p1a,p1b
+|-supereffective|p1a: Garchomp|2
+|-damage|p1a: Garchomp|3/100
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p1a: Garchomp|Dragon Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|24/182
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798658288
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798658303
+|move|p1b: Basculegion|Aqua Jet|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Ninetales|Freeze-Dry|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|16/100
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Ninetales
+|-damage|p2b: Ninetales|132/178
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798658303
+|switch|p2a: Glimmora|Glimmora, L50, F|184/184
+|turn|7
+|
+|t:|1798658319
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Ninetales
+|-damage|p2b: Ninetales|94/178
+|move|p2b: Ninetales|Blizzard|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Garchomp|2
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1a: Garchomp
+|faint|p1b: Basculegion
+|
+|win|StockvishTyranitar

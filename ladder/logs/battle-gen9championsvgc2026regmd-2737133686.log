@@ -1,0 +1,137 @@
+|t:|1798752507
+|gametype|doubles
+|player|p1|Opponent|backersf|2135
+|player|p2|StockvishTyranitar|265|2094
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798752515
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798752517
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|126/168
+|-status|p2a: Dragonite|par
+|move|p1b: Sylveon|Hyper Voice|p2a: Dragonite|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|upkeep
+|
+|t:|1798752518
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|turn|2
+|
+|t:|1798752520
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Raichu|Encore||[still]
+|-fail|p1a: Raichu
+|move|p1b: Sylveon|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|115/224
+|-damage|p2b: Kingambit|114/207
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798752522
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Farigiraf|Helping Hand|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798752525
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sylveon
+|-resisted|p1a: Sylveon|1
+|-damage|p1a: Sylveon|74/100
+|move|p2a: Farigiraf|Psychic|p1a: Sylveon
+|-damage|p1a: Sylveon|50/100g
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798752526
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|5
+|
+|t:|1798752529
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|move|p1a: Sylveon|Hyper Beam|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-mustrecharge|p1a: Sylveon
+|faint|p2b: Sneasler
+|
+|upkeep
+|turn|6
+|
+|t:|1798752532
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|100/100
+|move|p2a: Farigiraf|Psychic|p1a: Sylveon
+|-damage|p1a: Sylveon|26/100
+|cant|p1a: Sylveon|recharge
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798752535
+|move|p1b: Raichu|Zap Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|6/224
+|-status|p2a: Farigiraf|par
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|62/224 par|[from] item: Sitrus Berry
+|move|p1a: Sylveon|Hyper Beam|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-mustrecharge|p1a: Sylveon
+|faint|p2a: Farigiraf
+|
+|win|Opponent

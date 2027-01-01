@@ -1,0 +1,318 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735080152",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-27T13:37:34.000Z",
+ "version": "1.5",
+ "arm": "cautious",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1754,
+  "ratingAfter": null,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Basculegion",
+   "Dragonite",
+   "Farigiraf",
+   "Kingambit"
+  ],
+  "leads": [
+   "Basculegion",
+   "Dragonite"
+  ],
+  "revealed": [
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Tailwind"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": "Chople Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1920,
+  "preview": [
+   "Staraptor",
+   "Heatran",
+   "Rillaboom",
+   "Primarina",
+   "Regidrago",
+   "Farigiraf"
+  ],
+  "brought": [
+   "Staraptor",
+   "Primarina",
+   "Regidrago",
+   "Farigiraf"
+  ],
+  "leads": [
+   "Staraptor",
+   "Primarina"
+  ],
+  "revealed": [
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Tailwind",
+     "Brave Bird",
+     "Close Combat",
+     "Protect"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Primarina",
+    "moves": [
+     "Moonblast"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Helping Hand",
+     "Psychic"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=cautious:te=5:op:hb:tp",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3512",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.531",
+    "oppbring {\"mons\":[{\"name\":\"Staraptor\",\"lead\":0.496,\"bring\":0.783},{\"name\":\"Heatran\",\"lead\":0.288,\"bring\":0.593},{\"name\":\"Rillaboom\",\"lead\":0.288,\"bring\":0.593},{\"name\":\"Primarina\",\"lead\":0.210,\"bring\":0.804},{\"name\":\"Regidrago\",\"lead\":0.283,\"bring\":0.583},{\"name\":\"Farigiraf\",\"lead\":0.435,\"bring\":0.645}],\"leads\":[{\"lead\":[\"Staraptor\",\"Farigiraf\"],\"p\":0.208},{\"lead\":[\"Staraptor\",\"Regidrago\"],\"p\":0.087},{\"lead\":[\"Staraptor\",\"Rillaboom\"],\"p\":0.085},{\"lead\":[\"Staraptor\",\"Heatran\"],\"p\":0.085},{\"lead\":[\"Heatran\",\"Farigiraf\"],\"p\":0.061}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3512",
+     "p": 0.357
+    },
+    {
+     "choice": "team 1536",
+     "p": 0.308
+    },
+    {
+     "choice": "team 5613",
+     "p": 0.275
+    },
+    {
+     "choice": "team 1523",
+     "p": 0.057
+    }
+   ],
+   "memory": 47
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 4, move 3 mega",
+   "engine": true,
+   "info": [
+    "sims 45672 rows 46 cols 54 dets 4 value 0.308 time 2031 human 0.378"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 3 mega",
+     "p": 0.57
+    },
+    {
+     "choice": "switch 4, move 1 mega",
+     "p": 0.43
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.892",
+    "sims 37726 rows 33 cols 54 dets 4 value 0.349 time 2074 human 0.803"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 2 1",
+     "p": 0.429
+    },
+    {
+     "choice": "move 1 1, move 1",
+     "p": 0.292
+    },
+    {
+     "choice": "move 4, move 2 1",
+     "p": 0.277
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 35100 rows 2 cols 1 dets 4 value 0.064 time 2027 human 0.803"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.892",
+    "sims 31015 rows 39 cols 46 dets 4 value 0.108 time 2081 human 0.803"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 3 2",
+     "p": 0.546
+    },
+    {
+     "choice": "move 1 1, move 3 2",
+     "p": 0.399
+    },
+    {
+     "choice": "move 2, move 4",
+     "p": 0.051
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.892",
+    "sims 40379 rows 48 cols 29 dets 4 value 0.043 time 2024 human 0.803"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.905",
+    "sims 92579 rows 6 cols 19 dets 4 value 0.003 time 2002 human 0.815"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

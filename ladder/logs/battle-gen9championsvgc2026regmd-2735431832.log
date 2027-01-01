@@ -1,0 +1,236 @@
+|t:|1798442413
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1986
+|player|p2|Opponent|2|2182
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798442421
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798442423
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p1a: Raichu|Fake Out|p2a: Delphox
+|-damage|p2a: Delphox|89/100
+|cant|p2a: Delphox|flinch
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|61/202
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-heal|p1b: Milotic|73/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798442426
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Gunk Shot|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Delphox|Encore|p1b: Milotic
+|-start|p1b: Milotic|Encore
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-heal|p1b: Milotic|85/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798442428
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Sneasler|Gunk Shot|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2a: Delphox|Psychic|p1b: Milotic
+|-damage|p1b: Milotic|31/202
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-heal|p1b: Milotic|43/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|55/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798442429
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|137/137
+|turn|4
+|
+|t:|1798442431
+|move|p1a: Raichu|Fake Out|p2a: Delphox
+|-damage|p2a: Delphox|78/100
+|move|p2b: Sneasler|Gunk Shot|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|cant|p2a: Delphox|flinch
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-heal|p1b: Milotic|67/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|79/202|[from] item: Leftovers
+|-end|p1b: Milotic|Encore
+|upkeep
+|
+|t:|1798442432
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|5
+|
+|t:|1798442434
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Sneasler|Gunk Shot|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p1a: Arcanine|Head Smash|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|
+|-heal|p1b: Milotic|91/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|103/202|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798442436
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2b: Sneasler|Close Combat|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/172
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Delphox|Encore|p1b: Milotic
+|-start|p1b: Milotic|Encore
+|move|p1a: Arcanine|Head Smash|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|
+|-heal|p1a: Arcanine|11/172|[from] Grassy Terrain
+|-heal|p1b: Milotic|115/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|127/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798442436
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1798442438
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|
+|-heal|p1a: Arcanine|21/172|[from] Grassy Terrain
+|-heal|p1b: Milotic|139/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|151/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798442440
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p1a: Arcanine|Extreme Speed|p2b: Sneasler
+|-damage|p2b: Sneasler|21/100
+|move|p2b: Sneasler|Close Combat|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Arcanine
+|move|p2a: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|101/202
+|
+|-heal|p1b: Milotic|113/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798442441
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Sneasler|Gunk Shot|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|125/202|[from] item: Leftovers
+|-end|p1b: Milotic|Encore
+|upkeep
+|turn|10
+|
+|t:|1798442443
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|73/202
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Milotic
+|-damage|p1b: Milotic|25/202
+|move|p1b: Milotic|Hypnosis|p2a: Kingambit
+|-status|p2a: Kingambit|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|37/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798442445
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|49/202|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798442447
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Milotic
+|
+|win|Opponent

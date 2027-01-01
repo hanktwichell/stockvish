@@ -1,0 +1,185 @@
+|t:|1798698623
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2033
+|player|p2|Opponent|265|2141
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798698631
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|184/184
+|switch|p1b: Ceruledge|Ceruledge, L50, F|182/182
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798698633
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Glimmora|Power Gem|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798698635
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Draco Meteor|p1a: Glimmora
+|-damage|p1a: Glimmora|39/184
+|-unboost|p2b: Salamence|spa|2
+|move|p2a: Basculegion|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|119/207
+|move|p1a: Glimmora|Power Gem|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|2/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798698637
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|switch|p1a: Staraptor|Staraptor, L50, M|182/182
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798698639
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p2a: Basculegion|Liquidation|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p1b: Kingambit|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|12/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798698641
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p2a: Basculegion|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|59/207
+|
+|upkeep
+|turn|6
+|
+|t:|1798698643
+|switch|p2a: Sneasler|Sneasler, L50, M|12/100
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Staraptor|176/182|[from] Recoil
+|move|p1b: Kingambit|Iron Head|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|upkeep
+|
+|t:|1798698644
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1798698646
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798698646
+|switch|p2b: Salamence|Salamence-Mega, L50, M|2/100
+|turn|8
+|
+|t:|1798698648
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|17/207
+|move|p1a: Staraptor|Close Combat|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798698650
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2b: Salamence|Hyper Voice|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|upkeep
+|
+|t:|1798698652
+|switch|p1b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|10
+|
+|t:|1798698655
+|move|p2a: Basculegion|Aqua Jet|p1a: Staraptor
+|-damage|p1a: Staraptor|124/182
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p1a: Staraptor|Brave Bird|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Staraptor|123/182|[from] Recoil
+|
+|win|StockvishTyranitar

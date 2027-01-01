@@ -1,7 +1,7 @@
 {
- "intro": "Lead Kingambit and Ceruledge, who cover each other's weaknesses, then finish with Basculegion's Last Respects and Mega Staraptor. Regidrago is your second plan, for rain and Trick Room.",
+ "intro": "Pick your lead from their team. Against many teams, Kingambit and Ceruledge in front cover each other's weaknesses, and Basculegion's Last Respects and Mega Staraptor finish. Against rain or Archaludon, lead Regidrago instead. Look up the opponent in the table below before you settle on either.",
  "plan": [
-  "Plan A: Kingambit + Ceruledge in front, Basculegion + Mega Staraptor in the back. Kingambit hates Fighting and Fire moves, and Ceruledge is immune to both. So switch or Ally Switch Ceruledge into the attack aimed at Kingambit, and let Kingambit hit back.",
+  "Plan A: Kingambit + Ceruledge in front, Basculegion + Mega Staraptor in the back. Never against rain or Archaludon. Kingambit hates Fighting and Fire moves, and Ceruledge is immune to both. So switch or Ally Switch Ceruledge into the attack aimed at Kingambit, and let Kingambit hit back.",
   "Early knockouts against you are not a disaster. Each fainted teammate makes Basculegion's Last Respects stronger: 50 power at first, 100 after one, 150 after two. Bring it in then, with Focus Sash and Aqua Jet, to finish the game.",
   "Mega Staraptor comes in when you need Speed or when Sneasler or Kingambit must go. Set Tailwind if Kingambit or Ceruledge is still standing to use it.",
   "Plan B: Regidrago in front with Mega Staraptor or Kingambit. Dragon Energy hits both opponents, and with Choice Scarf almost nothing is faster: Regieleki, and Sneasler once Unburden is active. It has 150 power at full HP and gets weaker with every hit Regidrago takes, so attack before it is touched. Use it where the table says so.",
@@ -17,7 +17,7 @@
    "Staraptor"
   ]
  },
- "openingNote": "We played the four best candidates against all 16 teams again, 256 fresh games each, weighted by how common each opponent is. This four won 79%, the best four with a Regidrago lead 68%, both ± 3. Its one bad matchup is rain, 5 wins in 16. On the ladder our bot mostly led Regidrago, with Kingambit (60–33) or Mega Staraptor (51–25), so Kingambit + Ceruledge is proven in our simulator only. Play a few practice games with both before the tournament.",
+ "openingNote": "Two tests disagree about how good this opening is as a habit. Against the 16 teams below, weighted by how common each is, it won 79% and Dragonite v1.9's own choices 72% (256 games each, both ± 3). Against 36 other tournament teams, using it every time did 9 points worse (± 4.5) than letting the newer Dragonite v1.12 choose by opponent. v1.12 mostly led Mega Staraptor with Ceruledge or Regidrago, with Basculegion and Kingambit in the back. Both tests agree that it is bad against rain and Archaludon: 5 wins in 16 here. So use it where the table says so, not every game. It is still the best of the four single openings we compared, so it is the one to fall back on when you can't place a team without rain or Archaludon. On the ladder our bot mostly led Regidrago, with Kingambit (60–33) or Mega Staraptor (51–25). Practice both plans before the tournament.",
  "pokemon": {
   "Regidrago": {
    "role": "The first strike of plan B",
@@ -32,7 +32,7 @@
   },
   "Kingambit": {
    "role": "Fairy killer and closer",
-   "where": "Lead it next to Ceruledge in most games.",
+   "where": "Lead it next to Ceruledge where the table says so. Against rain and Archaludon, keep it in the back.",
    "tips": [
     "Iron Head for Fairy types, Kowtow Cleave when they may Protect or switch, because it never misses and doesn't need them to attack.",
     "Sucker Punch works only if the target attacks this turn. In the last turns, mix in Kowtow Cleave so they can't simply use a status move.",
@@ -73,7 +73,7 @@
   },
   "Ceruledge": {
    "role": "Kingambit's bodyguard",
-   "where": "Lead it next to Kingambit in most games. Leave it home against rain.",
+   "where": "Lead it next to Kingambit where the table says so. Leave it home against rain and Archaludon.",
    "tips": [
     "Flash Fire makes it immune to Fire: switch it in on Heat Wave, Flare Blitz or Magma Storm, and its own Fire moves get stronger.",
     "Fighting moves don't touch it either: with Ally Switch, a Close Combat aimed at Kingambit lands on Ceruledge and does nothing. Fake Out still goes before Ally Switch.",
@@ -83,7 +83,7 @@
   }
  },
  "rules": [
-  "At team preview, look for three things: a Fairy type (Kingambit must come), Indeedee (your priority moves are blocked), and Trick Room (Farigiraf, Gardevoir). Against Trick Room, attack its setter with both Pokémon on turn 1.",
+  "At team preview, look for four things: rain or Archaludon (lead Regidrago and Mega Staraptor, leave Ceruledge home), a Fairy type (Kingambit must come), Indeedee (your priority moves are blocked), and Trick Room (Farigiraf, Gardevoir). Against Trick Room, attack its setter with both Pokémon on turn 1.",
   "Delphox and Metagross teams were the hardest on the ladder: 41–35 and 23–18. Tyranitar, Gholdengo and Froslass + Staraptor teams were the easiest: 9–1, 10–1 and 12–2.",
   "Expect Fake Out on Regidrago or Staraptor on turn 1 from Incineroar, Rillaboom and Sneasler. It breaks your fastest turn, so have the partner do something useful that turn.",
   "With open team sheets they know about the Choice Scarf. They will Protect one Pokémon and switch in a Fairy type against Dragon Energy. When you see that pattern, use the partner to hit the switch.",

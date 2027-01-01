@@ -1,0 +1,119 @@
+|t:|1798727717
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2051
+|player|p2|Opponent|2|2105
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798727726
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798727741
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Kangaskhan|Fake Out|p1a: Floette
+|-damage|p1a: Floette|127/173
+|-damage|p1a: Floette|118/173
+|-hitcount|p1a: Floette|2
+|cant|p1a: Floette|flinch
+|move|p1b: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-crit|p2b: Farigiraf
+|-damage|p2b: Farigiraf|3/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|28/100|[from] item: Sitrus Berry
+|-damage|p1b: Rillaboom|132/204|[from] Recoil
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-heal|p2b: Farigiraf|34/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|144/204|[from] Grassy Terrain
+|-heal|p1a: Floette|128/173|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798727752
+|switch|p2b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|move|p1b: Rillaboom|Wood Hammer|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|27/100
+|-damage|p1b: Rillaboom|93/204|[from] Recoil
+|move|p2a: Kangaskhan|Double-Edge|p1a: Floette
+|-damage|p1a: Floette|5/173
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-hitcount|p1: Floette|2
+|-damage|p2a: Kangaskhan|7/100|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Rillaboom|105/204|[from] Grassy Terrain
+|-heal|p2a: Kangaskhan|13/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798727752
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798727761
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kangaskhan|atk|1
+|-unboost|p2b: Torkoal|atk|1
+|switch|p2a: Farigiraf|Farigiraf, L50, M|34/100
+|move|p2b: Torkoal|Eruption|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-crit|p1b: Incineroar
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Incineroar|24/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|67/172|[from] item: Sitrus Berry
+|faint|p1a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Farigiraf|40/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|77/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798727761
+|switch|p1a: Rillaboom|Rillaboom, L50, M|105/204
+|turn|4
+|
+|t:|1798727763
+|move|p2b: Torkoal|Eruption|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1a: Rillaboom
+|faint|p1b: Incineroar
+|
+|win|Opponent

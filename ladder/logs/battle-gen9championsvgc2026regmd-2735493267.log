@@ -1,0 +1,124 @@
+|t:|1798458250
+|gametype|doubles
+|player|p1|Opponent|169|1967
+|player|p2|StockvishDragonite|102|2246
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798458256
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|turn|1
+|
+|t:|1798458260
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Charizard
+|-crit|p1b: Charizard
+|-damage|p1b: Charizard|61/100
+|move|p2a: Regidrago|Dragon Energy|p1b: Charizard|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Charizard|1/100
+|faint|p1a: Regidrago
+|move|p1b: Charizard|Heat Wave|p2b: Ceruledge|[spread] p2a
+|-start|p2b: Ceruledge|ability: Flash Fire
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|178/277
+|-status|p2a: Regidrago|brn
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Regidrago|161/277 brn|[from] brn
+|upkeep
+|
+|t:|1798458261
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|turn|2
+|
+|t:|1798458264
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Charizard|Scorching Sands|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|82/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|126/178|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798458267
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Ninetales|Blizzard|p1b: Indeedee|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Indeedee|66/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|-heal|p2b: Ceruledge|127/178|[from] drain|[of] p1a: Whimsicott
+|faint|p1a: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798458268
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|1/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|4
+|
+|t:|1798458271
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Indeedee|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|61/178
+|move|p2a: Ninetales|Freeze-Dry|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-heal|p2b: Ceruledge|120/178|[from] drain|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798458273
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Charizard
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|win|StockvishDragonite

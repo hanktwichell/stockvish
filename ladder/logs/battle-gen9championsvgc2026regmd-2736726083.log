@@ -1,0 +1,211 @@
+|t:|1798675455
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2020
+|player|p2|Opponent|101|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798675463
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|163/163
+|switch|p1b: Garchomp|Garchomp, L50, M|193/193
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|switch|p2b: Milotic|Milotic, L50, M|100/100
+|turn|1
+|
+|t:|1798675468
+|switch|p1a: Rillaboom|Rillaboom, L50, F|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Excadrill|High Horsepower|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|122/175
+|move|p2b: Milotic|Icy Wind|p1b: Garchomp|[spread] p1a
+|-activate|p1b: Garchomp|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|100/175
+|-unboost|p1a: Rillaboom|spe|1
+|
+|-heal|p1a: Rillaboom|110/175|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798675482
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|move|p1a: Rillaboom|Fake Out|p2b: Milotic
+|-damage|p2b: Milotic|91/100
+|move|p1b: Garchomp|Dragon Pulse|p2b: Milotic
+|-damage|p2b: Milotic|58/100
+|cant|p2b: Milotic|flinch
+|
+|-heal|p2b: Milotic|64/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|120/175|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798675498
+|switch|p1a: Dragapult|Dragapult, L50, F|163/163
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Garchomp|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|53/100
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Milotic|Ice Beam|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|101/193
+|
+|-heal|p2b: Milotic|70/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798675512
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Dragapult
+|-damage|p1a: Dragapult|43/163
+|-damage|p2a: Staraptor|32/100|[from] Recoil
+|move|p2b: Milotic|Ice Beam|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|-heal|p2b: Milotic|76/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798675514
+|switch|p1a: Rillaboom|Rillaboom, L50, F|120/175
+|turn|5
+|
+|t:|1798675527
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Milotic|Icy Wind|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-supereffective|p1b: Garchomp|1
+|-crit|p1b: Garchomp
+|-damage|p1a: Rillaboom|98/175
+|-damage|p1b: Garchomp|37/193
+|-unboost|p1a: Rillaboom|spe|1
+|-unboost|p1b: Garchomp|spe|1
+|move|p1b: Garchomp|Power Gem|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-heal|p2b: Milotic|82/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|108/175|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798675545
+|switch|p1a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-boost|p2a: Staraptor|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-crit|p1a: Incineroar
+|-enditem|p1a: Incineroar|Chople Berry|[eat]
+|-enditem|p1a: Incineroar|Chople Berry|[weaken]
+|-damage|p1a: Incineroar|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Incineroar
+|move|p2b: Milotic|Ice Beam|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798675545
+|switch|p1a: Rillaboom|Rillaboom, L50, F|108/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1798675559
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Milotic
+|-damage|p2b: Milotic|67/100
+|move|p1b: Garchomp|Dragon Pulse|p2b: Milotic
+|-damage|p2b: Milotic|33/100
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|57/100|[from] item: Sitrus Berry
+|cant|p2b: Milotic|flinch
+|
+|-heal|p1a: Rillaboom|118/175|[from] Grassy Terrain
+|-heal|p2b: Milotic|63/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798675567
+|move|p1a: Rillaboom|Grassy Glide|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|move|p2a: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Staraptor|11/100|[from] Recoil
+|move|p1b: Garchomp|Power Gem|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1798675572
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|turn|9
+|
+|t:|1798675579
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Excadrill|Iron Head|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p2a: Gholdengo|Shadow Ball|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798675582
+|move|p1b: Garchomp|Protect||[still]
+|-fail|p1b: Garchomp
+|move|p2b: Excadrill|Iron Head|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|win|Opponent

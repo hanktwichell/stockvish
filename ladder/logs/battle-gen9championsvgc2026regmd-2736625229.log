@@ -1,0 +1,187 @@
+|t:|1798660196
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2230
+|player|p2|Opponent|acetrainerf|1995
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798660205
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798660207
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Raichu|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|97/100
+|move|p1a: Glimmora|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|41/100
+|-unboost|p2b: Kingambit|spd|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|cant|p2b: Kingambit|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798660209
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Raichu|Encore||[still]
+|-fail|p2a: Raichu
+|
+|upkeep
+|turn|3
+|
+|t:|1798660211
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|24/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p2a: Raichu|Encore|p1a: Ceruledge
+|-start|p1a: Ceruledge|Encore
+|move|p1b: Glimmora|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798660212
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-status|p2b: Sylveon|psn
+|turn|4
+|
+|t:|1798660214
+|move|p1a: Ceruledge|Ally Switch||[still]
+|-fail|p1a: Ceruledge
+|move|p2a: Raichu|Focus Blast|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|move|p2b: Sylveon|Hyper Voice|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|104/150
+|
+|-damage|p2b: Sylveon|87/100 psn|[from] psn
+|upkeep
+|
+|t:|1798660214
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|turn|5
+|
+|t:|1798660216
+|move|p1b: Raichu|Fake Out|p2b: Sylveon
+|-damage|p2b: Sylveon|79/100 psn
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Raichu|Encore||[still]
+|-fail|p2a: Raichu
+|cant|p2b: Sylveon|flinch
+|
+|-damage|p2b: Sylveon|67/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798660219
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Ceruledge|Ally Switch||[still]
+|-fail|p1b: Ceruledge
+|move|p2a: Raichu|Focus Blast|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p2b: Sylveon|Hyper Voice|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|69/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|106/150|[from] item: Sitrus Berry
+|
+|-damage|p2b: Sylveon|55/100 psn|[from] psn
+|-end|p1b: Ceruledge|Encore
+|upkeep
+|turn|7
+|
+|t:|1798660221
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2b: Sylveon
+|-damage|p2b: Sylveon|1/100 psn
+|move|p2a: Raichu|Encore|p1b: Ceruledge
+|-start|p1b: Ceruledge|Encore
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Sylveon|Hyper Beam|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-mustrecharge|p2b: Sylveon
+|faint|p1b: Raichu
+|
+|-damage|p2b: Sylveon|0 fnt|[from] psn
+|faint|p2b: Sylveon
+|upkeep
+|
+|t:|1798660222
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-status|p2b: Basculegion|psn
+|turn|8
+|
+|t:|1798660225
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Raichu|Zap Cannon|p1a: Kingambit
+|-damage|p1a: Kingambit|74/207
+|-status|p1a: Kingambit|par
+|move|p2b: Basculegion|Wave Crash|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2b: Basculegion|88/100 psn|[from] Recoil
+|
+|-damage|p2b: Basculegion|76/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798660227
+|move|p1b: Ceruledge|Ally Switch||[still]
+|-fail|p1b: Ceruledge
+|move|p2a: Raichu|Zap Cannon|p1b: Ceruledge
+|-damage|p1b: Ceruledge|19/150
+|-status|p1b: Ceruledge|par
+|move|p2b: Basculegion|Wave Crash|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|-damage|p2b: Basculegion|73/100 psn|[from] Recoil
+|
+|win|Opponent

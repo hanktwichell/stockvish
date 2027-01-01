@@ -1,0 +1,142 @@
+|t:|1798365503
+|gametype|doubles
+|player|p1|Opponent|101|1746
+|player|p2|Stockvishy|170|1773
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798365512
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798365514
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Excadrill|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|39/207
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Iron Head|p1b: Excadrill
+|-resisted|p1b: Excadrill|1
+|-damage|p1b: Excadrill|64/100
+|move|p1a: Tyranitar|Dragon Dance|p1a: Tyranitar
+|-boost|p1a: Tyranitar|atk|1
+|-boost|p1a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dragonite|158/168|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798365516
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Dragonite|Heat Wave|p1b: Excadrill|[spread] p1a
+|-activate|p1b: Excadrill|move: Protect
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|90/100
+|move|p1a: Tyranitar|Rock Slide|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|6/207
+|-damage|p2b: Dragonite|36/168
+|cant|p2a: Kingambit|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dragonite|26/168|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798365519
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|move|p2b: Dragonite|Heat Wave|p1b: Milotic|[spread] p1b
+|-miss|p2b: Dragonite|p1a: Tyranitar
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|90/100
+|move|p1a: Tyranitar|Rock Slide|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Dragonite
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Milotic|84/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798365521
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Farigiraf|Farigiraf, L50, M|226/226
+|turn|4
+|
+|t:|1798365523
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Basculegion|Liquidation|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|move|p1b: Milotic|Scald|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|180/210
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Basculegion|167/210|[from] Sandstorm
+|-damage|p2a: Farigiraf|212/226|[from] Sandstorm
+|-damage|p1b: Milotic|78/100|[from] Sandstorm
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798365528
+|move|p1a: Tyranitar|Knock Off|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|-enditem|p2b: Basculegion|Focus Sash|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2b: Basculegion
+|move|p1b: Milotic|Scald|p2a: Farigiraf
+|-damage|p2a: Farigiraf|145/226
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798365533
+|move|p1b: Milotic|Scald|p2a: Farigiraf
+|-damage|p2a: Farigiraf|82/226
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|138/226|[from] item: Sitrus Berry
+|move|p1a: Tyranitar|Knock Off|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Opponent

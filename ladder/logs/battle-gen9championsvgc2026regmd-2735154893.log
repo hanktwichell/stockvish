@@ -1,0 +1,98 @@
+|t:|1798392564
+|gametype|doubles
+|player|p1|Opponent|170|1747
+|player|p2|Stockvishy|170|1759
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798392573
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798392575
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Sneasler|Close Combat|p2a: Indeedee
+|-crit|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|move|p2b: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|57/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Regidrago|250/277|[from] item: Life Orb
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Regidrago
+|-damage|p2b: Regidrago|66/277
+|
+|upkeep
+|
+|t:|1798392577
+|switch|p1b: Armarouge|Armarouge, L50, M|100/100
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|turn|2
+|
+|t:|1798392580
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Kingambit|Sucker Punch|p2a: Charizard
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p2a: Charizard|49/155
+|move|p2a: Charizard|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-resisted|p1b: Armarouge|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Armarouge|50/100y
+|faint|p1a: Kingambit
+|move|p2b: Regidrago|Draco Meteor|p1b: Armarouge
+|-damage|p1b: Armarouge|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Armarouge
+|-damage|p2b: Regidrago|39/277|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798392581
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|turn|3
+|
+|t:|1798392583
+|move|p2a: Charizard|Weather Ball|p1a: Indeedee
+|-damage|p1a: Indeedee|2/100
+|move|p2b: Regidrago|Earth Power|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|-damage|p2b: Regidrago|12/277|[from] item: Life Orb
+|
+|win|Stockvishy

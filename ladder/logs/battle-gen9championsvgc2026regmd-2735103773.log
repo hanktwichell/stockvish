@@ -1,0 +1,163 @@
+|t:|1798383519
+|gametype|doubles
+|player|p1|StockvishDragonite|102|1988
+|player|p2|Opponent|169|1856
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798383529
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798383532
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p1a: Regidrago|Draco Meteor|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Whimsicott
+|-damage|p1b: Whimsicott|55/137
+|
+|upkeep
+|turn|2
+|
+|t:|1798383535
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Whimsicott|Encore|p2b: Staraptor
+|-start|p2b: Staraptor|Encore
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1a: Regidrago|Dragon Energy|p2b: Staraptor|[spread] p2b
+|-immune|p2a: Whimsicott
+|-damage|p2b: Staraptor|8/100
+|-damage|p1a: Regidrago|250/277|[from] item: Life Orb
+|move|p2a: Whimsicott|Moonblast|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|50/277
+|
+|upkeep
+|turn|3
+|
+|t:|1798383537
+|switch|p1b: Heatran|Heatran, L50, M|198/198
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Regidrago|Draco Meteor|p2b: Rillaboom
+|-damage|p2b: Rillaboom|15/100
+|-unboost|p1a: Regidrago|spa|2
+|-damage|p1a: Regidrago|23/277|[from] item: Life Orb
+|move|p2a: Whimsicott|Moonblast|p1b: Heatran
+|-resisted|p1b: Heatran|2
+|-damage|p1b: Heatran|183/198
+|
+|-heal|p1a: Regidrago|40/277|[from] Grassy Terrain
+|-heal|p1b: Heatran|195/198|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|21/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798383541
+|move|p2b: Rillaboom|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|182/198
+|move|p1a: Regidrago|Draco Meteor|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Rillaboom
+|-damage|p1a: Regidrago|13/277|[from] item: Life Orb
+|cant|p1b: Heatran|flinch
+|move|p2a: Whimsicott|Moonblast|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-heal|p1b: Heatran|194/198|[from] Grassy Terrain
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|
+|t:|1798383544
+|switch|p1a: Basculegion|Basculegion, L50, M|227/227
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798383548
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Regidrago|Dragon Energy|p1b: Heatran|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|92/198
+|move|p1b: Heatran|Flash Cannon|p2b: Regidrago
+|-damage|p2b: Regidrago|44/100
+|-unboost|p2b: Regidrago|spd|1
+|
+|-heal|p2b: Regidrago|50/100g|[from] Grassy Terrain
+|-heal|p1b: Heatran|104/198|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798383551
+|move|p2a: Whimsicott|Encore|p1b: Heatran
+|-start|p1b: Heatran|Encore
+|move|p1a: Basculegion|Aqua Jet|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|78/100
+|move|p2b: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Basculegion|89/227
+|-damage|p1b: Heatran|55/198
+|move|p1b: Heatran|Flash Cannon|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-heal|p2a: Whimsicott|83/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|103/227|[from] Grassy Terrain
+|-heal|p1b: Heatran|67/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798383551
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|8/100
+|turn|7
+|
+|t:|1798383554
+|move|p2a: Whimsicott|Encore|p1a: Basculegion
+|-start|p1a: Basculegion|Encore
+|move|p1a: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1b: Heatran|Flash Cannon|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|win|StockvishDragonite

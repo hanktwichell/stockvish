@@ -1,0 +1,187 @@
+|t:|1798757632
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2167
+|player|p2|Opponent|102|2045
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798757641
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Delphox|Delphox, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Delphox|atk|1
+|-unboost|p2b: Sylveon|atk|1
+|turn|1
+|
+|t:|1798757648
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Delphox|Heat Wave|p1a: Floette|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Floette|122/173
+|-damage|p1b: Incineroar|130/172
+|move|p1a: Floette|Dazzling Gleam|p2a: Delphox|[spread] p2a,p2b
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|77/100
+|-damage|p2b: Sneasler|24/100
+|move|p1b: Incineroar|Throat Chop|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|
+|upkeep
+|
+|t:|1798757649
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798757653
+|switch|p1b: Dragapult|Dragapult, L50, M|165/165
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Sneasler|Gunk Shot|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Basculegion|Liquidation|p1b: Dragapult
+|-resisted|p1b: Dragapult|1
+|-damage|p1b: Dragapult|99/165
+|
+|upkeep
+|turn|3
+|
+|t:|1798757658
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Dragapult|Shadow Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Dragapult|83/165|[from] item: Life Orb
+|move|p1a: Floette|Dazzling Gleam|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|
+|t:|1798757659
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|turn|4
+|
+|t:|1798757664
+|switch|p1a: Incineroar|Incineroar, L50, F|130/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sylveon|atk|1
+|move|p2a: Basculegion|Protect||[still]
+|-fail|p2a: Basculegion
+|move|p1b: Dragapult|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|-damage|p1b: Dragapult|67/165|[from] item: Life Orb
+|move|p2b: Sylveon|Hyper Voice|p1a: Incineroar|[spread] p1a,p1b
+|-supereffective|p1b: Dragapult|1
+|-damage|p1a: Incineroar|37/172
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|upkeep
+|
+|t:|1798757665
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|5
+|
+|t:|1798757671
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Sylveon
+|-damage|p2b: Sylveon|85/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|cant|p2b: Sylveon|flinch
+|
+|-heal|p2a: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|47/172|[from] Grassy Terrain
+|-heal|p2b: Sylveon|92/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798757674
+|move|p2a: Basculegion|Aqua Jet|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sylveon|Yawn|p1b: Rillaboom
+|-start|p1b: Rillaboom|move: Yawn|[of] p2b: Sylveon
+|
+|-heal|p2b: Sylveon|98/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798757674
+|switch|p1a: Floette|Floette-Mega, L50, F|122/173
+|-ability|p1a: Floette|Fairy Aura
+|turn|7
+|
+|t:|1798757676
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p1b: Rillaboom|Wood Hammer|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|-heal|p1a: Floette|132/173|[from] Grassy Terrain
+|-heal|p2b: Sylveon|100/100|[from] Grassy Terrain
+|-end|p1b: Rillaboom|move: Yawn|[silent]
+|-status|p1b: Rillaboom|slp
+|upkeep
+|turn|8
+|
+|t:|1798757678
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Floette|Moonblast|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|cant|p1b: Rillaboom|slp
+|
+|-heal|p1a: Floette|142/173|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798757680
+|move|p2b: Sylveon|Quick Attack|p1b: Rillaboom
+|-damage|p1b: Rillaboom|183/204 slp
+|move|p1a: Floette|Moonblast|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|win|StockvishMetagross

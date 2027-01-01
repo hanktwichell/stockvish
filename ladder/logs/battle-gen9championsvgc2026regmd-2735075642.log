@@ -1,0 +1,131 @@
+|t:|1798377645
+|gametype|doubles
+|player|p1|Stockvishy|170|1717
+|player|p2|Opponent|170|1648
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Camerupt, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Incineroar, L50, F|
+|teampreview|4
+|
+|t:|1798377660
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Camerupt|Camerupt, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|turn|1
+|
+|t:|1798377676
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|132/155
+|cant|p1b: Sneasler|flinch
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Camerupt
+|-damage|p2a: Camerupt|9/100
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Camerupt|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798377678
+|switch|p1b: Raichu|Raichu, L50, M|167/167
+|turn|2
+|
+|t:|1798377698
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Raichu|Focus Blast|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|82/100
+|
+|-heal|p2a: Primarina|88/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798377717
+|move|p1a: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|25/100
+|-damage|p1a: Kingambit|167/207|[from] item: Life Orb
+|move|p2b: Raichu|Focus Blast|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Raichu|Zap Cannon|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|upkeep
+|
+|t:|1798377718
+|switch|p2a: Camerupt|Camerupt, L50, F|9/100
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798377738
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1b: Raichu|Focus Blast|p2a: Camerupt
+|-damage|p2a: Camerupt|0 fnt
+|faint|p2a: Camerupt
+|
+|upkeep
+|
+|t:|1798377739
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|5
+|
+|t:|1798377749
+|move|p2b: Raichu|Protect||[still]
+|-fail|p2b: Raichu
+|move|p1b: Raichu|Zap Cannon|p2a: Incineroar
+|-damage|p2a: Incineroar|44/100
+|-status|p2a: Incineroar|par
+|move|p1a: Basculegion|Liquidation|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|cant|p2a: Incineroar|par
+|
+|upkeep
+|turn|6
+|
+|t:|1798377757
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Raichu|Focus Blast|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Stockvishy

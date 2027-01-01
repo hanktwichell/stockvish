@@ -1,0 +1,109 @@
+|t:|1798371631
+|gametype|doubles
+|player|p1|Opponent|170|1718
+|player|p2|Stockvishy|170|1747
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Volcarona, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798371643
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Volcarona|Volcarona, L50, M|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Charizard|Charizard, L50, F|155/155
+|turn|1
+|
+|t:|1798371655
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2a: Metagross|Psychic Fangs|p1b: Volcarona
+|-damage|p1b: Volcarona|22/100
+|move|p2b: Charizard|Heat Wave|p1a: Metagross|[spread] p1b
+|-activate|p1a: Metagross|move: Protect
+|-damage|p1b: Volcarona|0 fnt
+|faint|p1b: Volcarona
+|
+|upkeep
+|
+|t:|1798371666
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798371678
+|move|p1b: Regidrago|Draco Meteor|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Charizard
+|move|p1a: Metagross|Stomping Tantrum|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|73/155
+|move|p2a: Metagross|Psychic Fangs|p1b: Regidrago
+|-damage|p1b: Regidrago|29/100
+|
+|upkeep
+|
+|t:|1798371681
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|3
+|
+|t:|1798371691
+|move|p1b: Regidrago|Draco Meteor|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Regidrago
+|move|p1a: Metagross|Stomping Tantrum|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|upkeep
+|
+|t:|1798371694
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|turn|4
+|
+|t:|1798371705
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Regidrago|Draco Meteor|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Metagross|Psychic Fangs|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798371716
+|move|p1b: Regidrago|Draco Meteor|p2a: Sneasler
+|-damage|p2a: Sneasler|95/155
+|-unboost|p1b: Regidrago|spa|2
+|move|p1a: Metagross|Psychic Fangs|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

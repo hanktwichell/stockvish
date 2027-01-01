@@ -1,0 +1,191 @@
+|t:|1798385342
+|gametype|doubles
+|player|p1|Opponent|1|1848
+|player|p2|Stockvishy|170|1788
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798385412
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Flamigo|Flamigo, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-copyboost|p1b: Flamigo|p1a: Heatran|[from] ability: Costar
+|turn|1
+|
+|t:|1798385427
+|switch|p1b: tatsugiristretchy|Tatsugiri-Stretchy, L50, F|100/100
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: tatsugiristretchy|atk|1
+|move|p2a: Arcanine|Flare Blitz|p1b: tatsugiristretchy
+|-resisted|p1b: tatsugiristretchy|2
+|-damage|p1b: tatsugiristretchy|70/100
+|move|p1a: Heatran|Heat Wave|p2a: Arcanine|[spread] p2b
+|-miss|p1a: Heatran|p2a: Arcanine
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|128/172
+|
+|upkeep
+|turn|2
+|
+|t:|1798385442
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1b: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, F
+|-mega|p1b: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p1b: tatsugiristretchy|Special Order|boost
+|-boost|p1b: tatsugiristretchy|spa|1
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: tatsugiristretchy|Icy Wind|p2a: Arcanine|[spread] 
+|-activate|p2a: Arcanine|move: Protect
+|-activate|p2b: Salamence|move: Protect
+|move|p1a: Heatran|Earth Power|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798385458
+|move|p1b: tatsugiristretchy|Protect|p1b: tatsugiristretchy
+|-singleturn|p1b: tatsugiristretchy|Protect
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Arcanine|Head Smash|p1b: tatsugiristretchy
+|-activate|p1b: tatsugiristretchy|move: Protect
+|move|p1a: Heatran|Earth Power|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/202
+|
+|upkeep
+|turn|4
+|
+|t:|1798385473
+|move|p2a: Arcanine|Extreme Speed|p1b: tatsugiristretchy
+|-damage|p1b: tatsugiristretchy|28/100
+|move|p2b: Salamence|Hyper Voice|p1b: tatsugiristretchy|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|81/100
+|-damage|p1b: tatsugiristretchy|0 fnt
+|faint|p1b: tatsugiristretchy
+|move|p1a: Heatran|Heat Wave|p2b: Salamence|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|2
+|-resisted|p2b: Salamence|1
+|-damage|p2a: Arcanine|0 fnt
+|-damage|p2b: Salamence|92/172
+|faint|p2a: Arcanine
+|
+|upkeep
+|
+|t:|1798385488
+|switch|p1b: Flamigo|Flamigo, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-copyboost|p1b: Flamigo|p1a: Heatran|[from] ability: Costar
+|turn|5
+|
+|t:|1798385503
+|move|p1b: Flamigo|Protect|p1b: Flamigo
+|-singleturn|p1b: Flamigo|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Heatran|[spread] 
+|-activate|p1a: Heatran|move: Protect
+|-activate|p1b: Flamigo|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p1a: Heatran|87/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798385519
+|move|p1a: Heatran|Protect||[still]
+|-fail|p1a: Heatran
+|move|p2b: Salamence|Hyper Voice|p1b: Flamigo|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-supereffective|p1b: Flamigo|1
+|-damage|p1a: Heatran|71/100
+|-enditem|p1b: Flamigo|Focus Sash
+|-damage|p1b: Flamigo|1/100
+|move|p2a: Rillaboom|High Horsepower|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Flamigo|Brave Bird|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|70/204
+|-damage|p1b: Flamigo|0 fnt|[from] Recoil
+|faint|p1b: Flamigo
+|
+|-heal|p2a: Rillaboom|82/204|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798385534
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|7
+|
+|t:|1798385549
+|move|p2a: Rillaboom|Grassy Glide|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|77/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Salamence|0 fnt
+|faint|p2a: Rillaboom
+|faint|p2b: Salamence
+|
+|-heal|p1a: Regidrago|84/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798385550
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|8
+|
+|t:|1798385552
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|20/100y
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|168/207
+|
+|-heal|p1a: Regidrago|27/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|180/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798385556
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2a: Kingambit|160/207|[from] item: Life Orb
+|
+|win|Stockvishy

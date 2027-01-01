@@ -1,0 +1,161 @@
+|t:|1798740779
+|gametype|doubles
+|player|p1|Opponent|102|1847
+|player|p2|StockvishTyranitar|265|1959
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798740787
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|175/175
+|switch|p2b: Sneasler|Sneasler, L50, M|177/177
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798740797
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|143/175
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|cant|p2a: Rillaboom|flinch
+|
+|-heal|p2a: Rillaboom|153/175|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798740802
+|move|p2a: Rillaboom|Grassy Glide|p1b: Garchomp
+|-damage|p1b: Garchomp|57/100
+|-damage|p2a: Rillaboom|132/175|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2b: Sneasler|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|155/177|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|move|p1a: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Sneasler|166/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798740805
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|3
+|
+|t:|1798740809
+|move|p2a: Incineroar|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|86/100
+|move|p1a: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-enditem|p2a: Incineroar|Chople Berry|[eat]
+|-enditem|p2a: Incineroar|Chople Berry|[weaken]
+|-damage|p2a: Incineroar|78/202
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2b: Sneasler|Dire Claw|p1b: Regidrago
+|-damage|p1b: Regidrago|36/100
+|cant|p1b: Regidrago|flinch
+|
+|-heal|p2b: Sneasler|177/177|[from] Grassy Terrain
+|-heal|p1b: Regidrago|42/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|90/202|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798740814
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1798740814
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|5
+|
+|t:|1798740819
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-supereffective|p1b: Charizard|2
+|-damage|p1a: Sneasler|74/100
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Sneasler|80/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798740822
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Floette|Moonblast|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798740825
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|11/181
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Sneasler
+|
+|win|StockvishTyranitar

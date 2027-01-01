@@ -1,0 +1,200 @@
+|t:|1798732970
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2063
+|player|p2|Opponent|101|2016
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798732979
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Ceruledge|Ceruledge, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798732984
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Kingambit|Sucker Punch|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|70/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|102/187
+|
+|-heal|p1a: Sneasler|113/187|[from] Grassy Terrain
+|-heal|p2b: Kingambit|75/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798732986
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|-heal|p1a: Sneasler|124/187|[from] Grassy Terrain
+|-heal|p1b: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798732989
+|move|p1b: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Sneasler|Rock Slide|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|51/100
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|34/187
+|-heal|p2a: Ceruledge|76/100|[from] drain|[of] p1a: Sneasler
+|
+|-heal|p1a: Sneasler|45/187|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|82/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798732990
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|4
+|
+|t:|1798732996
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|99/204
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ceruledge|Bitter Blade|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-heal|p2a: Ceruledge|88/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|111/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798733001
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|91/100
+|cant|p2b: Staraptor|flinch
+|move|p1b: Kingambit|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|30/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|-heal|p1a: Rillaboom|123/204|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|94/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|199/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798733004
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798733011
+|switch|p1b: Rillaboom|Rillaboom, L50, F|123/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Floette
+|-damage|p1a: Floette|133/173
+|move|p2a: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|24/204
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Floette|Dazzling Gleam|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Ceruledge|69/100
+|faint|p2a: Staraptor
+|
+|-heal|p1a: Floette|143/173|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|75/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|36/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798733016
+|switch|p2a: Kingambit|Kingambit, L50, F|75/100
+|turn|8
+|
+|t:|1798733021
+|move|p1a: Floette|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|-heal|p2b: Ceruledge|85/100|[from] drain|[of] p1b: Rillaboom
+|faint|p1b: Rillaboom
+|
+|-heal|p1a: Floette|153/173|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|91/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798733022
+|switch|p1b: Kingambit|Kingambit, L50, F|199/207
+|turn|9
+|
+|t:|1798733026
+|move|p1b: Kingambit|Sucker Punch|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|-damage|p1b: Kingambit|179/207|[from] item: Life Orb
+|
+|win|StockvishMetagross

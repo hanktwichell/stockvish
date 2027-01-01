@@ -1,0 +1,157 @@
+|t:|1798657704
+|gametype|doubles
+|player|p1|Stockvish Bot|169|2126
+|player|p2|Opponent|acetrainerf|1944
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798657713
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p1b: Staraptor|Staraptor, L50, F|192/192
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798657716
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Ninetales|Blizzard|p2b: Sylveon|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-damage|p2b: Sylveon|69/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798657720
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|move|p2a: Raichu|Zap Cannon|p1b: Ceruledge
+|-damage|p1b: Ceruledge|67/178
+|-status|p1b: Ceruledge|par
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|111/178 par|[from] item: Sitrus Berry
+|move|p1a: Ninetales|Blizzard|p2b: Sylveon|[spread] p2a,p2b
+|-damage|p2a: Raichu|52/100
+|-damage|p2b: Sylveon|40/100
+|move|p2b: Sylveon|Hyper Voice|p1a: Ninetales|[spread] p1a,p1b
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Ninetales|62/149
+|-damage|p1b: Ceruledge|73/178 par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798657722
+|move|p2a: Raichu|Zap Cannon|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p2b: Sylveon|Hyper Voice|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|20/178 par
+|move|p1b: Ceruledge|Bitter Blade|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-heal|p1b: Ceruledge|63/178 par|[from] drain|[of] p2a: Raichu
+|faint|p2a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798657725
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Staraptor|Staraptor-Mega, L50, F|192/192
+|turn|4
+|
+|t:|1798657727
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p2b: Sylveon|Hyper Voice|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798657727
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798657730
+|move|p2b: Sylveon|Quick Attack|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|148/192
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvish Bot|move: Tailwind
+|move|p1b: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-crit|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p2a: Basculegion|Last Respects|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-weather|none
+|upkeep
+|
+|t:|1798657730
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|6
+|
+|t:|1798657732
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798657734
+|move|p2a: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|171/207
+|move|p1b: Kingambit|Iron Head|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|76/100
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Opponent

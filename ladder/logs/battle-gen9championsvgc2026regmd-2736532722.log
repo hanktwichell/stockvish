@@ -1,0 +1,172 @@
+|t:|1798646861
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1922
+|player|p2|Opponent|101|1816
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798646869
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Delphox|Delphox, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798646878
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Delphox
+|-damage|p2a: Delphox|79/100
+|cant|p2a: Delphox|flinch
+|move|p1a: Floette|Moonblast|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798646883
+|move|p2a: Delphox|Heat Wave|p1a: Floette|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Floette|121/173
+|-damage|p1b: Rillaboom|88/204
+|move|p1a: Floette|Moonblast|p2b: Kingambit
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1b: Rillaboom|Wood Hammer|p2a: Delphox
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|18/100
+|-damage|p1b: Rillaboom|56/204|[from] Recoil
+|
+|-heal|p1a: Floette|131/173|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|68/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798646885
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798646891
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Delphox
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p1a: Floette|Dazzling Gleam|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-heal|p1a: Floette|141/173|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|80/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798646892
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798646897
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|move|p2a: Sneasler|Gunk Shot|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2b: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p1a: Floette|151/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798646898
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|turn|5
+|
+|t:|1798646901
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Floette|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-heal|p1a: Floette|161/173|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798646901
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798646903
+|move|p2a: Sneasler|Gunk Shot|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p1b: Kingambit|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|1/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|
+|t:|1798646905
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|upkeep
+|turn|8
+|
+|t:|1798646907
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|upkeep
+|turn|9
+|
+|t:|1798646910
+|move|p1b: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Kingambit|167/207|[from] item: Life Orb
+|
+|win|StockvishMetagross

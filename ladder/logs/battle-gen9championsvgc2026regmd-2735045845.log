@@ -1,0 +1,147 @@
+|t:|1798370302
+|gametype|doubles
+|player|p1|StockvishDragonite|102|1873
+|player|p2|Opponent|2|2104
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798370311
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798370314
+|switch|p1b: Heatran|Heatran, L50, M|198/198
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Hyper Voice|p1a: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-resisted|p1b: Heatran|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/137
+|-damage|p1b: Heatran|163/198
+|move|p1a: Whimsicott|Moonblast|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-crit|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Sylveon|Hyper Voice|p1a: Whimsicott|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Heatran|144/198
+|faint|p1a: Whimsicott
+|
+|upkeep
+|
+|t:|1798370316
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Kingambit|Kingambit, L50, F|193/193
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen1|[silent]
+|turn|2
+|
+|t:|1798370319
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Heatran|Flash Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|31/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798370321
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|181/193
+|cant|p1a: Kingambit|flinch
+|move|p2a: Basculegion|Liquidation|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798370324
+|move|p1a: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Basculegion|Liquidation|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|upkeep
+|
+|t:|1798370324
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|turn|5
+|
+|t:|1798370327
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Basculegion|Last Respects|p2b: Sylveon
+|-damage|p2b: Sylveon|2/100
+|move|p2b: Sylveon|Yawn|p1a: Kingambit
+|-start|p1a: Kingambit|move: Yawn|[of] p2b: Sylveon
+|
+|upkeep
+|turn|6
+|
+|t:|1798370329
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|79/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-end|p1a: Kingambit|move: Yawn|[silent]
+|-status|p1a: Kingambit|slp
+|upkeep
+|turn|7
+|
+|t:|1798370332
+|move|p2b: Sylveon|Protect||[still]
+|-fail|p2b: Sylveon
+|cant|p1a: Kingambit|slp
+|move|p1b: Basculegion|Last Respects|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|win|StockvishDragonite

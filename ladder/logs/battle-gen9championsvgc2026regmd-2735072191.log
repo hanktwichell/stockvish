@@ -1,0 +1,124 @@
+|t:|1798376846
+|gametype|doubles
+|player|p1|StockvishDragonite|102|1862
+|player|p2|Opponent|102|2016
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798376856
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798376860
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Basculegion|Wave Crash|p2b: Sneasler
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/100
+|-damage|p1b: Basculegion|176/227|[from] Recoil
+|
+|upkeep
+|turn|2
+|
+|t:|1798376865
+|move|p1b: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Salamence|Hyper Voice|p1b: Basculegion|[spread] p1a,p1b
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|114/277
+|-damage|p1b: Basculegion|103/227
+|move|p1a: Regidrago|Dragon Energy|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|-damage|p1a: Regidrago|87/277|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798376866
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798376870
+|switch|p1a: Kingambit|Kingambit, L50, M|193/193
+|move|p2a: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|
+|upkeep
+|
+|t:|1798376872
+|switch|p1b: Regidrago|Regidrago, L50|87/277
+|turn|4
+|
+|t:|1798376875
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Regidrago|Draco Meteor|p2a: Basculegion
+|-damage|p2a: Basculegion|15/100
+|-unboost|p1b: Regidrago|spa|2
+|-damage|p1b: Regidrago|60/277|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798376879
+|move|p2a: Basculegion|Aqua Jet|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|16/277
+|move|p1b: Regidrago|Draco Meteor|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2a: Basculegion
+|-damage|p1b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1b: Regidrago
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|move|p1a: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|StockvishDragonite

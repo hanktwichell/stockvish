@@ -1,0 +1,275 @@
+|t:|1798774065
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1903
+|player|p2|Opponent|1|1850
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798774073
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798774087
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|move|p2b: Dondozo|Earthquake|p1b: Gholdengo|[spread] p1a,p1b
+|-resisted|p1a: Rillaboom|1
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1a: Rillaboom|177/207
+|-damage|p1b: Gholdengo|79/183
+|-damage|p2b: Dondozo|90/100|[from] item: Life Orb
+|move|p1b: Gholdengo|Make It Rain|p2b: Dondozo
+|-resisted|p2b: Dondozo|1
+|-damage|p2b: Dondozo|64/100
+|-unboost|p1b: Gholdengo|spa|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dondozo|58/100|[from] Sandstorm
+|-damage|p2a: Tatsugiri|94/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|165/207|[from] Sandstorm
+|-heal|p2b: Dondozo|64/100|[from] Grassy Terrain
+|-heal|p2a: Tatsugiri|100/100|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|90/183|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|177/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798774093
+|switch|p1b: Tyranitar|Tyranitar, L50, M|177/177
+|move|p1a: Rillaboom|Fake Out|p2b: Dondozo
+|-damage|p2b: Dondozo|59/100
+|cant|p2b: Dondozo|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dondozo|53/100|[from] Sandstorm
+|-damage|p2a: Tatsugiri|94/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|165/207|[from] Sandstorm
+|-heal|p2b: Dondozo|59/100|[from] Grassy Terrain
+|-heal|p2a: Tatsugiri|100/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|177/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798774098
+|switch|p1b: Gholdengo|Gholdengo, L50|90/183
+|move|p1a: Rillaboom|Grassy Glide|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|27/100
+|move|p2b: Dondozo|Wave Crash|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2b: Dondozo|14/100|[from] Recoil
+|-damage|p2b: Dondozo|4/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dondozo|0 fnt|[from] Sandstorm
+|-damage|p2a: Tatsugiri|94/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|165/207|[from] Sandstorm
+|faint|p2b: Dondozo
+|-heal|p2a: Tatsugiri|100/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|177/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798774100
+|switch|p1b: Excadrill|Excadrill, L50, F|187/187
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|4
+|
+|t:|1798774110
+|detailschange|p2a: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p2a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2a: Tatsugiri|Special Order|boost
+|-boost|p2a: Tatsugiri|spa|1
+|move|p1b: Excadrill|Iron Head|p2b: Farigiraf
+|-damage|p2b: Farigiraf|65/100
+|move|p2a: Tatsugiri|Baton Pass|p2a: Tatsugiri
+|
+|t:|1798774110
+|switch|p2a: Torkoal|Torkoal, L50, M|100/100|[from] Baton Pass
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|move|p1a: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-damage|p2b: Farigiraf|7/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|32/100|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|133/207|[from] Recoil
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Farigiraf|38/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|145/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798774121
+|switch|p1a: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|move|p2b: Farigiraf|Helping Hand|p2a: Torkoal
+|-singleturn|p2a: Torkoal|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Torkoal|Eruption|p1b: Excadrill|[spread] p1a
+|-activate|p1b: Excadrill|move: Protect
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|74/177
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Torkoal|93/100|[from] Sandstorm
+|-damage|p2b: Farigiraf|32/100|[from] Sandstorm
+|-heal|p2a: Torkoal|100/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|38/100|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|85/177|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798774125
+|switch|p1b: Rillaboom|Rillaboom, L50, F|145/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2a: Torkoal|Eruption|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Tyranitar|move: Protect
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Farigiraf|Psychic Noise|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Torkoal|93/100|[from] Sandstorm
+|-damage|p2b: Farigiraf|32/100|[from] Sandstorm
+|-heal|p2a: Torkoal|100/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|38/100|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|96/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798774126
+|switch|p1b: Excadrill|Excadrill, L50, F|187/187
+|turn|7
+|
+|t:|1798774130
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Torkoal|Eruption|p1a: Tyranitar|[spread] p1a
+|-activate|p1b: Excadrill|move: Protect
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|39/177
+|move|p2b: Farigiraf|Thunderbolt|p1a: Tyranitar
+|-damage|p1a: Tyranitar|16/177
+|move|p1a: Tyranitar|Dragon Dance|p1a: Tyranitar
+|-boost|p1a: Tyranitar|atk|1
+|-boost|p1a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Torkoal|93/100|[from] Sandstorm
+|-damage|p2b: Farigiraf|32/100|[from] Sandstorm
+|-heal|p2a: Torkoal|100/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|38/100|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|27/177|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798774134
+|switch|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M|100/100
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p1b: Excadrill|Protect||[still]
+|-fail|p1b: Excadrill
+|move|p2a: Torkoal|Eruption|p1a: Tyranitar|[spread] p1b
+|-activate|p1a: Tyranitar|move: Protect
+|-supereffective|p1b: Excadrill|1
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Torkoal|93/100|[from] Sandstorm
+|-damage|p2b: Tatsugiri|94/100|[from] Sandstorm
+|-heal|p2a: Torkoal|100/100|[from] Grassy Terrain
+|-heal|p2b: Tatsugiri|100/100|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|38/177|[from] Grassy Terrain
+|-heal|p1b: Excadrill|12/187|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|9
+|
+|t:|1798774137
+|move|p1b: Excadrill|Rock Slide|p2a: Torkoal|[spread] p2a,p2b
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|66/100
+|-damage|p2b: Tatsugiri|77/100
+|move|p1a: Tyranitar|Rock Slide|p2b: Tatsugiri|[spread] p2a,p2b
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|0 fnt
+|-damage|p2b: Tatsugiri|17/100
+|faint|p2a: Torkoal
+|cant|p2b: Tatsugiri|flinch
+|
+|-weather|none
+|-heal|p1b: Excadrill|23/187|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|49/177|[from] Grassy Terrain
+|-heal|p2b: Tatsugiri|23/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798774138
+|switch|p2a: Farigiraf|Farigiraf, L50, M|38/100
+|turn|10
+|
+|t:|1798774141
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1a: Tyranitar|Knock Off|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|move|p1b: Excadrill|High Horsepower|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|-heal|p1a: Tyranitar|60/177|[from] Grassy Terrain
+|-heal|p1b: Excadrill|34/187|[from] Grassy Terrain
+|-heal|p2b: Tatsugiri|29/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798774144
+|move|p1a: Tyranitar|Knock Off|p2b: Tatsugiri
+|-crit|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|
+|win|StockvishMetagross

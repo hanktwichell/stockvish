@@ -1,0 +1,254 @@
+|t:|1798752996
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2089
+|player|p2|Opponent|101|1995
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798753004
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Froslass|atk|1
+|turn|1
+|
+|t:|1798753007
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Incineroar|Fake Out|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Froslass|Blizzard|p1a: Floette|[spread] p1a,p1b
+|-crit|p1a: Floette
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Floette|104/173
+|-damage|p1b: Incineroar|137/172
+|move|p1a: Floette|Dazzling Gleam|p2b: Froslass|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Froslass|50/100g
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798753010
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Incineroar|Throat Chop|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p2a: Kingambit|Iron Head|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798753011
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798753013
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Sneasler|Fake Out|p1b: Incineroar
+|-damage|p1b: Incineroar|104/172
+|cant|p1b: Incineroar|flinch
+|move|p2a: Kingambit|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|47/204
+|-damage|p2a: Kingambit|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Incineroar|114/172|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|59/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|96/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798753015
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|92/100
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|121/187
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|cant|p2a: Kingambit|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Sneasler|132/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|71/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|98/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798753018
+|switch|p1a: Incineroar|Incineroar, L50, M|114/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Sneasler|Dire Claw|p1a: Incineroar
+|-damage|p1a: Incineroar|59/172
+|
+|-weather|none
+|-heal|p1b: Sneasler|143/187|[from] Grassy Terrain
+|-heal|p1a: Incineroar|69/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798753018
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1798753020
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Incineroar|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|93/100
+|move|p1b: Sneasler|Dire Claw|p2a: Regidrago
+|-damage|p2a: Regidrago|69/100
+|-status|p2a: Regidrago|par
+|cant|p2a: Regidrago|flinch
+|
+|-heal|p1b: Sneasler|154/187|[from] Grassy Terrain
+|-heal|p1a: Incineroar|79/172|[from] Grassy Terrain
+|-heal|p2a: Regidrago|75/100 par|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1798753022
+|switch|p1a: Floette|Floette-Mega, L50, F|104/173
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Sneasler|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|25/100 par
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2b: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p2a: Regidrago|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2a: Regidrago|31/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798753023
+|switch|p1b: Incineroar|Incineroar, L50, M|79/172
+|switch|p1a: Rillaboom|Rillaboom, L50, F|71/204
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|8
+|
+|t:|1798753025
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Incineroar|Throat Chop|p2a: Regidrago
+|-damage|p2a: Regidrago|1/100 par
+|-start|p2a: Regidrago|Throat Chop|[silent]
+|cant|p2a: Regidrago|par
+|
+|-heal|p1b: Incineroar|89/172|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|83/204|[from] Grassy Terrain
+|-heal|p2a: Regidrago|6/100 par|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798753027
+|move|p1a: Rillaboom|Grassy Glide|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Incineroar|Throat Chop|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|44/100
+|-start|p2b: Sneasler|Throat Chop|[silent]
+|
+|-heal|p2b: Sneasler|50/100g|[from] Grassy Terrain
+|-heal|p1b: Incineroar|99/172|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798753029
+|move|p2b: Sneasler|Dire Claw|p1b: Incineroar
+|-damage|p1b: Incineroar|57/172
+|-status|p1b: Incineroar|slp
+|cant|p1b: Incineroar|slp
+|
+|-heal|p2b: Sneasler|56/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|67/172 slp|[from] Grassy Terrain
+|-end|p2b: Sneasler|Throat Chop|[silent]
+|upkeep
+|turn|11
+|
+|t:|1798753031
+|move|p2b: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-enditem|p1b: Incineroar|Chople Berry|[eat]
+|-enditem|p1b: Incineroar|Chople Berry|[weaken]
+|-damage|p1b: Incineroar|3/172 slp
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-curestatus|p1b: Incineroar|slp|[msg]
+|move|p1b: Incineroar|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Incineroar|0 fnt|[from] Recoil
+|faint|p1b: Incineroar
+|
+|win|StockvishMetagross

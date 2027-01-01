@@ -1,0 +1,177 @@
+|t:|1798376017
+|gametype|doubles
+|player|p1|Opponent|2|2100
+|player|p2|StockvishMetagross|170|2179
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798376025
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798376027
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p1a: Delphox|Delphox-Mega, L50, M
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Sneasler|Gunk Shot|p2b: Ceruledge|[miss]
+|-miss|p1b: Sneasler|p2b: Ceruledge
+|move|p1a: Delphox|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|83/150
+|
+|upkeep
+|turn|2
+|
+|t:|1798376030
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|47/100
+|move|p1b: Sneasler|Gunk Shot|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|7/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|44/150|[from] item: Sitrus Berry
+|move|p1a: Delphox|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Glimmora|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|15/100
+|
+|upkeep
+|
+|t:|1798376031
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798376033
+|move|p2b: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Delphox|Encore|p2a: Glimmora
+|-start|p2a: Glimmora|Encore
+|move|p2a: Glimmora|Earth Power|p1a: Delphox
+|-immune|p1a: Delphox|[from] ability: Levitate
+|
+|upkeep
+|
+|t:|1798376033
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|turn|4
+|
+|t:|1798376035
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Delphox|Encore|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Glimmora|Earth Power|p1b: Sylveon
+|-damage|p1b: Sylveon|74/100
+|move|p1b: Sylveon|Yawn|p2a: Glimmora
+|-start|p2a: Glimmora|move: Yawn|[of] p1b: Sylveon
+|
+|upkeep
+|turn|5
+|
+|t:|1798376038
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Delphox|Encore|p2b: Kingambit
+|-start|p2b: Kingambit|Encore
+|move|p2a: Glimmora|Earth Power|p1b: Sylveon
+|-damage|p1b: Sylveon|48/100
+|move|p1b: Sylveon|Hyper Voice|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|114/160
+|-damage|p2b: Kingambit|122/207
+|
+|-end|p2a: Glimmora|Encore
+|-end|p2a: Glimmora|move: Yawn|[silent]
+|-status|p2a: Glimmora|slp
+|upkeep
+|turn|6
+|
+|t:|1798376040
+|cant|p2a: Glimmora|slp
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Delphox|Encore|p2a: Glimmora
+|-start|p2a: Glimmora|Encore
+|move|p1b: Sylveon|Yawn|p2b: Kingambit
+|-start|p2b: Kingambit|move: Yawn|[of] p1b: Sylveon
+|
+|upkeep
+|turn|7
+|
+|t:|1798376042
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|move|p1a: Delphox|Encore||[still]
+|-fail|p1a: Delphox
+|cant|p2a: Glimmora|slp
+|move|p1b: Sylveon|Hyper Voice|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|68/160 slp
+|-damage|p2b: Staraptor|71/189
+|
+|upkeep
+|turn|8
+|
+|t:|1798376045
+|switch|p2a: Kingambit|Kingambit, L50, M|122/207
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p1a: Delphox|Heat Wave|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798376047
+|switch|p2a: Glimmora|Glimmora, L50, F|68/160 slp
+|turn|9
+|
+|t:|1798376049
+|move|p1b: Sylveon|Quick Attack|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|41/100
+|move|p1a: Delphox|Psychic|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|win|Opponent

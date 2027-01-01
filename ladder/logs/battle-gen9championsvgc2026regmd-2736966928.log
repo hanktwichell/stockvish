@@ -1,0 +1,167 @@
+|t:|1798725715
+|gametype|doubles
+|player|p1|Opponent|169|1782
+|player|p2|StockvishMetagross|170|1844
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798725723
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Politoed|Politoed, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|turn|1
+|
+|t:|1798725726
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|132/207
+|-damage|p2b: Dragonite|51/168
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Politoed
+|-damage|p1b: Politoed|45/100
+|move|p1b: Politoed|Weather Ball|p2a: Kingambit
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Politoed|35/100|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798725726
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|2
+|
+|t:|1798725728
+|move|p2a: Sneasler|Dire Claw|p1b: Politoed
+|-damage|p1b: Politoed|0 fnt
+|faint|p1b: Politoed
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798725730
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|turn|3
+|
+|t:|1798725732
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1a: Golisopod|Sucker Punch|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-ability|p1b: Archaludon|Sturdy
+|-damage|p1b: Archaludon|1/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|125/155|[from] item: Life Orb
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798725734
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798725737
+|move|p2a: Basculegion|Aqua Jet|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-crit|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798725740
+|move|p2a: Basculegion|Last Respects|p1a: Golisopod
+|-damage|p1a: Golisopod|23/100
+|move|p1a: Golisopod|Leech Life|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|135/210
+|-heal|p1a: Golisopod|43/100|[from] drain|[of] p2a: Basculegion
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798725743
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|25/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|
+|upkeep
+|turn|7
+|
+|t:|1798725746
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|7/100
+|move|p1a: Golisopod|Leech Life|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|50/210
+|-heal|p1a: Golisopod|31/100|[from] drain|[of] p2a: Basculegion
+|
+|upkeep
+|turn|8
+|
+|t:|1798725748
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|12/100
+|move|p1a: Golisopod|Aqua Jet|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|23/210
+|
+|upkeep
+|turn|9
+|
+|t:|1798725750
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|StockvishMetagross

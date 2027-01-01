@@ -1,0 +1,152 @@
+|t:|1798776723
+|gametype|doubles
+|player|p1|Opponent|101|1862
+|player|p2|StockvishTyranitar|265|1993
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798776730
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1a: Staraptor|Intimidate|boost
+|-fail|p2a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2a: Dragonite
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798776737
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p2b: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|62/100
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Dragonite|Heat Wave|p1b: Gholdengo|[spread] p1a
+|-miss|p2a: Dragonite|p1b: Gholdengo
+|-damage|p1a: Staraptor|31/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798776742
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragonite|158/168|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798776751
+|move|p2a: Dragonite|Protect||[still]
+|-fail|p2a: Dragonite
+|move|p2b: Kingambit|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|22/100
+|move|p1a: Tyranitar|Rock Slide|p2a: Dragonite|[spread] 
+|-miss|p1a: Tyranitar|p2a: Dragonite
+|-miss|p1a: Tyranitar|p2b: Kingambit
+|move|p1b: Gholdengo|Make It Rain|p2a: Dragonite|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Kingambit|25/207
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Dragonite
+|-damage|p1b: Gholdengo|13/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798776753
+|switch|p2a: Sneasler|Sneasler, L50, F|140/155
+|turn|4
+|
+|t:|1798776770
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Tyranitar|Knock Off|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|-enditem|p2b: Kingambit|Chople Berry|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2b: Kingambit
+|move|p2a: Sneasler|Close Combat|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Tyranitar
+|-damage|p2a: Sneasler|125/155|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|116/155|[from] Sandstorm
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798776781
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|31/100
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798776792
+|move|p2b: Basculegion|Aqua Jet|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Staraptor|11/100|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|5/100|[from] Sandstorm
+|-damage|p2b: Basculegion|197/210|[from] Sandstorm
+|upkeep
+|
+|t:|1798776801
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|turn|6
+|
+|t:|1798776806
+|move|p1b: Excadrill|High Horsepower|p2b: Basculegion
+|-damage|p2b: Basculegion|62/210
+|move|p1a: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|
+|win|Opponent

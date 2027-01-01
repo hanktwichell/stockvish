@@ -1,0 +1,199 @@
+|t:|1798770261
+|gametype|doubles
+|player|p1|Opponent|1|1828
+|player|p2|StockvishMetagross|170|1997
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798770269
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798770281
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Kangaskhan|Hammer Arm|p2a: Rillaboom
+|-damage|p2a: Rillaboom|129/207
+|-unboost|p1a: Kangaskhan|spe|1
+|-damage|p2a: Rillaboom|112/207
+|-unboost|p1a: Kangaskhan|spe|1
+|-hitcount|p2a: Rillaboom|2
+|move|p2b: Gholdengo|Make It Rain|p1b: Farigiraf|[spread] p1a
+|-miss|p2b: Gholdengo|p1b: Farigiraf
+|-crit|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|6/100
+|-unboost|p2b: Gholdengo|spa|2
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Kangaskhan|1/100|[from] Sandstorm
+|-damage|p1b: Farigiraf|93/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|100/207|[from] Sandstorm
+|-heal|p1a: Kangaskhan|6/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|100/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|112/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798770293
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|move|p2a: Rillaboom|Grassy Glide|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|0 fnt
+|faint|p1a: Kangaskhan
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Rillaboom|124/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798770295
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|turn|3
+|
+|t:|1798770307
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Torkoal
+|-resisted|p1b: Torkoal|1
+|-damage|p1b: Torkoal|85/100
+|move|p1b: Torkoal|Eruption|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1a: Sylveon|Hyper Voice|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Torkoal|92/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798770309
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|4
+|
+|t:|1798770314
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Torkoal|Eruption|p2a: Tyranitar|[spread] p2b
+|-activate|p2a: Tyranitar|move: Protect
+|-supereffective|p2b: Gholdengo|1
+|-crit|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p1a: Sylveon|Hyper Voice|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Torkoal|85/100|[from] Sandstorm
+|-damage|p1a: Sylveon|93/100|[from] Sandstorm
+|-heal|p1b: Torkoal|92/100|[from] Grassy Terrain
+|-heal|p1a: Sylveon|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798770314
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|turn|5
+|
+|t:|1798770319
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Torkoal|Eruption|p2a: Tyranitar|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|145/177
+|move|p1a: Sylveon|Yawn|p2a: Tyranitar
+|-start|p2a: Tyranitar|move: Yawn|[of] p1a: Sylveon
+|move|p2a: Tyranitar|Rock Slide|p1b: Torkoal|[spread] p1a,p1b
+|-supereffective|p1b: Torkoal|1
+|-crit|p1b: Torkoal
+|-damage|p1a: Sylveon|67/100
+|-damage|p1b: Torkoal|19/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Torkoal|13/100|[from] Sandstorm
+|-damage|p1a: Sylveon|61/100|[from] Sandstorm
+|-heal|p1b: Torkoal|19/100|[from] Grassy Terrain
+|-heal|p1a: Sylveon|67/100|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|156/177|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798770324
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2b: Excadrill|Iron Head|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|move|p2a: Tyranitar|Knock Off|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|14/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[from] move: Knock Off|[of] p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Farigiraf|8/100|[from] Sandstorm
+|-damage|p1a: Sylveon|61/100|[from] Sandstorm
+|-end|p2a: Tyranitar|move: Yawn|[silent]
+|-status|p2a: Tyranitar|slp
+|upkeep
+|turn|7
+|
+|t:|1798770331
+|switch|p1a: Torkoal|Torkoal, L50, F|19/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|cant|p2a: Tyranitar|slp
+|move|p2b: Excadrill|Rock Slide|p1b: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1a: Torkoal|1
+|-damage|p1a: Torkoal|0 fnt
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1a: Torkoal
+|faint|p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798770331
+|switch|p1a: Sylveon|Sylveon, L50, M|61/100
+|turn|8
+|
+|t:|1798770333
+|move|p2b: Excadrill|Iron Head|p1a: Sylveon
+|-supereffective|p1a: Sylveon|1
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|
+|win|StockvishMetagross

@@ -1,0 +1,160 @@
+|t:|1798459967
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2087
+|player|p2|Opponent|169|2047
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798459979
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798459985
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|85/100
+|cant|p2b: Sneasler|flinch
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Milotic|Hypnosis|p2a: Kingambit
+|-status|p2a: Kingambit|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|2
+|
+|t:|1798459987
+|cant|p2a: Kingambit|slp
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|upkeep
+|
+|t:|1798459991
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|turn|3
+|
+|t:|1798459996
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|cant|p2a: Kingambit|slp
+|move|p1a: Raichu|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Salamence|Hyper Voice|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|98/137
+|-damage|p1b: Milotic|157/202
+|move|p1b: Milotic|Hypnosis|p2b: Salamence
+|-status|p2b: Salamence|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|169/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798459999
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798460003
+|cant|p2b: Salamence|slp
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Milotic|Muddy Water|p2a: Basculegion|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|75/100 slp
+|-unboost|p2b: Salamence|accuracy|1
+|
+|-heal|p1b: Milotic|181/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798460006
+|move|p1a: Raichu|Zap Cannon|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|-status|p2a: Basculegion|par
+|-curestatus|p2b: Salamence|slp|[msg]
+|move|p2b: Salamence|Hyper Voice|p1b: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|56/137
+|-damage|p1b: Milotic|132/202
+|move|p1b: Milotic|Muddy Water|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Salamence|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Salamence|50/100g
+|-unboost|p2b: Salamence|accuracy|1
+|faint|p2a: Basculegion
+|
+|-heal|p1b: Milotic|144/202|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798460009
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798460011
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p1a: Raichu|Focus Blast|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|21/100
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|upkeep
+|turn|8
+|
+|t:|1798460014
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Arcanine|Extreme Speed|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|StockvishMetagross

@@ -1,0 +1,168 @@
+|t:|1798650566
+|gametype|doubles
+|player|p1|Opponent|1|2056
+|player|p2|StockvishTyranitar|265|1987
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798650636
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|151/151
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|1
+|
+|t:|1798650652
+|switch|p2a: Glimmora|Glimmora, L50, M|184/184
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Sneasler|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|170/184
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Ceruledge|Bitter Blade|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|32/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798650667
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Sneasler|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|59/184
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2a: Glimmora|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|50/100g
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798650682
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|3
+|
+|t:|1798650697
+|move|p1b: Sneasler|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Glimmora
+|move|p1a: Heatran|Substitute|p1a: Heatran
+|-start|p1a: Heatran|Substitute
+|-damage|p1a: Heatran|75/100
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798650700
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|-status|p1b: Rillaboom|tox
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798650716
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|99/182
+|-damage|p1b: Rillaboom|86/100 tox|[from] Recoil
+|move|p1a: Heatran|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|92/100 tox|[from] Grassy Terrain
+|-heal|p1a: Heatran|81/100|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|86/100 tox|[from] psn
+|upkeep
+|
+|t:|1798650716
+|switch|p2b: Raichu|Raichu, L50, M|151/151
+|turn|5
+|
+|t:|1798650731
+|move|p2b: Raichu|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|82/100 tox
+|cant|p1b: Rillaboom|flinch
+|move|p1a: Heatran|Magma Storm|p2a: Kingambit|[miss]
+|-miss|p1a: Heatran|p2a: Kingambit
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Heatran
+|-end|p1a: Heatran|Substitute
+|
+|-weather|none
+|-heal|p1b: Rillaboom|88/100 tox|[from] Grassy Terrain
+|-heal|p1a: Heatran|87/100|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|76/100 tox|[from] psn
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798650746
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2a: Kingambit|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|44/100
+|move|p2b: Raichu|Zap Cannon|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Rillaboom|Wood Hammer|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Rillaboom|52/100 tox|[from] Recoil
+|
+|-heal|p1b: Rillaboom|58/100 tox|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|41/100 tox|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798650761
+|move|p1b: Rillaboom|Wood Hammer|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|147/207
+|-damage|p1b: Rillaboom|31/100 tox|[from] Recoil
+|move|p2a: Kingambit|Iron Head|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|StockvishTyranitar

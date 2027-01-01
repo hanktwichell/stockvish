@@ -1,0 +1,106 @@
+|t:|1798398238
+|gametype|doubles
+|player|p1|Stockvishy|170|1581
+|player|p2|Opponent|265|1473
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Latias, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798398247
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798398250
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Rillaboom|39/100
+|faint|p2a: Raichu
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|move|p2b: Rillaboom|High Horsepower|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|
+|-heal|p1b: Regidrago|267/277|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|44/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798398251
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1798398256
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Metagross|Stomping Tantrum|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Heatran|move: Protect
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Regidrago|240/277|[from] item: Life Orb
+|
+|-heal|p1b: Regidrago|257/277|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798398257
+|switch|p2b: Latias|Latias, L50, F|100/100
+|turn|3
+|
+|t:|1798398262
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Metagross|Stomping Tantrum|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Latias|[spread] p2b
+|-activate|p2a: Heatran|move: Protect
+|-supereffective|p2b: Latias|1
+|-damage|p2b: Latias|0 fnt
+|faint|p2b: Latias
+|-damage|p1b: Regidrago|230/277|[from] item: Life Orb
+|
+|-heal|p1b: Regidrago|247/277|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798398264
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2a: Heatran|Protect||[still]
+|-fail|p2a: Heatran
+|move|p1b: Regidrago|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|-damage|p1b: Regidrago|220/277|[from] item: Life Orb
+|
+|win|Stockvishy

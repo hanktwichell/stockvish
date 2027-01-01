@@ -1,0 +1,170 @@
+|t:|1798623928
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2041
+|player|p2|Opponent|1|1921
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|teampreview|4
+|
+|t:|1798623936
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|184/184
+|switch|p1b: Raichu|Raichu, L50, M|151/151
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1798623938
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Glimmora|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|25/100
+|
+|upkeep
+|
+|t:|1798623940
+|switch|p1b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|2
+|
+|t:|1798623942
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Whimsicott|Encore|p1a: Glimmora
+|-start|p1a: Glimmora|Encore
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|158/207
+|move|p1a: Glimmora|Earth Power|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|78/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798623944
+|switch|p1b: Ceruledge|Ceruledge, L50, F|182/182
+|move|p2a: Whimsicott|Moonblast|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|142/184
+|move|p2b: Kingambit|Iron Head|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|upkeep
+|
+|t:|1798623945
+|switch|p1a: Kingambit|Kingambit, L50, M|158/207
+|turn|4
+|
+|t:|1798623948
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Whimsicott|Moonblast|p1b: Kingambit
+|-damage|p1b: Kingambit|83/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|39/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798623948
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|5
+|
+|t:|1798623951
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Whimsicott|Encore|p1a: Ceruledge
+|-start|p1a: Ceruledge|Encore
+|move|p1a: Ceruledge|Ally Switch||[still]
+|-fail|p1a: Ceruledge
+|move|p2b: Charizard|Heat Wave|p1a: Ceruledge|[spread] 
+|-activate|p1b: Kingambit|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798623953
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Kingambit|Sucker Punch|p2b: Charizard
+|-damage|p2b: Charizard|41/100
+|move|p2a: Whimsicott|Moonblast|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|149/182
+|move|p2b: Charizard|Scorching Sands|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798623954
+|move|p1b: Ceruledge|Ally Switch||[still]
+|-fail|p1b: Ceruledge
+|move|p2a: Whimsicott|Moonblast|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|114/182
+|move|p2b: Charizard|Scorching Sands|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|6/182
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|51/182|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p1b: Ceruledge|Encore
+|upkeep
+|turn|8
+|
+|t:|1798623956
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Charizard|Ancient Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|-boost|p2b: Charizard|atk|1
+|-boost|p2b: Charizard|def|1
+|-boost|p2b: Charizard|spa|1
+|-boost|p2b: Charizard|spd|1
+|-boost|p2b: Charizard|spe|1
+|faint|p1b: Ceruledge
+|
+|win|Opponent

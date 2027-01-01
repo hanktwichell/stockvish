@@ -1,0 +1,233 @@
+|t:|1798447982
+|gametype|doubles
+|player|p1|Opponent|265|1803
+|player|p2|StockvishDragonite|102|2057
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798448004
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|turn|1
+|
+|t:|1798448028
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2a: Ninetales|[spread] 
+|-activate|p2b: Ceruledge|move: Protect
+|-immune|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798448046
+|switch|p1a: Metagross|Metagross, L50|100/100
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Ninetales|Blizzard|p1a: Metagross|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|77/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798448068
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Metagross|Iron Head|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|move|p1b: Regidrago|Draco Meteor|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798448081
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Metagross|Iron Head|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|117/178
+|move|p2a: Ninetales|Blizzard|p1a: Metagross|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|57/100
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798448089
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Metagross|Iron Head|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798448096
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Metagross|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Metagross|Psychic Fangs|p2b: Staraptor
+|-damage|p2b: Staraptor|65/192
+|move|p1b: Indeedee|Psychic|p2a: Ceruledge
+|-damage|p2a: Ceruledge|56/178
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|100/178|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|7
+|
+|t:|1798448104
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2a: Ceruledge|Bitter Blade|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|-heal|p2a: Ceruledge|145/178|[from] drain|[of] p1a: Metagross
+|faint|p1a: Metagross
+|move|p1b: Indeedee|Psychic|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798448104
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|8
+|
+|t:|1798448110
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Ninetales|Blizzard|p1a: Whimsicott|[spread] 
+|-activate|p1a: Whimsicott|move: Protect
+|-activate|p1b: Indeedee|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798448117
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Ninetales|Blizzard|p1b: Indeedee|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Indeedee|64/100
+|move|p2a: Ceruledge|Bitter Blade|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-crit|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|-heal|p2a: Ceruledge|146/178|[from] drain|[of] p1a: Whimsicott
+|faint|p1a: Whimsicott
+|move|p1b: Indeedee|Psychic|p2b: Ninetales
+|-damage|p2b: Ninetales|79/149
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798448118
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|10
+|
+|t:|1798448123
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Regidrago
+|-damage|p1a: Regidrago|74/100
+|move|p2b: Ninetales|Blizzard|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Indeedee|30/100
+|faint|p1a: Regidrago
+|move|p1b: Indeedee|Psychic|p2a: Ceruledge
+|-damage|p2a: Ceruledge|98/178
+|-unboost|p2a: Ceruledge|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798448125
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Ninetales|Encore|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1798448127
+|move|p1b: Indeedee|Protect||[still]
+|-fail|p1b: Indeedee
+|move|p2b: Ninetales|Encore|p1b: Indeedee
+|-start|p1b: Indeedee|Encore
+|move|p2a: Ceruledge|Bitter Blade|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-heal|p2a: Ceruledge|125/178|[from] drain|[of] p1b: Indeedee
+|-damage|p2a: Ceruledge|96/178|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|win|StockvishDragonite

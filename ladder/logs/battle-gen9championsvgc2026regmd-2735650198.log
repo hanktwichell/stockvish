@@ -1,0 +1,197 @@
+|t:|1798484842
+|gametype|doubles
+|player|p1|StockvishSalamence|102|1972
+|player|p2|Opponent|169|1959
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Registeel, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798484850
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798484852
+|move|p1a: Raichu|Fake Out|p2b: Regidrago
+|-damage|p2b: Regidrago|90/100
+|move|p2a: Raichu|Fake Out|p1b: Milotic
+|-damage|p1b: Milotic|185/202
+|cant|p2b: Regidrago|flinch
+|cant|p1b: Milotic|flinch
+|
+|-heal|p1b: Milotic|197/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798484854
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1a
+|-activate|p1b: Milotic|move: Protect
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Raichu|Zap Cannon|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798484855
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798484857
+|move|p1a: Rillaboom|Fake Out|p2b: Regidrago
+|-damage|p2b: Regidrago|73/100
+|cant|p2b: Regidrago|flinch
+|move|p2a: Raichu|Zap Cannon|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|62/202
+|-status|p1b: Milotic|par
+|cant|p1b: Milotic|par
+|
+|-heal|p2b: Regidrago|79/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|74/202 par|[from] Grassy Terrain
+|-heal|p1b: Milotic|86/202 par|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798484859
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|54/100
+|move|p2b: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|110/207
+|-damage|p1b: Milotic|43/202 par
+|move|p1b: Milotic|Hypnosis|p2b: Regidrago
+|-status|p2b: Regidrago|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Regidrago|60/100 slp|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|122/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|55/202 par|[from] Grassy Terrain
+|-heal|p1b: Milotic|67/202 par|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798484862
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|move|p2a: Raichu|Zap Cannon|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p1a: Rillaboom|High Horsepower|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|53/100
+|
+|-heal|p1a: Rillaboom|134/207|[from] Grassy Terrain
+|-heal|p2b: Incineroar|59/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798484862
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|6
+|
+|t:|1798484865
+|move|p2b: Incineroar|Fake Out|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|161/172
+|move|p2a: Raichu|Zap Cannon|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|64/207
+|-status|p1a: Rillaboom|par
+|cant|p1b: Arcanine|flinch
+|move|p1a: Rillaboom|Wood Hammer|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1a: Rillaboom|9/207 par|[from] Recoil
+|
+|-heal|p1b: Arcanine|171/172|[from] Grassy Terrain
+|-heal|p2b: Incineroar|65/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|21/207 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798484865
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1798484868
+|move|p2a: Basculegion|Aqua Jet|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Arcanine|Head Smash|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|-heal|p1b: Arcanine|172/172|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798484868
+|switch|p2b: Regidrago|Regidrago, L50|60/100 slp
+|turn|8
+|
+|t:|1798484870
+|cant|p2b: Regidrago|slp
+|move|p2a: Basculegion|Last Respects|p1b: Arcanine
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/172
+|move|p1b: Arcanine|Head Smash|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|upkeep
+|turn|9
+|
+|t:|1798484873
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798484875
+|move|p1b: Arcanine|Protect||[still]
+|-fail|p1b: Arcanine
+|move|p2a: Basculegion|Aqua Jet|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|win|Opponent

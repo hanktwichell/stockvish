@@ -1,0 +1,177 @@
+|t:|1798716359
+|gametype|doubles
+|player|p1|Opponent|101|2034
+|player|p2|Stockvish Bot|169|2276
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798716366
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|159/159
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798716369
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Glimmora|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Staraptor|38/192
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798716370
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1798716372
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Glimmora|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/159
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Glimmora|Sludge Bomb|p1b: Regidrago
+|-damage|p1b: Regidrago|44/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798716374
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|move|p1b: Regidrago|Dragon Energy|p2b: Ceruledge|[spread] p2a,p2b
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Ceruledge|115/178
+|faint|p2a: Glimmora
+|move|p1a: Sneasler|Close Combat|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|
+|upkeep
+|
+|t:|1798716375
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798716377
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|15/100
+|-heal|p2b: Ceruledge|178/178|[from] drain|[of] p1a: Sneasler
+|
+|upkeep
+|turn|5
+|
+|t:|1798716379
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Kingambit|128/207
+|-damage|p2b: Ceruledge|46/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|90/178|[from] item: Sitrus Berry
+|move|p2a: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|44/100
+|
+|-heal|p1b: Primarina|50/100g|[from] item: Leftovers
+|upkeep
+|
+|t:|1798716380
+|switch|p1a: Regidrago|Regidrago, L50|44/100
+|turn|6
+|
+|t:|1798716382
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2a: Kingambit
+|move|p1a: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|18/207
+|move|p2b: Ceruledge|Bitter Blade|p1b: Farigiraf
+|-damage|p1b: Farigiraf|49/100
+|-heal|p2b: Ceruledge|148/178|[from] drain|[of] p1b: Farigiraf
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|74/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|7
+|
+|t:|1798716384
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Regidrago|Earth Power|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798716386
+|move|p1a: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|18/100
+|-heal|p2b: Ceruledge|178/178|[from] drain|[of] p1a: Regidrago
+|move|p1b: Farigiraf|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|114/178
+|
+|upkeep
+|turn|9
+|
+|t:|1798716388
+|move|p1a: Regidrago|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|22/178
+|-unboost|p2b: Ceruledge|spd|1
+|move|p2b: Ceruledge|Bitter Blade|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-heal|p2b: Ceruledge|48/178|[from] drain|[of] p1a: Regidrago
+|faint|p1a: Regidrago
+|move|p1b: Farigiraf|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

@@ -1,0 +1,132 @@
+|t:|1798776075
+|gametype|doubles
+|player|p1|Opponent|101|2178
+|player|p2|StockvishDragonite|102|2265
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798776084
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|159/159
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798776087
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|74/192
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p2a: Glimmora|Sludge Bomb|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-status|p1a: Whimsicott|psn
+|
+|-damage|p1a: Whimsicott|0 fnt|[from] psn
+|faint|p1a: Whimsicott
+|upkeep
+|
+|t:|1798776087
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|2
+|
+|t:|1798776089
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Farigiraf|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|117/178
+|
+|upkeep
+|turn|3
+|
+|t:|1798776091
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Charizard|Ancient Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|29/178
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|73/178|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Psychic|p2a: Ceruledge
+|-damage|p2a: Ceruledge|16/178
+|move|p2b: Glimmora|Power Gem|p1a: Charizard
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798776094
+|move|p1b: Farigiraf|Helping Hand|p1: Charizard|[notarget]
+|-fail|p1b: Farigiraf
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Glimmora|Sludge Bomb|p1b: Farigiraf
+|-damage|p1b: Farigiraf|49/100
+|-status|p1b: Farigiraf|psn
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|74/100 psn|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Farigiraf|62/100 psn|[from] psn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798776096
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|74/192
+|move|p2b: Glimmora|Power Gem|p1b: Farigiraf
+|-damage|p1b: Farigiraf|11/100 psn
+|move|p1b: Farigiraf|Hyper Voice|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Staraptor|26/192
+|-damage|p2b: Glimmora|134/159
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Farigiraf|0 fnt|[from] psn
+|faint|p1b: Farigiraf
+|
+|win|StockvishDragonite

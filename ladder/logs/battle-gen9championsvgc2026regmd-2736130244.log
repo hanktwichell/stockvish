@@ -1,0 +1,174 @@
+|t:|1798571228
+|gametype|doubles
+|player|p1|Opponent|169|1998
+|player|p2|StockvishDragonite|102|2129
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798571237
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798571243
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Ninetales|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-damage|p2b: Ceruledge|31/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|75/178|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1b: Tyranitar
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|79/100
+|-heal|p2b: Ceruledge|96/178|[from] drain|[of] p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|93/100|[from] Sandstorm
+|-damage|p2a: Ninetales|140/149|[from] Sandstorm
+|-damage|p2b: Ceruledge|85/178|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798571245
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|52/100
+|-damage|p1b: Tyranitar|57/100
+|move|p1b: Tyranitar|Rock Slide|p2b: Ceruledge|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|2/149
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|47/100|[from] Sandstorm
+|-damage|p2a: Ninetales|0 fnt|[from] Sandstorm
+|-damage|p2b: Ceruledge|74/178|[from] Sandstorm
+|faint|p2a: Ninetales
+|upkeep
+|
+|t:|1798571246
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798571251
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p1a: Sneasler|Gunk Shot|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|7/178
+|move|p2a: Basculegion|Liquidation|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-heal|p2b: Ceruledge|44/178|[from] drain|[of] p1a: Sneasler
+|faint|p1a: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Basculegion|183/195|[from] Sandstorm
+|-damage|p2b: Ceruledge|33/178|[from] Sandstorm
+|upkeep
+|
+|t:|1798571252
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|turn|4
+|
+|t:|1798571255
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Excadrill
+|-damage|p1a: Excadrill|70/100
+|move|p1a: Excadrill|Rock Slide|p2b: Ceruledge|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p1b: Tyranitar|Knock Off|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Basculegion|171/195|[from] Sandstorm
+|upkeep
+|
+|t:|1798571256
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Excadrill|atk|1
+|-unboost|p1b: Tyranitar|atk|1
+|turn|5
+|
+|t:|1798571260
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p2b: Staraptor|Close Combat|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|-weather|none
+|upkeep
+|
+|t:|1798571261
+|switch|p1a: Regidrago|Regidrago, L50|93/100
+|turn|6
+|
+|t:|1798571264
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-damage|p2b: Staraptor|59/192
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p1b: Tyranitar|Knock Off|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|37/192
+|
+|upkeep
+|turn|7
+|
+|t:|1798571266
+|move|p2b: Staraptor|Close Combat|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-enditem|p1b: Tyranitar|Chople Berry|[eat]
+|-enditem|p1b: Tyranitar|Chople Berry|[weaken]
+|-damage|p1b: Tyranitar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Tyranitar
+|move|p2a: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|StockvishDragonite

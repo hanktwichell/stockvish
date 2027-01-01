@@ -1,0 +1,162 @@
+|t:|1798587235
+|gametype|doubles
+|player|p1|Stockvishy|101|1936
+|player|p2|Opponent|169|1924
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798587244
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798587247
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Salamence|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|107/207
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|-damage|p1a: Kingambit|87/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798587248
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|2
+|
+|t:|1798587251
+|switch|p1b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|5/207
+|-damage|p1b: Incineroar|92/202
+|-damage|p2a: Regidrago|80/100|[from] item: Life Orb
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Regidrago
+|-damage|p2a: Regidrago|10/100
+|-damage|p1a: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798587252
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|turn|3
+|
+|t:|1798587257
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Regidrago|Draco Meteor|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Salamence
+|-damage|p2a: Regidrago|1/100|[from] item: Life Orb
+|move|p1b: Incineroar|Snarl|p2b: Whimsicott|[spread] p2a
+|-activate|p2b: Whimsicott|move: Protect
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798587258
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|4
+|
+|t:|1798587260
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Basculegion
+|-damage|p1a: Basculegion|111/195
+|move|p1a: Basculegion|Last Respects|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Incineroar|Snarl|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|90/100
+|-unboost|p2b: Whimsicott|spa|1
+|
+|upkeep
+|turn|5
+|
+|t:|1798587262
+|move|p2a: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Incineroar
+|move|p2b: Whimsicott|Moonblast|p1a: Basculegion
+|-damage|p1a: Basculegion|56/195
+|move|p1a: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-sideend|p2: Opponent|move: Tailwind
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798587265
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798587267
+|move|p2b: Whimsicott|Moonblast|p1a: Basculegion
+|-damage|p1a: Basculegion|4/195
+|move|p1a: Basculegion|Last Respects|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|win|Stockvishy

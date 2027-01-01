@@ -1,0 +1,202 @@
+|t:|1798760314
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2309
+|player|p2|Opponent|265|2209
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798760323
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|165/165
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|turn|1
+|
+|t:|1798760325
+|switch|p1b: Ceruledge|Ceruledge, L50, M|178/178
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|10/100
+|-status|p2a: Sneasler|par
+|move|p2a: Sneasler|Close Combat|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p2b: Sylveon|Hyper Voice|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Raichu|69/165
+|-damage|p1b: Ceruledge|142/178
+|
+|upkeep
+|turn|2
+|
+|t:|1798760328
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sylveon
+|-damage|p2b: Sylveon|49/100
+|-heal|p1b: Ceruledge|178/178|[from] drain|[of] p2b: Sylveon
+|move|p2b: Sylveon|Yawn|p1b: Ceruledge
+|-start|p1b: Ceruledge|move: Yawn|[of] p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798760328
+|switch|p2a: Delphox|Delphox, L50, F|100/100
+|turn|3
+|
+|t:|1798760330
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Delphox|Heat Wave|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|9/149
+|move|p2b: Sylveon|Hyper Voice|p1b: Ninetales|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798760331
+|switch|p1b: Ceruledge|Ceruledge, L50, M|178/178
+|turn|4
+|
+|t:|1798760334
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Delphox|Encore||[still]
+|-fail|p2a: Delphox
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sylveon
+|-damage|p2b: Sylveon|1/100
+|move|p2b: Sylveon|Yawn|p1b: Ceruledge
+|-start|p1b: Ceruledge|move: Yawn|[of] p2b: Sylveon
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798760336
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|69/165
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Sylveon|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Kingambit|108/207
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798760337
+|switch|p1b: Ceruledge|Ceruledge, L50, M|178/178
+|turn|6
+|
+|t:|1798760340
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Delphox|Encore|p1a: Kingambit
+|-start|p1a: Kingambit|Encore
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798760340
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1798760342
+|move|p2b: Basculegion|Aqua Jet|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|54/178
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|98/178|[from] item: Sitrus Berry
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|41/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Delphox|Encore|p1b: Ceruledge
+|-start|p1b: Ceruledge|Encore
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798760344
+|move|p2b: Basculegion|Aqua Jet|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Delphox|Encore||[still]
+|-fail|p2a: Delphox
+|
+|upkeep
+|turn|9
+|
+|t:|1798760346
+|move|p2b: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|70/207
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Delphox|Encore||[still]
+|-fail|p2a: Delphox
+|
+|-end|p1a: Kingambit|Encore
+|upkeep
+|turn|10
+|
+|t:|1798760348
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Delphox|Encore|p1a: Kingambit
+|-start|p1a: Kingambit|Encore
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|upkeep
+|turn|11
+|
+|t:|1798760351
+|move|p2b: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|24/207
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Delphox|Heat Wave|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

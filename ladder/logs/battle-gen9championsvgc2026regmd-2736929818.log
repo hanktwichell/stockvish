@@ -1,0 +1,231 @@
+|t:|1798718029
+|gametype|doubles
+|player|p1|Stockvishy|101|2149
+|player|p2|Opponent|101|2072
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798718038
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|215/215
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|184/184
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798718042
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798718045
+|switch|p2b: Dondozo|Dondozo, L50, F|100/100
+|move|p2a: Sneasler|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/184
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Arcanine|Flare Blitz|p2b: Dondozo
+|-resisted|p2b: Dondozo|1
+|-damage|p2b: Dondozo|76/100
+|move|p1a: Annihilape|Rage Fist|p2b: Dondozo
+|-damage|p2b: Dondozo|62/100
+|
+|-heal|p2b: Dondozo|68/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798718049
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|move|p1b: Arcanine|Extreme Speed|p2b: Dondozo
+|-damage|p2b: Dondozo|58/100
+|move|p2b: Dondozo|Wave Crash|p1a: Annihilape
+|-damage|p1a: Annihilape|29/215
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|82/215|[from] item: Sitrus Berry
+|-damage|p2b: Dondozo|31/100|[from] Recoil
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-heal|p2b: Dondozo|37/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798718052
+|switch|p1b: Rillaboom|Rillaboom, L50, F|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Annihilape|Drain Punch|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|44/100|[from] Grassy Terrain
+|-heal|p2b: Dondozo|50/100g|[from] item: Leftovers
+|-heal|p1a: Annihilape|95/215|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798718055
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Tatsugiri|atk|1
+|-unboost|p2b: Dondozo|atk|1
+|move|p1b: Rillaboom|Fake Out|p2b: Dondozo
+|-damage|p2b: Dondozo|44/100
+|cant|p2b: Dondozo|flinch
+|
+|-heal|p2b: Dondozo|51/100|[from] Grassy Terrain
+|-heal|p2b: Dondozo|57/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798718057
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Dondozo|Order Up|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|76/172
+|-boost|p2b: Dondozo|atk|1
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Rillaboom|Wood Hammer|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|-damage|p1b: Rillaboom|156/199|[from] Recoil
+|
+|-heal|p1b: Rillaboom|168/199|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798718058
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|7
+|
+|t:|1798718060
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Froslass|[spread] p2a
+|-activate|p2b: Froslass|move: Protect
+|-damage|p2a: Tatsugiri|50/100g
+|move|p1b: Rillaboom|Wood Hammer|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|move|p2a: Tatsugiri|Icy Wind|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|2
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Rillaboom|128/199
+|-unboost|p1b: Rillaboom|spe|1
+|faint|p1a: Salamence
+|
+|-heal|p2a: Tatsugiri|56/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|140/199|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798718061
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|1/184
+|turn|8
+|
+|t:|1798718063
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|move|p2a: Tatsugiri|Protect|p2a: Tatsugiri
+|-singleturn|p2a: Tatsugiri|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Tatsugiri
+|-activate|p2a: Tatsugiri|move: Protect
+|move|p1a: Arcanine|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1a: Arcanine|12/184|[from] Grassy Terrain
+|-heal|p2a: Tatsugiri|62/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|152/199|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798718064
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|9
+|
+|t:|1798718066
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Arcanine|Flare Blitz|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|move|p2a: Tatsugiri|Icy Wind|p1a: Arcanine|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Arcanine|0 fnt
+|-damage|p1b: Rillaboom|112/199
+|-unboost|p1b: Rillaboom|spe|1
+|faint|p1a: Arcanine
+|move|p1b: Rillaboom|Wood Hammer|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|0 fnt
+|faint|p2a: Tatsugiri
+|-damage|p1b: Rillaboom|82/199|[from] Recoil
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798718067
+|switch|p1a: Annihilape|Annihilape, L50, M|95/215
+|turn|10
+|
+|t:|1798718069
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Shadow Ball|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|move|p1b: Rillaboom|Wood Hammer|p1: Annihilape|[notarget]
+|-fail|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798718072
+|move|p2b: Froslass|Blizzard|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Opponent

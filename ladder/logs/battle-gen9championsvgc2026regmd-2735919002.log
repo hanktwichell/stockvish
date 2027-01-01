@@ -1,0 +1,194 @@
+|t:|1798532357
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1959
+|player|p2|Opponent|265|1811
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Camerupt, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|teampreview|4
+|
+|t:|1798532365
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-enditem|p2a: Incineroar|Mirror Herb
+|-boost|p2a: Incineroar|atk|2|[from] item: Mirror Herb
+|turn|1
+|
+|t:|1798532369
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Moonblast|p2a: Incineroar
+|-damage|p2a: Incineroar|33/100
+|-unboost|p2a: Incineroar|spa|1
+|move|p2a: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Incineroar|0 fnt|[from] Recoil
+|faint|p2a: Incineroar
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798532371
+|switch|p1b: Incineroar|Incineroar, L50, F|201/201
+|switch|p2a: Camerupt|Camerupt, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Camerupt|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|turn|2
+|
+|t:|1798532374
+|detailschange|p2a: Camerupt|Camerupt-Mega, L50, F
+|-mega|p2a: Camerupt|Camerupt|Cameruptite
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Camerupt|Heat Wave|p1b: Incineroar|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|150/201
+|move|p2b: Farigiraf|Psychic|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p1b: Incineroar|Parting Shot|p2a: Camerupt
+|-unboost|p2a: Camerupt|atk|1
+|-unboost|p2a: Camerupt|spa|1
+|
+|t:|1798532374
+|switch|p1b: Rillaboom|Rillaboom, L50, F|198/198|[from] Parting Shot
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|
+|upkeep
+|turn|3
+|
+|t:|1798532378
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|move|p2b: Farigiraf|Psychic|p1a: Floette
+|-damage|p1a: Floette|138/181
+|move|p1b: Rillaboom|Wood Hammer|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|62/100
+|-damage|p1b: Rillaboom|172/198|[from] Recoil
+|move|p1a: Floette|Dazzling Gleam|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|31/100
+|-damage|p2b: Farigiraf|62/100
+|
+|-heal|p2b: Farigiraf|68/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|37/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|184/198|[from] Grassy Terrain
+|-heal|p1a: Floette|149/181|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798532381
+|switch|p1b: Incineroar|Incineroar, L50, F|150/201
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|move|p2b: Farigiraf|Psychic|p1a: Floette
+|-damage|p1a: Floette|109/181
+|move|p2a: Rillaboom|U-turn|p1b: Incineroar
+|-damage|p1b: Incineroar|120/201
+|
+|t:|1798532381
+|switch|p2a: Camerupt|Camerupt-Mega, L50, F|100/100|[from] U-turn
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|
+|-heal|p2b: Farigiraf|74/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|132/201|[from] Grassy Terrain
+|-heal|p1a: Floette|120/181|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798532386
+|move|p2a: Camerupt|Heat Wave|p1b: Incineroar|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Floette|74/181
+|-damage|p1b: Incineroar|78/201
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|128/201|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Psychic|p1a: Floette
+|-damage|p1a: Floette|47/181
+|move|p1b: Incineroar|Flare Blitz|p2a: Camerupt
+|-resisted|p2a: Camerupt|1
+|-damage|p2a: Camerupt|74/100
+|-damage|p1b: Incineroar|113/201|[from] Recoil
+|move|p1a: Floette|Dazzling Gleam|p2a: Camerupt|[spread] p2a,p2b
+|-resisted|p2a: Camerupt|1
+|-damage|p2a: Camerupt|42/100
+|-damage|p2b: Farigiraf|22/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|46/100|[from] item: Sitrus Berry
+|
+|-heal|p2a: Camerupt|49/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|52/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|125/201|[from] Grassy Terrain
+|-heal|p1a: Floette|58/181|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798532390
+|move|p2a: Camerupt|Protect|p2a: Camerupt
+|-singleturn|p2a: Camerupt|Protect
+|move|p1a: Floette|Dazzling Gleam|p2b: Farigiraf|[spread] p2b
+|-activate|p2a: Camerupt|move: Protect
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|move|p1b: Incineroar|Throat Chop|p2a: Camerupt
+|-activate|p2a: Camerupt|move: Protect
+|
+|-heal|p1a: Floette|69/181|[from] Grassy Terrain
+|-heal|p1b: Incineroar|137/201|[from] Grassy Terrain
+|-heal|p2a: Camerupt|55/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798532390
+|switch|p2b: Rillaboom|Rillaboom, L50, F|37/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|7
+|
+|t:|1798532393
+|move|p2b: Rillaboom|Grassy Glide|p1a: Floette
+|-damage|p1a: Floette|9/181
+|move|p1a: Floette|Dazzling Gleam|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Camerupt|1
+|-damage|p2a: Camerupt|21/100
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Incineroar|Flare Blitz|p2a: Camerupt
+|-resisted|p2a: Camerupt|1
+|-damage|p2a: Camerupt|0 fnt
+|faint|p2a: Camerupt
+|-damage|p1b: Incineroar|124/201|[from] Recoil
+|
+|win|StockvishTyranitar

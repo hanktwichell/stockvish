@@ -1,0 +1,165 @@
+|t:|1798728577
+|gametype|doubles
+|player|p1|Opponent|2|2099
+|player|p2|Stockvish Bot|169|2247
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798728584
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|159/159
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798728601
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Dondozo|Earthquake|p2a: Glimmora|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/159
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-damage|p1b: Dondozo|90/100|[from] item: Life Orb
+|move|p2a: Glimmora|Sludge Bomb|p1b: Dondozo
+|-damage|p1b: Dondozo|66/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798728607
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p2a: Glimmora|Sludge Bomb|p1b: Dondozo
+|-damage|p1b: Dondozo|41/100
+|-status|p1b: Dondozo|psn
+|move|p1b: Dondozo|Earthquake|p2b: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|2
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Ninetales|63/149
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|-damage|p1b: Dondozo|31/100 psn|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Dondozo|19/100 psn|[from] psn
+|upkeep
+|
+|t:|1798728608
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Tatsugiri|atk|1
+|-unboost|p1b: Dondozo|atk|1
+|turn|3
+|
+|t:|1798728617
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Dondozo
+|move|p2b: Ninetales|Freeze-Dry|p1a: Tatsugiri
+|-supereffective|p1a: Tatsugiri|2
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798728619
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-status|p1a: Farigiraf|tox
+|-status|p1b: Torkoal|tox
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|4
+|
+|t:|1798728630
+|move|p2a: Staraptor|Close Combat|p1b: Torkoal
+|-damage|p1b: Torkoal|57/100 tox
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Ninetales|Freeze-Dry|p1b: Torkoal
+|-resisted|p1b: Torkoal|1
+|-damage|p1b: Torkoal|35/100 tox
+|move|p1b: Torkoal|Eruption|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Ninetales|1
+|-damage|p2a: Staraptor|153/192
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Torkoal|29/100 tox|[from] psn
+|-damage|p1a: Farigiraf|93/100 tox|[from] psn
+|upkeep
+|
+|t:|1798728630
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798728635
+|move|p1a: Farigiraf|Helping Hand|p1b: Torkoal
+|-singleturn|p1b: Torkoal|Helping Hand|[of] p1a: Farigiraf
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Torkoal|Eruption|p2a: Staraptor|[spread] 
+|-activate|p2a: Staraptor|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Torkoal|16/100 tox|[from] psn
+|-damage|p1a: Farigiraf|81/100 tox|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798728638
+|move|p1b: Torkoal|Eruption|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Staraptor|132/192
+|-damage|p2b: Kingambit|135/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p2a: Staraptor|Brave Bird|p1b: Torkoal
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|-damage|p2a: Staraptor|122/192|[from] Recoil
+|
+|win|Stockvish Bot

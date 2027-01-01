@@ -1,0 +1,157 @@
+|t:|1798754152
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2030
+|player|p2|Opponent|102|2015
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798754160
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Dragapult|Dragapult, L50, M|165/165
+|switch|p2a: Delphox|Delphox, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|turn|1
+|
+|t:|1798754167
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Dragapult|Shadow Ball|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|12/100
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|move|p2a: Delphox|Psychic|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|upkeep
+|
+|t:|1798754167
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1798754172
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Delphox
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p1b: Rillaboom|Wood Hammer|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|upkeep
+|
+|t:|1798754173
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1798754177
+|move|p1a: Sneasler|Dire Claw|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|8/100
+|move|p2a: Sneasler|Gunk Shot|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Sylveon|Hyper Voice|p1a: Sneasler
+|-damage|p1a: Sneasler|63/187
+|
+|-heal|p1a: Sneasler|74/187|[from] Grassy Terrain
+|-heal|p2b: Sylveon|14/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798754178
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|turn|4
+|
+|t:|1798754181
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Sneasler|Rock Slide|p2b: Sylveon|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p1b: Garchomp|Earth Power|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-heal|p1a: Sneasler|85/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798754183
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798754186
+|move|p1a: Sneasler|Rock Slide|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|82/100
+|-damage|p2b: Basculegion|71/100
+|move|p1b: Garchomp|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|cant|p2b: Basculegion|flinch
+|
+|-heal|p1a: Sneasler|96/187|[from] Grassy Terrain
+|-heal|p2b: Basculegion|77/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798754189
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|47/100
+|-status|p2b: Basculegion|psn
+|move|p1b: Garchomp|Earth Power|p2b: Basculegion
+|-damage|p2b: Basculegion|7/100 psn
+|move|p2b: Basculegion|Last Respects|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-heal|p1a: Sneasler|107/187|[from] Grassy Terrain
+|-heal|p2b: Basculegion|13/100 psn|[from] Grassy Terrain
+|-damage|p2b: Basculegion|1/100 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798754191
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-damage|p2b: Basculegion|0 fnt|[from] psn
+|faint|p2b: Basculegion
+|
+|win|StockvishMetagross

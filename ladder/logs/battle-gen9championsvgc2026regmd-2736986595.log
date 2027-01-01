@@ -1,0 +1,337 @@
+|t:|1798729151
+|gametype|doubles
+|player|p1|Opponent|2|2089
+|player|p2|StockvishSalamence|102|2250
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798729159
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798729177
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2a: Ninetales|Freeze-Dry|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|70/100
+|move|p1b: Dondozo|Earthquake|p2a: Ninetales|[spread] p2a,p2b
+|-crit|p2a: Ninetales
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Ninetales|3/150
+|-damage|p2b: Kingambit|25/207
+|-damage|p1b: Dondozo|60/100|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-damage|p1b: Dondozo|40/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798729186
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|22/100
+|move|p1b: Dondozo|Earthquake|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Dondozo|12/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798729187
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Tatsugiri|atk|1
+|-unboost|p1b: Dondozo|atk|1
+|turn|3
+|
+|t:|1798729194
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Ninetales|Freeze-Dry|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798729201
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Dondozo
+|move|p2a: Ninetales|Freeze-Dry|p1a: Tatsugiri
+|-supereffective|p1a: Tatsugiri|2
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798729202
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|5
+|
+|t:|1798729214
+|move|p2b: Staraptor|Close Combat|p1b: Torkoal
+|-damage|p1b: Torkoal|60/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Freeze-Dry|p1b: Torkoal
+|-resisted|p1b: Torkoal|1
+|-damage|p1b: Torkoal|38/100
+|move|p1b: Torkoal|Weather Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|90/189
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798729221
+|move|p1b: Torkoal|Weather Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|3/189
+|move|p1a: Farigiraf|Psychic Noise|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Ninetales|Freeze-Dry|p1b: Torkoal
+|-resisted|p1b: Torkoal|1
+|-damage|p1b: Torkoal|15/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798729222
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|7
+|
+|t:|1798729230
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Torkoal|Weather Ball|p2a: Ceruledge
+|-start|p2a: Ceruledge|ability: Flash Fire
+|move|p1a: Farigiraf|Psychic Noise|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798729236
+|move|p1b: Torkoal|Weather Ball|p2a: Ceruledge
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-damage|p2a: Ceruledge|110/150
+|-start|p2a: Ceruledge|move: Heal Block
+|cant|p2a: Ceruledge|move: Heal Block|Bitter Blade
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798729243
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Torkoal|Weather Ball|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-weather|none
+|-end|p2a: Ceruledge|move: Heal Block
+|-fieldend|move: Trick Room
+|upkeep
+|turn|10
+|
+|t:|1798729251
+|move|p2a: Ceruledge|Bitter Blade|p1a: Farigiraf
+|-damage|p1a: Farigiraf|47/100
+|-heal|p2a: Ceruledge|150/150|[from] drain|[of] p1a: Farigiraf
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|71/100|[from] item: Sitrus Berry
+|move|p1b: Torkoal|Weather Ball|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|11
+|
+|t:|1798729257
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Torkoal|Weather Ball|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798729261
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|move|p1b: Torkoal|Weather Ball|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-damage|p2a: Ceruledge|107/150
+|-start|p2a: Ceruledge|move: Heal Block
+|
+|upkeep
+|turn|13
+|
+|t:|1798729266
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Torkoal|Weather Ball|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1a: Farigiraf|Thunderbolt|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-end|p2a: Ceruledge|move: Heal Block
+|upkeep
+|turn|14
+|
+|t:|1798729269
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Torkoal|Weather Ball|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|15
+|
+|t:|1798729273
+|move|p2a: Ceruledge|Bitter Blade|p1a: Farigiraf
+|-damage|p1a: Farigiraf|17/100
+|-heal|p2a: Ceruledge|150/150|[from] drain|[of] p1a: Farigiraf
+|move|p1b: Torkoal|Weather Ball|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|16
+|
+|t:|1798729276
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Torkoal|Weather Ball|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|17
+|
+|t:|1798729278
+|-activate|p1b: Torkoal|move: Struggle
+|move|p1b: Torkoal|Struggle|p2a: Ceruledge
+|-damage|p2a: Ceruledge|128/150
+|-damage|p1b: Torkoal|0 fnt|[from] recoil
+|faint|p1b: Torkoal
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-damage|p2a: Ceruledge|83/150
+|-start|p2a: Ceruledge|move: Heal Block
+|cant|p2a: Ceruledge|move: Heal Block|Bitter Blade
+|
+|upkeep
+|turn|18
+|
+|t:|1798729281
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Farigiraf|Thunderbolt|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-end|p2a: Ceruledge|move: Heal Block
+|upkeep
+|turn|19
+|
+|t:|1798729284
+|move|p2a: Ceruledge|Ally Switch||[still]
+|-fail|p2a: Ceruledge|move: Ally Switch
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-damage|p2a: Ceruledge|41/150
+|-start|p2a: Ceruledge|move: Heal Block
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|20
+|
+|t:|1798729286
+|move|p2a: Ceruledge|Ally Switch||[still]
+|-fail|p2a: Ceruledge
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-end|p2a: Ceruledge|move: Heal Block
+|upkeep
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|78/150|[from] item: Sitrus Berry
+|turn|21
+|
+|t:|1798729288
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-damage|p2a: Ceruledge|33/150
+|-start|p2a: Ceruledge|move: Heal Block
+|cant|p2a: Ceruledge|move: Heal Block|Bitter Blade
+|
+|upkeep
+|turn|22
+|
+|t:|1798729290
+|move|p2a: Ceruledge|Shadow Sneak||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Shadow Sneak|[of] p2a: Ceruledge
+|move|p1a: Farigiraf|Thunderbolt|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Opponent

@@ -1,0 +1,146 @@
+|t:|1798413066
+|gametype|doubles
+|player|p1|Opponent|169|1635
+|player|p2|StockvishMetagross|170|1744
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Scovillain, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798413097
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Scovillain|Scovillain, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798413122
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p1a: Scovillain|Scovillain-Mega, L50, M
+|-mega|p1a: Scovillain|Scovillain|Scovillainite
+|move|p1b: Garchomp|Dragon Claw|p2a: Basculegion
+|-damage|p2a: Basculegion|102/210
+|move|p1a: Scovillain|Overheat|p2a: Basculegion|[miss]
+|-miss|p1a: Scovillain|p2a: Basculegion
+|move|p2b: Indeedee|Psychic|p1b: Garchomp
+|-damage|p1b: Garchomp|55/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798413149
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Basculegion|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|51/100
+|-unboost|p1b: Kingambit|def|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p1a: Scovillain|Leech Seed|p2b: Indeedee
+|-start|p2b: Indeedee|move: Leech Seed
+|
+|-damage|p2b: Indeedee|155/177|[from] Leech Seed|[of] p1a: Scovillain
+|upkeep
+|turn|3
+|
+|t:|1798413175
+|move|p1a: Scovillain|Rage Powder|p1a: Scovillain
+|-singleturn|p1a: Scovillain|move: Rage Powder
+|move|p2a: Basculegion|Liquidation|p1a: Scovillain
+|-damage|p1a: Scovillain|30/100
+|-status|p2a: Basculegion|brn|[from] ability: Spicy Spray|[of] p1a: Scovillain
+|move|p2b: Indeedee|Psychic|p1a: Scovillain
+|-damage|p1a: Scovillain|0 fnt
+|-status|p2b: Indeedee|brn|[from] ability: Spicy Spray|[of] p1a: Scovillain
+|faint|p1a: Scovillain
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Kingambit|42/100|[from] item: Life Orb
+|
+|-damage|p2b: Indeedee|144/177 brn|[from] brn
+|upkeep
+|
+|t:|1798413195
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798413209
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Sneasler|Fake Out|p2a: Dragonite
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p2a: Dragonite|155/168
+|cant|p2a: Dragonite|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|-damage|p1b: Kingambit|32/100|[from] item: Life Orb
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|-damage|p2b: Indeedee|122/177 brn|[from] Leech Seed|[of] p1a: Sneasler
+|-damage|p2b: Indeedee|111/177 brn|[from] brn
+|upkeep
+|
+|t:|1798413209
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798413222
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2b: Indeedee|Psychic|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-damage|p2b: Indeedee|89/177 brn|[from] Leech Seed|[of] p1a: Sneasler
+|-damage|p2b: Indeedee|78/177 brn|[from] brn
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798413223
+|switch|p1b: Garchomp|Garchomp, L50, M|55/100
+|turn|6
+|
+|t:|1798413229
+|move|p1a: Sneasler|Protect||[still]
+|-fail|p1a: Sneasler
+|move|p2a: Kingambit|Sucker Punch|p1b: Garchomp
+|-damage|p1b: Garchomp|11/100
+|-damage|p2a: Kingambit|182/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2b: Indeedee|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Garchomp|Dragon Claw|p2b: Indeedee
+|-damage|p2b: Indeedee|5/177 brn
+|-damage|p1b: Garchomp|0 fnt|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p1b: Garchomp
+|
+|win|StockvishMetagross

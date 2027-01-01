@@ -70,6 +70,16 @@ function compare(battle, tracker, sideId) {
       // (Showdown drops the lock of an item given away only at the next turn's start)
       if (p.volatiles.choicelock && side.id === sideId && /^choice/.test(p.item)) eq(`${who} choicelock`, m.choiceLock, p.volatiles.choicelock.move);
       if (/^choice/.test(p.item) && !p.volatiles.choicelock && m.lastMove && m.itemKnown) eq(`${who} new item`, m.itemIsNew, true);
+      const ls = p.volatiles.leechseed, src = ls && ls.sourceSlot;   // 'p2a'
+      eq(`${who} leechseed`, tracker.volatileStrings(m).find(x => x.startsWith('leechseed')),
+        ls ? `leechseed:${src.charCodeAt(2) - 97}${src.slice(0, 2) === side.id ? ':ally' : ''}` : undefined);
+      for (const k of ['glaiverush', 'destinybond', 'curse']) eq(`${who} ${k}`, !!m.volatiles[k], !!p.volatiles[k]);
+      const pt = p.volatiles.partiallytrapped, mt = m.volatiles.partiallytrapped;
+      eq(`${who} bound`, !!mt, !!pt);
+      if (pt && mt) {
+        if (![mt.turns, mt.turns + 1].includes(pt.duration)) errs.push(`t${turn} ${who} bound turns: ${mt.turns} vs ${pt.duration}`);
+        if (pt.source.isActive && pt.source.side !== side) eq(`${who} bound by`, mt.slot, pt.source.position);
+      }
       if (p.volatiles.perishsong) {
         eq(`${who} perish`, m.volatiles.perishsong ? m.volatiles.perishsong.turns : 0, p.volatiles.perishsong.duration);
       }
@@ -372,4 +382,126 @@ test('a player who leaves the room keeps their name', () => {
   const t = new Tracker({perspective: null});
   for (const l of ['|player|p1|Ann|1|', '|player|p2|Bob|2|', '|player|p1|', '|player|p2||']) t.feed(l);
   assert.deepStrictEqual([t.sides.p1.name, t.sides.p2.name], ['Ann', 'Bob']);
+});
+
+test('a disguised Zoroark and the Pokémon it looks like stay apart when both are out', () => {
+  const mon = (name, details, hp, ability) => ({ident: `p2: ${name}`, details, condition: hp, baseAbility: ability, ability, moves: [], stats: {}});
+  const request = {side: {id: 'p2', pokemon: [mon('Zoroark', 'Zoroark-Hisui, L50, M', '132/132', 'illusion'),
+    mon('Whimsicott', 'Whimsicott, L50, M', '137/137', 'prankster'), mon('Regidrago', 'Regidrago, L50', '277/277', 'dragonsmaw')]}};
+  const log = hp => ['|poke|p2|Zoroark-Hisui, L50, M|', '|poke|p2|Whimsicott, L50, M|', '|poke|p2|Regidrago, L50|',
+    `|switch|p2a: Regidrago|Regidrago, L50|${hp(132)}`, `|switch|p2b: Whimsicott|Whimsicott, L50, M|${hp(137)}`, '|turn|1',
+    '|move|p2a: Regidrago|Flamethrower|p1b: Kingambit', '|upkeep', '|turn|2', `|switch|p2b: Regidrago|Regidrago, L50|${hp(277)}`,
+    '|move|p2b: Regidrago|Dragon Pulse|p1a: Kingambit', '|move|p2a: Regidrago|Protect|p2a: Regidrago', '|-singleturn|p2a: Regidrago|Protect', '|upkeep', '|turn|3'];
+  const {Tracker} = require('../tracker');
+  const sees = {p2: new Tracker({perspective: 'p2'}), p1: new Tracker({perspective: 'p1'})};
+  sees.p2.applyRequest(request);
+  sees.p2.feedAll(log(m => `${m}/${m}`)); sees.p1.feedAll(log(() => '100/100'));
+  for (const [who, t] of Object.entries(sees)) {
+    const [a, b] = t.sides.p2.active;
+    assert.deepStrictEqual([a.name, b.name], ['Zoroark', 'Regidrago'], who);
+    assert.deepStrictEqual([a.moves, a.lastMove, a.protectCount], [['flamethrower', 'protect'], 'protect', 1], who);
+    assert.deepStrictEqual([b.moves, b.lastMove, b.protectCount], [['dragonpulse'], 'dragonpulse', 0], who);
+    t.feedAll(['|replace|p2a: Zoroark|Zoroark-Hisui, L50, M', '|move|p2a: Zoroark|Bitter Malice|p1a: Kingambit']);
+    assert.deepStrictEqual([t.sides.p2.active[0], a.lastMove, t.sides.p2.mons.length], [a, 'bittermalice', 3], who);
+  }
+});
+
+const SEED_TEAM = `Whimsicott @ Leftovers
+Ability: Prankster
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Leech Seed
+- U-turn
+- Substitute
+- Protect
+
+Venusaur @ Sitrus Berry
+Ability: Overgrow
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Leech Seed
+- Sludge Bomb
+- Protect
+- Amnesia
+
+Espeon @ Lum Berry
+Ability: Magic Bounce
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Baton Pass
+- Substitute
+- Psychic
+- Protect
+
+Hatterene @ Focus Sash
+Ability: Magic Bounce
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Psychic
+- Protect
+- Calm Mind
+- Dazzling Gleam
+
+Trevenant @ Mental Herb
+Ability: Natural Cure
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Leech Seed
+- Protect
+- Will-O-Wisp
+- Horn Leech
+
+Meganium @ White Herb
+Ability: Overgrow
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Leech Seed
+- Protect
+- Light Screen
+- Petal Dance`;
+
+test('Leech Seed and the slot it was planted from (U-turn, Baton Pass, Magic Bounce)', async () => {
+  const errs = await check(24, randomPlayer, randomPlayer, 4000, () => [SDTeams.import(SEED_TEAM), SDTeams.import(SEED_TEAM)]);
+  assert.deepStrictEqual(errs.slice(0, 20), []);
+});
+
+const BIND_TEAM = `Baxcalibur @ Leftovers
+Ability: Thermal Exchange
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Glaive Rush
+- Protect
+- Ice Shard
+- Substitute
+
+Gengar @ Focus Sash
+Ability: Cursed Body
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Destiny Bond
+- Curse
+- Protect
+- Shadow Ball
+
+Politoed @ Sitrus Berry
+Ability: Drizzle
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Whirlpool
+- Protect
+- Perish Song
+- Ice Beam
+
+Houndoom @ Lum Berry
+Ability: Flash Fire
+EVs: 32 HP / 32 Def / 2 SpD
+Bold Nature
+- Fire Spin
+- Destiny Bond
+- Protect
+- Snarl`;
+
+test('Glaive Rush, Destiny Bond, Curse and binding moves', async () => {
+  const errs = await check(40, randomPlayer, randomPlayer, 4500, () => [SDTeams.import(BIND_TEAM), SDTeams.import(BIND_TEAM)]);
+  assert.deepStrictEqual(errs.slice(0, 20), []);
 });

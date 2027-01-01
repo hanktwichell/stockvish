@@ -1,0 +1,129 @@
+|t:|1798569874
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1919
+|player|p2|Opponent|1|1969
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798569883
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798569885
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|56/100
+|move|p2b: Regidrago|Draco Meteor|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|7/207
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798569888
+|move|p1a: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|10/100
+|move|p2b: Regidrago|Draco Meteor|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Sneasler
+|move|p2a: Sneasler|Rock Slide|p1a: Kingambit|[miss]
+|-miss|p2a: Sneasler|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798569889
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798569891
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2a: Sneasler|Rock Slide|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Basculegion|163/210
+|faint|p1a: Kingambit
+|move|p1b: Basculegion|Liquidation|p2a: Sneasler
+|-enditem|p2a: Sneasler|Focus Sash
+|-damage|p2a: Sneasler|1/100
+|
+|upkeep
+|
+|t:|1798569891
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|turn|4
+|
+|t:|1798569894
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|137/168
+|-damage|p1b: Basculegion|117/210
+|cant|p1a: Dragonite|flinch
+|move|p1b: Basculegion|Liquidation|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798569896
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Basculegion|[spread] p1b
+|-activate|p1a: Dragonite|move: Protect
+|-damage|p1b: Basculegion|71/210
+|move|p1b: Basculegion|Liquidation|p2b: Farigiraf
+|-damage|p2b: Farigiraf|52/100
+|move|p2b: Farigiraf|Thunderbolt|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|turn|6
+|
+|t:|1798569899
+|move|p2a: Sneasler|Rock Slide|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|55/168
+|move|p1a: Dragonite|Dragon Pulse|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Farigiraf|Psychic|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|win|Opponent

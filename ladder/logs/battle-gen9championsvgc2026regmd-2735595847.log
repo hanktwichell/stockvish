@@ -1,0 +1,151 @@
+|t:|1798476873
+|gametype|doubles
+|player|p1|Opponent|170|1892
+|player|p2|StockvishTyranitar|265|2002
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798476881
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798476884
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Farigiraf|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Dragonite|Heat Wave|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Indeedee|57/100
+|-damage|p1b: Sneasler|63/100
+|-status|p1b: Sneasler|brn
+|move|p1a: Indeedee|Psyshock|p2b: Dragonite
+|-damage|p2b: Dragonite|140/168
+|
+|-damage|p1b: Sneasler|57/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798476887
+|move|p1b: Sneasler|Rock Slide|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Farigiraf|200/224
+|-damage|p2b: Dragonite|108/168
+|move|p2b: Dragonite|Dragon Pulse|p1a: Indeedee
+|-damage|p1a: Indeedee|11/100
+|move|p1a: Indeedee|Psyshock|p2b: Dragonite
+|-damage|p2b: Dragonite|56/168
+|move|p2a: Farigiraf|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798476888
+|switch|p1b: Armarouge|Armarouge, L50, M|100/100
+|turn|3
+|
+|t:|1798476890
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Armarouge|Protect|p1b: Armarouge
+|-singleturn|p1b: Armarouge|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Armarouge
+|-activate|p1b: Armarouge|move: Protect
+|move|p2a: Farigiraf|Psychic|p1b: Armarouge
+|-activate|p1b: Armarouge|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798476893
+|switch|p1b: Indeedee|Indeedee-F, L50, F|11/100
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Farigiraf|Psychic|p1b: Indeedee
+|-resisted|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|upkeep
+|
+|t:|1798476894
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Armarouge|Armarouge, L50, M|100/100
+|turn|5
+|
+|t:|1798476897
+|move|p1b: Armarouge|Protect|p1b: Armarouge
+|-singleturn|p1b: Armarouge|Protect
+|move|p2a: Farigiraf|Psychic|p1b: Armarouge
+|-activate|p1b: Armarouge|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Armarouge
+|-activate|p1b: Armarouge|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798476897
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798476899
+|move|p2b: Kingambit|Sucker Punch|p1b: Armarouge
+|-supereffective|p1b: Armarouge|1
+|-damage|p1b: Armarouge|13/100
+|-ability|p1b: Armarouge|Weak Armor|boost
+|-unboost|p1b: Armarouge|def|1
+|-boost|p1b: Armarouge|spe|2
+|move|p2a: Sneasler|Dire Claw|p1b: Armarouge
+|-damage|p1b: Armarouge|0 fnt
+|faint|p1b: Armarouge
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|upkeep
+|turn|7
+|
+|t:|1798476901
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|-damage|p2a: Sneasler|125/155|[from] item: Life Orb
+|
+|win|StockvishTyranitar

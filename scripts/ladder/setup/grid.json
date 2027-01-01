@@ -11,138 +11,57 @@
  },
  "combos": [
   {
-   "file": "team-00.txt",
-   "arm": "greedy",
-   "before": 208,
-   "per": 328,
-   "weight": 4
-  },
-  {
-   "file": "team-00.txt",
-   "arm": "cautious",
-   "before": 196,
-   "per": 316,
-   "weight": 4
-  },
-  {
-   "file": "team-01.txt",
-   "arm": "greedy",
-   "before": 199,
-   "per": 319,
-   "weight": 4
-  },
-  {
-   "file": "team-01.txt",
-   "arm": "lookahead",
-   "before": 0,
-   "per": 120
-  },
-  {
    "file": "team-01.txt",
    "arm": "cautious",
    "before": 0,
-   "per": 120,
+   "per": 250,
    "weight": 4
-  },
-  {
-   "file": "team-03.txt",
-   "arm": "greedy",
-   "before": 0,
-   "per": 120
-  },
-  {
-   "file": "team-03.txt",
-   "arm": "lookahead",
-   "before": 0,
-   "per": 120
-  },
-  {
-   "file": "team-03.txt",
-   "arm": "cautious",
-   "before": 0,
-   "per": 120
-  },
-  {
-   "file": "team-03.txt",
-   "arm": "erratic",
-   "before": 0,
-   "per": 120
   },
   {
    "file": "team-09.txt",
    "arm": "greedy",
    "before": 0,
-   "per": 120,
+   "per": 250,
    "weight": 4
-  },
-  {
-   "file": "team-09.txt",
-   "arm": "lookahead",
-   "before": 0,
-   "per": 120
   },
   {
    "file": "team-09.txt",
    "arm": "cautious",
    "before": 0,
-   "per": 120,
+   "per": 250,
    "weight": 4
   },
   {
    "file": "team-09.txt",
    "arm": "erratic",
    "before": 0,
-   "per": 120
-  },
-  {
-   "file": "team-10.txt",
-   "arm": "greedy",
-   "before": 8,
-   "per": 128
+   "per": 250
   },
   {
    "file": "x-match-basculegion.txt",
    "arm": "greedy",
    "before": 0,
-   "per": 120,
+   "per": 250,
    "weight": 4
-  },
-  {
-   "file": "x-match-basculegion.txt",
-   "arm": "lookahead",
-   "before": 0,
-   "per": 120
   },
   {
    "file": "x-match-basculegion.txt",
    "arm": "cautious",
    "before": 0,
-   "per": 120,
+   "per": 250,
    "weight": 4
   },
   {
    "file": "x-weather-charizard-sun.txt",
    "arm": "greedy",
    "before": 0,
-   "per": 120
-  },
-  {
-   "file": "x-weather-charizard-sun.txt",
-   "arm": "lookahead",
-   "before": 0,
-   "per": 120
+   "per": 250
   },
   {
    "file": "x-weather-charizard-sun.txt",
    "arm": "cautious",
    "before": 0,
-   "per": 120
-  },
-  {
-   "file": "x-weather-charizard-sun.txt",
-   "arm": "erratic",
-   "before": 0,
-   "per": 120
+   "per": 250
   }
  ]
 }

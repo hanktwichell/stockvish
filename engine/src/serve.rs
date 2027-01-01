@@ -385,6 +385,8 @@ fn allowed_choices(b: &crate::state::Battle, side: usize, choices: &[crate::sim:
 /// choices the request allows, and the search's settings.
 pub type Mover = fn(&[crate::state::Battle], usize, &[crate::sim::choice::Choice], &SearchParams) -> crate::search::SearchResult;
 pub static MOVER: std::sync::OnceLock<Mover> = std::sync::OnceLock::new();
+/// How many guesses at what is hidden the referee plays on.
+const REFEREE_GUESSES: usize = 16;
 /// How many guesses such a mover gets.
 const MOVER_GUESSES: usize = 6;
 
@@ -523,10 +525,27 @@ fn go(
             }
         }
     }
-    let pick = match crate::search::style::Style::from_env() {
+    let mut pick = match crate::search::style::Style::from_env() {
         Some(st) => crate::search::style::pick(st, b, p.side, &r, rng),
         None => pick_choice(&r, rng),
     };
+    // another engine's move in the state (`second`): the referee plays both on, and ours has to be better by its margin
+    if let (Some((margin, games)), Some(second)) = (crate::search::referee::from_env(), json.get("second").and_then(|x| x.as_str())) {
+        let other = legal.iter().find(|c| b.choice_string(p.side, c) == second);
+        if let Some(&other) = other.filter(|c| c.slots != pick.slots && b.request == RequestKind::Move) {
+            let guesses: Vec<crate::state::Battle> = match determinizations(json, crate::position::guesses_wanted(b, REFEREE_GUESSES), rng.next_u64()) {
+                Ok(ps) => ps.into_iter().map(|q| q.battle).filter(|q| q.request == b.request).collect(),
+                Err(_) => vec![*b],
+            };
+            if let Some(rep) = crate::search::referee::Replies::new(&guesses, 1 - p.side) {
+                let d = *crate::search::referee::compare(&rep, p.side, [pick, other], games, "play:human", rng.next_u64()).last().unwrap();
+                writeln!(out, "info referee {:+.3} {} against {}", d, b.choice_string(p.side, &pick), second).ok();
+                if d <= margin {
+                    pick = other;
+                }
+            }
+        }
+    }
     writeln!(
         out,
         "info sims {} rows {} cols {} dets {} value {:.3} time {} human {:.3}",
@@ -540,10 +559,17 @@ fn go(
     )
     .ok();
     writeln!(out, "bestmove {}", b.choice_string(p.side, &pick)).ok();
-    let mut pol: Vec<(f32, String)> =
-        r.choices.iter().zip(&r.policy).filter(|(_, &q)| q >= 0.01).map(|(c, &q)| (q, b.choice_string(p.side, c))).collect();
+    // $VGC_POLICY_VALUES: every choice with what the search makes of it (`v`), for a client that asks for a second opinion
+    let values = std::env::var("VGC_POLICY_VALUES").is_ok() && r.row_values.len() == r.choices.len();
+    let mut pol: Vec<(f32, String, f32)> = (0..r.choices.len())
+        .filter(|&i| if values { r.row_values[i] > f32::MIN } else { r.policy[i] >= 0.01 })
+        .map(|i| (r.policy[i], b.choice_string(p.side, &r.choices[i]), if values { r.row_values[i] } else { 0.0 }))
+        .collect();
     pol.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
-    let js: Vec<String> = pol.iter().map(|(q, c)| format!("{{\"choice\":\"{c}\",\"p\":{q:.3}}}")).collect();
+    let js: Vec<String> = pol
+        .iter()
+        .map(|(q, c, v)| if values { format!("{{\"choice\":\"{c}\",\"p\":{q:.3},\"v\":{v:.4}}}") } else { format!("{{\"choice\":\"{c}\",\"p\":{q:.3}}}") })
+        .collect();
     writeln!(out, "policy [{}]", js.join(",")).ok();
     // only a turn's own choice is what `oppdid` reports on (not a switch in the middle of the turn)
     (b.request == RequestKind::Move).then(|| (*b, p.side, r))

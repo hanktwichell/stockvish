@@ -1,0 +1,160 @@
+|t:|1798487060
+|gametype|doubles
+|player|p1|Opponent|170|1802
+|player|p2|StockvishTyranitar|265|2087
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798487068
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Camerupt|Camerupt, L50, M|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798487071
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Camerupt|Protect|p1a: Camerupt
+|-singleturn|p1a: Camerupt|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|25/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798487072
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|2
+|
+|t:|1798487074
+|detailschange|p1a: Camerupt|Camerupt-Mega, L50, M
+|-mega|p1a: Camerupt|Camerupt|Cameruptite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p1a: Camerupt|Heat Wave|p2b: Sneasler|[spread] 
+|-activate|p2a: Dragonite|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p2b: Sneasler|149/155|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798487076
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Dragonite|Dragon Pulse|p1a: Camerupt
+|-damage|p1a: Camerupt|52/100
+|move|p1a: Camerupt|Heat Wave|p2a: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|146/168
+|-damage|p2b: Farigiraf|119/224
+|
+|-heal|p2b: Farigiraf|133/224|[from] Grassy Terrain
+|-heal|p1a: Camerupt|58/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798487081
+|move|p1a: Camerupt|Protect|p1a: Camerupt
+|-singleturn|p1a: Camerupt|Protect
+|move|p2a: Dragonite|Heat Wave|p1b: Kingambit|[spread] p1b
+|-activate|p1a: Camerupt|move: Protect
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|46/100
+|move|p2b: Farigiraf|Psychic|p1a: Camerupt
+|-activate|p1a: Camerupt|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Dragonite
+|-damage|p2a: Dragonite|70/168
+|
+|-heal|p2b: Farigiraf|147/224|[from] Grassy Terrain
+|-heal|p1b: Kingambit|52/100|[from] Grassy Terrain
+|-heal|p1a: Camerupt|64/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798487083
+|move|p2a: Dragonite|Heat Wave|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Camerupt|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Camerupt|51/100
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2b: Farigiraf|Psychic|p1a: Camerupt
+|-damage|p1a: Camerupt|16/100
+|move|p1a: Camerupt|Heat Wave|p2b: Farigiraf|[spread] p2a
+|-miss|p1a: Camerupt|p2b: Farigiraf
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|28/168
+|
+|-heal|p2b: Farigiraf|161/224|[from] Grassy Terrain
+|-heal|p1a: Camerupt|23/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798487083
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|turn|6
+|
+|t:|1798487085
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Dragonite|Heat Wave|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Camerupt|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Camerupt|8/100
+|-damage|p1b: Rillaboom|37/100
+|move|p1b: Rillaboom|U-turn|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|8/168
+|move|p1a: Camerupt|Earth Power|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|-heal|p1b: Rillaboom|42/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|175/224|[from] Grassy Terrain
+|-heal|p1a: Camerupt|14/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798487088
+|move|p2b: Farigiraf|Helping Hand|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Dragonite|Heat Wave|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Camerupt|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Camerupt|0 fnt
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1a: Camerupt
+|faint|p1b: Rillaboom
+|
+|win|StockvishTyranitar

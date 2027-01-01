@@ -1,0 +1,154 @@
+|t:|1798397416
+|gametype|doubles
+|player|p1|Opponent|265|1781
+|player|p2|Stockvishy|170|1636
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798397443
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798397453
+|move|p2b: Rillaboom|Fake Out|p1b: Garchomp
+|-damage|p1b: Garchomp|84/100
+|-damage|p2b: Rillaboom|179/204|[from] ability: Rough Skin|[of] p1b: Garchomp
+|cant|p1b: Garchomp|flinch
+|move|p2a: Arcanine|Head Smash|p1b: Garchomp|[miss]
+|-miss|p2a: Arcanine|p1b: Garchomp
+|move|p1a: Heatran|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|2
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Arcanine|181/202
+|-damage|p2b: Rillaboom|45/204
+|
+|-heal|p1b: Garchomp|90/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|193/202|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|57/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798397464
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Garchomp|Dragon Pulse|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1a: Heatran|Earth Power|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|
+|-heal|p2a: Arcanine|202/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798397466
+|switch|p2b: Annihilape|Annihilape, L50, M|187/187
+|turn|3
+|
+|t:|1798397477
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Garchomp|Earth Power|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/202
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|move|p2a: Arcanine|Flare Blitz|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|53/100
+|
+|-heal|p2a: Arcanine|13/202|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798397487
+|move|p1b: Garchomp|Dragon Pulse|p2b: Annihilape
+|-damage|p2b: Annihilape|99/187
+|move|p1a: Basculegion|Wave Crash|p2b: Annihilape
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|-damage|p1a: Basculegion|83/100|[from] Recoil
+|move|p2a: Arcanine|Head Smash|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-heal|p2a: Arcanine|25/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798397488
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798397498
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Heatran
+|-crit|p1a: Heatran
+|-damage|p1a: Heatran|34/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Arcanine|Head Smash|p1a: Heatran|[miss]
+|-miss|p2a: Arcanine|p1a: Heatran
+|move|p1a: Heatran|Earth Power|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|-heal|p1a: Heatran|40/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|199/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798397508
+|move|p2b: Kingambit|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2b: Kingambit|179/207|[from] item: Life Orb
+|move|p1b: Garchomp|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|39/207
+|
+|upkeep
+|
+|t:|1798397509
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1798397512
+|move|p1a: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|29/207
+|move|p1b: Garchomp|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

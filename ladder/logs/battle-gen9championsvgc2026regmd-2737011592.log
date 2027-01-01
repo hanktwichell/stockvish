@@ -1,0 +1,226 @@
+|t:|1798733205
+|gametype|doubles
+|player|p1|Opponent|101|2012
+|player|p2|StockvishTyranitar|265|2135
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798733213
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Ceruledge|Ceruledge, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Rillaboom|Rillaboom, L50, F|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798733215
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Ceruledge|atk|1
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|169/202
+|
+|-heal|p2b: Incineroar|181/202|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798733217
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Incineroar|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|96/100
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Floette|Moonblast|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|59/100
+|cant|p1b: Kingambit|flinch
+|
+|-heal|p1a: Ceruledge|65/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|193/202|[from] Grassy Terrain
+|-heal|p1b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798733220
+|switch|p2b: Sneasler|Sneasler, L50, M|177/177
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Ceruledge|Bitter Blade|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1b: Kingambit|Iron Head|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p1a: Ceruledge|71/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798733223
+|switch|p2a: Incineroar|Incineroar, L50, M|193/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Ceruledge|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Sneasler|Close Combat|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p1a: Kingambit|Iron Head|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|106/202
+|
+|-heal|p1b: Ceruledge|77/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|118/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798733227
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Incineroar|Fake Out|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p2b: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Basculegion|82/100
+|-damage|p1b: Staraptor|67/100
+|
+|-heal|p1a: Basculegion|88/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|130/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798733232
+|switch|p2a: Rillaboom|Rillaboom, L50, F|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|39/100
+|-status|p1b: Staraptor|slp
+|cant|p1b: Staraptor|slp
+|move|p1a: Basculegion|Liquidation|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|119/175
+|
+|-heal|p1a: Basculegion|94/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|129/175|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798733235
+|switch|p2a: Floette|Floette-Mega, L50, F|181/181
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|12/100 slp
+|-curestatus|p1b: Staraptor|slp|[msg]
+|move|p1b: Staraptor|Brave Bird|p2a: Floette
+|-damage|p2a: Floette|79/181
+|-damage|p1b: Staraptor|0 fnt|[from] Recoil
+|faint|p1b: Staraptor
+|
+|-heal|p1a: Basculegion|100/100|[from] Grassy Terrain
+|-heal|p2a: Floette|90/181|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798733238
+|switch|p1b: Ceruledge|Ceruledge, L50, F|77/100
+|turn|8
+|
+|t:|1798733240
+|move|p2b: Sneasler|Rock Slide|p1b: Ceruledge|[spread] p1a,p1b
+|-crit|p1a: Basculegion
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1a: Basculegion|55/100
+|-damage|p1b: Ceruledge|44/100
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|69/100|[from] item: Sitrus Berry
+|move|p1a: Basculegion|Liquidation|p2a: Floette
+|-crit|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|93/177
+|-heal|p1b: Ceruledge|92/100|[from] drain|[of] p2b: Sneasler
+|
+|-heal|p2b: Sneasler|104/177|[from] Grassy Terrain
+|-heal|p1a: Basculegion|61/100|[from] Grassy Terrain
+|-heal|p1b: Ceruledge|98/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798733241
+|switch|p2a: Rillaboom|Rillaboom, L50, F|129/175
+|turn|9
+|
+|t:|1798733245
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|66/100
+|move|p2a: Rillaboom|High Horsepower|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-heal|p2b: Sneasler|115/177|[from] Grassy Terrain
+|-heal|p1a: Basculegion|67/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|139/175|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798733246
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|10
+|
+|t:|1798733249
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|
+|win|StockvishTyranitar

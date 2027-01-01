@@ -1,0 +1,34 @@
+--- a/salamence/src/preview.rs
++++ b/salamence/src/preview.rs
+@@ -65,13 +65,20 @@
+     let mut sub = |n: usize| { let mut o = options(n); if subset > 0 && o.len() > subset { for i in 0..subset { let j = i + r.random((o.len() - i) as u32) as usize; o.swap(i, j); } o.truncate(subset); } o };
+     let a = [sub(worlds[0].1.sides[0].n as usize), sub(worlds[0].1.sides[1].n as usize)];
+     let n = [a[0].len(), a[1].len()];
+-    let tot: f32 = worlds.iter().map(|w| w.0).sum();
+     let mut g = Game::new(n);
+     let k = n[1];
+     // the net's value of every start; one chance sample per world (only entry effects are random here)
+     let s0 = r.next_u64();
+     let top = (0..worlds.len()).max_by(|&a, &b| worlds[a].0.total_cmp(&worlds[b].0)).unwrap(); let mut own = vec![0f32; n[0] * k];
+-    for (q, (w, b)) in worlds.iter().enumerate() { for i in 0..n[0] { let row: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect(); for (j, v) in net.values(&row.iter().collect::<Vec<_>>(), st).into_iter().enumerate() { g.m[i * k + j] += w / tot * v; if q == top { own[i * k + j] = v } } } if st.full() { *st = Store::new() } if t0.elapsed() > time { break; } }
++    // the likeliest world first; the others only while the searches below keep most of the time, on a busy machine too
++    let mut order: Vec<usize> = (0..worlds.len()).collect(); order.swap(0, top); let mut all = 0f32;
++    for q in order {
++        if all > 0.0 && t0.elapsed() * 4 > time { break; }
++        let (w, b) = &worlds[q]; all += w;
++        for i in 0..n[0] { let row: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect(); for (j, v) in net.values(&row.iter().collect::<Vec<_>>(), st).into_iter().enumerate() { g.m[i * k + j] += w * v; if q == top { own[i * k + j] = v } } }
++        if st.full() { *st = Store::new() }
++    }
++    g.m.iter_mut().for_each(|x| *x /= all);
+     if let Some((net, st)) = wide {
+         let b = &worlds[top].1;
+         for i in 0..n[0] { let row: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect(); for (j, v) in net.values(&row.iter().collect::<Vec<_>>(), st).into_iter().enumerate() { let q = i * k + j; g.m[q] = (g.m[q] + v - own[q]).clamp(0.0, 1.0) } }
+@@ -83,7 +90,7 @@
+     // `look`: a second opinion of every start by a network that learnt from ladder games; the searches correct the first only
+     let eye: Option<(f32, Vec<f32>)> = look.map(|(share, n2, st2)| {
+         let mut l = vec![0f32; n[0] * k]; let mut all = 0f32;
+-        for (w, b) in worlds { if all > 0.0 && t0.elapsed() * 2 > time { break; } for i in 0..n[0] { let row: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect(); for (j, v) in n2.values(&row.iter().collect::<Vec<_>>(), st2).into_iter().enumerate() { l[i * k + j] += w * v } } all += w; if st2.full() { *st2 = Store::new() } }
++        for q in std::iter::once(top).chain((0..worlds.len()).filter(|q| *q != top)) { let (w, b) = &worlds[q]; if all > 0.0 && t0.elapsed() * 5 > time * 2 { break; } for i in 0..n[0] { let row: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect(); for (j, v) in n2.values(&row.iter().collect::<Vec<_>>(), st2).into_iter().enumerate() { l[i * k + j] += w * v } } all += w; if st2.full() { *st2 = Store::new() } }
+         l.iter_mut().for_each(|x| *x /= all); (share, l)
+     });
+     let blend = |m: Vec<f32>| -> Vec<f32> { match &eye { Some((s, l)) => m.iter().zip(l).map(|(m, l)| (1.0 - s) * m + s * l).collect(), None => m } };

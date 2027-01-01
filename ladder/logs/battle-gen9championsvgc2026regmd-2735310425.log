@@ -1,0 +1,282 @@
+|t:|1798418130
+|gametype|doubles
+|player|p1|Opponent|265|1655
+|player|p2|StockvishTyranitar|265|1913
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Blaziken, L50, F|
+|poke|p1|Latios, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798418156
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Blaziken|Blaziken, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|184/184
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Blaziken|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798418166
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Blaziken|Detect|p1a: Blaziken
+|-singleturn|p1a: Blaziken|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|47/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|72/100|[from] item: Sitrus Berry
+|move|p2a: Glimmora|Sludge Bomb|p1b: Farigiraf
+|-damage|p1b: Farigiraf|30/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-ability|p1a: Blaziken|Speed Boost|boost
+|-boost|p1a: Blaziken|spe|1
+|upkeep
+|turn|2
+|
+|t:|1798418176
+|switch|p1a: Latios|Latios, L50, M|100/100
+|move|p1b: Farigiraf|Psychic|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|92/182
+|move|p2a: Glimmora|Sludge Bomb|p1a: Latios
+|-damage|p1a: Latios|44/100
+|-status|p1a: Latios|psn
+|move|p2b: Staraptor|Close Combat|p1a: Latios
+|-resisted|p1a: Latios|1
+|-damage|p1a: Latios|6/100 psn
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-damage|p1a: Latios|0 fnt|[from] psn
+|faint|p1a: Latios
+|upkeep
+|
+|t:|1798418177
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1798418187
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Kingambit|Iron Head|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Farigiraf|Psychic|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798418198
+|move|p1a: Kingambit|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|46/182
+|move|p1b: Farigiraf|Psychic|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Glimmora|Power Gem|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|76/100
+|
+|upkeep
+|
+|t:|1798418200
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|5
+|
+|t:|1798418210
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|171/207
+|move|p1b: Farigiraf|Psychic|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|46/184
+|move|p2a: Glimmora|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|11/100
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798418220
+|switch|p1b: Blaziken|Blaziken, L50, F|100/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Glimmora
+|-crit|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798418221
+|switch|p2a: Ceruledge|Ceruledge, L50, F|182/182
+|switch|p1a: Farigiraf|Farigiraf, L50, M|30/100
+|-status|p1a: Farigiraf|psn
+|turn|7
+|
+|t:|1798418231
+|detailschange|p1b: Blaziken|Blaziken-Mega, L50, F
+|-mega|p1b: Blaziken|Blaziken|Blazikenite
+|move|p1a: Farigiraf|Helping Hand|p1b: Blaziken
+|-singleturn|p1b: Blaziken|Helping Hand|[of] p1a: Farigiraf
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Blaziken|Rock Slide|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|8/182
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|53/182|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Bitter Blade|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-heal|p2a: Ceruledge|87/182|[from] drain|[of] p1a: Farigiraf
+|faint|p1a: Farigiraf
+|
+|-ability|p1b: Blaziken|Speed Boost|boost
+|-boost|p1b: Blaziken|spe|1
+|upkeep
+|turn|8
+|
+|t:|1798418241
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Blaziken
+|-resisted|p1b: Blaziken|1
+|-damage|p1b: Blaziken|66/100
+|move|p1b: Blaziken|Rock Slide|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Ceruledge|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|152/207
+|
+|-ability|p1b: Blaziken|Speed Boost|boost
+|-boost|p1b: Blaziken|spe|1
+|upkeep
+|turn|9
+|
+|t:|1798418251
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Blaziken
+|-damage|p1b: Blaziken|35/100
+|move|p2b: Kingambit|Sucker Punch|p1b: Blaziken
+|-resisted|p1b: Blaziken|1
+|-damage|p1b: Blaziken|1/100
+|move|p1b: Blaziken|Rock Slide|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Ceruledge|0 fnt
+|-damage|p2b: Kingambit|132/207
+|faint|p2a: Ceruledge
+|
+|-ability|p1b: Blaziken|Speed Boost|boost
+|-boost|p1b: Blaziken|spe|1
+|upkeep
+|turn|10
+|
+|t:|1798418254
+|move|p1b: Blaziken|Detect|p1b: Blaziken
+|-singleturn|p1b: Blaziken|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-ability|p1b: Blaziken|Speed Boost|boost
+|-boost|p1b: Blaziken|spe|1
+|upkeep
+|turn|11
+|
+|t:|1798418257
+|move|p1b: Blaziken|Detect|p1b: Blaziken
+|-singleturn|p1b: Blaziken|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-ability|p1b: Blaziken|Speed Boost|boost
+|-boost|p1b: Blaziken|spe|1
+|upkeep
+|turn|12
+|
+|t:|1798418259
+|move|p1b: Blaziken|Detect||[still]
+|-fail|p1b: Blaziken
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-ability|p1b: Blaziken|Speed Boost|boost
+|-boost|p1b: Blaziken|spe|1
+|upkeep
+|turn|13
+|
+|t:|1798418261
+|move|p1b: Blaziken|Detect|p1b: Blaziken
+|-singleturn|p1b: Blaziken|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|14
+|
+|t:|1798418264
+|move|p1b: Blaziken|Detect|p1b: Blaziken
+|-singleturn|p1b: Blaziken|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|15
+|
+|t:|1798418266
+|move|p1b: Blaziken|Detect||[still]
+|-fail|p1b: Blaziken
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|16
+|
+|t:|1798418268
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Blaziken|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|17
+|
+|t:|1798418271
+|move|p1b: Blaziken|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Blaziken|def|1
+|-unboost|p1b: Blaziken|spd|1
+|faint|p2b: Kingambit
+|
+|win|Opponent

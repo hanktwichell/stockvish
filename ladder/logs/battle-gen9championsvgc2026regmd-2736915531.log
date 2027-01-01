@@ -1,0 +1,139 @@
+|t:|1798714677
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2210
+|player|p2|Opponent|170|2178
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798714680
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798714682
+|move|p2b: Sneasler|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|230/277
+|cant|p1a: Regidrago|flinch
+|move|p2a: Basculegion|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|119/207
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798714684
+|switch|p1b: Ceruledge|Ceruledge, L50, M|178/178
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-damage|p2b: Sneasler|13/100
+|move|p2b: Sneasler|Close Combat|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|
+|upkeep
+|turn|3
+|
+|t:|1798714686
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|move|p2a: Basculegion|Aqua Jet|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|58/178
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|102/178|[from] item: Sitrus Berry
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion|[spread] p2a
+|-immune|p2b: Sylveon
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sylveon
+|-crit|p2b: Sylveon
+|-damage|p2b: Sylveon|26/100
+|-heal|p1b: Ceruledge|170/178|[from] drain|[of] p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798714687
+|switch|p2a: Sneasler|Sneasler, L50, M|13/100
+|turn|4
+|
+|t:|1798714689
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p2a: Sneasler|Fake Out|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|-heal|p1b: Ceruledge|178/178|[from] drain|[of] p2b: Sylveon
+|faint|p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798714689
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|turn|5
+|
+|t:|1798714691
+|switch|p1a: Regidrago|Regidrago, L50|230/277
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Regidrago|[spread] p1a,p1b
+|-damage|p1a: Regidrago|109/277
+|-damage|p1b: Ceruledge|114/178
+|
+|upkeep
+|turn|6
+|
+|t:|1798714693
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1a: Regidrago|Dragon Pulse|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798714695
+|move|p2b: Salamence|Protect||[still]
+|-fail|p2b: Salamence
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Regidrago|Dragon Pulse|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|StockvishDragonite

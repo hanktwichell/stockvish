@@ -1,0 +1,159 @@
+|t:|1798473781
+|gametype|doubles
+|player|p1|Opponent|2|1854
+|player|p2|StockvishSalamence|102|2087
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798473789
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798473791
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p2a: Gholdengo|Make It Rain|p1a: Golisopod|[spread] p1a
+|-activate|p1b: Excadrill|move: Protect
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|63/100
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|148/164|[from] item: Life Orb
+|
+|-heal|p2a: Gholdengo|158/164|[from] Grassy Terrain
+|-heal|p1a: Golisopod|69/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798473793
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Rillaboom|Wood Hammer|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|42/100
+|-damage|p2b: Rillaboom|155/207|[from] Recoil
+|move|p1a: Golisopod|Leech Life|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|-heal|p1a: Golisopod|100/100|[from] drain|[of] p2b: Rillaboom
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Regidrago|48/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798473794
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|3
+|
+|t:|1798473796
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Regidrago|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2a: Staraptor
+|move|p2b: Arcanine|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p1b: Regidrago|54/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798473797
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|158/164
+|turn|4
+|
+|t:|1798473800
+|switch|p1b: Golisopod|Golisopod-Mega, L50, M|100/100
+|move|p1a: Excadrill|High Horsepower|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/172
+|move|p2b: Arcanine|Flare Blitz|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-enditem|p1a: Excadrill|Focus Sash
+|-damage|p1a: Excadrill|1/100
+|move|p2a: Gholdengo|Shadow Ball|p1b: Golisopod
+|-damage|p1b: Golisopod|46/100
+|-damage|p2a: Gholdengo|142/164|[from] item: Life Orb
+|
+|-heal|p1a: Excadrill|6/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|11/172|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|152/164|[from] Grassy Terrain
+|-heal|p1b: Golisopod|52/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798473802
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2b: Arcanine|Extreme Speed|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|move|p1b: Golisopod|Sucker Punch|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|2/164
+|move|p2a: Gholdengo|Shadow Ball|p1b: Golisopod
+|-damage|p1b: Golisopod|1/100
+|-damage|p2a: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p2a: Gholdengo
+|
+|-heal|p1a: Excadrill|12/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|21/172|[from] Grassy Terrain
+|-heal|p1b: Golisopod|6/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798473804
+|move|p2b: Arcanine|Extreme Speed|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|
+|upkeep
+|
+|t:|1798473806
+|switch|p1a: Regidrago|Regidrago, L50|54/100
+|turn|7
+|
+|t:|1798473808
+|move|p1b: Golisopod|Sucker Punch|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|win|Opponent

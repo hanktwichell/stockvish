@@ -1,0 +1,209 @@
+|t:|1798681923
+|gametype|doubles
+|player|p1|Opponent|266|1993
+|player|p2|Stockvish Bot|169|2043
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798681932
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|165/165
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798681934
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2a: Raichu|Zap Cannon|p1b: Floette
+|-damage|p1b: Floette|48/100
+|-status|p1b: Floette|par
+|move|p1a: Sneasler|Close Combat|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|move|p1b: Floette|Dazzling Gleam|p2b: Ceruledge|[spread] p2a,p2b
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Raichu|66/165
+|-damage|p2b: Ceruledge|139/178
+|
+|upkeep
+|turn|2
+|
+|t:|1798681937
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|move|p2a: Raichu|Zap Cannon|p1a: Incineroar
+|-damage|p1a: Incineroar|55/100
+|-status|p1a: Incineroar|par
+|move|p2b: Ceruledge|Bitter Blade|p1b: Floette
+|-damage|p1b: Floette|16/100 par
+|-heal|p2b: Ceruledge|165/178|[from] drain|[of] p1b: Floette
+|move|p1b: Floette|Draining Kiss|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-heal|p1b: Floette|47/100 par|[from] drain|[of] p2a: Raichu
+|faint|p2a: Raichu
+|
+|upkeep
+|
+|t:|1798681939
+|switch|p2a: Glimmora|Glimmora, L50, F|159/159
+|turn|3
+|
+|t:|1798681942
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Glimmora|Earth Power|p1a: Basculegion
+|-damage|p1a: Basculegion|63/100
+|cant|p1b: Floette|par
+|
+|upkeep
+|turn|4
+|
+|t:|1798681945
+|switch|p1a: Incineroar|Incineroar, L50, F|55/100 par
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Floette|Dazzling Gleam|p2a: Glimmora|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Kingambit|122/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|18/100 par
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|43/100 par|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|5
+|
+|t:|1798681950
+|move|p1a: Incineroar|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|115/207
+|move|p2a: Glimmora|Power Gem|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p1b: Floette|Dazzling Gleam|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|117/159
+|-damage|p2b: Kingambit|22/207
+|cant|p2b: Kingambit|flinch
+|
+|upkeep
+|
+|t:|1798681951
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|6
+|
+|t:|1798681955
+|switch|p1b: Basculegion|Basculegion, L50, M|63/100
+|switch|p2b: Ceruledge|Ceruledge, L50, F|165/178
+|move|p1a: Sneasler|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798681955
+|switch|p2a: Kingambit|Kingambit, L50, F|22/207
+|turn|7
+|
+|t:|1798681957
+|move|p1b: Basculegion|Aqua Jet|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|49/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|93/178|[from] item: Sitrus Berry
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|7/100
+|-heal|p2b: Ceruledge|173/178|[from] drain|[of] p1a: Sneasler
+|
+|upkeep
+|turn|8
+|
+|t:|1798681960
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1a: Sneasler|Gunk Shot|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798681962
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|73/178
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|6/100
+|
+|upkeep
+|turn|10
+|
+|t:|1798681964
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1a: Sneasler|Rock Slide|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798681967
+|move|p1b: Basculegion|Aqua Jet|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

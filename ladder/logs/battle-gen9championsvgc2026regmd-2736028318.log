@@ -1,0 +1,212 @@
+|t:|1798556037
+|gametype|doubles
+|player|p1|Opponent|169|1733
+|player|p2|StockvishTyranitar|265|1857
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798556044
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Incineroar|Incineroar, L50, F|201/201
+|-ability|p1b: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p2b: Incineroar
+|-ability|p1b: Gardevoir|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Talonflame|atk|1
+|-unboost|p1b: Gardevoir|atk|1
+|turn|1
+|
+|t:|1798556057
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Incineroar|Fake Out|p1b: Gardevoir
+|-damage|p1b: Gardevoir|85/100
+|move|p1a: Talonflame|Brave Bird|p2a: Floette
+|-damage|p2a: Floette|123/181
+|-damage|p1a: Talonflame|87/100|[from] Recoil
+|cant|p1b: Gardevoir|flinch
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798556060
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Talonflame|Tailwind|p1a: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Incineroar|Parting Shot|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798556063
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Talonflame|Brave Bird|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|179/207
+|-damage|p1a: Talonflame|81/100|[from] Recoil
+|move|p1b: Gardevoir|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|73/207
+|-damage|p2b: Incineroar|114/201
+|move|p2b: Incineroar|Parting Shot|p1b: Gardevoir
+|-unboost|p1b: Gardevoir|atk|1
+|-unboost|p1b: Gardevoir|spa|1
+|
+|t:|1798556064
+|switch|p2b: Floette|Floette-Mega, L50, F|123/181|[from] Parting Shot
+|-ability|p2b: Floette|Fairy Aura
+|
+|upkeep
+|turn|4
+|
+|t:|1798556071
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|switch|p2b: Rillaboom|Rillaboom, L50, F|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-heal|p1b: Gardevoir|91/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|85/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798556074
+|move|p2b: Rillaboom|Fake Out|p1b: Gardevoir
+|-damage|p1b: Gardevoir|66/100
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|cant|p1b: Gardevoir|flinch
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Kingambit|51/207|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|-damage|p2a: Kingambit|31/207|[from] item: Life Orb
+|
+|-heal|p1b: Gardevoir|72/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|43/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798556079
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798556083
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|move|p1a: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|52/198
+|
+|-heal|p1b: Gardevoir|78/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|64/198|[from] Grassy Terrain
+|-heal|p2a: Kingambit|55/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798556086
+|switch|p1b: Talonflame|Talonflame, L50, M|81/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-heal|p2b: Rillaboom|76/198|[from] Grassy Terrain
+|-heal|p2a: Kingambit|67/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798556089
+|switch|p1a: Gardevoir|Gardevoir-Mega, L50, F|78/100
+|turn|8
+|
+|t:|1798556094
+|switch|p2b: Incineroar|Incineroar, L50, F|114/201
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Talonflame|atk|1
+|move|p2a: Kingambit|Sucker Punch|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|-damage|p2a: Kingambit|47/207|[from] item: Life Orb
+|move|p1b: Talonflame|Brave Bird|p2b: Incineroar
+|-damage|p2b: Incineroar|45/201
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|95/201|[from] item: Sitrus Berry
+|-damage|p1b: Talonflame|67/100|[from] Recoil
+|
+|-heal|p2b: Incineroar|107/201|[from] Grassy Terrain
+|-heal|p2a: Kingambit|59/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798556096
+|move|p1b: Talonflame|Protect|p1b: Talonflame
+|-singleturn|p1b: Talonflame|Protect
+|move|p2b: Incineroar|Throat Chop|p1b: Talonflame
+|-activate|p1b: Talonflame|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Talonflame
+|-activate|p1b: Talonflame|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798556099
+|move|p1b: Talonflame|Brave Bird|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|31/207
+|-damage|p1b: Talonflame|61/100|[from] Recoil
+|move|p2b: Incineroar|Throat Chop|p1b: Talonflame
+|-damage|p1b: Talonflame|6/100
+|-start|p1b: Talonflame|Throat Chop|[silent]
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Talonflame
+|-damage|p1b: Talonflame|0 fnt
+|faint|p1b: Talonflame
+|-damage|p2a: Kingambit|11/207|[from] item: Life Orb
+|
+|win|StockvishTyranitar

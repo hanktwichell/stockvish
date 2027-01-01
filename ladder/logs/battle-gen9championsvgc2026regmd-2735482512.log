@@ -1,0 +1,162 @@
+|t:|1798455683
+|gametype|doubles
+|player|p1|Opponent|169|2047
+|player|p2|StockvishMetagross|170|1873
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798455691
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798455694
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Indeedee|Expanding Force|p2b: Milotic
+|-damage|p2b: Milotic|157/202
+|move|p2b: Milotic|Hypnosis|p1b: Metagross
+|-status|p1b: Metagross|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|169/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|181/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798455697
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|cant|p1b: Metagross|slp
+|move|p2a: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2b: Milotic|193/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798455698
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|3
+|
+|t:|1798455701
+|move|p1a: Indeedee|Expanding Force|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|77/207
+|-damage|p2b: Milotic|144/202
+|-curestatus|p1b: Metagross|slp|[msg]
+|move|p1b: Metagross|Psychic Fangs|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2b: Milotic|156/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798455701
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|turn|4
+|
+|t:|1798455704
+|move|p1a: Indeedee|Expanding Force|p2b: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|106/164
+|-damage|p2b: Milotic|96/202
+|move|p1b: Metagross|Psychic Fangs|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|move|p2a: Gholdengo|Shadow Ball|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|-damage|p2a: Gholdengo|90/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798455704
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|turn|5
+|
+|t:|1798455706
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Indeedee|Expanding Force|p2b: Staraptor|[spread] 
+|-activate|p2a: Gholdengo|move: Protect
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798455708
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Indeedee|Expanding Force|p2a: Gholdengo|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Gholdengo|1
+|-crit|p2a: Gholdengo
+|-damage|p2a: Gholdengo|12/164
+|move|p1b: Arcanine|Flare Blitz|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|upkeep
+|turn|7
+|
+|t:|1798455710
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1a: Indeedee|Expanding Force|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent

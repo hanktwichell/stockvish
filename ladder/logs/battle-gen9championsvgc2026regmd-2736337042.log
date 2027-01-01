@@ -1,0 +1,179 @@
+|t:|1798604822
+|gametype|doubles
+|player|p1|Opponent|101|1837
+|player|p2|StockvishSalamence|102|1988
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Farigiraf, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798604831
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1798604840
+|detailschange|p1b: Heatran|Heatran-Mega, L50, M
+|-mega|p1b: Heatran|Heatran|Heatranite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Raichu|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|97/100
+|move|p2a: Ninetales|Blizzard|p1b: Heatran|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-resisted|p1b: Heatran|2
+|-damage|p1b: Heatran|90/100
+|cant|p1b: Heatran|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798604848
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1b: Heatran
+|-damage|p1b: Heatran|31/100
+|-status|p1b: Heatran|par
+|move|p1b: Heatran|Heat Wave|p2a: Glimmora|[spread] p2b
+|-miss|p1b: Heatran|p2a: Glimmora
+|-damage|p2b: Raichu|37/137
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798604857
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798604858
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798604864
+|move|p1a: Primarina|Aqua Jet|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|113/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-damage|p1a: Primarina|90/100|[from] item: Life Orb
+|move|p2b: Raichu|Zap Cannon|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|57/100
+|-status|p1b: Regidrago|par
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|2/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Glimmora|[spread] p2a,p2b
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Glimmora
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798604865
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|5
+|
+|t:|1798604867
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Ninetales|Blizzard|p1a: Primarina|[spread] 
+|-activate|p1a: Primarina|move: Protect
+|-activate|p1b: Regidrago|move: Protect
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798604869
+|move|p1a: Primarina|Protect||[still]
+|-fail|p1a: Primarina
+|move|p2b: Ninetales|Freeze-Dry|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2a: Staraptor|Brave Bird|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2a: Staraptor|188/189|[from] Recoil
+|
+|upkeep
+|
+|t:|1798604870
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Ninetales|atk|1
+|turn|7
+|
+|t:|1798604872
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Ninetales|Freeze-Dry|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798604874
+|move|p2b: Ninetales|Freeze-Dry|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|10/100
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Staraptor|Close Combat|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2a: Staraptor|def|1
+|-unboost|p2a: Staraptor|spd|1
+|faint|p1b: Staraptor
+|
+|win|StockvishSalamence

@@ -1,0 +1,214 @@
+|t:|1798525896
+|gametype|doubles
+|player|p1|Opponent|169|1911
+|player|p2|StockvishSalamence|102|2002
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798525904
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|turn|1
+|
+|t:|1798525907
+|move|p2a: Raichu|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|95/100
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p1b: Heatran|flinch
+|move|p2b: Gholdengo|Make It Rain|p1a: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-resisted|p1b: Heatran|2
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Heatran|78/100
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|148/164|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798525910
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|move|p1b: Heatran|Heat Wave|p2b: Arcanine|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-resisted|p2b: Arcanine|2
+|-damage|p2a: Milotic|180/202
+|-damage|p2b: Arcanine|149/172
+|
+|-heal|p2a: Milotic|192/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798525912
+|move|p2b: Arcanine|Extreme Speed|p1a: Regidrago
+|-damage|p1a: Regidrago|66/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Arcanine|[spread] p2a,p2b
+|-damage|p2a: Milotic|111/202
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p1b: Heatran|Earth Power|p2a: Milotic
+|-damage|p2a: Milotic|71/202
+|move|p2a: Milotic|Hypnosis|p1b: Heatran
+|-status|p1b: Heatran|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|83/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798525913
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|4
+|
+|t:|1798525915
+|cant|p1b: Heatran|slp
+|move|p2b: Raichu|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|57/100
+|cant|p1a: Regidrago|flinch
+|move|p2a: Milotic|Muddy Water|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-supereffective|p1b: Heatran|1
+|-damage|p1a: Regidrago|44/100
+|-damage|p1b: Heatran|30/100 slp
+|
+|-heal|p2a: Milotic|95/202|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798525919
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Focus Blast|p1a: Raichu
+|-damage|p1a: Raichu|41/100
+|-curestatus|p1b: Heatran|slp|[msg]
+|move|p1b: Heatran|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Milotic|Muddy Water|p1a: Raichu|[spread] p1a
+|-miss|p2a: Milotic|p1b: Heatran
+|-damage|p1a: Raichu|10/100
+|-unboost|p1a: Raichu|accuracy|1
+|
+|-heal|p2a: Milotic|107/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798525919
+|switch|p2b: Gholdengo|Gholdengo, L50|148/164
+|turn|6
+|
+|t:|1798525921
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|move|p2b: Gholdengo|Shadow Ball|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2b: Gholdengo|132/164|[from] item: Life Orb
+|
+|-heal|p2a: Milotic|119/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798525922
+|switch|p1b: Whimsicott|Whimsicott, L50, M|1/100
+|turn|7
+|
+|t:|1798525924
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Milotic|Protect||[still]
+|-fail|p2a: Milotic
+|move|p1b: Whimsicott|Encore|p2a: Milotic
+|-start|p2a: Milotic|Encore
+|move|p2b: Gholdengo|Make It Rain|p1b: Whimsicott|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Whimsicott
+|-damage|p2b: Gholdengo|116/164|[from] item: Life Orb
+|
+|-heal|p2a: Milotic|131/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798525925
+|switch|p1b: Regidrago|Regidrago, L50|44/100
+|turn|8
+|
+|t:|1798525927
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p1b: Regidrago|Dragon Pulse|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-heal|p2a: Milotic|143/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798525927
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Raichu|Focus Blast|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|move|p1b: Regidrago|Dragon Pulse|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-heal|p2a: Milotic|155/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798525928
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Raichu|Focus Blast|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|move|p1b: Regidrago|Dragon Pulse|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-heal|p2a: Milotic|167/202|[from] item: Leftovers
+|-end|p2a: Milotic|Encore
+|upkeep
+|turn|11
+|
+|t:|1798525930
+|move|p1a: Raichu|Zap Cannon|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|21/202
+|-status|p2a: Milotic|par
+|move|p1b: Regidrago|Dragon Pulse|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|win|Opponent

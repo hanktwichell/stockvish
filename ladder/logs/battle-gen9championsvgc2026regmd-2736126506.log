@@ -1,0 +1,173 @@
+|t:|1798570683
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1850
+|player|p2|Opponent|169|1925
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|teampreview|4
+|
+|t:|1798570691
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|turn|1
+|
+|t:|1798570699
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|124/207
+|move|p2b: Excadrill|Iron Head|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|88/207
+|
+|upkeep
+|turn|2
+|
+|t:|1798570701
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Excadrill|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798570702
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798570707
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Excadrill
+|-crit|p2b: Excadrill
+|-damage|p2b: Excadrill|8/100
+|move|p2b: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Basculegion|197/210|[from] Sandstorm
+|upkeep
+|
+|t:|1798570707
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|turn|4
+|
+|t:|1798570713
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Excadrill|Iron Head|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|144/210
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1b: Basculegion|Liquidation|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|11/100
+|move|p2a: Tyranitar|Knock Off|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|-enditem|p1b: Basculegion|Focus Sash|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1b: Basculegion
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragonite|158/168|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798570718
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Tyranitar|Protect||[still]
+|-fail|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragonite|148/168|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1798570721
+|move|p1a: Dragonite|Protect||[still]
+|-fail|p1a: Dragonite
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p2b: Excadrill|Iron Head|p1a: Dragonite
+|-damage|p1a: Dragonite|78/168
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798570725
+|move|p2a: Tyranitar|Protect||[still]
+|-fail|p2a: Tyranitar
+|move|p1a: Dragonite|Heat Wave|p2b: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Tyranitar|1
+|-supereffective|p2b: Excadrill|1
+|-damage|p2a: Tyranitar|0 fnt
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2a: Tyranitar
+|faint|p2b: Excadrill
+|
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798570725
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|8
+|
+|t:|1798570727
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Regidrago|Dragon Pulse|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|move|p2b: Golisopod|Iron Head|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798570729
+|move|p2a: Regidrago|Dragon Pulse|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|win|Opponent

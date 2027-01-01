@@ -1,0 +1,139 @@
+|t:|1798678735
+|gametype|doubles
+|player|p1|Opponent|acetrainerf|1971
+|player|p2|StockvishTyranitar|265|2060
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798678743
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sylveon|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798678745
+|switch|p2b: Rillaboom|Rillaboom, L50, F|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|155/175
+|move|p1a: Sylveon|Hyper Voice|p2a: Floette|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|74/175
+|
+|-heal|p2b: Rillaboom|84/175|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798678748
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Floette|Dazzling Gleam|p1a: Sylveon|[spread] p1a,p1b
+|-damage|p1a: Sylveon|57/100
+|-damage|p1b: Sneasler|27/100
+|move|p1a: Sylveon|Hyper Voice|p2a: Floette
+|-crit|p2a: Floette
+|-damage|p2a: Floette|33/181
+|
+|-heal|p1b: Sneasler|33/100|[from] Grassy Terrain
+|-heal|p2a: Floette|44/181|[from] Grassy Terrain
+|-heal|p1a: Sylveon|62/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798678749
+|switch|p2b: Dragapult|Dragapult, L50, M|163/163
+|turn|3
+|
+|t:|1798678754
+|move|p1a: Sylveon|Detect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2b: Dragapult|Shadow Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Dragapult|147/163|[from] item: Life Orb
+|move|p2a: Floette|Moonblast|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|
+|-heal|p2b: Dragapult|157/163|[from] Grassy Terrain
+|-heal|p2a: Floette|55/181|[from] Grassy Terrain
+|-heal|p1a: Sylveon|68/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798678756
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|turn|4
+|
+|t:|1798678758
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Dragapult|Draco Meteor|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1b: Salamence
+|-damage|p2b: Dragapult|141/163|[from] item: Life Orb
+|move|p2a: Floette|Moonblast|p1a: Sylveon
+|-damage|p1a: Sylveon|1/100
+|move|p1a: Sylveon|Hyper Voice|p2b: Dragapult|[spread] p2a,p2b
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Floette|0 fnt
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2a: Floette
+|faint|p2b: Dragapult
+|
+|-heal|p1a: Sylveon|7/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798678760
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sylveon|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798678763
+|move|p2a: Incineroar|Fake Out|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|move|p1b: Basculegion|Wave Crash|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|-damage|p1b: Basculegion|68/100|[from] Recoil
+|
+|win|Opponent

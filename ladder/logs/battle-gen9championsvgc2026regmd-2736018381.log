@@ -1,0 +1,157 @@
+|t:|1798554408
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1907
+|player|p2|Opponent|265|1781
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Camerupt, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|teampreview|4
+|
+|t:|1798554416
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-enditem|p2a: Incineroar|Mirror Herb
+|-boost|p2a: Incineroar|atk|2|[from] item: Mirror Herb
+|turn|1
+|
+|t:|1798554421
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Floette|Moonblast|p2a: Incineroar
+|-damage|p2a: Incineroar|33/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798554427
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Incineroar|2/100|[from] Recoil
+|move|p1a: Floette|Moonblast|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|upkeep
+|
+|t:|1798554429
+|switch|p1b: Incineroar|Incineroar, L50, M|201/201
+|switch|p2a: Camerupt|Camerupt, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Camerupt|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798554432
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|detailschange|p2a: Camerupt|Camerupt-Mega, L50, M
+|-mega|p2a: Camerupt|Camerupt|Cameruptite
+|move|p2a: Camerupt|Heat Wave|p1a: Floette|[spread] p1a
+|-miss|p2a: Camerupt|p1b: Basculegion
+|-damage|p1a: Floette|109/181
+|move|p2b: Rillaboom|Wood Hammer|p1a: Floette
+|-damage|p1a: Floette|24/181
+|-damage|p2b: Rillaboom|86/100|[from] Recoil
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|
+|-heal|p2b: Rillaboom|92/100|[from] Grassy Terrain
+|-heal|p1a: Floette|35/181|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798554436
+|move|p2b: Rillaboom|Grassy Glide|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p1b: Basculegion|Aqua Jet|p2a: Camerupt
+|-supereffective|p2a: Camerupt|2
+|-damage|p2a: Camerupt|5/100
+|move|p2a: Camerupt|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|42/195
+|
+|-heal|p2a: Camerupt|11/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|98/100|[from] Grassy Terrain
+|-heal|p1b: Basculegion|54/195|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798554436
+|switch|p1a: Incineroar|Incineroar, L50, M|201/201
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Camerupt|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|5
+|
+|t:|1798554438
+|move|p2a: Camerupt|Protect|p2a: Camerupt
+|-singleturn|p2a: Camerupt|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|85/100
+|cant|p2b: Rillaboom|flinch
+|move|p1b: Basculegion|Aqua Jet|p2a: Camerupt
+|-activate|p2a: Camerupt|move: Protect
+|
+|-heal|p2a: Camerupt|17/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|91/100|[from] Grassy Terrain
+|-heal|p1b: Basculegion|66/195|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798554440
+|move|p1b: Basculegion|Aqua Jet|p2a: Camerupt
+|-supereffective|p2a: Camerupt|2
+|-damage|p2a: Camerupt|0 fnt
+|faint|p2a: Camerupt
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Incineroar|Flare Blitz|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Incineroar|139/201|[from] Recoil
+|
+|win|StockvishTyranitar

@@ -1,0 +1,165 @@
+|t:|1798658652
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1998
+|player|p2|Opponent|266|1981
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798658661
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|1
+|
+|t:|1798658665
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|61/100
+|-status|p2a: Regidrago|par
+|move|p1b: Ceruledge|Bitter Blade|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|32/100 par
+|move|p2a: Regidrago|Dragon Energy|p1b: Ceruledge|[spread] p1a,p1b
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|34/137
+|-damage|p1b: Ceruledge|102/150
+|-damage|p2a: Regidrago|22/100 par|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798658670
+|move|p1a: Raichu|Zap Cannon|p2b: Indeedee
+|-damage|p2b: Indeedee|31/100
+|-status|p2b: Indeedee|par
+|-enditem|p2b: Indeedee|Sitrus Berry|[eat]
+|-heal|p2b: Indeedee|56/100 par|[from] item: Sitrus Berry
+|move|p1b: Ceruledge|Bitter Blade|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-heal|p1b: Ceruledge|134/150|[from] drain|[of] p2a: Regidrago
+|faint|p2a: Regidrago
+|move|p2b: Indeedee|Psychic|p1b: Ceruledge
+|-damage|p1b: Ceruledge|79/150
+|
+|upkeep
+|
+|t:|1798658670
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798658673
+|move|p2a: Sneasler|Rock Slide|p1b: Ceruledge|[spread] p1a
+|-miss|p2a: Sneasler|p1b: Ceruledge
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Ceruledge|Bitter Blade|p2a: Sneasler
+|-damage|p2a: Sneasler|15/100
+|-heal|p1b: Ceruledge|146/150|[from] drain|[of] p2a: Sneasler
+|move|p2b: Indeedee|Psychic|p1b: Ceruledge
+|-damage|p1b: Ceruledge|83/150
+|
+|upkeep
+|
+|t:|1798658673
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|4
+|
+|t:|1798658677
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Indeedee|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Sneasler|Rock Slide|p1b: Ceruledge|[spread] p1b
+|-miss|p2a: Sneasler|p1a: Kingambit
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798658677
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|turn|5
+|
+|t:|1798658679
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Ninetales|Blizzard|p2b: Indeedee|[spread] p2a
+|-activate|p2b: Indeedee|move: Protect
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798658680
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|turn|6
+|
+|t:|1798658682
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Ninetales|Blizzard|p2a: Charizard|[spread] p2a,p2b
+|-damage|p2a: Charizard|66/100
+|-damage|p2b: Indeedee|22/100 par
+|move|p2a: Charizard|Heat Wave|p1b: Ninetales|[spread] p1a
+|-miss|p2a: Charizard|p1b: Ninetales
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798658684
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Ninetales|Blizzard|p2b: Indeedee|[spread] 
+|-miss|p1b: Ninetales|p2a: Charizard
+|-miss|p1b: Ninetales|p2b: Indeedee
+|move|p2a: Charizard|Weather Ball|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|win|Opponent

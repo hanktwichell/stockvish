@@ -1,0 +1,118 @@
+|t:|1798659738
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1951
+|player|p2|Opponent|2|1893
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Camerupt, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|teampreview|4
+|
+|t:|1798659746
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|turn|1
+|
+|t:|1798659749
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Raichu|Focus Blast|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Glimmora|Earth Power|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|15/100
+|move|p2b: Primarina|Hyper Voice|p1a: Glimmora|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|20/160
+|
+|upkeep
+|turn|2
+|
+|t:|1798659753
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p1b: Kingambit
+|move|p2a: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Glimmora|Sludge Bomb|p2b: Farigiraf
+|-damage|p2b: Farigiraf|64/100
+|-status|p2b: Farigiraf|psn
+|
+|-damage|p2b: Farigiraf|51/100 psn|[from] psn
+|upkeep
+|
+|t:|1798659753
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|turn|3
+|
+|t:|1798659757
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|move|p2a: Raichu|Focus Blast|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|
+|upkeep
+|
+|t:|1798659758
+|switch|p2b: Camerupt|Camerupt, L50, F|100/100
+|turn|4
+|
+|t:|1798659761
+|move|p1b: Raichu|Focus Blast|p2b: Camerupt
+|-damage|p2b: Camerupt|36/100
+|-unboost|p2b: Camerupt|spd|1
+|move|p2a: Raichu|Zap Cannon|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|move|p2b: Camerupt|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798659764
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Camerupt|atk|1
+|turn|5
+|
+|t:|1798659767
+|move|p2b: Camerupt|Protect|p2b: Camerupt
+|-singleturn|p2b: Camerupt|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|win|Opponent

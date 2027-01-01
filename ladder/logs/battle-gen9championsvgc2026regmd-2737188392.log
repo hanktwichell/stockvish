@@ -1,0 +1,169 @@
+|t:|1798762073
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2032
+|player|p2|Opponent|265|2243
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798762081
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Dragapult|Dragapult, L50, F|165/165
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798762086
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|87/204
+|
+|-heal|p1b: Rillaboom|99/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798762089
+|switch|p1b: Dragapult|Dragapult, L50, F|165/165
+|move|p1a: Sneasler|Rock Slide|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-resisted|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2a: Kingambit|90/100
+|-damage|p2b: Sneasler|70/100
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|127/187
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|-heal|p2b: Sneasler|76/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|138/187|[from] Grassy Terrain
+|-heal|p2a: Kingambit|97/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798762089
+|switch|p1b: Rillaboom|Rillaboom, L50, F|99/204
+|turn|3
+|
+|t:|1798762092
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|-heal|p2b: Sneasler|82/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|149/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|111/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798762092
+|switch|p2a: Delphox|Delphox, L50, F|100/100
+|turn|4
+|
+|t:|1798762094
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|move|p2b: Sneasler|Gunk Shot|p1b: Garchomp|[miss]
+|-miss|p2b: Sneasler|p1b: Garchomp
+|move|p1a: Sneasler|Rock Slide|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Delphox|1
+|-resisted|p2b: Sneasler|1
+|-damage|p2a: Delphox|42/100
+|-damage|p2b: Sneasler|64/100
+|cant|p2a: Delphox|flinch
+|
+|-heal|p2b: Sneasler|70/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|160/187|[from] Grassy Terrain
+|-heal|p2a: Delphox|47/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798762097
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|69/100
+|move|p1b: Garchomp|Earth Power|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p2b: Sneasler|76/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|171/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|75/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798762100
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|99/187
+|move|p2b: Sneasler|Gunk Shot|p1a: Sneasler|[miss]
+|-miss|p2b: Sneasler|p1a: Sneasler
+|move|p1a: Sneasler|Rock Slide|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Sneasler|1
+|-damage|p2a: Basculegion|48/100
+|-damage|p2b: Sneasler|57/100
+|move|p1b: Garchomp|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798762101
+|switch|p2b: Delphox|Delphox, L50, F|47/100
+|turn|7
+|
+|t:|1798762103
+|detailschange|p2b: Delphox|Delphox-Mega, L50, F
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|move|p1a: Sneasler|Rock Slide|p2b: Delphox|[spread] p2a,p2b
+|-supereffective|p2b: Delphox|1
+|-damage|p2a: Basculegion|23/100
+|-damage|p2b: Delphox|0 fnt
+|faint|p2b: Delphox
+|move|p1b: Garchomp|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|StockvishMetagross

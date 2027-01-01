@@ -1,0 +1,217 @@
+|t:|1798647982
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1907
+|player|p2|Opponent|101|1862
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798647991
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Dondozo|atk|1
+|turn|1
+|
+|t:|1798647995
+|switch|p2a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Incineroar|Fake Out|p2b: Dondozo
+|-damage|p2b: Dondozo|94/100
+|cant|p2b: Dondozo|flinch
+|move|p1a: Floette|Dazzling Gleam|p2b: Dondozo
+|-damage|p2b: Dondozo|52/100
+|
+|-heal|p2b: Dondozo|58/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798647998
+|move|p2b: Dondozo|Wave Crash|p1a: Floette
+|-damage|p1a: Floette|31/173
+|-damage|p2b: Dondozo|37/100|[from] Recoil
+|move|p1a: Floette|Moonblast|p2b: Dondozo
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|move|p1b: Incineroar|Parting Shot|p2a: Tatsugiri
+|-unboost|p2a: Tatsugiri|atk|1
+|-unboost|p2a: Tatsugiri|spa|1
+|
+|t:|1798647998
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205|[from] Parting Shot
+|
+|upkeep
+|
+|t:|1798647999
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798648001
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|move|p2b: Kingambit|Sucker Punch|p1a: Floette
+|-resisted|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2b: Kingambit|90/100|[from] item: Life Orb
+|move|p1b: Basculegion|Wave Crash|p2b: Kingambit
+|-damage|p2b: Kingambit|24/100
+|-damage|p1b: Basculegion|167/205|[from] Recoil
+|
+|upkeep
+|
+|t:|1798648002
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|4
+|
+|t:|1798648004
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1a: Incineroar|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|18/100
+|cant|p2b: Kingambit|flinch
+|move|p1b: Basculegion|Wave Crash|p2a: Froslass
+|-damage|p2a: Froslass|12/100
+|-damage|p1b: Basculegion|125/205|[from] Recoil
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798648006
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1a: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1a: Incineroar|161/172|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798648007
+|switch|p2b: Tatsugiri|Tatsugiri, L50, F|100/100
+|turn|6
+|
+|t:|1798648009
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p2b: Tatsugiri|Muddy Water|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Incineroar|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Incineroar|23/172
+|-damage|p1b: Basculegion|91/205
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|66/172|[from] item: Sitrus Berry
+|move|p1a: Incineroar|Throat Chop|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|51/100
+|-start|p2b: Tatsugiri|Throat Chop|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798648012
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Froslass|Protect||[still]
+|-fail|p2a: Froslass
+|move|p1b: Basculegion|Wave Crash|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|-damage|p1b: Basculegion|85/205|[from] Recoil
+|move|p2b: Tatsugiri|Draco Meteor|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|-unboost|p2b: Tatsugiri|spa|2
+|faint|p1b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Tatsugiri|57/100|[from] Grassy Terrain
+|-end|p2b: Tatsugiri|Throat Chop|[silent]
+|upkeep
+|
+|t:|1798648012
+|switch|p1b: Incineroar|Incineroar, L50, M|66/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2b: Tatsugiri|atk|1
+|turn|8
+|
+|t:|1798648014
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1b: Incineroar|Fake Out|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|
+|-weather|none
+|-heal|p2b: Tatsugiri|64/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|76/172|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|9
+|
+|t:|1798648017
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|move|p1b: Incineroar|Parting Shot|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|
+|-heal|p2b: Tatsugiri|70/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|86/172|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798648019
+|move|p1a: Rillaboom|Grassy Glide|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|
+|win|StockvishMetagross

@@ -1,0 +1,208 @@
+|t:|1798757270
+|gametype|doubles
+|player|p1|Opponent|101|2039
+|player|p2|StockvishMetagross|170|2121
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798757278
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798757281
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Sneasler|Dire Claw|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-status|p1a: Whimsicott|slp
+|cant|p1a: Whimsicott|slp
+|move|p2a: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|5/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|30/100|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|133/204|[from] Recoil
+|
+|-heal|p1a: Whimsicott|6/100 slp|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|145/204|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|36/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798757283
+|-curestatus|p1a: Whimsicott|slp|[msg]
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Farigiraf
+|move|p2a: Rillaboom|Wood Hammer|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-heal|p1a: Whimsicott|12/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|157/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798757283
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1798757286
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Charizard|atk|1
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Whimsicott|Encore|p2b: Incineroar
+|-hint|Since gen 7, Dark is immune to Prankster moves.
+|-immune|p2b: Incineroar
+|move|p2a: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p1b: Charizard|Heat Wave|p2a: Rillaboom|[spread] p2b
+|-miss|p1b: Charizard|p2a: Rillaboom
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|100/172
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Incineroar|110/172|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|169/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798757286
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1798757289
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|move|p2b: Incineroar|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|81/100
+|cant|p1b: Charizard|flinch
+|move|p1a: Kingambit|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|64/187
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Sneasler|75/187|[from] Grassy Terrain
+|-heal|p2b: Incineroar|120/172|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798757291
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|78/172
+|move|p1b: Charizard|Scorching Sands|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Sneasler|86/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798757292
+|switch|p2b: Rillaboom|Rillaboom, L50, F|169/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1798757294
+|move|p2b: Rillaboom|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|60/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|35/187
+|cant|p1b: Charizard|flinch
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Sneasler|46/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|181/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798757296
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Charizard
+|-resisted|p1b: Charizard|2
+|-damage|p1b: Charizard|46/100
+|move|p1b: Charizard|Heat Wave|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|none
+|-heal|p2a: Sneasler|57/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798757297
+|switch|p2b: Floette|Floette-Eternal, L50, F|173/173
+|turn|8
+|
+|t:|1798757299
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-heal|p2a: Sneasler|68/187|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798757301
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Charizard|Scorching Sands|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Floette|Moonblast|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|win|StockvishMetagross

@@ -1,0 +1,153 @@
+|t:|1798709785
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1956
+|player|p2|Opponent|101|2072
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798709794
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Dondozo|Dondozo, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798709796
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|move|p2a: Dondozo|Earthquake|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-supereffective|p1b: Sneasler|1
+|-damage|p1a: Kingambit|7/207
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798709797
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|turn|2
+|
+|t:|1798709799
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Kingambit|Sucker Punch|p2a: Dondozo
+|-damage|p2a: Dondozo|85/100
+|move|p2a: Dondozo|Order Up|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|95/168
+|-boost|p2a: Dondozo|atk|1
+|move|p1b: Dragonite|Dragon Pulse|p2a: Dondozo
+|-damage|p2a: Dondozo|56/100
+|
+|-heal|p2a: Dondozo|62/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798709801
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Dondozo
+|-damage|p2a: Dondozo|47/100
+|move|p2a: Dondozo|Order Up|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-boost|p2a: Dondozo|atk|1
+|
+|-heal|p2a: Dondozo|53/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798709802
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798709805
+|move|p2a: Dondozo|Order Up|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|-boost|p2a: Dondozo|atk|1
+|move|p1a: Basculegion|Last Respects|p2a: Dondozo
+|-damage|p2a: Dondozo|4/100
+|
+|-heal|p2a: Dondozo|11/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798709806
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|
+|-heal|p2a: Dondozo|17/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798709808
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Dondozo|Earthquake|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-heal|p2a: Dondozo|23/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798709811
+|move|p2a: Dondozo|Wave Crash|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|-damage|p2a: Dondozo|0 fnt|[from] Recoil
+|faint|p2a: Dondozo
+|move|p1a: Basculegion|Last Respects|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|
+|upkeep
+|
+|t:|1798709811
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|8
+|
+|t:|1798709813
+|move|p1a: Basculegion|Last Respects|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Kingambit|90/100|[from] item: Life Orb
+|
+|win|Opponent

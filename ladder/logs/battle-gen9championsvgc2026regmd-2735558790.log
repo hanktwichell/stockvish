@@ -1,0 +1,254 @@
+|t:|1798471128
+|gametype|doubles
+|player|p1|Opponent|2|1852
+|player|p2|StockvishSalamence|102|2071
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798471137
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|1
+|
+|t:|1798471140
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Milotic|[spread] p2a
+|-activate|p2b: Milotic|move: Protect
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|85/164
+|move|p2a: Gholdengo|Make It Rain|p1b: Basculegion|[spread] p1b
+|-miss|p2a: Gholdengo|p1a: Regidrago
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|60/100
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|69/164|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798471143
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Regidrago|Dragon Energy|p2b: Milotic|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|35/207
+|-damage|p2b: Milotic|117/202
+|move|p1b: Basculegion|Wave Crash|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|37/202
+|-damage|p1b: Basculegion|47/100|[from] Recoil
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p1b: Basculegion|53/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|47/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|49/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|61/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798471145
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p2a: Rillaboom|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|83/100
+|cant|p1a: Regidrago|flinch
+|move|p2b: Milotic|Hypnosis|p1a: Regidrago
+|-status|p1a: Regidrago|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Regidrago|89/100 slp|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|59/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|73/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|85/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798471147
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|cant|p1a: Regidrago|slp
+|move|p1b: Sneasler|Close Combat|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|33/100 slp
+|-damage|p2a: Rillaboom|8/207|[from] Recoil
+|
+|-heal|p1a: Regidrago|39/100 slp|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|20/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|97/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|109/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798471150
+|move|p2a: Rillaboom|Grassy Glide|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|14/100 slp
+|cant|p1a: Regidrago|slp
+|move|p1b: Sneasler|Close Combat|p2b: Milotic
+|-damage|p2b: Milotic|22/202
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Milotic|Hypnosis|p1b: Sneasler|[miss]
+|-miss|p2b: Milotic|p1b: Sneasler
+|
+|-heal|p1a: Regidrago|20/100y slp|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|32/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|34/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|46/202|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798471153
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Sneasler|Close Combat|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2a: Rillaboom|44/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|58/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|70/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798471155
+|switch|p1a: Basculegion|Basculegion, L50, M|53/100
+|turn|7
+|
+|t:|1798471158
+|move|p1b: Sneasler|Close Combat|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Milotic
+|move|p1a: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|upkeep
+|
+|t:|1798471159
+|switch|p2a: Gholdengo|Gholdengo, L50|69/164
+|switch|p2b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|8
+|
+|t:|1798471161
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Sneasler|Gunk Shot|p2b: Staraptor
+|-damage|p2b: Staraptor|87/162
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2a: Gholdengo|Shadow Ball|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798471164
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Sneasler|Gunk Shot|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Gholdengo|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Gholdengo|53/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798471165
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|10
+|
+|t:|1798471167
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Sneasler|Gunk Shot|p2b: Staraptor
+|-damage|p2b: Staraptor|11/162
+|move|p2b: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|18/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|
+|upkeep
+|turn|11
+|
+|t:|1798471169
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Sneasler|Close Combat|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Staraptor
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|12
+|
+|t:|1798471172
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Sneasler|Gunk Shot|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798471174
+|move|p1a: Golisopod|Sucker Punch|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|win|Opponent

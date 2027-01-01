@@ -1,0 +1,203 @@
+|t:|1798706207
+|gametype|doubles
+|player|p1|Opponent|101|2106
+|player|p2|StockvishSalamence|102|2147
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798706215
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|1
+|
+|t:|1798706218
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Glimmora|Earth Power|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798706220
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Froslass|Blizzard|p2b: Ceruledge|[spread] p2a,p2b
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Glimmora|82/160
+|-damage|p2b: Ceruledge|123/150
+|move|p2a: Glimmora|Power Gem|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|14/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798706223
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Dondozo
+|-damage|p1a: Dondozo|82/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|88/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798706224
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|turn|4
+|
+|t:|1798706227
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Dondozo|Rock Slide|p2b: Ceruledge|[spread] 
+|-activate|p2a: Ninetales|move: Protect
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1b: Kingambit|Iron Head|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|95/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798706230
+|move|p2b: Ceruledge|Protect||[still]
+|-fail|p2b: Ceruledge
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Dondozo|[spread] p1b
+|-activate|p1a: Dondozo|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|72/100
+|move|p1b: Kingambit|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|-damage|p1b: Kingambit|62/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|100/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798706230
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|137/137
+|turn|6
+|
+|t:|1798706232
+|switch|p1a: Froslass|Froslass-Mega, L50, F|14/100
+|-status|p1a: Froslass|psn
+|move|p2a: Raichu|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|59/100
+|cant|p1b: Kingambit|flinch
+|move|p2b: Ceruledge|Bitter Blade|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1b: Kingambit
+|faint|p1b: Kingambit
+|
+|-weather|none
+|-damage|p1a: Froslass|1/100 psn|[from] psn
+|upkeep
+|
+|t:|1798706233
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|-status|p1b: Dondozo|psn
+|turn|7
+|
+|t:|1798706235
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p2a: Raichu|Zap Cannon|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-damage|p1b: Dondozo|87/100 psn|[from] psn
+|upkeep
+|
+|t:|1798706236
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-status|p1a: Tatsugiri|psn
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|turn|8
+|
+|t:|1798706238
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Dondozo|Earthquake|p2a: Raichu|[spread] 
+|-activate|p2a: Raichu|move: Protect
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-heal|p1b: Dondozo|93/100 psn|[from] item: Leftovers
+|-damage|p1b: Dondozo|81/100 psn|[from] psn
+|-damage|p1a: Tatsugiri|87/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798706240
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Dondozo
+|-damage|p1b: Dondozo|73/100 psn
+|move|p2a: Raichu|Zap Cannon|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|10/100 psn
+|move|p1b: Dondozo|Earthquake|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Raichu|1
+|-supereffective|p2b: Ceruledge|1
+|-crit|p2b: Ceruledge
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2a: Raichu
+|faint|p2b: Ceruledge
+|
+|win|Opponent

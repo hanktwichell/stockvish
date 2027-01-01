@@ -252,6 +252,7 @@ var module = {exports: {}};
         embargo: 5,
         laserfocus: 2,
         charge: 2,
+        partiallytrapped: 5,
         slowstart: 5,
         tarshot: 0,
         disable: 4,
@@ -289,6 +290,18 @@ var module = {exports: {}};
         "instruct",
         "shelltrapcharge"
       ]);
+      var BINDING_MOVES = /* @__PURE__ */ new Set([
+        "bind",
+        "clamp",
+        "firespin",
+        "infestation",
+        "magmastorm",
+        "sandtomb",
+        "snaptrap",
+        "thundercage",
+        "whirlpool",
+        "wrap"
+      ]);
       var BATON_PASSED = [
         "substitute",
         "confusion",
@@ -306,7 +319,8 @@ var module = {exports: {}};
         "lockon",
         "powertrick",
         "telekinesis",
-        "powershift"
+        "powershift",
+        "partiallytrapped"
       ];
       function parseIdent(s) {
         if (!s) return null;
@@ -390,6 +404,7 @@ var module = {exports: {}};
           this.choiceLock = "";
           this.megaEvolved = false;
           this.timesSwitchedIn = 0;
+          this.shownAs = null;
         }
         get hpPercent() {
           if (this.fainted) return 0;
@@ -438,9 +453,8 @@ var module = {exports: {}};
           if (id.name === null || id.name === "") {
             return id.slot !== null ? side.active[id.slot] : null;
           }
-          if (id.slot !== null && side.active[id.slot] && side.active[id.slot].name === id.name && !details) {
-            return side.active[id.slot];
-          }
+          const here = id.slot !== null && !details ? side.active[id.slot] : null;
+          if (here && (here.name === id.name || here.shownAs === id.name)) return here;
           let m = side.mons.find((x) => x.name === id.name);
           if (!m && details) {
             const d = parseDetails(details);
@@ -566,7 +580,13 @@ var module = {exports: {}};
          * LockMove result). Correct the tracker's guesses (Own Tempo rampages end silently) for our active Pokémon.
          */
         applyRequest(request) {
-          if (!request || !request.active || !request.side || request.side.id !== this.perspective) return;
+          if (!request || !request.side || request.side.id !== this.perspective) return;
+          const was = new Map((this.own || []).map((x) => [x.name, x.maxhp]));
+          this.own = (request.side.pokemon || []).map((p) => {
+            const name = parseIdent(p.ident).name;
+            return { name, details: p.details, illusion: toID(p.baseAbility || p.ability) === "illusion", maxhp: +(/\/(\d+)/.exec(p.condition) || [])[1] || was.get(name) || 0 };
+          });
+          if (!request.active) return;
           const side = this.sides[this.perspective];
           request.active.forEach((act, i) => {
             const p = request.side.pokemon[i];
@@ -614,6 +634,7 @@ var module = {exports: {}};
               if (!m || m.fainted) continue;
               for (const [k, v] of Object.entries(m.volatiles)) {
                 if (k === "confusion") v.turns++;
+                else if (k === "partiallytrapped") v.turns = Math.max(1, v.turns - 1);
                 else if (typeof v.turns === "number" && v.turns > 0 && VOLATILE_DURATION[k]) v.turns--;
               }
               if (m.status === "tox") m.statusTurns++;
@@ -650,16 +671,41 @@ var module = {exports: {}};
           if (s.mon.itemKnown) return (s.mon.firstItem || s.mon.item || s.mon.lostItem) === s.item ? { more: 3 } : null;
           return { mon: s.mon };
         }
+        /**
+         * Our own Pokémon that comes in as `name` with this HP: the disguised Zoroark if the HP can only be its (`own`: our last
+         * request), else null. The log names the one it is disguised as, which may be on the field too.
+         */
+        disguised(id, hp) {
+          if (id.side !== this.perspective || !this.own) return null;
+          const max = (parseHP(hp) || {}).maxhp, shown = this.own.find((x) => x.name === id.name);
+          if (!max || !shown || shown.illusion || !shown.maxhp || shown.maxhp === max) return null;
+          return this.own.find((x) => x.illusion && x.maxhp === max) || null;
+        }
+        /**
+         * The opponent sends in a Pokémon that stands beside it already, so one of the two is a Zoroark: the one that was there,
+         * as Illusion takes the look of the last Pokémon in the back.
+         */
+        unmask(m) {
+          const shown = m.name, fake = this.sides[m.side].preview.find((x) => /^Zor(ua|oark)/.test(x.species));
+          if (!fake) return;
+          const at = `${m.side}${"ab"[m.slot]}`, hp = m.exact || m.maxhp !== 100 ? `${m.hp}/${m.maxhp}` : `${m.hp}/100`;
+          this.on_replace([`${at}: ${dex.species.get(fake.species).baseSpecies}`, fake.details, `${hp}${m.status ? " " + m.status : ""}`]);
+          this.sides[m.side].active["ab".indexOf(at[2])].shownAs = shown;
+        }
         switchIn(args, kw, isDrag) {
           const id = parseIdent(args[0]);
           const side = this.sides[id.side];
+          const own = this.disguised(id, args[2]);
+          const shown = args[0];
+          if (own) args = [args[0].replace(/: .*/, `: ${own.name}`), own.details, ...args.slice(2)];
           const m = this.mon(args[0], args[1]);
           const d = parseDetails(args[1]);
+          if (!own && id.side !== this.perspective && m.slot !== null && m.slot !== id.slot && !m.fainted && side.active[m.slot] === m) this.unmask(m);
           const prev = side.active[id.slot];
           const from = kw.from ? String(kw.from) : "";
           let passed = null;
           if (prev && prev !== m && /Baton Pass/i.test(from)) {
-            passed = { boosts: { ...prev.boosts }, volatiles: {} };
+            passed = { boosts: { ...prev.boosts }, volatiles: {}, protectCount: prev.protectCount };
             for (const k of BATON_PASSED) if (prev.volatiles[k]) passed.volatiles[k] = { ...prev.volatiles[k] };
           } else if (prev && prev !== m && /Shed Tail/i.test(from) && prev.volatiles.substitute) {
             passed = { boosts: {}, volatiles: { substitute: { ...prev.volatiles.substitute } } };
@@ -683,9 +729,11 @@ var module = {exports: {}};
           m.timesSwitchedIn++;
           if (m.status === "tox") m.statusTurns = 0;
           m.illusionStart = { hp: m.hp, maxhp: m.maxhp, exact: m.exact, movesKnown: m.moves.length };
+          m.shownAs = own ? parseIdent(shown).name : null;
           if (passed) {
             m.boosts = passed.boosts;
             Object.assign(m.volatiles, passed.volatiles);
+            m.protectCount = passed.protectCount || 0;
           }
           this.setHP(m, args[2]);
           this.events.push({
@@ -703,6 +751,7 @@ var module = {exports: {}};
         switchOut(m) {
           if (m.volatiles.commanded) for (const x of this.sides[m.side].mons) delete x.volatiles.commanding;
           m.slot = null;
+          m.shownAs = null;
           m.boosts = {};
           m.volatiles = {};
           m.choiceLock = "";
@@ -758,6 +807,7 @@ var module = {exports: {}};
           real.species = d.species;
           real.details = args[1];
           real.revealed = true;
+          real.shownAs = null;
           real.slot = id.slot;
           real.ability = "illusion";
           real.baseAbility = "illusion";
@@ -908,6 +958,8 @@ var module = {exports: {}};
           const rid = effectId(reason);
           if (rid === "slp" || rid === "frz") m.statusTurns++;
           delete m.volatiles.twoturnmove;
+          delete m.volatiles.glaiverush;
+          delete m.volatiles.destinybond;
           if (rid === "recharge") delete m.volatiles.mustrecharge;
           m.moveActions++;
           m.actedThisTurn = true;
@@ -926,6 +978,8 @@ var module = {exports: {}};
           const action = !from || locked || /Dancer|Instruct/i.test(from);
           if (own) this.revealMove(m, move, true);
           if (action) {
+            delete m.volatiles.glaiverush;
+            delete m.volatiles.destinybond;
             m.moveActions++;
             m.itemIsNew = false;
             m.lastMove = move;
@@ -1107,6 +1161,13 @@ var module = {exports: {}};
           if (id === "encore") v.move = m.lastMove;
           if (id === "disable" && args[2]) v.move = toID(args[2]);
           if (id === "substitute") v.hp = m.exact ? Math.floor(m.maxhp / 4) : null;
+          if (id === "leechseed") {
+            const by = this.lastMoveEvent, src = by && this.sides[by.side].mons.find((x) => x.name === by.mon);
+            if (src && src.slot !== null) {
+              v.slot = src.slot;
+              v.ally = by.side === m.side;
+            }
+          }
           m.volatiles[id] = v;
         }
         on__end(args, kw) {
@@ -1116,8 +1177,12 @@ var module = {exports: {}};
           if (id === "perishsong" || /^perish/.test(id)) delete m.volatiles.perishsong;
           const mv = this.lastMoveEvent;
           if (id === "substitute" && mv && (mv.side !== m.side || mv.mon !== m.name)) mv.subHit = true;
-          delete m.volatiles[id];
+          delete m.volatiles[kw.partiallytrapped && id !== "octolock" ? "partiallytrapped" : id];
           if (kw.from) this.revealFrom(kw.from, kw.of ? this.mon(kw.of) : m);
+        }
+        on__singlemove(args) {
+          const m = this.mon(args[0]), id = effectId(args[1]);
+          if (m && (id === "glaiverush" || id === "destinybond")) m.volatiles[id] = {};
         }
         on__singleturn(args, kw) {
           const m = this.mon(args[0]);
@@ -1138,6 +1203,10 @@ var module = {exports: {}};
           if (m && /^(trick|switcheroo)$/.test(effectId(eff)) && kw.of) {
             const o = this.mon(kw.of);
             this.swapped = o ? new Map([[m, o], [o, m]].map(([to, giver]) => [to, giver.itemKnown ? null : giver])) : null;
+          }
+          if (m && BINDING_MOVES.has(effectId(eff)) && kw.of) {
+            const o = this.mon(kw.of);
+            m.volatiles.partiallytrapped = { turns: o && this.itemOf(o) === "gripclaw" ? 8 : 5, slot: o ? o.slot : null };
           }
           if (m && effectId(eff) === "commander" && kw.of) {
             const ally = this.mon(kw.of);
@@ -1365,6 +1434,8 @@ var module = {exports: {}};
             else if (k === "confusion") out.push(`confusion:${v.turns}`);
             else if (k === "typechange") out.push(`typechange:${toID(v.value || "")}`);
             else if (k === "twoturnmove") out.push(`twoturnmove:${v.move}`);
+            else if (k === "leechseed") out.push(v.slot === void 0 ? k : `leechseed:${v.slot}${v.ally ? ":ally" : ""}`);
+            else if (k === "partiallytrapped") out.push(`${k}:${v.turns}${v.slot === null ? "" : `:${v.slot}`}`);
             else if (k === "lockedmove") out.push(`lockedmove:${v.move}:${v.uses}`);
             else if (typeof v.turns === "number") out.push(`${k}:${v.turns}`);
             else out.push(k);
@@ -1701,7 +1772,7 @@ var module = {exports: {}};
         }
         act.moves.forEach((m, i) => {
           if (m.disabled) return;
-          const targets = m.target ? moveTargets(m.target, slot, { ...opts, allyAlive }) : [null];
+          const targets = m.target && request.active.length > 1 ? moveTargets(m.target, slot, { ...opts, allyAlive }) : [null];
           for (const t of targets) {
             for (const mg of megaFlags) {
               const choice = `move ${i + 1}${t === null ? "" : " " + t}${mg}`;
@@ -2051,6 +2122,7 @@ var module = {exports: {}};
             revealed: !!(mon && mon.revealed),
             brought: mon && mon.revealed ? 1 : nUnrevealed ? unrevealedBrought / nUnrevealed : 0
           };
+          if (mon && !mon.exact && (mon.hpTag === "y" && mon.hp === 50 || mon.hpTag === "r" && mon.hp === 20)) out.hpExact = true;
           if (sh && sh.nature) out.nature = toID(sh.nature);
           if (tracker.midTurn && mon && mon.slot !== null) out.acted = !!mon.actedThisTurn;
           const tf = transformOf(mon);

@@ -1,0 +1,174 @@
+|t:|1798554322
+|gametype|doubles
+|player|p1|Opponent|169|1932
+|player|p2|StockvishTyranitar|265|1884
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798554331
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|1
+|
+|t:|1798554337
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Basculegion|Wave Crash|p1b: Raichu
+|-damage|p1b: Raichu|22/100
+|-damage|p2b: Basculegion|152/195|[from] Recoil
+|move|p1b: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|
+|t:|1798554339
+|switch|p2b: Incineroar|Incineroar, L50, M|201/201
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|2
+|
+|t:|1798554343
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p2b: Incineroar|Fake Out|p1b: Raichu
+|-damage|p1b: Raichu|1/100
+|cant|p1b: Raichu|flinch
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798554348
+|move|p1b: Raichu|Zap Cannon|p2b: Incineroar
+|-damage|p2b: Incineroar|95/201
+|-status|p2b: Incineroar|par
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|145/201 par|[from] item: Sitrus Berry
+|move|p1a: Heatran|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|15/201 par
+|move|p2a: Floette|Dazzling Gleam|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|78/100
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p2b: Incineroar|Parting Shot|p1a: Heatran
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1a: Heatran|spa|1
+|
+|t:|1798554348
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187|[from] Parting Shot
+|
+|upkeep
+|
+|t:|1798554348
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|4
+|
+|t:|1798554353
+|switch|p2b: Incineroar|Incineroar, L50, M|15/201 par
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Staraptor|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-damage|p1a: Rillaboom|28/100
+|
+|-heal|p1a: Rillaboom|34/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|27/201 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798554357
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Rillaboom|Fake Out|p2a: Floette
+|-damage|p2a: Floette|155/181
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|79/187
+|-damage|p1b: Staraptor|80/100|[from] Recoil
+|cant|p2a: Floette|flinch
+|
+|-heal|p2b: Sneasler|90/187|[from] Grassy Terrain
+|-heal|p2a: Floette|166/181|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|40/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798554363
+|switch|p1a: Heatran|Heatran, L50, F|78/100
+|move|p2b: Sneasler|Close Combat|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Staraptor
+|move|p2a: Floette|Moonblast|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|40/100
+|
+|-heal|p2b: Sneasler|101/187|[from] Grassy Terrain
+|-heal|p1a: Heatran|46/100|[from] Grassy Terrain
+|-heal|p2a: Floette|177/181|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798554364
+|switch|p1b: Rillaboom|Rillaboom, L50, F|40/100
+|turn|7
+|
+|t:|1798554366
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Heatran
+|move|p2a: Floette|Dazzling Gleam|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|StockvishTyranitar

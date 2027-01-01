@@ -1,0 +1,211 @@
+|t:|1798487985
+|gametype|doubles
+|player|p1|StockvishSalamence|102|1969
+|player|p2|Opponent|170|1781
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798487995
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Politoed|Politoed, L50, M|100/100
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798487998
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Archaludon
+|-resisted|p2a: Archaludon|2
+|-damage|p2a: Archaludon|92/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|98/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|100/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798488001
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798488004
+|move|p2a: Archaludon|Protect||[still]
+|-fail|p2a: Archaludon
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Raichu|Fake Out|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|move|p1a: Gholdengo|Shadow Ball|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|-damage|p1a: Gholdengo|148/164|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Gholdengo|158/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798488005
+|switch|p2a: Dragapult|Dragapult, L50, F|100/100
+|turn|4
+|
+|t:|1798488007
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Dragapult|Dragon Darts|p1b: Rillaboom
+|-damage|p1b: Rillaboom|155/207
+|-anim|p2a: Dragapult|Dragon Darts|p1b: Rillaboom
+|-damage|p1b: Rillaboom|104/207
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Gholdengo|164/164|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|116/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798488010
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|move|p2a: Dragapult|Dragon Darts|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|136/164
+|-anim|p2a: Dragapult|Dragon Darts|p1b: Rillaboom
+|-damage|p1b: Rillaboom|67/207
+|move|p1a: Gholdengo|Make It Rain|p2b: Golisopod|[spread] p2a
+|-activate|p2b: Golisopod|move: Protect
+|-enditem|p2a: Dragapult|Focus Sash
+|-damage|p2a: Dragapult|1/100
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|120/164|[from] item: Life Orb
+|
+|-weather|none
+|-heal|p2a: Dragapult|6/100|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|130/164|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|79/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798488014
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Dragapult|Dragon Darts|p1b: Rillaboom
+|-damage|p1b: Rillaboom|25/207
+|-anim|p2a: Dragapult|Dragon Darts|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|upkeep
+|
+|t:|1798488014
+|switch|p1b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p1b: Staraptor|Intimidate|boost
+|-fail|p2a: Dragapult|unboost|[from] ability: Clear Body|[of] p2a: Dragapult
+|-unboost|p2b: Golisopod|atk|1
+|turn|7
+|
+|t:|1798488018
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Dragapult|Dragon Darts|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|103/164
+|-anim|p2a: Dragapult|Dragon Darts|p1b: Staraptor
+|-damage|p1b: Staraptor|95/162
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishSalamence|move: Tailwind
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|upkeep
+|turn|8
+|
+|t:|1798488020
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Dragapult
+|-activate|p2a: Dragapult|move: Protect
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|upkeep
+|turn|9
+|
+|t:|1798488023
+|move|p2a: Dragapult|Protect||[still]
+|-fail|p2a: Dragapult
+|move|p1b: Staraptor|Tailwind||[still]
+|-fail|p1b: Staraptor
+|move|p1a: Gholdengo|Make It Rain|p2a: Dragapult|[spread] p2a,p2b
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Dragapult|0 fnt
+|-damage|p2b: Golisopod|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Dragapult
+|faint|p2b: Golisopod
+|-damage|p1a: Gholdengo|87/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798488023
+|switch|p2a: Politoed|Politoed, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|10
+|
+|t:|1798488025
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Close Combat|p1a: Gholdengo
+|-immune|p1a: Gholdengo
+|move|p1a: Gholdengo|Shadow Ball|p2a: Politoed
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|-damage|p1a: Gholdengo|71/164|[from] item: Life Orb
+|
+|win|StockvishSalamence

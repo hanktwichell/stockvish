@@ -192,6 +192,7 @@ The first part of the coach (`src/engine/lead-coach.ts`, `POST /api/lead-coach`)
 - **"Clearly better" is a paired test.** Both plans play the same dice, and the difference must be 2.6 standard errors from zero, because many are compared. Close plans aren't listed.
 - **A cause has to be tested.** Fake Out, Tailwind, Intimidate and the like are swapped for the likeliest other move or ability and the same games are replayed. Only a clear loss is called a reason. A Mega's ability isn't tried, as it changes when it evolves.
 - **Win chances are scaled** with `realChance()`. A part's worth is the difference between two scaled win chances, not a slope: the scale bends too much for that.
+- **Learned stat points.** In a best-of-three the games are played against the same eight teams as the preview's, which share out the likely spreads by weight. The recommended pick also plays the same dice against the usual points, so the page can say what the match has changed for it, or that it changed nothing clear. The damage column goes by the middle spread, as everywhere else.
 - **Limits.** The players in these games look one turn ahead. The scale was fitted to whole picks, not to moves taken away, so read a reason's size as a guide.
 
 ## Guided review
@@ -221,13 +222,27 @@ On 15 of the ladder's Reg M-D games, 15 of 15 turns held up in the second look. 
 - **Each game counts by itself** toward habits and accuracy, and its turns are the same puzzles as from a review of that game alone.
 - **Who is who.** Showdown's games go by the player's name. In a video, the games next to the one shown belong to the match while both teams still fit: six Pokémon a side at most, two or more seen in both games. If the teams fit better crossed, the players have changed places, and the side you chose follows them.
 
+## Playing against the bots
+
+The Play tab (`src/play/`, `web/play.js`). `src/play/types.ts` holds what its parts share.
+
+- **A game is its record:** seed, both teams and every choice. The battle is played again from it for each question. That makes reloading, taking back and reviewing free, and keeps the server and the web build without any state to lose.
+- **Nobody sees more than a player would.** The page's view of the bot's side is built from the log as you saw it. The bot gets your record without your pending choice, and works from its own picture of your side: what it has seen, and likely sets for the rest. Tests change hidden things and check that neither the view nor the decision changes.
+- **A character is a mind and a style.** The mind says what plays are worth: a fast rule-based player, or one of our engines. `fog` blurs how well it tells plays apart, `blunder` makes it miss altogether. The style adds to a play's worth for what the play does (damage, Protect, switching, speed control, favourite moves), in win chance. So a strong bot can have a clear character, and a weak one loses for a reason you can learn to use.
+- **Engines play untouched.** A version is built from its own commit with its own networks and settings, and never stands in for another. What differs from the ladder (one thread, less time, no memory of opponents) is written beside it.
+- **Ratings are measured,** on the scale of the engines' own matches (`scripts/rate-bots.ts`). The engines keep their published Elo, though a browser gives them less time than they had. The page groups bots by the measured rating, not by the one they were meant to have. 4,219 closed-sheet games put the 24 bots between 654 and 1808, ±62 to 89 each, on a scale that rests on four Dragonite versions. No rating has been checked against people or on open sheets. Random legal moves nearly nine times in ten still rate about 790 with a real team, so the ladder can't go much lower without playing badly on purpose.
+- **Assisted games don't count:** taking a turn back or asking for a hint keeps the game going without a trophy at the end.
+- **Downloads.** The versions share networks and code as separate compressed files. None is fetched until its bot is picked, and none is part of the offline install.
+- **The characters are Pokémon trainers** of the Generation 4 classes (Youngster Pip, Sailor Stig), with the official sprites, as the owner asked. The class fits what each one is like. Trainers come from Showdown's sprite collection and the engines' Pokémon (Platinum) from PokeAPI's, loaded by address like the app's other Pokémon sprites, not copied here. Offline the frame stays empty. No real players.
+
 ## The Coach tab
 
 `web/coach.js`: one thing to do next, and one place to start reviewing, training and preparing.
 
 - **Opening book.** The first eight different teams of the [meta forecast's](META.md) field: real lists that together look like what the next major should bring, and any number of the first ones is a fair sample. A past regulation has its majors' top cuts there. Without either, recent top cuts with full lists, by players over place: second of 200 comes before first of 70. For each: Dragonite's model of what people would bring, the quick preview's pick, and "why this lead" at Fast. Hardest first. It is kept until the team or regulation changes.
+- **How to play this team** (`web/guide.js`, `src/engine/guide.ts`). The Teams project writes the text; its writer and the 16 common teams are copied into `src/data/guide/`, so the desktop app has them too. The words come at once, the leads when you ask, because they take quick games against each team. Who "usually leads" or is "a specialist" is said only after six teams: two say nothing about that. Damage counts only the two Pokémon that meet, with the weather and terrain they bring themselves.
 - **Habits** need 5 cases over 3 games, and accuracy is compared only between two spans of 10 games. Less than that is mostly luck.
-- **Private.** `vgc.coachLog` and `vgc.book` stay in the browser.
+- **Private.** `vgc.coachLog`, `vgc.book` and `vgc.guide` stay in the browser.
 
 ## Static web build (`/app/`)
 

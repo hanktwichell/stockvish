@@ -1,0 +1,184 @@
+|t:|1798452735
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1944
+|player|p2|Opponent|169|2030
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798452743
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798452746
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|105/162
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p1b: Gholdengo|Make It Rain|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Sneasler
+|-damage|p1b: Gholdengo|148/164|[from] item: Life Orb
+|
+|-heal|p1b: Gholdengo|158/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798452746
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|turn|2
+|
+|t:|1798452749
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2a: Rillaboom|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|82/162
+|-damage|p2a: Rillaboom|90/100|[from] item: Life Orb
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|cant|p1a: Staraptor|flinch
+|move|p1b: Gholdengo|Make It Rain|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Froslass|1
+|-damage|p2a: Rillaboom|57/100
+|-damage|p2b: Froslass|45/100
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|142/164|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|51/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|63/100|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|152/164|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798452751
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Froslass|Blizzard|p1a: Staraptor|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|104/164
+|move|p2a: Rillaboom|High Horsepower|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2a: Rillaboom|54/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|57/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|60/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798452752
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|4
+|
+|t:|1798452754
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p2b: Froslass|Blizzard|p1a: Staraptor|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|63/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|66/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798452755
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|turn|5
+|
+|t:|1798452757
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|54/100
+|move|p1b: Arcanine|Flare Blitz|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|cant|p2a: Rillaboom|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|70/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|61/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798452759
+|move|p2b: Froslass|Blizzard|p1b: Arcanine|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Arcanine|124/172
+|faint|p1a: Rillaboom
+|move|p1b: Arcanine|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1798452761
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798452763
+|move|p2b: Froslass|Blizzard|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|63/172
+|move|p1b: Arcanine|Flare Blitz|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|win|StockvishMetagross

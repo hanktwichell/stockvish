@@ -1,0 +1,169 @@
+|t:|1798458739
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2031
+|player|p2|Opponent|169|1940
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Rhyperior, L50, M|
+|teampreview|4
+|
+|t:|1798458747
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|1
+|
+|t:|1798458750
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|63/100
+|-status|p2a: Regidrago|par
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|move|p2a: Regidrago|Dragon Energy|p1a: Raichu|[spread] p1a,p1b
+|-damage|p1a: Raichu|35/137
+|-damage|p1b: Milotic|142/202
+|
+|-heal|p1b: Milotic|154/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798458753
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1a: Raichu|Focus Blast|p2a: Regidrago
+|-damage|p2a: Regidrago|9/100 par
+|move|p1b: Milotic|Hypnosis|p2b: Indeedee
+|-status|p2b: Indeedee|slp|[from] move: Hypnosis
+|move|p2a: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1a,p1b
+|-crit|p1b: Milotic
+|-damage|p1a: Raichu|19/137
+|-damage|p1b: Milotic|141/202
+|
+|-heal|p1b: Milotic|153/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798458756
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p1a: Raichu|Zap Cannon|p2b: Indeedee
+|-damage|p2b: Indeedee|33/100 slp
+|cant|p2b: Indeedee|slp
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-heal|p1b: Milotic|165/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798458759
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|move|p2a: Sneasler|Dire Claw|p1b: Milotic
+|-damage|p1b: Milotic|111/202
+|-curestatus|p2b: Indeedee|slp|[msg]
+|move|p2b: Indeedee|Psychic|p1b: Milotic
+|-damage|p1b: Milotic|68/202
+|-unboost|p1b: Milotic|spd|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|move|p1b: Milotic|Hypnosis|p2a: Sneasler
+|-status|p2a: Sneasler|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|80/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798458761
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|cant|p2a: Sneasler|slp
+|move|p1a: Arcanine|Flare Blitz|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Arcanine|144/172|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|move|p1b: Milotic|Muddy Water|p2a: Sneasler
+|-damage|p2a: Sneasler|40/100 slp
+|-unboost|p2a: Sneasler|accuracy|1
+|
+|-heal|p1b: Milotic|92/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798458761
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|6
+|
+|t:|1798458763
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|cant|p2a: Sneasler|slp
+|move|p2b: Charizard|Solar Beam||[still]
+|-prepare|p2b: Charizard|Solar Beam
+|-anim|p2b: Charizard|Solar Beam|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p1a: Arcanine|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798458764
+|switch|p2a: Regidrago|Regidrago, L50|9/100 par
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|19/137
+|turn|7
+|
+|t:|1798458766
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Arcanine|Extreme Speed|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1b: Raichu|Zap Cannon|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798458768
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Charizard
+|-supereffective|p2b: Charizard|1
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|win|StockvishMetagross

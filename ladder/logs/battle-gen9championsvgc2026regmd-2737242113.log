@@ -1,0 +1,157 @@
+|t:|1798772280
+|gametype|doubles
+|player|p1|Opponent|101|2040
+|player|p2|StockvishMetagross|170|2025
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798772288
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798772291
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Regidrago|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|73/183
+|move|p2b: Gholdengo|Make It Rain|p1a: Regidrago|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Regidrago|9/100
+|-damage|p1b: Golisopod|70/100
+|-unboost|p2b: Gholdengo|spa|2
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798772293
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Regidrago|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|59/187
+|move|p2a: Salamence|Hyper Voice|p1a: Regidrago|[spread] p1a,p1b
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Golisopod|38/100
+|faint|p1a: Regidrago
+|move|p1b: Golisopod|Leech Life|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|97/172
+|-heal|p1b: Golisopod|63/100|[from] drain|[of] p2a: Salamence
+|
+|upkeep
+|
+|t:|1798772294
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|turn|3
+|
+|t:|1798772296
+|move|p1b: Golisopod|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Salamence|Hyper Voice|p1b: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|71/100
+|-damage|p1b: Golisopod|27/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798772297
+|switch|p2b: Gholdengo|Gholdengo, L50|73/183
+|turn|4
+|
+|t:|1798772300
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Salamence
+|-damage|p2a: Salamence|30/172
+|move|p2b: Gholdengo|Make It Rain|p1a: Farigiraf|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-crit|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Farigiraf
+|move|p2a: Salamence|Hyper Voice|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|upkeep
+|
+|t:|1798772300
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|5
+|
+|t:|1798772302
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Golisopod|Leech Life|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|2
+|-damage|p2b: Gholdengo|31/183
+|-heal|p1b: Golisopod|41/100|[from] drain|[of] p2b: Gholdengo
+|move|p1a: Primarina|Hyper Voice|p2b: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|177/207
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-heal|p1b: Golisopod|47/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|189/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798772303
+|switch|p2b: Salamence|Salamence-Mega, L50, F|30/172
+|turn|6
+|
+|t:|1798772305
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Golisopod|Leech Life|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-heal|p1b: Golisopod|100/100|[from] drain|[of] p2a: Rillaboom
+|faint|p2a: Rillaboom
+|move|p1a: Primarina|Moonblast|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798772307
+|move|p1b: Golisopod|Leech Life|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|Opponent

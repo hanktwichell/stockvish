@@ -60,6 +60,16 @@
 //   ag=N       moves: 1 also expects a second Protect in a row from the other side, 2 considers ours too ($VGC_AGAIN)
 //   fp=N       moves, closed sheets: the first pass tries each of their choices N times over the guesses together, not twice in
 //              each ($VGC_FIRST_PASS)
+//   mv=FILE    moves by another engine that speaks the same protocol (Salamence's binary), team preview by this one. Both get
+//              the same states and memory; if FILE's engine fails or answers badly, this engine chooses that move itself
+//   ms=K=V,K=V...   mv='s settings ($SAL_SET, with commas for its colons)
+//   mb         mv='s engine chooses at team preview too, except against a six the preview book has a page for
+//   rf=MARGIN/GAMES  moves with mv=: both engines search half the time each, then this one's referee plays both moves on for GAMES
+//                   games; this engine's move is made only if it wins more than MARGIN more often, mv='s otherwise
+//   mt=SHARE[/MS]   moves with mv=: when mv='s engine gives other moves at least SHARE of its best one's weight, this engine
+//              searches too (MS, else the movetime) and the one of those moves it values most is played
+//   mo         mb, and nothing else: this engine chooses the moves
+//   mp=MS      mv='s engine also thinks for MS at team preview, before this one: it guesses from that who they have in the back
 //   pn         team preview: the preview search models the opponent with the human preview network, not its rates
 //   te=N       endgames: the lookahead tree to the battle's end once N or fewer Pokémon are left in all ($VGC_TREE_END)
 //   A|B|...    an A/B test: one arm per game (ctx.memo.arm)
@@ -401,6 +411,7 @@ function enginePlayer(o = {}) {
   const stats = {decisions: 0, engine: 0, fallbacks: 0, rejected: 0, illegal: 0, corrected: 0, errors: 0, timeouts: 0,
     crashes: 0, restarts: 0, ms: 0, slowest: 0, lastError: '', lastInfo: ''};
   let eng = null;
+  let mover = null;   // the engine that chooses the moves, with mv=
   const mem = o.memory ? new (require('./opp_memory').OppMemory)(o.memory) : null;
 
   async function engine() {
@@ -412,6 +423,48 @@ function enginePlayer(o = {}) {
     return eng;
   }
 
+  async function moverEngine() {
+    if (mover && mover.alive) return mover;
+    if (mover) stats.restarts++;
+    mover = new EngineProcess({cmd: o.mover, env: o.moverEnv || {}});
+    mover.start();
+    await mover.handshake(o.handshakeTimeout || 10000);
+    return mover;
+  }
+
+  /** The other engine's choice of a move, or null if this engine has to choose: `stats.moverFailed` counts those. */
+  async function askMover(cmd, request, budget) {
+    let why = '';
+    try {
+      const e = await moverEngine();
+      const r = parseResponse(await e.send(cmd + 'isready\n', l => l === 'readyok', budget + o.slack));
+      if (r.bestmove && legalize(r.bestmove, request).ok) { stats.moved = (stats.moved || 0) + 1; return r; }
+      why = r.errors[0] || `illegal answer "${r.bestmove}"`;
+    } catch (err) { why = err.message; }
+    stats.moverFailed = (stats.moverFailed || 0) + 1;
+    stats.lastError = 'mover: ' + why;
+    if (process.env.ENGINE_DEBUG) console.error(`[${o.name || 'engine'}] ${stats.lastError}`);
+    return null;
+  }
+
+  /** The mover's answer `r`, or among the moves it holds nearly as good (mt=) the one this engine's own search values most. */
+  async function breakTie(r, cmd, request) {
+    const top = Math.max(...(r.policy || []).map(x => x.p));
+    const close = (r.policy || []).filter(x => x.p >= o.tie * top && legalize(x.choice, request).ok);
+    if (close.length < 2) return r;
+    stats.ties = (stats.ties || 0) + 1;
+    try {
+      const own = parseResponse(await (await engine()).send(cmd + 'isready\n', l => l === 'readyok', (o.tieTime || o.movetime) + o.slack));
+      const worth = new Map((own.policy || []).filter(x => typeof x.v === 'number').map(x => [x.choice, x.v]));
+      const known = close.filter(x => worth.has(x.choice));
+      if (known.length < 2) { stats.tiesUnknown = (stats.tiesUnknown || 0) + 1; return r; }
+      const best = known.reduce((a, x) => worth.get(x.choice) > worth.get(a.choice) ? x : a);
+      if (best.choice === r.bestmove) return r;
+      stats.tiesChanged = (stats.tiesChanged || 0) + 1;
+      return {...r, bestmove: best.choice, info: [...r.info, `tie ${r.bestmove} -> ${best.choice}`]};
+    } catch (err) { stats.lastError = 'tie: ' + err.message; stats.tiesUnknown = (stats.tiesUnknown || 0) + 1; return r; }
+  }
+
   async function askEngine(request, ctx) {
     const m = ctx.memo;
     m.sb.update();
@@ -421,7 +474,6 @@ function enginePlayer(o = {}) {
     }
     const state = m.sb.build(request, m.inf ? m.inf.forState(m.sb.tracker) : null);
     if (!state) return {why: 'no state'};
-    const e = await engine();
     // v1.2: what this opponent did at earlier previews with this team, as preview indexes of their side
     if (request.teamPreview && m.memEntry && m.memEntry.n > 0) {
       const opp = state.sides && state.sides[ctx.side === 'p1' ? 1 : 0];
@@ -468,6 +520,7 @@ function enginePlayer(o = {}) {
     // the adaptive prior (ad): tell the engine what the opponent did on the turn it last chose for, per game
     let adapt = '';
     let pre = '';
+    const before = m.askedTurn;
     if (o.adapt && !pv) {
       m.gid ||= (ctx.room || 'g') + ':' + Math.random().toString(36).slice(2, 8);
       adapt = ` game ${m.gid}${m.beliefStart ? ` belief ${m.beliefStart.toFixed(3)}` : ''}`;
@@ -487,10 +540,49 @@ function enginePlayer(o = {}) {
       : `${pre}position ${json}\ngo movetime ${budget} threads ${o.threads}${o.dets ? ` dets ${o.dets}` : ''}${adapt}\n`;
     m.lastCmd = cmd;
     const t0 = Date.now();
-    const lines = await e.send(cmd + 'isready\n', l => l === 'readyok', budget + o.slack);
+    // with mb, team preview too, unless the preview book has a page (only this engine reads it)
+    const byMover = o.mover && (pv ? o.moverBrings && !state.previewBook : !o.moverOnlyBrings);
+    // with rf=, on a turn's choice, each engine searches half the time and this one's referee decides between their moves
+    const both = byMover && o.referee && !pv && !request.forceSwitch;
+    const half = Math.round(budget / 2);
+    const timed = (ms, st) => cmd.replace(json, () => st).replace(/ movetime \d+/, ` movetime ${ms}`);
+    let r = byMover ? await askMover(both ? timed(half, json) : cmd, request, both ? half : budget) : null;
+    if (both) {
+      const other = r;
+      const st = r ? JSON.stringify({...state, second: r.bestmove}) : json;
+      try {
+        r = parseResponse(await (await engine()).send(timed(r ? half : budget, st) + 'isready\n', l => l === 'readyok', budget + o.slack));
+        if (!r.bestmove || !legalize(r.bestmove, request).ok) throw new Error(r.errors[0] || `illegal answer "${r.bestmove}"`);
+        if (other) {
+          stats.refereed = (stats.refereed || 0) + 1;
+          if (r.info.some(x => x.startsWith('referee '))) stats.differed = (stats.differed || 0) + 1;
+          if (r.bestmove !== other.bestmove) stats.overruled = (stats.overruled || 0) + 1;
+        }
+      } catch (err) {
+        if (!other) throw err;
+        stats.refereeFailed = (stats.refereeFailed || 0) + 1;
+        stats.lastError = 'referee: ' + err.message;
+        r = other;
+      }
+    }
+    if (r && o.tie && !pv) {
+      // what they did on the last turn is only news to a search that looked at that turn
+      const news = pre && m.tieTurn === before ? pre : '';
+      const n = stats.ties || 0;
+      r = await breakTie(r, news + cmd.slice(pre.length).replace(/ movetime \d+/, ` movetime ${o.tieTime || budget}`), request);
+      if ((stats.ties || 0) > n && request.active && !request.forceSwitch) m.tieTurn = m.askedTurn;
+    }
+    // started at team preview, so that turn 1 doesn't wait for it
+    if (o.mover && pv && !r && !o.moverOnlyBrings) {
+      try {
+        const e2 = await moverEngine();
+        // it plans its own preview too, though ours counts: from it comes its guess at who they have in the back
+        if (o.moverPreview) await e2.send(`teampreview ${json} movetime ${o.moverPreview} threads 1\nisready\n`, l => l === 'readyok', o.moverPreview + o.slack);
+      } catch (err) { stats.lastError = 'mover: ' + err.message; }
+    }
+    if (!r) r = parseResponse(await (await engine()).send(cmd + 'isready\n', l => l === 'readyok', budget + o.slack));
     stats.ms += Date.now() - t0;
     stats.slowest = Math.max(stats.slowest, Date.now() - t0);
-    const r = parseResponse(lines);
     if (r.errors.length) { stats.errors++; stats.lastError = r.errors[0]; }
     if (r.info.length) stats.lastInfo = r.info[r.info.length - 1];
     m.lastPolicy = r.policy;
@@ -595,8 +687,8 @@ function enginePlayer(o = {}) {
 
   // at the game's end, add what the opponent showed to the memory
   async function endGame(ctx, result) {
-    if (ctx && ctx.memo && ctx.memo.gid && eng && eng.alive) {
-      try { await eng.send(`endgame ${ctx.memo.gid}\nisready\n`, l => l === 'readyok', 5000); } catch {}
+    for (const e of [eng, mover]) if (ctx && ctx.memo && ctx.memo.gid && e && e.alive) {
+      try { await e.send(`endgame ${ctx.memo.gid}\nisready\n`, l => l === 'readyok', 5000); } catch {}
     }
     if (!mem || !ctx || !ctx.log) return;
     try {
@@ -628,7 +720,7 @@ function enginePlayer(o = {}) {
     stats,
     options: o,
     engineId: () => (eng ? eng.id : ''),
-    close: async () => { if (eng) await eng.quit(); eng = null; },
+    close: async () => { for (const e of [eng, mover]) if (e) await e.quit(); eng = mover = null; },
   };
 }
 
@@ -694,6 +786,21 @@ function single(spec) {
     else if (p === 'ad') { o.adapt = true; o.env = {...(o.env || {}), VGC_ADAPT: '1'}; }   // the adaptive prior, per game   // per-opponent memory file (harness/opp_memory.js)
     else if (p.startsWith('fb=')) o.fallback = p.slice(3);
     else if (p.startsWith('path=')) o.cmd = p.slice(5);
+    else if (p.startsWith('mv=')) o.mover = path.isAbsolute(p.slice(3)) ? p.slice(3) : path.join(REPO, p.slice(3));
+    else if (p === 'mb') o.moverBrings = true;
+    else if (p === 'mo') o.moverBrings = o.moverOnlyBrings = true;
+    else if (/^mt=[\d.]+(\/\d+)?$/.test(p)) {
+      const [w, ms] = p.slice(3).split('/');
+      o.tie = +w;
+      if (ms) o.tieTime = +ms;
+      o.env = {...(o.env || {}), VGC_POLICY_VALUES: '1'};
+    }
+    else if (/^rf=-?[\d.]+\/\d+$/.test(p)) {   // a referee between the mover's move and ours: MARGIN/GAMES
+      o.referee = true;
+      o.env = {...(o.env || {}), VGC_REFEREE: p.slice(3)};
+    }
+    else if (/^mp=\d+$/.test(p)) o.moverPreview = +p.slice(3);
+    else if (p.startsWith('ms=')) o.moverEnv = {SAL_SET: p.slice(3).replace(/,/g, ':')};
     else if (p.startsWith('slack=')) o.slack = +p.slice(6);
     else if (/^pv=\d+$/.test(p)) o.previewTime = +p.slice(3);
     else if (p === 'crn') o.env = {...(o.env || {}), VGC_CRN: '1'};   // common random numbers in the search's samples

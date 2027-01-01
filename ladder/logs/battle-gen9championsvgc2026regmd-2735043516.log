@@ -1,0 +1,165 @@
+|t:|1798369678
+|gametype|doubles
+|player|p1|Stockvishy|170|1695
+|player|p2|Opponent|170|1698
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798369686
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Annihilape|Annihilape, L50, F|100/100
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798369688
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Dragapult|Dragon Darts|p1a: Charizard
+|-damage|p1a: Charizard|97/155
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Indeedee
+|-damage|p1b: Indeedee|134/177
+|move|p1a: Charizard|Heat Wave|p2b: Dragapult|[spread] p2a
+|-miss|p1a: Charizard|p2b: Dragapult
+|-damage|p2a: Annihilape|57/100
+|move|p2a: Annihilape|Rage Fist|p1a: Charizard
+|-damage|p1a: Charizard|9/155
+|move|p1b: Indeedee|Psychic|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|4/100
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|29/100|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798369691
+|switch|p1a: Whimsicott|Whimsicott, L50, F|137/137
+|move|p2b: Dragapult|Dragon Darts|p1b: Indeedee
+|-damage|p1b: Indeedee|85/177
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Indeedee
+|-damage|p1b: Indeedee|37/177
+|move|p2a: Annihilape|Drain Punch|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-heal|p2a: Annihilape|38/100|[from] drain|[of] p1b: Indeedee
+|-damage|p2a: Annihilape|21/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798369694
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|turn|3
+|
+|t:|1798369697
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Dragapult|Dragon Darts|p1b: Regidrago
+|-immune|p1a: Whimsicott
+|move|p1a: Whimsicott|Moonblast|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|5/100
+|move|p2a: Annihilape|Rage Fist|p1a: Whimsicott
+|-damage|p1a: Whimsicott|28/137
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798369699
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragapult|[spread] p2a
+|-activate|p2b: Dragapult|move: Protect
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798369700
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|5
+|
+|t:|1798369703
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Dragapult
+|-activate|p2b: Dragapult|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragapult|[spread] p2a
+|-activate|p2b: Dragapult|move: Protect
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|64/100
+|-damage|p1b: Regidrago|223/277|[from] item: Life Orb
+|move|p2a: Golisopod|Leech Life|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|-heal|p2a: Golisopod|71/100|[from] drain|[of] p1a: Whimsicott
+|faint|p1a: Whimsicott
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798369703
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|9/155
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|6
+|
+|t:|1798369705
+|switch|p2b: Politoed|Politoed, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|move|p2a: Golisopod|Sucker Punch|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Regidrago|Dragon Energy|p2b: Politoed|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|43/100
+|-damage|p2b: Politoed|16/100
+|-damage|p1b: Regidrago|196/277|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798369708
+|move|p1b: Regidrago|Dragon Energy|p2a: Golisopod|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|15/100
+|-damage|p2b: Politoed|0 fnt
+|faint|p2b: Politoed
+|-damage|p1b: Regidrago|169/277|[from] item: Life Orb
+|move|p2a: Golisopod|Leech Life|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|-heal|p2a: Golisopod|62/100|[from] drain|[of] p1b: Regidrago
+|faint|p1b: Regidrago
+|
+|win|Opponent

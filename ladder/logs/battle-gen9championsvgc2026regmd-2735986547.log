@@ -1,0 +1,200 @@
+|t:|1798548430
+|gametype|doubles
+|player|p1|Opponent|170|1713
+|player|p2|StockvishTyranitar|265|1973
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798548438
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|201/201
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Arcanine|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798548440
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Gholdengo|Make It Rain|p2b: Kingambit|[spread] 
+|-activate|p2b: Kingambit|move: Protect
+|-miss|p1b: Gholdengo|p2a: Basculegion
+|
+|upkeep
+|turn|2
+|
+|t:|1798548442
+|switch|p2a: Incineroar|Incineroar, L50, M|201/201
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Arcanine|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|75/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798548444
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Incineroar|Fake Out|p1a: Arcanine
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|92/100
+|cant|p1a: Arcanine|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Arcanine
+|-damage|p1a: Arcanine|13/100
+|-damage|p2b: Kingambit|167/207|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1798548447
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|switch|p2b: Floette|Floette-Eternal, L50, F|181/181
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|20/100y
+|-damage|p2a: Incineroar|163/201|[from] Recoil
+|
+|upkeep
+|turn|5
+|
+|t:|1798548449
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|13/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1b: Kingambit|Sucker Punch|p2b: Floette
+|-resisted|p2b: Floette|1
+|-damage|p2b: Floette|139/181
+|move|p2b: Floette|Dazzling Gleam|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Arcanine
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798548449
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Floette|atk|1
+|turn|6
+|
+|t:|1798548451
+|switch|p2b: Incineroar|Incineroar, L50, M|163/201
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Basculegion|Flip Turn|p1a: Gholdengo
+|-damage|p1a: Gholdengo|69/100
+|
+|t:|1798548453
+|switch|p2a: Kingambit|Kingambit, L50, F|167/207|[from] Flip Turn
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|upkeep
+|
+|t:|1798548455
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|7
+|
+|t:|1798548457
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2b: Incineroar|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|91/100
+|move|p2a: Basculegion|Last Respects|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|cant|p1b: Staraptor|flinch
+|
+|upkeep
+|turn|8
+|
+|t:|1798548459
+|move|p1a: Gholdengo|Protect||[still]
+|-fail|p1a: Gholdengo
+|move|p2a: Basculegion|Last Respects|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Incineroar|Throat Chop|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|79/100
+|-start|p1b: Staraptor|Throat Chop|[silent]
+|
+|upkeep
+|turn|9
+|
+|t:|1798548461
+|switch|p2b: Floette|Floette-Mega, L50, F|139/181
+|-ability|p2b: Floette|Fairy Aura
+|move|p1b: Staraptor|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2a: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|39/100
+|
+|-end|p1b: Staraptor|Throat Chop|[silent]
+|upkeep
+|turn|10
+|
+|t:|1798548463
+|move|p1b: Staraptor|Tailwind||[still]
+|-fail|p1b: Staraptor
+|move|p2a: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|win|StockvishTyranitar

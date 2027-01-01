@@ -1,0 +1,170 @@
+|t:|1798370874
+|gametype|doubles
+|player|p1|StockvishDragonite|102|1906
+|player|p2|Opponent|169|1879
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798370891
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Sylveon|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798370895
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Sylveon|Detect||[still]
+|-fail|p2b: Sylveon
+|
+|upkeep
+|turn|2
+|
+|t:|1798370899
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|42/100
+|-damage|p1b: Basculegion|190/227|[from] Recoil
+|move|p2b: Sylveon|Yawn|p1b: Basculegion
+|-start|p1b: Basculegion|move: Yawn|[of] p2b: Sylveon
+|
+|upkeep
+|turn|3
+|
+|t:|1798370902
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sylveon|atk|1
+|move|p2b: Sylveon|Detect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p2a: Basculegion|Liquidation|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|70/198
+|move|p1a: Heatran|Heat Wave|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Sylveon|move: Protect
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|19/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798370908
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p1a: Heatran|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Sylveon|67/100
+|-status|p2b: Sylveon|brn
+|faint|p2a: Basculegion
+|move|p2b: Sylveon|Yawn|p1b: Staraptor
+|-start|p1b: Staraptor|move: Yawn|[of] p2b: Sylveon
+|
+|-damage|p2b: Sylveon|61/100 brn|[from] brn
+|upkeep
+|
+|t:|1798370914
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798370923
+|move|p2a: Sneasler|Fake Out|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|57/198
+|move|p1b: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Staraptor|137/189|[from] Recoil
+|cant|p1a: Heatran|flinch
+|move|p2b: Sylveon|Hyper Voice|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Heatran|38/198
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-damage|p2b: Sylveon|55/100 brn|[from] brn
+|upkeep
+|
+|t:|1798370928
+|switch|p1b: Kingambit|Kingambit, L50, F|193/193
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|-activate|p1b: Kingambit|ability: Supreme Overlord
+|-start|p1b: Kingambit|fallen1|[silent]
+|turn|6
+|
+|t:|1798370933
+|move|p2a: Kingambit|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Kingambit|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Sylveon|Yawn|p1b: Kingambit
+|-start|p1b: Kingambit|move: Yawn|[of] p2b: Sylveon
+|
+|-damage|p2b: Sylveon|49/100 brn|[from] brn
+|upkeep
+|
+|t:|1798370934
+|switch|p1a: Basculegion|Basculegion, L50, M|190/227
+|turn|7
+|
+|t:|1798370936
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Sylveon|Detect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|-damage|p2b: Sylveon|43/100 brn|[from] brn
+|-end|p1b: Kingambit|move: Yawn|[silent]
+|-status|p1b: Kingambit|slp
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798370939
+|move|p1a: Basculegion|Last Respects|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|win|StockvishDragonite

@@ -1,0 +1,174 @@
+|t:|1798526951
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1903
+|player|p2|Opponent|101|1906
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Golisopod, L50, M|
+|teampreview|4
+|
+|t:|1798526959
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798526962
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Basculegion|Flip Turn|p2b: Sneasler
+|-damage|p2b: Sneasler|40/100
+|
+|t:|1798526964
+|switch|p1a: Floette|Floette-Eternal, L50, F|181/181|[from] Flip Turn
+|move|p2a: Regidrago|Dragon Energy|p1b: Kingambit|[spread] 
+|-activate|p1b: Kingambit|move: Protect
+|-immune|p1a: Floette
+|
+|upkeep
+|turn|2
+|
+|t:|1798526968
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Floette|Dazzling Gleam|p2a: Golisopod|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Golisopod|48/100
+|-activate|p2a: Golisopod|ability: Emergency Exit
+|
+|t:|1798526968
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798526970
+|move|p1b: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Basculegion|Wave Crash|p1a: Floette
+|-damage|p1a: Floette|63/181
+|-damage|p2a: Basculegion|80/100|[from] Recoil
+|move|p1a: Floette|Dazzling Gleam|p2a: Basculegion
+|-damage|p2a: Basculegion|5/100
+|
+|upkeep
+|
+|t:|1798526971
+|switch|p2b: Golisopod|Golisopod, L50, M|48/100
+|turn|4
+|
+|t:|1798526974
+|switch|p1a: Incineroar|Incineroar, L50, M|201/201
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2a: Basculegion|Aqua Jet|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|137/201
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-damage|p2b: Golisopod|9/100
+|-damage|p1b: Kingambit|167/207|[from] item: Life Orb
+|move|p2b: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|98/207
+|-heal|p2b: Golisopod|29/100|[from] drain|[of] p1b: Kingambit
+|
+|upkeep
+|turn|5
+|
+|t:|1798526976
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Incineroar|Parting Shot|p2b: Regidrago
+|-unboost|p2b: Regidrago|atk|1
+|-unboost|p2b: Regidrago|spa|1
+|
+|t:|1798526978
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195|[from] Parting Shot
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798526981
+|move|p1b: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|42/100
+|-damage|p1b: Kingambit|78/207|[from] item: Life Orb
+|move|p1a: Basculegion|Flip Turn|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|t:|1798526982
+|switch|p1a: Incineroar|Incineroar, L50, M|137/201|[from] Flip Turn
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2b: Regidrago|atk|1
+|move|p2b: Regidrago|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798526984
+|switch|p2a: Golisopod|Golisopod-Mega, L50, M|29/100
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|7
+|
+|t:|1798526986
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1a: Incineroar|Flare Blitz|p2a: Golisopod
+|-activate|p2a: Golisopod|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798526988
+|switch|p1b: Floette|Floette-Mega, L50, F|63/181
+|-ability|p1b: Floette|Fairy Aura
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p1a: Incineroar|Flare Blitz|p2a: Golisopod
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|-damage|p1a: Incineroar|120/201|[from] Recoil
+|
+|win|StockvishTyranitar

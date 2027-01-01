@@ -1,0 +1,141 @@
+|t:|1798640885
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1928
+|player|p2|Opponent|102|1740
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1798640894
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Staraptor|Staraptor, L50, M|192/192
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Primarina|atk|1
+|turn|1
+|
+|t:|1798640899
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Regidrago|Draco Meteor|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2a: Raichu
+|move|p1b: Staraptor|Close Combat|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|69/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Primarina|Moonblast|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|23/277
+|
+|-heal|p2b: Primarina|75/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798640899
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1798640905
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|move|p2a: Rillaboom|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|176/192
+|cant|p1b: Staraptor|flinch
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Primarina|81/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|88/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798640911
+|move|p1b: Staraptor|Brave Bird|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|3/100
+|-damage|p1b: Staraptor|110/192|[from] Recoil
+|move|p1a: Ninetales|Encore|p2b: Primarina
+|-start|p2b: Primarina|Encore
+|move|p2a: Rillaboom|Wood Hammer|p1a: Ninetales
+|-damage|p1a: Ninetales|41/149
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Ninetales|50/149|[from] Grassy Terrain
+|-heal|p2b: Primarina|94/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798640911
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-boost|p1b: Staraptor|atk|1
+|turn|4
+|
+|t:|1798640913
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Primarina
+|-damage|p2b: Primarina|16/100
+|-damage|p1b: Staraptor|61/192|[from] Recoil
+|move|p1a: Ninetales|Blizzard|p2b: Primarina|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|7/100
+|-status|p2b: Primarina|frz
+|-curestatus|p2b: Primarina|frz|[msg]
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Ninetales|59/149|[from] Grassy Terrain
+|-heal|p2b: Primarina|14/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|20/100y|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798640916
+|move|p1b: Staraptor|Brave Bird|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|-damage|p1b: Staraptor|49/192|[from] Recoil
+|move|p1a: Ninetales|Blizzard|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|StockvishMetagross

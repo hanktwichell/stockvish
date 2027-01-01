@@ -1,0 +1,210 @@
+|t:|1798418573
+|gametype|doubles
+|player|p1|Opponent|169|2000
+|player|p2|StockvishDragonite|102|2021
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798418583
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798418586
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|122/192
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|58/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ceruledge|Bitter Blade|p1b: Dondozo
+|-resisted|p1b: Dondozo|1
+|-crit|p1b: Dondozo
+|-damage|p1b: Dondozo|33/100
+|
+|-heal|p1b: Dondozo|39/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798418589
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|80/192
+|-status|p2b: Staraptor|par
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|1/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Dondozo|Wave Crash|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|192/277
+|-damage|p1b: Dondozo|0 fnt|[from] Recoil
+|faint|p1b: Dondozo
+|
+|upkeep
+|
+|t:|1798418589
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|turn|3
+|
+|t:|1798418591
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Sneasler|Dire Claw|p2a: Regidrago
+|-damage|p2a: Regidrago|87/277
+|move|p2a: Regidrago|Dragon Pulse|p1a: Sneasler
+|-damage|p1a: Sneasler|17/100
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p1b: Golisopod|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|16/192 par
+|
+|upkeep
+|turn|4
+|
+|t:|1798418594
+|move|p1b: Golisopod|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798418596
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|turn|5
+|
+|t:|1798418598
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|150/195
+|move|p2a: Ceruledge|Bitter Blade|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798418601
+|move|p1b: Golisopod|Sucker Punch|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|10/178
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|54/178|[from] item: Sitrus Berry
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|102/195
+|move|p2b: Basculegion|Last Respects|p1b: Golisopod
+|-damage|p1b: Golisopod|35/100
+|move|p2a: Ceruledge|Bitter Blade|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|-heal|p2a: Ceruledge|84/178|[from] drain|[of] p1b: Golisopod
+|faint|p1b: Golisopod
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|
+|t:|1798418601
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|turn|7
+|
+|t:|1798418603
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Basculegion|Last Respects|p1b: Tatsugiri
+|-activate|p1b: Tatsugiri|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798418605
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Tatsugiri|Draco Meteor|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798418607
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Tatsugiri|Draco Meteor|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|-unboost|p1b: Tatsugiri|spa|2
+|faint|p2b: Basculegion
+|
+|upkeep
+|turn|10
+|
+|t:|1798418609
+|move|p1b: Tatsugiri|Hydro Pump|p2a: Ceruledge|[miss]
+|-miss|p1b: Tatsugiri|p2a: Ceruledge
+|move|p2a: Ceruledge|Bitter Blade|p1b: Tatsugiri
+|-resisted|p1b: Tatsugiri|2
+|-damage|p1b: Tatsugiri|82/100
+|-heal|p2a: Ceruledge|100/178|[from] drain|[of] p1b: Tatsugiri
+|
+|upkeep
+|turn|11
+|
+|t:|1798418612
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Tatsugiri
+|-crit|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|29/100
+|move|p1b: Tatsugiri|Hydro Pump|p2a: Ceruledge|[miss]
+|-miss|p1b: Tatsugiri|p2a: Ceruledge
+|
+|upkeep
+|turn|12
+|
+|t:|1798418614
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|win|StockvishDragonite

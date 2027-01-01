@@ -1,0 +1,160 @@
+|t:|1798613800
+|gametype|doubles
+|player|p1|Opponent|1|1939
+|player|p2|Stockvishy|101|2080
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798613809
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|184/184
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798613812
+|switch|p2a: Kingambit|Kingambit, L50, F|183/183
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Arcanine|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|102/183
+|
+|upkeep
+|turn|2
+|
+|t:|1798613814
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2a: Kingambit
+|move|p1b: Regidrago|Dragon Energy|p2b: Arcanine|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|30/183
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/184
+|move|p2b: Arcanine|Flare Blitz|p1a: Farigiraf
+|-damage|p1a: Farigiraf|53/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798613816
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Arcanine|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-activate|p2b: Arcanine|move: Protect
+|move|p1a: Farigiraf|Hyper Voice|p2b: Arcanine|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-activate|p2b: Arcanine|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798613818
+|switch|p2a: Annihilape|Annihilape, L50, M|215/215
+|move|p2b: Arcanine|Protect||[still]
+|-fail|p2b: Arcanine
+|move|p1b: Regidrago|Dragon Energy|p2a: Annihilape|[spread] p2a,p2b
+|-damage|p2a: Annihilape|74/215
+|-damage|p2b: Arcanine|0 fnt
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|127/215|[from] item: Sitrus Berry
+|faint|p2b: Arcanine
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798613819
+|switch|p2b: Kingambit|Kingambit, L50, F|30/183
+|turn|5
+|
+|t:|1798613821
+|move|p1a: Farigiraf|Helping Hand|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Helping Hand|[of] p1a: Farigiraf
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Kingambit|[spread] 
+|-activate|p2a: Annihilape|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798613823
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2b: Kingambit|12/183|[from] item: Life Orb
+|move|p1b: Regidrago|Dragon Energy|p2a: Annihilape|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Annihilape|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Annihilape
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798613826
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|7
+|
+|t:|1798613828
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1a: Charizard|Heat Wave|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798613830
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Protect||[still]
+|-fail|p2a: Salamence
+|move|p1b: Regidrago|Dragon Energy|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|win|Opponent

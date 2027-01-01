@@ -1,0 +1,202 @@
+|t:|1798761185
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1970
+|player|p2|Opponent|101|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798761194
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|turn|1
+|
+|t:|1798761206
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Metagross|Psychic Fangs|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Floette|Dazzling Gleam|p2b: Metagross|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-resisted|p2b: Metagross|1
+|-damage|p2b: Metagross|74/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798761225
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Metagross|Psychic Fangs|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Whimsicott|[spread] p2a,p2b
+|-resisted|p2b: Metagross|1
+|-damage|p2a: Whimsicott|18/100
+|-damage|p2b: Metagross|49/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798761239
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Metagross|Psychic Fangs|p1b: Rillaboom
+|-damage|p1b: Rillaboom|87/204
+|move|p1a: Floette|Dazzling Gleam|p2b: Metagross|[spread] p2a,p2b
+|-resisted|p2b: Metagross|1
+|-damage|p2a: Whimsicott|0 fnt
+|-damage|p2b: Metagross|26/100
+|faint|p2a: Whimsicott
+|
+|-heal|p2b: Metagross|31/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|99/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798761250
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798761263
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Metagross|atk|1
+|move|p1b: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|76/100
+|cant|p2a: Sneasler|flinch
+|move|p2b: Metagross|Psychic Fangs|p1b: Rillaboom
+|-damage|p1b: Rillaboom|15/204
+|
+|-heal|p2a: Sneasler|82/100|[from] Grassy Terrain
+|-heal|p2b: Metagross|37/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|27/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798761274
+|switch|p1b: Floette|Floette-Mega, L50, F|173/173
+|-ability|p1b: Floette|Fairy Aura
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Metagross|Psychic Fangs|p1b: Floette
+|-damage|p1b: Floette|92/173
+|move|p1a: Incineroar|Throat Chop|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|
+|-heal|p2a: Sneasler|88/100|[from] Grassy Terrain
+|-heal|p1b: Floette|102/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798761278
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1798761282
+|switch|p1a: Rillaboom|Rillaboom, L50, M|27/204
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Sneasler|Gunk Shot|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Floette|move: Protect
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|
+|-heal|p2a: Sneasler|94/100|[from] Grassy Terrain
+|-heal|p2b: Regidrago|96/100|[from] Grassy Terrain
+|-heal|p1b: Floette|112/173|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798761284
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|7
+|
+|t:|1798761287
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|-heal|p2a: Sneasler|100/100|[from] Grassy Terrain
+|-heal|p2b: Regidrago|100/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798761291
+|move|p2a: Sneasler|Protect||[still]
+|-fail|p2a: Sneasler
+|move|p1b: Sneasler|Dire Claw|p2b: Regidrago
+|-crit|p2b: Regidrago
+|-damage|p2b: Regidrago|27/100
+|-status|p2b: Regidrago|par
+|move|p1a: Incineroar|Throat Chop|p2b: Regidrago
+|-crit|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|upkeep
+|turn|9
+|
+|t:|1798761296
+|move|p1b: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|46/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-enditem|p1a: Incineroar|Chople Berry|[eat]
+|-enditem|p1a: Incineroar|Chople Berry|[weaken]
+|-damage|p1a: Incineroar|109/172
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1a: Incineroar|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Incineroar|82/172|[from] Recoil
+|
+|win|StockvishMetagross

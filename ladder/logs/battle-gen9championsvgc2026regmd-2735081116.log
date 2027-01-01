@@ -1,0 +1,187 @@
+|t:|1798378860
+|gametype|doubles
+|player|p1|StockvishDragonite|102|1839
+|player|p2|Opponent|266|1871
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798378870
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|198/198
+|switch|p1b: Whimsicott|Whimsicott, L50, M|137/137
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798378876
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-crit|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798378877
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|2
+|
+|t:|1798378882
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Whimsicott|Encore||[still]
+|-fail|p2a: Whimsicott
+|move|p2b: Heatran|Heat Wave|p1b: Whimsicott|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|212/277
+|
+|upkeep
+|turn|3
+|
+|t:|1798378888
+|switch|p1b: Heatran|Heatran, L50, M|198/198
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2b: Heatran|Heat Wave|p1b: Heatran|[spread] 
+|-activate|p1a: Regidrago|move: Protect
+|-start|p1b: Heatran|ability: Flash Fire
+|
+|upkeep
+|turn|4
+|
+|t:|1798378894
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2b: Heatran|Heat Wave|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798378896
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Heatran|atk|1
+|turn|5
+|
+|t:|1798378902
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Whimsicott|Encore|p1b: Heatran
+|-start|p1b: Heatran|Encore
+|move|p1b: Heatran|Protect||[still]
+|-fail|p1b: Heatran
+|move|p1a: Staraptor|Close Combat|p2b: Regidrago
+|-damage|p2b: Regidrago|37/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|
+|upkeep
+|turn|6
+|
+|t:|1798378904
+|switch|p1b: Whimsicott|Whimsicott, L50, M|137/137
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|99/189
+|move|p1a: Staraptor|Close Combat|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-crit|p2a: Whimsicott
+|-damage|p2a: Whimsicott|35/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|
+|upkeep
+|turn|7
+|
+|t:|1798378908
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p1a: Staraptor|Close Combat|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-crit|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Whimsicott
+|move|p2b: Regidrago|Draco Meteor|p1a: Staraptor
+|-damage|p1a: Staraptor|17/189
+|-unboost|p2b: Regidrago|spa|2
+|-damage|p2b: Regidrago|28/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798378909
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|turn|8
+|
+|t:|1798378911
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Heatran
+|
+|upkeep
+|turn|9
+|
+|t:|1798378913
+|switch|p1b: Heatran|Heatran, L50, M|198/198
+|move|p2b: Regidrago|Protect||[still]
+|-fail|p2b: Regidrago
+|move|p1a: Staraptor|Brave Bird|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|
+|win|StockvishDragonite

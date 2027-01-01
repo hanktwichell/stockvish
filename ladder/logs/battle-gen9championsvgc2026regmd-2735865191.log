@@ -1,0 +1,219 @@
+|t:|1798519624
+|gametype|doubles
+|player|p1|Opponent|101|1749
+|player|p2|StockvishSalamence|102|2036
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798519631
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, M|202/202
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798519646
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Rillaboom|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|90/100
+|cant|p1b: Staraptor|flinch
+|move|p1a: Milotic|Scald|p2a: Milotic
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|185/202
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-heal|p2a: Milotic|197/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798519653
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|move|p1b: Staraptor|Brave Bird|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|117/164
+|-damage|p1b: Staraptor|82/100|[from] Recoil
+|move|p1a: Milotic|Scald|p2a: Milotic
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|187/202
+|move|p2a: Milotic|Hypnosis|p1b: Staraptor|[miss]
+|-miss|p2a: Milotic|p1b: Staraptor
+|
+|-heal|p2b: Gholdengo|127/164|[from] Grassy Terrain
+|-heal|p2a: Milotic|199/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798519657
+|move|p1b: Staraptor|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|117/202
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1a: Milotic|Scald|p2b: Gholdengo
+|-damage|p2b: Gholdengo|73/164
+|move|p2a: Milotic|Hypnosis|p1b: Staraptor
+|-status|p1b: Staraptor|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Gholdengo|83/164|[from] Grassy Terrain
+|-heal|p2a: Milotic|129/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|141/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798519662
+|cant|p1b: Staraptor|slp
+|move|p2b: Gholdengo|Make It Rain|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|58/100
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Staraptor
+|-damage|p2b: Gholdengo|67/164|[from] item: Life Orb
+|move|p1a: Milotic|Scald|p2b: Gholdengo
+|-damage|p2b: Gholdengo|7/164
+|-status|p2b: Gholdengo|brn
+|move|p2a: Milotic|Muddy Water|p1a: Milotic
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|38/100
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|62/100|[from] item: Sitrus Berry
+|
+|-heal|p2b: Gholdengo|17/164 brn|[from] Grassy Terrain
+|-heal|p1a: Milotic|68/100|[from] Grassy Terrain
+|-heal|p2a: Milotic|153/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|165/202|[from] item: Leftovers
+|-damage|p2b: Gholdengo|7/164 brn|[from] brn
+|upkeep
+|
+|t:|1798519663
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|turn|5
+|
+|t:|1798519667
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Excadrill|High Horsepower|p2a: Milotic
+|-damage|p2a: Milotic|92/202
+|move|p1a: Milotic|Scald|p2a: Milotic
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|75/202
+|-status|p2a: Milotic|brn
+|move|p2a: Milotic|Muddy Water|p1b: Excadrill|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Excadrill|1
+|-damage|p1a: Milotic|54/100
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/100
+|-unboost|p1b: Excadrill|accuracy|1
+|
+|-heal|p1b: Excadrill|6/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|17/164 brn|[from] Grassy Terrain
+|-heal|p1a: Milotic|60/100|[from] Grassy Terrain
+|-heal|p2a: Milotic|87/202 brn|[from] Grassy Terrain
+|-heal|p2a: Milotic|99/202 brn|[from] item: Leftovers
+|-damage|p2b: Gholdengo|7/164 brn|[from] brn
+|-damage|p2a: Milotic|87/202 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798519678
+|move|p1b: Excadrill|High Horsepower|p2a: Milotic
+|-damage|p2a: Milotic|3/202 brn
+|move|p2b: Gholdengo|Make It Rain|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-resisted|p1b: Excadrill|1
+|-damage|p1a: Milotic|38/100
+|-damage|p1b: Excadrill|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Excadrill
+|-damage|p2b: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p2b: Gholdengo
+|move|p1a: Milotic|Icy Wind|p2a: Milotic
+|-resisted|p2a: Milotic|1
+|-crit|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|upkeep
+|
+|t:|1798519683
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Milotic|atk|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|-unboost|p1b: Sinistcha|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-heal|p1a: Milotic|63/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|turn|7
+|
+|t:|1798519693
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Rillaboom|Grassy Glide|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|move|p2a: Staraptor|Brave Bird|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|2/100
+|-damage|p2a: Staraptor|135/162|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|-damage|p2a: Staraptor|79/162|[from] Recoil
+|move|p1b: Sinistcha|Strength Sap|p2b: Rillaboom
+|-unboost|p2b: Rillaboom|atk|1
+|-heal|p1b: Sinistcha|100/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798519705
+|move|p2a: Staraptor|Brave Bird|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|4/100
+|-damage|p2a: Staraptor|52/162|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sinistcha
+|-resisted|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|-damage|p2b: Rillaboom|173/207|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|faint|p1b: Sinistcha
+|-damage|p2b: Rillaboom|171/207|[from] Recoil
+|
+|win|StockvishSalamence

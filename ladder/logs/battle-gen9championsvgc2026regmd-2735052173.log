@@ -1,0 +1,141 @@
+|t:|1798371939
+|gametype|doubles
+|player|p1|Opponent|170|1716
+|player|p2|Stockvishy|170|1757
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Volcarona, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798371954
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Volcarona|Volcarona, L50, M|100/100
+|switch|p2a: Whimsicott|Whimsicott, L50, M|137/137
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|1
+|
+|t:|1798371965
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Regidrago|Dragon Energy|p1b: Tyranitar|[spread] p1a,p1b
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|58/100
+|-damage|p1b: Tyranitar|65/100
+|-damage|p2b: Regidrago|250/277|[from] item: Life Orb
+|move|p1a: Metagross|Iron Head|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/137
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Whimsicott|0 fnt|[from] Sandstorm
+|-damage|p2b: Regidrago|233/277|[from] Sandstorm
+|faint|p2a: Whimsicott
+|upkeep
+|
+|t:|1798371968
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|turn|2
+|
+|t:|1798371979
+|switch|p1b: Volcarona|Volcarona, L50, M|100/100
+|move|p2a: Sneasler|Close Combat|p1b: Volcarona
+|-resisted|p1b: Volcarona|1
+|-damage|p1b: Volcarona|58/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Regidrago|Earth Power|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|-damage|p2b: Regidrago|206/277|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|146/155|[from] Sandstorm
+|-damage|p2b: Regidrago|189/277|[from] Sandstorm
+|-damage|p1b: Volcarona|52/100|[from] Sandstorm
+|-heal|p1b: Volcarona|58/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798371990
+|switch|p1a: Tyranitar|Tyranitar, L50, M|65/100
+|turn|3
+|
+|t:|1798372001
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Tyranitar
+|move|p2b: Regidrago|Dragon Energy|p1b: Volcarona
+|-activate|p1b: Volcarona|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|137/155|[from] Sandstorm
+|-damage|p2b: Regidrago|172/277|[from] Sandstorm
+|-damage|p1b: Volcarona|52/100|[from] Sandstorm
+|-heal|p1b: Volcarona|58/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798372012
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798372023
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Volcarona
+|-activate|p1b: Volcarona|move: Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Volcarona|[spread] p1a
+|-activate|p1b: Volcarona|move: Protect
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2b: Regidrago|145/277|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|128/155|[from] Sandstorm
+|-damage|p2b: Regidrago|128/277|[from] Sandstorm
+|-damage|p1b: Volcarona|52/100|[from] Sandstorm
+|-heal|p1b: Volcarona|58/100|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798372035
+|move|p1b: Volcarona|Protect||[still]
+|-fail|p1b: Volcarona
+|move|p2a: Sneasler|Dire Claw|p1b: Volcarona
+|-damage|p1b: Volcarona|6/100
+|move|p2b: Regidrago|Earth Power|p1b: Volcarona
+|-crit|p1b: Volcarona
+|-damage|p1b: Volcarona|0 fnt
+|faint|p1b: Volcarona
+|-damage|p2b: Regidrago|101/277|[from] item: Life Orb
+|
+|win|Stockvishy

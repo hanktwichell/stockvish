@@ -1,0 +1,136 @@
+|t:|1798474219
+|gametype|doubles
+|player|p1|StockvishSalamence|102|1992
+|player|p2|Opponent|2|1906
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|teampreview|4
+|
+|t:|1798474228
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|turn|1
+|
+|t:|1798474230
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Arcanine|Extreme Speed|p2a: Regidrago
+|-damage|p2a: Regidrago|70/100
+|move|p2a: Regidrago|Draco Meteor|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Staraptor
+|move|p2b: Excadrill|High Horsepower|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-crit|p1b: Arcanine
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/172
+|
+|upkeep
+|
+|t:|1798474230
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|turn|2
+|
+|t:|1798474232
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p1b: Arcanine|Extreme Speed|p2a: Regidrago
+|-damage|p2a: Regidrago|38/100
+|move|p2a: Regidrago|Draco Meteor|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Arcanine
+|move|p2b: Excadrill|High Horsepower|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|upkeep
+|
+|t:|1798474233
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798474235
+|move|p1b: Rillaboom|Fake Out|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|89/100
+|move|p2a: Regidrago|Draco Meteor|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|137/164
+|-unboost|p2a: Regidrago|spa|2
+|cant|p2b: Excadrill|flinch
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|-heal|p2a: Regidrago|45/100|[from] Grassy Terrain
+|-heal|p2b: Excadrill|95/100|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|147/164|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798474238
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|-heal|p2b: Excadrill|100/100|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|157/164|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798474240
+|move|p1b: Rillaboom|Grassy Glide|p2b: Excadrill
+|-damage|p2b: Excadrill|26/100
+|move|p2a: Sneasler|Gunk Shot|p1b: Rillaboom|[miss]
+|-miss|p2a: Sneasler|p1b: Rillaboom
+|move|p2b: Excadrill|High Horsepower|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|25/164
+|move|p1a: Gholdengo|Make It Rain|p2b: Excadrill|[spread] p2a,p2b
+|-resisted|p2b: Excadrill|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Excadrill|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Sneasler
+|faint|p2b: Excadrill
+|-damage|p1a: Gholdengo|9/164|[from] item: Life Orb
+|
+|-heal|p1a: Gholdengo|19/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798474241
+|switch|p2a: Regidrago|Regidrago, L50|45/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|turn|6
+|-message|Opponent forfeited.
+|
+|win|StockvishSalamence

@@ -81,7 +81,7 @@ if __name__ == '__main__':
     opt = torch.optim.AdamW(net.parameters(), a.lr, weight_decay=a.wd); steps = int(a.epochs * n / a.bs); sch = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, total_steps=steps + 1, pct_start=.05, final_div_factor=50); t0 = time.time(); m = np.zeros(3); base = test['z'].mean()
     def check(tag):
         net.eval()
-        with torch.no_grad(): e = np.mean([[float(y) for y in losses(net, test[i:i + 4096], np.zeros(len(test[i:i + 4096]), bool), a.lam)] for i in range(0, len(test), 4096)], 0)
+        with torch.no_grad(): w = [len(test[i:i + 4096]) for i in range(0, len(test), 4096)]; e = np.average([[float(y) for y in losses(net, test[i:i + 4096], np.zeros(len(test[i:i + 4096]), bool), a.lam)] for i in range(0, len(test), 4096)], 0, w)
         net.train(); pv = np.clip(test['v'], .001, .999); s = -(test['z'] * np.log(pv) + (1 - test['z']) * np.log(1 - pv)).mean(); print(f"{tag} {time.time() - t0:.0f} s: held out: value {e[0]:.4f}, result {e[2]:.4f} (the search's own {s:.4f}, a coin .6931), policy {e[1]:.4f}", flush=True)
     print(n, 'positions,', steps, 'steps'); check('start'); order = rng.permutation(n)
     for i in range(steps):

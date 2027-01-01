@@ -1,0 +1,154 @@
+|t:|1798455220
+|gametype|doubles
+|player|p1|Opponent|169|1887
+|player|p2|StockvishMetagross|170|1786
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798455228
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|-ability|p2a: Staraptor|Intimidate|boost
+|-block|p1a: Rillaboom|ability: Flower Veil|[of] p1b: Floette
+|-unboost|p1b: Floette|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798455231
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Floette|Dazzling Gleam|p2a: Staraptor|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|112/164
+|move|p1a: Rillaboom|Wood Hammer|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|28/164
+|-damage|p1a: Rillaboom|86/100|[from] Recoil
+|
+|-heal|p2b: Gholdengo|38/164|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|92/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798455233
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Rillaboom|Grassy Glide|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|3/164
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2b: Gholdengo|Make It Rain|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Floette|1
+|-damage|p1a: Rillaboom|39/100
+|-damage|p1b: Floette|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Floette
+|-damage|p2b: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p2b: Gholdengo
+|
+|-heal|p1a: Rillaboom|45/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798455233
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|3
+|
+|t:|1798455236
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-boost|p2a: Staraptor|atk|1
+|-unboost|p2b: Arcanine|atk|1
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Incineroar
+|
+|upkeep
+|
+|t:|1798455237
+|switch|p1a: Rillaboom|Rillaboom, L50, F|45/100
+|turn|4
+|
+|t:|1798455240
+|move|p1a: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|144/162
+|cant|p2a: Staraptor|flinch
+|move|p2b: Arcanine|Flare Blitz|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Garchomp|Rock Slide|p2b: Arcanine|[spread] p2a,p2b
+|-supereffective|p2b: Arcanine|1
+|-damage|p2a: Staraptor|114/162
+|-damage|p2b: Arcanine|68/172
+|-damage|p1b: Garchomp|90/100|[from] item: Life Orb
+|
+|-heal|p2b: Arcanine|78/172|[from] Grassy Terrain
+|-heal|p1b: Garchomp|96/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798455242
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p2b: Arcanine|Flare Blitz|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|-heal|p2b: Arcanine|88/172|[from] Grassy Terrain
+|-heal|p1b: Garchomp|100/100|[from] Grassy Terrain
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798455244
+|move|p1b: Garchomp|Protect||[still]
+|-fail|p1b: Garchomp
+|move|p2b: Arcanine|Extreme Speed|p1b: Garchomp
+|-damage|p1b: Garchomp|81/100
+|-damage|p2b: Arcanine|67/172|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2a: Staraptor|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|94/162|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|
+|win|StockvishMetagross

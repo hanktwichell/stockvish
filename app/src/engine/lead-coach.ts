@@ -11,15 +11,18 @@
  *     luck that got it picked.
  *  3. Take away: the recommended plan plays the same dice without one part of it (another move for Fake Out, another
  *     ability for Intimidate). Only a part whose loss clearly costs games is called a reason.
+ *
+ * When a best-of-three has given away some of their stat points, the games are played against several likely teams, as in the
+ * preview, and the recommended plan also plays the same dice against the usual points, to say what the match has changed.
  */
-import { toID, type PokemonSet } from '../ps.ts';
+import { STATS, toID, type PokemonSet } from '../ps.ts';
 import { exportTeam, makeRng, type SetFactory } from '../data/sets.ts';
 import { getPool } from './pool.ts';
 import { completeSet } from './worlds.ts';
 import { matchupTable } from './preview.ts';
 import type { PickItem } from './fast-games.ts';
 import { learnPicks, type SeenGame } from './opp-history.ts';
-import { PLANS, planWeights, realChance, smoothPlans, type Plan } from './quick-preview.ts';
+import { likelyTeams, PLANS, planWeights, realChance, smoothPlans, type Plan } from './quick-preview.ts';
 
 export interface Pick { lead: string[]; back: string[] }
 /** A win chance in %, scaled to real battles, and how far luck can move it (95%). */
@@ -57,6 +60,8 @@ export interface LeadCoach {
   /** The same four with another lead: the best of the other five, and what your lead gains on it (negative: that one is better). */
   order: (Pick & { gain: number; margin: number; clear: boolean }) | null;
   reasons: Reason[];
+  /** What the match has given away about their stat points: whose, and what it adds to your lead's win chance over the usual points. */
+  points: { who: string[]; gain: number; margin: number; clear: boolean } | null;
   games: number;
   guesses: number;
   ms: number;
@@ -160,7 +165,7 @@ export async function leadCoach(factory: SetFactory, mine: PokemonSet[], theirs:
     });
   };
   const full = mine.map(s => completeSet(s, factory));
-  const guessed = closed ? Array.from({ length: GUESSES }, (_, g) => guess(g)) : [theirs.map(s => completeSet(s, factory))];
+  const guessed = closed ? Array.from({ length: GUESSES }, (_, g) => guess(g)) : likelyTeams(theirs, seed).map(t => t.map(s => completeSet(s, factory)));
   const teams = guessed.map(exportTeam), a = exportTeam(full);
 
   const all = leadShares(learnPicks(planWeights(policy), species, opts.seen || []));
@@ -168,9 +173,9 @@ export async function leadCoach(factory: SetFactory, mine: PokemonSet[], theirs:
   const likely = all.filter((x, i) => { const take = i < LEADS && covered < COVER; if (take) covered += x.share; return take; });
   const shares = likely.map(x => x.share);
   let played = 0;
-  /** Results by plan, then their lead, then game. The same `from` is the same dice, whichever team or plans. */
-  const play = async (team: string, plans: number[], n: number, from: number): Promise<number[][][] | null> => {
-    const items: PickItem[] = likely.flatMap(l => Array.from({ length: n }, (_, g) => ({ a: team, b: teams[g % teams.length], plans, weights: l.weights, seed, game: from + g })));
+  /** Results by plan, then their lead, then game. The same `from` is the same dice, whichever teams or plans. */
+  const play = async (team: string, plans: number[], n: number, from: number, against = teams): Promise<number[][][] | null> => {
+    const items: PickItem[] = likely.flatMap(l => Array.from({ length: n }, (_, g) => ({ a: team, b: against[g % against.length], plans, weights: l.weights, seed, game: from + g })));
     const out = await getPool().run({ type: 'picks', key: 'lead-coach' }, items);
     const rows = plans.map(() => likely.map(() => [] as number[]));
     out.forEach((v, i) => { if (!Number.isNaN(v)) rows[i % plans.length][Math.floor(i / plans.length / n)].push(v); });
@@ -200,8 +205,8 @@ export async function leadCoach(factory: SetFactory, mine: PokemonSet[], theirs:
   const asPick = (i: number): Pick => ({ lead: PLANS[i].slice(0, 2).map(name), back: PLANS[i].slice(2).map(name) });
   const against = (i: number) => res[i].map((r, k) => r.map((v, g) => mineRows[k][g] - v));
 
-  // The biggest hits between the two leads, from the damage table (their likeliest sets on closed sheets).
-  const table = matchupTable(factory.formatId, full, closed ? species.map((sp, i) => completeSet({ ...guessed[0][i], ...factory.likelySet(sp, { team: species }) }, factory)) : guessed[0]);
+  // The biggest hits between the two leads, from the damage table (their likeliest sets on closed sheets, the middle of the likely points on open ones).
+  const table = matchupTable(factory.formatId, full, closed ? species.map((sp, i) => completeSet({ ...guessed[0][i], ...factory.likelySet(sp, { team: species }) }, factory)) : theirs.map(s => completeSet(s, factory)));
   const biggest = (hits: { dmg: number; move: string }[][], from: number[], to: number[], who: (i: number) => string, whom: (i: number) => string): Hit | null => {
     const top = from.flatMap(i => to.map(j => ({ i, j, h: hits[i][j] }))).sort((x, y) => y.h.dmg - x.h.dmg)[0];
     return top && top.h.dmg > 0 ? { from: who(top.i), move: top.h.move, to: whom(top.j), dmg: Math.round(top.h.dmg * 100) } : null;
@@ -236,9 +241,21 @@ export async function leadCoach(factory: SetFactory, mine: PokemonSet[], theirs:
     }
     reasons.sort((x, y) => Number(y.clear) - Number(x.clear) || y.worth - x.worth);
   }
+
+  // What the match has said about their points, against the usual ones.
+  let points: LeadCoach['points'] = null;
+  const usual = theirs.map(s => (s.spreads?.length && !closed ? completeSet({ ...s, evs: factory.likelySpread(s.species, { item: s.item, nature: s.nature }), spreads: undefined }, factory) : null));
+  const told = usual.flatMap((u, i) => (u && STATS.some(k => u.evs[k] !== theirs[i].evs[k]) ? [i] : []));
+  if (told.length) {
+    const before = await play(a, [chosen], n, 100000, [exportTeam(theirs.map((s, i) => usual[i] || completeSet(s, factory)))]);
+    if (before) {
+      const d = weighted(mineRows.map((r, k) => r.map((v, g) => v - before[0][k][g])), shares);
+      points = { who: told.map(their), ...gainOf(base.mean, d.mean, d.error, CLEAR) };
+    }
+  }
   return {
     pick: { ...asPick(chosen), ...chance(base.mean, base.error) }, leads, covered: pts(covered), weak,
     order: order ? { ...asPick(order.i), ...gainOf(base.mean, order.mean, order.error, CLEAR) } : null,
-    reasons, games: played, guesses: closed ? teams.length : 0, ms: Date.now() - t0,
+    reasons, points, games: played, guesses: closed ? teams.length : 0, ms: Date.now() - t0,
   };
 }

@@ -1,0 +1,194 @@
+|t:|1798511213
+|gametype|doubles
+|player|p1|Opponent|169|1974
+|player|p2|StockvishSalamence|102|2029
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798511222
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798511225
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|111/137
+|cant|p2a: Raichu|flinch
+|move|p1a: Ninetales|Aurora Veil|p1a: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798511228
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2a: Raichu|Zap Cannon|p1a: Ninetales|[miss]
+|-miss|p2a: Raichu|p1a: Ninetales
+|move|p1a: Ninetales|Blizzard|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Raichu|57/137
+|-damage|p2b: Gholdengo|142/164
+|move|p2b: Gholdengo|Shadow Ball|p1b: Rillaboom
+|-damage|p1b: Rillaboom|41/100
+|-damage|p2b: Gholdengo|126/164|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Raichu|65/137|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|136/164|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|47/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798511232
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Ninetales|Blizzard|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Gholdengo|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|99/207
+|move|p1b: Rillaboom|High Horsepower|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Gholdengo|146/164|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|53/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|111/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798511234
+|move|p2a: Rillaboom|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|91/100
+|cant|p1a: Ninetales|flinch
+|move|p2b: Gholdengo|Make It Rain|p1a: Ninetales|[spread] p1a,p1b
+|-supereffective|p1a: Ninetales|2
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Rillaboom|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Ninetales
+|faint|p1b: Rillaboom
+|-damage|p2b: Gholdengo|130/164|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Gholdengo|140/164|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|123/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798511235
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|100/100
+|turn|5
+|
+|t:|1798511238
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Raichu|Focus Blast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|32/207
+|move|p2b: Gholdengo|Shadow Ball|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|38/100
+|
+|-weather|none
+|-heal|p1b: Raichu|44/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|150/164|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|44/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798511242
+|move|p1a: Basculegion|Aqua Jet|p2b: Gholdengo
+|-damage|p2b: Gholdengo|85/164
+|-damage|p1a: Basculegion|90/100|[from] item: Life Orb
+|move|p2a: Rillaboom|Grassy Glide|p1b: Raichu
+|-damage|p1b: Raichu|1/100
+|move|p1b: Raichu|Zap Cannon|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-heal|p1b: Raichu|6/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|96/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|56/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798511243
+|switch|p2b: Raichu|Raichu, L50, F|65/137
+|turn|7
+|
+|t:|1798511246
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Raichu|atk|1
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Raichu|Fake Out|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1a: Basculegion|86/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798511246
+|switch|p2b: Rillaboom|Rillaboom, L50, M|56/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|8
+|
+|t:|1798511248
+|move|p2b: Rillaboom|Fake Out|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p2a: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|43/100
+|-damage|p2a: Staraptor|134/162|[from] Recoil
+|move|p1a: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Basculegion|33/100|[from] item: Life Orb
+|
+|-heal|p1a: Basculegion|40/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|9
+|
+|t:|1798511250
+|move|p2a: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Staraptor|108/162|[from] Recoil
+|
+|win|StockvishSalamence

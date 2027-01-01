@@ -1,0 +1,219 @@
+|t:|1798527236
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1906
+|player|p2|Opponent|101|1884
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Golisopod, L50, M|
+|teampreview|4
+|
+|t:|1798527255
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|turn|1
+|
+|t:|1798527261
+|switch|p1a: Incineroar|Incineroar, L50, M|201/201
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-damage|p2b: Golisopod|59/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Golisopod|Leech Life|p1a: Incineroar
+|-damage|p1a: Incineroar|116/201
+|-heal|p2b: Golisopod|82/100|[from] drain|[of] p1a: Incineroar
+|
+|upkeep
+|turn|2
+|
+|t:|1798527263
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|41/100
+|-damage|p1b: Kingambit|167/207|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798527266
+|switch|p2a: Golisopod|Golisopod-Mega, L50, M|82/100
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Basculegion|Wave Crash|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798527269
+|switch|p1a: Incineroar|Incineroar, L50, M|116/201
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Heatran|atk|1
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Heatran|Heat Wave|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Incineroar|80/201
+|-damage|p1b: Kingambit|0 fnt
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|130/201|[from] item: Sitrus Berry
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798527271
+|switch|p1b: Floette|Floette-Eternal, L50, F|181/181
+|turn|5
+|
+|t:|1798527274
+|switch|p2a: Sneasler|Sneasler, L50, M|41/100
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Incineroar|Fake Out|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|94/100
+|move|p1b: Floette|Calm Mind|p1b: Floette
+|-boost|p1b: Floette|spa|1
+|-boost|p1b: Floette|spd|1
+|cant|p2b: Heatran|flinch
+|
+|upkeep
+|turn|6
+|
+|t:|1798527276
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Sneasler|Fake Out|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p2b: Heatran|Earth Power|p1a: Basculegion
+|-damage|p1a: Basculegion|115/195
+|
+|upkeep
+|turn|7
+|
+|t:|1798527278
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Heatran
+|-damage|p2b: Heatran|45/100
+|move|p1b: Floette|Moonblast|p2b: Heatran
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|23/100
+|-unboost|p2b: Heatran|spa|1
+|move|p2b: Heatran|Flash Cannon|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|127/181
+|
+|upkeep
+|turn|8
+|
+|t:|1798527281
+|switch|p2a: Golisopod|Golisopod-Mega, L50, M|82/100
+|move|p1a: Basculegion|Last Respects|p2a: Golisopod
+|-damage|p2a: Golisopod|45/100
+|move|p1b: Floette|Moonblast|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|move|p2b: Heatran|Flash Cannon|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|77/181
+|
+|upkeep
+|
+|t:|1798527282
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|9
+|
+|t:|1798527286
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Floette|Moonblast|p2b: Heatran
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|upkeep
+|
+|t:|1798527286
+|switch|p2b: Sneasler|Sneasler, L50, M|41/100
+|turn|10
+|
+|t:|1798527289
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|move|p2a: Basculegion|Last Respects|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|upkeep
+|
+|t:|1798527289
+|switch|p1b: Incineroar|Incineroar, L50, M|130/201
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|11
+|
+|t:|1798527291
+|move|p1b: Incineroar|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|18/100
+|cant|p2b: Sneasler|flinch
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|upkeep
+|turn|12
+|
+|t:|1798527294
+|move|p2b: Sneasler|Gunk Shot|p1a: Basculegion|[miss]
+|-miss|p2b: Sneasler|p1a: Basculegion
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|StockvishTyranitar

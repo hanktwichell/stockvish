@@ -1,0 +1,170 @@
+|t:|1798748531
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1974
+|player|p2|Opponent|101|2000
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798748539
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p1b: Rillaboom|Rillaboom, L50, M|175/175
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798748543
+|switch|p1b: Sneasler|Sneasler, L50, F|177/177
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Froslass|Blizzard|p1a: Floette|[spread] p1a,p1b
+|-damage|p1a: Floette|120/181
+|-damage|p1b: Sneasler|90/177
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|30/177
+|-damage|p2a: Kingambit|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Sneasler|41/177|[from] Grassy Terrain
+|-heal|p1a: Floette|131/181|[from] Grassy Terrain
+|-heal|p2a: Kingambit|96/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798748546
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Froslass|Blizzard|p1a: Floette|[spread] p1a,p1b
+|-damage|p1a: Floette|91/181
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Floette|Dazzling Gleam|p2b: Froslass|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Floette|102/181|[from] Grassy Terrain
+|-heal|p2a: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798748548
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Dragapult|Dragapult, L50, F|163/163
+|turn|3
+|
+|t:|1798748550
+|switch|p2a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|move|p1b: Dragapult|Will-O-Wisp|p2b: Dondozo
+|-status|p2b: Dondozo|brn
+|move|p2b: Dondozo|Order Up|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|65/163
+|-boost|p2b: Dondozo|atk|1
+|move|p1a: Floette|Moonblast|p2b: Dondozo
+|-damage|p2b: Dondozo|55/100 brn
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dragapult|75/163|[from] Grassy Terrain
+|-heal|p2b: Dondozo|61/100 brn|[from] Grassy Terrain
+|-heal|p2b: Dondozo|67/100 brn|[from] item: Leftovers
+|-heal|p1a: Floette|113/181|[from] Grassy Terrain
+|-damage|p2b: Dondozo|61/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798748553
+|move|p1b: Dragapult|Shadow Ball|p2b: Dondozo
+|-damage|p2b: Dondozo|33/100 brn
+|-unboost|p2b: Dondozo|spd|1
+|-damage|p1b: Dragapult|59/163|[from] item: Life Orb
+|move|p2b: Dondozo|Order Up|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|-boost|p2b: Dondozo|atk|1
+|move|p1a: Floette|Moonblast|p2b: Dondozo
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Floette|124/181|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798748553
+|switch|p1b: Rillaboom|Rillaboom, L50, M|175/175
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798748555
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Tatsugiri|Icy Wind|p1a: Floette|[spread] p1a
+|-miss|p2a: Tatsugiri|p1b: Rillaboom
+|-damage|p1a: Floette|113/181
+|-unboost|p1a: Floette|spe|1
+|move|p1b: Rillaboom|Wood Hammer|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|0 fnt
+|faint|p2a: Tatsugiri
+|-damage|p1b: Rillaboom|127/175|[from] Recoil
+|move|p1a: Floette|Moonblast|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|none
+|-heal|p1b: Rillaboom|137/175|[from] Grassy Terrain
+|-heal|p1a: Floette|124/181|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798748557
+|move|p2b: Kingambit|Sucker Punch|p1a: Floette
+|-resisted|p1a: Floette|1
+|-damage|p1a: Floette|73/181
+|-damage|p2b: Kingambit|90/100|[from] item: Life Orb
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|23/100
+|move|p1a: Floette|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|StockvishTyranitar

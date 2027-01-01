@@ -1,0 +1,143 @@
+|t:|1798389221
+|gametype|doubles
+|player|p1|Stockvishy|170|1695
+|player|p2|Opponent|101|1813
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798389231
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|switch|p1b: Charizard|Charizard, L50, M|155/155
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798389233
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Charizard|atk|1
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p1b: Charizard|Heat Wave|p2b: Staraptor|[spread] p2b
+|-activate|p2a: Tyranitar|move: Protect
+|-damage|p2b: Staraptor|31/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|146/155|[from] Sandstorm
+|-damage|p2b: Staraptor|25/100|[from] Sandstorm
+|-damage|p1b: Charizard|146/155|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798389237
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|move|p1b: Charizard|Heat Wave|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Charizard|137/155|[from] Sandstorm
+|upkeep
+|
+|t:|1798389240
+|switch|p1a: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|turn|3
+|
+|t:|1798389242
+|switch|p1b: Metagross|Metagross, L50|155/155
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Excadrill|Iron Head|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/137
+|move|p2a: Tyranitar|Rock Slide|p1b: Metagross|[spread] p1a,p1b
+|-resisted|p1b: Metagross|1
+|-crit|p1b: Metagross
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Metagross|126/155
+|faint|p1a: Whimsicott
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798389242
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, M|137/155
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|turn|4
+|
+|t:|1798389244
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|17/100
+|move|p1b: Metagross|Stomping Tantrum|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|move|p2b: Excadrill|High Horsepower|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798389244
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|turn|5
+|
+|t:|1798389247
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Charizard|Heat Wave|p2b: Excadrill|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-supereffective|p2b: Excadrill|1
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/100
+|move|p2b: Excadrill|Rock Slide|p1a: Charizard
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|win|Opponent

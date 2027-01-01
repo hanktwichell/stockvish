@@ -1,0 +1,227 @@
+|t:|1798713912
+|gametype|doubles
+|player|p1|Stockvishy|101|1932
+|player|p2|Opponent|backersf|2211
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798713920
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|184/184
+|switch|p1b: Rillaboom|Rillaboom, L50, F|199/199
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Arcanine|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798713923
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|96/100
+|move|p1a: Arcanine|Head Smash|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|cant|p2b: Kingambit|flinch
+|
+|-heal|p2b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798713925
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, F|161/161
+|move|p1a: Arcanine|Head Smash|p2a: Sylveon
+|-damage|p2a: Sylveon|43/100
+|move|p2b: Kingambit|Low Kick|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|54/184
+|
+|-heal|p1a: Arcanine|65/184|[from] Grassy Terrain
+|-heal|p2a: Sylveon|49/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798713927
+|switch|p1a: Rillaboom|Rillaboom, L50, F|199/199
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Sylveon
+|-damage|p2a: Sylveon|40/100
+|cant|p2a: Sylveon|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Raichu
+|-damage|p1b: Raichu|50/161
+|
+|-heal|p1b: Raichu|60/161|[from] Grassy Terrain
+|-heal|p2a: Sylveon|46/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798713930
+|move|p1a: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|94/100
+|move|p1b: Raichu|Zap Cannon|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|cant|p2b: Kingambit|flinch
+|
+|-heal|p1b: Raichu|70/161|[from] Grassy Terrain
+|-heal|p2b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798713931
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|5
+|
+|t:|1798713934
+|switch|p1a: Annihilape|Annihilape, L50, F|215/215
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Salamence|Double-Edge|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|-damage|p2a: Salamence|61/100|[from] Recoil
+|
+|-heal|p1b: Raichu|80/161|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798713934
+|switch|p1a: Rillaboom|Rillaboom, L50, F|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798713936
+|move|p1a: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|94/100
+|cant|p2b: Kingambit|flinch
+|move|p1b: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|12/100
+|move|p2a: Salamence|Double-Edge|p1b: Raichu
+|-resisted|p1b: Raichu|1
+|-damage|p1b: Raichu|3/161
+|-damage|p2a: Salamence|48/100|[from] Recoil
+|
+|-heal|p1b: Raichu|13/161|[from] Grassy Terrain
+|-heal|p2b: Kingambit|18/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798713939
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|65/184
+|move|p1a: Rillaboom|Grassy Glide|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|4/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Salamence|Double-Edge|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Salamence|12/100|[from] Recoil
+|
+|-heal|p1b: Arcanine|76/184|[from] Grassy Terrain
+|-heal|p2b: Kingambit|10/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798713940
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|13/161
+|turn|8
+|
+|t:|1798713943
+|move|p1a: Raichu|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|4/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|cant|p2a: Salamence|flinch
+|move|p1b: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-heal|p1a: Raichu|23/161|[from] Grassy Terrain
+|-heal|p1b: Arcanine|87/184|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798713944
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|9
+|
+|t:|1798713946
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Arcanine|Flare Blitz|p2b: Sneasler
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/100
+|
+|-heal|p2b: Sneasler|6/100|[from] Grassy Terrain
+|-heal|p1a: Raichu|33/161|[from] Grassy Terrain
+|-heal|p1b: Arcanine|98/184|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798713949
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Raichu|Protect||[still]
+|-fail|p1a: Raichu
+|move|p1b: Arcanine|Extreme Speed|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1a: Raichu|43/161|[from] Grassy Terrain
+|-heal|p1b: Arcanine|109/184|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798713951
+|move|p2a: Salamence|Hyper Voice|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1a: Raichu|1
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Raichu|8/161
+|-damage|p1b: Arcanine|73/184
+|move|p1a: Raichu|Zap Cannon|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|win|Stockvishy

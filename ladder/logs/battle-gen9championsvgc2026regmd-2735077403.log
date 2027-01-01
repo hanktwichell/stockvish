@@ -1,0 +1,159 @@
+|t:|1798378041
+|gametype|doubles
+|player|p1|Opponent|266|1886
+|player|p2|Stockvishy|170|1746
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798378052
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798378060
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Arcanine|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p1a: Whimsicott|Moonblast|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|163/202
+|move|p2a: Arcanine|Head Smash|p1a: Whimsicott|[miss]
+|-miss|p2a: Arcanine|p1a: Whimsicott
+|move|p2b: Rillaboom|High Horsepower|p1b: Staraptor
+|-immune|p1b: Staraptor
+|
+|-heal|p2a: Arcanine|175/202|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798378067
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Staraptor|Close Combat|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|23/202
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Arcanine|Flare Blitz|p1b: Staraptor
+|-damage|p1b: Staraptor|71/100
+|
+|-heal|p2a: Arcanine|35/202|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798378072
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Arcanine|Extreme Speed|p1b: Staraptor
+|-damage|p1b: Staraptor|60/100
+|move|p1a: Whimsicott|Moonblast|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|40/172
+|move|p1b: Staraptor|Brave Bird|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|-damage|p1b: Staraptor|53/100|[from] Recoil
+|
+|-heal|p2a: Arcanine|47/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798378075
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|turn|4
+|
+|t:|1798378080
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p2b: Rillaboom|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|42/100
+|cant|p1b: Staraptor|flinch
+|move|p2a: Arcanine|Head Smash|p1b: Staraptor
+|-damage|p1b: Staraptor|8/100
+|
+|-heal|p2a: Arcanine|59/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798378084
+|move|p2a: Arcanine|Extreme Speed|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Regidrago|Dragon Energy|p2a: Arcanine|[spread] p2a,p2b
+|-damage|p2a: Arcanine|0 fnt
+|-damage|p2b: Rillaboom|55/204
+|faint|p2a: Arcanine
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Rillaboom|High Horsepower|p1a: Regidrago
+|-damage|p1a: Regidrago|50/100g
+|
+|-heal|p1a: Regidrago|57/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|67/204|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798378085
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798378088
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Heatran|Heat Wave|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Kingambit|33/207
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|upkeep
+|turn|7
+|
+|t:|1798378090
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Heatran|Earth Power|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798378093
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

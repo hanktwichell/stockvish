@@ -1,0 +1,176 @@
+|t:|1798740526
+|gametype|doubles
+|player|p1|Opponent|102|1804
+|player|p2|StockvishTyranitar|265|1916
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798740534
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Gardevoir|atk|1
+|turn|1
+|
+|t:|1798740544
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Indeedee|Helping Hand|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Helping Hand|[of] p1a: Indeedee
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Gardevoir|Hyper Voice|p2b: Incineroar|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-damage|p2b: Incineroar|75/202
+|move|p2b: Incineroar|Parting Shot|p1b: Gardevoir
+|-unboost|p1b: Gardevoir|atk|1
+|-unboost|p1b: Gardevoir|spa|1
+|
+|t:|1798740547
+|switch|p2b: Rillaboom|Rillaboom, L50, M|175/175|[from] Parting Shot
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|
+|upkeep
+|turn|2
+|
+|t:|1798740557
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-block|p2b: Rillaboom|ability: Flower Veil|[of] p2a: Floette
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798740562
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|177/177
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Heatran|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-resisted|p1b: Heatran|2
+|-damage|p1b: Heatran|87/100
+|
+|-heal|p1b: Heatran|93/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798740566
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|move|p1a: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Staraptor|69/100|[from] Recoil
+|move|p2a: Floette|Dazzling Gleam|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|upkeep
+|
+|t:|1798740568
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|175/175
+|switch|p1b: Gardevoir|Gardevoir-Mega, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|5
+|
+|t:|1798740571
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2a: Floette|Dazzling Gleam|p1a: Indeedee|[spread] p1a
+|-activate|p1b: Gardevoir|move: Protect
+|-damage|p1a: Indeedee|28/100
+|move|p2b: Rillaboom|Grassy Glide|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|move|p1a: Indeedee|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|126/175
+|
+|upkeep
+|turn|6
+|
+|t:|1798740573
+|switch|p2b: Incineroar|Incineroar, L50, F|75/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Gardevoir|atk|1
+|move|p1a: Indeedee|Helping Hand|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Gardevoir|Expanding Force|p2a: Floette|[spread] p2a
+|-immune|p2b: Incineroar
+|-damage|p2a: Floette|76/181
+|move|p2a: Floette|Dazzling Gleam|p1b: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Gardevoir|30/100
+|faint|p1a: Indeedee
+|
+|upkeep
+|turn|7
+|
+|t:|1798740575
+|switch|p2b: Rillaboom|Rillaboom, L50, M|126/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|
+|-heal|p1b: Gardevoir|35/100|[from] Grassy Terrain
+|-heal|p2a: Floette|87/181|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|136/175|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798740577
+|move|p1b: Gardevoir|Protect||[still]
+|-fail|p1b: Gardevoir
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Gardevoir
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|-damage|p2b: Rillaboom|119/175|[from] Recoil
+|
+|win|StockvishTyranitar

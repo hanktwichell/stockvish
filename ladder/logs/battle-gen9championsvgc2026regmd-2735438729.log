@@ -1,0 +1,188 @@
+|t:|1798444247
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2012
+|player|p2|Opponent|169|1904
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Rhyperior, L50, M|
+|teampreview|4
+|
+|t:|1798444256
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|1
+|
+|t:|1798444258
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|62/100
+|-status|p2a: Regidrago|par
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|move|p2a: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1a,p1b
+|-damage|p1a: Raichu|23/137
+|-damage|p1b: Milotic|142/202
+|
+|-heal|p1b: Milotic|154/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798444261
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1a: Raichu|Focus Blast|p2a: Regidrago
+|-damage|p2a: Regidrago|8/100 par
+|move|p1b: Milotic|Hypnosis|p2b: Indeedee
+|-status|p2b: Indeedee|slp|[from] move: Hypnosis
+|move|p2a: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1a,p1b
+|-damage|p1a: Raichu|8/137
+|-damage|p1b: Milotic|147/202
+|
+|-heal|p1b: Milotic|159/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798444264
+|move|p1a: Raichu|Zap Cannon|p2b: Indeedee
+|-damage|p2b: Indeedee|28/100 slp
+|cant|p2b: Indeedee|slp
+|move|p1b: Milotic|Muddy Water|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Indeedee|6/100 slp
+|-unboost|p2b: Indeedee|accuracy|1
+|faint|p2a: Regidrago
+|
+|-heal|p1b: Milotic|171/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798444265
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|4
+|
+|t:|1798444267
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|move|p2a: Sneasler|Dire Claw|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Milotic|Hypnosis|p2a: Sneasler
+|-status|p2a: Sneasler|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|183/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798444268
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|5
+|
+|t:|1798444270
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|cant|p2a: Sneasler|slp
+|move|p1a: Arcanine|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Milotic|Hypnosis|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|-heal|p1b: Milotic|195/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798444270
+|switch|p2a: Indeedee|Indeedee-F, L50, F|6/100 slp
+|turn|6
+|
+|t:|1798444272
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|-curestatus|p2a: Indeedee|slp|[msg]
+|move|p2a: Indeedee|Helping Hand|p2b: Charizard
+|-singleturn|p2b: Charizard|Helping Hand|[of] p2a: Indeedee
+|move|p2b: Charizard|Solar Beam||[still]
+|-prepare|p2b: Charizard|Solar Beam
+|-anim|p2b: Charizard|Solar Beam|p1a: Arcanine
+|-damage|p1a: Arcanine|10/172
+|move|p1a: Arcanine|Flare Blitz|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|32/100
+|move|p1b: Milotic|Muddy Water|p2b: Charizard|[spread] p2a,p2b
+|-supereffective|p2b: Charizard|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p2b: Charizard|7/100
+|-unboost|p2b: Charizard|accuracy|1
+|faint|p2a: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Milotic|202/202|[from] item: Leftovers
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|7
+|
+|t:|1798444274
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Arcanine|Extreme Speed|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p1b: Milotic|Muddy Water|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798444276
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p1a: Arcanine|Extreme Speed|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798444278
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Charizard|Heat Wave|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Milotic|168/202
+|faint|p1a: Rillaboom
+|move|p1b: Milotic|Muddy Water|p2b: Charizard
+|-supereffective|p2b: Charizard|1
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|win|StockvishMetagross

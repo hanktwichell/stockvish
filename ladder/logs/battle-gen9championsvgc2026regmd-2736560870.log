@@ -1,0 +1,225 @@
+|t:|1798651044
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2195
+|player|p2|Opponent|1|2020
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Regieleki, L50|
+|teampreview|4
+|
+|t:|1798651115
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798651130
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1a: Ninetales|Blizzard|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Heatran|92/100
+|-damage|p2b: Rillaboom|47/100
+|-status|p2a: Heatran|frz
+|move|p2b: Rillaboom|U-turn|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|2
+|-damage|p1b: Ceruledge|138/150
+|
+|t:|1798651145
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100|[from] U-turn
+|cant|p2a: Heatran|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Ceruledge|147/150|[from] Grassy Terrain
+|-heal|p2a: Heatran|98/100 frz|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798651160
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|-curestatus|p2a: Heatran|frz|[msg]
+|move|p2a: Heatran|Substitute|p2a: Heatran
+|-start|p2a: Heatran|Substitute
+|-damage|p2a: Heatran|73/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Ceruledge|150/150|[from] Grassy Terrain
+|-heal|p2a: Heatran|79/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798651175
+|move|p1a: Ninetales|Encore|p2a: Heatran
+|-start|p2a: Heatran|Encore
+|move|p2b: Sneasler|Dire Claw|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|22/150
+|-status|p1a: Ninetales|par
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|34/100
+|move|p2a: Heatran|Substitute|p2a: Heatran
+|-fail|p2a: Heatran|move: Substitute
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|40/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|85/100|[from] Grassy Terrain
+|-heal|p1a: Ninetales|31/150 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798651191
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Heatran
+|-activate|p2a: Heatran|move: Substitute|[damage]
+|move|p2b: Sneasler|Close Combat|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p2a: Heatran|Substitute|p2a: Heatran
+|-fail|p2a: Heatran|move: Substitute
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|46/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|91/100|[from] Grassy Terrain
+|-heal|p1a: Ninetales|40/150 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798651206
+|move|p1a: Ninetales|Protect||[still]
+|-fail|p1a: Ninetales
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Heatran
+|-end|p2a: Heatran|Substitute
+|move|p2b: Sneasler|Close Combat|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Ninetales
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Heatran|Substitute|p2a: Heatran
+|-start|p2a: Heatran|Substitute
+|-damage|p2a: Heatran|67/100
+|
+|-weather|none
+|-heal|p2b: Sneasler|52/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|73/100|[from] Grassy Terrain
+|-end|p2a: Heatran|Encore
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798651206
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798651222
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Sneasler|Close Combat|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p2a: Heatran|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|93/207
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Heatran
+|-end|p2a: Heatran|Substitute
+|
+|upkeep
+|turn|7
+|
+|t:|1798651237
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Heatran|Earth Power|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-crit|p1a: Ceruledge
+|-damage|p1a: Ceruledge|4/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|41/150|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1798651252
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Ceruledge|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|8
+|
+|t:|1798651267
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Salamence|Hyper Voice|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|33/207
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p2a: Heatran|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798651270
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|turn|9
+|
+|t:|1798651285
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Focus Blast|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p2b: Salamence|Draco Meteor|p1a: Raichu
+|-damage|p1a: Raichu|4/137
+|-unboost|p2b: Salamence|spa|2
+|
+|upkeep
+|
+|t:|1798651286
+|switch|p2a: Rillaboom|Rillaboom, L50, F|47/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|10
+|
+|t:|1798651301
+|move|p2a: Rillaboom|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|win|Opponent
