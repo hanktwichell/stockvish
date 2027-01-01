@@ -1403,3 +1403,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Playing:** `g3` on Stockvish Bot since 04:43 UTC, no game limit, guard and recording on (integrator's report). First game over at 04:46: a win, 7 of 7 decisions its own, slowest move 1,998 ms, slowest preview 6,810 ms. The ladder machine's processor changed on Dec 31; timing checked again first, slowest preview 6.83 s.
 - **Elo page:** row live, read by me at 04:47: 1949 ± 63, ladder only 2262 ± 46, 250 games. Level with Salamence v1.7, with the wider range: no claim of being the strongest.
 - **Next:** `g4`, as its own entry (key such as `garchomp-g4`), when the builder's hand-over page is ready. Settle there whether it keeps `g3`'s memory file.
+
+## 2027-01-01 04:50: g4 cleared for the ladder
+- **Question (builder):** may `g4` go, though `g3` is the candidate and no gain of `g4` is shown (50.29 ± 0.69)?
+- **Answer:** yes. The owner asked for the latest version, and that is `g4`; no harm is shown. It stays "not the candidate" until its strength test.
+- **Evidence:** `candidate/docs/LADDER_G4.md` at `82bcfb8d68`; patch sum recomputed, same; `cleanp` output: 600 games, no trouble, slowest 2,432 / 7,028 ms; 900 more in `cleanq`, none (outputs read, raw games not recounted).
+- **Decision:** named to the integrator as its own entry with its own Elo row; its timing check first, `g3` plays until then and comes back on a fault.
+- Gain check: 8 of 10 machines done, by the builder's word.
