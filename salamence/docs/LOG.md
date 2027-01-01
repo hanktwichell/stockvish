@@ -950,3 +950,8 @@ v1.6 minus v1.4: **+23 +- 66** points of rating. The rule asked for v1.4 back on
 - The brief's 65% isn't met against Dragonite or Tyranitar. Dragonite v1.17 against v1.7, closed, is still being played.
 
 **v1.7 on the ladder so far** (integrator, 22:13 UTC, Dec 31; counts only): Team S Snow 110-52 of 162, 65-31 before the machine change and 45-21 after, 6 opponents in each part. Best of three 33-6 against 2 opponents. No fallback, time-out or refused choice. To be read at 250 games.
+
+**v1.7's first round on the normal ladder: 171-78 (68.7%)** (Team S Snow, 249 of 250 games, 15:12 UTC Dec 31 to 01:29 UTC Jan 1; integrator, counts and fit repeated here on main's `ladder/games.json`). 65-31 before the machine change (6 opponents), 106-47 after it (7). Only 7 opponents in all, two of them 182 of the 249 games; 131 games against known bots. Mean opponent 2140, performance 2286 +- 48 (integrator). Peak rating 2453 at 18:18 UTC Dec 31, the highest of any of our bots (v1.4's 2382 before).
+- With the same team: v1.6 170-80 and 175-75, v1.4 158-92 and 168-82. Ladder fit: +56 +- 64 against v1.6, +17 +- 66 against v1.4 (integrator; the strengths refitted here differ by the same amounts). Neither shows a difference, and the intervals cover games, not the choice of opponents.
+- No sign that the faster machine changed the results: 67.7% before, 69.3% after. The peak came before it.
+- No time-out or crash (integrator). Next: Team A Fake Out, 250 games; v1.4 has 250 with it.
