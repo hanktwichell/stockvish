@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2027-01-01 07:49 UTC
+Updated: 2027-01-01 12:40 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -34,19 +34,22 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 - **Done, nothing adopted** (numbers in [DECISIONS.md](DECISIONS.md)): their networks (the average with ours) judge real games better than ours; swap matches
   did not show the gap in the turns ((a) their `r8` and move choice 51.5% ± 3.1, (b) with our judge 48.2% ± 3.1, difference +3.2 ± 4.1); judge and move refits.
 - **Screens ended, both networks dropped** (against v1.14, 800 games each, same games): `js.net` + `mr.net` **48.6% ± 3.1**, `mr.net` alone **48.2% ± 3.1**,
-  difference +0.4 ± 4.0. By the fixed rule neither goes on. **Lesson: lower log loss again didn't win games.** No v1.15 candidate; v1.14 stays on both ladders.
+  difference +0.4 ± 4.0. By the fixed rule neither goes on. **Lesson: lower log loss again didn't win games.** Both dropped; v1.14 stays on both ladders.
 - **Preview is NOT the main loss** (`S/w19/pre.sh`, ended 05:23: recorded fours and leads replayed, same player both sides, everything known, 100 ms a move; share
   won by Salamence's picks, our player / theirs): hidden **53.0 / 50.7 ± 2.1** (together 51.9 ± 1.5; match 54.6), open **50.0 / 50.0 ± 2.2** (match 53.4). None
   visible with open sheets, about 2 of 4.6 points with hidden. The match beyond the picks, +2.8 ± 2.4 hidden, +3.4 ± 2.5 open, is lost after preview: in the turns,
   or through what each remembers or guesses. The turn-1 win-chance hint was misleading. Caveat: fast games with everything known.
-- **The combined player** (`S/w19/blend.sh`: both engines think 1 s each, the **average of their two mixes** is played; same random fours, everything known). Why:
-  in quick trials they chose differently in 57% of 489 turns (50 ms) though about equally strong, so an average may drop each one's errors.
-  **`bt` ended 07:49:** against v1.14 at 2 s, **51.7% ± 3.0** over 800 games (seed 7701; 2,141 / 2,053 ms a turn, 4% more).
-- **Running:** `bs`, the same player against Salamence v1.7 at 2 s, started 07:49, ends about 10:10; then `bt2` (`S/w19/blend2.sh`): 800 more games against v1.14,
-  seed 7702, ends about 12:30. Nothing heavy beside them.
-- **Reading of `bt`:** clearly above 50%: on to the full pass rule; above 50% but not clearly: 800 more games on a new seed, read the total; else dropped.
-  So it is **above half, not clearly: read the total of 1,600 (`bt` + `bt2`).**
-  **It would put Salamence's program inside Tyranitar** (as Dragonite v1.16 does): **tell the owner before shipping that.**
+- **The combined player** (`S/w19/blend.sh`, `blend2.sh`: both engines think 1 s each, the **average of their two mixes** is played; same random fours, everything
+  known). Why: in quick trials they chose differently in 57% of 489 turns (50 ms) though about equally strong. Against v1.14 at 2 s: `bt` 51.7% ± 3.0, `bt2`
+  (seed 7702) 53.4% ± 3.1, **total 52.56% ± 2.16 over 1,600: clearly above half, goes to the full pass rule.** Against Salamence v1.7 (`bs`): 49.6% ± 3.2 (800).
+  Caveat: in these arena games it used 4% more time a turn (2,141 / 2,053 ms).
+- **Candidate `S/cb18`: the combined player in the real ladder program** (source `S/w18/root/tyranitar/ladder/src/main.rs`, copy `S/w19/blend_main.rs`; the `salamence`
+  crate with `nets/v17-battle.bin` built in; each half sees the same 8 guesses; `TYR_SECOND` = Salamence's share, default 0.5, 0 turns it off). Smoke test clean,
+  no slower than v1.14.
+- **Running since about 12:40 Jan 1, about 2.5 to 3 h:** `S/v11/match.sh cb18 cb18 te42 151000 152000 20`: 1,600 complete Showdown games at 2 s, half open, half hidden,
+  `cb18` against v1.14. Run nothing heavy beside it.
+- **Open:** **the owner must agree to Salamence's program inside Tyranitar before it is sent** (as Dragonite v1.16 has it); how to include the crate (a path to
+  `salamence/` or an own copy) isn't decided; ladder settings with predictions in the turn (`TYR_TURN=0.95`) act only on our half, not tested yet.
 - **v1.15's pass rule:** as v1.13's with v1.14 (`S/te42`) to beat: z >= 2.80 over 1,600 games at 2 s, or z >= 1.977 over 3,200; no worse against Salamence
   v1.0 and Dragonite v1.7 on the same games; unit tests; 420-game safety run. The ladder route (ladder evidence plus at least 50% in 800 ladder-setup games) stays.
 - **v1.14 sent and live** (final build and the Integrator's checks passed; also sent to Versus) by the owner's exception to condition 1, not a pass ("yes, send v1.14 if
@@ -86,7 +89,7 @@ The owner's authorisation: **v1.15** ("yes, start on v1.15 with beating Salamenc
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. v1.15: read `bs`, then the total of `bt` + `bt2` (Running now). Relay ladder rounds and the rest of Versus's new matches.
+1. v1.15: read `cb18`'s match, then the rest of the pass rule (Running now). Relay ladder rounds and the rest of Versus's new matches.
    Side goal: learn a new opponent quickly (daily refits, stronger learning from earlier games against the same account). Report known and new opponents
    separately in every refit test. Also: measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
 2. Follow the ladder. Still wanted: why gains in our tests don't show there.
@@ -108,6 +111,7 @@ The owner's authorisation: **v1.15** ("yes, start on v1.15 with beating Salamenc
 | `S/exp15/tyranitar`: `cand15`'s source (now on the branch); build `S/cand15`; `S/v11/go15.sh`, `S/v13/match15.py`, `q15.sh`, `pass.py`, `final.sh`; `S/te41` | size not measured | from `c9c32516a`: embed `moves.net`, `see: 6, first: 24` |
 | `S/w18`: `jr.net`, `js.net`, `mr.net`, `label_net`, `panel18`, arena (`root/`, `tgt/`, incl. `rows.rs` with the judgement output), scripts (`judge18.py`), `*.pos`, results; `S/w14/root/.../label_net.rs`. **None pushed** | `lad.pos` 0.6 GB, others not measured | `fit.sh`, `real.sh` (training positions; `a.rows` was deleted); swaps and screens about 2.5 h each |
 | `S/w19`: `pre.sh`, `blend.sh`, `picks.py`, `read.py`, `panel19`, `panelb` (the averaged player), copies of Versus's records, picks, results | small (tens of MB) | records: `versus/results/tyranitar40`, `41`; the arena's `PICKS` and `blend` modes only by writing them again |
+| `S/cb18` (candidate), `S/w19/blend_main.rs`, `S/w18/root/tyranitar/ladder/src/main.rs`: **not pushed** | `cb18` 31 MB | source only by writing it again |
 | `S/w17`: ladder rows for the refit check (made from public ladder games; may hold players' names, never commit) | size not measured | `go*.sh`, `fit*.sh`, `real.sh`, `ship.sh`, `queue.sh`, `own.sh`, `ship2.sh`, `final.sh`, `b3/` (replays, holds players' names) and the new networks, with `S/tgt12`'s `decisions` and `picks` |
 | `S/w16`: private harness copy, `patch.py`, `p2.py`, `run*.sh`, `read.py`, `guess*.js`, `prior.js`, outputs `m/`; `S/tz1e` | size not measured | `patch.py` and small edits on a copy of `engine/harness`; `tz1e` from `804102837` |
 | `S/w15`: lesson rows `s1.rows`, networks `b1.net`, `q1.net`, `big.py`, `gen.sh`, `ceil.sh`, copies of `moves` and `regret`, `r1.sh`, `r2.sh`, `m1.sh`, `m2.sh` and outputs; `S/exp16`: their build | about 0.4 GB | rows: about 1 h with `src/bin/moves.rs` (seed 101) |

@@ -779,3 +779,13 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Team A, original spreads: 133-117, opponents 2057, performance 2084 ± 46, peak 2266, 12 opponents (top four 80% of games), no faults. v1.12 with the
   same team: 155-95 against 1858, 1951 ± 46. `ladder_fit`: v1.14 minus v1.12 +66 ± 89, not settled. Also: Dragonite v1.14.1 128-122 (1994 ± 45),
   Metagross v0.4 110-140 (1920 ± 47). Round 4 (Team A-Volcarona, `t-03`) started 06:29.
+
+## 2027-01-01: the combined player goes to the full pass rule; candidate cb18 (about 12:40 UTC)
+- `bs`, 1 s + 1 s against Salamence v1.7 at 2 s: 49.6% ± 3.2 (800). `bt2` against v1.14, seed 7702: 53.4% ± 3.1; total of 1,600: 52.56% ± 2.16, clearly
+  above half, so by the fixed rule it goes to the full pass rule. Caveat: in those arena games it used 4% more time a turn.
+- Built into the ladder program as candidate `S/cb18` (salamence crate and `nets/v17-battle.bin` built in; each half sees the same 8 guesses;
+  `TYR_SECOND` = Salamence's share, default 0.5, 0 off). Smoke test clean, no slower than v1.14.
+- Running: `S/v11/match.sh cb18 cb18 te42 151000 152000 20`. Part 1 unchanged: z >= 2.80 at 1,600, else, if still above half, 3,200 and z >= 1.977;
+  then no worse against Salamence v1.0 and Dragonite v1.7, tests and the 420-game safety run.
+- Open: the owner must agree to Salamence's program inside Tyranitar before it is sent; how to include the crate (path to `salamence/` or an own
+  copy) is not decided; `TYR_TURN=0.95` predictions act only on our half, not tested.
