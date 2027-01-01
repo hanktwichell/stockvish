@@ -1,0 +1,167 @@
+|t:|1798773339
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2228
+|player|p2|Opponent|101|2211
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798773347
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798773350
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Dragonite|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-damage|p1a: Farigiraf|95/224
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|151/224|[from] item: Sitrus Berry
+|move|p2a: Sneasler|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|15/224
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798773353
+|move|p1a: Farigiraf|Psychic|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-enditem|p2a: Sneasler|Focus Sash
+|-damage|p2a: Sneasler|1/100
+|move|p1b: Dragonite|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Sneasler|Dire Claw|p1b: Dragonite
+|-damage|p1b: Dragonite|134/168
+|-status|p1b: Dragonite|psn|[from] ability: Poison Touch|[of] p2a: Sneasler
+|
+|-damage|p1b: Dragonite|113/168 psn|[from] psn
+|upkeep
+|
+|t:|1798773353
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|turn|3
+|
+|t:|1798773356
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Dragonite|Heat Wave|p2b: Golisopod|[spread] p2a
+|-activate|p2b: Golisopod|move: Protect
+|-damage|p2a: Farigiraf|79/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldend|move: Trick Room
+|
+|-damage|p1b: Dragonite|92/168 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798773358
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Golisopod|Protect||[still]
+|-fail|p2b: Golisopod
+|move|p1b: Dragonite|Heat Wave|p2b: Golisopod|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|58/100
+|-damage|p2b: Golisopod|69/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-damage|p1b: Dragonite|71/168 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798773360
+|switch|p1b: Farigiraf|Farigiraf, L50, F|15/224
+|move|p2b: Golisopod|Leech Life|p1a: Kingambit
+|-damage|p1a: Kingambit|141/207
+|-heal|p2b: Golisopod|91/100|[from] drain|[of] p1a: Kingambit
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798773361
+|switch|p2a: Sneasler|Sneasler, L50, F|1/100
+|turn|6
+|
+|t:|1798773363
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2b: Golisopod|Swords Dance|p2b: Golisopod
+|-boost|p2b: Golisopod|atk|2
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Farigiraf|Psychic|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|78/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798773365
+|move|p2b: Golisopod|Leech Life|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|-heal|p2b: Golisopod|100/100|[from] drain|[of] p1a: Kingambit
+|faint|p1a: Kingambit
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldend|move: Trick Room
+|
+|upkeep
+|
+|t:|1798773365
+|switch|p1a: Dragonite|Dragonite-Mega, L50, M|71/168 psn
+|turn|8
+|
+|t:|1798773367
+|move|p1b: Farigiraf|Helping Hand|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1a: Dragonite|Heat Wave|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|
+|-damage|p1a: Dragonite|50/168 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798773370
+|move|p1a: Dragonite|Heat Wave|p2b: Golisopod
+|-supereffective|p2b: Golisopod|2
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|win|StockvishSalamence

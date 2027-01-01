@@ -1,0 +1,126 @@
+|t:|1798773451
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2247
+|player|p2|Opponent|backersf|2067
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798773459
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798773462
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Indeedee|Helping Hand|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Helping Hand|[of] p1a: Indeedee
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|29/155
+|-status|p1b: Sneasler|par
+|move|p2b: Sylveon|Hyper Voice|p1a: Indeedee|[spread] p1a,p1b
+|-crit|p1b: Sneasler
+|-damage|p1a: Indeedee|93/177
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798773462
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798773467
+|move|p1a: Indeedee|Helping Hand|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Helping Hand|[of] p1a: Indeedee
+|move|p2a: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/210
+|-status|p1b: Basculegion|par
+|move|p2b: Sylveon|Hyper Voice|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|14/177
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798773467
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|turn|3
+|
+|t:|1798773470
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Indeedee|Helping Hand|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Helping Hand|[of] p1a: Indeedee
+|move|p2a: Raichu|Zap Cannon|p1b: Dragonite
+|-damage|p1b: Dragonite|122/168
+|-status|p1b: Dragonite|par
+|move|p2b: Sylveon|Hyper Beam|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-mustrecharge|p2b: Sylveon
+|faint|p1a: Indeedee
+|move|p1b: Dragonite|Dragon Pulse|p2a: Raichu
+|-damage|p2a: Raichu|2/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798773472
+|move|p2a: Raichu|Zap Cannon|p1b: Dragonite
+|-damage|p1b: Dragonite|26/168 par
+|cant|p2b: Sylveon|recharge
+|move|p1b: Dragonite|Heat Wave|p2a: Raichu|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Sylveon|77/100
+|faint|p2a: Raichu
+|
+|upkeep
+|
+|t:|1798773473
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798773477
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|move|p2b: Sylveon|Hyper Beam|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798773479
+|move|p2a: Sneasler|Dire Claw|p1b: Dragonite
+|-crit|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|win|Opponent

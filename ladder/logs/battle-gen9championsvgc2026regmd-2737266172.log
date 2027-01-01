@@ -1,0 +1,151 @@
+|t:|1798777310
+|gametype|doubles
+|player|p1|Opponent|101|2182
+|player|p2|StockvishMetagross|170|2110
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798777318
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798777321
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|89/183
+|move|p1a: Regidrago|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Salamence|Hyper Voice|p1a: Regidrago|[spread] p1a,p1b
+|-damage|p1a: Regidrago|52/100
+|-damage|p1b: Golisopod|67/100
+|
+|upkeep
+|
+|t:|1798777322
+|switch|p2b: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|2
+|
+|t:|1798777325
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|64/100
+|-damage|p1b: Golisopod|34/100
+|move|p1b: Golisopod|Leech Life|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|162/172|[from] Sandstorm
+|-damage|p1a: Farigiraf|58/100|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798777328
+|switch|p1b: Regidrago|Regidrago, L50|52/100
+|move|p2a: Salamence|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|21/100
+|-damage|p1b: Regidrago|7/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|45/100|[from] item: Sitrus Berry
+|move|p2b: Tyranitar|Knock Off|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Regidrago|1/100|[from] Sandstorm
+|-damage|p2a: Salamence|152/172|[from] Sandstorm
+|upkeep
+|
+|t:|1798777328
+|switch|p1a: Golisopod|Golisopod-Mega, L50, F|34/100
+|turn|4
+|
+|t:|1798777331
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1b: Regidrago|Draco Meteor|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1a: Golisopod|Leech Life|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Regidrago|0 fnt|[from] Sandstorm
+|-damage|p2a: Salamence|142/172|[from] Sandstorm
+|faint|p1b: Regidrago
+|upkeep
+|
+|t:|1798777331
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|turn|5
+|
+|t:|1798777334
+|move|p2a: Salamence|Hyper Voice|p1b: Primarina|[spread] p1a,p1b
+|-damage|p1a: Golisopod|0 fnt
+|-damage|p1b: Primarina|64/100
+|faint|p1a: Golisopod
+|move|p2b: Tyranitar|Rock Slide|p1b: Primarina
+|-damage|p1b: Primarina|17/100
+|cant|p1b: Primarina|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|132/172|[from] Sandstorm
+|-damage|p1b: Primarina|11/100|[from] Sandstorm
+|-heal|p1b: Primarina|17/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798777336
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-weather|none
+|-heal|p1b: Primarina|23/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798777338
+|move|p2a: Salamence|Hyper Voice|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|StockvishMetagross

@@ -1,0 +1,141 @@
+|t:|1798773455
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2006
+|player|p2|Opponent|101|1803
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798773464
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-fail|p2b: Metagross|unboost|[from] ability: Clear Body|[of] p2b: Metagross
+|turn|1
+|
+|t:|1798773469
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1b: Gholdengo|Power Gem|p2a: Charizard
+|-supereffective|p2a: Charizard|2
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798773469
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798773473
+|switch|p1b: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Salamence|Draco Meteor|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2a: Regidrago
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Whimsicott|94/100|[from] Sandstorm
+|-damage|p1a: Salamence|162/172|[from] Sandstorm
+|upkeep
+|
+|t:|1798773474
+|switch|p2a: Metagross|Metagross, L50|100/100
+|turn|3
+|
+|t:|1798773478
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Hyper Voice|p2a: Metagross|[spread] p2a,p2b
+|-resisted|p2a: Metagross|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Metagross|88/100
+|-damage|p2b: Whimsicott|19/100
+|move|p2b: Whimsicott|Moonblast|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|24/172
+|move|p1b: Tyranitar|Knock Off|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|24/100
+|move|p2a: Metagross|Steel Roller||[still]
+|-fail|p2a: Metagross
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|14/172|[from] Sandstorm
+|-damage|p2b: Whimsicott|13/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798773481
+|switch|p1a: Excadrill|Excadrill, L50, F|187/187
+|move|p2b: Whimsicott|Moonblast|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|143/187
+|move|p1b: Tyranitar|Knock Off|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Whimsicott|8/100|[from] Sandstorm
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798773484
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p1b: Tyranitar|Knock Off|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Whimsicott|2/100|[from] Sandstorm
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798773488
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Tyranitar|Knock Off|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|-enditem|p2b: Whimsicott|Focus Sash|[from] move: Knock Off|[of] p1b: Tyranitar
+|faint|p2b: Whimsicott
+|
+|win|StockvishMetagross
