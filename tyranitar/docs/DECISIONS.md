@@ -789,3 +789,10 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   then no worse against Salamence v1.0 and Dragonite v1.7, tests and the 420-game safety run.
 - Open: the owner must agree to Salamence's program inside Tyranitar before it is sent; how to include the crate (path to `salamence/` or an own
   copy) is not decided; `TYR_TURN=0.95` predictions act only on our half, not tested.
+
+## 2027-01-01: candidate match resumed after a container restart (13:22 UTC); source pushed
+- The restart about 13:21 stopped `cb18` against `te42` (seeds 151000/152000). Resumed with 320 of 1,600 games kept; expected end about 16:45. The new
+  machine has no AMX (the first 320 games had it); both sides of each game share the machine. The score is not read before all games are in.
+- The candidate's source is `tyranitar/tools/second.patch` (`79a110d16`).
+- The owner has been asked whether v1.15 may go to the Integrator with Salamence's program inside; no answer yet. Not sent without a yes.
+- Versus, final: v1.14 against Metagross v0.5, closed: 1,265-985 (56.2% ± 2.3), Elo 1901 ± 21, no AMX; 59.6% against v0.4.
