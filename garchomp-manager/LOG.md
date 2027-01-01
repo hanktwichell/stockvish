@@ -1362,3 +1362,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision 2, mine:** the strangers' test is for the form we would ship. The copy stage, minutes old, is stopped unread once the new form passes its checks (if ready by 04:00 today), and copy and switcher are played by the new form, same size and bar, new seeds. Otherwise the copy is repeated after the switcher. The drawer isn't repeated (held by a wide margin), and reports say which form played it.
 - **Guard:** no score of the copy stage seen by anyone; the stopped games stay unread until the track is over; last change of form.
 - **Belief:** all three and the ceiling check together about 1 in 4.
+
+## 2027-01-01 01:22: the new form is ready; its gain is tested first
+- **Read before any game:** `candidate/tracks/port/README.md` (dcd0d1725). Of 6,548 replies 66% are seen whole, 25% in part, 9% useless. No wrong reading in about 188,000 Showdown places (builder's count); with nothing hidden it plays the old form's games bit for bit (80 games).
+- **Order, agreed:** the gain check first, on all ten machines (16,000 games, seeds 910111 and 910112, middle +3 or the track ends), then copy and switcher in the new form (seeds 910042, 910043, lower end -1). The old copy stage is stopped unread.
+- **Builder expects** +5 (0 to 9), 80% that it goes on, 55% that both strangers then hold. Nothing changes after this.
