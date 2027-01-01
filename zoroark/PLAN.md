@@ -37,5 +37,10 @@ How: `tools/fetch.py` (replays, newest first) -> `folk GAMES OUT NET THREADS` (`
 and is also the yardstick: the 0.10 is counted against it on the same held-out choices (games whose number % 20 is 0), sharpened as fits people best, since 1.505 was measured on other positions and with both hands open.
 Our own accounts' choices are left out. First reading at some 7,000 games, for the shape of the curve only; the rule is read at 50,000 games or more.
 
+**Does it choose better? (`against`, new; rule before its first run)** As Ditto's `replies`, but the search's foe answers at the root as the model of people says it would, looked at through the foe's eyes for each of the 32 guesses at its hand; only games the model has not learned from, both rated 1500 and above, 800 lines, judged by `h9`.
+Players: 1.6; `own.5`; the model for 50%, 80% and all of the lines. Read: the best of the three, its range widened by 1.25 for the choice of three. +0.3 points a choice or more with the widened range above +0.1: bet 1 is held, and the model goes into play. Point below +0.3 and widened range not above nothing: dropped as the rule above says.
+First run: seed 21, 75 minutes, `tools/against.sh`.
+In between: again with a model from many more games. A model learned from the first 10,000 games is used; the same reading is repeated at 50,000 only in that middle case.
+
 ### Bet 2: a network that learns to play from what a player knows
 Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.

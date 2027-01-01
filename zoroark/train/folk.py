@@ -82,7 +82,7 @@ class Data:
     """Records of several files, as if one."""
     def __init__(s, files):
         s.d = [np.memmap(f, SEEN, 'r') for f in files]; s.off = np.cumsum([0] + [len(x) for x in s.d]); g = np.concatenate([np.array(x['game']) for x in s.d]); bot = np.concatenate([np.array(x['bot']) for x in s.d]) & 1
-        use = bot == 0; s.test = np.where(use & (g % 20 == 0))[0]; s.train = np.where(use & (g % 20 != 0))[0]; s.games = len(np.unique(g))
+        use = (bot == 0) & (np.concatenate([np.array(x['label']) for x in s.d]) > 0); s.test = np.where(use & (g % 20 == 0))[0]; s.train = np.where(use & (g % 20 != 0))[0]; s.games = len(np.unique(g))
     def get(s, k): k = np.sort(k); return np.concatenate([np.asarray(x[k[(k >= a) & (k < b)] - a]) for x, a, b in zip(s.d, s.off, s.off[1:])])
 
 
@@ -106,7 +106,7 @@ def report(net, D, tag, most=40000, full=False):
 
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('out'); a.add_argument('epochs', type=float); a.add_argument('files', nargs='+'); a.add_argument('--init'); a.add_argument('--seed-net'); a.add_argument('--high', type=float, default=0.)
+    a = argparse.ArgumentParser(); a.add_argument('out'); a.add_argument('epochs', type=float); a.add_argument('files', nargs='+'); a.add_argument('--init'); a.add_argument('--seed-net'); a.add_argument('--ask'); a.add_argument('--high', type=float, default=0.)
     for k, v in dict(lr=1e-3, bs=512, drop=.1, wd=.02, threads=4, dim=128, layers=4, heads=8, plain=0).items(): a.add_argument('--' + k, type=type(v), default=v)
     a = a.parse_args(); torch.set_num_threads(a.threads); torch.manual_seed(1); rng = np.random.default_rng(1); D = Data([f for x in a.files for f in sorted(glob.glob(x))])
     net = Folk(a.dim, a.layers, a.heads, a.drop, a.plain)
@@ -115,6 +115,11 @@ if __name__ == '__main__':
         for n in ('mon', 'act', 'fld', 'num'): getattr(net, n).load_state_dict({k[len(n) + 1:]: v for k, v in w.items() if k.startswith(n + '.')})
         net.mv.weight.data[:2000] = w['mv.weight'] * .5
     if a.init: net.load_state_dict(torch.load(a.init))
+    if a.ask:  # folk.py X 0 FILE.folk --init NET.pt --ask OUT.f32: the model's shares for every record of FILE, in order
+        r, o = D.d[0], []; net.eval()
+        with torch.no_grad(), torch.autocast('cpu', torch.bfloat16):
+            for i in range(0, len(r), 2048): o.append(F.softmax(net(tensors(np.asarray(r[i:i + 2048]))).float(), -1).numpy())
+        np.concatenate(o).astype('<f4').tofile(a.ask); report(net, D, 'on these', 10**9, True); sys.exit()
     n = len(D.train); S = int(a.epochs * n / a.bs); opt = torch.optim.AdamW(net.parameters(), a.lr, weight_decay=a.wd, betas=(.9, .98)); sch = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, total_steps=S + 1, pct_start=.08, final_div_factor=50)
     print(f'{D.games} games, {n} choices to learn from, {len(D.test)} held out, {S} steps, {sum(p.numel() for p in net.parameters())} weights', flush=True); t0 = time.time(); m = []; order = rng.permutation(D.train)
     for i in range(S):
