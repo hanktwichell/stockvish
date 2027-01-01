@@ -4056,3 +4056,7 @@ The go waits for the trial on a machine with AMX and for the manager's own made-
 **21:32 UTC, Jan 1: two trials ordered for after `switcher2`; one of them wrongly.**
 - **Track 3** tries the deciding match's runner with real games (`tracks/port/decide/try.sh`, commit d8c4e0bb55; Dragonite v1.12, Tyranitar v1.10, 48 games, trial seed) after its spare runs. Confirmed.
 - **Track 2** was to try the final test's programs (`final/tryall.sh`) and declined, rightly: the tracks' rules forbid the five fixed opponents "in any game, fit or look", and that trial plays them. I had overlooked it. The manager is asked: an exception for this one trial (about 40 games, no score shown, nothing chosen on it), a helper instead, or only the older engines. Until it answers none of those games is played.
+
+**21:33 UTC, Jan 1: the manager allows the final test's trial once, unseen; part 1 gets its second spare runs.**
+- The manager's conditions stand in `DECISIONS.md`, `tracks/README.md` and `FINAL_TEST_DETAILS.md`. New: [`../final/blind.py`](../final/blind.py), which takes the winners out of counted, void and begun games and cuts battle logs at the last turn; it ends with an error if one is left. Tried on units of our own clean games and one of the strength test with a battle log in it. `tryall.sh` runs it at the end; only its folder `blind` is pushed.
+- Track 2's runs 792 to 823 for part 1 (commit cbff346ac4): complete, 640 games an arm, sums `fa9f79a6`, `3000b444`; ordered into helper 1's files at 21:34. Track 2 plays 1268 to 1295 now.
