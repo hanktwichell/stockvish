@@ -757,3 +757,16 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   with our player and once with Salamence's.
 - Reading: teams are played both ways round, so equal previews give 50%. Both players clearly above 50% for Salamence's picks, near the match's own
   share: preview is the main loss and v1.15 works on preview. Near 50%: it is the turns or hidden information.
+
+## 2027-01-01: preview is not the main loss against Salamence v1.7 (replay ended 05:23 UTC)
+- Share won by Salamence's recorded picks, same player on both sides (our player / theirs): closed 53.0 / 50.7 ± 2.1, together 51.9 ± 1.5 (match 54.6);
+  open 50.0 / 50.0 ± 2.2 (match 53.4). About 2 of 4.6 points with closed sheets, none visible with open ones. The match beyond the picks, 2.8 ± 2.4
+  closed and 3.4 ± 2.5 open, is lost after preview (turns, or what each remembers or guesses). The turn-1 win-chance hint was misleading. Caveat: 100 ms
+  games with everything known. So v1.15 does not work on preview first.
+
+## 2027-01-01: try an average of the two engines' mixes (about 05:25 UTC)
+- `S/w19/blend.sh`, seed 7701, 800 games each, same random fours, everything known: both engines think 1 s and the average of their mixes is played,
+  against v1.14 at 2 s (`bt`), then against Salamence v1.7 at 2 s (`bs`). Why: in quick trials they chose differently in 57% of 489 turns (50 ms)
+  though about equally strong, so an average may drop each one's errors.
+- Reading of `bt`, as for the screens: clearly above 50% = on to the full pass rule; above 50% but not clearly = 800 more games on a new seed, read the
+  total; else dropped. It would put Salamence's program inside Tyranitar (as Dragonite v1.16 does): tell the owner before shipping that.

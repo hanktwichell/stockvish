@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2027-01-01 04:05 UTC
+Updated: 2027-01-01 05:25 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -35,14 +35,15 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
   did not show the gap in the turns ((a) their `r8` and move choice 51.5% ± 3.1, (b) with our judge 48.2% ± 3.1, difference +3.2 ± 4.1); judge and move refits.
 - **Screens ended, both networks dropped** (against v1.14, 800 games each, same games): `js.net` + `mr.net` **48.6% ± 3.1**, `mr.net` alone **48.2% ± 3.1**,
   difference +0.4 ± 4.0. By the fixed rule neither goes on. **Lesson: lower log loss again didn't win games.** No v1.15 candidate; v1.14 stays on both ladders.
-- **Now: where are the Salamence v1.7 games lost?** From Versus's records `tyranitar40` (open), `41` (hidden). Hint, not proof: the middle of both engines' own
-  win chances at turn 1, before any move, already gives Salamence 54.2% hidden / 52.3% open (won: 54.6 / 53.4) and barely drifts after: points at team
-  preview, but both engines are optimistic about themselves.
-- **Running since about 04:05 Jan 1, about 80 min:** `S/w19/pre.sh` replays the recorded fours and leads of all 4,275 games with the SAME player on both sides,
-  everything known, 100 ms a move, once with our player, once with Salamence's (`ty41`, `sa41`, `ty40`, `sa40`; `PICKS=FILE` in `S/w19/panel19`; marker
-  `pre.done`; read with `S/w19/read.py`). Run nothing heavy beside it.
-- **Reading:** teams are played both ways round, so equal previews give 50%. Both players clearly above 50% for Salamence's picks, near the match's own share:
-  preview is the main loss and v1.15 works on preview. Near 50%: it is the turns or hidden information.
+- **Preview is NOT the main loss** (`S/w19/pre.sh`, ended 05:23: recorded fours and leads replayed, same player both sides, everything known, 100 ms a move; share
+  won by Salamence's picks, our player / theirs): hidden **53.0 / 50.7 ± 2.1** (together 51.9 ± 1.5; match 54.6), open **50.0 / 50.0 ± 2.2** (match 53.4). None
+  visible with open sheets, about 2 of 4.6 points with hidden. The match beyond the picks, +2.8 ± 2.4 hidden, +3.4 ± 2.5 open, is lost after preview: in the turns,
+  or through what each remembers or guesses. The turn-1 win-chance hint was misleading. Caveat: fast games with everything known.
+- **Running since about 05:25 Jan 1:** `S/w19/blend.sh` (seed 7701, 800 games, same random fours, everything known, about 2.3 h each): a player in which both engines
+  think 1 s each and the **average of their two mixes** is played, against v1.14 at 2 s (`bt`), then against Salamence v1.7 at 2 s (`bs`). Why: in quick trials they
+  chose differently in 57% of 489 turns (50 ms) though about equally strong, so an average may drop each one's errors. Run nothing heavy beside it.
+- **Reading of `bt`:** clearly above 50%: on to the full pass rule; above 50% but not clearly: 800 more games on a new seed, read the total; else dropped.
+  **It would put Salamence's program inside Tyranitar** (as Dragonite v1.16 does): **tell the owner before shipping that.**
 - **v1.15's pass rule:** as v1.13's with v1.14 (`S/te42`) to beat: z >= 2.80 over 1,600 games at 2 s, or z >= 1.977 over 3,200; no worse against Salamence
   v1.0 and Dragonite v1.7 on the same games; unit tests; 420-game safety run. The ladder route (ladder evidence plus at least 50% in 800 ladder-setup games) stays.
 - **v1.14 sent and live** (final build and the Integrator's checks passed; also sent to Versus) by the owner's exception to condition 1, not a pass ("yes, send v1.14 if
@@ -67,7 +68,7 @@ it 149-102, v1.12 159-92, v1.9 176-75; `ladder_fit`: v1.14 minus v1.13 +24 ± 70
 Each difference ± 2.6 to 2.9, mean -0.2: **v1.14 is level with v1.13 against engines**; the feared one-point loss didn't show. Elo 1909 ± 23 (v1.13
 now 1910 ± 22). Tables: `versus/results/tyranitar34` to `38`, `metagross18`, `19`.
 - **Dragonite v1.16, final** (no faults): hidden 1,098-1,152, **48.8% ± 2.1** (v1.14 against v1.15: 55.6); open 923-1,102, **45.6% ± 1.9**, sets 305-370.
-  Versus says v1.16 leaves every choice to Salamence v1.7's program, so in effect this measures us against Salamence v1.7. Dragonite v1.17 hidden still running.
+  Versus says v1.16 leaves every choice to Salamence v1.7's program, so in effect this measures us against Salamence v1.7. v1.14 against Dragonite v1.17, hidden (final): 1,101-1,149, **48.9% ± 2.1**, Elo 1909 ± 22 (`tyranitar42`, on Versus's branch). Metagross v0.5 hidden running.
 - **Salamence v1.7, final** (no faults, without AMX; `tyranitar40`, `41`): hidden 1,021-1,229, **45.4% ± 2.0** (v1.6: 48.0); open 944-1,081, **46.6% ± 2.2**
   (v1.6: 48.2), sets 299-376; Elo 1911 ± 22. Versus: the hidden drop from v1.6 is within chance. **v1.15 needs about 4 points to draw level.** If the new networks
   win but v1.15 still trails, a possible next place to look is preview or hidden information (not shown).
@@ -79,7 +80,7 @@ The owner's authorisation: **v1.15** ("yes, start on v1.15 with beating Salamenc
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. v1.15: read the preview replay (Running now). Relay ladder rounds and the rest of Versus's new matches.
+1. v1.15: read the averaged player (Running now). Relay ladder rounds and the rest of Versus's new matches.
    Side goal: learn a new opponent quickly (daily refits, stronger learning from earlier games against the same account). Report known and new opponents
    separately in every refit test. Also: measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
 2. Follow the ladder. Still wanted: why gains in our tests don't show there.
@@ -100,7 +101,7 @@ The owner's authorisation: **v1.15** ("yes, start on v1.15 with beating Salamenc
 | `S/exp13`, `S/exp14`: **not pushed**, the failed `cand13`'s and `cand14`'s source and builds (`cand14`: `trust: 1.5` in `choose_worlds`); `exp13/head`: `replies_h` | 25 MB for `exp13` when last measured | source only by writing it again |
 | `S/exp15/tyranitar`: `cand15`'s source (now on the branch); build `S/cand15`; `S/v11/go15.sh`, `S/v13/match15.py`, `q15.sh`, `pass.py`, `final.sh`; `S/te41` | size not measured | from `c9c32516a`: embed `moves.net`, `see: 6, first: 24` |
 | `S/w18`: `jr.net`, `js.net`, `mr.net`, `label_net`, `panel18`, arena (`root/`, `tgt/`, incl. `rows.rs` with the judgement output), scripts (`judge18.py`), `*.pos`, results; `S/w14/root/.../label_net.rs`. **None pushed** | `lad.pos` 0.6 GB, others not measured | `fit.sh`, `real.sh` (training positions; `a.rows` was deleted); swaps and screens about 2.5 h each |
-| `S/w19`: `pre.sh`, `picks.py`, `read.py`, `panel19`, copies of Versus's records, picks, results | small (tens of MB) | records: `versus/results/tyranitar40`, `41`; the arena's `PICKS` mode only by writing it again |
+| `S/w19`: `pre.sh`, `blend.sh`, `picks.py`, `read.py`, `panel19`, `panelb` (the averaged player), copies of Versus's records, picks, results | small (tens of MB) | records: `versus/results/tyranitar40`, `41`; the arena's `PICKS` and `blend` modes only by writing them again |
 | `S/w17`: ladder rows for the refit check (made from public ladder games; may hold players' names, never commit) | size not measured | `go*.sh`, `fit*.sh`, `real.sh`, `ship.sh`, `queue.sh`, `own.sh`, `ship2.sh`, `final.sh`, `b3/` (replays, holds players' names) and the new networks, with `S/tgt12`'s `decisions` and `picks` |
 | `S/w16`: private harness copy, `patch.py`, `p2.py`, `run*.sh`, `read.py`, `guess*.js`, `prior.js`, outputs `m/`; `S/tz1e` | size not measured | `patch.py` and small edits on a copy of `engine/harness`; `tz1e` from `804102837` |
 | `S/w15`: lesson rows `s1.rows`, networks `b1.net`, `q1.net`, `big.py`, `gen.sh`, `ceil.sh`, copies of `moves` and `regret`, `r1.sh`, `r2.sh`, `m1.sh`, `m2.sh` and outputs; `S/exp16`: their build | about 0.4 GB | rows: about 1 h with `src/bin/moves.rs` (seed 101) |
