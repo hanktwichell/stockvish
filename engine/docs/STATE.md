@@ -48,7 +48,8 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
   So: no sign that v1.16 is stronger than v1.14.1 on the ladder; the difference can't be told from so few opponents, and the
   machine changed at about game 32. v1.17 is next. Best of three so far: v1.16 87-16 (v1.14.1 249-126, other opponents).
 - 2027-01-01 05:10 UTC: **Versus, v1.17 closed sheets:** Salamence v1.7 1,018-1,232 (45.2%; v1.16 had 1,066-1,184), Metagross v0.4 1,430-820 (v1.16 1,436-814).
-  Together 2,448 of 4,500 against v1.16's 2,502: v1.17 isn't better against other engines. Tyranitar v1.14 still to come.
+  Together 2,448 of 4,500 against v1.16's 2,502: v1.17 isn't better against other engines. Tyranitar v1.14: 1,149-1,101 (v1.16 1,152-1,098).
+  Round complete, no faults. Elo 1922 ±23, v1.16 1925 ±23.
 
 - 2027-01-01 02:05 UTC: **v1.16 without the look v v1.16 is finished: 624-576 for the version without it** (52.0 ±2.8%, closed sheets, ladder time, no tiles,
   35 searches a preview, no memory; `r24.sh`). Under the 634 set beforehand, so the look stays. It is not proof that the look helps: the
