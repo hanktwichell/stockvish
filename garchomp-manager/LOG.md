@@ -1388,3 +1388,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 ## 2027-01-01 04:35: gain check, second half under way
 - Helper 7's `ceil1` file is there now; all eight helpers have pushed `ceil1` files (whether whole not checked). `ceil2` files are on helpers 1, 3, 4, 5, 6 and 8 (likewise). No score opened. The ladder start isn't confirmed yet.
+
+## 2027-01-01 04:50: fix for the Elo page written and tested
+- **The owner, in this session:** "make that fix" (the Elo page leaving Garchomp out).
+- **Done:** `elo-fix.patch` in this folder, for `versus/elo.py` and `versus/elo/index.html` on main at `9bc5e9422`: takes the exclusion out, adds the row, its picture and a note. Tried on the ladder's real games: the test build gets 1949 ± 63 (level with Salamence v1.7, 1949 ± 23), ladder only 2262 ± 46; no other version moves by more than a point. Handed to the integrator, who owns these files and publishes main.
+- **Means:** it shows at or near the top, but the interval is wide; it isn't shown to be better than any top version.
