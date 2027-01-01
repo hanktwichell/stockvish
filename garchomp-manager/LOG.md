@@ -1550,3 +1550,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2027-01-01 21:00: reading program of the deciding match tried
 - `read_decide.py` at `152c5a5dc3` on nine made-up results of my own: number, 99% interval and the number without the faulty games equal my sums. No gain and a thin gain (+1.21 ± 1.58) are dropped; a lead that comes from the other engine's timeouts alone is dropped; a break of the runner stops; a kill from outside doesn't; a missing game and swapped runs are refused. The sentence of a pass now names the development teams.
 - Left before a go: the trial on an AMX machine, and everything before it in the order.
+
+## 2027-01-01 21:32: one trial of the final test's programs against the fixed opponents allowed
+- **Question:** the builder wants the whole final test tried before the freeze (`candidate/final/tryall.sh`, `d8c4e0bb557d`, about 40 games). Track 2 declined: our own rule keeps tracks away from the five fixed opponents in any game. Rightly asked.
+- **Evidence:** I read the script: trial seeds, development teams, no score shown, nothing trained or tuned. The owner's rule forbids training and tuning against these versions, and that stays kept.
+- **Decision (mine):** allowed for track 2, this job only, after its spare runs. Nobody looks at who won; winners are taken out before anything is pushed; only failed parts again, logged; nothing is chosen from it; the final report says so.

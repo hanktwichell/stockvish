@@ -116,3 +116,6 @@ The perfect-judge check gave -0.87 ± 4.76 points a game and needed 7.2 (2,000 g
 - **What:** (1) a game in which the machine froze is void by the clock record alone, whoever was winning, and is replayed; void games are counted beside the result, above 1 in 100 explained before the score is seen. (2) Crashes and timeouts of an opponent's engine are listed, no score until explained in writing, and a pass must also hold without those games. (3) The same when the program that runs the match breaks; in our player or in neither it is also a fault of ours.
 - **Why:** machines stood still on Jan 1 and the rules said nothing about it. The first can help us in bar 6, the others only make a pass harder; the owner was told so.
 - **Not covered:** goals, opponents, numbers of games, bar 5, best of three, money, pull requests, merging, the name.
+
+## 2027-01-01 21:32: one trial of the final test against its fixed opponents, results unseen
+- **What:** track 2 may run `candidate/final/tryall.sh` once (about 40 games, trial seeds, development teams). **Why:** the programs changed since their last trial; an error would cost a day of the real test. **Limits:** nobody looks at who won, winners are removed before pushing, nothing is chosen from it, the final report names it. **Who:** the manager; the owner was told.
