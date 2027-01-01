@@ -142,6 +142,8 @@ impl Table {
         let open = fitting(&b, me, &opts);
         let odd = open.is_empty();
         let open = if odd { b.legal_choices(me, false) } else { open };
+        // a new turn: what was expected of an earlier one has been reported back by now, or never will be
+        if b.request == RequestKind::Move { if let Some(g) = self.games.get_mut(game) { g.last = None } }
         if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), text))); }
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
         let mut p = self.s.p.clone(); p.steps = 0;
@@ -156,8 +158,8 @@ impl Table {
         if let Some((n, st)) = self.s.top.as_mut() { z.top = Some((*n, st)) }
         let past = self.state.get("oppOpenings").filter(|_| self.past).map(Openings::from_json); z.past = past.as_ref();
         let f = z.run(&w, me, Some(&ok));
-        // only a turn's own choice is reported back
-        g.last = if b.request == RequestKind::Move && !f.types.is_empty() { Some((1 - me, w.clone(), f.types.clone())) } else { None };
+        // only a turn's own choice is reported back, when the next turn begins: a replacement in between must not wipe it
+        if b.request == RequestKind::Move && !f.types.is_empty() { g.last = Some((1 - me, w.clone(), f.types.clone())) }
         let c = take(&f.mix, self.s.floor, &mut self.r);
         let mut l: Vec<_> = f.mix.iter().zip(&f.each).filter(|x| x.0 .1 > 0.005).collect(); l.sort_by(|a, b| b.0 .1.total_cmp(&a.0 .1));
         let pol: Vec<String> = l.iter().map(|((c, p), v)| format!("{{\"choice\":\"{}\",\"p\":{p:.3},\"v\":{v:.3}}}", text(c))).collect();
@@ -272,6 +274,25 @@ mod tests {
             let say = t.go(100, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap();
             let (a, b) = best.split_once(", ").unwrap(); assert!(options[0].contains(&a) && options[1].contains(&b), "{say}"); assert!(say.contains(" mended"), "{say}");
         }
+    }
+    /// A replacement between two turns (one of ours fell or left) must not wipe what was expected of the turn: the belief still learns from it.
+    #[test]
+    fn a_replacement_does_not_forget_the_turn() {
+        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin:learn=1:people=ladder:ph=0.6:cap=0.5")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
+        let mon = |sp: &str, slot: Option<u8>, hp: u8, item: &str, moves: [&str; 4]| serde_json::json!({"species": sp, "active": slot, "hpPercent": hp, "fainted": hp == 0, "status": "", "item": item, "moves": moves, "volatiles": []});
+        let state = |request: &str, hp: u8, options: Value| serde_json::json!({"side": 0, "request": request, "turn": 3, "options": options, "sides": [
+            {"pokemon": [mon("Incineroar", Some(0), hp, "sitrusberry", ["Flare Blitz", "Knock Off", "Parting Shot", "Protect"]), mon("Garchomp", Some(1), 100, "lifeorb", ["Dragon Claw", "Earthquake", "Poison Jab", "Protect"]),
+                mon("Rillaboom", None, 100, "assaultvest", ["Fake Out", "Grassy Glide", "Wood Hammer", "High Horsepower"]), mon("Farigiraf", None, 100, "colburberry", ["Psychic", "Helping Hand", "Protect", "Trick Room"])]},
+            {"pokemon": [mon("Sneasler", Some(0), 100, "whiteherb", ["Fake Out", "Close Combat", "Dire Claw", "Protect"]), mon("Kingambit", Some(1), 100, "blackglasses", ["Kowtow Cleave", "Iron Head", "Sucker Punch", "Protect"])]}]});
+        t.state = state("move", 100, serde_json::json!([["move 1 1", "move 1 2", "move 4"], ["move 1 1", "move 1 2", "move 4"]]));
+        t.go(200, "x").unwrap();
+        let n = t.games["x"].last.as_ref().expect("a turn is remembered").1.len();
+        t.state = state("switch", 0, serde_json::json!([["switch 3", "switch 4"], ["pass"]]));
+        t.state["forceSwitch"] = serde_json::json!([true, false]);
+        let say = t.go(200, "x").unwrap(); assert!(say.contains("bestmove switch "), "{say}"); assert!(say.contains("info sims"), "{say}");
+        assert_eq!(t.games["x"].last.as_ref().expect("still remembered after the replacement").1.len(), n);
+        let was = t.games["x"].belief.odds; t.saw("x", &["move:closecombat", "move:kowtowcleave"]);
+        assert!(t.games["x"].belief.odds != was, "the turn taught nothing"); assert!(t.games["x"].last.is_none());
     }
     /// A lock remembered wrongly must not lead to a choice Showdown refuses: its request decides.
     #[test]
