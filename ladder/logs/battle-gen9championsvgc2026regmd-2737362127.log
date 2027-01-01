@@ -1,0 +1,148 @@
+|t:|1798802644
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2132
+|player|p2|Opponent|backersf|2059
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798802651
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, M|192/192
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|turn|1
+|
+|t:|1798802656
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Volcarona|Protect|p1a: Volcarona
+|-singleturn|p1a: Volcarona|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Volcarona
+|-activate|p1a: Volcarona|move: Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Volcarona|[spread] p1b
+|-activate|p1a: Volcarona|move: Protect
+|-damage|p1b: Kingambit|114/207
+|move|p1b: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798802657
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1798802659
+|move|p2b: Sneasler|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|101/207
+|move|p1a: Volcarona|Rage Powder|p1a: Volcarona
+|-singleturn|p1a: Volcarona|move: Rage Powder
+|move|p2a: Raichu|Zap Cannon|p1a: Volcarona
+|-damage|p1a: Volcarona|105/192
+|-status|p1a: Volcarona|par
+|cant|p1b: Kingambit|flinch
+|
+|upkeep
+|turn|3
+|
+|t:|1798802663
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Volcarona|Rage Powder|p1a: Volcarona
+|-singleturn|p1a: Volcarona|move: Rage Powder
+|move|p2b: Sneasler|Dire Claw|p1a: Volcarona
+|-damage|p1a: Volcarona|9/192 par
+|-damage|p2b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p1a: Volcarona
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798802665
+|move|p1a: Volcarona|Rage Powder|p1a: Volcarona
+|-singleturn|p1a: Volcarona|move: Rage Powder
+|move|p1b: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|27/100
+|move|p2a: Raichu|Zap Cannon|p1a: Volcarona
+|-damage|p1a: Volcarona|0 fnt
+|faint|p1a: Volcarona
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-crit|p1b: Kingambit
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798802668
+|switch|p1a: Basculegion|Basculegion, L50, M|197/197
+|switch|p1b: Dragonite|Dragonite, L50, M|172/172
+|turn|5
+|
+|t:|1798802672
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Dragonite|Heat Wave|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|34/100
+|
+|upkeep
+|
+|t:|1798802673
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|27/100
+|turn|6
+|
+|t:|1798802675
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1b: Dragonite|Heat Wave|p2b: Raichu|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|turn|7
+|
+|t:|1798802679
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|win|StockvishTyranitar
