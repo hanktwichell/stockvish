@@ -1,0 +1,3 @@
+# The sums of the programs that play the final test: play.sh (bar 1) and meet.sh (bars 3 and 4), each with everything they use. Written at the freeze with:  . ours.sh; runner play; runner meet
+# Until then there are none, and read.py (and so play.sh and meet.sh, before the first game of a unit) refuses every unit of the real test.
+# A second line for the same program only by the rule "A repair during the test" in ../docs/FINAL_TEST_DETAILS.md: sum, commit, from which unit, why.

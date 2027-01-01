@@ -1,8 +1,10 @@
 """madeup.py DIR: tries read.py on made-up results whose true answer is known, before any real result exists. No game is played and none is read.
 It writes full sets of units (bar 1: 82,000 games, bars 3 and 4 as the rules say) into DIR/NAME, runs read.py on each and compares its last line and exit code with what must come out. Then it damages a set in one place at a time: read.py must refuse, or count the fault."""
-import sys, os, io, json, tarfile, random, subprocess, re
+import sys, os, io, json, tarfile, random, subprocess, re, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); D = sys.argv[1]; os.makedirs(D, exist_ok=True)
-src = open(HERE + '/read.py').read(); cut = lambda name: eval(re.search(rf'^{name} = (.*?)(?:      #.*)?$', src, re.M).group(1), dict(dict=dict))
+PROG = D + '/prog'; os.makedirs(PROG, exist_ok=True); [shutil.copy(f'{HERE}/{x}', PROG) for x in ('read.py', 'ours.sh', 'programs.txt')]; RUN = {'play.sh': 'aaaaaaaa', 'meet.sh': 'bbbbbbbb'}      # the reader with runners.txt as after a freeze
+def frozen(more=''): open(PROG + '/runners.txt', 'w').write(''.join(f'{k} {v}\n' for k, v in RUN.items()) + more)
+frozen(); src = open(HERE + '/read.py').read(); cut = lambda name: eval(re.search(rf'^{name} = (.*?)(?:      #.*)?$', src, re.M).group(1), dict(dict=dict))
 UNITS1, UNITS2, GAMES2, FROZEN, BASIC, TEAMS = (cut('UNITS1'), cut('UNITS2'), cut('GAMES2'), cut('FROZEN'), cut('BASIC'), re.search(r"^TEAMS = '(\w+)'", src, re.M).group(1))
 CAND = re.search(r'^CAND=\$\{CAND:-(\w+)\}$', open(HERE + '/ours.sh').read(), re.M).group(1); OURS = {}; [OURS.setdefault(l.split()[0], []).append(l.split()[1]) for l in open(HERE + '/programs.txt') if l.strip() and l[0] != '#']; OTHER = next(k for k in OURS if k != CAND)
 names = [f'T{i:02d}' for i in range(100)]
@@ -12,7 +14,7 @@ def put(d, job, u, m, files):
 def lines(x): return ''.join(json.dumps(y) + '\n' for y in x)
 CLOCK = json.dumps({'start': 1000}) + '\n' + json.dumps({'from': 5000, 'to': 5600, 'gap': 600, 'forward': 600}) + '\n'
 def game(**k): return dict(at=[2000 + 100000 * k['g'], 90000 + 100000 * k['g']], turns=8, slow=[2100, 2100], slowPv=[6900, 6900], moves=[9, 9], quick=[0, 0], mean=[1900, 1900], why=[], **k)
-def base(job, u, **k): return dict(job=job, unit=u, seed=f'final-1-{job}-{u}', build=CAND, net='dcc70495', set=BASIC + ':w8=1', teams=TEAMS, runner='r', **k)
+def base(job, u, **k): return dict(job=job, unit=u, seed=f'final-1-{job}-{u}', build=CAND, net='dcc70495', set=BASIC + ':w8=1', teams=TEAMS, runner=RUN['play.sh' if job in UNITS1 else 'meet.sh'], **k)
 def bar1(d, truth, luck=0.0, team=0.0, memory=0.0, seed=1):
     """truth: our chance in points, for all matches or by name; team, memory: how much it swings with the team's name and the unit's half"""
     r = random.Random(seed); os.makedirs(d, exist_ok=True)
@@ -37,7 +39,7 @@ def bars(d, gain, linked=0.0, seed=1):
                 for a in rows: rows[a].append(game(arm=a, pair=a, g=g, names=0, teams=t, p1='us', winner='us' if r.random() * 100 < 60 + (w if a == 'cand' else 0) else 'them', trouble=dict(us={}, them={})))
             put(d, job, u, base(job, u, sheets='open', games=GAMES2[job], foe=foe, programs=OURS[CAND][0] + ' x', arms={a: '' for a in rows}), [(f'{k}.{a}.jsonl', lines(rows[a]) if k == 'games' else '') for a in rows for k in ('games', 'begun')] + [('clock.jsonl', CLOCK), ('void.cand.jsonl', '')])
 def read(d, bar, **env):
-    x = subprocess.run([sys.executable, HERE + '/read.py', d, bar], capture_output=True, text=True, env={**os.environ, **env}); return x.returncode, x.stdout, x.stderr
+    x = subprocess.run([sys.executable, PROG + '/read.py', d, bar], capture_output=True, text=True, env={**os.environ, **env}); return x.returncode, x.stdout, x.stderr
 bad = 0
 def want(name, d, bar, ok, show=True, **env):
     """ok: a pattern the output must have, or None: must refuse without a verdict"""
@@ -65,6 +67,12 @@ hurt("the other build's program under our name", E1, '1', 'sal-open', 3, lambda 
 hurt('no build named', E1, '1', 'sal-open', 3, lambda m, g: m.pop('build'), None)
 hurt('development teams', E1, '1', 'sal-open', 3, lambda m, g: m.update(teams='b99b4aa1'), None)
 hurt('another runner', E1, '1', 'sal-open', 3, lambda m, g: m.update(runner='q'), None)
+frozen('play.sh cccccccc 1234567 from unit 3, made up\n'); hurt('a runner repaired by the rule, written down', E1, '1', 'sal-open', 3, lambda m, g: m.update(runner='cccccccc'), r'repaired during the test, units by play.sh aaaaaaaa play.sh cccccccc.*BAR 1: PASS'); frozen()
+twice = lambda key, f, **more: lambda m, g, x: x.update({f: lines([dict(pair=key, g='warm-up'), dict(pair=key, g=0), dict(pair=key, g=0), dict(pair=key, g=1)]), **more})
+hurt('a pair begun twice without a reason written: listed', E1, '1', 'sal-open', 3, twice(4, 'begun.0.jsonl'), r'stops nothing\): 1 starts in 1 pairs\n   sal-open unit 3, pair 4, on None: 1 time\n.*BAR 1: PASS')
+hurt('the same when its second game was stopped', E1, '1', 'sal-open', 3, lambda m, g, x: x.update({'begun.0.jsonl': lines([dict(pair=4, g=0), dict(pair=4, g=1, first='new'), dict(pair=4, g=0), dict(pair=4, g=1, first='old')])}), r"1 starts in 1 pairs\n   sal-open unit 3, pair 4, on None: 1 time; its first game had been won by \['new'\], counted now old\n.*BAR 1: PASS")
+hurt('begun twice because it was void: not listed', E1, '1', 'sal-open', 3, twice(0, 'begun.0.jsonl', **{'clock.jsonl': CLOCK + json.dumps({'from': 91000, 'to': 101000, 'gap': 10000, 'forward': 10000}) + '\n', 'void.0.jsonl': json.dumps(dict(pair=0, g=1, at=90500, until=101500)) + '\n'}), r'stops nothing\): 0 starts.*BAR 1: PASS')
+hurt('begun twice because the runner broke: not listed here', E1, '1', 'sal-open', 3, lambda m, g, x: x.update({'begun.0.jsonl': lines([dict(pair=4, g=0), dict(pair=4, g=0, died='made up', side='old'), dict(pair=4, g=0), dict(pair=4, g=1)])}), r'stops nothing\): 0 starts.*BAR 1: PASS', EXPLAINED='page.md')
 hurt('one illegal answer of ours', E1, '1', 'sal-open', 3, lambda m, g: g[0]['trouble']['new'].update(illegal=1), r'faults 1; beside them 0 .*NOT CLEAN')
 hurt('one illegal answer of theirs', E1, '1', 'sal-open', 3, lambda m, g: g[0]['trouble']['old'].update(illegal=1), r'faults 0; beside them 0 .*   clean\n')
 hurt('one hidden refusal of ours', E1, '1', 'sal-open', 3, lambda m, g: g[0]['trouble']['new'].update(trapped=1), r'faults 0; beside them 1 .*   clean\n')
@@ -97,6 +105,7 @@ full = dict(ret=8, hab=6, hab0=0, str=0, nor=6)
 bars(E3, full); want('bar 3, all true', E3, '3', r'BAR 3: PASS'); want('bar 4, six points better (one point is less than 3,000 games can show here)', E3, '4', r'BAR 4: PASS')
 hurt('arms with other teams', E3, '3', 'str', 3, lambda m, g: g[0].update(teams=['T98', 'T99']), None)
 hurt('an arm one game short', E3, '3', 'hab', 3, lambda m, g: g.pop(), None)
+hurt('bar 3: a game of one arm begun twice: listed', E3, '3', 'str', 3, lambda m, g, x: x.update({'begun.cand.jsonl': lines([dict(pair='cand', g=6), dict(pair='cand', g=7), dict(pair='cand', g=7)])}), r'stops nothing\): 1 starts in 1 games\n   str unit 3, arm cand game 7, on None: 1 time\n.*BAR 3: PASS')
 hurt('a habit under another number', E3, '3', 'hab', 3, lambda m, g: m.update(foe='hab4'), None)
 hurt('a stranger crashes against the twin, explained', E3, '3', 'str', 3, lambda m, g: g[0]['trouble']['them'].update(crashes=1), r'without the games.*11,999 games a side.*BAR 3: PASS', EXPLAINED='page.md'); hurt('the same, not explained', E3, '3', 'str', 3, lambda m, g: g[0]['trouble']['them'].update(crashes=1), None)
 def beside(m, g, x): k = 'games.best.jsonl'; l = [json.loads(y) for y in x[k].splitlines()]; l[3]['trouble']['us'] = {'timeouts': 1}; x[k] = lines(l)
@@ -106,8 +115,9 @@ bars(E3, dict(full, str=-6, nor=-9), seed=3); want('bar 3, loses 6 to strangers'
 bars(E3, dict(full, ret=0), seed=4); want('bar 3, no gain against returning opponents', E3, '3', r'BAR 3: (NOT SHOWN|FAIL)')
 # the question before the first game of a unit (read.py MATCH.JSON check)
 def ask(name, m, ok, *mode):
-    global bad; p = D + '/match.json'; json.dump(m, open(p, 'w')); x = subprocess.run([sys.executable, HERE + '/read.py', p, 'check', *mode], capture_output=True, text=True); good = (x.returncode == 0) == ok; bad += not good; print(('as it must   ' if good else 'WRONG        ') + f'before the first game, {name}: ' + (x.stdout + x.stderr).strip().splitlines()[-1][:200])
+    global bad; p = D + '/match.json'; json.dump(m, open(p, 'w')); x = subprocess.run([sys.executable, PROG + '/read.py', p, 'check', *mode], capture_output=True, text=True); good = (x.returncode == 0) == ok; bad += not good; print(('as it must   ' if good else 'WRONG        ') + f'before the first game, {name}: ' + (x.stdout + x.stderr).strip().splitlines()[-1][:200])
 one = base('sal-open', 1, sheets='open', pairs=100, program=OURS[CAND][0], opponent=FROZEN['sal']); two = base('hab', 103, sheets='closed', games=50, foe='hab4', programs=OURS[CAND][0] + ' x', arms=dict(cand='', twin=''))
 ask('a unit of bar 1', one, True); ask('a unit of bar 3', two, True); ask('a program nobody knows', dict(one, program='71dc3f79'), False); ask('the same in a trial: named, not refused', dict(one, program='71dc3f79'), True, 'trial'); ask("the other build's program", dict(one, program=OURS[OTHER][0]), False); ask("the other build's program in a trial", dict(one, program=OURS[OTHER][0]), False, 'trial')
 ask('the other build', dict(one, build=OTHER, program=OURS[OTHER][0]), False); ask('90 pairs', dict(one, pairs=90), False); ask('another opponent', dict(one, opponent='0' * 40), False); ask('development teams', dict(one, teams='b99b4aa1'), False); ask('a unit too many', dict(one, unit=101, seed='final-1-sal-open-101'), False); ask('another seed', dict(one, seed='final-1-sal-open-2'), False); ask('another habit', dict(two, foe='hab8'), False); ask('other arms', dict(two, arms=dict(cand='', best='')), False); ask('other settings', dict(two, set=BASIC), False)
+ask('another runner', dict(one, runner='cccccccc'), False); ask("meet.sh's sum for play.sh", dict(one, runner=RUN['meet.sh']), False); open(PROG + '/runners.txt', 'w').write('# not frozen yet\n'); ask('no runner written down yet', one, False); ask('the same in a trial', one, True, 'trial'); frozen()
 print('ALL AS IT MUST' if not bad else f'{bad} WRONG')
