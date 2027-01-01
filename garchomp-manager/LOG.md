@@ -1371,3 +1371,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2027-01-01 01:55: a leak closed before the gain check
 - Track 1 read the builder's code: g3's own belief about the kind of player and its memory of turn 1 still got the exact choice, in both arms; and the twin got no log at all. Both put right before any counted game (3024829c5). Leak test: what the log hides is swapped for another choice that looks the same; 80 of 80 games stay alike in both arms (builder's count).
 - Rule, sizes, seeds and bars unchanged. The twin differs slightly from the drawer stage's. Start about 02:00, half an hour late.
+
+## 2027-01-01 03:30: fallback check, gain check running
+- **Question:** is anything stuck, and has the gain check's rule stayed as written?
+- **Answer:** the gain check has played on ten machines since about 02:05. The files of `ceil1` are on the branches of helpers 1 to 6 and 8 and of track 6. Helper 7 has pushed none yet; its session started part 7 at 02:06 and was waiting for it. Track 1's machine restarted in the middle of part 0: 600 of 800 games kept, two half-played runs start again from their first game.
+- **Evidence:** branches read at 03:27 to 03:30; no score opened. The builder committed its own counting program before any score (`7ca9f3caa`); I read it: middle of `seen` less twin, +3 or closed, stops on a missing or double game. Nothing else in `candidate/tracks/port` changed since `3024829c5`.
+- **Perfect-judge check:** track 4's part is done and unread, the other three still play. Track 4's idle machine joins the fault search.
+- **Decision:** let it run. Look at helper 7 again at the next check.
