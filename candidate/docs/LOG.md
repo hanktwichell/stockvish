@@ -4006,3 +4006,6 @@ The free machines were sent to an older `spare.sh` that ignores `CHUNK=32` and w
 
 
 **20:42 UTC Jan 1, `switcher2`:** track 6's machine (part 9) restarted about 20:39 and plays on since 20:40 with the games it had; its waiting spare job and the hourly copies were started again too. No finished game lost.
+
+
+**20:43 UTC Jan 1, `switcher2`:** first job of the extra split in: track 4 has played runs 3652 to 3695 (19:50 to 20:42). Commit 9c27fdf314, sha256 601e5966… (twin) and 1c068530… (seen), 880 games each, none missing or double, checked here unread; helper 7 adds them to part 7. New: [`watch/take.sh`](../tracks/port/watch/take.sh) does the adding in one line (tried here: adds once, refuses a second time and with a wrong sum).
