@@ -4156,3 +4156,5 @@ The manager (23:35) finds the section in `FINAL_TEST_DETAILS.md` good, but it lo
 - **`switcher2` part 8 (helper 8): ALL DONE 23:38.** Three of ten parts are done (4, 8, 9). No score read.
 
 **23:55 UTC: `switcher2` part 5 (helper 5): ALL DONE 23:43,** both files with the same sums on its branch. Four of ten parts are done (4, 5, 8, 9). No score read.
+
+**23:55 UTC: `switcher2` part 6 (helper 6): ALL DONE 23:52,** both files with the same sums on its branch. Five of ten parts are done (4, 5, 6, 8, 9). No score read.
