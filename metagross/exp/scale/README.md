@@ -158,3 +158,5 @@ the same design and size from nothing on all 900,000, 36,000 steps, so that ever
 - **0.3451 or lower** (0.0020 better than `q128`): it is played. Above: dropped, and more games of this kind are no longer the way.
 - It costs the same as `q128`, so equal steps are equal time: against `q128`, 4,000 games at 100 steps (seed 106), 50.5% or more; then 8,000 at 200 steps (seed 107) with the whole range above 50%.
 - Then full time against Salamence v1.3 on the pairs of `v04`, **with tiles**: not more than 3 points worse than v0.5, which plays them with tiles too, and no illegal, late or fallback moves of its own making. Passed: offered as v0.6.
+
+`round3m.sh eq1 | eq2 | full` plays these matches. Changed on Jan 1, 20:30 UTC, before `q900` was trained or judged: both networks play the last match with v0.5.1's settings (`open=1`, now on the ladder), not v0.5's, so that what is tested is what would be offered. Limits as they were.
