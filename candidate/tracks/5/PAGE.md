@@ -1,4 +1,4 @@
-# Track 5: where things stand (handover). Updated Jan 1 18:20 UTC
+# Track 5: where things stand (handover). Updated Jan 1 19:19 UTC
 
 A new session can take over from this page. Reports go to the builder only (session_012Cc21XYDz7tqqmuCY71YFC). The rules in `candidate/tracks/README.md` bind. No score is opened here.
 
@@ -9,8 +9,8 @@ Rule 2 dropped at the pre-check; rule 1 stopped on its price (loses 1.82 [1.09, 
 | Runs | For | State |
 |---|---|---|
 | 2668 to 2831 | helper 5 | sent, checked by the builder (`e06648ac7`) |
-| 3696 to 3775 | helper 7 | playing since Jan 1 17:33 |
-| 1784 to 1887 | helper 3 | waits in the same loop |
+| 3696 to 3775 | helper 7 | sent Jan 1 19:19 |
+| 1784 to 1887 | helper 3 | playing since Jan 1 19:19 |
 
 - Started (detached; output `/root/spare3.txt`):
   `for j in "2668 2832" "3696 3776" "1784 1888"; do CHUNK=32 bash /root/hand/candidate/tracks/port/spare.sh /root/t1/candidate/tracks/port switcher2 $j /root/spare || break; done`
