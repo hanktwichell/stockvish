@@ -1,4 +1,4 @@
-# Track 5: where things stand (handover). Updated Jan 1 18:25 UTC
+# Track 5: where things stand (handover). Updated Jan 1 18:20 UTC
 
 A new session can take over from this page. Reports go to the builder only (session_012Cc21XYDz7tqqmuCY71YFC). The rules in `candidate/tracks/README.md` bind. No score is opened here.
 
