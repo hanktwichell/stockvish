@@ -1,0 +1,235 @@
+|t:|1798807832
+|gametype|doubles
+|player|p1|Opponent|backersf|1996
+|player|p2|Stockvish Bot|2|2175
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798807839
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|turn|1
+|
+|t:|1798807842
+|switch|p2b: Raichu|Raichu, L50, F|165/165
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Sylveon|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-damage|p1b: Sylveon|70/100
+|move|p1b: Sylveon|Hyper Voice|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Ninetales|73/149
+|-damage|p2b: Raichu|69/165
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798807845
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Sylveon|Detect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Raichu|Fake Out|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|move|p1a: Raichu|Focus Blast|p2a: Ninetales
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798807846
+|switch|p2a: Ceruledge|Ceruledge, L50, F|178/178
+|turn|3
+|
+|t:|1798807849
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Sylveon
+|-damage|p1b: Sylveon|20/100y
+|move|p1b: Sylveon|Hyper Voice|p2b: Raichu|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-resisted|p2a: Ceruledge|1
+|-crit|p2a: Ceruledge
+|-damage|p2a: Ceruledge|124/178
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798807852
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Raichu|Focus Blast|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1a: Raichu
+|-damage|p1a: Raichu|14/100
+|-heal|p2a: Ceruledge|178/178|[from] drain|[of] p1a: Raichu
+|move|p1b: Sylveon|Hyper Voice|p2a: Ceruledge|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|140/178
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798807854
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sylveon|atk|1
+|move|p1b: Sylveon|Detect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798807856
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Sylveon
+|-resisted|p1b: Sylveon|1
+|-damage|p1b: Sylveon|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Sylveon
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|
+|t:|1798807857
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|7
+|
+|t:|1798807859
+|switch|p2a: Raichu|Raichu, L50, F|69/165
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|upkeep
+|
+|t:|1798807860
+|switch|p2a: Ceruledge|Ceruledge, L50, F|140/178
+|turn|8
+|
+|t:|1798807863
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|24/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|153/192
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798807865
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-damage|p1b: Sneasler|65/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|move|p1b: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|116/192
+|-status|p2b: Staraptor|psn|[from] ability: Poison Touch|[of] p1b: Sneasler
+|
+|-damage|p2b: Staraptor|92/192 psn|[from] psn
+|upkeep
+|
+|t:|1798807866
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|14/100
+|turn|10
+|
+|t:|1798807868
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-damage|p2b: Staraptor|68/192 psn|[from] psn
+|upkeep
+|turn|11
+|
+|t:|1798807870
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Staraptor|35/192 psn|[from] Recoil
+|
+|-damage|p2b: Staraptor|11/192 psn|[from] psn
+|upkeep
+|turn|12
+|
+|t:|1798807873
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|win|Stockvish Bot
