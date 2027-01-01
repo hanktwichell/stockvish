@@ -1,0 +1,232 @@
+|t:|1798788489
+|gametype|doubles
+|player|p1|Opponent|1|1997
+|player|p2|StockvishTyranitar|265|2140
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798788559
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Volcarona|Volcarona, L50, F|192/192
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798788575
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|move|p1b: Sneasler|Dire Claw|p2a: Volcarona
+|-damage|p2a: Volcarona|114/192
+|-damage|p1b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|move|p2a: Volcarona|Quiver Dance|p2a: Volcarona
+|-boost|p2a: Volcarona|spa|1
+|-boost|p2a: Volcarona|spd|1
+|-boost|p2a: Volcarona|spe|1
+|move|p1a: Heatran|Magma Storm|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|154/197
+|-activate|p2b: Basculegion|move: Magma Storm|[of] p1a: Heatran
+|
+|-damage|p2b: Basculegion|130/197|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|turn|2
+|
+|t:|1798788590
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Volcarona|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p2a: Volcarona|Struggle Bug|p1a: Salamence|[spread] p1a,p1b
+|-resisted|p1a: Salamence|1
+|-resisted|p1b: Sneasler|2
+|-damage|p1a: Salamence|85/100
+|-damage|p1b: Sneasler|76/100
+|-unboost|p1a: Salamence|spa|1
+|-unboost|p1b: Sneasler|spa|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|78/197
+|-status|p2b: Basculegion|psn
+|move|p2b: Basculegion|Liquidation|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|59/100
+|
+|-damage|p2b: Basculegion|54/197 psn|[from] psn
+|-end|p2b: Basculegion|Magma Storm|[partiallytrapped]|[silent]
+|upkeep
+|turn|3
+|
+|t:|1798788605
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Volcarona|Protect|p2a: Volcarona
+|-singleturn|p2a: Volcarona|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Volcarona
+|-activate|p2a: Volcarona|move: Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Basculegion|[spread] p2b
+|-activate|p2a: Volcarona|move: Protect
+|-damage|p2b: Basculegion|5/197 psn
+|move|p2b: Basculegion|Liquidation|p1b: Sneasler
+|-damage|p1b: Sneasler|22/100
+|
+|-damage|p2b: Basculegion|0 fnt|[from] psn
+|faint|p2b: Basculegion
+|upkeep
+|
+|t:|1798788607
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798788623
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Salamence|Hyper Voice|p2a: Volcarona|[spread] p2a,p2b
+|-supereffective|p2a: Volcarona|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Volcarona|66/192
+|-damage|p2b: Kingambit|180/207
+|move|p2a: Volcarona|Quiver Dance|p2a: Volcarona
+|-boost|p2a: Volcarona|spa|1
+|-boost|p2a: Volcarona|spd|1
+|-boost|p2a: Volcarona|spe|1
+|
+|upkeep
+|turn|5
+|
+|t:|1798788638
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Volcarona|Struggle Bug|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Salamence|1
+|-resisted|p1b: Sneasler|2
+|-damage|p1a: Salamence|41/100
+|-damage|p1b: Sneasler|14/100
+|-unboost|p1a: Salamence|spa|1
+|-unboost|p1b: Sneasler|spa|1
+|move|p1a: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Volcarona|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Volcarona|36/192
+|-damage|p2b: Kingambit|160/207
+|
+|upkeep
+|turn|6
+|
+|t:|1798788653
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Volcarona|Struggle Bug|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|24/100
+|-unboost|p1a: Salamence|spa|1
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|upkeep
+|turn|7
+|
+|t:|1798788668
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Volcarona|Protect|p2a: Volcarona
+|-singleturn|p2a: Volcarona|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|8
+|
+|t:|1798788683
+|move|p2a: Volcarona|Rage Powder|p2a: Volcarona
+|-singleturn|p2a: Volcarona|move: Rage Powder
+|move|p1b: Sneasler|Close Combat|p2a: Volcarona
+|-resisted|p2a: Volcarona|1
+|-damage|p2a: Volcarona|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|0 fnt|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|faint|p2a: Volcarona
+|faint|p1b: Sneasler
+|move|p1a: Heatran|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|50/207
+|move|p2b: Kingambit|Low Kick|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|25/100
+|
+|upkeep
+|
+|t:|1798788699
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|227/227
+|turn|9
+|
+|t:|1798788714
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Regieleki|Thunderbolt|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Heatran|Substitute|p1a: Heatran
+|-start|p1a: Heatran|Substitute
+|-damage|p1a: Heatran|1/100
+|move|p2a: Farigiraf|Psychic|p1b: Regieleki
+|-damage|p1b: Regieleki|40/100
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798788729
+|move|p1b: Regieleki|Thunderbolt|p2a: Farigiraf
+|-damage|p2a: Farigiraf|124/227
+|move|p1a: Heatran|Magma Storm|p2a: Farigiraf
+|-damage|p2a: Farigiraf|34/227
+|-activate|p2a: Farigiraf|move: Magma Storm|[of] p1a: Heatran
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|90/227|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-damage|p2a: Farigiraf|62/227|[from] move: Magma Storm|[partiallytrapped]
+|upkeep
+|turn|11
+|
+|t:|1798788744
+|move|p2a: Farigiraf|Psychic|p1b: Regieleki
+|-damage|p1b: Regieleki|0 fnt
+|faint|p1b: Regieleki
+|move|p1a: Heatran|Magma Storm|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Opponent
