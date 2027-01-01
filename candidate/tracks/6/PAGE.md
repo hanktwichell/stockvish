@@ -27,43 +27,23 @@ A new session can take over from here. Rules: `candidate/tracks/README.md`, all 
 ## My own idea: ended, no
 400 steps a cell against 40: 50.30 ± 1.35 over 4,000 games, dropped by the rule above (`LOG.md`; result commit `f30b2b848`). The builder recounted and confirmed. Nothing is left to do on it.
 
-## What this machine does now
-**Part 9 of `switcher2`** (track 1's strangers' test in the form we could ship; split: `candidate/tracks/port/SWITCHER2.md` on `claude/youthful-thompson-ap1qo2` at `bdad724950`). Started Jan 1, 13:56 UTC; runs 4248 to 4719, 20 games a run, 9,440 games an arm. Nothing else may compute beside it. The checkout is this repository's, standing on this branch (`/home/user/vgc-engine`):
+## What this machine does now (Jan 1, 23:20 UTC)
+**The fault search, below, running again since 23:17.** `switcher2` is over for this machine: part 9 `ALL DONE` at 22:30 (9,440 games an arm, in `candidate/tracks/1/raw/strangers/`; spare runs 4564 to 4719 included), and the 24 spare runs 2164 to 2187 for helper 4 done at 23:16 (`candidate/tracks/6/raw/spare/`, commit `e57b4b608`). Both reported to the builder; the hourly copy is stopped. Nothing of `switcher2` is left to run here. No score was opened.
 
-    setsid nohup bash candidate/tracks/port/run.sh switcher2 9 /root/t1port > /root/t1port.sw2.out.txt 2>&1 < /dev/null &
-
-- Work folder `/root/t1port/switcher2/` (`switcher2.9.status`, `switcher2.9.twin.txt`, `switcher2.9.seen.txt`, `err.txt`). Program `7a13f2579f7f`. It commits and pushes the packed, unread games about hourly to `candidate/tracks/1/raw/strangers/`.
-- Is it running: `pgrep -af 'run.sh switcher2'`; `wc -l` of the two files. At least every two hours. A watcher keeps the machine awake: a background call `sleep 6900; date -u`, timeout 7200000, a new one each time one ends.
-- After a restart of the machine: the same command again (finished games are kept), and the hourly copy below.
-- **Hourly copy** of the unfinished files (order of Jan 1, 18:19 UTC), to `candidate/tracks/6/raw/hourly/`: `/root/hourly.sh` is `candidate/tracks/port/hourly.sh` at `1d5d3fa2d89a848d946aab1a79e577b88e560e07`. `rm -f /root/hourly.stop`, set `TRAIL` to the closing lines of a commit, then `setsid nohup bash /root/hourly.sh track:6 "/root/t1port/switcher2/switcher2.9.*" > /root/hourly.txt 2>&1 < /dev/null &`. Only for a lost machine; what is read in the end is the runner's own file.
-- **Spare runs:** runs 4564 to 4719 (track 4, `a9cbaaaf6`) added to both files at 19:52 UTC, 3,120 games each, program not stopped. My program skips them; nothing more to do. If a lost machine's copies lack them, add them again with `spare_add.py` (`candidate/tracks/port/` on `claude/youthful-thompson-ap1qo2`): `FILE.xz TARGET 4564 4720 20`.
-
-## After my part: 24 runs for helper 4 (order of Jan 1, 19:25 UTC, cut from 44 at 20:50; plan in `candidate/docs/LOG.md`)
-Runs 2164 to 2187 (track 3 takes 2188 to 2207), wanted before 23:25 UTC. Queued again at 20:51, starts by itself after `ALL DONE` (`/root/hand`: `git worktree add --detach /root/hand bdad724950`):
-
-    setsid nohup bash -c 'until grep -q "ALL DONE" /root/t1port/switcher2/switcher2.9.status; do sleep 15; done; sleep 30; CHUNK=24 bash /root/hand/candidate/tracks/port/spare.sh /home/user/vgc-engine/candidate/tracks/port switcher2 2164 2188 /root/spare' > /root/spare4.txt 2>&1 < /dev/null &
-
-It must say "same program ...". Watch `/root/spare4.txt`. After "ALL PLAYED", at once: the two `.xz` from `/root/spare/spare/`, unopened, into `candidate/tracks/6/raw/spare/`, commit, push, message the builder the commit and the two sha256. The hourly copy also covers this job (second pattern `"/root/spare/spare/switcher2.2164-*.txt"`).
-
-The machine restarted about 20:39 UTC; `switcher2`, the queued job and the hourly copy were started again with the same commands at 20:40.
-
-## At `ALL DONE` (the status file; only then does the branch hold the same bytes)
-1. One message to the builder. 2. The spare job above. 3. `touch /root/hourly.stop`. 4. The fault search again, with the command below.
-
-## The fault search (paused for `switcher2`)
-`g4` against itself; units 1601 to 1800; done and pushed unopened: **1601 to 1610**, all "0 with a fault, 0 only a hidden trap or seal". Next: 1611. Stopped with `touch /root/swarm/stop` ("cleanh: STOPPED before unit 1611"; the script removes the stop file when it starts). Worktree `/root/g4search`, detached at `79babcf769e4e315963d8720b8d3d0ac1a918449`:
+## The fault search (running)
+`g4` against itself; units 1601 to 1800; done and pushed unopened: **1601 to 1610**, all "0 with a fault, 0 only a hidden trap or seal". Next: 1611. Stop it with `touch /root/swarm/stop` ("cleanh: STOPPED before unit 1611"; the script removes the stop file when it starts). Worktree `/root/g4search`, detached at `79babcf769e4e315963d8720b8d3d0ac1a918449`:
 
     cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 1601 1800 >> /root/swarm/out.txt 2>&1 < /dev/null &
 
 Results in `/root/swarm/keep/`. About every two hours: copy new `cleanh.*.txz` (and any `.rec.txz`) unopened, and `status.txt`, to `candidate/tracks/6/raw/cleanh/`, commit, push. Report at once a unit line that is not "0 with a fault, 0 only ...", `FAILED` or `STOPPED`, with the last 30 lines of `/root/swarm/out.txt`.
 
 ## Only on this machine, and how to get it again
-- Games of `switcher2` since the last push (an hour at most). On a new machine: unpack the newest of `candidate/tracks/1/raw/strangers/switcher2.9.*.xz` and `candidate/tracks/6/raw/hourly/hourly.switcher2.9.*.xz` (the longer file) into `/root/t1port/switcher2/` under the names above, then the same command; it plays what is missing. Tell the builder that this was done.
-- `/root/g4search`: `git fetch origin 79babcf769e4e315963d8720b8d3d0ac1a918449`, `git worktree add --detach /root/g4search FETCH_HEAD`. Before the first start copy `raw/cleanh/*.txz` into `/root/swarm/keep/`, so those units are not played again. Builds and networks are made by the scripts themselves.
-- `/root/t1port`, `/root/t1work` (builds, networks, work folders of the finished stages), `/root/spare`: rebuilt by the scripts or already on a branch. `candidate/tracks/1`, `lab` and `port` are on this branch as the builder named them (`19c3e78bf`, `a4df65f08`).
+- Fault search units finished since the last push (two hours at most); a lost one is simply played again.
+- `/root/g4search`: `git fetch origin 79babcf769e4e315963d8720b8d3d0ac1a918449`, `git worktree add --detach /root/g4search FETCH_HEAD`. Before the first start copy `candidate/tracks/6/raw/cleanh/*.txz` into `/root/swarm/keep/`, so those units are not played again. Builds and networks are made by the scripts themselves.
+- Everything else (`/root/t1port`, `/root/t1work`, `/root/spare`) is rebuilt by the scripts or already on a branch.
 
 ## Finished for the builder on this machine
-Fault search units 1601 to 1610; part 9 of the drawer stage (Jan 1, 00:07), of `ceil1` (03:15), `ceil2` (04:42) and `copy2` (12:51, with the spare runs 788 to 799 added at 09:16). The old form's copy stage was stopped at the builder's order and is unread.
+Fault search units 1601 to 1610; part 9 of the drawer stage (Jan 1, 00:07), of `ceil1` (03:15), `ceil2` (04:42) `copy2` (12:51, with the spare runs 788 to 799 added at 09:16) and `switcher2` (22:30), and spare runs 2164 to 2187 for helper 4 (23:16). The old form's copy stage was stopped at the builder's order and is unread.
 
 ## To know
 Some of my commits up to `680450fab` name an AI model in their closing line, and so do the commits `run.sh` makes itself; the rules forbid that. My own new commits don't. Nothing was rewritten.
