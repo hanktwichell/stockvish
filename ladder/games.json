@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T04:28:42.192Z",
+ "updated": "2027-01-01T04:29:25.278Z",
  "versions": [
   {
    "version": "1.0",
@@ -1795,7 +1795,7 @@
    "kind": "metagross",
    "label": "Stockvish Metagross v0.4",
    "start": "2026-12-30T16:55:48Z",
-   "end": null,
+   "end": "2027-01-01T04:29:02Z",
    "accounts": [
     "StockvishMetagross"
    ],
@@ -1846,8 +1846,38 @@
       "team": "Mega Tyranitar Sand",
       "style": "its own",
       "start": "2027-01-01T01:24:02Z",
-      "end": null,
+      "end": "2027-01-01T04:29:02Z",
       "why": "Salamence v1.0 went 153-97 with it"
+     }
+    ]
+   }
+  },
+  {
+   "version": "metagross-0.5",
+   "kind": "metagross",
+   "label": "Stockvish Metagross v0.5",
+   "start": "2027-01-01T04:29:02Z",
+   "end": null,
+   "accounts": [
+    "StockvishMetagross"
+   ],
+   "engine": "0d18ce2",
+   "player": "v0.4 with a new network, which is told directly who outspeeds whom and how much damage they do to each other, and without v0.4’s lean towards what ladder opponents tend to bring",
+   "team": "normal ladder: one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 8 s",
+   "evidence": "The new network against the old one at equal time: 51.0% ± 1.3 of 4,000 games on a processor like the ladder machine’s, 52.5% ± 1.3 on an older kind. Showdown matches with closed sheets at 2 s a move against Salamence v1.3, 300 pairs: 52.8%, where v0.4 had 48.5% on the same pairs, a difference of +4.3 points (95% range -0.9 to +9.5). So a small gain is likely but not proven.",
+   "notes": "Took over from v0.4 on the normal ladder on Jan 1; best of three stays on v0.2, because this version was not tested on open sheets. It goes on with v0.4’s memory of opponents.",
+   "aces": {
+    "account": "StockvishMetagross",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Recommended S (ladder Snow)",
+      "style": "its own",
+      "start": "2027-01-01T04:29:02Z",
+      "end": null,
+      "why": "v0.4 went 151-99 and v0.3 141-109 with this team, so the versions can be compared"
      }
     ]
    }
@@ -1915,6 +1945,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2737268100",
+   "date": "2027-01-01T04:28:24.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "salamence-1.7",
+   "arm": "ace2",
+   "bot": "StockvishSalamence",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 2208,
+   "ratingAfter": 2175,
+   "oppRating": 1930,
+   "opp": "a837f3a887",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Dragonite",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Kingambit",
+    "Raichu",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Salamence",
+    "Sneasler",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737268100",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737268100.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737268100.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2737266876",
    "date": "2027-01-01T04:24:12.000Z",
