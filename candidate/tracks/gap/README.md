@@ -15,3 +15,5 @@
 **Expected:** 0.03 and 0.05, worth 0.2 to 0.5 points (an estimate, not measured in games), so no games.
 
 `make.py DIR` writes the program (`../port/src` with the arms `gap` and `deaf`); `twin` plays the port's own games move for move.
+
+**A repair exists** (07:53 UTC, by the manager's word; not read or tried by me yet): Salamence's session, `59f7311d1` on `claude/determined-brown-qly6k4`, with a test. Not measured in games either. `g4` stays as it is; after Jan 8 it can be taken from there.
