@@ -1,0 +1,138 @@
+|t:|1798777950
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1968
+|player|p2|Opponent|backersf|1923
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798777957
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|turn|1
+|
+|t:|1798777960
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p2b: Sylveon|Hyper Voice|p1a: Dragonite|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|101/168
+|
+|upkeep
+|turn|2
+|
+|t:|1798777962
+|move|p2b: Sylveon|Detect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|move|p1a: Dragonite|Dragon Pulse|p2a: Raichu
+|-damage|p2a: Raichu|34/100
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|26/155
+|-status|p1b: Sneasler|par
+|
+|upkeep
+|turn|3
+|
+|t:|1798777964
+|move|p2b: Sylveon|Quick Attack|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Dragonite|Heat Wave|p2a: Raichu|[spread] p2a,p2b
+|-damage|p2a: Raichu|1/100
+|-damage|p2b: Sylveon|76/100
+|move|p2a: Raichu|Zap Cannon|p1a: Dragonite
+|-damage|p1a: Dragonite|8/168
+|-status|p1a: Dragonite|par
+|
+|upkeep
+|
+|t:|1798777967
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798777969
+|move|p1b: Basculegion|Last Respects|p2b: Sylveon
+|-damage|p2b: Sylveon|5/100
+|move|p2a: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/210
+|-status|p1b: Basculegion|par
+|move|p1a: Dragonite|Heat Wave|p2b: Sylveon|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2a: Raichu
+|faint|p2b: Sylveon
+|
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798777969
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798777971
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|54/100
+|move|p2b: Sneasler|Dire Claw|p1a: Kingambit
+|-immune|p1a: Kingambit
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798777971
+|switch|p1b: Dragonite|Dragonite-Mega, L50, M|8/168 par
+|turn|6
+|
+|t:|1798777974
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|move|p2a: Kingambit|Low Kick|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|win|Opponent

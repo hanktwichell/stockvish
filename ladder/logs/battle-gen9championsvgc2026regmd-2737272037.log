@@ -1,0 +1,223 @@
+|t:|1798778528
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2089
+|player|p2|Opponent|101|1947
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798778536
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798778546
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p2a: Indeedee|Psychic|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|
+|t:|1798778546
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|2
+|
+|t:|1798778552
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Sneasler|Close Combat|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|7/100
+|-status|p2b: Sneasler|par
+|move|p2a: Indeedee|Psychic|p1a: Ceruledge
+|-damage|p1a: Ceruledge|95/150
+|-unboost|p1a: Ceruledge|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798778560
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Indeedee|Protect|p2a: Indeedee
+|-singleturn|p2a: Indeedee|Protect
+|cant|p2b: Sneasler|par
+|
+|upkeep
+|turn|4
+|
+|t:|1798778565
+|move|p2a: Indeedee|Protect||[still]
+|-fail|p2a: Indeedee
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Raichu|Zap Cannon|p2a: Indeedee
+|-damage|p2a: Indeedee|35/100
+|-status|p2a: Indeedee|par
+|move|p2b: Sneasler|Close Combat|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|
+|upkeep
+|turn|5
+|
+|t:|1798778574
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|cant|p2a: Indeedee|par
+|move|p2b: Sneasler|Close Combat|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-heal|p1b: Ceruledge|126/150|[from] drain|[of] p2a: Indeedee
+|-damage|p1b: Ceruledge|101/150|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798778584
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1798778593
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Regidrago|Dragon Energy|p1b: Ceruledge|[spread] p1b
+|-immune|p1a: Ninetales
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798778608
+|switch|p2b: Metagross|Metagross, L50|100/100
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|turn|7
+|
+|t:|1798778621
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1a: Ninetales|Blizzard|p2b: Metagross|[spread] p2a
+|-activate|p2b: Metagross|move: Protect
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|13/100
+|move|p2a: Regidrago|Draco Meteor|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798778633
+|move|p2b: Metagross|Protect||[still]
+|-fail|p2b: Metagross
+|move|p1b: Raichu|Zap Cannon|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1a: Ninetales|Encore|p2b: Metagross
+|-start|p2b: Metagross|Encore
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798778641
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|move|p1a: Ninetales|Blizzard|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798778648
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|move|p1a: Ninetales|Blizzard|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|11
+|
+|t:|1798778658
+|move|p2b: Metagross|Protect||[still]
+|-fail|p2b: Metagross
+|move|p1b: Raichu|Zap Cannon|p2b: Metagross
+|-damage|p2b: Metagross|34/100
+|-status|p2b: Metagross|par
+|move|p1a: Ninetales|Encore||[still]
+|-fail|p1a: Ninetales
+|
+|-end|p2b: Metagross|Encore
+|upkeep
+|turn|12
+|
+|t:|1798778660
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1b: Raichu|Focus Blast|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|move|p1a: Ninetales|Encore|p1b: Raichu
+|-start|p1b: Raichu|Encore
+|
+|upkeep
+|turn|13
+|
+|t:|1798778668
+|move|p1b: Raichu|Focus Blast|p2b: Metagross
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|
+|win|StockvishMetagross
