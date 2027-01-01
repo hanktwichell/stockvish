@@ -143,3 +143,9 @@ Now they take the 8-bit numbers (`Bytes::tiles`, the same results to the last bi
 **Second try (rule written before it starts):** `TILES=1 match.sh`, seed 104, **4,000 games**, twice as many as before because it is a second try. 50.5% or more: v0.5 is offered. Less: closed for this machine, no third try with this network at this cost.
 
 **Result (Jan 1, 03:52 UTC): passed. 51.0% ± 1.3 over 4,000 games (50.3, 53.4, 51.7, 48.7).** Above the 50.5% asked for, though the range still holds 50%: with AMX the gain is small, without it clear (52.5% ± 1.3). Final build, 12 games at full time with tiles: 4-8, no faults. Offered as v0.5. All of it: `../../results/v05/README.md`.
+
+## `q64`: its matches changed (written Jan 1, 05:58 UTC, before its training ended and its held-out loss was read)
+The limit on unseen games stays 0.3505. Since the plan was written v0.5 (`q128`) went into play and the ladder's machine got tiles, so `q64` has to beat `q128`, not n122:
+- equal time, 400 ms, with tiles: 2,000 games on seed 101, 50.5% or more; then 4,000 on seed 102 with the whole range above 50%;
+- then 2,000 games without tiles (seed 105), not below 49%, as Versus runs without; then full time as v0.5 did.
+Fails any: dropped.

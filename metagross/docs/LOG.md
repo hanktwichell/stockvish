@@ -324,3 +324,5 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 01:45 UTC (integrator, PR 3): v0.4's fourth ladder round (Mega Floette + Mega Garchomp-Z) 135-116, performance 2047. Fifth round running.
 - 03:52 UTC: the second try with AMX (seed 104) passed: 51.0% ± 1.3 over 4,000 games. Final build 12 full-time games against Salamence v1.3: 4-8, no faults.
 - 03:55 UTC: **v0.5** posted on PR 3 for the integrator's checks (`results/v05/README.md`).
+- 04:29 UTC (integrator, PR 3): **v0.5 (`0d18ce284`) is on the normal ladder** in place of v0.4. Their checks: builds and tests pass, 13-17% fewer search steps than v0.4, slowest preview 7.4 s of 8, 36-2 in practice against simple pilots, no faults. v0.4's fifth round cut short at 100-89 (performance 2016 ± 53); v0.4 closed against Dragonite v1.17 820-1,430 (36.4%). v0.5's three Versus matches (closed, no AMX) starting.
+- 05:56 UTC: `q64`'s training reached the 2 h limit for background jobs at step 21,000 of 24,000; started again from there.

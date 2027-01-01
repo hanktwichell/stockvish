@@ -101,3 +101,4 @@ The idea comes from Salamence's log; the design, code, games and training are ou
 **What:** `nets/q128.bin` in place of n122, v0.3's settings. Posted on PR 3 (owner: "keep going until v0.5 is on the ladder").
 **Why:** the first network to beat n122 at equal time. The preview lean was left out on Dec 31, when v0.4's first two ladder rounds were no better than v0.3's; its two rounds since were better, so whether it helps is still open.
 **Weak spot:** with AMX, which the ladder machine now has, the gain is small (51.0% ± 1.3, after a failed 50.0% ± 1.8 with a slower build).
+**Outcome:** in play on the normal ladder since 04:29 UTC Jan 1, after the integrator's checks.

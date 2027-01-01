@@ -1,16 +1,16 @@
 # Metagross: state
 
-Updated: 2027-01-01 03:55 UTC
+Updated: 2027-01-01 05:58 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
 Metagross is a fourth engine for Champions VGC doubles (Reg M-D), written from scratch; it shares only the simulator and the match tools.
-v0.4 (opponent memory, ladder previews, closed sheets) plays the normal ladder and v0.2 best of three; it has not passed its final test (`FINAL_TEST.md`), so there
+**v0.5** (a network of a new design, opponent memory, closed sheets) plays the normal ladder since 04:29 UTC Jan 1 and v0.2 best of three; it has not passed its final test (`FINAL_TEST.md`), so there
 is no v1.0. Opponent memory helps against Salamence v1.1, v1.2 and v1.3 (+8 to +9 points each); done.
 Memory on open sheets: not shown. A better-weighed team preview: not shown. Expecting people's choices: not shown.
 Teaching the network the search's own judgement: no gain. A larger network does not learn it either. The parts of the memory apart: nothing to change.
-v0.4 on the ladder, 250 games each: 151-99, 110-140, 138-113, 135-116; fifth round running. The integrator posts results on PR 3 (read them with `gh api`; no events arrive here).
-**v0.5** (`nets/q128.bin`, a network of a new design, v0.3's settings) passed its tests and is posted on PR 3; it waits for the integrator's checks. Evidence and its weak spots: `results/v05/README.md`.
+v0.4 on the ladder, about 250 games each: 151-99, 110-140, 138-113, 135-116, and 100-89 cut short. v0.5 plays the same teams in the same order, and three closed matches in Versus (Dragonite v1.17, Salamence v1.7, Tyranitar v1.14; no AMX); no results yet. The integrator posts results on PR 3 (read them with `gh api`; no events arrive here).
+**v0.5** (`nets/q128.bin`, a network of a new design, v0.3's settings) passed its tests and the integrator's checks. Its gain with AMX, which the ladder machine has, is small. Evidence and its weak spots: `results/v05/README.md`.
 v0.3 has a rare Imprison fault (illegal answers), mended in v0.4.
 
 ## Versions
@@ -21,8 +21,8 @@ Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd590
 | v0.1 | replaced | `5950260a2` | n76 (that commit's `nets/metagross.bin`, sha256 `18508c494433755a99973e457ae4f0a5ce013b2ee6aebaf871a540ab0df0ea2c`) | first ladder test; `LOG.md` Dec 25 and Dec 26 |
 | v0.2 | in play in best of three; replaced by v0.3 on the normal ladder | `7c52c5f27` | n122, likeliest move (floor=1), 2 s a move, no memory | first round 147-103 with Team S; `LOG.md`. Has the Commander fault (below) |
 | v0.3 | replaced by v0.4 at 16:55 UTC Dec 30 | `54f7c92e6` | n122; closed sheets only: `MG_SET=belief=1:blind=0.3:past=1:own=1:recall=1`, harness `mem=FILE:bk:own:`, its own memory file, starting empty; best of three stays on v0.2 | memory results below; [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8112121566) |
-| v0.4 | in play on the normal ladder since 16:55 UTC Dec 30 | `ef59aac25` | v0.3's with `:pk=0.5` added to `MG_SET` (file `nets/picks.json`); closed sheets only; v0.3's memory file carries on | no harm shown: +0.8 [-4.4, +6.1] against v0.3 (`../results/ladder-model/README.md`); [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8227263681) |
-| v0.5 | offered on PR 3, not in play yet | the commit named there | `nets/q128.bin`; closed sheets only: v0.3's `MG_SET`, no `pk`; the memory file carries on | 52.5% ± 1.3 against n122 at equal time without AMX, 51.0% ± 1.3 with; full time +5.2 [-0.1, +10.5] against v0.3 (`../results/v05/README.md`) |
+| v0.4 | replaced by v0.5 at 04:29 UTC Jan 1 | `ef59aac25` | v0.3's with `:pk=0.5` added to `MG_SET` (file `nets/picks.json`); closed sheets only; v0.3's memory file carries on | no harm shown: +0.8 [-4.4, +6.1] against v0.3 (`../results/ladder-model/README.md`); [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8227263681) |
+| v0.5 | in play on the normal ladder since 04:29 UTC Jan 1 | `0d18ce284` | `nets/q128.bin`; closed sheets only: v0.3's `MG_SET`, no `pk`; the memory file carries on | 52.5% ± 1.3 against n122 at equal time without AMX, 51.0% ± 1.3 with; full time +5.2 [-0.1, +10.5] against v0.3 (`../results/v05/README.md`) |
 | v1.0 | does not exist | - | passing `FINAL_TEST.md`, never run | - |
 
 v0.x are ladder builds. "A candidate, not a version" in `../README.md` means the final test has not been passed.
@@ -30,21 +30,24 @@ v0.x are ladder builds. "A candidate, not a version" in `../README.md` means the
 v0.3 on the normal ladder (integrator, [PR 3](https://github.com/hanktwichell/stockvish/pull/3)): Team S 141-109 against stronger opponents than v0.2
 met, +122 ± 74 rating points over v0.2; Team A Fake Out 130-120, -17 ± 80; Raichu-Y + Staraptor 136-114; Team A 154-97 (performance 1944; Team S 2083). Round 5 (Mega Salamence + Kingambit + Arcanine-Hisui) since 19:18 UTC Dec 29. It runs in Dragonite
 v1.9's ladder program. The integrator reports a standing rule from the owner: a tested new version replaces the old one on its ladder without a separate
-question; post commit, player line, settings and files on PR 3, and test at the speed of a machine without AMX (the ladder's has none).
+question; post commit, player line, settings and files on PR 3, and test with AMX (the ladder's machine has it since Dec 31) and without (Versus).
 
 ## Running now
-**v0.5** (user, Dec 30: go on after v0.4). The swap test named our network, value and first guesses together, as the gap to the newest engines ([`../exp/swap/README.md`](../exp/swap/README.md)).
+**`q64`**, the v0.5 network at half width: training since 03:58 UTC Jan 1, past step 21,000 of 24,000 (`bash exp/scale/q64.sh` carries on where it stopped; log `data/scale/q64.train.txt`). Rule in `../exp/scale/README.md`.
+
+**How v0.5 came about** (user, Dec 30: go on after v0.4). The swap test named our network, value and first guesses together, as the gap to the newest engines ([`../exp/swap/README.md`](../exp/swap/README.md)).
 Self-play on a larger scale: one round of 300,000 games, 50.3% ± 1.3, dropped ([`../exp/scale/README.md`](../exp/scale/README.md)). Both engines' networks on the same positions: at our size our value is as good as Salamence's, its wide network's is clearly better.
 A network of double width and n122 trained on: both no better on unseen games, dropped. On Metagross's own games Salamence's wide network still judges better (-0.0111 ± 0.0035), so our network misses something.
 The new design (`train/pairs.py`, `src/pairs.rs`) on 600,000 games is the first since n122 that plays better: 52.4% ± 1.3 at equal steps, 52.7% ± 1.8 at equal time once in 8-bit numbers.
-User, Dec 31: "keep going until v0.5 is on the ladder". Already gained for v0.5: judging without matrix tiles 1.7 times as fast (`tile.rs`, `Mat::go`).
+User, Dec 31: "keep going until v0.5 is on the ladder": done. Also gained for v0.5: judging without matrix tiles 1.7 times as fast (`tile.rs`, `Mat::go`).
 
 **Learning from ladder games** is finished ([`../exp/ladder/README.md`](../exp/ladder/README.md)): `nets/ladder.bin` failed its repeat and is off; the preview model (`pk=0.5`) is v0.4.
 
 **Finished Dec 29-30:** the parts of the memory apart, nothing to change (`../results/memory/README.md`); a larger network taught the search's values, no closer to them, dropped; the network taught by the search's values, 50.3% ± 1.3, dropped (`../exp/distil/README.md`); expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
 ## Next steps
-1. Answer the integrator on v0.5. Then `q64` (half width, `exp/scale/q64.sh`, when no timed match runs), its own matches as a later version.
+1. `q64`: held-out 0.3505 or lower, then make the width `D` in `src/pairs.rs` switchable and play it against `q128`; else drop it.
+   Read the integrator's v0.5 results on PR 3.
 2. Smaller: a longer match against Salamence v1.3 (does it catch up as it learns us?); re-measure `blind=0.3` at full time (the integrator's suggestion).
 
 Waiting on others: the Commander patch (the owner of `engine/`); the exploiter limit (below, the owner).
