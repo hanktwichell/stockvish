@@ -80,9 +80,11 @@ Proposed by the builder, agreed by the manager, accepted by the owner ("yes, i a
 ## A repair during the test, and stops from outside (written Jan 1, 23:25 UTC, asked for by the manager)
 **One runner.** Before the first game of every unit `play.sh` and `meet.sh` ask the reader whether it takes the unit; since the freeze that includes their own sum in `runners.txt`. So a machine on another commit plays nothing.
 
+**PROPOSAL, not in force until the owner says yes** (the manager, Jan 1, 23:35 UTC): what follows loosens "one frozen commit" and gives the manager a decision in the final test that the owner hasn't given. The manager is asking. **Until then every repair of a runner's file during the test goes to the owner before any further game.** What only tightens or shows stands already: the question about the runner's sum above, and the list of stops from outside below.
+
 **If a file of the runner must be repaired in the middle of the test:**
 1. Only if the test can't go on without it: the runner stops or breaks by itself, or doesn't do what this page says. Never because of a result; nobody has seen one.
-2. Everything stops before the next unit. The builder writes cause, repair and commit into the log and shows with a made-up case that the old file fails and the new one doesn't. **The manager decides**, before any further game.
+2. Everything stops before the next unit. The builder writes cause, repair and commit into the log and shows with a made-up case that the old file fails and the new one doesn't. The manager reads the diff of the repair and runs the made-up case itself. Then **the manager decides**, before any further game.
 3. The repair touches the program that plays the games, never our build, an opponent, networks, settings, teams, seeds, sizes, lines or the reader's rules. If one of those would have to change, or if the fault can have changed the course, the result or the counting of a game already played, **the owner decides** what happens to those units.
 4. Otherwise **every finished unit stands as it was played**, whatever its result will be. The unit in progress goes on at its first unfinished pair or game with the new file. Nothing finished is played again.
 5. The new sum gets a second line in `runners.txt` with commit, first unit and reason. The reader then takes both, says so above the result, and the final report says it too.

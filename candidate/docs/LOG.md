@@ -4136,3 +4136,9 @@ with a fault. `so_far.txt` has shown it since 3,400 games; I had overlooked it i
 - **Measured:** 27 s a game, so 120 machine-hours for the 32,000 games: 12 hours on ten machines, 9 on fourteen. As planned.
 - With `flow.sh` (sending, helpers' branches) nothing is left to try before the match. It still has **no go**, and comes only after a good `switcher2`, a good real test, the tests against fooling and `g4`'s strength test.
 - **`switcher2` part 4 (helper 4): ALL DONE 23:30,** both files with the same sums on its branch. Two of ten parts are done (4 and 9). Helper 4 is back at the fault search (`cleanh`, units 601 to 800, finished ones skipped).
+
+**23:35 UTC, Jan 1: the rule for repairing a runner during the final test is a proposal until the owner says yes.**
+
+The manager (23:35) finds the section in `FINAL_TEST_DETAILS.md` good, but it loosens "one frozen commit" and gives the manager a decision the owner hasn't given. Marked so there and in `DECISIONS.md`; until the yes every repair of a runner's file during the test goes to the owner before any further game. Added to point 2: the manager reads the diff and runs the made-up case itself. The question about the runner's sum and the list of stops from outside stand, since they only tighten or show.
+
+**The last hours for the reader** (`READER_MATCH.md`, section 6), from the measured 27 seconds a game: `g4`'s strength test by Jan 4, 16:00 UTC, the deciding match by Jan 4, 24:00 UTC, both on the same ten machines; then a build with the reader could stand on Jan 5 in the evening. Not shrunk, not moved later.
