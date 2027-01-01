@@ -64,6 +64,24 @@ What it says so far: predicting people much better brought only a fourteenth of 
 **The deciding run, written before its model is trained** (`third.sh`, by itself): when 51,500 replays are in, `p3`: `p2` trained on for two passes over all of them; then `against` with seed 22, 2.5 hours, everything else as in the first run, read by the rule above: the best of the three, range widened by 1.25: +0.3 or more with the widened range above +0.1: held. Anything else: bet 1 is dropped as a large lever.
 If it is then still above nothing with its widened range, it goes into a candidate version all the same, as a small gain, and bet 2 is the main work.
 
+**The deciding run read (17:44 UTC, Jan 1): bet 1 is dropped as a large lever.** `p3`, 50,323 games: held-out loss 1.1809 against the policy's 1.4200; first choice right 56.5% against 48.9% (at 2100 and above 59.1% against 55.8%). `against`, 15,412 choices of 854 games, points a choice less 1.6's own:
+
+| | all | 2200 and above (1,651 choices) |
+|---|---|---|
+| `own.5` | +0.14 +-0.08 | +0.05 +-0.16 |
+| model, half the lines | +0.18 +-0.09 | +0.09 +-0.24 |
+| model, 80% | +0.23 +-0.09 | +0.20 +-0.24 |
+| model, all | **+0.26 +-0.10** | +0.06 +-0.27 |
+| knowing the reply | +2.36 +-0.12 | |
+
+The best, all of the lines, +0.256, widened range +-0.120: below the 0.3 asked for, above nothing. By the rule: no large lever; a small gain that goes into a candidate (`habit=1`), and bet 2 is the main work.
+It is a ninth of what knowing the reply would bring, with five times the games of the first run. `own.5` got more than half of that here and still did not win its match in Ditto (49.2% +-2.1), so even the small gain is not yet shown in play.
+
+### After bet 1: two matches (rules before their games, 18:00 UTC, Jan 1)
+One core (seed 31) for the candidate, three (32 to 34) for the other, 5,400 s each, on the crate as of this commit.
+1. **Does the candidate do harm?** 1.6 with `folk=data/p3.net:habit=1:rated=2300` against 1.6, 800 lines each. 1.6 is no person, so the model's gain cannot show here, only its cost. Whole range below 50%: not in this form (one more try with `habit=0.5`, new seed). Otherwise it stays in the candidate. That it gains can only be shown against people.
+2. **What is more search worth?** 1.6 at 6,400 lines against 1.6 at 800. Needed for any honest word to the owner on more cores or longer moves. 64% (100 points) or more: search size is a large lever, and is put to the owner with its cost. Below 57% (50 points): it is not, and more cores are worth asking for only to train. Between: reported as it stands.
+
 ### Bet 2: a network that learns to play from what a player knows
 Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.
 
