@@ -1,0 +1,148 @@
+|t:|1798785367
+|gametype|doubles
+|player|p1|Opponent|101|1895
+|player|p2|StockvishSalamence|102|2138
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798785374
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798785380
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Indeedee
+|-crit|p1b: Indeedee
+|-damage|p1b: Indeedee|28/100
+|-damage|p2b: Sneasler|130/155|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p2a: Dragonite|Dragon Pulse|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798785386
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|upkeep
+|
+|t:|1798785392
+|switch|p1a: Metagross|Metagross, L50|100/100
+|turn|3
+|
+|t:|1798785405
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Metagross
+|-damage|p1a: Metagross|43/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Metagross|Psychic Fangs|p2a: Dragonite
+|-damage|p2a: Dragonite|102/168
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|
+|upkeep
+|turn|4
+|
+|t:|1798785419
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p1b: Indeedee|Protect||[still]
+|-fail|p1b: Indeedee
+|move|p2b: Sneasler|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|105/155|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p2a: Dragonite|Heat Wave|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|
+|upkeep
+|
+|t:|1798785430
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|5
+|
+|t:|1798785437
+|move|p1a: Metagross|Protect||[still]
+|-fail|p1a: Metagross
+|move|p2b: Sneasler|Close Combat|p1a: Metagross
+|-damage|p1a: Metagross|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Metagross
+|move|p2a: Dragonite|Dragon Pulse|p1b: Charizard
+|-damage|p1b: Charizard|41/100
+|move|p1b: Charizard|Heat Wave|p2b: Sneasler|[spread] p2b
+|-miss|p1b: Charizard|p2a: Dragonite
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798785438
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|turn|6
+|
+|t:|1798785447
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2b: Farigiraf|Psychic|p2a: Dragonite
+|-damage|p2a: Dragonite|47/168
+|
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798785461
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|win|StockvishSalamence
