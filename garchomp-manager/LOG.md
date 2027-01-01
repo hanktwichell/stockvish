@@ -1470,3 +1470,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2027-01-01 08:15: count of the forgotten turns: no games, repair after Jan 8
 - 800 simulator games without scores (`a7db3174c4`): 17 to 21% of turns forgotten; estimated worth 0.25 (people's player), 0.47 (a64) and 0.43 points (n76), not measured in games. With the upper ends 0.39, 0.99, 0.91. I checked the three products, not the count itself.
 - **Decision by the rule (middle under 0.7):** no games; the repair waits for after Jan 8.
+
+## 2027-01-01 09:13: two-hour check
+- **copy2:** every part runs. Helper 4's machine restarted about 07:19 and went on at 07:26 from its last saved runs; by its pace it ends about 14:00 UTC, the last one. No score opened.
+- **Runners tried** for the real test (48 games on a machine with AMX) and both fooling tests: no fault, by the builder's log (`19e67a64f`, `4b9d415b7`).
+- **Ladder:** `g4` at 68 games, no fault noted on the integrator's page; its Elo row needs 100.

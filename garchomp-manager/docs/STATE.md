@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: Jan 1, 08:00 UTC (perfect-judge check dropped; copy2 in play, read about 14:00 UTC; switcher2 after it; deciding match of the reader planned for Jan 3)
+Updated: Jan 1, 09:13 UTC (perfect-judge check dropped; copy2 in play, read about 14:00 UTC; switcher2 after it; deciding match of the reader planned for Jan 3)
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
