@@ -1393,3 +1393,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **The owner, in this session:** "make that fix" (the Elo page leaving Garchomp out).
 - **Done:** `elo-fix.patch` in this folder, for `versus/elo.py` and `versus/elo/index.html` on main at `9bc5e9422`: takes the exclusion out, adds the row, its picture and a note. Tried on the ladder's real games: the test build gets 1949 ± 63 (level with Salamence v1.7, 1949 ± 23), ladder only 2262 ± 46; no other version moves by more than a point. Handed to the integrator, who owns these files and publishes main.
 - **Means:** it shows at or near the top, but the interval is wide; it isn't shown to be better than any top version.
+
+## 2027-01-01 04:42: Salamence asks for a wide network of ours
+- **Question (Salamence's session):** it builds v1.8 at the owner's word, as it says, with our `w4` at the positions a search step expands from; may it use `wr1` too, and where is it?
+- **Answer:** yes, `claude/garchomp-helper-8`, `swarm/wr1.bin`; its checksum is the one in our log (`cb68851a`). Told it the limits: 48 steps a move, own parent, round 2 missed its bar, never played at one second; two networks screened are two tries.
+- **For us:** nothing changes. The final test's Salamence stays v1.6.
