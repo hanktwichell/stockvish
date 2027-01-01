@@ -3776,3 +3776,8 @@ Job `cleanp`, read once by its rule. Raw: `results/phase1/cleanp/`, output `look
 ## 02:04: the gain check starts on ten machines
 Track 1 filled in the three checksums on a machine with tiles (`f78fcbf9c` on `claude/garchomp-track-1`, folder otherwise unchanged from `3024829c5`), read the mended code again and found nothing that still reaches either arm. Its own leak test on another seed: 80 of 80 games alike in both arms. Limit of that test: it only reaches the third of the replies that have a look-alike.
 Part 0 has played `ceil1` since 02:02 UTC; parts 1 to 9 ordered at 02:05. The old copy stage is stopped unread everywhere.
+
+
+## 03:01: track 4's machine joins the fault search; machine 0 sleeps when nobody watches
+- **Track 4 has finished its part of the perfect-judge check** (500 games, unread, `74e8e1353` on its branch). Its idle machine joins `cleanh` with units 2201 to 2400, same job, rule and looks, files committed unopened on its own branch, as track 6 does. Tracks 2, 3 and 5 may follow when their parts are done (units 2401, 2601, 2801 on).
+- **The restarts of machine 0 explained, probably:** its clock shows a fresh start at 03:00:01, the second a message woke me. Work left in the background seems to be lost whenever this session has been idle for long. `cleanq` unit 2007 was cut after 30 games without a fault and doesn't count; it goes on from 2008, with a watcher of the session's own beside it.
