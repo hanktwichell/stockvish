@@ -13,9 +13,9 @@ Since then this machine plays jobs for the builder. **Nobody reads a score in th
 | Spare runs `copy2` 788 to 799 | done, sent, used by the builder | `raw/spare/` (`3ec9ec255`) |
 | Spare runs `switcher2` 824 to 943 (helper 1) | done, sent, checked by the builder | `raw/spare/` (`13ea5f879`) |
 | Spare runs `switcher2` 1296 to 1415 (helper 2) | done 19:44, sent | `raw/spare/` (`caf0ecf22`) |
-| Spare runs `switcher2` **432 to 471 (track 1)** | playing since 19:44, about 20:45; wanted by about 22:20 | hourly copy in `raw/hourly/` |
-| Spare runs `switcher2` **792 to 823 (helper 1)** | waits for the one before, about 21:25; wanted by 22:30 | as above |
-| Spare runs `switcher2` **1252 to 1295 (helper 2)** | after that, about 22:25; wanted by 22:55 | as above |
+| Spare runs `switcher2` **432 to 471 (track 1)** | done 20:49, sent | `raw/spare/`, commit `f6e98757` |
+| Spare runs `switcher2` **792 to 823 (helper 1)** | playing since 20:50, about 21:35 to 21:45; wanted by 22:30 | hourly copy in `raw/hourly/` |
+| Spare runs `switcher2` **1252 to 1295 (helper 2)** | after that, about 22:35 to 22:55; wanted by 22:55, so tight | as above |
 | Fault search of `g4`, job `cleanh`, units 2601 to 2800 | **paused** after unit 2618; 18 units, 1,800 games, no fault | `raw/cleanh/`, unopened |
 
 ## Running now on the machine
