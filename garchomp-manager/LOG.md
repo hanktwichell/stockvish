@@ -1478,3 +1478,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 ## 2027-01-01 10:16: one more spare job for copy2
 - Helper 4 is slow since its restart, so track 5 also plays runs 384 to 399 for part 4. Logged by the builder before it was ordered, no score read; my conditions of 07:53 hold for it. To compare byte for byte in my recount: parts 4, 5 and 9. Stage expected complete about 13:45 UTC.
+
+## 2027-01-01 11:08: two-hour check
+- **copy2:** all ten parts run, last pushes 09:24 to 10:59, no score opened. My recount program is ready.
+- **Ladder:** `g4` has its row on the Elo page: 1956 ± 83 after 117 games; `g3` 1948 ± 63. Level within the margins, few opponents, all bots; not a strength claim, nothing is chosen by it.
+- **Fault search** of the ladder program without tiles: units to 2018 clean, by the builder's log.
