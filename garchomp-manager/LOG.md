@@ -1536,3 +1536,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 ## 2027-01-01 20:26: additions written in
 - `08ab3ab17d`: the three additions stand as accepted in the rules, the decisions and `read.py`, with the 1 in 100 rule. In bars 3 and 4 the same treatment covers the player beside ours (our twin, Salamence v1.6), which the question to the owner didn't name: kept, it only makes a pass harder; the owner is told.
+
+## 2027-01-01 20:43: two-hour check
+- `switcher2`: all ten parts and the spare machines have pushed between 20:15 and 20:41; parts 3 and 4 are furthest behind and wait for spare runs. One machine (part 9) restarted about 20:39, no finished game lost. No score read.
+- Ladder: `g4` 1948 ± 64 after 258 games, `g3` 1945 ± 63: level. Not a strength claim.
+- Fault search: unit 2042 in the builder's log, no fault reported.
