@@ -111,3 +111,12 @@
 ## 2027-01-01: vendor pikapro-view 0.3.0 with one field made public (session)
 - What: `vendor/pikapro-view` (MIT, tests left out); `PublicSide::row_of_id` is public.
 - Why: `room` needs it to play on a game rebuilt from what one side knows.
+
+## 2027-01-01: the model of people passes against strong players; worth showing on the ladder if the owner agrees (session, by the rule set beforehand)
+- What: `folk=data/p3.net:habit=1` may be offered as strength, for a ladder showing only with the owner's yes. The owner is told; no answer yet.
+- Why: +0.176 +-0.090 points a choice over 1.6 among players rated 2100 and above, the whole range above nothing. Not shown to win more games; the harm match was 46.6% +-4.4.
+- Evidence: `../PLAN.md`, "Strong players read", 21:00 UTC.
+
+## 2027-01-01: releasing the model as a Ditto version is Ditto's session's matter (Ditto's session, as told to Zoroark)
+- What: Ditto's session was sent the result. It plans to release the model as Ditto 1.7 if its own tests pass, and must settle with the owner whether their standing yes for Ditto versions covers it. Adds to "Ditto's standing yes for versions does not cover Zoroark".
+- Why: reason not given.

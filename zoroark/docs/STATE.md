@@ -1,13 +1,13 @@
 # Stockvish Zoroark: state
 
-Updated: 2027-01-01 20:37 UTC
+Updated: 2027-01-01 21:00 UTC
 Branch: `claude/stockvish-zoroark` · Folder: `zoroark/` · Session: "Stockvish Zoroark" (session_012Cc21VQz6tm5fittQETbH1)
 
 ## In short
 A rebuilt player for Showdown's `gen9randombattle` (singles); the owner's goal is 2800 Elo. Begun 2027-01-01 from a copy of Ditto singles 1.6 (`ditto/singles/`); no Zoroark version yet.
-Bet 1 (model of people `p3`) is dropped as a large lever and its small gain is in a candidate (`habit=1`). The two matches after it are read: the candidate stays by the rule, barely, and more search is no large lever.
-Now running: the test against strong players only (`tools/strong.sh`, expected end about 21:00 UTC), and `tools/room.sh` queued behind it: how much better judgement of moves could gain, measured before bet 2 is built (expected end about 03:30 UTC, Jan 2).
-Next: read `strong.sh` by its rule and send the result to Ditto's session; then read `room`, whose rule settles bet 2.
+Bet 1 (model of people `p3`) is dropped as a large lever. Its small gain is in a candidate (`habit=1`), which passed the test against strong players: worth showing on the ladder if the owner agrees; not shown to win more games.
+Now running: `tools/room.sh`, how much better judgement of moves could gain, measured before bet 2 is built (expected end about 03:20 UTC, Jan 2).
+Next: read `room` by its rule, which settles bet 2. The owner has not yet answered about the `strong.sh` result.
 The owner wrote "keep cooking" (about 20:20 UTC, Jan 1): carry on. It approves nothing about the ladder, money or machines.
 
 ## Versions
@@ -16,7 +16,7 @@ No frozen version yet.
 | Version | State | Commit | Settings, network files | Evidence |
 |---|---|---|---|---|
 | Starting point: Ditto singles 1.6 | base to beat | `f8ff84fbc` (copy) | `mcts:steer=0.25:even=1:read=0.3:again=1:net=data/m67.bin:iters=800`; `zoroark/data/m67.bin` sha256 `2724e4c00684bdd19436779ba67d6e8efc6e2147373fe65d1022f5634a6e7907` | `ditto/singles/PLAN.md` |
-| 1.6 with the model of people `p3` | candidate, no gain shown in play | `824785743` | 1.6's settings plus `:folk=data/p3.net:habit=1:rated=2300`; `data/p3.net` sha256 `3d8a0cf989cb4c1f86690251bdf017cadd2bb964c1e8da54bce9665812ea5360` (committed, `2f0fb3e02`) | `../PLAN.md`, "The deciding run read" and "Both matches read" |
+| 1.6 with the model of people `p3` | candidate, passed against strong players; no gain shown in games | `824785743` | 1.6's settings plus `:folk=data/p3.net:habit=1:rated=2300`; `data/p3.net` sha256 `3d8a0cf989cb4c1f86690251bdf017cadd2bb964c1e8da54bce9665812ea5360` (committed, `2f0fb3e02`) | `../PLAN.md`, "The deciding run read", "Both matches read", "Strong players read" |
 
 The deciding run (17:44 UTC; `against`, 15,412 choices of 854 games, points a choice less 1.6's own): best `folk1` +0.256 +-0.096 (widened +-0.120); at 2200 and above +0.06 +-0.27; knowing the reply +2.36 +-0.12.
 Held-out loss 1.1809 against the sharpened `h9` policy's 1.4200. Full tables in `../PLAN.md`.
@@ -24,24 +24,19 @@ Against 1.6 (no person, so only its cost can show): 46.6% +-4.4 over 416 games, 
 The engine side is `folk=FILE:habit=H:rated=R` (`5db5af72a`; `src/folk.rs`, `folk_net.rs`, `player.rs`, `search.rs`, `world.rs`). `cargo test --release` passed (exit 0, as reported by the session, about 17:46 UTC).
 
 ## Running now
-- **Does `habit=1` help against players rated 2100 and above?** `tools/strong.sh` (detached; script and rule committed in `c8fe9f92b`). `against` on lines 51,501 to 94,622 of `games.jsonl` (43,122 replays older than all `p3` learned from; `ALL=1`, 2,429 games), 15 choices a game, seed 41, 5,400 s, 1.6 against `folk=1:habit=1` only, so no widening.
-  - Command, from `zoroark/`: `tools/strong.sh > /home/user/cache/zor/strong.out 2>&1` (`C=` sets the folder; it needs the binary `against2`, `games.jsonl` and `p3.pt` there). This machine.
-  - In its working part since 19:17 UTC (it waited for the matches); expected end about 21:00 UTC. **No result.**
-  - Outputs in `/home/user/cache/zor/`, not pushed: `strong.out`, `late.jsonl`, `late.folk`, table `late.txt`.
-  - Rule, set before the run (`../PLAN.md`, "After bet 1", 3): whole range above nothing: the candidate is worth showing on the ladder, if the owner agrees. Otherwise: no gain shown where it matters, and the model is not offered as strength.
-  - If cut off: run the command again (`late.jsonl` is reused if present).
-
 - **How much could a faultless judge of moves gain?** `room` (`src/bin/room.rs`, `train/room.py`, `tools/room.sh`; commit `5d6cf24d1`), before bet 2 is built: Ditto's later networks judge positions better and play no better, and nobody has measured errors about moves by games between searching players.
-  - Command, from `zoroark/`: `tools/room.sh`, detached on this machine (`C=` sets the folder). It runs the binary `$C/room` (built from `src/bin/room.rs`), started 20:37 UTC.
-  - Order: waits for `strong.sh`; a check of 900 s (seed 50) that gates the run (rebuilt games must win as often as the originals, the range of the difference holding zero, else no run); then 21,600 s on 4 cores, seed 51, some 1,500 choices. Expected end about 03:30 UTC, Jan 2. **No result.**
-  - Outputs in `/home/user/cache/zor/`, not pushed: `room.out`, `room.check.txt`, `room.check.out`, `room.txt`. Whether the redirect to `room.out` holds the script's whole output is as the session set it (the file is empty while the script waits).
+  - Command, from `zoroark/`: `tools/room.sh`, detached on this machine (`C=` sets the folder). It runs the binary `$C/room` (built from `src/bin/room.rs`), started 20:37 UTC (script), its check at 21:00 UTC.
+  - Order: waited for `strong.sh`; now in a check of 900 s (seed 50) that gates the run (rebuilt games must win as often as the originals, the range of the difference holding zero, else no run); then 21,600 s on 4 cores, seed 51, some 1,500 choices. Expected end about 03:20 UTC, Jan 2. **No result.**
+  - Outputs in `/home/user/cache/zor/`, not pushed: `room.out`, `room.check.txt`, `room.check.out`, `room.txt`. Whether the redirect to `room.out` holds the script's whole output is as the session set it (at 21:00 UTC it held only the start time).
   - Rule, set before the run (`../PLAN.md`, "Before bet 2"), on the points a choice a faultless judge would gain: whole range below 1.15: bet 2 is dropped unbuilt and the owner is told no 100-point lever is known. Whole range above 2.3: bet 2 is built and learns from such played-out choices. Otherwise: no build on this alone; the owner gets the figure and what learning it would cost.
   - Limits: the games played on are a quick player's (60 lines), and choices given under 2% are not tried.
   - If cut off: start again with `tools/room.sh` (no resume; it overwrites `room.txt`). Build `room` first and copy it to `$C/room`.
 
-## What the two matches said (19:17 UTC; `../PLAN.md`, "Both matches read")
-- Candidate against 1.6: 46.6% +-4.4. It stays in the candidate by the rule. A model of people may cost something against a player that is none.
-- 1.6 at 6,400 lines against 800: 51.7% +-4.5 over 360 games (1,077 against 142 ms). Below the 57% mark: **more search is no large lever**, so no more cores or longer moves are asked for to play with.
+## The candidate: what is and is not shown (`../PLAN.md`, "Strong players read" and "Both matches read")
+- Strong players (`tools/strong.sh`, ended 21:00 UTC, Jan 1): 12,874 choices of 2,429 games `p3` never saw, both rated 2100 and above: `habit=1` **+0.176 +-0.090** points a choice over 1.6 (other choice in 27.7%); 2000-2200 bucket +0.191 +-0.139, 2200 and above +0.163 +-0.119. Knowing the reply: +2.17 +-0.10. **Passed by its rule**: worth showing on the ladder, if the owner agrees.
+- It is a judgement of single choices by `h9`, not games won. `PLAN.md` guesses some 15 to 20 rating points if it scales evenly, which nobody has shown.
+- Against 1.6 (the harm match; no person, so only its cost can show): 46.6% +-4.4.
+- 1.6 at 6,400 lines against 800: 51.7% +-4.5 over 360 games, below the 57% mark: **more search is no large lever**, so no more cores or longer moves are asked for to play with.
 - Ladder's top on Jan 1 (public list): first 2451, tenth 2361, 50th 2261. The goal of 2800 is some 350 above the best.
 
 ## Bet 2: weak support, not yet decided
@@ -53,9 +48,9 @@ From `../../ditto/singles/PLAN.md`:
 So bet 2 as written (a network from a player's own view in place of guessed worlds) has weak support. `room` is run first, and its rule above decides (`DECISIONS.md`).
 
 ## Next steps
-1. When `strong.sh` ends: read it by its rule, enter it in `PLAN.md`, tell the owner, and **send the result to Ditto's session** (it asked for it).
-   Ditto's session proposes releasing the model as Ditto 1.7 if the test passes, and says it has the owner's standing yes for Ditto versions (its statement, not checked here). Zoroark has no such yes and told Ditto's session so.
-2. When `room.sh` ends (about 03:30 UTC, Jan 2): check that the check passed, read `room.txt`'s figures by the rule, enter them in `PLAN.md`.
+1. Owner's answer on the candidate: the result is told to the owner in the message ending the 21:00 UTC turn; **no answer yet**. Ladder showing needs their yes.
+   Ditto's session was sent the result. As the session reports: Ditto plans to release the model as Ditto 1.7 if Ditto's own tests pass, and must settle with the owner whether their standing yes for Ditto versions covers it. Zoroark has no such yes.
+2. When `room.sh` ends (about 03:20 UTC, Jan 2): check that the check passed, read `room.txt`'s figures by the rule, enter them in `PLAN.md`.
 3. No independent `p3` run from Ditto is needed (`DECISIONS.md`).
 
 Waits on the owner (nothing approved for Zoroark): releasing a version, ladder play and an account, anything that costs money, more machines, longer move times.
@@ -74,7 +69,7 @@ All in `/home/user/cache/zor/` unless said:
 - `p1.pt`, `p2.pt`, `p3.pt`, `p2.net`, `w1.pt` (7 MB each). `p3.net` is in the repository as `zoroark/data/p3.net`; `p3.pt` (needed to train on from `p3`) is not. Remake, after the data: `train/folk.py p1.pt 3 a1.folk --seed-net ../ditto/singles/data/seed/h9.pt`;
   `train/folk.py p2.pt 2 a1.folk a2.folk --init p1.pt --lr 7e-4`; `train/folk.py p3.pt 2 a1.folk a2.folk a3.folk --init p2.pt --lr 7e-4` (some 70 minutes).
 - `first.sh`, `second.sh`, `third.sh` (finished; `third.sh`'s steps: the `train/folk.py` line above, then `tools/against.sh g3.jsonl p3.pt ag3 22 1500 30 9000`, `g3` = first 51,500 lines of `games.jsonl`); `third.out`, `ag3.txt` (figures in `PLAN.md`).
-- `late.jsonl` (352 MB, players' names, never push) and `late.folk`: `strong.sh`'s data, made again by running it.
+- `strong.sh`'s data and outputs: `late.jsonl` (352 MB, players' names, never push), `late.folk` (1.3 GB), `late.folk.ix`, `late.folk.f32`, `late.txt`, `strong.out`. Figures are in `PLAN.md`; made again by `tools/strong.sh > /home/user/cache/zor/strong.out 2>&1` from `zoroark/` (needs `against2`, `games.jsonl`, `p3.pt` there; the working part took some 100 minutes; delete `late.jsonl` only to cut it again).
 - `aft.*.out`, `after1.out`: the two matches' outputs; figures are in `PLAN.md`; again with `tools/after1.sh <OUTDIR>` (some 90 minutes on 4 cores).
 - `ceil.*.out`: copied into `PLAN.md`; again with `tools/ceiling.sh <OUTDIR>` (about 50 minutes on 4 cores).
 - `arena`, `arena2`, `folk`, `against`, `against2`, `room`, `pool-40000.bin` (a cache, see `src/guess.rs`) and `zoroark/target`: builds, made again from the repository.
