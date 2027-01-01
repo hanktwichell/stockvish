@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-01 14:16 UTC
+Updated: 2027-01-01 17:24 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,10 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- **2027-01-01 17:24 UTC: the next candidate has no preview book.** Confirmation on new seeds (v1.17, new Team S, 600 games an arm): without the book 386-214, with it 365-235, 3.5 ±5.5 points,
+  over the 1.5 set beforehand. Both runs together: 744-456 v 704-496, 3.3 ±3.9 (f14 +4.2, f24 +6.0, f07 -1.0; no faults). The book has 24 pages and three were tested. v1.17 on the ladder
+  keeps its book; its round stood at 101-72 after 173 games (16:52 UTC). Versus: v1.17 v Metagross v0.5 1,299-951 (57.7 ±2.1%), Elo 1910 ±22.
 
 - **2027-01-01 14:16 UTC: the preview book's confirmation is running** (`/home/user/cache/v14/bk/go2.sh`, seeds 7601-7603, 1,200 games, about 3 h). The first run, v1.17 with the new
   Team S against v1.17: **without the book 358-242, with it 339-261**, 3.2 ±5.6 points for no book (f14 201-99 v 194-106, f24 99-51 v 90-60, f07 58-92 v 55-95),
