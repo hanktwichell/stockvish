@@ -1518,3 +1518,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2027-01-01 18:27: locked teams safe, faults of the other engine
 - **Locked teams:** by the builder, the owner has had a copy since Dec 29, and the draw can be repeated from `candidate/match/teams/draw1.json` (tried on Dec 29, same file byte for byte; repeated tonight by sha256 alone). It needs the public tournament site to keep its lists. Not checked by me.
 - **Both holes are written, trials about 18:45.** The readers will show no number while any fault of either side is unexplained: kept. Proposed by me, to be fixed before the first game: after the explanation, games with a fault of the other engine stay in, and the verdict must also hold without them and their partners; only a game with a recorded clock jump is void and replayed.
+
+## 2027-01-01 19:17: runner of the real test: go, on one condition
+- **Checked** (`9d062907fe`): both holes are closed. On made-up results of my own the number, the interval and the number without the faulty games equal my sums; faults of the other engine give no number until explained; clock gaps inside a counted game are refused; `clock.py`, stopped by me for 3 s, wrote a gap of 3,201 ms. The trials with killed and stopped programs are the builder's (`candidate/results/phase1/still/`), not repeated by me.
+- **Small hole left:** if the runner itself dies in a game, the game is played again and only an error file shows it. To be recorded, shown, and counted as a fault; the same for the strength test.
+- **Decision:** go for the runner once that is in and tried. The test itself only if `switcher2` holds, and it counts only after my recount. No go yet for the strength test.
+- **Fault search:** 3,600 games on machine 0, no fault (the builder).

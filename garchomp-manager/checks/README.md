@@ -8,4 +8,4 @@ Small programs I use to recount the builder's results from raw files. Kept here 
 - `gainrec.py`, `myjudge.py`, `rep1.py`, `bo3r.py`, `cg_h.py`, `cp_r.py`: recounts of closed tests, kept as the record of how they were checked.
 
 **How `switcher2` is recounted:** take all ten parts (`candidate/tracks/1/raw/strangers/switcher2.K.{seen,twin}.txt.xz`) from the one commit on track 1's branch that the builder names; unpack them; compare with the machines' own files (helpers: `swarm/`; parts 0 and 9: tracks 1 and 6); run the program; compare the spare files (`candidate/tracks/N/raw/spare/switcher2.FIRST-END.ARM.txt.xz`, runs FIRST to END-1) byte for byte with the same runs of the ten parts.
-- `fake_real.py DIR CASE`: made-up results for the builder's `read_real.py` (cases: plus, zero, missing, double, fault, foe, slow, wrong, seed, notlearned) and my own sum beside it.
+- `fake_real.py DIR CASE`: made-up results for the builder's `read_real.py` (cases: none, foe, gapedge, gapin, back, deadclock, voidgame) and my own sum beside it. Works with the form of `9d062907fe`, which wants a clock record.
