@@ -1,6 +1,8 @@
 # Hand-over: Garchomp `g3` for an early ladder test
 
-For the integrator, who starts it. **The fault check has passed; your timing check has to pass before it plays** (below). The owner's words, Dec 31, 03:28 UTC, in the manager's session: "yeah put it on stockvishy or stockvish bot, whichever isn't playing as ditto". **The account: Stockvish Bot,** after Dragonite v1.15's 250 games there (the owner to the integrator, Dec 31: "stockvish bot"; recorded in `ladder/docs/STATE.md`, 9e5cbba5e on main). Order: timing check, practice game, first ladder game. The yes covers `g3`, one account and the normal ladder. It doesn't cover `g4`, other accounts, tournaments or best of three. The games don't count toward the final test.
+For the integrator, who starts it. **The fault check has passed; your timing check has to pass before it plays** (below). The owner's words, Dec 31, 03:28 UTC, in the manager's session: "yeah put it on stockvishy or stockvish bot, whichever isn't playing as ditto". **The account: Stockvish Bot,** after Dragonite v1.15's 250 games there (the owner to the integrator, Dec 31: "stockvish bot"; recorded in `ladder/docs/STATE.md`, 9e5cbba5e on main). Order: timing check, practice game, first ladder game. The games don't count toward the final test.
+
+**New on Jan 1, 04:32 UTC, the owner in the manager's session:** "put that early build of garchomp back on stockvish bot. make sure it appears on the elo ladder. as we update garchomp engine, keep replacing the engine playing on the account with the latest version". So `g3` goes back with the same team and settings and without the limit of 250 games, and later builds replace it there. `g4`: [`LADDER_G4.md`](LADDER_G4.md). Still not covered: other accounts, tournaments, best of three, the shared memory.
 
 ## What it is
 
@@ -77,7 +79,7 @@ Measured every 5 s in the clean games: at most 220 MB for one engine program and
 ## The round
 
 - **Team:** `d-00` (Team S with Dragonite's spreads), which v1.14.1 and v1.15 play on the same ladder. Neither its six nor `team-00`'s is among the 100 locked teams of the final test; the most they share with one is two Pokémon.
-- **250 games on the normal ladder, whatever the score.** Then stop and read, by what stands here.
+- **250 games on the normal ladder, whatever the score.** Then stop and read, by what stands here. *(Dec 31's round, played and closed. Since Jan 1 there is no limit; that round's reading stays as it is, later games aren't added to it.)*
 
 ## What it answers (fixed on Dec 31, before the first game)
 

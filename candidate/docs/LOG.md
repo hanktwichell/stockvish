@@ -3781,3 +3781,12 @@ Part 0 has played `ceil1` since 02:02 UTC; parts 1 to 9 ordered at 02:05. The ol
 ## 03:01: track 4's machine joins the fault search; machine 0 sleeps when nobody watches
 - **Track 4 has finished its part of the perfect-judge check** (500 games, unread, `74e8e1353` on its branch). Its idle machine joins `cleanh` with units 2201 to 2400, same job, rule and looks, files committed unopened on its own branch, as track 6 does. Tracks 2, 3 and 5 may follow when their parts are done (units 2401, 2601, 2801 on).
 - **The restarts of machine 0 explained, probably:** its clock shows a fresh start at 03:00:01, the second a message woke me. Work left in the background seems to be lost whenever this session has been idle for long. `cleanq` unit 2007 was cut after 30 games without a fault and doesn't count; it goes on from 2008, with a watcher of the session's own beside it.
+
+
+## 04:46: Garchomp back on Stockvish Bot, the owner's word; `g4` made ready for it
+**The owner**, 04:32 UTC in the manager's session (seen there by me): "put that early build of garchomp back on stockvish bot. make sure it appears on the elo ladder. as we update garchomp engine, keep replacing the engine playing on the account with the latest version".
+- `g3` goes back through the integrator, without a limit of games. Page for `g4`: [`LADDER_G4.md`](LADDER_G4.md). It plays once the integrator's timing check has passed and the manager has named it.
+- **Always said with it:** no gain of `g4` over `g3` is shown (50.29 ± 0.69), and `g3` stays the candidate for Jan 8 until `g4` passes its strength test.
+- The manager's rule for later builds: only our current build, only after 600 clean games in real Showdown; trial forms don't go. Ladder results tune and choose nothing and don't count toward the final test.
+- Two practice games with the page's own line, program and recording on a local server: no fault, every choice recorded.
+- **Fault search without tiles so far:** 9 units, 900 games, no fault (units 2008 to 2012 new; `results/phase1/cleanq/so_far.txt`). That is a count, not a look.
