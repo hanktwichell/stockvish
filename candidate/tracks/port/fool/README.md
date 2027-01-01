@@ -31,4 +31,4 @@ Track 1's page named 20,000 games a side as a proposal. The exploiters search fi
 
 **Checked** (Jan 1): with bar 2's victim (`g3`) the program plays bar 2's own games: 80 of 80 with the student, 80 of 80 with the copy. First meetings with and without the reader are the same in 240 of 240 games. Copy and victim have learned the same before every question of 20 games; a program made wrong on purpose is caught. **Still missing** before the first game on ten machines: `same.sum` (made on a machine with AMX) and the speed there.
 
-Play: `bash run.sh STAGE PART WORKDIR [HUBW]`. Read: `python3 fool.py DIR STAGE`.
+Play: `bash run.sh STAGE PART WORKDIR [HUBW]`. Read: `python3 fool.py DIR STAGE`. Beside it, every hour, a copy of the unfinished games to the machine's own branch ([`../hourly.sh`](../hourly.sh)): `ME=claude/garchomp-helper-K setsid nohup bash /root/hourly.sh hub:/root/swarm "WORKDIR/fool/STAGE/STAGE.K.*" > /root/hourly.txt 2>&1 < /dev/null &`; tracks 1 and 6 with `track:N` and without `ME`. Steps are fixed here, so a machine that stands still changes no search; only a preview can lose time.

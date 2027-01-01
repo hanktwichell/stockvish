@@ -18,7 +18,8 @@
 
 - **Verdict:** all 16,000 games, by pairs, 99% interval. **Passed: lower end above 50.** One look, `python3 match/pairs.py DIR strength2 80`, when all 80 units are on the branches and committed. It refuses anything that isn't this rule. Sheets apart, memories and machines are described only.
 - **If the lower end by memories is at or below 50** while the one by pairs is above, both stand in the same sentence.
-- **Fault:** it doesn't stop the match; it is reported with the result and mended, and the clean games start again.
+- **Fault:** it doesn't stop the match; it is reported with the result and mended, and the clean games start again. **Added on Jan 1, 18:30, before the draw and before any game** (the manager's two holes in the real test, the same here): a crash, timeout, restart or stand-in move of *either* side, a move over 3 s or a preview over 8 s is listed with unit, pair and side, and `pairs.py` shows **no score until all of them are explained in writing** (`EXPLAINED=` the page). The games count as they were played.
+- **A machine that stands still:** [`clock.py`](../match/clock.py) runs beside the match and knows no score. A pair of games with a gap of more than one second in it is void by that record alone, whoever won, and is played again with the memories it had before; the void pair and the record stay in the unit's file. Nothing else makes a pair void. New too: a pair cut off by a restart is begun again with the memories from before it, not with what its first game had added.
 - **No third try, no more games, no other opponent near the line.**
 - **What a pass shows:** `g4` beats Salamence **v1.6** on these teams, at 2 s, on machines with AMX. It says nothing about v1.7, which is the same engine as `g4` but for the rounding of two networks.
 - **If it fails:** `g3` stays the candidate for Jan 8, and the reader, which is built on `g4`, is out with it.
