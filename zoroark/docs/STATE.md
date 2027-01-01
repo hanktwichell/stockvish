@@ -31,8 +31,13 @@ Rules, set before the games (`../PLAN.md`, "After bet 1: two matches"):
 2. **What is more search worth?** (seeds 32 to 34) 1.6 at 6,400 lines against 1.6 at 800. 64% (100 points) or more: search size is a large lever, put to the owner with its cost.
    Below 57% (50 points): it is not, and more cores are worth asking for only to train. Between: reported as it stands.
 
+**Being set up, not started at the time above:** `tools/strong.sh`, a third test, to run after the two matches (it waits for `after1.sh`).
+Does `habit=1` help against players rated 2100 and above? `against` on lines 51,501 to 94,622 of `games.jsonl` (43,122 replays older than all `p3` learned from; `ALL=1`), 15 choices a game, seed 41, 5,400 s, 1.6 against `folk=1:habit=1` only, so no widening.
+Rule: whole range above nothing: the candidate is worth showing on the ladder, if the owner agrees. Otherwise: no gain shown where it matters, and the model is not offered as strength.
+Output `/home/user/cache/zor/late.txt` (binary `against2` there). At this update the script, the `ALL` switch in `src/bin/against.rs` and the rule in `PLAN.md` were **not yet committed** by the session; check the branch for them.
+
 ## Next steps
-1. When the matches end: read each by its rule, enter it in `PLAN.md`, tell the owner.
+1. When the matches end: read each by its rule, enter it in `PLAN.md`, tell the owner. Then read `strong.sh`'s run the same way.
 2. Design bet 2 (main work): a network taught by self-play from a player's own view, with a cheap first look and its rule written before it runs. Not from people's results (first look).
 3. Possibly: a reasoned estimate for the owner on what more cores or a GPU would buy.
 4. Ditto's session offered an independent `against` run for `p3` (own cores, replays of Dec 10-25), accepted on condition this project pushes weights, commit, command and rule first.

@@ -67,3 +67,8 @@
 ## 2027-01-01: stop the replay download at about 94,600 games (session)
 - What: `tools/fetch.py` stopped at about 17:45 UTC; `games.jsonl` stays on this machine.
 - Why: reason not given. Rejected: reason not given.
+
+## 2027-01-01: test the model of people against strong players only, before offering it as strength (session)
+- What: `tools/strong.sh` after the two matches: `against` on replays older than all `p3` learned from, both rated 2100 and above, 1.6 against `habit=1`. The candidate is worth showing on the ladder (if the owner agrees) only if the whole range is above nothing.
+- Why: they are who a 2800 player meets, and the runs so far had too few of them.
+- Evidence: rule in `../PLAN.md`, "After bet 1", 3, written at 18:10 UTC by its own note, before the run.
