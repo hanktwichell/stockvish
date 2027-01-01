@@ -3871,3 +3871,7 @@ One look at all 2,000 games (raw `e963c2a97`, parts from tracks 2, 3, 4 and 5; r
 
 ## 08:15: turns forgotten on Showdown: under 0.7 points everywhere, no games
 Count of 800 games without a score ([`../tracks/gap/`](../tracks/gap/README.md)). With 17 to 21% of the turns forgotten, the lean on people's play is off by 0.021 (people's player), 0.075 (a64) and 0.069 (n76) of at most 0.5. Times what leaning was worth in Salamence's own test: **0.25, 0.47 and 0.43 points, an estimate, not measured in games**; with the upper ends 0.39, 0.99 and 0.91. By the rule no games; the mend waits for after Jan 8. Expected were 0.03 and 0.05 of lean and 0.2 to 0.5 points.
+
+
+## 08:17: the real test's runner tried on a machine with tiles: no fault
+Track 3's machine, 48 games against both engines at two seconds a move, trial seed, no score looked at: no fault, slowest move 2,146 ms, preview 6,908 ms, every game learned, no reply read wrongly, nothing in the error files. The program there is `7822c57b` (built with that processor's own instructions; here `f2d7f44c`). About 30 seconds a game, so 3.5 hours a part. Track 3's machine now plays the fault search, units 2801 to 3000.
