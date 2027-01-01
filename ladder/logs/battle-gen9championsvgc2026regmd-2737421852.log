@@ -1,0 +1,329 @@
+|t:|1798816494
+|gametype|doubles
+|player|p1|Opponent|266|2040
+|player|p2|StockvishSalamence|102|2258
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798816502
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798816506
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Charizard
+|-resisted|p1b: Charizard|2
+|-damage|p1b: Charizard|67/100
+|-damage|p2b: Rillaboom|189/207|[from] Recoil
+|
+|-heal|p2b: Rillaboom|201/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798816510
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Whimsicott|Moonblast|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|131/172
+|move|p1b: Charizard|Scorching Sands|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Milotic|Hypnosis|p1b: Charizard|[miss]
+|-miss|p2a: Milotic|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798816511
+|switch|p2b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|3
+|
+|t:|1798816515
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Charizard|Weather Ball|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Milotic|Hypnosis|p1b: Charizard
+|-status|p1b: Charizard|slp|[from] move: Hypnosis
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798816518
+|move|p1a: Whimsicott|Moonblast|p2b: Staraptor
+|-damage|p2b: Staraptor|74/162
+|cant|p1b: Charizard|slp
+|move|p2b: Staraptor|Brave Bird|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p2b: Staraptor|29/162|[from] Recoil
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Whimsicott|6/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798816522
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Whimsicott|Encore|p2a: Milotic
+|-start|p2a: Milotic|Encore
+|cant|p1b: Charizard|slp
+|move|p2b: Staraptor|Close Combat|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Whimsicott
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798816523
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798816526
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|-curestatus|p1b: Charizard|slp|[msg]
+|move|p1b: Charizard|Heat Wave|p2a: Milotic|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|165/202
+|move|p1a: Basculegion|Last Respects|p2a: Milotic
+|-damage|p2a: Milotic|79/202
+|-damage|p1a: Basculegion|90/100|[from] item: Life Orb
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-weather|none
+|-heal|p2a: Milotic|91/202|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798816529
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|move|p1a: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1a: Basculegion|80/100|[from] item: Life Orb
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-heal|p2a: Milotic|103/202|[from] item: Leftovers
+|-end|p2a: Milotic|Encore
+|upkeep
+|
+|t:|1798816530
+|switch|p2b: Rillaboom|Rillaboom, L50, F|201/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|8
+|
+|t:|1798816533
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|67/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Rillaboom|Grassy Glide|p1a: Charizard
+|-resisted|p1a: Charizard|2
+|-damage|p1a: Charizard|52/100
+|move|p1b: Garchomp|Dragon Claw|p2b: Rillaboom
+|-damage|p2b: Rillaboom|123/207
+|move|p2a: Milotic|Hypnosis|p1b: Garchomp
+|-status|p1b: Garchomp|slp|[from] move: Hypnosis
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Rillaboom|135/207|[from] Grassy Terrain
+|-heal|p2a: Milotic|115/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|127/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798816537
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Garchomp
+|-damage|p1b: Garchomp|48/100 slp
+|-damage|p2b: Rillaboom|110/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|cant|p1b: Garchomp|slp
+|move|p2a: Milotic|Hypnosis|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Garchomp|54/100 slp|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|122/207|[from] Grassy Terrain
+|-heal|p2a: Milotic|139/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|151/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798816540
+|move|p2b: Rillaboom|Grassy Glide|p1b: Garchomp
+|-damage|p1b: Garchomp|9/100 slp
+|-damage|p2b: Rillaboom|97/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|cant|p1b: Garchomp|slp
+|move|p1a: Charizard|Heat Wave|p2a: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-supereffective|p2b: Rillaboom|1
+|-crit|p2b: Rillaboom
+|-damage|p2a: Milotic|112/202
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Milotic|Hypnosis|p1a: Charizard
+|-status|p1a: Charizard|slp|[from] move: Hypnosis
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Garchomp|15/100 slp|[from] Grassy Terrain
+|-heal|p2a: Milotic|124/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|136/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798816542
+|switch|p1a: Basculegion|Basculegion, L50, M|80/100
+|-curestatus|p1b: Garchomp|slp|[msg]
+|move|p1b: Garchomp|Dragon Claw|p2a: Milotic
+|-damage|p2a: Milotic|105/202
+|move|p2a: Milotic|Muddy Water|p1b: Garchomp|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|70/100
+|-damage|p1b: Garchomp|7/100
+|-unboost|p1b: Garchomp|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Garchomp|13/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|76/100|[from] Grassy Terrain
+|-heal|p2a: Milotic|117/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|129/202|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798816545
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Garchomp|Dragon Claw|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-weather|none
+|-heal|p1b: Garchomp|19/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|83/100|[from] Grassy Terrain
+|-heal|p2a: Milotic|141/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|153/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|13
+|
+|t:|1798816547
+|move|p1b: Garchomp|Dragon Claw|p2a: Milotic
+|-damage|p2a: Milotic|125/202
+|move|p1a: Basculegion|Last Respects|p2a: Milotic
+|-damage|p2a: Milotic|70/202
+|-damage|p1a: Basculegion|73/100|[from] item: Life Orb
+|move|p2a: Milotic|Hypnosis|p1a: Basculegion
+|-status|p1a: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|82/202|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798816550
+|move|p1b: Garchomp|Dragon Claw|p2a: Milotic
+|-damage|p2a: Milotic|52/202
+|cant|p1a: Basculegion|slp
+|move|p2a: Milotic|Muddy Water|p1b: Garchomp|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|58/100 slp
+|-damage|p1b: Garchomp|4/100
+|
+|-heal|p2a: Milotic|64/202|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798816553
+|move|p1b: Garchomp|Dragon Claw|p2a: Milotic
+|-damage|p2a: Milotic|34/202
+|cant|p1a: Basculegion|slp
+|move|p2a: Milotic|Hypnosis|p1b: Garchomp
+|-status|p1b: Garchomp|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|46/202|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1798816555
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|cant|p1b: Garchomp|slp
+|-curestatus|p1a: Basculegion|slp|[msg]
+|move|p1a: Basculegion|Last Respects|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-heal|p2a: Milotic|58/202|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|t:|1798816557
+|cant|p1b: Garchomp|slp
+|move|p1a: Basculegion|Last Respects|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|-damage|p1a: Basculegion|48/100|[from] item: Life Orb
+|
+|win|Opponent

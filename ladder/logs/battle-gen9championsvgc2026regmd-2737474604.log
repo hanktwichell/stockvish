@@ -1,0 +1,106 @@
+|t:|1798825696
+|gametype|doubles
+|player|p1|Opponent|101|2010
+|player|p2|StockvishSalamence|102|2315
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798825704
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Dondozo|atk|1
+|turn|1
+|
+|t:|1798825725
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|77/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Dondozo|Wave Crash|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1b: Dondozo|53/100|[from] Recoil
+|-damage|p1b: Dondozo|44/100|[from] item: Life Orb
+|move|p2b: Gholdengo|Shadow Ball|p1b: Dondozo
+|-damage|p1b: Dondozo|16/100
+|-damage|p2b: Gholdengo|148/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798825726
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|2
+|
+|t:|1798825734
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Arcanine|Head Smash|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|upkeep
+|turn|3
+|
+|t:|1798825741
+|move|p2a: Arcanine|Head Smash|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|move|p2b: Gholdengo|Shadow Ball|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|-damage|p2b: Gholdengo|132/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798825742
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|turn|4
+|
+|t:|1798825749
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p2b: Gholdengo|Make It Rain|p1b: Sylveon|[spread] p1a,p1b
+|-supereffective|p1b: Sylveon|1
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Sylveon|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Farigiraf
+|faint|p1b: Sylveon
+|-damage|p2b: Gholdengo|116/164|[from] item: Life Orb
+|
+|win|StockvishSalamence

@@ -1,0 +1,218 @@
+|t:|1798824992
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1842
+|player|p2|Opponent|102|1790
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798825000
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798825002
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1b: Rillaboom|Fake Out|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|95/100
+|move|p1a: Sneasler|Dire Claw|p2b: Regidrago
+|-damage|p2b: Regidrago|53/100
+|move|p2b: Regidrago|Draco Meteor|p1a: Sneasler
+|-damage|p1a: Sneasler|22/187
+|-unboost|p2b: Regidrago|spa|2
+|cant|p2a: Golisopod|flinch
+|
+|-heal|p1a: Sneasler|33/187|[from] Grassy Terrain
+|-heal|p2b: Regidrago|59/100|[from] Grassy Terrain
+|-heal|p2a: Golisopod|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798825004
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Regidrago|Draco Meteor|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|10/100
+|-damage|p1b: Rillaboom|162/207|[from] Recoil
+|move|p2a: Golisopod|Leech Life|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p1a: Sneasler|44/187|[from] Grassy Terrain
+|-heal|p2b: Regidrago|16/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798825005
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|turn|3
+|
+|t:|1798825007
+|move|p2a: Golisopod|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|9/187
+|move|p1a: Sneasler|Rock Slide|p2a: Golisopod|[spread] p2b
+|-miss|p1a: Sneasler|p2a: Golisopod
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1b: Gholdengo|Shadow Ball|p2a: Golisopod
+|-damage|p2a: Golisopod|43/100
+|
+|-heal|p1a: Sneasler|20/187|[from] Grassy Terrain
+|-heal|p2a: Golisopod|50/100y|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798825007
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|turn|4
+|
+|t:|1798825009
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Dondozo|atk|1
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|move|p2b: Dondozo|Order Up|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|10/172
+|-boost|p2b: Dondozo|atk|1
+|move|p1b: Gholdengo|Shadow Ball|p2b: Dondozo
+|-damage|p2b: Dondozo|62/100
+|-unboost|p2b: Dondozo|spd|1
+|
+|-heal|p2b: Dondozo|68/100|[from] Grassy Terrain
+|-heal|p2b: Dondozo|75/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798825011
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1b: Gholdengo|Shadow Ball|p2b: Dondozo
+|-damage|p2b: Dondozo|19/100
+|move|p2b: Dondozo|Wave Crash|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2b: Dondozo|0 fnt|[from] Recoil
+|faint|p2b: Dondozo
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798825012
+|switch|p1b: Sneasler|Sneasler, L50, M|20/187
+|switch|p2b: Golisopod|Golisopod-Mega, L50, M|50/100y
+|turn|6
+|
+|t:|1798825014
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Tatsugiri|Icy Wind|p1a: Salamence|[spread] 
+|-activate|p1a: Salamence|move: Protect
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798825017
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1a: Salamence|Draco Meteor|p2a: Tatsugiri
+|-supereffective|p2a: Tatsugiri|1
+|-damage|p2a: Tatsugiri|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2a: Tatsugiri
+|
+|upkeep
+|turn|8
+|
+|t:|1798825019
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1a: Salamence|Hyper Voice|p2b: Golisopod
+|-damage|p2b: Golisopod|26/100
+|
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798825021
+|move|p2b: Golisopod|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Salamence|Hyper Voice|p2b: Golisopod
+|-damage|p2b: Golisopod|3/100
+|
+|upkeep
+|turn|10
+|
+|t:|1798825023
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|
+|upkeep
+|turn|11
+|
+|t:|1798825026
+|move|p1a: Salamence|Protect||[still]
+|-fail|p1a: Salamence
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|
+|upkeep
+|turn|12
+|
+|t:|1798825028
+|move|p2b: Golisopod|Sucker Punch|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|win|Opponent

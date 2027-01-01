@@ -1,0 +1,150 @@
+|t:|1798825701
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1842
+|player|p2|Opponent|102|1886
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798825709
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p1b: Excadrill|Excadrill, L50, M|187/187
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798825711
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1b: Excadrill|High Horsepower|p2b: Regidrago|[miss]
+|-miss|p1b: Excadrill|p2b: Regidrago
+|move|p2b: Regidrago|Earth Power|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|55/187
+|move|p1a: Tyranitar|Rock Slide|p2a: Golisopod|[spread] p2a,p2b
+|-damage|p2a: Golisopod|81/100
+|-damage|p2b: Regidrago|64/100
+|move|p2a: Golisopod|Leech Life|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|0 fnt
+|-heal|p2a: Golisopod|100/100|[from] drain|[of] p1a: Tyranitar
+|faint|p1a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Regidrago|58/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798825712
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|2
+|
+|t:|1798825714
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p1a: Salamence|Hyper Voice|p2b: Dondozo|[spread] p2a,p2b
+|-damage|p2a: Golisopod|65/100
+|-damage|p2b: Dondozo|57/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|162/172|[from] Sandstorm
+|-damage|p2b: Dondozo|51/100|[from] Sandstorm
+|-heal|p2b: Dondozo|57/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798825717
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p2b: Dondozo|Order Up|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|141/183
+|-boost|p2b: Dondozo|atk|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|152/172|[from] Sandstorm
+|-damage|p2b: Dondozo|51/100|[from] Sandstorm
+|-damage|p2a: Tatsugiri|93/100|[from] Sandstorm
+|-heal|p2b: Dondozo|57/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798825719
+|move|p1a: Salamence|Hyper Voice|p2b: Dondozo
+|-damage|p2b: Dondozo|26/100
+|move|p1b: Gholdengo|Shadow Ball|p2b: Dondozo
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|142/172|[from] Sandstorm
+|-damage|p2a: Tatsugiri|87/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798825720
+|switch|p2b: Golisopod|Golisopod-Mega, L50, F|65/100
+|turn|5
+|
+|t:|1798825722
+|move|p2b: Golisopod|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-crit|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Salamence|Hyper Voice|p2a: Tatsugiri|[spread] p2a,p2b
+|-damage|p2a: Tatsugiri|33/100
+|-damage|p2b: Golisopod|33/100
+|move|p2a: Tatsugiri|Draco Meteor|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-unboost|p2a: Tatsugiri|spa|2
+|faint|p1a: Salamence
+|
+|-weather|none
+|upkeep
+|
+|t:|1798825724
+|switch|p1a: Excadrill|Excadrill, L50, M|55/187
+|turn|6
+|
+|t:|1798825726
+|move|p2b: Golisopod|Sucker Punch|p1a: Excadrill
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|
+|win|Opponent

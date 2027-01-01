@@ -1,0 +1,270 @@
+|t:|1798825587
+|gametype|doubles
+|player|p1|Opponent|266|1978
+|player|p2|Stockvish Bot|2|2218
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798825594
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798825597
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Froslass|[spread] p1a
+|-activate|p1b: Froslass|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|82/100
+|move|p2b: Ceruledge|Bitter Blade|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798825602
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Ninetales|Encore|p1b: Froslass
+|-start|p1b: Froslass|Encore
+|move|p2b: Ceruledge|Bitter Blade|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|34/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798825602
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Froslass|atk|1
+|turn|3
+|
+|t:|1798825608
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|37/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1b: Heatran|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-resisted|p1b: Heatran|2
+|-damage|p1b: Heatran|31/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798825613
+|switch|p1b: Froslass|Froslass-Mega, L50, F|100/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p2a: Ninetales|Encore|p1a: Kingambit
+|-start|p1a: Kingambit|Encore
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798825617
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Froslass|1
+|-damage|p1a: Sneasler|68/100
+|-damage|p1b: Froslass|87/100
+|-status|p1a: Sneasler|frz
+|move|p1b: Froslass|Blizzard|p2a: Ninetales|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|115/149
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798825622
+|move|p2b: Staraptor|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|1/100 frz
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Froslass|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Froslass|75/100
+|faint|p1a: Sneasler
+|move|p1b: Froslass|Blizzard|p2a: Ninetales|[spread] p2a,p2b
+|-resisted|p2a: Ninetales|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Ninetales|80/149
+|-damage|p2b: Staraptor|106/192
+|-status|p2b: Staraptor|frz
+|
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798825622
+|switch|p1a: Heatran|Heatran, L50, M|31/100
+|turn|7
+|
+|t:|1798825624
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|cant|p2b: Staraptor|frz
+|move|p1b: Froslass|Blizzard|p2b: Staraptor|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|28/192 frz
+|move|p1a: Heatran|Heat Wave|p2b: Staraptor|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|
+|t:|1798825625
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|8
+|
+|t:|1798825628
+|switch|p1b: Kingambit|Kingambit, L50, M|34/100
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Ninetales|Encore||[still]
+|-fail|p2a: Ninetales
+|
+|upkeep
+|turn|9
+|
+|t:|1798825633
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Ninetales|Encore|p1a: Heatran
+|-start|p1a: Heatran|Encore
+|move|p1a: Heatran|Protect||[still]
+|-fail|p1a: Heatran
+|move|p1b: Kingambit|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|upkeep
+|turn|10
+|
+|t:|1798825639
+|switch|p1a: Froslass|Froslass-Mega, L50, F|75/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Kingambit|Iron Head|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Kingambit|Iron Head|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|169/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798825640
+|switch|p1a: Heatran|Heatran, L50, M|31/100
+|turn|11
+|
+|t:|1798825644
+|move|p2b: Kingambit|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Kingambit|Iron Head|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|132/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1798825648
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|13
+|
+|t:|1798825651
+|move|p1b: Kingambit|Sucker Punch|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|103/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|12/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|14
+|
+|t:|1798825653
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|15
+|
+|t:|1798825655
+|move|p2b: Kingambit|Iron Head|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Stockvish Bot

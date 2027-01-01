@@ -1,0 +1,149 @@
+|t:|1798820427
+|gametype|doubles
+|player|p1|Opponent|266|1856
+|player|p2|StockvishMetagross|170|1940
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798820435
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|turn|1
+|
+|t:|1798820441
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Heatran|Heat Wave|p2b: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|33/207
+|-damage|p2b: Farigiraf|160/224
+|move|p2a: Kingambit|Low Kick|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|51/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798820445
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Kingambit|Low Kick|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2b: Farigiraf|Psychic|p1a: Froslass
+|-damage|p1a: Froslass|76/100
+|move|p1a: Froslass|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Farigiraf|91/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|147/224|[from] item: Sitrus Berry
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798820446
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798820452
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Heatran|Heat Wave|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Basculegion|165/210
+|-damage|p2b: Dragonite|134/168
+|move|p2a: Basculegion|Liquidation|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798820453
+|switch|p1b: Froslass|Froslass-Mega, L50, F|76/100
+|turn|4
+|
+|t:|1798820457
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Kingambit|61/100
+|-damage|p1b: Froslass|35/100
+|-status|p1b: Froslass|brn
+|move|p1b: Froslass|Blizzard|p2a: Basculegion|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-supereffective|p2b: Dragonite|2
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Froslass|29/100 brn|[from] brn
+|upkeep
+|
+|t:|1798820458
+|switch|p2b: Farigiraf|Farigiraf, L50, M|147/224
+|turn|5
+|
+|t:|1798820460
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Froslass|Blizzard|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|-weather|none
+|-damage|p1b: Froslass|23/100 brn|[from] brn
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798820462
+|move|p1b: Froslass|Shadow Ball|p2b: Farigiraf
+|-immune|p2b: Farigiraf
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|win|Opponent

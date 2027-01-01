@@ -1,0 +1,219 @@
+|t:|1798817832
+|gametype|doubles
+|player|p1|Opponent|102|1739
+|player|p2|StockvishMetagross|170|1828
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798817840
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798817842
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|132/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Regidrago
+|-damage|p1b: Regidrago|48/100
+|move|p1a: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|39/207
+|
+|upkeep
+|turn|2
+|
+|t:|1798817845
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Dragonite|Heat Wave|p1a: Golisopod|[spread] p1b
+|-activate|p1a: Golisopod|move: Protect
+|-resisted|p1b: Dondozo|1
+|-damage|p1b: Dondozo|84/100
+|
+|-heal|p1b: Dondozo|91/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798817847
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|75/100
+|move|p1b: Dondozo|Order Up|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|1/207
+|-boost|p1b: Dondozo|atk|1
+|
+|-heal|p1b: Dondozo|81/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798817849
+|move|p1b: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-crit|p2b: Dragonite
+|-damage|p2b: Dragonite|20/168
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|49/100
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-damage|p1b: Dondozo|30/100
+|
+|-heal|p1b: Dondozo|36/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798817853
+|move|p1b: Dondozo|Earthquake|p2b: Dragonite|[spread] p2a
+|-immune|p2b: Dragonite
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|
+|-heal|p1b: Dondozo|42/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798817854
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|turn|6
+|
+|t:|1798817856
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|48/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798817858
+|move|p2a: Sneasler|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|17/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|
+|upkeep
+|
+|t:|1798817858
+|switch|p1b: Golisopod|Golisopod-Mega, L50, F|100/100
+|turn|8
+|
+|t:|1798817861
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Tatsugiri|Muddy Water|p2b: Dragonite|[spread] 
+|-activate|p2a: Sneasler|move: Protect
+|-activate|p2b: Dragonite|move: Protect
+|
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798817864
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Sneasler|Dire Claw|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|-damage|p2a: Sneasler|125/155|[from] item: Life Orb
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|
+|upkeep
+|
+|t:|1798817864
+|switch|p1a: Regidrago|Regidrago, L50|48/100
+|turn|10
+|
+|t:|1798817866
+|move|p1b: Golisopod|Sucker Punch|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Sneasler|Dire Claw|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2a: Sneasler|110/155|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798817867
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|11
+|
+|t:|1798817869
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798817871
+|move|p1b: Golisopod|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|28/210
+|move|p2a: Sneasler|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|48/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|95/155|[from] item: Life Orb
+|move|p2b: Basculegion|Last Respects|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|win|StockvishMetagross

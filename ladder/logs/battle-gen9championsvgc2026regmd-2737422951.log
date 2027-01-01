@@ -1,0 +1,366 @@
+|t:|1798816692
+|gametype|doubles
+|player|p1|Opponent|266|2070
+|player|p2|StockvishSalamence|102|2235
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798816700
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|turn|1
+|
+|t:|1798816704
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798816708
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Rillaboom|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|79/100
+|move|p1a: Whimsicott|Encore|p2b: Milotic
+|-start|p2b: Milotic|Encore
+|cant|p1b: Charizard|flinch
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798816712
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Charizard|Weather Ball|p2a: Arcanine
+|-resisted|p2a: Arcanine|2
+|-damage|p2a: Arcanine|124/172
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Arcanine|134/172|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798816716
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|move|p1a: Whimsicott|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|125/207
+|move|p1b: Charizard|Scorching Sands|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|89/207
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Rillaboom|101/207|[from] Grassy Terrain
+|-end|p2b: Milotic|Encore
+|upkeep
+|turn|5
+|
+|t:|1798816719
+|move|p2a: Rillaboom|Fake Out|p1a: Whimsicott
+|-damage|p1a: Whimsicott|78/100
+|cant|p1a: Whimsicott|flinch
+|move|p1b: Charizard|Heat Wave|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Milotic|163/202
+|faint|p2a: Rillaboom
+|move|p2b: Milotic|Hypnosis|p1b: Charizard
+|-status|p1b: Charizard|slp|[from] move: Hypnosis
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Whimsicott|84/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|175/202|[from] Grassy Terrain
+|-heal|p2b: Milotic|187/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798816720
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|6
+|
+|t:|1798816724
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|134/172
+|move|p1a: Whimsicott|Encore|p2b: Milotic
+|-start|p2b: Milotic|Encore
+|cant|p1b: Charizard|slp
+|move|p2b: Milotic|Hypnosis|p1a: Whimsicott
+|-status|p1a: Whimsicott|slp|[from] move: Hypnosis
+|
+|-weather|none
+|-heal|p2b: Milotic|199/202|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798816727
+|cant|p1a: Whimsicott|slp
+|cant|p1b: Charizard|slp
+|move|p2a: Arcanine|Flare Blitz|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p2b: Milotic|Hypnosis|p1b: Charizard
+|-fail|p1b: Charizard|slp
+|
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798816728
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|turn|8
+|
+|t:|1798816731
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Garchomp|Rock Slide|p2a: Arcanine|[spread] p2b
+|-activate|p2a: Arcanine|move: Protect
+|-damage|p2b: Milotic|187/202
+|-curestatus|p1b: Charizard|slp|[msg]
+|move|p1b: Charizard|Heat Wave|p2a: Arcanine|[spread] p2b
+|-activate|p2a: Arcanine|move: Protect
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|162/202
+|cant|p2b: Milotic|flinch
+|
+|-heal|p2b: Milotic|174/202|[from] item: Leftovers
+|-end|p2b: Milotic|Encore
+|upkeep
+|turn|9
+|
+|t:|1798816735
+|move|p2a: Arcanine|Extreme Speed|p1a: Garchomp
+|-damage|p1a: Garchomp|74/100
+|-damage|p2a: Arcanine|113/172|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Earthquake|p2a: Arcanine|[spread] p2a,p2b
+|-immune|p1b: Charizard
+|-supereffective|p2a: Arcanine|2
+|-damage|p2a: Arcanine|0 fnt
+|-damage|p2b: Milotic|149/202
+|faint|p2a: Arcanine
+|move|p1b: Charizard|Heat Wave|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|113/202
+|move|p2b: Milotic|Muddy Water|p1a: Garchomp|[spread] p1a,p1b
+|-supereffective|p1b: Charizard|1
+|-damage|p1a: Garchomp|57/100
+|-damage|p1b: Charizard|28/100
+|-unboost|p1b: Charizard|accuracy|1
+|
+|-heal|p2b: Milotic|125/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798816735
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|10
+|
+|t:|1798816739
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Garchomp|Dragon Claw|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Milotic|Hypnosis|p1a: Garchomp
+|-status|p1a: Garchomp|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|137/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798816743
+|cant|p1a: Garchomp|slp
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Milotic|Muddy Water|p1b: Charizard|[spread] p1a,p1b
+|-supereffective|p1b: Charizard|1
+|-damage|p1a: Garchomp|40/100 slp
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-heal|p2b: Milotic|149/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798816744
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|12
+|
+|t:|1798816746
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|142/162|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|move|p2b: Milotic|Hypnosis|p1b: Basculegion
+|-status|p1b: Basculegion|slp|[from] move: Hypnosis
+|cant|p1b: Basculegion|slp
+|
+|-heal|p2b: Milotic|161/202|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798816749
+|move|p2a: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|32/100 slp
+|-damage|p2a: Staraptor|98/162|[from] Recoil
+|move|p2b: Milotic|Muddy Water|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|14/100 slp
+|-curestatus|p1b: Basculegion|slp|[msg]
+|move|p1b: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1b: Basculegion|5/100|[from] item: Life Orb
+|
+|-heal|p2b: Milotic|173/202|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798816751
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Milotic|Hypnosis|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-heal|p2b: Milotic|185/202|[from] item: Leftovers
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|15
+|
+|t:|1798816753
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|197/202|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1798816755
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Milotic|Protect||[still]
+|-fail|p2b: Milotic
+|
+|-heal|p2b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|t:|1798816757
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|upkeep
+|turn|18
+|
+|t:|1798816759
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Milotic|Protect||[still]
+|-fail|p2b: Milotic
+|
+|upkeep
+|turn|19
+|
+|t:|1798816761
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|upkeep
+|turn|20
+|
+|t:|1798816763
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Milotic|Protect||[still]
+|-fail|p2b: Milotic
+|
+|upkeep
+|turn|21
+|
+|t:|1798816765
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|upkeep
+|turn|22
+|
+|t:|1798816767
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Milotic|Protect||[still]
+|-fail|p2b: Milotic
+|
+|upkeep
+|turn|23
+|
+|t:|1798816769
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|98/202
+|-damage|p1b: Basculegion|0 fnt|[from] item: Life Orb
+|faint|p1b: Basculegion
+|
+|win|StockvishSalamence

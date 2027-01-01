@@ -1,0 +1,153 @@
+|t:|1798817382
+|gametype|doubles
+|player|p1|Opponent|102|1825
+|player|p2|StockvishMetagross|170|1827
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798817390
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798817392
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|140/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Regidrago
+|-damage|p1b: Regidrago|48/100
+|move|p1a: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|40/207
+|
+|upkeep
+|turn|2
+|
+|t:|1798817394
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|6/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|35/207
+|-damage|p2b: Dragonite|161/168
+|move|p2b: Dragonite|Heat Wave|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Golisopod|2
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Golisopod|5/100
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Golisopod|Leech Life|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|107/168
+|-heal|p1a: Golisopod|20/100y|[from] drain|[of] p2b: Dragonite
+|
+|upkeep
+|
+|t:|1798817394
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|turn|3
+|
+|t:|1798817397
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Dondozo|Order Up|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-damage|p1b: Dondozo|80/100
+|
+|-heal|p1b: Dondozo|86/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798817399
+|move|p1b: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-crit|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-boost|p1b: Dondozo|atk|1
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-damage|p1b: Dondozo|68/100
+|
+|-heal|p1b: Dondozo|74/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798817400
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798817402
+|move|p2a: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|58/100
+|move|p1b: Dondozo|Earthquake|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Basculegion|61/210
+|faint|p2a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1b: Dondozo
+|-damage|p1b: Dondozo|17/100
+|
+|-heal|p1b: Dondozo|24/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798817403
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798817406
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|30/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798817408
+|move|p1b: Dondozo|Earthquake|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Sneasler
+|faint|p2b: Basculegion
+|
+|win|Opponent

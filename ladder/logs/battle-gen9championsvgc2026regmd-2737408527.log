@@ -1,0 +1,163 @@
+|t:|1798813893
+|gametype|doubles
+|player|p1|Opponent|backersf|1940
+|player|p2|StockvishMetagross|170|1962
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798813901
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798813903
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|17/155
+|-status|p2b: Sneasler|par
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2b: Sneasler|Dire Claw|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|-damage|p2b: Sneasler|2/155 par|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798813904
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798813906
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Raichu|Zap Cannon|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|
+|upkeep
+|
+|t:|1798813906
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798813910
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Dragonite|Heat Wave|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-damage|p1b: Sneasler|55/100
+|-status|p1b: Sneasler|brn
+|move|p2b: Basculegion|Liquidation|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Dragonite
+|-damage|p2a: Dragonite|152/168
+|-status|p2a: Dragonite|slp
+|
+|-damage|p1b: Sneasler|49/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798813912
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|cant|p2a: Dragonite|slp
+|move|p2b: Basculegion|Last Respects|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|72/100
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|180/210
+|
+|-damage|p1b: Sneasler|43/100 brn|[from] brn
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798813915
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|cant|p2a: Dragonite|slp
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Dragonite
+|-damage|p2a: Dragonite|85/168 slp
+|
+|upkeep
+|turn|6
+|
+|t:|1798813918
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Raichu|Zap Cannon|p2b: Indeedee
+|-damage|p2b: Indeedee|81/177
+|-status|p2b: Indeedee|par
+|-curestatus|p2a: Dragonite|slp|[msg]
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Kingambit|56/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|
+|upkeep
+|
+|t:|1798813918
+|switch|p2b: Basculegion|Basculegion, L50, M|180/210
+|turn|7
+|
+|t:|1798813921
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Dragonite|Heat Wave|p1b: Raichu|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|2/100
+|move|p2b: Basculegion|Last Respects|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|turn|8
+|
+|t:|1798813924
+|move|p1a: Kingambit|Sucker Punch|p2a: Dragonite
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p2a: Dragonite|27/168
+|move|p2a: Dragonite|Dragon Pulse|p1b: Raichu
+|-damage|p1b: Raichu|38/100
+|move|p1b: Raichu|Zap Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|win|Opponent

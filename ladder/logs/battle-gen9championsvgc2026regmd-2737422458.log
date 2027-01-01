@@ -1,0 +1,136 @@
+|t:|1798816598
+|gametype|doubles
+|player|p1|Opponent|266|2055
+|player|p2|Stockvish Bot|2|2115
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798816605
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p2b: Raichu|Raichu, L50, M|165/165
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798816609
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Whimsicott|Moonblast|p2a: Ninetales
+|-damage|p2a: Ninetales|61/149
+|move|p2a: Ninetales|Blizzard|p1b: Floette|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Floette|69/100
+|move|p1b: Floette|Dazzling Gleam|p2a: Ninetales|[spread] p2a,p2b
+|-resisted|p2b: Ceruledge|1
+|-crit|p2b: Ceruledge
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Ceruledge|113/178
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798816610
+|switch|p2a: Raichu|Raichu, L50, M|165/165
+|turn|2
+|
+|t:|1798816614
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Ceruledge|Bitter Blade|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798816618
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|117/207
+|move|p1b: Floette|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1b: Floette
+|-crit|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|-heal|p2b: Ceruledge|166/178|[from] drain|[of] p1b: Floette
+|faint|p1b: Floette
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798816619
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|165/165
+|turn|4
+|
+|t:|1798816622
+|move|p2a: Raichu|Fake Out|p1b: Garchomp
+|-damage|p1b: Garchomp|91/100
+|-damage|p2a: Raichu|145/165|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p1a: Whimsicott|Encore|p2b: Ceruledge
+|-start|p2b: Ceruledge|Encore
+|cant|p1b: Garchomp|flinch
+|move|p2b: Ceruledge|Bitter Blade|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-crit|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|-heal|p2b: Ceruledge|167/178|[from] drain|[of] p1a: Whimsicott
+|faint|p1a: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798816622
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798816625
+|move|p1b: Garchomp|Earthquake|p2b: Ceruledge|[spread] p1a,p2a,p2b
+|-supereffective|p1a: Kingambit|1
+|-supereffective|p2a: Raichu|1
+|-supereffective|p2b: Ceruledge|1
+|-damage|p1a: Kingambit|46/100
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Ceruledge|3/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|47/178|[from] item: Sitrus Berry
+|faint|p2a: Raichu
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent
