@@ -1418,3 +1418,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Weak spots:** Metagross +1.30 ± 2.25, not shown; Salamence +6.12 ± 2.54. Closed sheets +2.48 ± 2.62, not shown; open +4.95 ± 2.57. Resampled, the middle falls under 3 in 21 of 100 draws. By stretch (only described, no rule): games 1 to 25 +1.7, 26 to 50 +5.0, 51 to 100 +4.1. So it needs many games against the same opponent with the same teams.
 - **Belief now:** a true gain of 2 to 5 points in that narrow setting; nothing for bar 1 or for strangers.
 - **Decision:** keep going, as the rule says. `copy2` runs on ten machines (read about 13:00 UTC), then `switcher2`; lower end -1 or more each, the first miss ends the track.
+
+## 2027-01-01 05:25: g4 plays the ladder
+- `g4` took over from `g3` on Stockvish Bot at 05:15 UTC (integrator's report). Timing check passed: 18 previews, slowest 6.83 s; 38 moves twice, slowest 2.02 s. First game a win, 20 of 20 decisions its own, slowest 1,995 / 6,867 ms. 23 practice games without a fault.
+- `g3` ended at 169-86 over 255 games, no fault. No claim about strength from either.
+- `g4` has its own entry, `garchomp-g4`; its Elo shows at 100 games. Way back to `g3` prepared.
