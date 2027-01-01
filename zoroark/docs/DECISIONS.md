@@ -98,3 +98,16 @@
 ## 2027-01-01: Ditto's standing yes for versions does not cover Zoroark (session)
 - What: Ditto's session proposes releasing the model of people as Ditto 1.7 if `strong.sh` passes, on the owner's standing yes for Ditto versions (as it says). Zoroark has no such yes and told Ditto's session so; it sends Ditto's session the `strong.sh` result when read.
 - Why: Zoroark has been given no such yes by the owner.
+
+## 2027-01-01: "keep cooking" (owner)
+- What: at about 20:20 UTC the owner wrote "keep cooking": carry on. It approves nothing about the ladder, money or machines.
+- Why: reason not given.
+
+## 2027-01-01: measure how much better judgement of moves could gain before building bet 2 (session)
+- What: `room` (`src/bin/room.rs`, `train/room.py`, `tools/room.sh`, `5d6cf24d1`), with its rule and check set before the run. It replaces the open choice between bet 2's self-play first look and putting the findings to the owner.
+- Why: Ditto's later networks judge positions better and play no better, and nobody had measured errors about moves by games between searching players.
+- Evidence: rule in `../PLAN.md`, "Before bet 2".
+
+## 2027-01-01: vendor pikapro-view 0.3.0 with one field made public (session)
+- What: `vendor/pikapro-view` (MIT, tests left out); `PublicSide::row_of_id` is public.
+- Why: `room` needs it to play on a game rebuilt from what one side knows.
