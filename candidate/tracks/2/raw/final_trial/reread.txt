@@ -1,0 +1,39 @@
+== bar 1
+void, the machine stood still (played again): 2 beside 32 counted games
+   sal-open, on none: 2
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+sal-open: 1 units read
+sal-closed: 1 units read
+dra-open: 1 units read
+dra-closed: 1 units read
+tyr-open: 1 units read
+tyr-closed: 1 units read
+met-open: 1 units read
+met-closed: 1 units read
+NOT A PROGRAM FILE WE KNOW (programs.txt), the real test would have refused before its first game: 71dc3f79
+bar 6, our side: 317 moves; faults 0; beside them 0 choices refused for something no player could have known (listed, not counted); no trouble; breaks of the runner in our player or in neither, counted as faults: 0
+   slowest move 2295 ms, preview 6890 ms; over 3 s or 8 s: none; answers under 1 s (fine): 49 of 317
+   clean
+exit 0
+== bar 3
+void, the machine stood still (played again): 2 beside 64 counted games
+   ret d18, on none: 2
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+units read: 6 5 5
+NOT A PROGRAM FILE WE KNOW (programs.txt), the real test would have refused before its first game: 71dc3f79
+bar 6, our side: 285 moves; faults 0; beside them 0 choices refused for something no player could have known (listed, not counted); no trouble; breaks of the runner in our player or in neither, counted as faults: 0
+   slowest move 2211 ms, preview 6877 ms; over 3 s or 8 s: none; answers under 1 s (fine): 50 of 285
+   clean
+exit 0
+== bar 4
+void, the machine stood still (played again): 0 beside 16 counted games
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+units read: 4
+NOT A PROGRAM FILE WE KNOW (programs.txt), the real test would have refused before its first game: 71dc3f79
+bar 6, our side: 57 moves; faults 0; beside them 0 choices refused for something no player could have known (listed, not counted); no trouble; breaks of the runner in our player or in neither, counted as faults: 0
+   slowest move 2196 ms, preview 6842 ms; over 3 s or 8 s: none; answers under 1 s (fine): 10 of 57
+   clean
+exit 0
