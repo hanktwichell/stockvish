@@ -1,6 +1,6 @@
 # Salamence: state
 
-Updated: 2027-01-01 04:43 UTC
+Updated: 2027-01-01 07:34 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
@@ -39,13 +39,14 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-### v1.8's screen (`S/v18.screen.sh`, detached; since 04:40 Jan 1): a second opinion from a wide network
+### v1.8's second round (`S/v18.round2.sh`, detached; since 07:34 Jan 1): a second opinion from a wide network
 The wide network looks only at the position being grown: it writes the menus and its win chance is mixed into the searched value; outcomes stay with v1.7's narrow one. Settings `top=FILE:t8=1`, `tw` share, `tc` correction,
 `tk` visits to half share, `td` depth, `tm` menus; off by default (`f328b9094`, build `S/bin/arena-v18a`). Networks: Garchomp's `w4` (`6d5bda3a`) and `wr1` (`cb68851a`, `claude/garchomp-helper-8`), with their manager's leave, credited; copies in `S/w/v18/`.
-- Running: `S/v18.screen.sh 9901 1200 a=tw=0.5 b=tw=0.5:tc=1 c=tw=0 d=tw=0.8:tk=10 e=tw=0.5:td=1 f=tw=0.25` (300 steps with it against 325 without, dev teams, given leads, 2,400 games each). Results `S/w/v18/screen/`, marker `done.9901`; rerun the same, detached, to carry on.
-- **Rules, set before the games (LOG.md, "v1.8: a second opinion"):** the two best play 4,800 more (seed 9902) with `w4`, plus `wr1` with the better setting; the best of the three on that round alone goes on if above 50, else the idea is closed. Then 16,000 games on seeds 9911-9918 at the ladder
-  machine's steps (fewer for the candidate by its cost), read once; lower end above 50: a Showdown match. The screen picks, it proves nothing.
-- **Waiting for:** Dragonite v1.17 v Salamence v1.7 (closed, at Versus); Garchomp's January 1 check on 20 times more self-play; v1.7's Fake Out round on the ladder.
+- **Screen done** (07:34, seed 9901, 2,400 games each, about ± 1.6): (a) `tw=0.5` 51.0, (b) `tw=0.5:tc=1` 50.6, (c) `tw=0` 49.2, (d) `tw=0.8:tk=10` 48.8, (e) `tw=0.5:td=1` 51.0, (f) `tw=0.25` 52.0. Only (f)'s interval leaves out 50, and it is the best of six: no proof.
+  (a) and (e) tied as printed; (a) was taken as the simpler, before any second-round game.
+- Running: seed 9902, 4,800 games an arm, about an hour each: (f) `tw=0.25` and (a) `tw=0.5` with `w4`, (g) `tw=0.25` with `wr1`. To carry on after a stop: `S/v18.round2.sh 9902 2400 f=w4:tw=0.25 a=w4:tw=0.5 g=wr1:tw=0.25`. Results `S/w/v18/screen/NAME.9902.log`, marker `done.9902`. **Nothing heavy beside it.**
+- **Rules, set before the games:** the best of these three on this round alone goes on if above 50, else the idea is closed. Then 16,000 games on seeds 9911-9918 at the ladder machine's steps (fewer for the candidate by its cost), read once; lower end above 50: a Showdown match.
+- **Waiting for:** Garchomp's January 1 check on 20 times more self-play; v1.7's Fake Out round on the ladder.
 
 ### Finished (LOG.md has each)
 - **v1.7 v v1.6 with closed sheets** (ended 22:12 Dec 31, same 2,000 sets): 1,077 sets, 53.85% ± 1.9 (games 52.4%); no refused choice, crash or time-out. Open minus closed, paired by set, +0.7 ± 2.7: sheets aren't shown to matter.
@@ -85,6 +86,7 @@ The wide network looks only at the position being grown: it writes the menus and
 - Told of v1.7: Versus, Dragonite, Garchomp's builder. Dragonite v1.16 plays its moves with `a8775b4bb` (their report: 619 of 1,200 against v1.14.1).
 - **Versus, v1.7** (complete 23:20 Dec 31; their pages, not recounted; no AMX, 225 pairings), closed / open: Dragonite v1.16 (plays v1.7's moves) 52.6 ± 2.0 / 49.7 ± 2.1; Tyranitar v1.14 54.6 ± 2.0 / 53.4 ± 2.2; Metagross v0.4 closed 67.1 ± 2.0; v0.3 open 57.0 ± 1.9.
   Against v1.6 on the same pairings each difference is within chance; the four together +1.8 ± 1.3 (our own unplanned sum, same 15 teams). Elo 1950 ± 23. The brief's 65% isn't met against Dragonite or Tyranitar.
+- Versus (05:09 Jan 1, not recounted): v1.7 beats Dragonite v1.17, closed, 1,232-1,018, 54.8% ± 1.8 (v1.16: 52.6).
 - Versus, v1.6 (without AMX; not recounted here), closed / open: Dragonite v1.15 61.6% ± 2.2 closed; v1.14.1 (built on v1.6's play) 52.8 ± 1.7 / 50.3 (level); Tyranitar v1.13 52.2 ± 2.1 / 51.2 ± 2.3; Metagross v0.3 63.3 ± 2.0 / 55.9 ± 2.0.
   v1.5 against Dragonite v1.14: closed 52.0% ± 1.8, open 49.8%. Their Elo shows no order among our last four versions.
 - Versus, v1.5 (final 10:47 Dec 28, with tiles): Tyranitar v1.12 closed 57.5% ± 2.2, open 56.2% ± 2.3; Dragonite v1.13 closed 55.2% ± 2.2, open 54.7% ± 2.0; a gain in closed games isn't shown.
@@ -97,7 +99,7 @@ The wide network looks only at the position being grown: it writes the menus and
 ## Next steps
 1. Watch v1.7's ladder results and report them to the owner, with the number of opponents.
 2. Measure every ladder candidate also with `SAL_NOTILES=1` (the ladder machine's CPU changes).
-3. **v1.8:** carry the screen (Running now) through its rounds. Lead kept apart, for the ladder only: the look at 0.6 (Dragonite v1.17); our simulator trial failed (48.5% ± 1.5).
+3. **v1.8:** read the second round (Running now) by its rule. Dragonite's look is dropped as a lead: between engines more of it doesn't help.
    Ruled out, don't repeat: a wide battle network in 8 bits in place of the narrow one (seeds 9704, 9707); what Garchomp did (self-play from `r8`, retrained wide preview; LOG.md).
 
 ## Open questions and known faults

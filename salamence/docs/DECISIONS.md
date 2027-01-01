@@ -414,3 +414,12 @@ entry that overturns one names it.
 - What: a wide network judges only the position being grown (menus and value); the narrow one keeps the outcomes. Off by default. Screen of six settings (2,400 games each, seed 9901); the two best 4,800 more (seed 9902) with `w4`, plus `wr1` with the better setting; the best on that round alone goes on if above 50; then 16,000 games on seeds 9911-9918, and a Showdown match if the lower end is above 50.
 - Why: at equal steps the wide network plays better in battles (52.4 ± 1.3) but is too slow in the narrow one's place; looking at one position per step costs about 8% of the steps. The owner: "keep going until v1.8 is built and tested". The networks are Garchomp's, used with their manager's leave.
 - Decided: session (direction and rules); owner (keep going).
+
+## D89. v1.8's second round: (a), (f) and (f)'s setting with `wr1` (Jan 1, 07:34, before its games). Follows D88
+- What: seed 9902, 4,800 games each: `tw=0.25` and `tw=0.5` with `w4`, `tw=0.25` with `wr1`. The best over this round alone goes on if above 50, otherwise the idea is closed.
+- Why: screen (seed 9901): f 52.0, a 51.0, e 51.0 (each about ± 1.6). (a) and (e) were equal as printed and the rule had no tie-break; (a) is the simpler one.
+- Decided: session.
+
+## D90. Dragonite's look is dropped as a lead for v1.8 (Jan 1)
+- Why: Versus has v1.7 over Dragonite v1.17 (look at 0.6; both with v1.7's moves) 54.8% ± 1.8, against 52.6% ± 2.0 over v1.16 (0.3): between engines more of the look doesn't help, as in our own trial (48.5% ± 1.5).
+- Decided: session.
