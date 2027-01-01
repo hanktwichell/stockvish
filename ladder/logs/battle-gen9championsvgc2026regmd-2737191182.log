@@ -1,0 +1,106 @@
+|t:|1798762595
+|gametype|doubles
+|player|p1|Opponent|265|2150
+|player|p2|StockvishMetagross|170|2033
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798762603
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p2b: Dragapult|Dragapult, L50, M|165/165
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|turn|1
+|
+|t:|1798762605
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Dragapult|Draco Meteor|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Dragapult|1
+|-damage|p2a: Sneasler|87/187
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|upkeep
+|
+|t:|1798762606
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1798762608
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Rillaboom|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|87/100
+|move|p2a: Sneasler|Rock Slide|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|64/100
+|-damage|p1b: Sylveon|84/100
+|cant|p1a: Salamence|flinch
+|cant|p1b: Sylveon|flinch
+|
+|-heal|p2a: Sneasler|98/187|[from] Grassy Terrain
+|-heal|p1b: Sylveon|90/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798762610
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|move|p1a: Salamence|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Garchomp|98/183
+|-damage|p2b: Rillaboom|76/204
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sylveon
+|-damage|p1b: Sylveon|3/100
+|-damage|p2b: Rillaboom|24/204|[from] Recoil
+|move|p1b: Sylveon|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Garchomp
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Sylveon|9/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798762612
+|switch|p2a: Sneasler|Sneasler, L50, F|98/187
+|turn|4
+|
+|t:|1798762615
+|move|p1a: Salamence|Hyper Voice|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent
