@@ -464,3 +464,14 @@ This is a softer test than the networks had, and it is said so wherever 1.7 is d
 On the judged choices of `rep1` and `rep2` people choose worse than 1.6 at every stage of the game and every win chance (both runs, 1.5 to 7 points where they differ; 1.6's estimate of itself is 2 points too high in the first three turns and 1 to 2 too low after the 15th, in both). So there is no stage to copy from people.
 Left: the kind of choice. `replies` with judge `-` repeats 1.6's searches (same figures to the last digit) and writes each choice's kind: switch, attack, other move, each with Terastallization or not (`kinds.sh`, half an hour).
 **Rule**: for pairs of 1.6's two first choices of different kinds, how far its own figures' gap is from the gap against people's real replies. A correction by kind (added to the figure plus the share) is fitted on `rep2` only and tried once on `rep1`. It goes on only if it brings 0.1 points a choice or more there with its 95% range above nothing; then new replays, then a match not below 50.0%. Else kinds are out too, and nothing is refitted.
+- **1.6 on the ladder at 550 games** (13:34 UTC Jan 1, the integrator): 374-176, performance **2353 ±35**, mean opponent 2204, peak 2496. 1.3 to 1.5: 2332 ±28, 2330 ±34, 2324 ±27. At most slightly above them.
+
+### Kinds read (Jan 1, 14:10 UTC): out
+
+22,185 choices of `rep2` joined (1,012 not reached in the time given), all 14,287 of `rep1`. Against people's replies, beyond what 1.6 thinks and measured against an attack: Terastallization +1.55 ±0.92 and +1.61 ±1.18, a switch +0.62 ±0.35 and +0.59 ±0.41, another move +0.14 ±0.31 and +0.43 ±0.35, priority -1.08 ±0.91 and -0.14 ±0.87.
+**The test**: the correction fitted on `rep2` brings **+0.021 ±0.019** points a choice on `rep1` and changes 0.6% of the choices; asked were 0.1. Out by the rule. The leanings are real but smaller than what parts the first choice from the second.
+
+### Does longer thinking choose better against people? (`rep3.sh`, rule before the figures)
+
+Until now measured only by our own search (4,000 lines almost as good as 32,000). It decides whether more cores or time are worth asking the owner for. Replays of 1800 and above, the same half, new positions (seed 701), three hours: 1.6 at 6,400 lines (about the ladder's), 25,600 (four times as much) and 1,600.
+**Rule**: if 25,600 brings 0.1 points a choice or more over 6,400 with its 95% range above nothing, a match of 1.6 against itself at four times the lines follows, to put the gain in rating points, and then the owner is asked. Else more computing is not asked for. The judge's limits stand: it is of our family and looks 150 lines ahead.
