@@ -458,3 +458,9 @@ This is a softer test than the networks had, and it is said so wherever 1.7 is d
 ### `ma1` read: no harm told apart (Jan 1, 13:32 UTC)
 
 `mates=1` against 1.6's settings at 400 lines: **49.2% ±1.4 (3,844 games, [47.8, 50.6])**, equal time a choice. The range is not wholly below 50%, so by the rule `mates=1` goes into the next version. The middle is below 50%: the match does not show a gain, and up to some 15 rating points of loss are not ruled out. It rests on the bits alone. No version by itself; 1.6 stays on the ladder.
+
+### Does 1.6 misjudge a kind of choice against people? (Jan 1, rule before the figures)
+
+On the judged choices of `rep1` and `rep2` people choose worse than 1.6 at every stage of the game and every win chance (both runs, 1.5 to 7 points where they differ; 1.6's estimate of itself is 2 points too high in the first three turns and 1 to 2 too low after the 15th, in both). So there is no stage to copy from people.
+Left: the kind of choice. `replies` with judge `-` repeats 1.6's searches (same figures to the last digit) and writes each choice's kind: switch, attack, other move, each with Terastallization or not (`kinds.sh`, half an hour).
+**Rule**: for pairs of 1.6's two first choices of different kinds, how far its own figures' gap is from the gap against people's real replies. A correction by kind (added to the figure plus the share) is fitted on `rep2` only and tried once on `rep1`. It goes on only if it brings 0.1 points a choice or more there with its 95% range above nothing; then new replays, then a match not below 50.0%. Else kinds are out too, and nothing is refitted.
