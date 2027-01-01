@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-01 11:19 UTC
+Updated: 2027-01-01 14:16 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,10 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- **2027-01-01 14:16 UTC: the preview book's confirmation is running** (`/home/user/cache/v14/bk/go2.sh`, seeds 7601-7603, 1,200 games, about 3 h). The first run, v1.17 with the new
+  Team S against v1.17: **without the book 358-242, with it 339-261**, 3.2 ±5.6 points for no book (f14 201-99 v 194-106, f24 99-51 v 90-60, f07 58-92 v 55-95),
+  no faults; just over the 3 points set for a confirmation. Rule for the new games alone, set before them: no book at least 1.5 points ahead = the next candidate has none.
 
 - 2027-01-01 11:19 UTC: **Running: is the preview book still worth having?** (`/home/user/cache/v14/bk/go.sh`, resumes by file, about 3.5 hours, `done` when over.) The new Team S's book was worked
   out on Dec 27 with our own moves and preview; since v1.14 the preview is Salamence's searched one, and the book was never compared with it. v1.17 with the book (B) and without (N)

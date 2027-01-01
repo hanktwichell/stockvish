@@ -153,3 +153,7 @@ earlier 4,933 games showed no difference, so expect a small gain, if any. The co
 - 2027-01-01 11:16 UTC: **Repeat opponents turn by turn: dropped, and it had already been dropped on Dec 26** (ENGINE.md); opening it again was an oversight. Next
   comes the team: Team S tuned against the ten lists that are 75% of our recent ladder games, above all the two we beat least. A
   changed team needs the owner's yes before it plays.
+
+- 2027-01-01 14:16 UTC: **The preview book gets a confirmation run before it goes or stays.** Without it v1.17 scored 358-242, with it 339-261 (3.2 ±5.6 points),
+  over the 3 set beforehand but inside the error. 1,200 new games decide alone: the next candidate drops the book if playing without it
+  is at least 1.5 points ahead in them.
