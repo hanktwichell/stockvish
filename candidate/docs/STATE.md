@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: Jan 1, 05:50 UTC (the reader ported to Showdown on `g4`, a trial; its checks pass so far; `copy2` plays on ten machines until about 13:00; `cleanq` 1,000 games without a fault)
+Updated: Jan 1, 06:23 UTC (the reader ported to Showdown on `g4`, a trial, and equal to the measured one in 2,000 games; rules for its tests and for `g4`'s strength test written; `copy2` plays on ten machines until about 13:00)
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short

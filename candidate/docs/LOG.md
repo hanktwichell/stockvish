@@ -3820,3 +3820,13 @@ Part 0 has played `ceil1` since 02:02 UTC; parts 1 to 9 ordered at 02:05. The ol
 **Page on the deciding match** ([`READER_MATCH.md`](READER_MATCH.md)), written before any score of `copy2`. For somebody met for the first time the reader changes nothing. My first version said many ladder opponents are our own engines; wrong, none of the 457 is, corrected before the commit.
 
 **`cleanq`, the fault search without tiles:** unit 2013 clean, so 1,000 games, no fault (slowest move 2,593 ms, preview 7,127 ms over all). Stopped before unit 2014 to free machine 0 for building. A count, not a look.
+
+
+## 06:23: the port is the measured learner, bit for bit; the program against fooling plays bar 2's games; rule of `g4`'s strength test
+- **The port's sums: 2,000 of 2,000 games without a difference** (20 runs of 100, open and closed sheets, 40 steps, written out and read in again after every game). With that, all checks of `PORT.md` that need no clock are passed. Largest file of one opponent and pair of sixes: 2.2 MB.
+- **The program of the two tests against fooling** ([`../tracks/port/fool/`](../tracks/port/fool/README.md)) is bar 2's own, with the learner that would be shipped in its victim. Against the student it plays bar 2's games move for move (80 of 80); against the copy 30 of 30 so far, the rest is running.
+- **First meetings in the simulator are the same with and without the reader:** 240 games with new teams every second game, every move and both previews. So E1b's 24 hours would count for a build with the reader, as they do for `g4`. (The control, the same with 104 steps instead of 100, is still running.)
+- **Bar 2 and the reader, asked by the manager** ([`READER_MATCH.md`](READER_MATCH.md), section 5): the copy's line meets the reader in 4 of 2,000 games, the student's line in all but the first of each run. My first page had said "nothing for bar 2"; that was wrong.
+- **Rules written before any game:** the real test and the two tests against fooling. Confirmed by the manager at 05:56: the real test first, 8,000 counted games a side against fooling.
+- **`g4`'s strength test at 99%** ([`STRENGTH_G4.md`](STRENGTH_G4.md)), Jan 3, before everything of the reader's. New in the runner: no two teams meet twice within a memory (`ONCE=1`). By the list of pairs with the first try's teams: 72 of 8,000 came back without it, none with it. Without the switch the runner draws what it drew before (200 pairs of `strength1` checked), and the reading program still gives the two old results.
+- **`build.sh`** stopped on the reader's patch, because the patch adds files; mended, `g5` builds.

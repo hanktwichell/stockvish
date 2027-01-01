@@ -36,7 +36,7 @@ Counted from the 22,457 recorded ladder games of all our bots, Dec 20 to 27 (`me
 ## 5. Bar 2 with the reader (asked by the manager, Jan 1, 05:41 UTC)
 | Line | Does the reader play there? | Needed for a build with it |
 |---|---|---|
-| **E1, the copy** | **Hardly.** New teams every two games (`change:100`), and the reader files by both sixes. Counted from the seed: in 4 of the 2,000 games it has met this pair before (runs 1 and 4, once each, both sides) | No training again: `g3`, `g4` and a build with the reader play the same first meetings, so E1b's 24 hours count for it, **if** that is shown by games as it was for `g4` (minutes). Its copy must hold the reader too |
+| **E1, the copy** | **Hardly.** New teams every two games (`change:100`), and the reader files by both sixes. Counted from the seed: in 4 of the 2,000 games it has met this pair before (runs 1 and 4, once each, both sides) | No training again: `g3`, `g4` and a build with the reader play the same first meetings, so E1b's 24 hours count for it, which is shown by 240 games, alike in every move (Jan 1). Its copy must hold the reader too |
 | **E2, the student** | **Yes, from game 2 on.** 200 games on one pair of teams; games 101 to 200 count | Nothing trained: the student learns inside its run. Its entry test was against Metagross v0.2 and stands. New is the victim's program: built, being tried |
 
 - **What the reader does to E2's line isn't known.** The test against fooling with the student measures it before Jan 8, in the simulator at fixed steps.

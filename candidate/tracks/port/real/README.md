@@ -10,7 +10,7 @@
 | The log read on real Showdown (`reading.js`), 12,000 games of random play, tournament teams | none wrong | **passed**: 210,380 replies, none wrong; whole 54%, in part 40%, nothing 6% |
 | The same in 200 first games between engines | none wrong | **passed**: whole 62%, in part 33%, nothing 5%; no option of ours fits: open 5%, closed 9% |
 | A first meeting is `g4` (`first.sh`): 200 recordings, 2,343 decisions, 60 steps, fixed seed, previews left out | none differs, also with a broken file | **passed** |
-| The measured learner's sums, bit for bit (`same.py`): 20 runs of 100 games, open and closed, written out and read in again after every game | no difference | running, see the log |
+| The measured learner's sums, bit for bit (`same.py`): 20 runs of 100 games, open and closed, written out and read in again after every game | no difference | **passed**: 2,000 games, none |
 | Extra time | under 5 ms a move, under 2 s after a game | 0.05 ms a move; after game 100 not seen yet |
 | The runner: stop and go on, both arms, two seconds a move | no fault | to be tried |
 
