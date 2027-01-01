@@ -1,0 +1,148 @@
+|t:|1798772997
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2043
+|player|p2|Opponent|101|1784
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798773005
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-fail|p2b: Metagross|unboost|[from] ability: Clear Body|[of] p2b: Metagross
+|turn|1
+|
+|t:|1798773015
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1b: Gholdengo|Shadow Ball|p2b: Whimsicott
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|move|p2a: Charizard|Heat Wave|p1a: Salamence|[spread] p1a,p1b
+|-resisted|p1a: Salamence|1
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1a: Salamence|111/172
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798773015
+|switch|p1b: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|2
+|
+|t:|1798773020
+|switch|p2a: Metagross|Metagross, L50|100/100
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Whimsicott|Encore|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|101/172|[from] Sandstorm
+|-damage|p2b: Whimsicott|0 fnt|[from] Sandstorm
+|faint|p2b: Whimsicott
+|upkeep
+|
+|t:|1798773023
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798773028
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Regidrago|[spread] p2b
+|-activate|p2a: Metagross|move: Protect
+|-damage|p2b: Regidrago|53/100
+|move|p1b: Tyranitar|Rock Slide|p2a: Metagross|[spread] p2b
+|-activate|p2a: Metagross|move: Protect
+|-damage|p2b: Regidrago|3/100
+|move|p2b: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|91/172
+|-damage|p1b: Tyranitar|173/177
+|-damage|p2b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2b: Regidrago
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|81/172|[from] Sandstorm
+|upkeep
+|
+|t:|1798773033
+|switch|p2b: Charizard|Charizard-Mega-Y, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|turn|4
+|
+|t:|1798773037
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Metagross|[spread] p2a
+|-activate|p2b: Charizard|move: Protect
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|78/100
+|move|p1b: Tyranitar|Knock Off|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798773042
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p1b: Tyranitar|Knock Off|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798773052
+|move|p2b: Charizard|Protect||[still]
+|-fail|p2b: Charizard
+|move|p1a: Salamence|Hyper Voice|p2b: Charizard
+|-damage|p2b: Charizard|47/100
+|move|p1b: Tyranitar|Knock Off|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|win|StockvishMetagross
