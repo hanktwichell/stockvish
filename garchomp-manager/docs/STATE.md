@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: Jan 1, 07:55 UTC (copy2 in play, read about 14:00 UTC; switcher2 after it; deciding match of the reader planned for Jan 3; judge check 25 games short)
+Updated: Jan 1, 07:53 UTC (copy2 in play, read about 14:00 UTC; switcher2 after it; deciding match of the reader planned for Jan 3; judge check 25 games short)
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short

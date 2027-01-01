@@ -1446,7 +1446,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Question:** the review says the belief misses every turn in which one of ours fainted, older than the reader. Asked for: confirmation, share of turns, whether Salamence has it too, reachable gain, cheapest test. `g4` is not changed for it now.
 - **Ladder:** `g4` at 25 games on the Elo page; no fault noted there.
 
-## 2027-01-01 07:55: speed measured, the belief gap confirmed, two free machines help with copy2
+## 2027-01-01 07:50: speed measured, the belief gap confirmed, two free machines help with copy2
 - **Fooling tests:** the builder measured about 12 s a game per machine with AMX (8 games in 91 to 97 s); copy 5.3, student 10.6 hours on ten machines, which fits my own sum. Deciding match would start Jan 3, 06:00 to 10:00 UTC. No test shortened. The measurement is the builder's, not repeated by me.
 - **Belief gap** (`candidate/tracks/gap/`): in 200 recorded first games 363 of 1,563 turns that showed something are forgotten (23%), also in Salamence v1.6 and v1.7. Estimated worth 0.2 to 0.5 points, not measured in games. Rule: games only from an estimate of 0.7. The threshold was changed after a trial without scores and the page says so. **Decision:** agreed; otherwise it waits for after Jan 8.
 - **copy2:** track 5 plays runs 456 to 479 and track 2 runs 788 to 799 for the two slow machines. **Decision:** yes, if fixed before any score, raw files committed separately as well, doubles equal game for game, machines named in the log.
+
+## 2027-01-01 07:53: one condition for the spare runs replaced
+- **Builder:** doubles can't be compared game for game, because previews go by the clock. Checked in `run.sh` (previews of 100 ms, steps fixed): right, my condition was wrong.
+- **Decision:** if the slower machine has begun one of those runs, its own counts and the spare one is left out unopened. The spare raw files must stand byte for byte in parts 5 and 9; I compare them in my recount.
+- The belief gap was passed to Salamence's session as information, with "no gain shown".
