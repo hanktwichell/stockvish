@@ -1579,3 +1579,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence:** `d6424ae0d2` read by me. The runners' sums are written at the freeze and asked for before every unit; without them the real test doesn't start. Starts stopped from outside are listed beside the result; nothing is stopped or changed by it. Made-up cases for both: builder runs them at about 23:40, not seen by me yet.
 - **New text "A repair during the test":** the manager decides on repairs of the match program that can't have touched a game; finished units stand; anything else goes to the owner. It loosens "one frozen commit", so it is a change of the final test. **Decision:** a proposal until the owner says yes; until then every such repair goes to the owner.
 - **Deciding match's runner:** second trial through (48 games, no fault, builder's word, `b01712c27`); 12 hours on ten machines. No go before the earlier stages.
+
+## 2027-01-01 23:44: trial of the final test closed; last starting hours fixed (builder's word)
+- `madeup.py` 75 of 75 in the newest form, `match/madeup.py` 26 of 26 (`c750b6d399`); one case had been written wrongly and was mended, the reader wasn't changed. Track 2's files read again, unblinded folders deleted unopened. Repair rule marked as a proposal (`342c73b322`); the owner was asked at about 23:35, no answer yet.
+- Last starts: `g4`'s strength test Jan 4, 16:00 UTC; deciding match Jan 4, 24:00 UTC.
+- `switcher2`: parts 4, 8 and 9 done, the rest about 00:35. The real test is ordered only after my recount.
