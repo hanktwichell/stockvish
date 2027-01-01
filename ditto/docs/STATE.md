@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2027-01-01 14:13 UTC
+Updated: 2027-01-01 17:51 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -35,8 +35,8 @@ The integrator's session plays the ladder games, not this one.
 - **Why**: until now measured only by our own search (4,000 lines almost as good as 32,000). It decides whether more cores or time are worth asking the owner for.
 - **Command**: `bash ditto/singles/train/scripts/rep3.sh` ([rep3.sh](../singles/train/scripts/rep3.sh)): 1.6 at 6,400 lines (about the ladder's) against 800, on new positions of replays rated 1800+ (seed 701); binary `kinds1`.
   The first design (25,600 and 1,600 beside 6,400) would have given some 4,000 choices, a range of about +-0.14, too coarse for 0.1; it was stopped before any figure was looked at.
-- **Where and when**: this machine, all four cores; started again 14:12 UTC Jan 1, three hours (some 13,000 choices), over about 17:12.
-- **Output**: `sp/rep3.out` (ends "stopped: rep3 over"), `sp/rep3.txt` in the lab folder, not pushed. **If cut off**: run it again.
+- **Where and when**: this machine, all four cores. Started 14:12 UTC Jan 1; the machine went down at 16:13, 7,260 s into 10,800 (7,607 choices kept, unread, in `sp/rep3a.txt`). The remaining 3,540 s run since 17:51 UTC (`bash ditto/singles/train/scripts/rep3b.sh`, [rep3b.sh](../singles/train/scripts/rep3b.sh), binary `replies3`), over about 18:55.
+- **Output**: `sp/rep3.out` (ends "stopped: rep3 over"), `sp/rep3.txt` in the lab folder, not pushed. **If cut off**: run `rep3b.sh` again (it rebuilds `rep3.txt` from `rep3a.txt`), not `rep3.sh`.
 - **Rule, before the figures** ([PLAN](../singles/PLAN.md), last section): 6,400 lines less than 0.1 points a choice over 800, or a range that holds nothing: more computing is not asked for. 0.1 or more with its range above nothing: 25,600 against 6,400 is run over a night
   (and only if that brings 0.1 or more, range above nothing, a match at four times the lines and then the question to the owner).
 - **Weakness**: the judge is of the players' own family and looks 150 lines ahead.
@@ -52,13 +52,11 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 
 ## Next steps
 1. **Singles: read `rep3`** by its rule and record it in PLAN; put `mates=1` into the next version; follow 1.6's ladder figures (next at about 1,000 games).
-2. **Singles: test Zoroark's second model of people** independently, once Zoroark ("Stockvish Engine - Zoroark") has pushed weights, commit, command and rule, probably the evening of Jan 1 (UTC): on Ditto's four cores, on the replays rated 1800+, leaving out games it learned from (games whose number % 20 = 0 are never learned from).
-   Its first model gave +0.17 +-0.12 points a choice over 1.6 (its own bar: 0.3); the second learns from 50,000 games or more.
-3. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
-4. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
+2. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
+3. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
    1,000 games; a new version only if the whole 95% interval is above 50% and there is no fault ([LOG](LOG.md)).
-5. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
+4. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
 
 ## Open questions and known faults
 - `h5` closed only an eighth of the gap to the search (103 squared points): on positions of `around` it is 7.2 points off the 100-line figures (`h3` 8.1). On `truth`'s positions 400 lines are 2.6 from 4,000, yet the search is some 13 off the truth ([PLAN](../singles/PLAN.md)).
@@ -68,7 +66,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 - `h7` (40,000 more games between searching players) failed the judge; with `h4` that is twice: more games of this kind teach the network of this size nothing that shows.
 - `h8` (128 wide, 3 layers) judges positions no better than `m67` (distance -1.0 +-6.5) and its policy is much better (-0.0198 +-0.0016); whether that wins games has not been matched; `h9`, trained on from it, is better on all three measures and played level (49.9% +-2.1), and 51.0% +-1.8 at equal lines: judgement as now measured is worth little in play against ourselves.
 - Against people's real replies (`replies`, first run), being foreseen costs nothing that shows: people do not punish the likeliest choice.
-- Nobody has modelled people yet: on 40,000 positions of people's games the policy loss is `people-h1` 1.5091, `m67` 1.5048, `h9` 1.5026 (within +-0.015), so the "people" foe of `replies` was no better a model of people than our own policy. Whether a real model of people helps is open; building it is Zoroark's work, not Ditto's ([PLAN](../singles/PLAN.md)).
+- Nobody has modelled people yet: on 40,000 positions of people's games the policy loss is `people-h1` 1.5091, `m67` 1.5048, `h9` 1.5026 (within +-0.015), so the "people" foe of `replies` was no better a model of people than our own policy. Whether a real model of people helps is open; building it is Zoroark's work, not Ditto's ([PLAN](../singles/PLAN.md)). Zoroark's second model brought +0.256 +-0.120 points a choice over 1.6 by its account, below its bar of 0.3: no large lever, kept there as a small gain; no test of it by Ditto is needed.
 - `own.5`: +0.1 points a choice by the replays did not outweigh what it may cost against ourselves (49.2% +-2.1, not told from nothing either way).
 - On the ladder machine the AVX-512 matrix routine brings no more lines (ratios 1.00 and 0.95).
 - Round 8: `h4` failed the judge (result loss less `h3` -0.0006 +-0.0019, policy +0.0070 +-0.0012 on the four held-out files): no match. File by file against `h1` the policy still improves on the newest games, the judgement of positions does not ([PLAN](../singles/PLAN.md)).
@@ -105,7 +103,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 | What | Size | How to make it again |
 |---|---|---|
 | (Not only here: `m67.pt`, `h9.pt`, `h9.bin` are pushed to `ditto/singles/data/seed/`, for Zoroark to start from) | 16 MB | |
-| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/rep2.*`, `games15.jsonl`, `sp/eq9*.out`, `sp/mo1.out`, `sp/ma1.out`, `arena20`, `sp/rep*.kinds`, `sp/kinds.out`, `sp/rep3.*` (being made), `kinds1` | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `rep2`: three, `eq9`: two runs of 1 h 50 min |
+| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/rep2.*`, `games15.jsonl`, `sp/eq9*.out`, `sp/mo1.out`, `sp/ma1.out`, `arena20`, `sp/rep*.kinds`, `sp/kinds.out`, `sp/rep3a.txt`, `sp/rep3.*` (being made), `replies3`, `kinds1` | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `rep2`: three, `eq9`: two runs of 1 h 50 min |
 | `/home/user/cache/sin/sp/f2.pt` (`f2.bin` is `net.bin` as of `1149bb506`, same weights) | 7 MB | training command in [PLAN](../singles/PLAN.md), "How `f1` and `f2` were made"; needs the games below |
 | Same folder: other networks (r0-r3, k1, k2, f0, f1, s1, w1, b0-b2) | in the 8 GB | r3 and f2 are in the repository's history; the rest only by training again |
 | Same folder: `f3a` to `f3d`, `f4` (none passed) | 7 MB each | [tr5.sh](../singles/train/scripts/tr5.sh), [tr5b.sh](../singles/train/scripts/tr5b.sh), [tr6.sh](../singles/train/scripts/tr6.sh); needs the games below |
@@ -129,7 +127,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 | `/home/user/smogon/pokemon-showdown`: public Showdown checkout, built (`54ec6f0`) | | clone and build |
 
 ## How to work on it
-- Hardware here: 4 cores, 15 GB, no GPU. The machine restarted about 08:41 UTC Dec 27 and 11:41 UTC Jan 1; files were kept, running programs were not. A match with `ms=` needs an otherwise idle machine.
+- Hardware here: 4 cores, 15 GB, no GPU. The machine restarted about 08:41 UTC Dec 27 11:41 UTC Jan 1 and 17:49 UTC Jan 1 (down from 16:13); files were kept, running programs were not. A match with `ms=` needs an otherwise idle machine.
 - Build: `cargo build --release` in `ditto/` and in `ditto/singles/`; tests `cargo test --release` in each.
 - Doubles in Showdown, from the repository root, on a checkout whose generator matches the table ([README](../README.md)):
   `VGC_FORMAT=gen9championsrandomdoublesbattle node engine/harness/battle.js --p1 eng:1000:cts:ad:path=$PWD/ditto/target/release/ditto --p2 heuristic --games 40 --teams TEAMS`
