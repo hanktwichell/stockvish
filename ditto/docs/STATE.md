@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2027-01-01 19:06 UTC
+Updated: 2027-01-01 20:25 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -27,24 +27,24 @@ Better judgement is worth little against ourselves (`eq9`), and more lines are w
 | Singles 1.6 | in play since 09:02 UTC Dec 31 | `f31f1b824`; on main at `29e0938c9` | 1.5's spec; `ditto/singles/data/net.bin` (`m67`, average of `h6` and `h7`) `2724e4c00684bdd19436779ba67d6e8efc6e2147373fe65d1022f5634a6e7907` | against 1.5 at 0.3 s: 51.1% +-2.7 (1,144) and 52.7% +-2.5 (1,192), together 51.9% +-1.84 (2,336 games, [50.08, 53.75]): passed, narrowly, and third network tried against 1.5 in two days, so the true gain is likelier below the 13 rating points than above; local server: 18 games, 1,245 choices, none refused or left to chance; `cargo test` passes ; ladder at 550 games (13:34 UTC Jan 1): 374-176, performance 2353 +-35, mean opponent 2204, peak 2496: at most slightly above 1.5 (2324 +-27); at 291 games it was 2382 +-47 (its machine changed twice then); next figures at about 1,000 |
 | `h9` (would have been 1.7) | failed its match; not released | engine as at `3b30656ee` | 128 wide, 3 layers; `data/seed/h9.bin` (= `n17.keep.bin`) `abc93fb7e7e9c2b250247d5c2db3b2e93d2b674eeea0097452649374b6c5819e` | against `m67`: result loss -0.0048 +-0.0020, policy -0.0134 +-0.0009, distance from the truth -21.0 +-6.4; engine as the trainer on 10,000 of 10,000 positions; against 1.6 at 0.6 s: 51.7% +-3.3 (590), 49.7% +-3.9 (596), 48.3% +-3.5 (604), together 49.9% +-2.1 (1,790 games); at 800 lines each (`eq9`): 51.0% +-1.8 (2,670 games, [49.2, 52.8]) |
 | `own.5` (would have been 1.7) | failed its match; not released | `1907f609a` | 1.6's spec and network `m67` with `foe=` the same network`:habit=0.5` added (no training) | against people's replies, points a choice over 1.6: +0.112 +-0.074 (games rated 1800+) and +0.097 +-0.061 (1500-1799); against 1.6 at 0.6 s: 49.0% +-3.6 (624), 51.8% +-3.8 (604), 46.9% +-3.4 (652), together 49.2% +-2.1 (1,880 games) |
-| Singles 1.7 | to be; three conditions open | `ece055497` | 1.6's spec and `m67` with `mates=1:folk=ditto/singles/data/folk.net:habit=1:rated=2300`; `folk.net` (Zoroark's `p3`) `3d8a0cf989cb4c1f86690251bdf017cadd2bb964c1e8da54bce9665812ea5360` | by Zoroark's account `p3` as the foe brings +0.256 points a choice over 1.6 against people's replies (15,412 choices); not shown to win more; `cargo test` passed 19:10 UTC Jan 1 (as reported) |
+| Singles 1.7 | to be; local server run clean, match and Zoroark's 2100+ run open | `ece055497` | 1.6's spec and `m67` with `mates=1:folk=ditto/singles/data/folk.net:habit=1:rated=2300`; `folk.net` (Zoroark's `p3`) `3d8a0cf989cb4c1f86690251bdf017cadd2bb964c1e8da54bce9665812ea5360` | by Zoroark's account `p3` as the foe brings +0.256 points a choice over 1.6 against people's replies (15,412 choices); not shown to win more; local server run (19:13 UTC Jan 1): 18 games, 1,054 choices, none refused or left to chance, six engines killed and replaced, median 2.02 s, longest 3.3 s; `cargo test` passes (as reported) |
 
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: 1.7's checks, `sd21.sh` then `mf1.sh`
+### 1. Singles: 1.7's match (`mf1.sh`)
 - **Why**: `rep3` (18:50 UTC Jan 1; 10,956 choices, rated 1800+): 800 lines less 6,400 is +0.042 +-0.081 points a choice, so **more computing is not asked for**. The most any change has brought by that measure is Zoroark's `p3` as the foe at the root. `folk.rs` and `folk_net.rs` are taken from `claude/stockvish-zoroark` `c5b5f6aff`; Zoroark agrees. With it off, play is as before.
-- **Command**, one after the other: `bash ditto/singles/train/scripts/sd21.sh` ([sd21.sh](../singles/train/scripts/sd21.sh), local server run), then `mf1.sh` ([mf1.sh](../singles/train/scripts/mf1.sh): 1.7 to be against 1.6, 0.6 s a choice, two runs of 6,600 s, seeds 19001-19004, 19101-19104). Binaries `play21`, `arena22` in the lab folder, built from the branch.
-- **Where and when**: this machine, all four cores; `sd21.sh` started 19:04 UTC Jan 1, some 15 minutes; `mf1.sh` some 3 h 45 min after it, over about 23:15.
-- **Output**: `sp/sd21.out`, `sp/mf1.out` (ends "stopped: match over") in the lab folder, not pushed. **If cut off**: run them again (`mf1.sh` from the start).
+- **Command**: `bash ditto/singles/train/scripts/mf1.sh` ([mf1.sh](../singles/train/scripts/mf1.sh)): 1.7 to be against 1.6, 0.6 s a choice, two runs of 6,600 s (seeds 19001-19004, 19101-19104). Binary `arena22` in the lab folder, built from the branch.
+- **Where and when**: this machine, all four cores (a timed match: nothing heavy beside it); started 19:13 UTC Jan 1, over about 22:55.
+- **Output**: `sp/mf1.out` (ends "stopped: match over") in the lab folder, not pushed. **If cut off**: run it again from the start.
 - **Rule, before the games** ([PLAN](../singles/PLAN.md), last section): 1.7 is released only if all three hold: (1) Zoroark's run on players rated 2100+ (games `p3` never saw) has its whole 95% range above nothing (due about 21:00 UTC, it sends it);
-  (2) `mf1`'s two runs together: the whole range not below 50% (only looks for harm); (3) a clean local server run and `cargo test`. On the ladder, at 500 games, if 1.7's performance range lies wholly below 1.6's figure, 1.6 goes back.
+  (2) `mf1`'s two runs together: the whole range not below 50% (only looks for harm); (3) a clean local server run and `cargo test`: **holds** ([sd21.sh](../singles/train/scripts/sd21.sh), 19:13 UTC; `VERSION` stays 1.6 until all three do). On the ladder, at 500 games, if 1.7's performance range lies wholly below 1.6's figure, 1.6 goes back.
 - **Not shown**: that it wins more (`own.5` had +0.1 by the same measure and won nothing against ourselves).
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: read `sd21`, `mf1` and Zoroark's 2100+ run** by the rule and record them in PLAN; if all three hold, `VERSION` 1.7 and to the integrator; follow 1.6's ladder figures (next at about 1,000 games).
+1. **Singles: read `mf1` and Zoroark's 2100+ run (about 21:00 UTC)** by the rule and record them in PLAN; if all three hold, `VERSION` 1.7 and to the integrator; follow 1.6's ladder figures (next at about 1,000 games).
 2. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
 3. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
