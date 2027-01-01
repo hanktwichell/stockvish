@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2027-01-01 11:32 UTC
+Updated: 2027-01-01 13:32 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -9,7 +9,7 @@ singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random b
 Singles 1.6 (`m67`, the average of `h6`'s and `h7`'s weights) has played on the ladder since 09:02 UTC Dec 31 (main `29e0938c9`); at 291 games performance 2382 +-47, not settled.
 Doubles development is on hold until Jan 3, 2027 (owner).
 A rebuild of the singles engine, **Stockvish Zoroark** (goal 2800, owner, Jan 1), has its own session ("Stockvish Engine - Zoroark", branch `claude/stockvish-zoroark`, folder `zoroark/`), started by this one. Ditto singles goes on here.
-Better judgement is worth little against ourselves (`eq9`), and `own.5` failed its match: 1.6 stays. Running: a harm check of `mates=1`, guesses of the foe's team by the generator's rules. The model of people is left to Zoroark.
+Better judgement is worth little against ourselves (`eq9`), and `own.5` failed its match: 1.6 stays. `mates=1` (guesses of the foe's team by the generator's rules) goes into the next version. Nothing is running; the next singles lever is being chosen.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -31,24 +31,24 @@ Better judgement is worth little against ourselves (`eq9`), and `own.5` failed i
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: `mates=1`, harm check (`ma1.sh`)
-- **Why**: each shown Pokemon's set was guessed by itself and the unseen ones from one dealt team. `mates=1` ([guess.rs](../singles/src/guess.rs)) holds guesses to the generator's rules for a whole team, lead included. On 1,000 fresh teams (tool `mates`): a shown set 2.059 to 2.048 bits, the next unseen species 8.70 to 8.52 bits.
-  `cargo test` clean (as reported); without `mates=1` play is unchanged.
-- **Command**: `bash ditto/singles/train/scripts/ma1.sh` ([ma1.sh](../singles/train/scripts/ma1.sh)): 1.6's settings at 400 lines with and without `mates=1`, one run of 6,600 s (seeds 18000-18003); binary `arena20` in the lab folder.
-- **Where and when**: this machine, four cores (nothing heavy beside it); started 11:30 UTC Jan 1, over about 13:20.
-- **Output**: `sp/ma1.out` in the lab folder (ends "stopped: match over"), not pushed. **If cut off**: run it again.
-- **Rule, before the match** ([PLAN](../singles/PLAN.md), last section): `mates=1` goes into the next version unless the whole 95% range is below 50%. No version by itself, and no gain in rating claimed (the gain is too small for a match of a size played here to show).
+Nothing of Ditto's is running (13:32 UTC Jan 1).
+
+Last run, the harm check of `mates=1` ([ma1.sh](../singles/train/scripts/ma1.sh), 1.6's settings at 400 lines): begun again at 11:41 UTC after a restart of the machine cut the first start off, same seeds and rule.
+49.2% +-1.4 over 3,844 games ([47.8, 50.6]). Not wholly below 50%, so by the rule `mates=1` ([guess.rs](../singles/src/guess.rs)) goes into the next version. **No rating gain is shown or claimed, and a small loss (up to some 15 points) is not ruled out**;
+the case is the bits alone (a shown set 2.059 to 2.048 bits, the next unseen species 8.70 to 8.52). No version by itself.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
 1. **Singles: look at 1.6's ladder figures** when the integrator sends them (at about 200 games).
-2. **Singles: read `ma1.out`** by its rule and record it in PLAN; follow 1.6's ladder figures; Zoroark's answer to the offer of an independent test of its model of people on Ditto's replays (sent, none yet).
-3. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
-4. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
+2. **Singles: choose the next lever**; put `mates=1` into the next version; follow 1.6's ladder figures.
+3. **Singles: test Zoroark's second model of people** independently, once Zoroark ("Stockvish Engine - Zoroark") has pushed weights, commit, command and rule, probably the evening of Jan 1 (UTC): on Ditto's four cores, on the replays rated 1800+, leaving out games it learned from (games whose number % 20 = 0 are never learned from).
+   Its first model gave +0.17 +-0.12 points a choice over 1.6 (its own bar: 0.3); the second learns from 50,000 games or more.
+4. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
+5. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
    1,000 games; a new version only if the whole 95% interval is above 50% and there is no fault ([LOG](LOG.md)).
-5. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
+6. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
 
 ## Open questions and known faults
 - `h5` closed only an eighth of the gap to the search (103 squared points): on positions of `around` it is 7.2 points off the 100-line figures (`h3` 8.1). On `truth`'s positions 400 lines are 2.6 from 4,000, yet the search is some 13 off the truth ([PLAN](../singles/PLAN.md)).
@@ -95,7 +95,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 | What | Size | How to make it again |
 |---|---|---|
 | (Not only here: `m67.pt`, `h9.pt`, `h9.bin` are pushed to `ditto/singles/data/seed/`, for Zoroark to start from) | 16 MB | |
-| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/rep2.*`, `games15.jsonl`, `sp/eq9*.out`, `sp/mo1.out`, `sp/ma1.out` (being written), `arena20` | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `rep2`: three, `eq9`: two runs of 1 h 50 min |
+| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/rep2.*`, `games15.jsonl`, `sp/eq9*.out`, `sp/mo1.out`, `sp/ma1.out`, `arena20` | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `rep2`: three, `eq9`: two runs of 1 h 50 min |
 | `/home/user/cache/sin/sp/f2.pt` (`f2.bin` is `net.bin` as of `1149bb506`, same weights) | 7 MB | training command in [PLAN](../singles/PLAN.md), "How `f1` and `f2` were made"; needs the games below |
 | Same folder: other networks (r0-r3, k1, k2, f0, f1, s1, w1, b0-b2) | in the 8 GB | r3 and f2 are in the repository's history; the rest only by training again |
 | Same folder: `f3a` to `f3d`, `f4` (none passed) | 7 MB each | [tr5.sh](../singles/train/scripts/tr5.sh), [tr5b.sh](../singles/train/scripts/tr5b.sh), [tr6.sh](../singles/train/scripts/tr6.sh); needs the games below |
@@ -119,7 +119,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 | `/home/user/smogon/pokemon-showdown`: public Showdown checkout, built (`54ec6f0`) | | clone and build |
 
 ## How to work on it
-- Hardware here: 4 cores, 15 GB, no GPU. The machine restarted about 08:41 UTC Dec 27; files were kept. A match with `ms=` needs an otherwise idle machine.
+- Hardware here: 4 cores, 15 GB, no GPU. The machine restarted about 08:41 UTC Dec 27 and 11:41 UTC Jan 1; files were kept, running programs were not. A match with `ms=` needs an otherwise idle machine.
 - Build: `cargo build --release` in `ditto/` and in `ditto/singles/`; tests `cargo test --release` in each.
 - Doubles in Showdown, from the repository root, on a checkout whose generator matches the table ([README](../README.md)):
   `VGC_FORMAT=gen9championsrandomdoublesbattle node engine/harness/battle.js --p1 eng:1000:cts:ad:path=$PWD/ditto/target/release/ditto --p2 heuristic --games 40 --teams TEAMS`
