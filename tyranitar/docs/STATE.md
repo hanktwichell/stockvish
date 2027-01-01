@@ -41,11 +41,7 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
   v1.7's search inside the ladder program). Against v1.14, complete games at 2 s: **797.0 of 1,600 = 49.8% ± 2.5, z -0.15** (open 48.6%, hidden 51.0%, 800 each,
   0 faults). Not above half, so no 3,200 extension. The arena total (52.56% ± 2.16; everything known, same random fours) did not carry over; the difference is
   itself within chance. **The question to the owner about shipping Salamence's program is withdrawn.** `tyranitar/tools/second.patch` stays only as a record.
-- **Where their edge may lie:** with everything known, same random fours, 2 s, their network search WITHOUT its people predictor scored 51.5% ± 3.1 against v1.14
-  (`S/w18/mv.txt`), near even, yet 53.4 to 54.6 at Versus. So: its people predictor and habits, preview (about 1.5 points, hidden sheets, within error) or hidden
-  information. Versus's rounds 1-5 against 6-10 show no growing memory gain.
-- **Predictor diagnosis done** (`S/w19/who.sh`, ended 17:50 Jan 1; same 800 games as `mv.txt`, their people predictor and habits on): **48.5% ± 3.0** for Salamence,
-  against 51.5 ± 3.1 off: **no sign the predictor is the source of its edge.** Caveats: this run had no AMX, `mv.txt` probably had; no memory of earlier games here.
+- **Predictor diagnosis** (`S/w19/who.sh`): with their people predictor and habits on, Salamence scored 48.5% ± 3.0 (off 51.5 ± 3.1): **no sign it is the edge.**
 - **Full games without memory** (`S/w20/all.sh`, ended about 21:00 Jan 1; Salamence v1.7 built from `a8775b4bb`, 100 tournament teams, 2 s): v1.14 open 379/800
   (**47.4% ± 3.5**), hidden 363/800 (**45.4% ± 3.5**), together 742/1,600 = **46.4% ± 2.5**, no faults. Same loss as at Versus (46.6 open, 45.4 hidden), so memory of
   earlier games and the teams don't explain it: by the rule it lies in **preview or hidden information**. **This is now the home test for v1.15 candidates against
