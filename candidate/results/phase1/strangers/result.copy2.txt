@@ -1,0 +1,23 @@
+copy2: twin 92.56, seen 92.92, 80000 games a side counted
+  seen less twin (THE NUMBER): +0.35 ± 0.26 [0.09, 0.62]
+ lower end 0.090, needed -1: HOLDS
+ deciding nothing:
+  first 20 games: -0.28 ± 0.52 [-0.80, 0.24]
+  games 21 to 50: +0.47 ± 0.47 [0.01, 0.94]
+  last 50 games: +0.54 ± 0.36 [0.18, 0.89]
+  open: +0.48 ± 0.36 [0.13, 0.84]
+  closed: +0.23 ± 0.39 [-0.17, 0.62]
+  machines, parts 0 to 9: +1.0 +0.1 +0.2 +0.2 -0.3 +0.9 +0.7 +0.8 -0.5 +0.6
+  trust by game number: middle of the way (0 none, 7 all), share of runs that lean at all, share of predicted turns with another move than the safe one
+   games   1 to   1: 0.00    0%  0.0%
+   games   2 to   2: 2.60   53%  15.3%
+   games   3 to   3: 3.22   67%  17.4%
+   games   4 to   4: 3.49   74%  19.4%
+   games   5 to   5: 3.60   76%  19.6%
+   games   6 to   6: 3.69   78%  20.3%
+   games   7 to  10: 3.89   84%  21.3%
+   games  11 to  20: 4.21   89%  22.2%
+   games  21 to  35: 4.70   94%  24.4%
+   games  36 to  50: 5.01   96%  25.5%
+   games  51 to  75: 5.24   97%  26.7%
+   games  76 to 100: 5.52   98%  28.4%

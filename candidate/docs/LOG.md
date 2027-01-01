@@ -3905,3 +3905,13 @@ Its commit `0c0818a24`, 1,600 games a file, checksums the same here, unread. Hel
 
 ## 12:06: all spare runs of `copy2` are in
 Helper 4 added runs 384 to 399 (1,600 games a file, checksums the same, program not stopped, its count at 367). Parts 4, 5 and 9 now hold spare runs: 16, 24 and 12 of them. Left: the last chunks of nine parts, until about 13:45 UTC.
+
+
+## 13:49: `copy2` HOLDS: +0.35 ± 0.26 [0.09, 0.62] against a people-like player, needed a lower end of at least -1
+One look by track 1 (13:48), raw files pushed unread before it; recounted here with another program from the branches' files: twin 92.56, `seen` 92.92, difference +0.355 [0.091, 0.619], resampled [0.089, 0.608], 80,000 games a side, none missing or double, all 20 files the same bytes as track 1's ([`result.copy2.txt`](../results/phase1/strangers/result.copy2.txt), [`recount.copy2.txt`](../results/phase1/strangers/recount.copy2.txt)).
+
+**What it says and what it doesn't.** The question was harm, and there is none. The gain is a third of a point against one player that both sides beat 93% of the time, in the simulator, at fixed steps. Described only: nothing gained in the first 20 games of a run (-0.28 ± 0.52), closed sheets not shown (+0.23 ± 0.39). From the gain check still: not shown against Metagross, not shown with closed sheets, about one chance in five that a repeat would land under 3.
+
+**The spare runs** (track 1 asked): part 4's runs 384 to 399 and part 5's 456 to 479 were played on track 5's machine, part 9's 788 to 799 on track 2's; both arms of a run on one machine; they were added before the slower machine began them, so no run exists in two copies and none was chosen; all unread. The blocks stand in the parts byte for byte as the free machines pushed them. Helper 4's program had two check sums because its machine changed with the restart; each build played the fixed games the same before it went on.
+
+**Next: `switcher2`**, the stranger who changes players after three games. The split over 14 machines is in [`SWITCHER2.md`](../tracks/port/SWITCHER2.md), written before its first game: about 10.3 hours, so toward 00:30 to 01:30 UTC. Further spare runs only after a line here.
