@@ -21,3 +21,4 @@ Raw files committed first (`97f58a08`); output in `result.txt`. Set A: 3,000 of 
 - Jan 1, 13:51. `spare.sh` at the commit named for it ignores `CHUNK`; told the builder, moved to `bdad724950` with their word.
 - Jan 1, 14:12 to 16:59. `switcher2`, runs 824 to 943. Runs 1296 to 1415 since 17:00.
 - Jan 1, 18:19. Hourly copies of unfinished runs start; `NOW.md` written.
+- Jan 1, 19:25. Two more spare jobs of `switcher2` from the builder, 792 to 823 and 1252 to 1295, queued behind the others; hourly copies cover them.
