@@ -1,4 +1,4 @@
-# Track 5: where things stand (handover). Updated Jan 1 19:28 UTC
+# Track 5: where things stand (handover). Updated Jan 1 21:27 UTC
 
 A new session can take over from this page. Reports go to the builder only (session_012Cc21XYDz7tqqmuCY71YFC). The rules in `candidate/tracks/README.md` bind. No score is opened here.
 
@@ -10,7 +10,7 @@ Rule 2 dropped at the pre-check; rule 1 stopped on its price (loses 1.82 [1.09, 
 |---|---|---|
 | 2668 to 2831 | helper 5 | sent, checked by the builder (`e06648ac7`) |
 | 3696 to 3775 | helper 7 | sent Jan 1 19:19 |
-| 1784 to 1887 | helper 3 | playing since Jan 1 19:18; wanted before 22:20 |
+| 1784 to 1887 | helper 3 | sent Jan 1 21:27 |
 | 3132 to 3179 | helper 6 | queued Jan 1 19:25, starts by itself after the job above; wanted before 23:10 |
 
 - The fourth job (detached; output `/root/spare4.txt`): `until sed -n "/runs 1784 to 1887 of/,\$p" /root/spare3.txt | grep -q "ALL PLAYED"; do sleep 15; done; sleep 15; CHUNK=48 bash /root/hand/candidate/tracks/port/spare.sh /root/t1/candidate/tracks/port switcher2 3132 3180 /root/spare` (after a restart, if job 3 is sent: the spare.sh part alone).
