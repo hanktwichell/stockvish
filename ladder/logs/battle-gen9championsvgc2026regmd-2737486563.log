@@ -1,0 +1,130 @@
+|t:|1798827630
+|gametype|doubles
+|player|p1|Opponent|101|2050
+|player|p2|StockvishTyranitar|265|2076
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798827638
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Volcarona|Volcarona, L50, F|192/192
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798827653
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Kangaskhan|Hammer Arm|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|93/207
+|-unboost|p1a: Kangaskhan|spe|1
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|41/207
+|-unboost|p1a: Kangaskhan|spe|1
+|-hitcount|p2b: Kingambit|2
+|move|p2a: Volcarona|Struggle Bug|p1a: Kangaskhan|[spread] p1a,p1b
+|-crit|p1a: Kangaskhan
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1a: Kangaskhan|78/100
+|-damage|p1b: Farigiraf|67/100
+|-unboost|p1a: Kangaskhan|spa|1
+|-unboost|p1b: Farigiraf|spa|1
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|1/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|25/100|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798827667
+|move|p1a: Kangaskhan|Hammer Arm|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Kangaskhan|spe|1
+|faint|p2b: Kingambit
+|move|p1b: Farigiraf|Psychic Noise|p2a: Volcarona
+|-damage|p2a: Volcarona|165/192
+|-start|p2a: Volcarona|move: Heal Block
+|move|p2a: Volcarona|Struggle Bug|p1b: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1a: Kangaskhan|63/100
+|-damage|p1b: Farigiraf|0 fnt
+|-unboost|p1a: Kangaskhan|spa|1
+|faint|p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798827670
+|switch|p2b: Dragonite|Dragonite, L50, M|172/172
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|3
+|
+|t:|1798827683
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Volcarona|Protect|p2a: Volcarona
+|-singleturn|p2a: Volcarona|Protect
+|move|p1b: Torkoal|Eruption|p2b: Dragonite|[spread] p2b
+|-activate|p2a: Volcarona|move: Protect
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|129/172
+|move|p1a: Kangaskhan|Double-Edge|p2b: Dragonite
+|-damage|p2b: Dragonite|17/172
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-hitcount|p2: Dragonite|2
+|-damage|p1a: Kangaskhan|43/100|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p2a: Volcarona|move: Heal Block
+|upkeep
+|
+|t:|1798827683
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|4
+|
+|t:|1798827689
+|move|p2a: Volcarona|Protect||[still]
+|-fail|p2a: Volcarona
+|move|p1a: Kangaskhan|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|57/197
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|27/197
+|-hitcount|p2b: Basculegion|2
+|move|p1b: Torkoal|Eruption|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Volcarona|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Volcarona
+|faint|p2b: Basculegion
+|
+|win|Opponent

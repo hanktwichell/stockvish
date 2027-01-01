@@ -1,0 +1,138 @@
+|t:|1798827783
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1984
+|player|p2|Opponent|266|1939
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798827791
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p1b: Excadrill|Excadrill, L50, F|187/187
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798827797
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Basculegion|Aqua Jet|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|59/187
+|move|p1b: Excadrill|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Basculegion|93/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|195/207|[from] Sandstorm
+|-heal|p1b: Excadrill|70/187|[from] Grassy Terrain
+|-heal|p2b: Basculegion|100/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798827798
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|turn|2
+|
+|t:|1798827800
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Froslass|Blizzard|p1b: Excadrill|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|69/207
+|-damage|p1b: Excadrill|0 fnt
+|-status|p1a: Rillaboom|frz
+|faint|p1b: Excadrill
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|81/207 frz|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798827801
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798827806
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|cant|p1a: Rillaboom|frz
+|move|p2a: Froslass|Blizzard|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2b: Basculegion|Last Respects|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798827806
+|switch|p1a: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|4
+|
+|t:|1798827809
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Sneasler|Rock Slide|p2a: Regidrago|[spread] p2a,p2b
+|-damage|p2a: Regidrago|77/100
+|-damage|p2b: Basculegion|71/100
+|move|p2b: Basculegion|Wave Crash|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|-damage|p2b: Basculegion|41/100|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|176/187|[from] Sandstorm
+|-damage|p2a: Regidrago|71/100|[from] Sandstorm
+|-damage|p2b: Basculegion|35/100|[from] Sandstorm
+|-heal|p1b: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p2a: Regidrago|77/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|41/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798827811
+|move|p1b: Sneasler|Rock Slide|p2a: Regidrago|[spread] p2a
+|-miss|p1b: Sneasler|p2b: Basculegion
+|-damage|p2a: Regidrago|55/100
+|move|p2a: Regidrago|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|67/187
+|move|p2b: Basculegion|Last Respects|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Opponent
