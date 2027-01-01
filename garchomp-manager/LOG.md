@@ -1511,3 +1511,6 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Checked on the branches:** all eight helpers, both tracks with parts and the four spare machines hold hourly copies since 18:18 to 18:20; STATE and DECISIONS are from 18:21 (twelve missing entries added), pages of all six tracks from 18:20 to 18:21.
 - **Later:** from the copies' line counts, the spare runs still to come and about 1,250 games an hour I get the slowest parts (2, 6, 7) done about 01:30 to 02:00 UTC, the builder says about 01:30; not 23:45. Reading and recount after that, so about 02:00 to 03:00. More spare runs for the machines that get free first are fine by me under the conditions of 07:53 (Jan 1): who plays what is written down before the first game, no score seen.
 - The builder took on both holes in the real test's runner (its DECISIONS, 18:18).
+
+## 2027-01-01 18:26: the locked teams lie on one machine only
+- The builder keeps the 100 locked teams on its own machine on purpose (public repo). That machine went down today. Asked: can exactly the same teams be drawn again from the repo, checked by their sha256? Nothing is to be pushed in the clear. Hourly copies beside the timed tests: no objection, they cost both sides the same.
