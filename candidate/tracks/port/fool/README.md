@@ -4,8 +4,8 @@
 
 **Who plays**
 - **The victim:** the learner that would be shipped (`../real/read.rs`) in `g4` in the simulator, and its twin without it. Both keep `g4`'s own memory, and both are told only what Showdown's log shows.
-- **The copy:** bar 2's exact copy, with the settings chosen there (six questions, trust 0.75). Against the reader it holds the reader too, with all its victim has learned after every turn and every game. Only the dice are its own.
-- **The student:** bar 2's student, no copy, learning after every game.
+- **The copy:** bar 2's exact copy, with the settings chosen there (six questions, trust 0.75). Against the reader it holds the reader too, with all its victim has learned after every turn and every game. Only the dice are its own. What it has learned is never told to it: its victim's own state is put in its place, and the program can check before every question that both are the same, byte for byte (`CHECK=1`, used in the small games that `run.sh` plays first).
+- **The student:** bar 2's student, no copy, learning after every game. As in bar 2 it is told its victim's exact choice after every turn, which no opponent on Showdown sees: that makes it stronger than a real one.
 - Steps are fixed, in the proportion of bar 2's 10 s against 2 s: the victim 1,800 a move; the exploiters 9,000 in all (the copy six times 900 and 3,600 of its own).
 
 **How many.** One pair of development teams throughout a run, since with new teams there is nothing to read. Runs on the same teams count as one; half open, half closed sheets; both arms meet the same teams, seats and first dice. Sizes and seeds: `size.txt`.
@@ -25,9 +25,10 @@ Track 1's page named 20,000 games a side as a proposal. The exploiters search fi
 **When:** after the real test, which costs a third as much and is likelier to end the road; before the deciding match.
 
 **What they can't show:** anything about an exploiter who knows how the reader learns and plans games ahead to mislead it. Neither of the two does that: the copy only uses what the reader would play *now*. And it is the simulator at fixed steps, not Showdown with a clock.
+- The learner keeps the turns of the last 100 games only; its trust in itself and its counts of kinds of replies rest on all games. So the copy's 100 games never meet that limit, the student's second hundred does.
 
 **The program** (`make.py`): bar 2's own, and every change stands in that file, each fitted exactly once. It also serves bar 2 of the final test if a build with the reader is frozen (`g3read`: as bar 2 has its victim, and the reader).
 
-**State:** see the log of Jan 1. Before the first game on ten machines: `src.sum` and `same.sum`, and a trial of the runner.
+**Checked** (Jan 1): with bar 2's victim (`g3`) the program plays bar 2's own games: 80 of 80 with the student, 80 of 80 with the copy. First meetings with and without the reader are the same in 240 of 240 games. Copy and victim have learned the same before every question of 20 games; a program made wrong on purpose is caught. **Still missing** before the first game on ten machines: `same.sum` (made on a machine with AMX) and the speed there.
 
 Play: `bash run.sh STAGE PART WORKDIR [HUBW]`. Read: `python3 fool.py DIR STAGE`.

@@ -1,12 +1,12 @@
 diff --git a/engine/harness/engine_player.js b/engine/harness/engine_player.js
-index 1b5f630fc8..75f2f171e9 100644
+index 1b5f630fc8..7d505911df 100644
 --- a/engine/harness/engine_player.js
 +++ b/engine/harness/engine_player.js
 @@ -19,6 +19,8 @@
  //   by=NAME    with mem=: the memory is shared with other engines; our own results and turn 1s are NAME's only
  //   op         with mem=: on turn 1 the opponent is expected to do what it did on turn 1 of its earlier games with the
  //              same leads (`oppOpenings` in the state, src/search/human.rs `Openings`); op=2 in preview's turn-1 look too
-+//   rd=DIR     what earlier games against this opponent, with both sixes as now, taught of its replies: a file each in DIR,
++//   rd=DIR     what earlier games against this opponent, with both sixes and the sheets as now, taught of its replies: a file each in DIR,
 +//              named by a hash (salamence/src/read.rs; the log's word for a reply: harness/shown.js). Needs ad; the engine keeps the files
  //   hb         with mem=: on turn 2, what each of the opponent's Pokémon chose in earlier games moves the prediction
  //              too (`oppHabits` in the state, src/search/human.rs `Habits`); hb=all on every later turn as well
@@ -23,12 +23,12 @@ index 1b5f630fc8..75f2f171e9 100644
    }
  }
  
-+/** The file of `rd=DIR` for this opponent with both sixes; '' if the log doesn't tell. No name stands in it. */
-+function readFile(dir, opp, ours) {
++/** The file of `rd=DIR` for this opponent with both sixes and this kind of sheets; '' if the log doesn't tell. No name stands in it. */
++function readFile(dir, opp, ours, sheets) {
 +  if (!opp || !ours.length || /\s/.test(dir)) return '';
 +  const {sixKey} = require('./opp_memory');
 +  fs.mkdirSync(dir, {recursive: true});
-+  const key = JSON.stringify([toIDLocal(opp.name), sixKey(opp.preview), sixKey(ours)]);
++  const key = JSON.stringify([toIDLocal(opp.name), sixKey(opp.preview), sixKey(ours), sheets]);
 +  return path.join(dir, require('crypto').createHash('sha256').update(key).digest('hex').slice(0, 32) + '.read');
 +}
 +
@@ -48,7 +48,15 @@ index 1b5f630fc8..75f2f171e9 100644
  function oppIdentity(ctx) {
    const lines = (ctx.log && ctx.log()) || [];
    const foe = ctx.side === 'p1' ? 'p2' : 'p1';
-@@ -492,13 +517,14 @@ function enginePlayer(o = {}) {
+@@ -405,6 +430,7 @@ function enginePlayer(o = {}) {
+   const stats = {decisions: 0, engine: 0, fallbacks: 0, rejected: 0, illegal: 0, corrected: 0, errors: 0, timeouts: 0,
+     crashes: 0, restarts: 0, ms: 0, slowest: 0, lastError: '', lastInfo: ''};
+   let eng = null;
++  let learning = null; // rd=: the engine's work after the last game
+   let mover = null;   // the engine that chooses the moves, with mv=
+   const mem = o.memory ? new (require('./opp_memory').OppMemory)(o.memory) : null;
+ 
+@@ -492,13 +518,14 @@ function enginePlayer(o = {}) {
      if (m.who) state.oppWho = m.who;
      const json = JSON.stringify(state);
      const pv = !!request.teamPreview;
@@ -65,7 +73,7 @@ index 1b5f630fc8..75f2f171e9 100644
        const req = request;
        if (req.active && !req.forceSwitch) {
          const lines = ctx.log() || [];
-@@ -507,7 +533,9 @@ function enginePlayer(o = {}) {
+@@ -507,7 +534,9 @@ function enginePlayer(o = {}) {
          if (m.askedTurn && m.askedTurn < turn) {
            const did = oppDid(lines, ctx.side === 'p1' ? 'p2' : 'p1', m.askedTurn);
            if (did) pre = `oppdid game ${m.gid} ${did.join(' ')}\n`;
@@ -75,15 +83,25 @@ index 1b5f630fc8..75f2f171e9 100644
          m.askedTurn = turn;
        }
      }
-@@ -545,6 +573,7 @@ function enginePlayer(o = {}) {
+@@ -524,6 +553,8 @@ function enginePlayer(o = {}) {
+         if (o.moverPreview) await e2.send(`teampreview ${json} movetime ${o.moverPreview} threads 1\nisready\n`, l => l === 'readyok', o.moverPreview + o.slack);
+       } catch (err) { stats.lastError = 'mover: ' + err.message; }
+     }
++    // (the engine may still be learning from the last game: it answers one question at a time)
++    if (o.read && learning) await learning;
+     if (!r) r = parseResponse(await (await engine()).send(cmd + 'isready\n', l => l === 'readyok', budget + o.slack));
+     stats.ms += Date.now() - t0;
+     stats.slowest = Math.max(stats.slowest, Date.now() - t0);
+@@ -545,6 +576,8 @@ function enginePlayer(o = {}) {
        m.mode = m.random || o.mode === 'ots' && !(ctx.oppSheet && ctx.oppSheet.length) ? 'cts' : o.mode;
        m.sb = new StateBuilder(ctx, m.mode);
        if (o.who) m.who = whoIs(o.who, oppIdentity(ctx));
-+      if (o.read && !m.random) m.readFile = readFile(o.read, oppIdentity(ctx), ourPreview(ctx));
++      // without its folder it plays on without reading
++      try { if (o.read && !m.random) m.readFile = readFile(o.read, oppIdentity(ctx), ourPreview(ctx), m.mode); } catch (e) { stats.lastError = 'read: ' + e.message; }
        // per-opponent memory (mem=FILE): what this player showed with this team in earlier games. Open sheets need it too:
        // the sheet says nothing of what they bring, lead and choose, and a best-of-three meets the same team again
        const opp = mem && oppIdentity(ctx);
-@@ -567,6 +596,7 @@ function enginePlayer(o = {}) {
+@@ -567,6 +600,7 @@ function enginePlayer(o = {}) {
      // (the engine would answer the same).
      const trapped = hiddenRejection(ctx.error);
      if (trapped) stats.trapped = (stats.trapped || 0) + 1;
@@ -91,20 +109,22 @@ index 1b5f630fc8..75f2f171e9 100644
      if (ctx.error && !trapped) {
        why = 'rejected by Showdown: ' + ctx.error;
        stats.rejected++;
-@@ -632,7 +662,11 @@ function enginePlayer(o = {}) {
+@@ -632,7 +666,13 @@ function enginePlayer(o = {}) {
    // at the game's end, add what the opponent showed to the memory
    async function endGame(ctx, result) {
      for (const e of [eng, mover]) if (ctx && ctx.memo && ctx.memo.gid && e && e.alive) {
 -      try { await e.send(`endgame ${ctx.memo.gid}\nisready\n`, l => l === 'readyok', 5000); } catch {}
 +      // (the last turn's reply too: no later choice tells of it)
 +      try {
-+        const said = await e.send(`${replyLine(ctx.memo, ctx.side, ctx.log() || [])}endgame ${ctx.memo.gid}\nisready\n`, l => l === 'readyok', 5000);
++        const answer = e.send(`${replyLine(ctx.memo, ctx.side, ctx.log() || [])}endgame ${ctx.memo.gid}\nisready\n`, l => l === 'readyok', 5000);
++        learning = answer.catch(() => {});
++        const said = await answer;
 +        ctx.memo.learned = said.find(l => l.startsWith('info read ')) || ctx.memo.learned;
 +      } catch {}
      }
      if (!mem || !ctx || !ctx.log) return;
      try {
-@@ -719,6 +753,7 @@ function single(spec) {
+@@ -719,6 +759,7 @@ function single(spec) {
        o.memWeights = {decay, same, ...(lost === undefined ? {} : {lost}), ...(other === undefined ? {} : {other: +other})};
      }
      else if (p === 'op' || p === 'op=2') o.openings = p === 'op' ? 1 : 2;
@@ -112,7 +132,7 @@ index 1b5f630fc8..75f2f171e9 100644
      else if (p === 'bk') o.backs = true;
      else if (p === 'um') o.unmoved = true;
      else if (/^by=\w+$/.test(p)) o.by = p.slice(3);
-@@ -735,6 +770,7 @@ function single(spec) {
+@@ -735,6 +776,7 @@ function single(spec) {
      else if (p.startsWith('ms=')) o.moverEnv = {SAL_SET: p.slice(3).replace(/,/g, ':')};
      else if (p.startsWith('slack=')) o.slack = +p.slice(6);
      else if (/^pv=\d+$/.test(p)) o.previewTime = +p.slice(3);

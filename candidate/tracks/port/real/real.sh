@@ -3,7 +3,7 @@
 # Parts belong to branches as in ../run.sh: 0 claude/garchomp-track-1, 1 to 8 claude/garchomp-helper-1 to 8 (they name HUBW, the work folder whose keep/ holds everything on their branch), 9 claude/garchomp-track-6.
 # 40 runs of 100 games, each in both arms at the same time on the same machine: 20 against Metagross's search with n76 (even parts), 20 against Salamence's with a64 (odd parts). A part is four runs: two pairs of teams, each from both sides, one pair open, one closed.
 # Goes on after a stop, with the next game. Shows no score. Raw files go unread to the machine's own branch after every run. ALL DONE is written only once the branch holds the same bytes.
-# TRY=1: two games a run, trial seed, nothing is sent; SMALL=1 with it: on a machine without AMX.
+# TRY=1: two games a run (or GAMES), trial seed, a folder of its own (WORKDIR/try), nothing is sent; SMALL=1 with it: on a machine without AMX.
 set -e; cd "$(dirname "$0")"; H=$PWD; K=${1:?}; W=${2:?}; V=; [[ $W = /* && ${3:-/} = /* ]] || { echo "full paths, please"; exit 1; }; mkdir -p "$W"; RO=$(git rev-parse --show-toplevel); [[ $K =~ ^[0-9]$ ]]; [ $(nproc) -ge 4 ]
 case $K in 0) ME=claude/garchomp-track-1;; 9) ME=claude/garchomp-track-6;; *) ME=claude/garchomp-helper-$K;; esac
 if [ "$TRY" != 1 ]; then if [ $K = 0 ] || [ $K = 9 ]; then [ "$(git branch --show-current)" = $ME ] || { echo "part $K is played on $ME"; exit 1; }
@@ -22,7 +22,7 @@ M=$H/../../../match; B=$T/book/book.json; BASIC=floor=1:pfloor=1:learn=1:people=
 export SHOWDOWN_DIR=$T/sd/pokemon-showdown TEAMS=$T/m02/metagross/teams/dev.txt OURS=$T/g5/engine NEW_BIN=$X NEW_NET=$N/r8.bin NEW_SET=$BASIC:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own:w8=1 OLD_BIN=$X OLD_NET=$N/a64.bin OLD_SET=$BASIC
 export OURS_OTS=eng:2000:ots:pv=6800:ad:mem=MEM:mw=0.9/8/0.35@0.8:own:op:again=700:path=$M/new.sh OURS_CTS=eng:2000:cts:pv=6800:ad:mem=MEM:mw=0.9/8@0.8:own:op:bk:tp=$B:again=700:path=$M/new.sh
 if [ $((K % 2)) = 0 ]; then G=mg; export FOE=$T/m02/engine FOE_OTS=eng:2000:ots:pv=8000:ad:path=$W/mg.sh FOE_CTS=eng:2000:cts:pv=8000:ad:tp=$B:path=$W/mg.sh SEED=920101; else G=sal; export FOE=$T/g5/engine FOE_OTS=eng:2000:ots:pv=6800:ad:path=$M/old.sh FOE_CTS=eng:2000:cts:pv=6800:ad:tp=$B:path=$M/old.sh SEED=920102; fi
-export GAMES=100; [ "$TRY" != 1 ] || export GAMES=2 SEED=920100; O=$W/real/$G; mkdir -p $O; export OUT=$O; A=$((K / 2 * 4)); ST=$O/status.$K.txt; say() { echo "$(date -u '+%d %H:%M') real $*" | tee -a $ST; }
+if [ "$TRY" = 1 ]; then export GAMES=${GAMES:-2} SEED=920100; O=$W/try/$G; else export GAMES=100; O=$W/real/$G; fi; mkdir -p $O; export OUT=$O; A=$((K / 2 * 4)); ST=$O/status.$K.txt; say() { echo "$(date -u '+%d %H:%M') real $*" | tee -a $ST; }
 # save: packs, sends, fetches the branch and compares; fails if it doesn't hold the same bytes
 save() { [ "$TRY" != 1 ] || return 0; local r=$W/send f p; mkdir -p $r; for f in $O/{twin,read}.*.jsonl; do xz -9c $f > $r/$G.$(basename $f).xz; done; cp $ST $r/$G.status.$K.txt; [ ! -s $O/err.txt ] || xz -9c $O/err.txt > $r/$G.err.$K.txt.xz
   if [ -n "$V" ]; then p=swarm; python3 $RO/candidate/lab/swarm/hub.py $V $RO $ME $ME put $r/* >> $W/push.txt 2>&1 || return 1

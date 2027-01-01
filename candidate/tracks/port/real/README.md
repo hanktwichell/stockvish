@@ -14,7 +14,16 @@
 | Extra time | under 5 ms a move, under 2 s after a game | 0.05 ms a move; after game 100 not seen yet |
 | The runner: stop and go on, both arms, two seconds a move | no fault | to be tried |
 
+## Limits to know
+- **One file for each opponent, both sixes and the kind of sheets.** A new build, a new network or new settings must start with an empty folder: what was learned rests on the answers the old one gave.
+- **Two games at once** against the same opponent with the same sixes: the one that ends later overwrites what the other learned. Nothing breaks, one game's lesson is lost.
+- **The turns of the last 100 games are kept**; the trust in itself and the counts of kinds of replies rest on all games.
+- Without its folder, or with a broken file, it plays on without reading.
+
+## Errors found
 Two errors came out in the first check and were mended before it was passed: a team with a Zoroark after its unmasking, and a Tatsugiri swallowed by Dondozo while it had chosen a switch.
+
+Track 1 read everything on Jan 1, before any counted game ([its review](https://github.com/hanktwichell/stockvish/blob/claude/garchomp-track-1/candidate/tracks/1/REVIEW.md)), and found nothing wrong in the learning or the rules, but faults in what plays and reads the tests. All are mended: a trial and the real run shared a folder; the one look accepted a reader that had never learned, and named no fault in its verdict; a stop between two steps could lose what was learned; an unwritable folder would have cost a move; in a best of three the next game could find the program still learning; and in the tests against fooling the copy would have stopped in ordinary games.
 
 ## The real test. Rule written Jan 1, 2027, before any counted game and before any score of `copy2` or `switcher2`
 **Played only if** both of those hold. The manager's go is given (Jan 1, 05:56 UTC) on that condition: it starts without waiting, and its games count only once the manager has counted `switcher2` from the raw files. The two tests against fooling ([`../fool/`](../fool/README.md)) come after it; track 1's `PORT.md` had them before it, but they cost several times as much and are less likely to end the road.
