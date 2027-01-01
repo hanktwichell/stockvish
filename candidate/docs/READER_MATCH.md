@@ -44,7 +44,7 @@ Counted from the 22,457 recorded ladder games of all our bots, Dec 20 to 27 (`me
 - **Hours:** bar 2 itself doesn't get longer. Before the freeze: about three hours of mine, and the two tests against fooling, which were due anyway.
 - **It fits**, if `switcher2` is read tonight; the dates are in section 6.
 
-## 6. Order and hours, if `copy2` (about 13:00 UTC today) and `switcher2` (about 22:30 UTC) hold
+## 6. Order and hours, if `copy2` (about 13:45 UTC on Jan 1) and `switcher2` (between 23:30 and 02:00) hold
 | Step | Size | Hours on ten machines | Dropped if |
 |---|---|---|---|
 | Real test, real Showdown, against Metagross's search and Salamence's ([rule](../tracks/port/real/README.md)) | 4,000 games a side, 40 runs | about 3 | middle under +1 |
@@ -52,8 +52,8 @@ Counted from the 22,457 recorded ladder games of all our bots, Dec 20 to 27 (`me
 | Against fooling, the student, simulator | 16,000 games a side, 8,000 count | about 10 | the same |
 | Deciding match | 16,000 games a side | about 12 | lower 99% end not above 0 |
 
-- **30 hours in all:** from tonight 22:30 to about Jan 3, 05:00 UTC. The last start of the deciding match is Jan 4, so there is a day to spare.
-- **The hours of the two tests against fooling are reckoned, not measured:** from the stages played so far, with exploiters that search five times as long as the victim. A trial on one of our fast machines will tell.
+- **The deciding match can start on Jan 3, about 06:00 to 10:00 UTC,** after both fooling tests (done about 20:00 to 24:00 on Jan 2) and `g4`'s strength test. The last start is Jan 4, so there is more than a day to spare.
+- **The hours of the two tests against fooling are measured** (Jan 1, 07:45, track 4's machine): 47 seconds a game with four at once, the same for copy and student and for both arms. Our slowest machine needs about half as long again.
 - **The real test goes first,** other than in track 1's paper: it costs a third as much and is likelier to end the road.
 - **`g4`'s strength test comes before everything of the reader's from Jan 3 on** (manager, Jan 1, 05:56 UTC; rule: [`STRENGTH_G4.md`](STRENGTH_G4.md), about 6 hours on ten machines). If hours or machines collide, the reader waits; if that costs it Jan 4, it is out.
 - **When to give up:** if a deciding match can't start by Jan 4, or if anything above fails, `g4` without the reader is frozen on Jan 8. A reader that passes too late isn't squeezed in.
