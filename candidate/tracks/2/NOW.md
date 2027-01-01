@@ -15,20 +15,20 @@ Since then this machine plays jobs for the builder. **Nobody reads a score in th
 | Spare runs `switcher2` 1296 to 1415 (helper 2) | done 19:44, sent | `raw/spare/` (`caf0ecf22`) |
 | Spare runs `switcher2` **432 to 471 (track 1)** | done 20:49, sent | `raw/spare/`, commit `f6e98757` |
 | Spare runs `switcher2` **792 to 823 (helper 1)** | playing since 20:50, about 21:35 to 21:45; wanted by 22:30 | hourly copy in `raw/hourly/` |
-| Spare runs `switcher2` **1252 to 1295 (helper 2)** | after that, about 22:35 to 22:55; wanted by 22:55, so tight | as above |
+| Spare runs `switcher2` **1268 to 1295 (helper 2)** | after that, about 22:15 to 22:30; wanted by 22:45. Cut on the builder's order at 20:50: helper 2 plays 1252 to 1267 itself, **don't play them here** | as above |
 | Fault search of `g4`, job `cleanh`, units 2601 to 2800 | **paused** after unit 2618; 18 units, 1,800 games, no fault | `raw/cleanh/`, unopened |
 
 ## Running now on the machine
 1. **The spare runs:** `setsid nohup bash /root/spare3.start.sh > /root/spare3.txt 2>&1 &` (`tools/spare3.start.sh`; it is the loop of `../port/SWITCHER2.md`, and waits first for the fault search to have stopped). Program: worktree `/root/t1` at `f78fcbf9c`; script `spare.sh`: worktree `/root/hand` at `bdad724950` (not `d93e453d81`, which ignores `CHUNK`). Must print "same program b7672f8d82cf". Output `/root/spare/spare/switcher2.FIRST-END.{seen,twin}.txt`, then `.xz`. Nothing heavy beside it.
-   The last two jobs are a second loop, output `/root/spare4.txt`; it waits by itself for the end of 432 to 471 (order: `candidate/docs/LOG.md` on the builder's branch, `8eda3d9595`):
-   `setsid nohup bash -c 'until sed -n "/runs 432 to 471 of/,\$p" /root/spare3.txt | grep -q "ALL PLAYED"; do sleep 15; done; sleep 15; for j in "792 824" "1252 1296"; do CHUNK=48 bash /root/hand/candidate/tracks/port/spare.sh /root/t1/candidate/tracks/port switcher2 $j /root/spare || break; done' > /root/spare4.txt 2>&1 < /dev/null &`
-2. **The hourly copy** of the unfinished files: `/root/hourly.sh` (from `1d5d3fa2d`, `candidate/tracks/port/`), log `/root/hourly.txt`, called `bash /root/hourly.sh track:2 FILE...` with the four unfinished jobs' `/root/spare/spare/switcher2.FIRST-END.*.txt` in quotes and both output files, ends with `touch /root/hourly.stop`.
-3. **A watcher** of the session (`tools/spare3.wait.sh FIRST-END 3` or `4`, the number of the output file, 85 minutes at most, then again). When a job is packed it commits both files unopened to `raw/spare/` and pushes. A machine whose session idles without one can go down.
+   792 to 823 plays on alone, output `/root/spare4.txt` (its loop was ended on purpose at 20:51). The last job waits for its end, output `/root/spare5.txt`:
+   `setsid nohup bash -c 'until sed -n "/runs 792 to 823 of/,\$p" /root/spare4.txt | grep -q "ALL PLAYED"; do sleep 15; done; sleep 15; CHUNK=28 bash /root/hand/candidate/tracks/port/spare.sh /root/t1/candidate/tracks/port switcher2 1268 1296 /root/spare' > /root/spare5.txt 2>&1 < /dev/null &`
+2. **The hourly copy** of the unfinished files: `/root/hourly.sh` (from `1d5d3fa2d`, `candidate/tracks/port/`), log `/root/hourly.txt`, called `bash /root/hourly.sh track:2 FILE...` with the four unfinished jobs' `/root/spare/spare/switcher2.FIRST-END.*.txt` in quotes and the output files `/root/spare3.txt`, `spare4.txt`, `spare5.txt`, ends with `touch /root/hourly.stop`.
+3. **A watcher** of the session (`tools/spare5.wait.sh FIRST-END 4` for 792-824, `5` for 1268-1296, the number of the output file, 85 minutes at most, then again). When a job is packed it commits both files unopened to `raw/spare/` and pushes. A machine whose session idles without one can go down.
 4. **A timer** that touches `/root/swarm/stop` on Jan 3, 22:00 UTC. It is a mere `sleep`: a restart kills it.
 
 ## What comes next
 1. After each job: send the builder the commit and the two sha256.
-2. After the last (1252 to 1295): `touch /root/hourly.stop`, then `rm /root/swarm/stop` and `cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 2601 2800 >> /root/swarm/run.log 2>&1 &`. It goes on at unit 2619, about 21 minutes a unit. `tools/swarm.wait.sh 999` watches it, and every two hours copies the units unopened to `raw/cleanh/`.
+2. After the last (1268 to 1295): `touch /root/hourly.stop`, then `rm /root/swarm/stop` and `cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 2601 2800 >> /root/swarm/run.log 2>&1 &`. It goes on at unit 2619, about 21 minutes a unit. `tools/swarm.wait.sh 999` watches it, and every two hours copies the units unopened to `raw/cleanh/`.
 3. Write at once if a unit reports a fault (`/root/swarm/keep/status.txt`) or the job stops. Ends Jan 3, 22:00 UTC, after the running unit, or when the builder writes; then a last message.
 
 ## After a restart of the machine

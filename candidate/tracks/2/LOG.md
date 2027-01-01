@@ -22,4 +22,4 @@ Raw files committed first (`97f58a08`); output in `result.txt`. Set A: 3,000 of 
 - Jan 1, 14:12 to 16:59. `switcher2`, runs 824 to 943. Runs 1296 to 1415 since 17:00.
 - Jan 1, 18:19. Hourly copies of unfinished runs start; `NOW.md` written.
 - Jan 1, 19:25. Two more spare jobs of `switcher2` from the builder, 792 to 823 and 1252 to 1295, queued behind the others; hourly copies cover them.
-- Jan 1, 17:00 to 19:44. `switcher2`, runs 1296 to 1415, sent. Runs 432 to 471: 19:45 to 20:49, sent. Runs 792 to 823 since then.
+- Jan 1, 17:00 to 19:44. `switcher2`, runs 1296 to 1415, sent. Runs 432 to 471: 19:45 to 20:49, sent. Runs 792 to 823 since then. At 20:51, on the order of the builder, the last job was cut from 1252 to 1295 to 1268 to 1295, before its first game; helper 2 plays the other 16 itself.
