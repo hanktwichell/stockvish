@@ -153,6 +153,7 @@ impl Table {
         let g = self.games.entry(game.into()).or_insert(new); p.types = g.belief.types();
         let mut z = Search::new(self.s.net, &mut self.s.st, p, self.r.next_u64());
         if let Some((n, st)) = self.s.people.as_mut() { z.people = Some((*n, st)) }
+        if let Some((n, st)) = self.s.top.as_mut() { z.top = Some((*n, st)) }
         let past = self.state.get("oppOpenings").filter(|_| self.past).map(Openings::from_json); z.past = past.as_ref();
         let f = z.run(&w, me, Some(&ok));
         // only a turn's own choice is reported back

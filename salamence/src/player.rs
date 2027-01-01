@@ -72,6 +72,20 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> { if spec.starts_with
 
 #[cfg(test)]
 mod tests {
+    /// The second opinion changes nothing but what it is asked for: without a share and without menus the play is the same.
+    #[test]
+    fn a_second_opinion_without_a_share_changes_nothing() {
+        use super::*; use crate::search::Search;
+        let n = |x: &str| format!("{}/nets/{x}.bin", env!("CARGO_MANIFEST_DIR"));
+        let teams = vgc::team::parse_team_file(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/teams/dev.txt")).unwrap()).unwrap();
+        let mut b = Battle::new([&teams[0].1, &teams[1].1]);
+        let o = crate::preview::options(6); b.team_preview(&mut vgc::sim::Ctx::new(&mut Xoshiro::new(3)), [o[0], o[1]]);
+        let run = |w: &str| { let mut s = Sal::new(&format!("sal:{}:steps=60:top=own{w}", n("v17-battle")), 1); let mut p = s.p.clone(); p.types = [0.0; 3];
+            let mut z = Search::new(s.net, &mut s.st, p, 5); let (n, st) = s.top.as_mut().unwrap(); z.top = Some((*n, st)); let f = z.run(&[(1.0, b)], 0, None); (f.value, f.mix.iter().map(|x| x.1).collect::<Vec<_>>()) };
+        let plain = { let mut s = Sal::new(&format!("sal:{}:steps=60", n("v17-battle")), 1); let p = s.p.clone(); let f = Search::new(s.net, &mut s.st, p, 5).run(&[(1.0, b)], 0, None); (f.value, f.mix.iter().map(|x| x.1).collect::<Vec<_>>()) };
+        assert_eq!(run(":tw=0:tm=0"), plain);
+        let with = run(":tw=0.5"); assert_ne!(with, plain); assert!(with.0 > 0.0 && with.0 < 1.0);
+    }
     /// `w8=battle` rounds the battle network alone: the same file is a different network from `w8=1`'s only for the others.
     #[test]
     fn eight_bits_for_the_battle_network_only() {
