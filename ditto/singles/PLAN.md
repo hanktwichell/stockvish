@@ -408,3 +408,15 @@ It judges better by every measure and plays level at equal time, with some half 
 3. Neither: unclear; a second run of the same length (seeds 16101-16104), read together, and then the nearer of the two.
 - **`eq9`, first run (16001-16004)**: 51.8% ±2.5 (1,266 games, 380 against 186 ms a choice), [49.3, 54.3]: the third case, unclear. The second run (16101-16104) began 22:43 UTC Dec 31, to be read together with it.
 - **1.6 on the ladder at 291 games** (23:17 UTC Dec 31): 182-109, performance **2382 ±47**, mean opponent 2273, peak 2496. Best first figures of any version; 58 ±54 above 1.5 (2324 ±27), a hint only: 1.3 and 1.4 also looked better or worse early than they ended. Its machine changed twice during these games (19:56, 20:17 UTC).
+
+### `eq9` read: better judgement is worth little against ourselves (Jan 1, 00:32 UTC)
+
+Second run 50.3% ±2.5 (1,404 games); both together **51.0% ±1.8 (2,670 games, [49.2, 52.8])** at equal lines. The second case of the rule: the range holds 50% and its upper end is below 53%. So no more networks trained for these measures; the work goes to what the search does with them and to play against people.
+
+**`replies`** (new): choices measured against what people really answered, not against ourselves. Both sides choose at once, so in a replay the other person's reply of a turn stands whatever we would have chosen. For each serious choice: it and the person's real reply are played, eight times with the same luck, and `h9` (150 lines, sets open) judges what follows.
+Replays rated 1800 and above, 1,380 games of the half the people's policy has not learned from. Some 6,000 choices an hour and no game's luck in it: differences to some 0.05 points a choice, where the ladder needs a thousand games for 25 rating points. Weakness: the judge is of the players' own family and shares its errors; one turn at a time; the replies were meant for another person, not for Ditto.
+**First run** (`rep1.sh`, two hours, 800 lines; a one-minute trial of 86 choices was seen and is not counted). Players: 1.6; 1.6 whose foe answers as people do at the first turn half the time, and always; or half the time by our own policy. And ways to choose from 1.6's own figures: a draw by shares, the best figure instead of the most visited, and between the two (`replies.py`).
+**What it decides, written before the run** (some ten ways are tried, so the printed 95% ranges are widened by 1.4):
+1. A way that brings 0.1 points or more a choice over 1.6's choice with its widened range above nothing goes on, the best of them first: again on other replays (rated 1500 to 1799, same half), where its printed range must be above nothing; then a match against 1.6, with a rule of its own, to see what it costs against ourselves.
+2. If people's habits do it, a better policy of people (the present network's shape, all the replays) is the next work.
+3. If none does, how the foe's reply is foreseen and how the choice is taken from the search are not the lever at this depth, and the next question is where people who beat Ditto choose better than it (`the person` against 1.6, by rating).
