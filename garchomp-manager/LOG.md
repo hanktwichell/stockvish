@@ -1498,3 +1498,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Correction:** about 17:00 I told the owner that one machine had restarted and three were only slow to save. In fact those three (2, 4, 6) had stopped.
 - **Ladder:** `g4` at 1952 ± 67 after 223 games, `g3` 1943 ± 63; not a strength claim.
 - **Fault search:** units to 2035 counted, no fault, by the builder's log.
+
+## 2027-01-01 18:25: the reader's real test looked at before its start: two holes to close
+- **Question:** is the port the learner that was measured, and would the real test's reading program notice a fault? Read at the builder's `ac182da869`.
+- **Same learner:** `read.rs` inside `g5.patch` is byte for byte the checked file. I built `same.py`'s comparison here and ran it on seeds of my own (771201 against a searching engine, 771202 against the copy of people's play, 60 steps): about 327 games, no difference; both runs cut off by me after 100 s. With a fault put in on purpose (149 instead of 150 learning steps) it stopped after the first game. So this check can fail, and didn't.
+- **Reading program:** on made-up results its number equals my own; it refuses or stops for a missing or double game, another seed, a game not learned, a timeout of ours, 3,001 ms, a wrong reading.
+- **Hole 1:** crashes or timeouts of the other engine are neither shown nor stopped; they give away points. **Hole 2:** a machine frozen in mid-game (six of ten parts stood still today) would look like a fault of ours, or cost the opponent the game unseen. Both sent to the builder with a proposal; my go for the real test now depends on them, also for the deciding match and `g4`'s strength test.
+- **Not checked by me:** the log reading in 12,000 real Showdown games and that first meetings play as `g4`. Both stay the builder's word.
+- **Pushing:** the builder has a tool for hourly unread copies since 18:17 (`1d5d3fa2d8`, `hourly.sh`); I read it, it copies whole lines only and shows no score. Why four parts looked empty: the runner saves only after a whole block of about 92 runs.
