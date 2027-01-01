@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-01 02:05 UTC
+Updated: 2027-01-01 05:10 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,14 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- 2027-01-01 05:10 UTC: **v1.16's ladder round with d-00 is finished: 172-79** (68.5%; one game over 250). v1.14.1 had 181-69, v1.15 152-98. `ladder_fit.py`: +26 ±75
+  points against v1.14.1, +145 ±71 against v1.15 (intervals too narrow). On the 4 opponents shared with v1.14.1: -3.7 points a game (-8.4 to
+  +1.8); on the 6 shared with v1.15: +10.3 (-6.2 to +21.0). With the new Team S (143-109 in all) it's -3.9 against v1.14.1, 4 opponents, interval very wide.
+  So: no sign that v1.16 is stronger than v1.14.1 on the ladder; the difference can't be told from so few opponents, and the
+  machine changed at about game 32. v1.17 is next. Best of three so far: v1.16 87-16 (v1.14.1 249-126, other opponents).
+- 2027-01-01 05:10 UTC: **Versus, v1.17 closed sheets:** Salamence v1.7 1,018-1,232 (45.2%; v1.16 had 1,066-1,184), Metagross v0.4 1,430-820 (v1.16 1,436-814).
+  Together 2,448 of 4,500 against v1.16's 2,502: v1.17 isn't better against other engines. Tyranitar v1.14 still to come.
 
 - 2027-01-01 02:05 UTC: **v1.16 without the look v v1.16 is finished: 624-576 for the version without it** (52.0 ±2.8%, closed sheets, ladder time, no tiles,
   35 searches a preview, no memory; `r24.sh`). Under the 634 set beforehand, so the look stays. It is not proof that the look helps: the
