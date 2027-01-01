@@ -1,0 +1,128 @@
+|t:|1798770767
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1974
+|player|p2|Opponent|1|1853
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798770775
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798770788
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Kangaskhan|Hammer Arm|p1a: Rillaboom
+|-damage|p1a: Rillaboom|135/207
+|-unboost|p2a: Kangaskhan|spe|1
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|109/207
+|-unboost|p2a: Kangaskhan|spe|1
+|-hitcount|p1a: Rillaboom|2
+|move|p1b: Gholdengo|Make It Rain|p2a: Kangaskhan|[spread] p2a,p2b
+|-crit|p2b: Farigiraf
+|-damage|p2a: Kangaskhan|37/100
+|-damage|p2b: Farigiraf|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|97/207|[from] Sandstorm
+|-damage|p2a: Kangaskhan|31/100|[from] Sandstorm
+|-heal|p1a: Rillaboom|109/207|[from] Grassy Terrain
+|-heal|p2a: Kangaskhan|37/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798770789
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|turn|2
+|
+|t:|1798770798
+|move|p1b: Gholdengo|Make It Rain|p2b: Sylveon|[spread] p2a,p2b
+|-supereffective|p2b: Sylveon|1
+|-damage|p2a: Kangaskhan|5/100
+|-damage|p2b: Sylveon|48/100
+|-unboost|p1b: Gholdengo|spa|2
+|move|p1a: Rillaboom|High Horsepower|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|0 fnt
+|faint|p2a: Kangaskhan
+|move|p2b: Sylveon|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Rillaboom|43/207
+|-damage|p1b: Gholdengo|141/183
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|31/207|[from] Sandstorm
+|-damage|p2b: Sylveon|42/100|[from] Sandstorm
+|-heal|p1b: Gholdengo|152/183|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|43/207|[from] Grassy Terrain
+|-heal|p2b: Sylveon|48/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798770798
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|3
+|
+|t:|1798770805
+|switch|p1b: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1a: Rillaboom|Wood Hammer|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|-damage|p1a: Rillaboom|11/207|[from] Recoil
+|move|p2a: Torkoal|Earth Power|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Torkoal|93/100|[from] Sandstorm
+|-heal|p2a: Torkoal|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798770805
+|switch|p1a: Gholdengo|Gholdengo, L50|152/183
+|turn|4
+|
+|t:|1798770808
+|switch|p1b: Excadrill|Excadrill, L50, M|187/187
+|move|p1a: Gholdengo|Shadow Ball|p2a: Torkoal
+|-damage|p2a: Torkoal|3/100
+|-unboost|p2a: Torkoal|spd|1
+|move|p2a: Torkoal|Earth Power|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Torkoal|0 fnt|[from] Sandstorm
+|faint|p2a: Torkoal
+|
+|win|StockvishMetagross
