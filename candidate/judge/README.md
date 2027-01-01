@@ -1,5 +1,7 @@
 # How much would a perfect judge win? (check of idea 1, `docs/BIGGER_IDEAS.md`)
 
+**Done (Jan 1, 2027, 07:58 UTC): -0.87 ± 4.76 points a game, needed 7.2: DROPPED.** Output: `../results/phase1/judge/result.txt`. Below is the page as it stood before.
+
 **Question.** Is there enough left to win from a better judge that 20 times more training games could bring 1.5 points? Approved by the manager as a check only. Rule written Dec 31 before the first game that counts; four trial games (seed 1, `trial.txt`) were seen.
 
 **What is played** (`src/main.rs`; simulator, development teams, seed 95100, used by nothing else, 2,000 games):

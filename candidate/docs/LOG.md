@@ -3857,3 +3857,12 @@ Track 1 read the port and the runners of its three tests before any counted game
 Agreed with the manager before any score of `copy2` is read: runs 456 to 479 on track 5's machine for helper 5 (part 5), runs 788 to 799 on track 2's for track 6 (part 9). No others for `copy2` without a line here first. Each free machine commits its own raw files (`candidate/tracks/5/raw/spare/`, `candidate/tracks/2/raw/spare/`), so that they can be compared with what stands in parts 5 and 9.
 - **Doubles:** if the slower machine has begun one of those runs itself, its own counts and the free machine's is left out, without looking at either. The two can't be compared game for game: previews go by the clock, so two machines don't play the same games from the same seed.
 - For `switcher2` the split over all machines is written here before its first game ([`plan.py`](../tracks/port/plan.py)).
+
+
+## 07:59: the perfect-judge check: -0.87 ± 4.76, DROPPED
+One look at all 2,000 games (raw `e963c2a97`, parts from tracks 2, 3, 4 and 5; reader unchanged since the rule). **The moves that 2,000 quick games a move prefer to ours are worth -0.87 ± 4.76 points a game [-5.63, +3.89] when both are played out properly. Needed: 7.2 in the middle.** The interval doesn't hold 7.2, so "dropped" without the addition "not ruled out".
+- **Expected:** 4 points (1 to 9), 1 in 5 that it passes. **Happened:** no gain shown at all.
+- They named another move in 921 of 2,000 turns and promised +16.66 ± 1.52 for it. Nothing of that is left in new games. So quick games to the end flatter themselves; as a judge of our one-second search they are useless.
+- Described only: open sheets +3.49 ± 6.36, closed -5.23 ± 7.07; the 103 disagreements also played at one second a move: -1.07 ± 4.17 points a turn.
+- **Means:** the 900 machine-hours for 20 times more training games aren't asked for. **Doesn't mean** that no better judge exists: only three moves a turn were looked at, and differences under about 3 points a move escape quick games.
+- This was a check, not a lever. It counts as the 15th idea closed by its own rule since Dec 27, not as a 15th failed match.
