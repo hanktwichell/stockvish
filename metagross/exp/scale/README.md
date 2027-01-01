@@ -160,3 +160,5 @@ the same design and size from nothing on all 900,000, 36,000 steps, so that ever
 - Then full time against Salamence v1.3 on the pairs of `v04`, **with tiles**: not more than 3 points worse than v0.5, which plays them with tiles too, and no illegal, late or fallback moves of its own making. Passed: offered as v0.6.
 
 `round3m.sh eq1 | eq2 | full` plays these matches. Changed on Jan 1, 20:30 UTC, before `q900` was trained or judged: both networks play the last match with v0.5.1's settings (`open=1`, now on the ladder), not v0.5's, so that what is tested is what would be offered. Limits as they were.
+
+**Step 1 (Jan 1, 21:36 UTC): passed.** On unseen games `q900` 0.3446, `q128` 0.3471: 0.0024 ± 0.0013 better (limit 0.3451). `eq1` started.

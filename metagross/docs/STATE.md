@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2027-01-01 20:14 UTC
+Updated: 2027-01-01 21:37 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -35,9 +35,7 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test with AMX (the ladder's machine has it since Dec 31) and without (Versus).
 
 ## Running now
-**Round 3 of self-play**, carried on from step 29,500 of 36,000 at 20:14 UTC Jan 1: `bash exp/scale/round3.sh` carries on (jobs here end after 2 h; again until it prints `q900 ... minus q128`).
-300,000 games played by v0.5's network (2 to 3 hours), then `q900` trained on all 900,000 (about 7 hours). Log `data/scale/log.txt`, `data/scale/q900.train.txt`. Rule in `../exp/scale/README.md`. No timed match beside it.
-`q64`, v0.5's network at half width, was dropped: 0.3515 on unseen games, limit 0.3505.
+**Round 3 of self-play, towards v0.6** (owner, Jan 1: "keep going until v0.6 is on the ladder"). `q900` (300,000 more games by v0.5's network, 900,000 in all) is trained, `data/scale/q900.bin` (only on this machine until it passes), and better on unseen games. Matches: `bash exp/scale/round3m.sh eq1`, then `eq2`, then `full`, each again until whole; limits in `../exp/scale/README.md`, "round 3". All passed: offered as v0.6 on PR 3. Nothing else beside them.
 
 **How v0.5 came about** (user, Dec 30: go on after v0.4). The swap test named our network, value and first guesses together, as the gap to the newest engines ([`../exp/swap/README.md`](../exp/swap/README.md)).
 Self-play on a larger scale: one round of 300,000 games, 50.3% ± 1.3, dropped ([`../exp/scale/README.md`](../exp/scale/README.md)). Both engines' networks on the same positions: at our size our value is as good as Salamence's, its wide network's is clearly better.
