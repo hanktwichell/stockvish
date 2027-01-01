@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2027-01-01 05:30 UTC
+Updated: 2027-01-01 06:40 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -13,7 +13,7 @@ Dragonite v1.16 took over StockvishDragonite's normal ladder at 07:26 UTC Dec 31
 | Account | Normal ladder | Bo3 |
 |---|---|---|
 | StockvishDragonite | **Dragonite v1.17** (`9b7b26e77`) since 05:03 UTC Jan 1, cautious, round 1, new Team S; then `d-00`, `x-garchompz-floette`, `x-team-a-fake-out`, team-01 | **v1.16** since 09:48 UTC Dec 31, greedy, new Team S, arm `bo3-5` (`setup/switch/d116-bo3-*`, settings in `v116-bo3.json`). Before, with the same team: v1.14.1 249-126 matches, v1.13 43-14, v1.9 103-47 |
-| StockvishTyranitar | **Tyranitar v1.14** (`fa6ba893b`), round 3, Team A, since 21:21 UTC Dec 31; then `t-03` and the rest of `ace-queue.json` | v1.14, Team S with its own spreads, since 04:07 UTC Dec 31 (`setup/switch/t114-*`) |
+| StockvishTyranitar | **Tyranitar v1.14** (`fa6ba893b`), round 4, Team A-Volcarona with its own spreads (`t-03`), since 06:29 UTC Jan 1; then the rest of `ace-queue.json` | v1.14, Team S with its own spreads, since 04:07 UTC Dec 31 (`setup/switch/t114-*`) |
 | StockvishSalamence | **v1.7 (`a8775b4bb`)**, round 2, Team A Fake Out, since 01:52 UTC Jan 1 (round 1, Team S Snow: 172-78, peak 2453); then team-08, team-06, team-10, `x-forge-floette-kingambit` | v1.7, Mega Tyranitar Sand, new memory of its own (`bo3/mem-salamence-v1.7.json`), client v1.16, since 18:15 UTC Dec 31. Before: v1.6, 360-198 matches |
 | StockvishMetagross | **Metagross v0.5 (`0d18ce284`)** since 04:29 UTC Jan 1, round 1, Team S Snow, 250 games; then team-01, team-10, `x-forge-floette-kingambit`, `x-garchompz-floette`, `x-team-a-fake-out`, team-08 | v0.2 (`7c52c5f27`), Team S (v0.4 was not tested on open sheets) |
 | StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: **Ditto singles v1.6** (`f31f1b824`) since 09:02 UTC Dec 31 (`setup/switch/singles16-switch.sh`), v1.5 (`37f5c79c8`, 475-320, performance 2324 ± 27, peak 2493) from 03:11 UTC Dec 30, v1.4 (`e76db8861`) from 06:19 UTC Dec 29, v1.3 (`476681597`) from 09:38 UTC Dec 28, v1.2 (`1149bb506`) from 00:33 UTC Dec 28, v1.1 (`df56bfe21`) from 09:27 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
@@ -94,6 +94,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Ditto singles 1.6 at 291 games**: 182-109, performance 2382 ± 47, peak 2496 (sent to its session; next at about 500).
 - **Salamence v1.7, Team S Snow** (249 of 250 games read, 01:45 UTC Jan 1): 171-78, mean opponent 2140, performance 2286 ± 48, **peak 2453, the highest of any of our bots** (18:18 UTC Dec 31, checked in Showdown's log, [replay](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737063733)). 65-31 before the machine change, 106-47 after. Only 7 opponents, two of them 73% of the games. Fit: +56 ± 64 against v1.6, +17 ± 66 against v1.4: not settled. Next team: Team A Fake Out.
 - **Metagross v0.4, Mega Floette + Mega Garchomp-Z**: 135-116, performance 2047 ± 45, peak 2210, 9 opponents; level with Tyranitar v1.14 on the same six (-29 ± 66). Round 5 is Mega Tyranitar Sand, then `team-03`; add teams before that one ends.
+- **Tyranitar v1.14, Team A** finished: 133-117, mean opponent 2057, performance 2084 ± 46, peak 2266, 12 opponents. Fit +66 ± 89 against v1.12 (155-95 against weaker opponents).
+- **The ladder is quiet** since about 04:00 UTC Jan 1: all our accounts together finished 164, 103, 62 and 42 games in four successive hours. Dragonite v1.17 (rated about 2260) found one opponent in its first 85 minutes. No fault: our accounts take turns searching and opponents are few.
 - **Dragonite v1.16, `d-00`** finished: 172-79, mean opponent 2162, performance 2307 ± 48, peak 2402 (the highest of any Dragonite), 7 opponents. Fit +26 ± 75 against v1.14.1 (181-69), +145 ± 71 against v1.15 (152-98). 26-7 before the machine change, 146-72 after.
 - **Versus, Dragonite v1.17 closed**: 1,018-1,232 Salamence v1.7, 1,430-820 Metagross v0.4 and 1,149-1,101 Tyranitar v1.14 (all merged, last `4df732403`); Elo 1922 ± 23, level with v1.16's 1925 ± 23. Metagross v0.5's three (metagross25, 26, 27) are running, due about 13:00-14:00 UTC Jan 1.
 - **Metagross v0.5 (`0d18ce284`) took over from v0.4 on the normal ladder** at 04:29 UTC Jan 1 (the owner's standing rule; `setup/switch/mg05-switch.sh`); best of three stays on v0.2. Folder `metagross-v0.5`; `engine.sh` sets `MG_NET` to the new network, and without it the old one plays. Checked: builds, tests, 13-17% fewer search steps than v0.4, practice 36-2 with no faults in 38 games. Its project's tests suggest a small gain, not proven. Seven teams are queued. v0.4's last round, Mega Tyranitar Sand, was cut short at 100-89 (2016 ± 53).
