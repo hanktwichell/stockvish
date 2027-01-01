@@ -4064,3 +4064,8 @@ The go waits for the trial on a machine with AMX and for the manager's own made-
 **21:35 UTC, Jan 1: part 1 has all its spare runs; part 3's last ones are ordered.**
 - Helper 1 added 792 to 823 (both sums right, 640 games an arm, program not stopped).
 - Track 4's runs 1740 to 1783 for part 3 (commit 29039188ae): complete, 880 games an arm, sums `9643bff3`, `036c2cac`; ordered into helper 3's files. Track 4 plays 4076 to 4123 for part 8 now, about 22:30.
+
+**22:05 UTC, Jan 1: part 3 complete with spare runs; part 4 gets its big one.**
+- Helper 3 added 1740 to 1783 at 21:35 (both sums right, 880 games an arm, program not stopped).
+- Track 3's runs 2208 to 2359 for part 4 (commit 6ccab94d23, done 22:04): complete, 3,040 games an arm, sums `8e3f5974`, `f6cb27d7`, nothing in the error file; ordered into helper 4's files. Track 3 plays 2188 to 2207 now.
+- Fault search on machine 0: unit 2046 without a fault (slowest move 2,015 ms), 42 units counted, 4,200 games.
