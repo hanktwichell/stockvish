@@ -1,4 +1,4 @@
-# Track 1: where it stands (kept up to date; last change Jan 1, 18:21 UTC)
+# Track 1: where it stands (kept up to date; last change Jan 1, 20:50 UTC)
 
 **For a new session: this part is enough to go on from; the plan written before the first game follows below it unchanged.** Rules: `candidate/tracks/README.md` and `../1.md`. Reports go to the builder only. What happened when: `LOG.md`.
 
@@ -22,7 +22,7 @@
 - Beside it the hourly copy to `raw/hourly/` (`hourly.sh` at `1d5d3fa2d8` on the builder's branch, saved as `/root/hourly.sh`), with the commit's closing lines in `TRAIL`:
   `setsid nohup bash /root/hourly.sh track:1 "/root/t1port/switcher2/switcher2.0.*" > /root/hourly.txt 2>&1 < /dev/null &`
 - A background command that ends after at most 115 minutes, again and again until ALL DONE: without one the machine may be put to sleep while the session is idle (the builder's explanation of the standstill; here it went down with one running). At each end: does the program run, how many lines, is `err.txt` empty. Nothing else is looked at.
-- Runs 432 to 471 come from track 2's machine; the builder sends the command that puts them in before my program gets there (about midnight UTC). My program isn't stopped for it.
+- Runs 432 to 471 were played on track 2's machine and put into my files at 20:50 UTC (track 2's commit `f6e987571`); my program skips them.
 - **Standstill:** the machine was down from some time after 16:02 to 17:10 UTC on Jan 1, started again 17:12, up to 70 minutes lost, no finished game.
 
 **At ALL DONE**
