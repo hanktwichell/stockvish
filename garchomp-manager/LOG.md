@@ -1529,3 +1529,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Runner of the real test:** last hole closed (`5b51b845fd`, trials `c89866a7a3`); I read the code, the trials are the builder's. Go given. `switcher2` expected complete about 00:05 to 01:00 UTC after a further split of 320 runs (written before its first game).
 - **Final test, proposed, not accepted:** (1) a game in which the machine stood still is void by the clock record alone and played again; (2) crashes and the like of an opponent are listed, no score until explained, and a pass must also hold without those games; (3) the same when the program that plays the games breaks, and a fault of ours if it is in our player or in neither. My view: yes to all. The first can help us in bar 6, the others only make a pass harder. My addition: void games are counted beside the result, above 1 in 100 explained first.
 - **Needs the owner's yes before the freeze on Jan 8.** Asked now.
+
+## 2027-01-01 20:25: the owner approves the three additions to the final test
+- Question: "Do you approve these three additions to the final test?" The owner's words: "yes, i approve all three additions". Passed on to the builder with the quote.
+- Left: the 1 in 100 rule into `read.py`, a full trial of `play.sh` and `meet.sh` on an AMX machine before Jan 8.

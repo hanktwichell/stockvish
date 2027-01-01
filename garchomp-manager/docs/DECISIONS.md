@@ -110,3 +110,9 @@ Each entry: date (UTC), what, why, who, and the heading in [LOG.md](../LOG.md) w
 
 ## 2027-01-01: no 900 machine-hours for a better judge
 The perfect-judge check gave -0.87 ± 4.76 points a game and needed 7.2 (2,000 games, one look, recounted). Dropped, no repeat. Not shown: that no better judge exists.
+
+## 2027-01-01 20:25: three additions to the final test, approved by the owner
+- **The owner's words** (manager's session): "yes, i approve all three additions".
+- **What:** (1) a game in which the machine froze is void by the clock record alone, whoever was winning, and is replayed; void games are counted beside the result, above 1 in 100 explained before the score is seen. (2) Crashes and timeouts of an opponent's engine are listed, no score until explained in writing, and a pass must also hold without those games. (3) The same when the program that runs the match breaks; in our player or in neither it is also a fault of ours.
+- **Why:** machines stood still on Jan 1 and the rules said nothing about it. The first can help us in bar 6, the others only make a pass harder; the owner was told so.
+- **Not covered:** goals, opponents, numbers of games, bar 5, best of three, money, pull requests, merging, the name.
