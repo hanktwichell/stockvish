@@ -321,3 +321,6 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 ## 2027-01-01
 - 00:47 UTC: equal-time match with AMX (seed 103): `q128` 50.0% ± 1.8 over 2,000 games against n122: failed, v0.5 not posted. Twelve full-time games of that build with AMX against Salamence v1.3: 7-5, no faults.
 - 01:16 UTC: `q128` made faster with the same numbers: 1.3 times n122's cost with AMX (1.5 in that match). Second and last try started: seed 104, 4,000 games, 50.5%.
+- 01:45 UTC (integrator, PR 3): v0.4's fourth ladder round (Mega Floette + Mega Garchomp-Z) 135-116, performance 2047. Fifth round running.
+- 03:52 UTC: the second try with AMX (seed 104) passed: 51.0% ± 1.3 over 4,000 games. Final build 12 full-time games against Salamence v1.3: 4-8, no faults.
+- 03:55 UTC: **v0.5** posted on PR 3 for the integrator's checks (`results/v05/README.md`).

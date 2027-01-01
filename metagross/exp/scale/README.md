@@ -141,3 +141,5 @@ Now they take the 8-bit numbers (`Bytes::tiles`, the same results to the last bi
 `q128` with tiles 33.5 µs a position against n122's 26 (1.3 times; 1.5 in the failed match, 1.9 before), without tiles 42 against 34 (1.25 times). Whole games at 300 steps took 1.3 times as long before the last of these changes.
 
 **Second try (rule written before it starts):** `TILES=1 match.sh`, seed 104, **4,000 games**, twice as many as before because it is a second try. 50.5% or more: v0.5 is offered. Less: closed for this machine, no third try with this network at this cost.
+
+**Result (Jan 1, 03:52 UTC): passed. 51.0% ± 1.3 over 4,000 games (50.3, 53.4, 51.7, 48.7).** Above the 50.5% asked for, though the range still holds 50%: with AMX the gain is small, without it clear (52.5% ± 1.3). Final build, 12 games at full time with tiles: 4-8, no faults. Offered as v0.5. All of it: `../../results/v05/README.md`.

@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2027-01-01 01:16 UTC
+Updated: 2027-01-01 03:55 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -9,8 +9,8 @@ v0.4 (opponent memory, ladder previews, closed sheets) plays the normal ladder a
 is no v1.0. Opponent memory helps against Salamence v1.1, v1.2 and v1.3 (+8 to +9 points each); done.
 Memory on open sheets: not shown. A better-weighed team preview: not shown. Expecting people's choices: not shown.
 Teaching the network the search's own judgement: no gain. A larger network does not learn it either. The parts of the memory apart: nothing to change.
-v0.4 on the ladder: Team S 151-99 (v0.3 141-109; rating fit -89 ± 85 against v0.3), Team A 110-140 (v0.3 154-97; -91 ± 80; one strong opponent beat it 54-12): it may be weaker than v0.3. The third round is being played. The integrator posts results on PR 3 (read them with `gh api`; no events arrive here).
-**Running for v0.5:** `nets/q128.bin`, a network of a new design in 8-bit numbers, beat n122 at equal time: 52.7% ± 1.8, then 52.5% ± 1.3 over 4,000 new games. Full time against Salamence v1.3 52.8%, +5.2 [-0.1, +10.5] against v0.3, no faults: passed. The ladder machine has AMX since Dec 31, where n122 is faster: with AMX 50.0% ± 1.8 (seed 103), failed. Made faster since (1.3 times n122's cost). Running: `TILES=1 bash exp/scale/match.sh data/scale/q128.bin q128t 104 2000` (4,000 games; 50.5% or more: a few games of the final build, then PR 3; less: no third try; same command again after a 2 h stop; nothing heavy beside it).
+v0.4 on the ladder, 250 games each: 151-99, 110-140, 138-113, 135-116; fifth round running. The integrator posts results on PR 3 (read them with `gh api`; no events arrive here).
+**v0.5** (`nets/q128.bin`, a network of a new design, v0.3's settings) passed its tests and is posted on PR 3; it waits for the integrator's checks. Evidence and its weak spots: `results/v05/README.md`.
 v0.3 has a rare Imprison fault (illegal answers), mended in v0.4.
 
 ## Versions
@@ -22,6 +22,7 @@ Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd590
 | v0.2 | in play in best of three; replaced by v0.3 on the normal ladder | `7c52c5f27` | n122, likeliest move (floor=1), 2 s a move, no memory | first round 147-103 with Team S; `LOG.md`. Has the Commander fault (below) |
 | v0.3 | replaced by v0.4 at 16:55 UTC Dec 30 | `54f7c92e6` | n122; closed sheets only: `MG_SET=belief=1:blind=0.3:past=1:own=1:recall=1`, harness `mem=FILE:bk:own:`, its own memory file, starting empty; best of three stays on v0.2 | memory results below; [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8112121566) |
 | v0.4 | in play on the normal ladder since 16:55 UTC Dec 30 | `ef59aac25` | v0.3's with `:pk=0.5` added to `MG_SET` (file `nets/picks.json`); closed sheets only; v0.3's memory file carries on | no harm shown: +0.8 [-4.4, +6.1] against v0.3 (`../results/ladder-model/README.md`); [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8227263681) |
+| v0.5 | offered on PR 3, not in play yet | the commit named there | `nets/q128.bin`; closed sheets only: v0.3's `MG_SET`, no `pk`; the memory file carries on | 52.5% ± 1.3 against n122 at equal time without AMX, 51.0% ± 1.3 with; full time +5.2 [-0.1, +10.5] against v0.3 (`../results/v05/README.md`) |
 | v1.0 | does not exist | - | passing `FINAL_TEST.md`, never run | - |
 
 v0.x are ladder builds. "A candidate, not a version" in `../README.md` means the final test has not been passed.
@@ -43,7 +44,7 @@ User, Dec 31: "keep going until v0.5 is on the ladder". Already gained for v0.5:
 **Finished Dec 29-30:** the parts of the memory apart, nothing to change (`../results/memory/README.md`); a larger network taught the search's values, no closer to them, dropped; the network taught by the search's values, 50.3% ± 1.3, dropped (`../exp/distil/README.md`); expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
 ## Next steps
-1. The match with AMX above, then PR 3. After that `q64` (half width, `exp/scale/q64.sh`, when no timed match runs), its own matches as a later version.
+1. Answer the integrator on v0.5. Then `q64` (half width, `exp/scale/q64.sh`, when no timed match runs), its own matches as a later version.
 2. Smaller: a longer match against Salamence v1.3 (does it catch up as it learns us?); re-measure `blind=0.3` at full time (the integrator's suggestion).
 
 Waiting on others: the Commander patch (the owner of `engine/`); the exploiter limit (below, the owner).

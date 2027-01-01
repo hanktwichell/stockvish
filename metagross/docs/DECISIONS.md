@@ -96,3 +96,8 @@ opponents who return are a different case.
 ## 2026-12-31 · A new network design for v0.5 (session)
 **What:** `../train/pairs.py`: attention told what each Pokémon can do to each. **Why:** more games, width and exchanged places left n122's loss on unseen games where it was, while Salamence's wide network does better on our own games.
 The idea comes from Salamence's log; the design, code, games and training are ours, and nothing of its networks goes in.
+
+## 2027-01-01 · v0.5: the pair-facts network, without `pk=0.5` (session, by the rules set beforehand)
+**What:** `nets/q128.bin` in place of n122, v0.3's settings. Posted on PR 3 (owner: "keep going until v0.5 is on the ladder").
+**Why:** the first network to beat n122 at equal time. The preview lean was left out on Dec 31, when v0.4's first two ladder rounds were no better than v0.3's; its two rounds since were better, so whether it helps is still open.
+**Weak spot:** with AMX, which the ladder machine now has, the gain is small (51.0% ± 1.3, after a failed 50.0% ± 1.8 with a slower build).
