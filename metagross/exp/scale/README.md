@@ -149,3 +149,12 @@ The limit on unseen games stays 0.3505. Since the plan was written v0.5 (`q128`)
 - equal time, 400 ms, with tiles: 2,000 games on seed 101, 50.5% or more; then 4,000 on seed 102 with the whole range above 50%;
 - then 2,000 games without tiles (seed 105), not below 49%, as Versus runs without; then full time as v0.5 did.
 Fails any: dropped.
+
+**Result (Jan 1, 06:13 UTC): `q64` 0.3515 on unseen games, limit 0.3505: dropped by the rule, never played.** It is better than n122 (0.3525) but worse than `q128` by 0.0044 ± 0.0015: the design needs its width.
+
+## Round 3: games played by `q128` (rule written Jan 1, 06:16 UTC, before its games)
+Going from 300,000 to 600,000 games took this design from 0.3524 to 0.3471, and `q128` still learns its games by heart (0.331 on those). `round3.sh`: 300,000 more games, now played by `q128` itself (settings as before, new seeds), then `q900`,
+the same design and size from nothing on all 900,000, 36,000 steps, so that every game is seen as often as before. Same records to judge by as before (`curve.py`, round 1's last 2%).
+- **0.3451 or lower** (0.0020 better than `q128`): it is played. Above: dropped, and more games of this kind are no longer the way.
+- It costs the same as `q128`, so equal steps are equal time: against `q128`, 4,000 games at 100 steps (seed 106), 50.5% or more; then 8,000 at 200 steps (seed 107) with the whole range above 50%.
+- Then full time against Salamence v1.3 on the pairs of `v04`, **with tiles**: not more than 3 points worse than v0.5, which plays them with tiles too, and no illegal, late or fallback moves of its own making. Passed: offered as v0.6.

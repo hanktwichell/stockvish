@@ -326,3 +326,5 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 03:55 UTC: **v0.5** posted on PR 3 for the integrator's checks (`results/v05/README.md`).
 - 04:29 UTC (integrator, PR 3): **v0.5 (`0d18ce284`) is on the normal ladder** in place of v0.4. Their checks: builds and tests pass, 13-17% fewer search steps than v0.4, slowest preview 7.4 s of 8, 36-2 in practice against simple pilots, no faults. v0.4's fifth round cut short at 100-89 (performance 2016 ± 53); v0.4 closed against Dragonite v1.17 820-1,430 (36.4%). v0.5's three Versus matches (closed, no AMX) starting.
 - 05:56 UTC: `q64`'s training reached the 2 h limit for background jobs at step 21,000 of 24,000; started again from there.
+- 06:13 UTC: `q64` 0.3515 on unseen games (`q128` 0.3471, limit 0.3505): dropped by its rule, not played.
+- 06:17 UTC: round 3 started: 300,000 games by `q128`, then `q900` on 900,000 (`exp/scale/round3.sh`; rule in `exp/scale/README.md`).
