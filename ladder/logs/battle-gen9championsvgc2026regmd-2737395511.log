@@ -1,0 +1,235 @@
+|t:|1798811085
+|gametype|doubles
+|player|p1|Opponent|1|2078
+|player|p2|StockvishTyranitar|265|2116
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798811156
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|switch|p2a: Volcarona|Volcarona, L50, F|192/192
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Volcarona|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798811171
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Hyper Voice|p2a: Volcarona|[spread] p2a,p2b
+|-supereffective|p2a: Volcarona|1
+|-damage|p2a: Volcarona|84/192
+|-damage|p2b: Basculegion|122/197
+|move|p2a: Volcarona|Struggle Bug|p1b: Salamence|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-resisted|p1b: Salamence|1
+|-crit|p1b: Salamence
+|-damage|p1a: Heatran|96/100
+|-damage|p1b: Salamence|85/100
+|-unboost|p1a: Heatran|spa|1
+|-unboost|p1b: Salamence|spa|1
+|move|p1a: Heatran|Substitute|p1a: Heatran
+|-start|p1a: Heatran|Substitute
+|-damage|p1a: Heatran|71/100
+|move|p2b: Basculegion|Liquidation|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-end|p1a: Heatran|Substitute
+|
+|upkeep
+|turn|2
+|
+|t:|1798811186
+|move|p1b: Salamence|Hyper Voice|p2a: Volcarona|[spread] p2a,p2b
+|-supereffective|p2a: Volcarona|1
+|-damage|p2a: Volcarona|12/192
+|-damage|p2b: Basculegion|73/197
+|move|p2a: Volcarona|Struggle Bug|p1b: Salamence|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Heatran|68/100
+|-damage|p1b: Salamence|77/100
+|-unboost|p1a: Heatran|spa|1
+|-unboost|p1b: Salamence|spa|1
+|move|p1a: Heatran|Magma Storm|p2b: Basculegion|[miss]
+|-miss|p1a: Heatran|p2b: Basculegion
+|move|p2b: Basculegion|Liquidation|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|2/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798811202
+|switch|p2a: Farigiraf|Farigiraf, L50, M|227/227
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Salamence|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|194/227
+|-damage|p2b: Kingambit|186/207
+|
+|upkeep
+|turn|4
+|
+|t:|1798811217
+|switch|p2b: Basculegion|Basculegion, L50, M|73/197
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|163/227
+|-damage|p2b: Basculegion|36/197
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|5
+|
+|t:|1798811232
+|switch|p2b: Kingambit|Kingambit, L50, F|186/207
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|move|p2a: Farigiraf|Psychic|p1a: Froslass
+|-damage|p1a: Froslass|46/100
+|move|p1b: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|129/227
+|-damage|p2b: Kingambit|167/207
+|
+|upkeep
+|turn|6
+|
+|t:|1798811247
+|switch|p1b: Heatran|Heatran, L50, F|2/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p2a: Farigiraf|Psychic|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|upkeep
+|
+|t:|1798811263
+|switch|p1b: Salamence|Salamence-Mega, L50, F|77/100
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|7
+|
+|t:|1798811278
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Kingambit|Iron Head|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p2a: Farigiraf|Psychic|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798811293
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p2a: Farigiraf|Psychic|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|9
+|
+|t:|1798811308
+|move|p1b: Salamence|Draco Meteor|p2a: Farigiraf
+|-damage|p2a: Farigiraf|26/227
+|-unboost|p1b: Salamence|spa|2
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|82/227|[from] item: Sitrus Berry
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2a: Farigiraf|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798811310
+|switch|p2b: Basculegion|Basculegion, L50, M|36/197
+|turn|10
+|
+|t:|1798811325
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Salamence|Draco Meteor|p2a: Farigiraf
+|-damage|p2a: Farigiraf|28/227
+|-unboost|p1b: Salamence|spa|2
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|11
+|
+|t:|1798811340
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Farigiraf|Psychic|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798811356
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798811371
+|move|p1b: Salamence|Protect||[still]
+|-fail|p1b: Salamence
+|move|p2a: Farigiraf|Psychic|p1b: Salamence
+|-damage|p1b: Salamence|38/100
+|move|p2b: Basculegion|Last Respects|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|win|StockvishTyranitar
