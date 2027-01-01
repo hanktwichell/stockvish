@@ -32,3 +32,8 @@
   - Expected 0.2 to 0.4: wrong, it is below zero.
 
 - Dec 31 01:32 UTC: clean games of g4 (builder's job, commit 618be99e9, g4 against itself, units 21 to 32) ALL DONE at 01:31. status.txt: 12 units of 100 games, 0 with a fault, no FAILED line. Result files in raw/cleang/, unopened.
+
+## Jan 1, 18:22 UTC: what this machine did for the builder since the clean games (kept current in PAGE.md)
+- cleann units 1 to 3 done, no fault (first try failed at once on a doubled path in pairs.sh; the builder repaired it). Copy exploiter entry runs 8 and 9 done, unread; same-moves check equal. Perfect-judge check part 1, 500 games, done Jan 1 07:57. Trial of the reader's real test done, no fault.
+- Fault search of g4: units 2801 to 2817 done, no fault; stopped on request before 2818 at 14:11. The container restarted once (08:26 UTC) during unit 2801; started again, finished pairs skipped.
+- switcher2 spare runs: 3180 to 3303 done 17:39 and sent (e306f795d). 2208 to 2359 running, with hourly copies to raw/hourly/ since 18:19.
