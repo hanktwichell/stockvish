@@ -4012,3 +4012,6 @@ The free machines were sent to an older `spare.sh` that ignores `CHUNK=32` and w
 
 
 **20:50 UTC Jan 1, `switcher2`:** helper 7 has added 3652 to 3695 (20:44). Track 2 has played 432 to 471 (19:45 to 20:49). Commit f6e9875714, sha256 d5dc2a6c… (twin) and cc51b40c… (seen), 800 games each, none missing or double, checked here unread; track 1 adds them to part 0.
+
+
+**20:50 UTC Jan 1, `switcher2`: the extra split changed before the first game of the changed jobs** (no score seen). By the counts of 20:20 the slower machines reach their last blocks earlier than reckoned, so three jobs would come too late or just miss: **track 2** plays 1268 to 1295 for part 2 instead of 1252 to 1295 (wanted by 22:45); **track 6** 2164 to 2187 and **track 3** 2188 to 2207 for part 4 (wanted by 23:25) instead of 2164 to 2207 on track 6 alone; 4052 to 4075 for part 8 is dropped, helper 8 plays them itself. The rest as planned: track 4 1740 to 1783 (part 3, by 22:20) and 4076 to 4123 (part 8, by 22:45), track 2 792 to 823 (part 1, by 22:25), track 5 3132 to 3179 (part 6, by 23:00). All ten parts done about 00:20.
