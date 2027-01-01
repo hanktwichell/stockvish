@@ -1,3 +1,43 @@
+# Track 1: where it stands (kept up to date; last change Jan 1, 18:25 UTC)
+
+**For a new session: this part is enough to go on from; the plan written before the first game follows below it unchanged.** Rules: `candidate/tracks/README.md` and `../1.md`. Reports go to the builder only. What happened when: `LOG.md`.
+
+**Decided**
+| Question | Result | Word |
+|---|---|---|
+| Teams change every pair (bar 1) | told less twin -0.38 ± 1.66, needed +2 | **closed** |
+| One six throughout (bar 3), old form, sees everything | +6.71 ± 2.88, needed +3 | went on |
+| Strangers, the drawer, **old form only** | +0.21 ± 0.32, lower end needed -1 | holds; not repeated for the new form |
+| Strangers, `copy` (old form) | stopped unread | its 1,600 twin and 900 learner games are read by nobody before the track is over, seed 910032 not used again |
+| Gain check of the new form, sees only Showdown's log (`ceil1`, `ceil2`) | +3.71 ± 1.80, needed +3 | goes on |
+| Strangers, people's copy, new form (`copy2`) | +0.35 ± 0.26, lower end +0.09 | **holds**, recounted |
+| Strangers, the one who changes after three games (`switcher2`) | **runs now** | nobody has seen a score |
+
+**In every report beside the numbers:** no gain shown against n76 (+1.30 ± 2.25); closed sheets not quite shown (+2.48 ± 2.62); a true gain under +3 quite possible; the drawer was held by the old form only. `copy2`: nothing gained in the first 20 games of a run (-0.28 ± 0.52). All of it is the simulator at 1,800 steps; nothing of it says anything about people or the clock.
+
+**Runs now: `switcher2`, part 0 (runs 0 to 471 of 4,720, 20 games each, both arms, seed 910043).** Rule and sizes: `../port/README.md`, `../port/size.txt`. Split over the machines: `candidate/tracks/port/SWITCHER2.md` on the builder's branch `claude/youthful-thompson-ap1qo2` (`bdad724950`).
+- In the checkout on `claude/garchomp-track-1` (here `/home/user/vgc-engine`), nothing else computing beside it. Program sources as at `f78fcbf9c`:
+  `setsid nohup env -u NETS -u PV bash candidate/tracks/port/run.sh switcher2 0 /root/t1port >> /root/switcher2.log 2>&1 < /dev/null &`
+  (here the log is `w.switcher2.log` in the session's scratch folder). After any stop the same command again: finished games are kept.
+- Beside it the hourly copy to `raw/hourly/` (`hourly.sh` at `1d5d3fa2d8` on the builder's branch, saved as `/root/hourly.sh`), with the commit's closing lines in `TRAIL`:
+  `setsid nohup bash /root/hourly.sh track:1 "/root/t1port/switcher2/switcher2.0.*" > /root/hourly.txt 2>&1 < /dev/null &`
+- A background command that ends after at most 115 minutes, again and again until ALL DONE: without one the machine goes to sleep when the session is idle. At each end: does the program run, how many lines, is `err.txt` empty. Nothing else is looked at.
+- Runs 432 to 471 come from track 2's machine; the builder sends the command that puts them in before my program gets there (about midnight UTC). My program isn't stopped for it.
+- **Standstill:** the machine was down from some time after 16:02 to 17:10 UTC on Jan 1, started again 17:12, up to 70 minutes lost, no finished game.
+
+**At ALL DONE**
+1. My part says "ALL DONE switcher2 part 0": tell the builder. **Nobody reads before all ten parts say so and the builder writes that it is time.**
+2. Fetch the other parts unopened into `raw/strangers/`: `swarm/switcher2.K.{seen,twin}.txt.xz` and `.status` from `claude/garchomp-helper-K` (K 1 to 8), `candidate/tracks/1/raw/strangers/switcher2.9.*` from `claude/garchomp-track-6`. Compare each with the branch's blob, 9,440 lines a file. Commit and push unread.
+3. One look: `python3 candidate/tracks/port/strangers.py candidate/tracks/1/raw/strangers switcher2 | tee candidate/tracks/1/raw/strangers/result.switcher2.txt`. Log, this page, push, whole output unchanged to the builder, who recounts.
+4. Lower end at least -1: the strangers' test is held, and the builder decides about the real test on Showdown (`PORT.md`, `REVIEW.md`). Lower end under -1: **the track is over.** No second try, no more games, no retuning.
+
+**Only on this machine, and how to get it again**
+- `/root/t1port/switcher2/`: the games since the last hourly copy, an hour's worth at most. On a new machine: unpack `raw/hourly/hourly.switcher2.0.{seen,twin}.txt.xz` to `/root/t1port/switcher2/switcher2.0.{seen,twin}.txt` and the status file likewise, compare with `hourly.sums`, then the command above. (`raw/strangers/switcher2.0.*` is the runner's own copy; take the one with more lines.) Going on from the files after a stop has happened here twice; from a copy on another machine is **not tried**.
+- `/root/t1port/target` and `nets`: `run.sh` makes them anew and plays the fixed games before it goes on.
+- The unread games of the stopped `copy` stage, in the session's scratch folder under `w/copy/`. Not needed for anything; lost if the machine is.
+
+---
+
 # Track 1: give `g3` the student's learning (page written before the first game)
 
 **Checked first, against code and log**
