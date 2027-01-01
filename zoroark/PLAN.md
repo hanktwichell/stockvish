@@ -85,6 +85,14 @@ One core (seed 31) for the candidate, three (32 to 34) for the other, 5,400 s ea
 3. **Does the model help against strong players?** (rule before its run, 17:47 UTC.) They are who a 2800 player meets, and the runs so far had too few of them. `against` on the 43,122 replays older than all `p3` learned from (`ALL=1`, both rated 2100 and above, 15 choices a game, seed 41, 5,400 s), 1.6 and `habit=1` only, so no widening for a choice among several; `tools/strong.sh`, after the two matches.
 Whole range above nothing: the candidate is worth showing on the ladder, if the owner agrees. Otherwise: no gain shown where it matters, and the model is not offered as strength.
 
+**Both matches read (19:17 UTC, Jan 1).**
+1. Candidate against 1.6: **46.6% +-4.4** (416 games, 227 against 144 ms a decision). 50% is just inside the range, so by the rule it stays in the candidate; the point is low, as a model of people may cost something against a player that is none.
+2. 6,400 lines against 800: **51.7% +-4.5** (360 games, 1,077 against 142 ms), some 12 points, range -20 to +43. Below 57%: **more search is no large lever**, so neither more cores nor longer moves are asked for to play with.
+   Caution: the three seeds gave 62.1, 48.3 and 44.0%, further apart than chance should allow (about 1 in 250), no cause known; the range may be too narrow. Ditto measured the same on people's replies by itself: eight times the lines bring at most +0.04 points a choice (10,956 choices). Both point the same way.
+
+**What the three results say together.** Search has all but stopped paying: with these networks it settles on its answer by 800 lines, right or wrong. Foreseeing people brings a ninth of what there is. What is left is what the search believes: its judgement, and that it judges each guessed world as if both hands lay open.
+**The ladder's top, Jan 1, 2027** (public list): first place 2451, tenth 2361, 50th 2261. 2800 is some 350 points above the best on the whole ladder.
+
 ### Bet 2: a network that learns to play from what a player knows
 Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.
 
