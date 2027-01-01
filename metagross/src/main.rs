@@ -12,7 +12,7 @@
 //! preview and the guess of the back what they did before; S scales how much that is trusted, 0: not at all).
 //! A returning opponent (the harness run with `mem=FILE:bk:own`, any sheets): `past=S` (the preview leans on how they led and what
 //! they brought before, `oppPreview`; the share is S·n/(n+2) for n earlier games), `own=W` (how our own plans did between these two
-//! teams, `ownResults`, moves each plan's value by W times `setmem::own_bonus`), `recall=1` (closed sheets: an item, ability or move
+//! teams, `ownResults`, moves each plan's value by W times `setmem::own_bonus`; with `hope=1` measured against what the preview expects to win, not against our average), `recall=1` (closed sheets: an item, ability or move
 //! the harness is sure of, as after seeing it in an earlier game, counts as seen). `picks=FILE:pk=S`
 //! (the preview expects with share S what ladder opponents bring, `picks.rs`, default file `nets/picks.json`; `past` takes over as it grows). $MG_SEED fixes the dice.
 use metagross::{player::Mg, preview, search::*, setmem::*};
@@ -31,7 +31,7 @@ use vgc::state::*;
 #[derive(Default)]
 struct Met { mem: SetMem, pred: Vec<(TeamChoice, f32)>, leads: Option<[u8; 2]>, seen: Vec<u8>, live: bool }
 
-struct Table { picks: Option<metagross::picks::Picks>, pk: f32, past: f32, own: f32, recall: bool, set: f32, back: bool, flat: f32, met: HashMap<u64, Met>, s: Mg, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, belief: bool, blind: f32, habit: metagross::habit::Habit, prev: Option<(Battle, usize)>,
+struct Table { picks: Option<metagross::picks::Picks>, pk: f32, past: f32, own: f32, hope: bool, recall: bool, set: f32, back: bool, flat: f32, met: HashMap<u64, Met>, s: Mg, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, belief: bool, blind: f32, habit: metagross::habit::Habit, prev: Option<(Battle, usize)>,
     /// The search's guess at the other side's strategy on the turn we last chose for, and how well guesses have predicted so far
     /// (moves seen; summed log chance under the network's priors, under the search's strategy, and the share its likeliest was right).
     guess: Vec<(Choice, f32)>, tally: [f64; 4],
@@ -160,7 +160,8 @@ impl Table {
                 if l.len() != 2 || l.iter().chain(&f).any(|x| *x > 5) { return None; }
                 Some(([l[0], l[1]], f, num(&g[2]) > 0.5))
             }).collect();
-            if !games.is_empty() { known += &format!(" own {}", games.len()); bonus = Some(own_bonus(&preview::options(6), &games, 2.0).into_iter().map(|x| x * self.own).collect::<Vec<f32>>()) }
+            if !games.is_empty() { known += &format!(" own {}", games.len()); let (o, w) = (preview::options(6), self.own);
+                bonus = Some(if self.hope { own_hope(&o, &games, 2.0).into_iter().map(|(a, b)| (a * w, b * w)).collect::<Vec<_>>() } else { own_bonus(&o, &games, 2.0).into_iter().map(|x| (x * w, 0.0)).collect() }) }
         }
         let f = preview::preview_known(self.s.judge.as_mut(), &w, me, left, &p, 0, seed, lean.as_ref().map(|l| (&l.0[..], l.1)), bonus.as_deref());
         if let Some((_, key)) = key { if let Some(m) = self.met.get_mut(&key) { m.pred = f.theirs.clone() } }
@@ -324,12 +325,12 @@ fn main() {
     let fnum = |k: &str| set.split(':').find_map(|x| x.strip_prefix(k)).map_or(0.0, |x| x.parse::<f32>().unwrap());
     let (belief, blind) = (fnum("belief=") > 0.0, fnum("blind="));
     let (sm, back) = (fnum("set="), fnum("back=") > 0.0);
-    let (past, own, rc) = (fnum("past="), fnum("own="), fnum("recall=") > 0.0);
+    let (past, own, hope, rc) = (fnum("past="), fnum("own="), fnum("hope=") > 0.0, fnum("recall=") > 0.0);
     let flat = set.split(':').find_map(|x| x.strip_prefix("flat=")).map_or(0.15, |x| x.parse::<f32>().unwrap());
-    let rest: String = set.split(':').filter(|x| !x.is_empty() && !["worlds=", "pworlds=", "belief=", "blind=", "set=", "back=", "flat=", "past=", "own=", "recall=", "picks=", "pk="].iter().any(|k| x.starts_with(k))).map(|x| format!(":{x}")).collect();
+    let rest: String = set.split(':').filter(|x| !x.is_empty() && !["worlds=", "pworlds=", "belief=", "blind=", "set=", "back=", "flat=", "past=", "own=", "hope=", "recall=", "picks=", "pk="].iter().any(|k| x.starts_with(k))).map(|x| format!(":{x}")).collect();
     let pk = fnum("pk=");
     let picks = if pk > 0.0 { let f = set.split(':').find_map(|x| x.strip_prefix("picks=")).map_or_else(|| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/picks.json").to_string(), |x| x.to_string()); Some(metagross::picks::Picks::load(&f).unwrap_or_else(|e| panic!("picks: {e}"))) } else { None };
-    let mut t = Table { picks, pk, past, own, recall: rc, set: sm, back, flat, met: HashMap::new(), s: Mg::new(&format!("mg:{path}:floor=1{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, belief, blind, habit: Default::default(), prev: None, guess: vec![], tally: [0.0; 4], asked: None, gap: Duration::ZERO, slip: Duration::ZERO };
+    let mut t = Table { picks, pk, past, own, hope, recall: rc, set: sm, back, flat, met: HashMap::new(), s: Mg::new(&format!("mg:{path}:floor=1{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, belief, blind, habit: Default::default(), prev: None, guess: vec![], tally: [0.0; 4], asked: None, gap: Duration::ZERO, slip: Duration::ZERO };
     let log = std::env::var("MG_LOG").is_ok();
     let mut out = std::io::stdout();
     for line in std::io::stdin().lock().lines() {

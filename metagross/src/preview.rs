@@ -82,7 +82,8 @@ pub fn preview_with(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, 
 
 /// `preview_with`, and with `bonus` what our own earlier games between these two teams say of each of our plans (over our
 /// `options`, in their order; `setmem::own_bonus`): it is added to the plan's value against everything they may do.
-pub fn preview_known(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, lean: Option<(&[f32], f32)>, bonus: Option<&[f32]>) -> Picked {
+/// A bonus (a, b) is a - v·b, v being what we expect to win by the first guesses, before any bonus.
+pub fn preview_known(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, lean: Option<(&[f32], f32)>, bonus: Option<&[(f32, f32)]>) -> Picked {
     let t0 = Instant::now();
     let mut r = Xoshiro::new(seed);
     let mut sub = |n: usize| { let mut o = options(n); if subset > 0 && o.len() > subset { for i in 0..subset { let j = i + r.random((o.len() - i) as u32) as usize; o.swap(i, j); } o.truncate(subset); } o };
@@ -122,10 +123,17 @@ pub fn preview_known(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize,
     let mut mix = [vec![0f32; n], vec![0f32; k]];
     let lean = lean.filter(|l| subset == 0 && l.1 > 0.0 && l.0.len() == if me == 0 { k } else { n });
     // solved against the mixture; the other side's strategy then holds what we expect to meet
-    let bonus = bonus.filter(|b| subset == 0 && b.len() == if me == 0 { n } else { k });
+    let bonus: Option<Vec<f32>> = bonus.filter(|b| subset == 0 && b.len() == if me == 0 { n } else { k }).map(|b| {
+        let v = if b.iter().all(|x| x.1 == 0.0) { 0.0 } else {
+            let (mut reg, mut mix) = ([vec![0f32; n], vec![0f32; k]], [vec![0f32; n], vec![0f32; k]]);
+            let v = match lean { Some((q, s)) => solve(&leaned(&m, n, k, me, q, s), n, k, &mut reg, &mut mix, 400), None => solve(&m, n, k, &mut reg, &mut mix, 400) };
+            if me == 0 { v } else { 1.0 - v }
+        };
+        b.iter().map(|x| x.0 - v * x.1).collect()
+    });
     let go = |m: &[f32], reg: &mut [Vec<f32>; 2], mix: &mut [Vec<f32>; 2], iters: usize| -> f32 {
         let with: Vec<f32>;
-        let m = match bonus {
+        let m = match &bonus {
             Some(b) => { with = (0..n * k).map(|q| if me == 0 { (m[q] + b[q / k]).clamp(0.0, 1.0) } else { (m[q] - b[q % k]).clamp(0.0, 1.0) }).collect(); &with[..] }
             None => m,
         };

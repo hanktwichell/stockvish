@@ -112,6 +112,12 @@ pub fn past_plans(opts: &[TeamChoice], n: f32, leads: &[([u8; 2], f32)], brought
     Some((q, n / (n + 2.0)))
 }
 
+fn alike(o: &TeamChoice, g: &([u8; 2], Vec<u8>, bool)) -> f32 {
+    let l = pair(g.0[0], g.0[1]);
+    let four = g.1.len() == 4 && o.0.iter().all(|x| g.1.contains(x));
+    let shared = leads_of(o).iter().filter(|x| l.contains(x)).count();
+    if shared == 2 { if four { 1.0 } else { 0.7 } } else if four { 0.35 } else if shared == 1 { 0.15 } else { 0.0 }
+}
 /// How our own plans did in earlier games between these two teams (`ownResults` of the state: our leads, our four, won or
 /// lost), as a bonus for each of our plans in `opts`: how much better than our average in this pairing the games like it
 /// went, shrunk as if `prior` average games had been played with it. A game counts fully for the same leads and four, 0.7
@@ -123,13 +129,19 @@ pub fn own_bonus(opts: &[TeamChoice], games: &[([u8; 2], Vec<u8>, bool)], prior:
     opts.iter().map(|o| {
         let (mut k, mut d) = (0f32, 0f32);
         for g in games {
-            let l = pair(g.0[0], g.0[1]);
-            let four = g.1.len() == 4 && o.0.iter().all(|x| g.1.contains(x));
-            let shared = leads_of(o).iter().filter(|x| l.contains(x)).count();
-            let w = if shared == 2 { if four { 1.0 } else { 0.7 } } else if four { 0.35 } else if shared == 1 { 0.15 } else { 0.0 };
+            let w = alike(o, g);
             k += w; d += w * (g.2 as u8 as f32 - base);
         }
         d / (prior + k)
+    }).collect()
+}
+/// The same against what was to be expected instead of our average: for each plan (a, b), its bonus a - v·b when the preview expects to win v of the games.
+/// Our average hides a losing plan that we always play: it is then the average (v0.5 played one plan 77 times in 84 games and lost 50 of them).
+pub fn own_hope(opts: &[TeamChoice], games: &[([u8; 2], Vec<u8>, bool)], prior: f32) -> Vec<(f32, f32)> {
+    opts.iter().map(|o| {
+        let (mut k, mut d) = (0f32, 0f32);
+        for g in games { let w = alike(o, g); k += w; if g.2 { d += w } }
+        (d / (prior + k), k / (prior + k))
     }).collect()
 }
 
@@ -180,5 +192,11 @@ mod tests {
         assert!(b[at([0, 1], [2, 3])] > 0.2 && b[at([4, 5], [2, 3])] < -0.15);
         assert!(b[at([0, 1], [2, 3])] > b[at([0, 1], [2, 4])] && b[at([0, 1], [2, 4])] > 0.0);
         assert!(own_bonus(&opts, &[], 2.0).iter().all(|x| *x == 0.0));
+        // one plan only, mostly lost: our average says nothing against it, what was expected does
+        let games: Vec<_> = (0..20).map(|i| ([0u8, 1u8], vec![0u8, 1, 2, 3], i < 5)).collect();
+        let i = at([0, 1], [2, 3]);
+        assert!(own_bonus(&opts, &games, 2.0)[i].abs() < 0.03);
+        let h: Vec<f32> = own_hope(&opts, &games, 2.0).iter().map(|(a, b)| a - 0.5 * b).collect();
+        assert!(h[i] < -0.2 && h[at([0, 1], [2, 4])] < -0.2 && h[at([0, 4], [2, 3])] > h[i] && h[at([4, 5], [2, 3])] > -0.01);
     }
 }
