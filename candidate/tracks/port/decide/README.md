@@ -8,7 +8,7 @@ Written Jan 1, 2027, 21:00 UTC, while `switcher2` plays and before any score of 
 - **How many:** 160 runs of 100 games in each arm, 80 against each engine, 32,000 games. One pair of development teams throughout a run, then an empty memory. Two runs have the same teams with the sides swapped and count as one: 80 pairs of teams. Half open, half closed sheets. Both arms of a run play at the same time on the same machine with the same teams, seats and seeds (940101 Dragonite, 940102 Tyranitar; nothing else uses them).
 - **PASSED only if** the lower end of the **99%** interval of the reader's share of points less its twin's, both engines together, is above 0. Otherwise the reader is dropped. One look (`read_decide.py`), when all runs are gathered and the raw files committed. Nothing is added near the line, no engine and no kind of sheets is picked out.
 - **Faults, breaks and standstills** as in the real test: a fault of either side or of the runner stops and hides the score until it is explained in writing, then the verdict must also hold without those games and their partners; a fault of ours stops the road until the manager has accepted its explanation; only a recorded gap of the clocks over one second makes a game void, and it is played again.
-- **The wording of a pass:** "Against an opponent who plays the same six against our same six 100 times in a row, and who remembers nothing, the reader wins more than `g4` with its own memory." With it, always: what the single engines and kinds of sheets gave, that nobody who remembers was among them, and what the tests against fooling found.
+- **The wording of a pass:** "On development teams, against an opponent who plays the same six against our same six 100 times in a row, and who remembers nothing, the reader wins more than `g4` with its own memory." With it, always: what the single engines and kinds of sheets gave, that nobody who remembers was among them, and what the tests against fooling found.
 
 ## Play
     bash decide.sh WHO WORKDIR HUBW PAIRS...
@@ -26,4 +26,5 @@ Who plays what is fixed in the log before the first game: with ten machines eigh
 
 ## Still to do before it may start
 - A trial of two games a run on a machine with AMX, both engines, both kinds of sheets, with a stop in the middle.
-- Nothing above is a go.
+- The manager tries `read_decide.py` on made-up results of its own before the match starts.
+- The manager has fixed the rule (Jan 1, 20:59) and has given **no go yet**.

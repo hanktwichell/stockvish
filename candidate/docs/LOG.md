@@ -4035,3 +4035,8 @@ Faults, breaks and standstills are treated as in the real test. Still to do: inv
 reading program (when this machine is free for a moment) and a trial with real games on a machine with AMX.
 My mistake at 20:53: a fetch of the whole main branch ran beside unit 2044 of the fault search for two and a half
 minutes, with one core. Stopped by hand. It can only make that unit's times worse, not better; the unit counts as it comes out.
+
+**20:59 UTC, Jan 1: the deciding match's rule is fixed, no go yet** (manager, 20:59).
+Read against `READER_MATCH.md`: same size, pass line, opponents and claim; no objection to the seeds, to opponents
+without a memory or to the development teams, if the sentence of a pass names both. It now begins "On development teams, ...".
+The go waits for the trial on a machine with AMX and for the manager's own made-up results in `read_decide.py`.

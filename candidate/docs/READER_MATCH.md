@@ -11,7 +11,7 @@ Asked by the manager: how many games against one opponent, and what a pass would
 ## 1. Length: 100 games in a row against one opponent, as in every stage
 - **Why 100:** it was fixed on Dec 30 in track 1's first page, before any game, and every stage so far was played so. Another length now would be a new claim.
 - **What I already know and didn't use:** the manager counted the gain check by stretches: games 1 to 25 +1.7, 26 to 50 +5.0, 51 to 100 +4.1. A longer run would flatter the reader, a short one would hide it. I keep the number that stood before.
-- **The claim of a pass, word for word:** "Against an opponent who plays the same six against our same six 100 times in a row, and who remembers nothing, the reader wins more than `g4` with its own memory." Nothing about fewer games. The first 10, 25 and 50 games are printed beside it and decide nothing.
+- **The claim of a pass, word for word:** "On development teams, against an opponent who plays the same six against our same six 100 times in a row, and who remembers nothing, the reader wins more than `g4` with its own memory." (The teams were added on Jan 1, 21:01, before any score, at the manager's word.) Nothing about fewer games. The first 10, 25 and 50 games are printed beside it and decide nothing.
 - **Size:** 160 runs a side (16,000 games a side), 80 against each of Dragonite v1.12 and Tyranitar v1.10, neither met before; 40 pairs of teams an engine, each from both sides; half open, half closed sheets; 2 s a move. Runs on the same teams count as one. **Pass:** the lower end of the 99% interval above 0, one look.
 - **How sharp:** about ± 1.7 at 99%, from the scatter of the gain check. A true +3.7 passes nearly always, +2.5 about nine times in ten, +1 about once in seven.
 
