@@ -1,19 +1,21 @@
 {
- "updated": 1798798914,
+ "updated": 1798799511,
  "ref": "d15",
  "engines": [
   {
-   "key": "s15",
-   "name": "Salamence v1.5",
-   "elo": 1948,
-   "pm": 23,
-   "ladder": 0,
-   "matches": 6750
+   "key": "gg4",
+   "name": "Garchomp test build 2",
+   "elo": 1953,
+   "pm": 87,
+   "ladder": 102,
+   "matches": 0,
+   "only": 2187,
+   "onlypm": 76
   },
   {
    "key": "gtest",
    "name": "Garchomp test build",
-   "elo": 1947,
+   "elo": 1948,
    "pm": 63,
    "ladder": 255,
    "matches": 0,
@@ -23,12 +25,20 @@
   {
    "key": "s17",
    "name": "Salamence v1.7",
-   "elo": 1947,
+   "elo": 1948,
    "pm": 22,
-   "ladder": 427,
+   "ladder": 430,
    "matches": 9000,
    "only": 2240,
    "onlypm": 36
+  },
+  {
+   "key": "s15",
+   "name": "Salamence v1.5",
+   "elo": 1948,
+   "pm": 23,
+   "ladder": 0,
+   "matches": 6750
   },
   {
    "key": "s14",
@@ -71,7 +81,7 @@
   {
    "key": "d116",
    "name": "Dragonite v1.16",
-   "elo": 1922,
+   "elo": 1923,
    "pm": 22,
    "ladder": 503,
    "matches": 6750,
@@ -83,7 +93,7 @@
    "name": "Dragonite v1.17",
    "elo": 1918,
    "pm": 23,
-   "ladder": 76,
+   "ladder": 81,
    "matches": 6750
   },
   {
@@ -131,9 +141,9 @@
    "name": "Tyranitar v1.14",
    "elo": 1907,
    "pm": 21,
-   "ladder": 845,
+   "ladder": 850,
    "matches": 13500,
-   "only": 2093,
+   "only": 2094,
    "onlypm": 25
   },
   {
@@ -149,7 +159,7 @@
   {
    "key": "t112",
    "name": "Tyranitar v1.12",
-   "elo": 1895,
+   "elo": 1896,
    "pm": 21,
    "ladder": 1125,
    "matches": 15750,
@@ -329,16 +339,6 @@
    "matches": 2250
   },
   {
-   "key": "m05",
-   "name": "Metagross v0.5",
-   "elo": 1791,
-   "pm": 59,
-   "ladder": 160,
-   "matches": 0,
-   "only": 1987,
-   "onlypm": 56
-  },
-  {
    "key": "d16",
    "name": "Dragonite v1.6",
    "elo": 1790,
@@ -347,6 +347,16 @@
    "matches": 6300,
    "only": 1891,
    "onlypm": 47
+  },
+  {
+   "key": "m05",
+   "name": "Metagross v0.5",
+   "elo": 1787,
+   "pm": 58,
+   "ladder": 166,
+   "matches": 0,
+   "only": 1985,
+   "onlypm": 55
   },
   {
    "key": "t12",
@@ -435,13 +445,6 @@
    "pm": 19,
    "ladder": 0,
    "matches": 2250
-  },
-  {
-   "key": "gg4",
-   "name": "Garchomp test build 2",
-   "elo": null,
-   "ladder": 99,
-   "matches": 0
   },
   {
    "key": "t16",
