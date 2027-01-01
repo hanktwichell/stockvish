@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 23:24 UTC
+Updated: 2027-01-01 02:05 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,11 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- 2027-01-01 02:05 UTC: **v1.16 without the look v v1.16 is finished: 624-576 for the version without it** (52.0 ±2.8%, closed sheets, ladder time, no tiles,
+  35 searches a preview, no memory; `r24.sh`). Under the 634 set beforehand, so the look stays. It is not proof that the look helps: the
+  result leans against it and fits anything from nothing to about 5 points lost between engines. It doesn't explain the gap to Salamence v1.7.
+  v1.16's d-00 ladder round stood at 129-53 after 182 games at 01:58 UTC.
 
 - 2026-12-31 23:24 UTC: **Versus, v1.16 closed against Salamence v1.7, final: 1,066-1,184** (47.4 ±2.0%, 2,250 games, no faults; Elo 1926 ±23, Salamence
   1950 ±23). Both choose moves with the same engine, so the gap is in what we add. Not `um` (it measurably improves the guesses at
