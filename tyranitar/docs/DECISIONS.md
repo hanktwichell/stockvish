@@ -739,3 +739,9 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Screens (`S/w18/screen.sh`, seed 7601, 800 games each on the same games, 2 s): `jm` = `js.net` + `mr.net` against v1.14, then `m` = `mr.net` alone.
 - Reading, fixed now: the better arm goes on to the full v1.15 pass rule if clearly above 50%. If neither is clearly above but the better is over 50%,
   800 more games for that arm on a new seed and read the total. Otherwise neither goes on. Caution: earlier lower-loss judges gave nothing in matches.
+
+## 2027-01-01: v1.14 against Salamence v1.7 (Versus, final)
+- Hidden 1,021-1,229 (45.4% ± 2.0, 2,250 games; against v1.6: 48.0), open 944-1,081 (46.6% ± 2.2, 2,025 games; v1.6: 48.2), sets 299-376. No faults,
+  without AMX, Elo 1911 ± 22. `versus/results/tyranitar40`, `41`. Versus says the hidden drop from v1.6 is within chance.
+- Meaning: v1.15 needs roughly 4 points to draw level. If the new networks win but v1.15 still trails, preview or hidden information is a possible next
+  place to look (not shown). The screens' reading rule is unchanged.

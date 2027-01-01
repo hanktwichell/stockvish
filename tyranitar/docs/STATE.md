@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-31 23:19 UTC
+Updated: 2027-01-01 01:19 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -49,14 +49,14 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 - **Running since about 23:19:** `S/w18/screen.sh` (`panel18`, 2 s, everything known, same random fours, seed 7601, 800 games each, about 2 to 2.5 h each):
   `jm` = `js.net` + `mr.net` against v1.14, then `m` = `mr.net` alone, same games. `jm.txt`, `m.txt`, markers `.done`; pair:
   `python3 S/w14/pair.py S/w18/jm.err S/w18/m.err`. Run nothing heavy beside it.
+  At 01:18 Jan 1 `jm` was at about 690 of 800 games, **no result read**; `m` follows, about 2.3 h.
 - **Reading, fixed before the screen:** the better arm goes on to the full pass rule if clearly above 50%. If neither is, but the better is over 50%: 800 more games
   for it on a new seed, read the total. Otherwise neither goes on. Caution: earlier lower-loss judges gave nothing in matches.
 - **v1.15's pass rule:** as v1.13's with v1.14 (`S/te42`) to beat: z >= 2.80 over 1,600 games at 2 s, or z >= 1.977 over 3,200; no worse against Salamence
   v1.0 and Dragonite v1.7 on the same games; unit tests; 420-game safety run. The ladder route (ladder evidence plus at least 50% in 800 ladder-setup games) stays.
 - **v1.14 sent and live** (final build and the Integrator's checks passed; also sent to Versus) by the owner's exception to condition 1, not a pass ("yes, send v1.14 if
   the final build passes"). The Integrator sends figures at 250 games a round: relay them to the owner. It suggests sending a refit near a round's end.
-- **v1.14 failed condition 1** (391-409, 48.9% ± 3.5 against v1.13; the rule was at least 50%) and met condition 2 (rivals no worse within the error). All lean
-  about a point down, so a small loss against engines couldn't be ruled out then; Versus's matches since show level. Numbers: [DECISIONS.md](DECISIONS.md).
+- **v1.14 failed condition 1** (391-409, 48.9% ± 3.5 against v1.13) and met condition 2 (rivals no worse within the error): [DECISIONS.md](DECISIONS.md).
 - **v1.14's refit checks** (real games of Dec 30: previews +1.09 ± 0.39 points a game, turns within the error): [PLAYER.md](PLAYER.md), v1.14.
 **Set aside in v1.14** (hidden sets, speeding up, move-choice work; `regret` fails its check, so don't compare menus with it): [DECISIONS.md](DECISIONS.md).
 
@@ -77,8 +77,10 @@ it 149-102, v1.12 159-92, v1.9 176-75; `ladder_fit`: v1.14 minus v1.13 +24 ± 70
 Each difference ± 2.6 to 2.9, mean -0.2: **v1.14 is level with v1.13 against engines**; the feared one-point loss didn't show. Elo 1909 ± 23 (v1.13
 now 1910 ± 22). Tables: `versus/results/tyranitar34` to `38`, `metagross18`, `19`.
 - **Dragonite v1.16, final** (no faults): hidden 1,098-1,152, **48.8% ± 2.1** (v1.14 against v1.15: 55.6); open 923-1,102, **45.6% ± 1.9**, sets 305-370.
-  Versus says v1.16 leaves every choice to Salamence v1.7's program, so in effect this measures us against Salamence v1.7. To come: Salamence v1.7 both formats
-  tonight (Dec 31); Dragonite v1.17 closed about 04:00-05:00 Jan 1.
+  Versus says v1.16 leaves every choice to Salamence v1.7's program, so in effect this measures us against Salamence v1.7. Dragonite v1.17 hidden still running.
+- **Salamence v1.7, final** (no faults, without AMX; `tyranitar40`, `41`): hidden 1,021-1,229, **45.4% ± 2.0** (v1.6: 48.0); open 944-1,081, **46.6% ± 2.2**
+  (v1.6: 48.2), sets 299-376; Elo 1911 ± 22. Versus: the hidden drop from v1.6 is within chance. **v1.15 needs about 4 points to draw level.** If the new networks
+  win but v1.15 still trails, a possible next place to look is preview or hidden information (not shown).
 **Match settings** (Versus's): `TYR_TRUST=0.3/0.05/0.5/0.95` for open sheets, `0.65/0.05/0.2/0.95` for hidden; `TYR_TURN` and `TYR_LADDER` unset.
 
 ## Next steps
