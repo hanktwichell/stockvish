@@ -40,15 +40,14 @@ the case is the bits alone (a shown set 2.059 to 2.048 bits, the next unseen spe
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: look at 1.6's ladder figures** when the integrator sends them (at about 200 games).
-2. **Singles: choose the next lever**; put `mates=1` into the next version; follow 1.6's ladder figures.
-3. **Singles: test Zoroark's second model of people** independently, once Zoroark ("Stockvish Engine - Zoroark") has pushed weights, commit, command and rule, probably the evening of Jan 1 (UTC): on Ditto's four cores, on the replays rated 1800+, leaving out games it learned from (games whose number % 20 = 0 are never learned from).
+1. **Singles: choose the next lever**; put `mates=1` into the next version; follow 1.6's ladder figures as the integrator sends them.
+2. **Singles: test Zoroark's second model of people** independently, once Zoroark ("Stockvish Engine - Zoroark") has pushed weights, commit, command and rule, probably the evening of Jan 1 (UTC): on Ditto's four cores, on the replays rated 1800+, leaving out games it learned from (games whose number % 20 = 0 are never learned from).
    Its first model gave +0.17 +-0.12 points a choice over 1.6 (its own bar: 0.3); the second learns from 50,000 games or more.
-4. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
-5. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
+3. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
+4. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
    1,000 games; a new version only if the whole 95% interval is above 50% and there is no fault ([LOG](LOG.md)).
-6. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
+5. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
 
 ## Open questions and known faults
 - `h5` closed only an eighth of the gap to the search (103 squared points): on positions of `around` it is 7.2 points off the 100-line figures (`h3` 8.1). On `truth`'s positions 400 lines are 2.6 from 4,000, yet the search is some 13 off the truth ([PLAN](../singles/PLAN.md)).
