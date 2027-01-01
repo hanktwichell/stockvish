@@ -4046,3 +4046,9 @@ The go waits for the trial on a machine with AMX and for the manager's own made-
 - **[`../final/tryall.sh`](../final/tryall.sh)**: setup, all eight matches of bar 1, every kind of opponent of bars 3 and 4, two games each, trial seeds, then the reader without a score. In one unit of each runner everything stands still for eight seconds, in another everything is killed. For a machine with AMX as soon as one is free (about 22:30, track 2's).
 - **`read_decide.py`** on invented results: 30 of 30 right (21:05); the manager's own nine too (21:00).
 - **Fault search on machine 0:** unit 2044 without a fault (slowest move 2,017 ms), 40 units counted, 4,000 games. On from 2045.
+
+**21:30 UTC, Jan 1: part 3 has the first of its spare runs; the final test's reader tried again after the change.**
+- Track 5's job 3 (runs 1784 to 1887, commit 6fb4ce605e): complete, 2,080 games an arm, sums `4c62f249`, `8ea8f364`. In part 3's files since 21:28, its program went on. Track 5 plays 3132 to 3179 now.
+- All 14 machines had sent their copies between 20:50 and 21:27, none stands still. Nobody has seen a score.
+- `final/madeup.py` with the build named in `ours.sh`: all cases as they must be, three new ones among them (another build in one unit, the other build's program under our name, no build named: all refused).
+- Fault search on machine 0: unit 2045 without a fault (slowest move 2,535 ms), 41 units counted, 4,100 games. On from 2046.
