@@ -72,3 +72,14 @@
 - What: `tools/strong.sh` after the two matches: `against` on replays older than all `p3` learned from, both rated 2100 and above, 1.6 against `habit=1`. The candidate is worth showing on the ladder (if the owner agrees) only if the whole range is above nothing.
 - Why: they are who a 2800 player meets, and the runs so far had too few of them.
 - Evidence: rule in `../PLAN.md`, "After bet 1", 3, written at 18:10 UTC by its own note, before the run.
+
+## 2027-01-01: Ditto's independent `against` run for `p3` is not needed (session)
+- What: overturns "accept Ditto's session's offer of an independent `against` run for `p3`". Ditto's session was told bet 1's result and that the run is not needed.
+- Why: its replays of Dec 10-25 overlap with what `p3` learned from (Nov 25 to Jan 1), while this project holds 43,122 older ones `p3` never saw.
+
+## 2027-01-01: why the replay download was stopped (session)
+- What: adds the reason to "stop the replay download at about 94,600 games", recorded there as not given.
+- Why: bet 1, its only use, was dropped as a large lever, and 94,622 replays are plenty for what is left.
+
+## 2027-01-01: correction of the time of the strong-players rule (handoff note)
+- What: "test the model of people against strong players only" says the rule was written at 18:10 UTC. `../PLAN.md` as committed (`c8fe9f92b`, 17:49 UTC) says 17:47 UTC. The decision itself is unchanged.

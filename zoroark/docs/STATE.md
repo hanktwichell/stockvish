@@ -1,12 +1,13 @@
 # Stockvish Zoroark: state
 
-Updated: 2027-01-01 17:47 UTC
+Updated: 2027-01-01 17:50 UTC
 Branch: `claude/stockvish-zoroark` · Folder: `zoroark/` · Session: "Stockvish Zoroark" (session_012Cc21VQz6tm5fittQETbH1)
 
 ## In short
 A rebuilt player for Showdown's `gen9randombattle` (singles); the owner's goal is 2800 Elo. Begun 2027-01-01 from a copy of Ditto singles 1.6 (`ditto/singles/`); no Zoroark version yet.
 Bet 1 (model of people `p3`) is read: +0.256 points a choice, widened range +-0.120, below the +0.3 asked for, so it is dropped as a large lever. The small gain goes into a candidate (`habit=1`); bet 2 is the main work.
-Two matches are running (started 17:46 UTC, expected end about 19:16). Next: read them by their rules and design bet 2.
+Two matches are running (started 17:46 UTC, expected end about 19:16), then a test against strong players only (`tools/strong.sh`, about 1 h 45 min). Next: read all three by their rules and design bet 2.
+The owner is being told bet 1's result in the session's message at the end of the turn that wrote this update.
 
 ## Versions
 No frozen version yet.
@@ -31,17 +32,17 @@ Rules, set before the games (`../PLAN.md`, "After bet 1: two matches"):
 2. **What is more search worth?** (seeds 32 to 34) 1.6 at 6,400 lines against 1.6 at 800. 64% (100 points) or more: search size is a large lever, put to the owner with its cost.
    Below 57% (50 points): it is not, and more cores are worth asking for only to train. Between: reported as it stands.
 
-**Being set up, not started at the time above:** `tools/strong.sh`, a third test, to run after the two matches (it waits for `after1.sh`).
+**Queued, detached:** `tools/strong.sh` (committed and pushed, `c8fe9f92b`, with the `ALL` switch in `src/bin/against.rs` and the rule in `../PLAN.md`). Started about 17:50 UTC; it waits for `after1.sh` to end (about 19:16), then runs about 1 h 45 min. **No result.**
 Does `habit=1` help against players rated 2100 and above? `against` on lines 51,501 to 94,622 of `games.jsonl` (43,122 replays older than all `p3` learned from; `ALL=1`), 15 choices a game, seed 41, 5,400 s, 1.6 against `folk=1:habit=1` only, so no widening.
 Rule: whole range above nothing: the candidate is worth showing on the ladder, if the owner agrees. Otherwise: no gain shown where it matters, and the model is not offered as strength.
-Output `/home/user/cache/zor/late.txt` (binary `against2` there). At this update the script, the `ALL` switch in `src/bin/against.rs` and the rule in `PLAN.md` were **not yet committed** by the session; check the branch for them.
+Command, from `zoroark/`: `tools/strong.sh > /home/user/cache/zor/strong.out 2>&1` (`C=` sets the folder; it needs the binary `against2`, `games.jsonl` and `p3.pt` there). In `/home/user/cache/zor/`: output `strong.out`, data `late.jsonl`, `late.folk`, table `late.txt`.
+Its path was tried on a small sample and works (as reported by the session; the sample's figures mean nothing).
 
 ## Next steps
-1. When the matches end: read each by its rule, enter it in `PLAN.md`, tell the owner. Then read `strong.sh`'s run the same way.
+1. When the matches end: read each by its rule, enter it in `PLAN.md`, tell the owner. Then the same for `strong.sh`'s run.
 2. Design bet 2 (main work): a network taught by self-play from a player's own view, with a cheap first look and its rule written before it runs. Not from people's results (first look).
 3. Possibly: a reasoned estimate for the owner on what more cores or a GPU would buy.
-4. Ditto's session offered an independent `against` run for `p3` (own cores, replays of Dec 10-25), accepted on condition this project pushes weights, commit, command and rule first.
-   Weights are pushed (`2f0fb3e02`), the rule is in `../PLAN.md`, the command is `tools/against.sh` (seed 22, see that script and `PLAN.md`). Whether Ditto's session was messaged, or has a result, is not recorded here.
+4. No independent `p3` run from Ditto: its session was told bet 1's result and that the run is not needed (`DECISIONS.md`).
 
 Waits on the owner (nothing approved): ladder play and an account, anything that costs money, more machines, longer move times.
 
@@ -53,7 +54,7 @@ Waits on the owner (nothing approved): ladder play and an account, anything that
 
 ## Only on this machine
 All in `/home/user/cache/zor/` unless said:
-- `games.jsonl` (772 MB, 94,622 lines; download stopped on purpose about 17:45) and its cuts `g1`, `g1b`, `g2`, `g3`, `g3b`: replays with players' names, never push. Remake with `python3 zoroark/tools/fetch.py <file> 200000` from the repository root (some 11,000 games an hour; a later download starts from newer games, so not the same set). The same command goes on below the oldest game in the file.
+- `games.jsonl` (772 MB, 94,622 lines; download stopped about 17:45: bet 1, its only use, was dropped as a large lever, and this is plenty for what is left) and its cuts `g1`, `g1b`, `g2`, `g3`, `g3b`: replays with players' names, never push. Remake with `python3 zoroark/tools/fetch.py <file> 200000` from the repository root (some 11,000 games an hour; a later download starts from newer games, so not the same set). The same command goes on below the oldest game in the file.
 - `a1.folk` (first 10,326 lines), `a2.folk` (lines 10,327 to 29,885), `a3.folk` (lines 29,886 to 51,500), about 2.9 GB of training data. Remake: `folk GAMES OUT.folk ../ditto/singles/data/seed/h9.bin 4` from `zoroark/`.
 - `p1.pt`, `p2.pt`, `p3.pt`, `p2.net`, `w1.pt` (7 MB each). `p3.net` is in the repository as `zoroark/data/p3.net`; `p3.pt` (needed to train on from `p3`) is not. Remake, after the data: `train/folk.py p1.pt 3 a1.folk --seed-net ../ditto/singles/data/seed/h9.pt`;
   `train/folk.py p2.pt 2 a1.folk a2.folk --init p1.pt --lr 7e-4`; `train/folk.py p3.pt 2 a1.folk a2.folk a3.folk --init p2.pt --lr 7e-4` (some 70 minutes).
