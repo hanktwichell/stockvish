@@ -3866,3 +3866,4 @@ One look at all 2,000 games (raw `e963c2a97`, parts from tracks 2, 3, 4 and 5; r
 - Described only: open sheets +3.49 ± 6.36, closed -5.23 ± 7.07; the 103 disagreements also played at one second a move: -1.07 ± 4.17 points a turn.
 - **Means:** the 900 machine-hours for 20 times more training games aren't asked for. **Doesn't mean** that no better judge exists: only three moves a turn were looked at, and differences under about 3 points a move escape quick games.
 - This was a check, not a lever: the count of failed levers stays at 14.
+- **The manager, 08:00 UTC:** recounted with their own program, the same numbers; dropped, no 900 machine-hours, no repeat. Wording to use: "among three moves a turn, picking by 2,000 quick games a move was no better than our one-second search". Not "our judge is perfect".
