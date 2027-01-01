@@ -83,3 +83,18 @@
 
 ## 2027-01-01: correction of the time of the strong-players rule (handoff note)
 - What: "test the model of people against strong players only" says the rule was written at 18:10 UTC. `../PLAN.md` as committed (`c8fe9f92b`, 17:49 UTC) says 17:47 UTC. The decision itself is unchanged.
+
+## 2027-01-01: the candidate keeps the model of people after its match against 1.6 (session, by the rule set beforehand)
+- What: `folk=data/p3.net:habit=1` stays in the candidate, barely. No `habit=0.5` retry.
+- Why: 46.6% +-4.4 over 416 games; the rule rejects this form only if the whole range is below 50%. The low point may mean a model of people costs something against a player that is none.
+- Evidence: `../PLAN.md`, "Both matches read", 19:17 UTC.
+
+## 2027-01-01: more search is no large lever; no cores or longer moves are asked for to play with (session, by the rule set beforehand)
+- What: the owner is not to be asked for more machines or move time for playing strength.
+- Why: 6,400 lines against 800 scored 51.7% +-4.5 over 360 games, below the 57% mark. Ditto's measure on people's replies points the same way.
+- Open: the three seeds (62.1, 48.3, 44.0%) lie further apart than chance should allow (about 1 in 250), cause unknown.
+- Evidence: `../PLAN.md`, "Both matches read", 19:17 UTC.
+
+## 2027-01-01: Ditto's standing yes for versions does not cover Zoroark (session)
+- What: Ditto's session proposes releasing the model of people as Ditto 1.7 if `strong.sh` passes, on the owner's standing yes for Ditto versions (as it says). Zoroark has no such yes and told Ditto's session so; it sends Ditto's session the `strong.sh` result when read.
+- Why: Zoroark has been given no such yes by the owner.
