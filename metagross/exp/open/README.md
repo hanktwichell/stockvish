@@ -22,3 +22,5 @@ What it can't tell: both opponents here are engines of ours; how often ladder bo
 **`mirror` (Jan 1, 13:36 UTC): 51.9% [48.9, 54.9]**, 1,000 games, clean: goes on to `arms`. The range holds 50%, so no gain is shown by it.
 
 **`arms` (Jan 1, 15:54 UTC): passed.** Against Salamence v1.3, 1,200 games an arm, clean: with 54.9% [52.1, 57.7], without 51.1% [48.3, 53.8]; **+3.8 [-0.1, +7.8] points** on the same pairs. The range touches 0, so by the rule not called a gain. On to `full`.
+
+**`full` (Jan 1): clean.** 40 games, 21-19, no illegal, late or fallback moves; slowest preview 8.07 s. All three passed: offered as v0.5.1 on PR 3.

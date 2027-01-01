@@ -334,3 +334,7 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 12:53 UTC: `hope=1` 49.6% ± 3.0 against without, 1,000 games: dropped by its rule.
 - 13:05 UTC: the real reason found in the ladder logs: the bot played the same turn 1 in 70 of 71 games, v0.5's usual answer went 5-43. Memory of their turn 1s built (`open=1`, `exp/open/README.md`), tests started; `q900` paused at step 20,500.
 - 13:36 UTC: `open=1` 51.9% ± 3.0 against without, 1,000 games at 400 steps: over its 50%, not a gain shown. `arms` against Salamence v1.3 started.
+- 14:25 UTC (integrator): v0.5's Versus matches, 2,250 games each: Dragonite v1.17 42.3%, Salamence v1.7 35.3%, Tyranitar v1.14 43.8%; +3.9 ± 1.6 points on v0.4 on average.
+- 15:54 UTC: `open=1` against Salamence v1.3: +3.8 [-0.1, +7.8] points on the same pairs, 1,200 games an arm: passed. Then 40 games at full time, clean.
+- 17:39 UTC (integrator): second ladder round, Team A, 128-122 (v0.4 110-140 against stronger opponents); level.
+- 18:20 UTC: v0.5.1 (`open=1`) offered on PR 3 with the turn-1 finding. `q900` carries on from step 20,500.
