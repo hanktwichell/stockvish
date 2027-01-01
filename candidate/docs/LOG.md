@@ -3893,3 +3893,7 @@ Track 5's machine has played runs 456 to 479 (its commit `72d416a32`; 2,400 game
 
 ## 10:16: spare runs 456 to 479 are in part 5
 2,400 games added to each file on helper 5's machine, checksums the same, its program not stopped. That machine too had restarted, at 09:47; its program went on a minute later and skipped the finished runs. It has runs 432 to 455 left, until about 12:40 UTC.
+
+
+## 12:05: runs 384 to 399 of `copy2` played on track 5's machine, ordered into part 4
+Its commit `0c0818a24`, 1,600 games a file, checksums the same here, unread. Helper 4's machine has got faster again (96 minutes for its last 16 runs) and stands in runs 368 to 383, so they are still in time. Part 0 is complete (11:52).
