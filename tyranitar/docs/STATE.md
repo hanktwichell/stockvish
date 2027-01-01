@@ -31,10 +31,8 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 ## Running now
 **v1.15, goal: beat Salamence v1.7** (side goal: learn new ladder opponents faster). v1.7 = `a8775b4bb`: v1.6 with Garchomp's `r8` as battle network
 (`salamence/nets/v17-battle.bin`, sha256 `dcc70495`; 51.5% ± 0.65 over v1.6's network in their simulator).
-- **Done, nothing adopted** (numbers in [DECISIONS.md](DECISIONS.md)): their networks (the average with ours) judge real games better than ours; swap matches
-  did not show the gap in the turns ((a) their `r8` and move choice 51.5% ± 3.1, (b) with our judge 48.2% ± 3.1, difference +3.2 ± 4.1); judge and move refits.
-- **Screens ended, both networks dropped** (against v1.14, 800 games each, same games): `js.net` + `mr.net` **48.6% ± 3.1**, `mr.net` alone **48.2% ± 3.1**,
-  difference +0.4 ± 4.0. By the fixed rule neither goes on. **Lesson: lower log loss again didn't win games.** Both dropped; v1.14 stays on both ladders.
+- **Tried and dropped** (numbers in [DECISIONS.md](DECISIONS.md)): judge and move-network refits from their data (screens 48.6 and 48.2% ± 3.1 against v1.14: lower log
+  loss again didn't win games); swap matches did not show the gap in the turns. v1.14 stays on both ladders.
 - **Preview is NOT the main loss** (`S/w19/pre.sh`, ended 05:23: recorded fours and leads replayed, same player both sides, everything known, 100 ms a move; share
   won by Salamence's picks, our player / theirs): hidden **53.0 / 50.7 ± 2.1** (together 51.9 ± 1.5; match 54.6), open **50.0 / 50.0 ± 2.2** (match 53.4). None
   visible with open sheets, about 2 of 4.6 points with hidden. The match beyond the picks, +2.8 ± 2.4 hidden, +3.4 ± 2.5 open, is lost after preview: in the turns,
