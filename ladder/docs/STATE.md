@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2027-01-01 04:55 UTC
+Updated: 2027-01-01 05:30 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -12,13 +12,13 @@ Dragonite v1.16 took over StockvishDragonite's normal ladder at 07:26 UTC Dec 31
 
 | Account | Normal ladder | Bo3 |
 |---|---|---|
-| StockvishDragonite | **Dragonite v1.16** (`176bfa587`), round 2, `d-00`, 169-79 at 248 games; **v1.17 takes over by itself when it ends**: new Team S, then `d-00`, `x-garchompz-floette`, `x-team-a-fake-out`, team-01 | **v1.16** since 09:48 UTC Dec 31, greedy, new Team S, arm `bo3-5` (`setup/switch/d116-bo3-*`, settings in `v116-bo3.json`). Before, with the same team: v1.14.1 249-126 matches, v1.13 43-14, v1.9 103-47 |
+| StockvishDragonite | **Dragonite v1.17** (`9b7b26e77`) since 05:03 UTC Jan 1, cautious, round 1, new Team S; then `d-00`, `x-garchompz-floette`, `x-team-a-fake-out`, team-01 | **v1.16** since 09:48 UTC Dec 31, greedy, new Team S, arm `bo3-5` (`setup/switch/d116-bo3-*`, settings in `v116-bo3.json`). Before, with the same team: v1.14.1 249-126 matches, v1.13 43-14, v1.9 103-47 |
 | StockvishTyranitar | **Tyranitar v1.14** (`fa6ba893b`), round 3, Team A, since 21:21 UTC Dec 31; then `t-03` and the rest of `ace-queue.json` | v1.14, Team S with its own spreads, since 04:07 UTC Dec 31 (`setup/switch/t114-*`) |
 | StockvishSalamence | **v1.7 (`a8775b4bb`)**, round 2, Team A Fake Out, since 01:52 UTC Jan 1 (round 1, Team S Snow: 172-78, peak 2453); then team-08, team-06, team-10, `x-forge-floette-kingambit` | v1.7, Mega Tyranitar Sand, new memory of its own (`bo3/mem-salamence-v1.7.json`), client v1.16, since 18:15 UTC Dec 31. Before: v1.6, 360-198 matches |
 | StockvishMetagross | **Metagross v0.5 (`0d18ce284`)** since 04:29 UTC Jan 1, round 1, Team S Snow, 250 games; then team-01, team-10, `x-forge-floette-kingambit`, `x-garchompz-floette`, `x-team-a-fake-out`, team-08 | v0.2 (`7c52c5f27`), Team S (v0.4 was not tested on open sheets) |
 | StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: **Ditto singles v1.6** (`f31f1b824`) since 09:02 UTC Dec 31 (`setup/switch/singles16-switch.sh`), v1.5 (`37f5c79c8`, 475-320, performance 2324 ± 27, peak 2493) from 03:11 UTC Dec 30, v1.4 (`e76db8861`) from 06:19 UTC Dec 29, v1.3 (`476681597`) from 09:38 UTC Dec 28, v1.2 (`1149bb506`) from 00:33 UTC Dec 28, v1.1 (`df56bfe21`) from 09:27 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
 | Stockvishy | **Idle since 12:49 UTC Dec 31, waiting for the owner.** All 750 games are done (Dragonite v1.14.1, cautious, 250 each): d-09 (Mega Salamence + Kingambit, Dragonite spreads) 155-95, performance 2084 ± 46; x-match-basculegion 147-103, 2053 ± 45; Team A 128-122, 1994 ± 45. Suggested next: Dragonite v1.16 with d-09, 250 games. Not started: the owner was asked and has not answered |
-| Stockvish Bot | **Garchomp test build (`garchomp-test`, g3)** since 04:43 UTC Jan 1, no limit on games, one team (Team S Snow, Dragonite spreads), its own memory `mem-g3.json`, recording on. `garchomp-test/guard.sh` stops it at any fault. First 250 games, Dec 31: 165-85 (2262 ± 46, peak 2366). Newer builds replace it when its manager names one (the owner, Jan 1): timing check here, swap between two games, a version key and an Elo row of its own |
+| Stockvish Bot | **Garchomp test build 2 (`garchomp-g4`, source `82bcfb8d6`)** since 05:15 UTC Jan 1, no limit on games, one team (`d-00`). Folder `garchomp-g4`; memory still `garchomp-test/mem/mem-g3.json`, recording to `garchomp-g4/rec`, `guard.sh` stops it at any fault. After a fault: `node g4-back.js`, remove `STOP-stockvishbot`, start `ace.sh stockvishbot`, tell its manager. Newer builds replace it when the manager names one (the owner, Jan 1). Test build 1 (g3): 169-86 |
 | Stockvish 1.0 | Idle until it has Showdown's bot rank | none |
 
 Exact settings of each: `scripts/ladder/setup/` (refreshed at every results save).
@@ -94,6 +94,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Ditto singles 1.6 at 291 games**: 182-109, performance 2382 ± 47, peak 2496 (sent to its session; next at about 500).
 - **Salamence v1.7, Team S Snow** (249 of 250 games read, 01:45 UTC Jan 1): 171-78, mean opponent 2140, performance 2286 ± 48, **peak 2453, the highest of any of our bots** (18:18 UTC Dec 31, checked in Showdown's log, [replay](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737063733)). 65-31 before the machine change, 106-47 after. Only 7 opponents, two of them 73% of the games. Fit: +56 ± 64 against v1.6, +17 ± 66 against v1.4: not settled. Next team: Team A Fake Out.
 - **Metagross v0.4, Mega Floette + Mega Garchomp-Z**: 135-116, performance 2047 ± 45, peak 2210, 9 opponents; level with Tyranitar v1.14 on the same six (-29 ± 66). Round 5 is Mega Tyranitar Sand, then `team-03`; add teams before that one ends.
+- **Dragonite v1.16, `d-00`** finished: 172-79, mean opponent 2162, performance 2307 ± 48, peak 2402 (the highest of any Dragonite), 7 opponents. Fit +26 ± 75 against v1.14.1 (181-69), +145 ± 71 against v1.15 (152-98). 26-7 before the machine change, 146-72 after.
+- **Versus, Dragonite v1.17 closed**: 1,018-1,232 Salamence v1.7, 1,430-820 Metagross v0.4 (merged as `6818bcb64`). Its match with Tyranitar v1.14 (tyranitar42) and Metagross v0.5's three (metagross25, 26, 27) are running.
 - **Metagross v0.5 (`0d18ce284`) took over from v0.4 on the normal ladder** at 04:29 UTC Jan 1 (the owner's standing rule; `setup/switch/mg05-switch.sh`); best of three stays on v0.2. Folder `metagross-v0.5`; `engine.sh` sets `MG_NET` to the new network, and without it the old one plays. Checked: builds, tests, 13-17% fewer search steps than v0.4, practice 36-2 with no faults in 38 games. Its project's tests suggest a small gain, not proven. Seven teams are queued. v0.4's last round, Mega Tyranitar Sand, was cut short at 100-89 (2016 ± 53).
 - **After a restart**, `start-all.sh` starts Metagross from `ace-stockvishmetagross.json`, so v0.5 comes back by itself; check `metagross-v0.5/engine.sh` with `quick.py` first.
 
