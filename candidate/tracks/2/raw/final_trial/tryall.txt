@@ -1,0 +1,74 @@
+01 22:10:05 setup, build g4
+01 22:31:00 ready: the older engines too, ours 71dc3f79
+01 22:32:12 sal-closed 1: everything stands still for 8 s
+01 22:42:05 setup, build g4
+01 22:42:13 ready: the older engines too, ours 71dc3f79
+01 22:42:13 sal-closed 1 is there
+01 22:42:48 sal-open 1: everything stood still for 8 s
+01 22:44:08 sal-open 1 to 1 done
+01 22:44:35 dra-open 1: everything killed, started again
+01 22:45:49 dra-open 1 to 1 done
+01 22:46:57 dra-closed 1 to 1 done
+01 22:48:08 tyr-open 1 to 1 done
+01 22:49:26 tyr-closed 1 to 1 done
+01 22:50:37 met-open 1 to 1 done
+01 22:51:52 met-closed 1 to 1 done
+01 22:52:28 ret 1: everything stood still for 8 s
+01 22:54:36 ret 1 to 2 done
+01 22:55:04 str 1: everything killed, started again
+01 22:57:11 str 1 to 2 done
+01 23:01:13 ret 3 to 6 done
+01 23:04:42 str 3 to 5 done
+01 23:05:43 hab 1 to 1 done
+01 23:06:47 hab 52 to 52 done
+01 23:07:59 hab 103 to 103 done
+01 23:09:29 hab 154 to 154 done
+01 23:10:34 hab 205 to 205 done
+01 23:12:13 nor 1 to 2 done
+01 23:14:04 nor 31 to 32 done
+01 23:14:04 read.py, bar 1
+void, the machine stood still (played again): 2 beside 32 counted games
+   sal-open, on none: 2
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+Traceback (most recent call last):
+  File "/root/final.wt/candidate/final/read.py", line 53, in <module>
+    check(job, u, m); e, s = job.split('-'); assert m['sheets'] == s and m['opponent'] == (FROZEN.get(e) or FROZEN.get(f'{e}_{s}')), (job, u, m['opponent']); p = {}
+    ~~~~~^^^^^^^^^^^
+  File "/root/final.wt/candidate/final/read.py", line 34, in check
+    b = m.get('build'); builds.add(b); assert len(builds) == 1 and (TRY or b == CAND), (job, u, 'another build than the one frozen', builds, CAND); assert m['net'] == 'dcc70495' and m['set'] == BASIC + ':w8=1' and (m['program'] if BAR == '1' else m['programs'].split()[0]) in OURS[b], (job, u, 'not our build', m.get('program') or m['programs'])
+                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('sal-open', 1, 'not our build', '71dc3f79')
+01 23:14:04 read.py, bar 3
+void, the machine stood still (played again): 2 beside 64 counted games
+   ret d18, on none: 2
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+Traceback (most recent call last):
+  File "/root/final.wt/candidate/final/read.py", line 88, in <module>
+    A, Hb, S = arms('ret', 'cand', 'twin'), arms('hab', 'cand', 'twin'), arms('str', 'cand', 'twin')
+               ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/final.wt/candidate/final/read.py", line 71, in arms
+    check(job, u, m); p = {}; assert TRY or m['games'] == GAMES2[job], (job, u); assert set(m['arms']) == {one, two}
+    ~~~~~^^^^^^^^^^^
+  File "/root/final.wt/candidate/final/read.py", line 34, in check
+    b = m.get('build'); builds.add(b); assert len(builds) == 1 and (TRY or b == CAND), (job, u, 'another build than the one frozen', builds, CAND); assert m['net'] == 'dcc70495' and m['set'] == BASIC + ':w8=1' and (m['program'] if BAR == '1' else m['programs'].split()[0]) in OURS[b], (job, u, 'not our build', m.get('program') or m['programs'])
+                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('ret', 1, 'not our build', '71dc3f79 417a401d')
+01 23:14:04 read.py, bar 4
+void, the machine stood still (played again): 0 beside 16 counted games
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+Traceback (most recent call last):
+  File "/root/final.wt/candidate/final/read.py", line 99, in <module>
+    R = arms('nor', 'cand', 'best')
+  File "/root/final.wt/candidate/final/read.py", line 71, in arms
+    check(job, u, m); p = {}; assert TRY or m['games'] == GAMES2[job], (job, u); assert set(m['arms']) == {one, two}
+    ~~~~~^^^^^^^^^^^
+  File "/root/final.wt/candidate/final/read.py", line 34, in check
+    b = m.get('build'); builds.add(b); assert len(builds) == 1 and (TRY or b == CAND), (job, u, 'another build than the one frozen', builds, CAND); assert m['net'] == 'dcc70495' and m['set'] == BASIC + ':w8=1' and (m['program'] if BAR == '1' else m['programs'].split()[0]) in OURS[b], (job, u, 'not our build', m.get('program') or m['programs'])
+                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('nor', 1, 'not our build', '71dc3f79 417a401d')
+01 23:14:05 void games: 4, broken starts: 0
+01 23:14:05 28 units without winners in /root/final/blind; taken out: {'first': 16, 'error log lines left out': 142, 'winner': 116}
+01 23:14:05 ALL TRIED

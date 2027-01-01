@@ -16,20 +16,19 @@ Since then this machine plays jobs for the builder. **Nobody reads a score in th
 | Spare runs `switcher2` **432 to 471 (track 1)** | done 20:49, sent | `raw/spare/`, commit `f6e98757` |
 | Spare runs `switcher2` **792 to 823 (helper 1)** | done 21:32, sent | `raw/spare/`, commit `cbff346a` |
 | Spare runs `switcher2` **1268 to 1295 (helper 2)** | done 22:08 (1252 to 1267 by helper 2), sent | `raw/spare/`, commit `9ade0497` |
-| Fault search of `g4`, job `cleanh`, units 2601 to 2800 | **paused** after unit 2618; 18 units, 1,800 games, no fault | `raw/cleanh/`, unopened |
+| Fault search of `g4`, job `cleanh`, units 2601 to 2800 | **playing** again since 23:16, from unit 2619; before that 18 units, 1,800 games, no fault | `raw/cleanh/`, unopened |
+| Trial of the final test's programs | all played 23:14, no fault; **the reader refused all three bars** ("not our build"); sent, waits for the builder | `raw/final_trial/`, winners taken out |
 
 ## Running now on the machine
 The spare runs, their loops and the hourly copy have ended; their commands stand in this file's history (`9ade0497`) and in `tools/`.
-1. **The trial of the final test's programs**, since 22:42; see "What comes next".
-2. **A watcher** of the session (`/root/tryall.wait.sh`, 115 minutes at most, then again). A machine whose session idles without one can go down.
+1. **The fault search**, since 23:16 (command below).
+2. **A watcher** of the session (`/root/swarm.wait.sh 999`, 115 minutes at most, then again). A machine whose session idles without one can go down.
 3. **A timer** that touches `/root/swarm/stop` on Jan 3, 22:00 UTC. It is a mere `sleep`: a restart kills it.
 
 ## What comes next
-**RUNNING again since 22:42, with the builder's repair `34032e405` (stopped at 22:32 by a fault of the script, see LOG.md). Allowed 21:32, watched by `tools/tryall.wait.sh`, comes before the fault search:** the trial of the final test's programs, `candidate/final/tryall.sh`. It plays the fixed opponents; the manager wrote an exception here itself (also in `../README.md` on the builder's branch): once, trial seeds, development teams, **nobody looks at who won**, only a failed part is repeated (by the builder's repair, each repeat in the log), nothing is chosen from it, and this track doesn't work on the engine's play afterwards. About two hours, nothing beside it (hourly copy stopped first, `/root/swarm/stop` stays):
-`git worktree add --detach /root/final.wt 34032e405570af89526453682da59e32db65e1e0`, then `setsid nohup bash /root/final.wt/candidate/final/tryall.sh /root/final > /root/tryall.out 2>&1 < /dev/null &`. Started again, it skips what is done.
-At "ALL TRIED": only `/root/final/tryall.txt` and `/root/final/blind/` (winners taken out; check that none is left) go to `raw/final_trial/`. Never push or open `keep/`, `final1.trial/`, `logs/`; delete them when the builder has confirmed the trial is done. On FAILED: let it end, then send `tryall.txt` and the last 40 lines of `run.txt`, mend nothing.
+**The trial of the final test's programs** (`/root/final`, `34032e405`, allowed once by the manager; it plays the fixed opponents) is played. Open: the reader knows program files by their checksum and not the one built here (`71dc3f79`; the same sources in `/root/swarm` gave `5b0040e4`, which it knows). Play none of it again without the builder's word. **Nobody looks at who won:** never push or open `/root/final/keep/`, `final1.trial/`, `logs/`; keep them until the builder writes that the trial is accepted, then delete them. This track doesn't work on the engine's play.
 
-2. After the trial is sent: `rm /root/swarm/stop` and `cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 2601 2800 >> /root/swarm/run.log 2>&1 &`. It goes on at unit 2619, about 21 minutes a unit. `tools/swarm.wait.sh 999` watches it, and every two hours copies the units unopened to `raw/cleanh/`.
+2. The fault search was started with: `rm /root/swarm/stop` and `cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 2601 2800 >> /root/swarm/run.log 2>&1 &`. It goes on at unit 2619, about 21 minutes a unit. `tools/swarm.wait.sh 999` watches it, and every two hours copies the units unopened to `raw/cleanh/`.
 3. Write at once if a unit reports a fault (`/root/swarm/keep/status.txt`) or the job stops. Ends Jan 3, 22:00 UTC, after the running unit, or when the builder writes; then a last message.
 
 ## After a restart of the machine
