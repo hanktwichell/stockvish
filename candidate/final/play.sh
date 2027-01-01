@@ -36,10 +36,10 @@ for f in $NEW_BIN $bins; do [ -x $f ] || die "not built: $f"; done; whole "$A_SP
 head=$(git -C $V/$D rev-parse HEAD); hub status "final $T$JOB: starts, units $FROM to $TO, ours $(sum $NEW_BIN), $D ${head:0:9} $(sum $bins)"
 export CLOCK=$G/clock.$FROM.jsonl; python3 $M/clock.py $CLOCK 9>&- & CW=$!; trap "kill $CW 2>/dev/null" EXIT; sleep 1      # notes when the machine stands still, knowing no score; such a pair is void and played again (../match/pairs.js)
 for u in $(seq $FROM $TO); do n=f1.$T$JOB.$u; [ -s $W/keep/$n.txz ] && continue; o=$G/$u; mkdir -p $o
-  python3 - $o/match.json "$JOB" $u $k "$SEED-$u" $P "$(sum $NEW_NET)" "$(sum $NEW_BIN)" "$NEW_SET" "$head" "$(sum $bins)" "$(sha256sum $TEAMS | cut -c1-8)" "$(cat $M/pairs.js $H/play.sh $M/netof.sh $M/warm.txt $M/clock.py $M/clock.js $M/died.py | sha256sum | cut -c1-8)" <<'P' || die "match.json"
+  python3 - $o/match.json "$JOB" $u $k "$SEED-$u" $P "$(sum $NEW_NET)" "$(sum $NEW_BIN)" "$NEW_SET" "$head" "$(sum $bins)" "$(sha256sum $TEAMS | cut -c1-8)" "$(cat $M/pairs.js $H/play.sh $M/netof.sh $M/warm.txt $M/clock.py $M/clock.js $M/died.py | sha256sum | cut -c1-8)" "$ME" <<'P' || die "match.json"
 import sys, json, os
-f, job, u, k, seed, p, net, prog, st, head, bins, teams, run = sys.argv[1:]; V = os.environ['A'].rsplit('/g3/', 1)[0]
-json.dump(dict(job=job, unit=int(u), sheets=k, seed=seed, pairs=int(p), net=net, program=prog, set=st, opponent=head, opponent_programs=bins, teams=teams, runner=run, a_spec=os.environ['A_SPEC'].replace(V, 'V'), b_spec=os.environ['B_SPEC'].replace(V, 'V'), old_set=os.environ['OLD_SET'], tyr_trust=os.environ.get('TYR_TRUST')), open(f, 'w'))
+f, job, u, k, seed, p, net, prog, st, head, bins, teams, run, me = sys.argv[1:]; V = os.environ['A'].rsplit('/g3/', 1)[0]
+json.dump(dict(job=job, unit=int(u), sheets=k, seed=seed, pairs=int(p), net=net, program=prog, set=st, opponent=head, opponent_programs=bins, teams=teams, runner=run, machine=me.split('/')[-1], a_spec=os.environ['A_SPEC'].replace(V, 'V'), b_spec=os.environ['B_SPEC'].replace(V, 'V'), old_set=os.environ['OLD_SET'], tyr_trust=os.environ.get('TYR_TRUST')), open(f, 'w'))
 P
   for t in 1 2 3; do [ "$(cat $o/games.*.jsonl 2>/dev/null | wc -l)" -ge $((2 * P)) ] && break; seq 0 1 | OUT=$o SEED=$SEED-$u xargs -P 2 -I{} sh -c "b='$o/begun.{}.jsonl'; while n=\$(cat \$b 2>/dev/null | wc -l); node '$M/pairs.js' {} 2 2>> '$o/err.{}.log'; r=\$?; [ \$r = 75 ]; do :; done; [ \$r = 0 ] || python3 '$M/died.py' \$b \$n \$r; exit \$r" > $W/logs/f1.$JOB.$u.txt 2>&1 9>&-; done
   [ "$(cat $o/games.*.jsonl | wc -l)" = $((2 * P)) ] || die "unit $u: $(tail -c 300 $W/logs/f1.$JOB.$u.txt $o/err.*.log | tr '\n' ' ')"

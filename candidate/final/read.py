@@ -1,6 +1,6 @@
 """read.py DIR BAR [trial]: the one look at bars 1, 3 and 4 of the final test. DIR holds f1.JOB.U.txz from play.sh and meet.sh. BAR: 1, 3 or 4. Written before any game of the test; every rule below is that of ../docs/FINAL_TEST_DETAILS.md.
 It refuses when a unit or game is missing or double, a seed comes twice, or a unit isn't what the rules say (engine commit, networks, settings, teams, runner). With `trial` it takes the units that are there, prints no score, only faults, clocks and whether everything can be read.
-Also (proposed on Jan 1, in force only with the owner's yes): a game during which the machine stood still is void by the record of ../match/clock.py alone and was played again; every counted and every void game is held against that record here. A crash, timeout, restart or stand-in move of the OTHER side, and a break of the program that plays the games (../match/died.py; the game was played again), are listed first, and no score is shown until they are explained in writing (EXPLAINED=page); then a line passes only if it also passes without these games (bar 1: without the pair; bars 3 and 4: without the game in both arms).
+Also (proposed on Jan 1, in force only with the owner's yes): a game during which the machine stood still is void by the record of ../match/clock.py alone and was played again; every counted and every void game is held against that record here. Void games are listed by opponent and machine; more than 1 in 100 of the bar's games: no score until explained (the manager, Jan 1: our own program could starve a machine). A crash, timeout, restart or stand-in move of the OTHER side, and a break of the program that plays the games (../match/died.py; the game was played again), are listed first, and no score is shown until they are explained in writing (EXPLAINED=page); then a line passes only if it also passes without these games (bar 1: without the pair; bars 3 and 4: without the game in both arms).
 Verdicts: pass, fail or not shown. Intervals are 95%; where games are linked, the wider of two ways of counting decides."""
 import sys, os, json, math, glob, re, tarfile, collections
 D, BAR, TRY = sys.argv[1], sys.argv[2], sys.argv[3:] == ['trial']
@@ -10,24 +10,24 @@ FROZEN = dict(sal='8b0896f8ad117529aa256e08ba48906280168b40', dra_open='669ed34f
 UNITS1 = {'sal-open': 100, 'sal-closed': 100, 'dra-open': 100, 'dra-closed': 10, 'tyr-open': 40, 'tyr-closed': 40, 'met-open': 10, 'met-closed': 10}      # of 200 games
 UNITS2 = {'ret': 6, 'hab': 408, 'str': 120, 'nor': 60}
 GAMES2 = {'ret': 200, 'hab': 50, 'str': 100, 'nor': 50}
-TEAMS = 'f781c77b'; bad = collections.defaultdict(collections.Counter); slow = collections.Counter(); late = []; seeds = set(); runners = set(); moves = quick = 0; theirs = []; broke = []; void = collections.Counter()
+TEAMS = 'f781c77b'; bad = collections.defaultdict(collections.Counter); slow = collections.Counter(); late = []; seeds = set(); runners = set(); moves = quick = 0; theirs = []; broke = []; void = collections.Counter(); played = 0
 def ci(x): n = len(x); m = sum(x) / n; return 100 * m, 196 * math.sqrt(sum((a - m) ** 2 for a in x) / (n - 1) / n)
 def show(name, m, e): print(f'{name}: {m:+.2f} ± {e:.2f} [{m - e:.2f}, {m + e:.2f}]' if BAR != '1' else f'{name}: {m:.2f} ± {e:.2f} [{m - e:.2f}, {m + e:.2f}]')
 def unit(job, u):
     with tarfile.open(f'{D}/f1.{"trial." if TRY else ""}{job}.{u}.txz') as t:
         m = json.load(t.extractfile(f'{u}/match.json')); g, b, c, v = [[json.loads(l) for n in t.getnames() if n.startswith(f'{u}/{k}.') and n.endswith('.jsonl') for l in t.extractfile(n).read().decode().splitlines()] for k in ('games', 'begun', 'clock', 'void')]
-    return m, g, watch(job, u, g, b, c, v)
-def watch(job, u, g, b, C, V):
+    return m, g, watch(job if BAR == '1' else f"{job} {m['foe']}", u, g, b, c, v, m.get('machine'))
+def watch(job, u, g, b, C, V, on):
     """holds every game against the clock's record; returns what the second score leaves out: pairs (bar 1) or games (bars 3 and 4) in which the other side had a fault or the runner broke"""
     out = set(); gaps = lambda a, z: [x for x in C if x.get('gap', 0) > 1000 and min(x['from'], x['to']) <= z and max(x['from'], x['to']) >= a]; key = (lambda x: x.get('pair')) if BAR == '1' else (lambda x: x.get('g')); them = 'old' if BAR == '1' else 'them'
     for x in g:
         assert any('start' in c and c['start'] <= x['at'][0] for c in C), (job, u, 'a game that clock.py did not watch'); assert not gaps(*x['at']), (job, u, x['pair'], x['g'], 'counted although the machine stood still')
         f = {k: n for s in [them] + (['us'] if BAR != '1' and x['arm'] != 'cand' else []) for k, n in x['trouble'][s].items() if k in ('crashes', 'timeouts', 'restarts', 'fallbacks')}      # bars 3 and 4: the player beside ours too
         if f: theirs.append((job, u, x['pair'], x['g'], f)); out.add(key(x))
-    for x in V: assert gaps(x['at'], x['until']), (job, u, x['pair'], x['g'], "void, but the machine didn't stand still"); void[job] += 1
+    for x in V: assert gaps(x['at'], x['until']), (job, u, x['pair'], x['g'], "void, but the machine didn't stand still"); void[job, on] += 1
     for x in b:
         if 'died' in x: broke.append((job, u, x.get('pair'), x.get('g'), x.get('side', 'neither side'), x['died'])); out.add(key(x))
-    return out
+    global played; played += len(g); return out
 def check(job, u, m):
     assert (m['job'], m['unit']) == (job, u) and m['seed'] not in seeds, (job, u); seeds.add(m['seed']); runners.add(m['runner'])
     assert m['net'] == 'dcc70495' and m['set'] == BASIC + ':w8=1' and (m['program'] if BAR == '1' else m['programs'].split()[0]) in OURS, (job, u, 'not our build')
@@ -39,8 +39,8 @@ def clean(job, u, x, z, k):
 def have(job, n): return sorted(int(re.search(r'\.(\d+)\.txz$', f).group(1)) for f in glob.glob(f'{D}/f1.trial.{job}.*.txz')) if TRY else range(1, n + 1)
 def explained():
     """before any score: the other side's faults and the runner's breaks"""
-    print(f"void, the machine stood still (played again): {dict(void) or 'none'}"); print(f'faults of the other side: {len(theirs)} games'); [print('  ', *x) for x in theirs[:50]]; print(f'the runner broke by itself (the game was played again): {len(broke)}'); [print('  ', *x) for x in broke[:50]]
-    if (theirs or broke) and not TRY and not os.environ.get('EXPLAINED'): sys.exit('STOPPED: no score until these are explained in writing (EXPLAINED=page)')
+    n = sum(void.values()); print(f"void, the machine stood still (played again): {n} beside {played:,} counted games" + ''.join(f'\n   {j}, on {on}: {k}' for (j, on), k in sorted(void.items(), key=str))); print(f'faults of the other side: {len(theirs)} games'); [print('  ', *x) for x in theirs[:50]]; print(f'the runner broke by itself (the game was played again): {len(broke)}'); [print('  ', *x) for x in broke[:50]]
+    if (theirs or broke or 100 * n > played) and not TRY and not os.environ.get('EXPLAINED'): sys.exit('STOPPED: no score until these are explained in writing (EXPLAINED=page)' + ('; void games are more than 1 in 100: why did the machines stand still, was it our own program?' if 100 * n > played else ''))
 def both(v, w): return v if v != 'PASS' or w == 'PASS' else 'NOT SHOWN'      # a line passes only if it also passes without those games
 def verdict(lo, hi, line=0.0): return 'PASS' if lo > line else 'FAIL' if hi < line else 'NOT SHOWN'
 out = []

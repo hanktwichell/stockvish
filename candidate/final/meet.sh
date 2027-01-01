@@ -47,10 +47,10 @@ for u in $(seq $FROM $TO); do n=f1.$T$JOB.$u; [ -s $W/keep/$n.txz ] && continue;
     nor) f=$([ $((u % 2)) = 1 ] && echo rules || echo human); s=$([ $u -le 30 ] && echo cts || echo ots);; esac
   [ -n "$f" ] || die "no unit $u"; IFS='|' read -r B B_SPEC bin <<< "$(foe $f $s)"; [ -e "$bin" ] || die "not built: $f"; export B B_SPEC TYR_TRUST=$([ $s = ots ] && echo 0.3/0.05/0.5/0.95 || echo 0.65/0.05/0.2/0.95)
   specs=; for a in $ARMS; do x=$(arm $a $s); whole "${x#*|}" "${x%%/engine|*}"; specs="$specs$a=$x "; done; whole "$B_SPEC" "${B%/engine}"
-  python3 - $o/match.json $JOB $u "$SEED-$u" $L $NAMES $FIX $f $s "$(sum $bin)" "$(sum $NEW_NET)" "$(sum $NEW_BIN) $(sum $OLD_BIN)" "$(sha256sum $TEAMS | cut -c1-8)" "$(cat $H/meet.js $H/meet.sh $M/netof.sh $M/warm.txt $M/clock.py $M/clock.js $M/died.py | sha256sum | cut -c1-8)" "$V" "$specs" "$B_SPEC" "$NEW_SET" "$OLD_SET" <<'P' || die "match.json"
+  python3 - $o/match.json $JOB $u "$SEED-$u" $L $NAMES $FIX $f $s "$(sum $bin)" "$(sum $NEW_NET)" "$(sum $NEW_BIN) $(sum $OLD_BIN)" "$(sha256sum $TEAMS | cut -c1-8)" "$(cat $H/meet.js $H/meet.sh $M/netof.sh $M/warm.txt $M/clock.py $M/clock.js $M/died.py | sha256sum | cut -c1-8)" "$V" "$specs" "$B_SPEC" "$NEW_SET" "$OLD_SET" "$ME" <<'P' || die "match.json"
 import sys, json
-f, job, u, seed, games, names, fix, foe, s, fb, net, progs, teams, run, V, specs, b, st, old = sys.argv[1:]
-json.dump(dict(job=job, unit=int(u), seed=seed, games=int(games), names=int(names), fix=int(fix), foe=foe, sheets={'cts': 'closed', 'ots': 'open'}[s], foe_program=fb, net=net, programs=progs, teams=teams, runner=run, arms={x.split('=', 1)[0]: x.split('=', 1)[1].replace(V, 'V') for x in specs.split()}, foe_spec=b.replace(V, 'V'), set=st, old_set=old), open(f, 'w'))
+f, job, u, seed, games, names, fix, foe, s, fb, net, progs, teams, run, V, specs, b, st, old, me = sys.argv[1:]
+json.dump(dict(job=job, unit=int(u), seed=seed, games=int(games), names=int(names), fix=int(fix), foe=foe, sheets={'cts': 'closed', 'ots': 'open'}[s], foe_program=fb, net=net, programs=progs, teams=teams, runner=run, machine=me.split('/')[-1], arms={x.split('=', 1)[0]: x.split('=', 1)[1].replace(V, 'V') for x in specs.split()}, foe_spec=b.replace(V, 'V'), set=st, old_set=old), open(f, 'w'))
 P
   one() { local x; x=$(arm $1 $s); A=${x%%|*} A_SPEC=${x#*|} KEY=$1 OUT=$o SEED=$SEED-$u GAMES=$L again $o/begun.$1.jsonl $o/err.$1.log; }
   again() { local c n; while :; do c=0; n=$(cat $1 2>/dev/null | wc -l); node $H/meet.js 2>> $2 9>&- || c=$?; [ $c = 75 ] && continue; [ $c = 0 ] || python3 $M/died.py $1 $n $c; return $c; done; }
