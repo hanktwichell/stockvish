@@ -79,7 +79,6 @@ now 1910 ± 22). Tables: `versus/results/tyranitar34` to `38`, `metagross18`, `1
   (v1.6: 48.2), sets 299-376; Elo 1911 ± 22. Versus: the hidden drop from v1.6 is within chance. **v1.15 needs about 4 points to draw level.** If the new networks
   win but v1.15 still trails, a possible next place to look is preview or hidden information (not shown).
 **Match settings** (Versus's): `TYR_TRUST=0.3/0.05/0.5/0.95` for open sheets, `0.65/0.05/0.2/0.95` for hidden; `TYR_TURN` and `TYR_LADDER` unset.
-
 ## Next steps
 The owner's authorisation: **v1.15** ("yes, start on v1.15 with beating Salamence v1.7"); sending it to the Integrator and laddering follow the standing rules.
 **Ladders (owner, Dec 29):** every new version that passes and is merged replaces the previous one on **both** ladders at once, no waiting for a
