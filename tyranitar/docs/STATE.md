@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2027-01-01 21:04 UTC
+Updated: 2027-01-01 22:02 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -31,24 +31,20 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 ## Running now
 **v1.15, goal: beat Salamence v1.7** (side goal: learn new ladder opponents faster). v1.7 = `a8775b4bb`: v1.6 with Garchomp's `r8` as battle network
 (`salamence/nets/v17-battle.bin`, sha256 `dcc70495`; 51.5% ± 0.65 over v1.6's network in their simulator).
-- **Tried and dropped** (numbers in [DECISIONS.md](DECISIONS.md)): judge and move-network refits from their data (screens 48.6 and 48.2% ± 3.1 against v1.14: lower log
-  loss again didn't win games); swap matches did not show the gap in the turns. v1.14 stays on both ladders.
-- **Preview is NOT the main loss** (`S/w19/pre.sh`, ended 05:23: recorded fours and leads replayed, same player both sides, everything known, 100 ms a move; share
-  won by Salamence's picks, our player / theirs): hidden **53.0 / 50.7 ± 2.1** (together 51.9 ± 1.5; match 54.6), open **50.0 / 50.0 ± 2.2** (match 53.4). None
-  visible with open sheets, about 2 of 4.6 points with hidden. The match beyond the picks, +2.8 ± 2.4 hidden, +3.4 ± 2.5 open, is lost after preview: in the turns,
-  or through what each remembers or guesses. The turn-1 win-chance hint was misleading. Caveat: fast games with everything known.
-- **The combined player, the v1.15 candidate `S/cb18`: FAILED pass-rule part 1, dropped, not sent** (ended about 15:36 Jan 1; both engines' mixes averaged, Salamence
-  v1.7's search inside the ladder program). Against v1.14, complete games at 2 s: **797.0 of 1,600 = 49.8% ± 2.5, z -0.15** (open 48.6%, hidden 51.0%, 800 each,
-  0 faults). Not above half, so no 3,200 extension. The arena total (52.56% ± 2.16; everything known, same random fours) did not carry over; the difference is
-  itself within chance. **The question to the owner about shipping Salamence's program is withdrawn.** `tyranitar/tools/second.patch` stays only as a record.
-- **Predictor diagnosis** (`S/w19/who.sh`): with their people predictor and habits on, Salamence scored 48.5% ± 3.0 (off 51.5 ± 3.1): **no sign it is the edge.**
-- **Full games without memory** (`S/w20/all.sh`, ended about 21:00 Jan 1; Salamence v1.7 built from `a8775b4bb`, 100 tournament teams, 2 s): v1.14 open 379/800
-  (**47.4% ± 3.5**), hidden 363/800 (**45.4% ± 3.5**), together 742/1,600 = **46.4% ± 2.5**, no faults. Same loss as at Versus (46.6 open, 45.4 hidden), so memory of
-  earlier games and the teams don't explain it: by the rule it lies in **preview or hidden information**. **This is now the home test for v1.15 candidates against
-  Salamence v1.7** (same seeds 171000/172000; v1.14's arm is the baseline; `python3 S/w20/tot.py`).
-- **Running since about 21:05:** `bash S/w20/pre.sh`, ends about 22:10: those games' picks replayed with the same player both sides, everything known, 100 ms, twice with
-  each engine. Marker `pre.done`; read with `cd S/w20; python3 read.py`. It measures how much preview explains (on Versus's games: hidden 1.9 ± 1.5 points, open
-  0.0 ± 1.6). Run nothing heavy beside it.
+- **Nothing is running, and there is no v1.15 candidate.** v1.14 stays on both ladders. **The owner is being asked which way to go; not decided:** (a) train
+  Tyranitar's position judge on its own full games with hidden information, taking a network only if it wins matches; (b) **recommended:** tune teams and spreads
+  for the current ladder (retrained judges have repeatedly gained nothing in matches, no single cause of the Salamence loss is left to fix, and tuned spreads
+  are this engine's stated purpose).
+- **Home test for v1.15 candidates against Salamence v1.7** (`S/w20/all.sh`, built from `a8775b4bb`; 100 tournament teams, 2 s, no memory of earlier games; seeds
+  171000/172000; totals `python3 S/w20/tot.py`). Baseline v1.14: open 47.4% ± 3.5, hidden 45.4% ± 3.5, **46.4% ± 2.5** of 1,600, as at Versus (46.6 / 45.4).
+- **Preview explains at most part of the loss** (`S/w20/pre.sh`, ended 22:01 Jan 1: those picks replayed, same player both sides, everything known, 100 ms, four
+  replays): Salamence's picks win **51.4 ± 2.2** hidden (match 54.6), **51.1 ± 2.3** open (match 52.6): about 1 point of roughly 3.6, by itself not
+  distinguishable from zero. On Versus's games: hidden 51.9 ± 1.5, open 50.0 ± 1.6.
+- **No single cause found.** Ruled out or shown small: their people predictor (on 48.5% ± 3.0 for Salamence, off 51.5 ± 3.1), memory of earlier games, the choice
+  of teams, preview alone; on Dec 28 (v1.12, Salamence v1.5) the number of set guesses and unknown stat points didn't explain it either. The rest, roughly 2 points,
+  is within the error of these tests.
+- **Tried and dropped** (numbers in [DECISIONS.md](DECISIONS.md)): judge and move-network refits from their data (lower log loss didn't win games); the combined
+  player `S/cb18`, 797.0 of 1,600 = 49.8% ± 2.5 against v1.14, not sent (`tyranitar/tools/second.patch` kept only as a record).
 - **v1.15's pass rule:** as v1.13's with v1.14 (`S/te42`) to beat: z >= 2.80 over 1,600 games at 2 s, or z >= 1.977 over 3,200; no worse against Salamence
   v1.0 and Dragonite v1.7 on the same games; unit tests; 420-game safety run. The ladder route (ladder evidence plus at least 50% in 800 ladder-setup games) stays.
 - **v1.14 sent and live** (final build and the Integrator's checks passed; also sent to Versus) by the owner's exception to condition 1, not a pass ("yes, send v1.14 if
@@ -84,7 +80,7 @@ The owner's authorisation: **v1.15** ("yes, start on v1.15 with beating Salamenc
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. v1.15: no candidate now; read the preview replay in `S/w20` (Running now). Relay ladder rounds and the rest of Versus's new matches.
+1. v1.15: wait for the owner's choice between (a) and (b), (b) recommended (Running now). Relay ladder rounds and the rest of Versus's new matches.
    Side goal: learn a new opponent quickly (daily refits, stronger learning from earlier games against the same account). Report known and new opponents
    separately in every refit test. Also: measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
 2. Follow the ladder. Still wanted: why gains in our tests don't show there.

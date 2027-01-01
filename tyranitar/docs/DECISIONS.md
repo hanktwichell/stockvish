@@ -831,3 +831,13 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 ## 2027-01-01: v1.14's ladder round 4 (Integrator, final)
 - Team A-Volcarona: 155-95, opponents 2002, performance 2094 ± 46, peak 2210, 11 opponents. v1.12 with it: 130-120, 1941 ± 46. `ladder_fit`: v1.14
   +15 ± 95 over v1.12, not proven. Round 5 (Mega Floette Goodstuff with Kingambit, our spreads) started about 20:42.
+
+## 2027-01-01: preview explains at most part of the loss to Salamence v1.7 (ended 22:01 UTC)
+- `S/w20/pre.sh`: both sides' picks from the 1,600 home games, same player on both sides, everything known, 100 ms, four replays each. Salamence's picks
+  win 51.4% ± 2.2 hidden (match 54.6) and 51.1% ± 2.3 open (match 52.6): about 1 point of roughly 3.6, by itself not distinguishable from zero.
+  Versus's games gave closed 51.9 ± 1.5, open 50.0 ± 1.6.
+- Reading: no single cause found. Ruled out or shown small: Salamence's people predictor, memory of earlier games, choice of teams, preview alone;
+  earlier (2026-12-28, v1.12, Salamence v1.5) the number of set guesses and unknown stat points. The rest, roughly 2 points, is within the error.
+- Nothing running, no v1.15 candidate. The owner is being asked: (a) train the position judge on its own full games with hidden information, taking a
+  network only if it wins matches; (b) recommended: tune teams and spreads for the current ladder. Why (b): retrained judges have repeatedly gained
+  nothing in matches, no single cause of the Salamence loss is left to fix, and tuned spreads are this engine's stated purpose. Not decided by the owner.
