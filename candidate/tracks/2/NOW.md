@@ -28,6 +28,8 @@ Since then this machine plays jobs for the builder. **Nobody reads a score in th
 
 ## What comes next
 1. After each job: send the builder the commit and the two sha256.
+**Open, 21:33:** the builder asked for `candidate/final/tryall.sh` (`d8c4e0bb5`) after the last spare job. **Don't start it as it is:** its eight `play.sh` jobs and `nor` play the fixed opponents, which the rules forbid here. It needs an exception from the manager or Hank in this session, or a version without these jobs (`setup.sh` and `ret`, `str`, `hab` are allowed). Builder told; until an answer, the fault search goes on as below.
+
 2. After the last (1268 to 1295): `touch /root/hourly.stop`, then `rm /root/swarm/stop` and `cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 2601 2800 >> /root/swarm/run.log 2>&1 &`. It goes on at unit 2619, about 21 minutes a unit. `tools/swarm.wait.sh 999` watches it, and every two hours copies the units unopened to `raw/cleanh/`.
 3. Write at once if a unit reports a fault (`/root/swarm/keep/status.txt`) or the job stops. Ends Jan 3, 22:00 UTC, after the running unit, or when the builder writes; then a last message.
 
