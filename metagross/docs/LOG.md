@@ -328,3 +328,6 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 05:56 UTC: `q64`'s training reached the 2 h limit for background jobs at step 21,000 of 24,000; started again from there.
 - 06:13 UTC: `q64` 0.3515 on unseen games (`q128` 0.3471, limit 0.3505): dropped by its rule, not played.
 - 06:17 UTC: round 3 started: 300,000 games by `q128`, then `q900` on 900,000 (`exp/scale/round3.sh`; rule in `exp/scale/README.md`).
+- 08:39 UTC: round 3's 300,000 games done; `q900` training since.
+- 12:03 UTC (integrator, PR 3): v0.5's first ladder round, Team S, **129-121** (v0.4 151-99), performance 1959 ± 45, 102 ± 84 under v0.4; mostly two bots (28-56, 21-31). No faults.
+- 12:20 UTC: why: one plan in 77 of 84 games against the worst bot, 2-19 at the end. `own_bonus` gives a plan we always play no penalty, as it is measured against our own average. Mended as `hope=1`; tests started (`exp/hope/README.md`), `q900` paused at step 20,000.

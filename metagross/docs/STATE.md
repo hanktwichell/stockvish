@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2027-01-01 06:17 UTC
+Updated: 2027-01-01 12:24 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -9,7 +9,7 @@ Metagross is a fourth engine for Champions VGC doubles (Reg M-D), written from s
 is no v1.0. Opponent memory helps against Salamence v1.1, v1.2 and v1.3 (+8 to +9 points each); done.
 Memory on open sheets: not shown. A better-weighed team preview: not shown. Expecting people's choices: not shown.
 Teaching the network the search's own judgement: no gain. A larger network does not learn it either. The parts of the memory apart: nothing to change.
-v0.4 on the ladder, about 250 games each: 151-99, 110-140, 138-113, 135-116, and 100-89 cut short. v0.5 plays the same teams in the same order, and three closed matches in Versus (Dragonite v1.17, Salamence v1.7, Tyranitar v1.14; no AMX); no results yet. The integrator posts results on PR 3 (read them with `gh api`; no events arrive here).
+v0.4 on the ladder, about 250 games each: 151-99, 110-140, 138-113, 135-116, and 100-89 cut short. v0.5 plays the same teams in the same order, and three closed matches in Versus (Dragonite v1.17, Salamence v1.7, Tyranitar v1.14; no AMX). First round, Team S: 129-121 (v0.4 151-99), no faults. The integrator posts results on PR 3 (read them with `gh api`; no events arrive here).
 **v0.5** (`nets/q128.bin`, a network of a new design, v0.3's settings) passed its tests and the integrator's checks. Its gain with AMX, which the ladder machine has, is small. Evidence and its weak spots: `results/v05/README.md`.
 v0.3 has a rare Imprison fault (illegal answers), mended in v0.4.
 
@@ -33,7 +33,10 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test with AMX (the ladder's machine has it since Dec 31) and without (Versus).
 
 ## Running now
-**Round 3 of self-play** since 06:17 UTC Jan 1: `bash exp/scale/round3.sh` (carries on where it stopped; background jobs here end after 2 h, so it must be started again until it prints `q900 ... minus q128`).
+**A plan that keeps losing** (`hope=1`, [`../exp/hope/README.md`](../exp/hope/README.md)) since 12:20 UTC Jan 1: v0.5 kept one plan against one bot while it lost 19 of 21, because `own=1` measured plans against our own average. Mended behind `hope=1`; tests
+`bash exp/hope/run.sh mirror`, then `arms`, then `full`, rule in its README. Passed: offered as v0.5.1, with an answer to the integrator's question of 12:03 UTC on PR 3.
+
+**Round 3 of self-play**, paused at step 20,000 of 36,000 for those tests: `bash exp/scale/round3.sh` carries on (jobs here end after 2 h; again until it prints `q900 ... minus q128`).
 300,000 games played by v0.5's network (2 to 3 hours), then `q900` trained on all 900,000 (about 7 hours). Log `data/scale/log.txt`, `data/scale/q900.train.txt`. Rule in `../exp/scale/README.md`. No timed match beside it.
 `q64`, v0.5's network at half width, was dropped: 0.3515 on unseen games, limit 0.3505.
 
@@ -48,9 +51,10 @@ User, Dec 31: "keep going until v0.5 is on the ladder": done. Also gained for v0
 **Finished Dec 29-30:** the parts of the memory apart, nothing to change (`../results/memory/README.md`); a larger network taught the search's values, no closer to them, dropped; the network taught by the search's values, 50.3% ± 1.3, dropped (`../exp/distil/README.md`); expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
 ## Next steps
-1. Finish round 3; `q900` at 0.3451 or lower plays `q128` (rule in `../exp/scale/README.md`), passed it becomes v0.6.
+1. The tests of `hope=1`, then the answer on PR 3.
+2. Finish round 3; `q900` at 0.3451 or lower plays `q128` (rule in `../exp/scale/README.md`), passed it becomes v0.6.
    Read the integrator's v0.5 results on PR 3.
-2. Smaller: a longer match against Salamence v1.3 (does it catch up as it learns us?); re-measure `blind=0.3` at full time (the integrator's suggestion).
+3. Smaller: a longer match against Salamence v1.3 (does it catch up as it learns us?); re-measure `blind=0.3` at full time (the integrator's suggestion).
 
 Waiting on others: the Commander patch (the owner of `engine/`); the exploiter limit (below, the owner).
 The integrator is reached through pull request 3.
