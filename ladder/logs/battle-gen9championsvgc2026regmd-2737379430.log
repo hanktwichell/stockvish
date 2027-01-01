@@ -1,0 +1,162 @@
+|t:|1798807237
+|gametype|doubles
+|player|p1|Opponent|101|2063
+|player|p2|StockvishMetagross|170|1877
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798807245
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798807248
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Regidrago|Dragon Energy|p2b: Indeedee|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|133/207
+|-damage|p2b: Indeedee|51/177
+|move|p1a: Sneasler|Close Combat|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-damage|p1a: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Regidrago
+|-damage|p1b: Regidrago|41/100
+|
+|upkeep
+|
+|t:|1798807248
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|2
+|
+|t:|1798807251
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|101/207
+|-damage|p2b: Dragonite|122/168
+|move|p1a: Sneasler|Dire Claw|p2b: Dragonite
+|-damage|p2b: Dragonite|56/168
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798807251
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|3
+|
+|t:|1798807253
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1a: Golisopod|Sucker Punch|p2b: Dragonite
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|54/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|64/100
+|
+|upkeep
+|
+|t:|1798807254
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798807256
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Basculegion|Liquidation|p1a: Farigiraf
+|-damage|p1a: Farigiraf|40/100
+|-unboost|p1a: Farigiraf|def|1
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|65/100|[from] item: Sitrus Berry
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|22/207
+|-damage|p2b: Basculegion|131/210
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798807257
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|64/100
+|turn|5
+|
+|t:|1798807259
+|move|p2b: Basculegion|Last Respects|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|28/100
+|move|p1a: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-heal|p1a: Golisopod|35/100|[from] drain|[of] p2a: Kingambit
+|faint|p2a: Kingambit
+|
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798807262
+|move|p2b: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|11/100
+|move|p1a: Golisopod|Leech Life|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|50/210
+|-heal|p1a: Golisopod|38/100|[from] drain|[of] p2b: Basculegion
+|
+|upkeep
+|turn|7
+|
+|t:|1798807264
+|move|p2b: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|19/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|
+|upkeep
+|turn|8
+|
+|t:|1798807267
+|move|p2b: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|StockvishMetagross

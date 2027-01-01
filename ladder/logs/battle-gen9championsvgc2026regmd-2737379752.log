@@ -1,0 +1,163 @@
+|t:|1798807319
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1896
+|player|p2|Opponent|backersf|2004
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798807327
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798807329
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Salamence|Hyper Voice|p1a: Dragonite|[spread] p1a,p1b
+|-supereffective|p1b: Sneasler|1
+|-damage|p1a: Dragonite|143/168
+|-damage|p1b: Sneasler|9/155
+|move|p1b: Sneasler|Dire Claw|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|20/100y
+|-status|p2b: Sylveon|par
+|-damage|p1b: Sneasler|0 fnt|[from] item: Life Orb
+|faint|p1b: Sneasler
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|cant|p2b: Sylveon|par
+|
+|upkeep
+|
+|t:|1798807329
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|2
+|
+|t:|1798807332
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|cant|p2b: Sylveon|par
+|move|p1a: Dragonite|Dragon Pulse|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1b: Indeedee|Psychic|p2b: Sylveon
+|-crit|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798807333
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798807336
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Dragonite
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-activate|p1a: Dragonite|move: Protect
+|move|p1b: Indeedee|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/100
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|upkeep
+|turn|4
+|
+|t:|1798807339
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Dire Claw|p1b: Indeedee
+|-damage|p1b: Indeedee|92/177
+|-damage|p2b: Sneasler|0 fnt|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|-status|p1b: Indeedee|psn|[from] ability: Poison Touch|[of] p2b: Sneasler
+|faint|p2b: Sneasler
+|move|p1a: Dragonite|Dragon Pulse|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|-damage|p1b: Indeedee|70/177 psn|[from] psn
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798807339
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798807341
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Salamence|Double-Edge|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Salamence|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2a: Salamence|71/100|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Dragonite
+|-damage|p1a: Dragonite|68/168
+|move|p1a: Dragonite|Dragon Pulse|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|upkeep
+|
+|t:|1798807342
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798807344
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|7
+|
+|t:|1798807346
+|move|p2b: Kingambit|Sucker Punch|p1a: Dragonite
+|-damage|p1a: Dragonite|13/168
+|move|p1a: Dragonite|Heat Wave|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|27/100
+|move|p1b: Basculegion|Last Respects|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|StockvishMetagross
