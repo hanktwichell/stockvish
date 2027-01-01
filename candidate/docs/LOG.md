@@ -3925,3 +3925,6 @@ The free machines were sent to an older `spare.sh` that ignores `CHUNK=32` and w
 +0.355 ± 0.264 [0.091, 0.619], by tens of runs [0.084, 0.626]; spare runs byte for byte. The raw files that stay are on track 1's branch at `9a8312459` (a helper's branch is rebuilt with every push, so its commits vanish); for `switcher2` I name that branch's commit too. **Wording:** "no harm against somebody who copies people's play; a third of a point more, not a reason to ship by itself; nothing in the first 20 games."
 
 **Expected of `switcher2`, before its games:** it counts games 4 to 20 of a run, the stretch in which `copy2` gained nothing, against a player who has just changed. So zero or slightly below; a middle of -0.3 changes nothing, the rule is the lower end at -1.
+
+- **16:34, `switcher2`, first spare job.** Track 4 has played runs 4124 to 4247 (14:04 to 16:32, planned 3.4 h, took 2.5). Commit e316d231df on its branch, sha256 2f4d7011… (seen) and 26180ddb… (twin), 2,480 lines each, checked here unread; helper 8 is adding them to part 8. First status lines on the branches: part 0 at run 91 (15:43), part 7 at 3395 (16:18), part 9 at 4339 (16:25). No score read.
+- **16:34, fault search on machine 0 (`cleanq`), units 2019 to 2035 in the repo:** see `results/phase1/cleanq/so_far.txt`.
