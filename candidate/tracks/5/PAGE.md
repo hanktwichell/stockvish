@@ -1,17 +1,18 @@
-# Track 5: where things stand (handover). Updated Jan 1 21:27 UTC
+# Track 5: where things stand (handover). Updated Jan 1 22:32 UTC
 
 A new session can take over from this page. Reports go to the builder only (session_012Cc21XYDz7tqqmuCY71YFC). The rules in `candidate/tracks/README.md` bind. No score is opened here.
 
 ## The own idea: ended Dec 30
 Rule 2 dropped at the pre-check; rule 1 stopped on its price (loses 1.82 [1.09, 2.55]); the manager closed the track. The half page as written before the first game is below; `LOG.md` has the figures. Since then this machine plays jobs the builder sends.
 
-## What runs now: spare runs of `switcher2` (both arms, for other helpers)
+## Done Jan 1: spare runs of `switcher2` (both arms, for other helpers)
+All four sent; the hourly copies are stopped. The commands below are the record.
 | Runs | For | State |
 |---|---|---|
 | 2668 to 2831 | helper 5 | sent, checked by the builder (`e06648ac7`) |
 | 3696 to 3775 | helper 7 | sent Jan 1 19:19 |
 | 1784 to 1887 | helper 3 | sent Jan 1 21:27 |
-| 3132 to 3179 | helper 6 | queued Jan 1 19:25, starts by itself after the job above; wanted before 23:10 |
+| 3132 to 3179 | helper 6 | sent Jan 1 22:30 |
 
 - The fourth job (detached; output `/root/spare4.txt`): `until sed -n "/runs 1784 to 1887 of/,\$p" /root/spare3.txt | grep -q "ALL PLAYED"; do sleep 15; done; sleep 15; CHUNK=48 bash /root/hand/candidate/tracks/port/spare.sh /root/t1/candidate/tracks/port switcher2 3132 3180 /root/spare` (after a restart, if job 3 is sent: the spare.sh part alone).
 
@@ -25,9 +26,10 @@ Rule 2 dropped at the pre-check; rule 1 stopped on its price (loses 1.82 [1.09, 
   `TRAIL='<closing lines of a commit>' setsid nohup bash /root/hourly.sh track:5 "/root/spare/spare/switcher2.1784-1888.*.txt" "/root/spare/spare/switcher2.3132-3180.*.txt" /root/spare3.txt /root/spare4.txt > /root/hourly.txt 2>&1 < /dev/null &`
 - A background watcher (`sleep`, up to 2 hours, started again each time) must stay alive until all jobs are done: an idle session's machine can go down.
 
-## The fault search (paused)
+## What runs now: the fault search
+Started again Jan 1 22:30 UTC, units from 2418.
 - `cleanh`, g4 against g4, programs `a8a2a077`. Units 2401 to 2417 done and pushed (`raw/cleanh/`), each "0 with a fault, 0 only a hidden trap or seal". **Stopped before unit 2418** by `/root/swarm/stop`.
-- After the last spare job: `rm /root/swarm/stop`, then
+- To start (again, also after a restart): `rm -f /root/swarm/stop`, then
   `cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 2401 2600 >> /root/swarm/out.txt 2>&1 < /dev/null &`
   (finished units are skipped).
 - About every two hours: new `/root/swarm/keep/cleanh.*.txz` unopened to `raw/cleanh/`, commit, push. A unit line that says anything else, FAILED, or an unasked STOPPED goes to the builder at once (with the last 30 lines of `/root/swarm/out.txt`); repair nothing.
