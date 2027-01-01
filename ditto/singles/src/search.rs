@@ -15,8 +15,10 @@ pub struct Params { pub iters: usize, pub time: Duration, pub explore: f32, pub 
     pub fine: u32, pub habit_depth: usize, /// The foe knows its own set: its choices are judged by what they did in its own world, the results over all worlds counting for at most this many lines more. None: only over all worlds.
     pub own: Option<f32>, /// `veil::run` in place of this search: the share of lines with a hand of ours as the foe may think it (0: this search); how much the others tell the foe; how many lines the results over all hands count for.
     pub veil: f32, pub leak: f32, pub lend: f32, /// Our policy at the root averaged over all worlds, not the first one's.
-    pub even: bool }
-impl Default for Params { fn default() -> Self { Params { iters: 2000, time: Duration::from_secs(3600), explore: 0.1, depth: 60, shared: true, fpu: Some(0.0), steer: 1.0, habit: 0.5, fine: 0, habit_depth: 1, own: None, veil: 0.0, leak: 0.1, lend: 50.0, even: false } } }
+    pub even: bool, /// The foe's choice at the root, known beforehand (`key` of each world; for the ceiling test).
+    pub told: Option<Vec<Option<u32>>>, /// By world: how likely a model of people makes each of the foe's choices now, in the order offered (`habit` of the lines draw from it at the root).
+    pub folk: Option<Vec<Vec<f32>>> }
+impl Default for Params { fn default() -> Self { Params { iters: 2000, time: Duration::from_secs(3600), explore: 0.1, depth: 60, shared: true, fpu: Some(0.0), steer: 1.0, habit: 0.5, fine: 0, habit_depth: 1, own: None, veil: 0.0, leak: 0.1, lend: 50.0, even: false, told: None, folk: None } } }
 
 #[derive(Clone, Copy)]
 struct Arm { a: SlotAction, key: u32, n: u32, seen: u32, w: f32, p: f32 }
@@ -102,11 +104,16 @@ pub fn run(worlds: &[(f32, Battle)], me: SideId, p: &Params, net: Option<&Net>, 
                     let s = if net.is_some() { (if x.n == 0 { fresh.unwrap_or(0.5) } else { x.w / x.n as f32 }) + p.steer * x.p * (x.seen as f32).sqrt() / (1.0 + x.n as f32) + r.random(1000) as f32 * 1e-7 } else if x.n == 0 { fresh.unwrap_or(1e6) + r.random(1000) as f32 * 1e-5 + p.explore * (x.seen as f32 + 1.0).ln().sqrt() } else { x.w / x.n as f32 + p.explore * ((x.seen as f32 + 1.0).ln() / x.n as f32).sqrt() };
                     if s > best.0 { best = (s, i, *a) }
                 }
+                if let Some(g) = p.folk.as_ref().filter(|_| s != me && path.is_empty()).map(|f| &f[q]).filter(|g| g.len() == acts.len()) && acts.len() > 1 && (r.random(1 << 20) as f32) < p.habit * (1 << 20) as f32 {
+                    let mut u = r.random(1 << 24) as f32 / (1 << 24) as f32; let mut j = 0; while j + 1 < acts.len() && u >= g[j] { u -= g[j]; j += 1 }
+                    let y = key(&b, s, acts[j]); best = (0.0, arms.iter().position(|x| x.key == y).unwrap(), acts[j]);
+                }
                 if let Some(h) = people && s != me && path.len() < p.habit_depth && acts.len() > 1 && (r.random(1 << 20) as f32) < p.habit * (1 << 20) as f32 {
                     let fresh; let g = if path.is_empty() { habits[q].get_or_insert_with(|| h.policy(&h.look(&feat(&b)), &b, s, acts)) } else { fresh = h.policy(&h.look(&feat(&b)), &b, s, acts); &fresh };
                     let mut u = r.random(1 << 24) as f32 / (1 << 24) as f32; let mut j = 0; while j + 1 < acts.len() && u >= g[j] { u -= g[j]; j += 1 }
                     let y = key(&b, s, acts[j]); best = (0.0, arms.iter().position(|x| x.key == y).unwrap(), acts[j]);
                 }
+                if let Some(Some(t)) = p.told.as_ref().filter(|_| s != me && path.is_empty()).map(|t| t[q]) && let Some(x) = acts.iter().find(|x| key(&b, s, **x) == t) { best = (0.0, arms.iter().position(|x| x.key == t).unwrap(), *x) }
                 pick[k] = Some(best.1); act[k] = Some(best.2);
             }
             path.push((at, pick));

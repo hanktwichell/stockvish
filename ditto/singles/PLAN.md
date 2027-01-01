@@ -483,3 +483,14 @@ Until now measured only by our own search (4,000 lines almost as good as 32,000)
 ### Longer thinking does not choose better against people (Jan 1, 18:50 UTC)
 
 `rep3`, 10,956 choices of 1,370 games rated 1800 and above: **800 lines less 6,400: +0.042 ±0.081** points a choice, another choice one time in four. Eight times the lines brings 0.04 at the very most. By the rule more computing is not asked for, and 25,600 is not run. (The judge is of our own family and looks 150 lines ahead: what only a deep search sees, it may miss.)
+
+### Towards 1.7: Zoroark's model of people in Ditto (Jan 1, 19:10 UTC, rules before the games)
+
+What is at hand: `rep3` says the lines beyond 800 are worth nothing against people's replies, `p3` +0.256 ±0.10 points a choice (Zoroark, 15,412 choices), the most any change has brought by that measure. Nothing shows at 2100 and above yet: Zoroark's run on those players alone is read about 21:00 UTC.
+Taken over as they are at `c5b5f6aff`: `folk.rs`, `folk_net.rs`, `p3.net`, options `folk=FILE:habit=1:rated=R`. Changed here: the ladder program took another way into the search and would have left the model out; it now reads both ratings from the players' lines; a fault inside the model costs only its word, not the move; its time comes out of the move's;
+its arithmetic runs on our own matrix routine (150 ms a move in place of 670; worst difference 0.0000005 over 2,000 looks). With it off, play is as before.
+**1.7** = 1.6 + `mates=1` + `folk=p3:habit=1`. It is released if all three hold:
+1. Zoroark's strong-player run (2100+, games `p3` never saw) has its whole 95% range above nothing.
+2. No harm: against 1.6 at 0.6 s a choice, two runs of 6,600 s read together (`mf1.sh`, seeds 19001-19004, 19101-19104): the whole range not below 50%. Against ourselves no gain is to be expected, as 1.6 is no person.
+3. A clean local server run and `cargo test`.
+What it will then mean: better choices against people's real replies, as `h9` judges them. **Not** shown to win more; `own.5` had +0.1 by the same measure and won nothing against ourselves. So the ladder is the test: at 500 games, if its performance range lies wholly below 1.6's figure, 1.6 goes back.

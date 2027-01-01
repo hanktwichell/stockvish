@@ -24,12 +24,15 @@ pub struct Known { pub me: SideId, /// Only watching, with exact HP (a replay): 
     pub watch: bool, pub log: PublicTracker, pub own: OwnOverlay, pub team: OwnTeam, /// The end of this turn has passed: only replacements are left of it.
     pub over: bool, pub last_move: Option<MoveId>, /// Hits taken by each side's rows (Rage Fist), and the turn of each side's last faint.
     pub hits: [[u8; 8]; 2], pub fell: [Option<u16>; 2], /// What each row's item cannot be, from what did not happen (`NOT_*`).
-    pub not: [[u8; 8]; 2], pub read: Read }
+    pub not: [[u8; 8]; 2], pub read: Read, /// In play: the game so far, turn by turn, for a model of people (`folk`).
+    pub story: Option<Box<crate::folk::Story>> }
 pub const NOT_BOOTS: u8 = 1; pub const NOT_LEFTOVERS: u8 = 2; pub const NOT_ORB: u8 = 4; pub const NOT_CHOICE: u8 = 8;
 impl Known {
-    pub fn new(me: SideId, f: &Format) -> Known { Known { me, watch: false, log: PublicTracker::for_format(f), own: OwnOverlay::default(), team: OwnTeam::default(), over: true, last_move: None, hits: [[0; 8]; 2], fell: [None; 2], not: [[0; 8]; 2], read: Read::default() } }
-    pub fn watching(f: &Format) -> Known { Known { watch: true, log: PublicTracker::new(ViewConfig::new(f).with_hp(HpReport::Exact)), ..Known::new(SideId::P1, f) } }
+    pub fn new(me: SideId, f: &Format) -> Known { Known { story: Some(Box::new(crate::folk::Story::new(Known { watch: true, ..Known::bare(SideId::P1, f) }))), ..Known::bare(me, f) } }
+    fn bare(me: SideId, f: &Format) -> Known { Known { story: None, me, watch: false, log: PublicTracker::for_format(f), own: OwnOverlay::default(), team: OwnTeam::default(), over: true, last_move: None, hits: [[0; 8]; 2], fell: [None; 2], not: [[0; 8]; 2], read: Read::default() } }
+    pub fn watching(f: &Format) -> Known { Known { watch: true, log: PublicTracker::new(ViewConfig::new(f).with_hp(HpReport::Exact)), ..Known::bare(SideId::P1, f) } }
     pub fn event(&mut self, e: &BattleEvent) {
+        if let Some(s) = &mut self.story { s.event(e) }
         match e { BattleEvent::Turn { .. } => self.over = false, BattleEvent::Upkeep => self.over = true, BattleEvent::Move { move_id, .. } => self.last_move = Some(*move_id), _ => {} }
         let before = match e { BattleEvent::Move { .. } => [0, 1].map(|s| self.log.sides[s].slots[0].choice_move), _ => [None; 2] };
         self.log.apply(e); self.note(e); let at = match e { BattleEvent::Switch { actor, .. } | BattleEvent::Drag { actor, .. } => Some(actor), BattleEvent::Damage { target, .. } | BattleEvent::Heal { target, .. } => Some(target), _ => None }.and_then(|a| { let w = self.log.row_of_actor(a)?; let h = self.log.sides[a.pos.side.index()].mon(w)?.hp; Some((h.hp as f32 / h.max.max(1) as f32, w)) }); self.read.saw.event(e, at);
@@ -58,7 +61,7 @@ impl Known {
     }
     pub fn request(&mut self, o: OwnOverlay) {
         self.team.observe(&o); self.own = o;
-        if matches!(self.own.request, OwnRequest::Move) && !self.watch { let r = std::mem::take(&mut self.read); let c = Box::new(self.clone()); let of = |s: usize| { let d = &self.log.sides[s]; let w = d.slots[0].row.unwrap_or(0); (d.mon(w).map_or(0.0, |m| m.hp.hp as f32 / m.hp.max.max(1) as f32), w) }; let (x, y) = (of(0), of(1));
+        if matches!(self.own.request, OwnRequest::Move) && !self.watch { let r = std::mem::take(&mut self.read); let st = self.story.take(); let c = Box::new(self.clone()); self.story = st; let of = |s: usize| { let d = &self.log.sides[s]; let w = d.slots[0].row.unwrap_or(0); (d.mon(w).map_or(0.0, |m| m.hp.hp as f32 / m.hp.max.max(1) as f32), w) }; let (x, y) = (of(0), of(1));
             self.read = Read { start: Some(c), did: Default::default(), moved: false, saw: crate::replay::Saw::start([x.0, y.0], [x.1, y.1]), ..r } }
     }
     pub fn view(&self) -> PlayerView<'_> { PlayerView::new(self.me, &self.log, &self.own).with_team(&self.team) }
