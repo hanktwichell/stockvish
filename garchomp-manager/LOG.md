@@ -1514,3 +1514,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 ## 2027-01-01 18:26: the locked teams lie on one machine only
 - The builder keeps the 100 locked teams on its own machine on purpose (public repo). That machine went down today. Asked: can exactly the same teams be drawn again from the repo, checked by their sha256? Nothing is to be pushed in the clear. Hourly copies beside the timed tests: no objection, they cost both sides the same.
+
+## 2027-01-01 18:27: locked teams safe, faults of the other engine
+- **Locked teams:** by the builder, the owner has had a copy since Dec 29, and the draw can be repeated from `candidate/match/teams/draw1.json` (tried on Dec 29, same file byte for byte; repeated tonight by sha256 alone). It needs the public tournament site to keep its lists. Not checked by me.
+- **Both holes are written, trials about 18:45.** The readers will show no number while any fault of either side is unexplained: kept. Proposed by me, to be fixed before the first game: after the explanation, games with a fault of the other engine stay in, and the verdict must also hold without them and their partners; only a game with a recorded clock jump is void and replayed.
