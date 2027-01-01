@@ -6,6 +6,7 @@
 - **It sees a turn's log only.** A Pokémon that was knocked out, flinched, slept or flew out of reach before it moved: nothing is known but that it didn't switch. Aim unknown: spread moves, a drawn or redirected move, an empty place, one of ours fainted or switched in between, and a few moves whose log can mislead. Nothing is read from a team with a Zoroark.
 - **A reply seen in part:** every option that fits the log counts, by its share in the search's own mix. Seen in neither place, or no option fits: the turn is left out.
 - **Moves are merged by name**, not by place.
+- **Both arms, the twin too: `g3`'s own two uses of their choice see only the log.** Its belief about the kind of player gets moves by name without aims, as its harness reports them; its memory of turn 1 gets an aim only if the log shows it. Until then both still got the exact choice. Track 1 found that by reading the code (Jan 1, 01:28), before any counted game. So this twin isn't quite the twin of the drawer's stage.
 
 **Checks, done before this page**
 | Check | Result |
@@ -13,7 +14,8 @@
 | The reading rules on real Showdown, 4,800 games of random play, development and wide teams, about 188,000 places | no wrong move, aim, switch or Mega |
 | The program's own hiding against those rules, 12,095 places of 6,594 simulator turns | 12,094 alike, one over-careful, none wrongly read |
 | Cases met there | 940 knocked out before moving, 308 stopped, 1,155 aims hidden, 1,258 switches |
-| Nothing hidden and merged by place (`PLACE=1 ALL=1`): the same games as `../1`, bit for bit | 80 games, open and closed: yes |
+| Nothing hidden and merged by place (`PLACE=1 ALL=1`): the same games as `../1`, bit for bit | 80 games, open and closed: yes, for the learner and for the twin |
+| **Leak test** (`FOG=1`): everything the log hides is swapped for another choice that would have looked the same | 404 of 1,266 replies swapped (the others had no such double): 80 of 80 games alike for `seen` in every field, for the twin in winner and length (only its printed statistics, which nobody uses, see the exact choice) |
 | How much is left: 6,548 replies to a forecast | 66% whole, 25% in part, 4% nothing, 5% fit no option |
 
 The shares are counted in every game and printed; they decide nothing.

@@ -3762,3 +3762,12 @@ Job `cleanp`, read once by its rule. Raw: `results/phase1/cleanp/`, output `look
 - **Trial for the speed:** seed 910995, stopped after 80 games, no score looked at.
 
 **The fault search without tiles (`cleanq`) stopped at the same time:** units 2001 to 2004 complete, 400 games, no fault, slowest move 2,593 ms, slowest preview 7,127 ms. Unit 2005 was stopped by me after 76 games without a fault, because I had been building programs beside it; it counts for nothing.
+
+
+## 01:54: a leak in the new form closed before the first counted game
+**Found by track 1 by reading the code:** in both arms `g3`'s own belief about the kind of player, and its memory of turn 1, still got the exact choice. Equal in both arms, but the learner builds on that forecast. Mended in both: moves by name without aims for the belief, as `g3`'s harness reports them; an aim in the memory of turn 1 only if shown.
+- **While mending it I found a fault of my own:** the twin wasn't given the log at all. Mended.
+- **New leak test:** everything hidden is swapped for another choice that looks the same in the log (404 of 1,266 replies had such a double). 80 of 80 games stay alike in both arms. With nothing hidden both arms still play the old program's games bit for bit.
+- The rule, sizes, seeds and bars are unchanged. Every stage now compares two arms that both know only what Showdown shows; the twin differs a little from the drawer's twin.
+
+**Machine 0's container restarted again** (01:28): still no matrix tiles. `cleanq` unit 2006 was cut after 26 games without a fault and doesn't count.

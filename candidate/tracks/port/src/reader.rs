@@ -35,6 +35,8 @@ pub struct Reader { pub sw: Sw, pub pv: Sw, pub arm: Arm, pub m: Model, turns: V
     pub tell: [f64; 6], r: Xoshiro,
     /// the log's doing: turns with a reply, known fully, in part, nothing of either, no option fits, shown but not what was chosen
     pub log: [usize; 6],
+    /// by guessed world: its weight and their options as the four kinds of player would share them, by name; for the belief
+    told: Vec<(f32, Vec<(Choice, [f32; 4], Name)>)>,
     /// for the check against `reader.rs` only: options merged and matched by place, as there
     pub place: bool }
 pub fn act(b: &Battle, s: usize, q: usize, c: &SlotChoice) -> (u16, u16, i8) { let i = b.sides[s].active[q]; let sp = if i == NONE { 0 } else { b.sides[s].mons[i as usize].base_species }; match c {
@@ -91,7 +93,7 @@ impl Reader {
     pub fn new(arm: Arm, model: Option<&Model>, net: &str, pnet: &str, steps: usize, pv: u64, see: &str, habit: &'static Habit, seed: u64) -> Reader {
         let set = "floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5"; let sw = Sw::new(&format!("sw:{net}:steps={steps}:{set}{see}"), seed); let begin = sw.s.belief.clone();
         Reader { sw, begin, pv: Sw::new(&format!("sw:{pnet}:pv={pv}:{set}"), seed ^ 9), arm, m: model.cloned().unwrap_or_else(|| Model::new(192)), turns: vec![], open: None, seen: HashMap::new(), met: HashMap::new(), last: [None; 2], gain: [0.0; WAYS],
-            mem: HashMap::new(), us: vec![], them: vec![], plan: TeamChoice([0, 1, 2, 3]), first: None, habit, still: { let mut p = Past::default(); p.own.still = true; p }, keep: None, tell: [0.0; 6], r: Xoshiro::new(seed ^ 0x57d), log: [0; 6], place: false }
+            mem: HashMap::new(), us: vec![], them: vec![], plan: TeamChoice([0, 1, 2, 3]), first: None, habit, still: { let mut p = Past::default(); p.own.still = true; p }, keep: None, tell: [0.0; 6], r: Xoshiro::new(seed ^ 0x57d), log: [0; 6], told: vec![], place: false }
     }
     fn opt(&self, b: &Battle, foe: usize, c: &Choice, t: &[f32; 4], eq: f32, worth: f32) -> Opt {
         let d = dex(); let me = 1 - foe; let ln = |x: f32| x.max(1e-3).ln(); let mut f = [0f32; F]; for (a, x) in f.iter_mut().zip(t) { *a = ln(*x) } f[4] = ln(eq); f[5] = worth;
@@ -137,7 +139,7 @@ impl Reader {
         let mut z = Search::new(s.net, &mut s.st, p, self.r.next_u64()); if let Some((n, st)) = s.people.as_mut() { z.people = Some((*n, st)) } if !past.games.is_empty() { z.past = Some(&past) }
         let f: Found = z.run(&w, side, None); let safe = f.mix.iter().map(|x| x.1).collect::<Vec<_>>(); let was = top(&safe);
         if b.request != RequestKind::Move || f.types.is_empty() { return f.mix[was].0; }
-        self.sw.watch(&w, &f.types);
+        self.sw.watch(&w, &f.types); self.told = w.iter().zip(&f.types).map(|((p, x), l)| (*p, l.iter().map(|(c, q)| (*c, *q, named(x, foe, c))).collect())).collect();
         let by = self.arm == Arm::Seen && !self.place; let n = f.mix.len(); let mut c: Vec<Choice> = vec![]; let mut name: Vec<Name> = vec![]; let mut from: Vec<usize> = vec![]; let mut t: Vec<(f32, [f32; 4], f32, Vec<f32>)> = vec![];
         for (z, l) in f.types.iter().enumerate() { let kk = l.len(); for (j, (x, q)) in l.iter().enumerate() {
             let m = named(&w[z].1, foe, x); let i = (0..c.len()).find(|&i| if by { name[i] == m } else { c[i] == *x }).unwrap_or_else(|| { c.push(*x); name.push(m); from.push(z); t.push((0.0, [0.0; 4], 0.0, vec![0.0; n])); c.len() - 1 }); let e = &mut t[i]; let p = w[z].0; e.0 += p; for (a, v) in e.1.iter_mut().zip(q) { *a += p * v } e.2 += p * f.theirs[z][j].1; for (m, a) in e.3.iter_mut().enumerate() { *a += p * f.games[z][m * kk + j] } } }
@@ -160,9 +162,12 @@ impl Reader {
     }
     /// `observe` for the arm that reads the log: `b` before the turn, `c` what they chose (used only for what the log shows of it).
     pub fn saw(&mut self, b: &Battle, side: usize, c: Choice, log: &[String], all: bool) {
-        if self.arm != Arm::Seen { return self.observe(b, side, c); }
-        let keep = (self.open.take(), self.last, self.met.clone(), self.seen.clone()); self.observe(b, side, c); (self.last, self.met, self.seen) = (keep.1, keep.2, keep.3); if b.request != RequestKind::Move { self.open = keep.0; return; }
-        let foe = 1 - side; let (s, other) = shown(b, foe, &c, log, all); let sure = |x: &Option<Shown>| matches!(x, None | Some(Shown::All(_, _, Some(_), _))); let full = s.iter().all(sure) && keep.0.is_some();
+        if !matches!(self.arm, Arm::Seen | Arm::Twin) { return self.observe(b, side, c); }
+        // g3's own two uses of their choice, for both arms: the belief about the kind of player and the memory of turn 1. Only what the log shows, as its harness does it: moves by name, no aim for the belief; a place that showed nothing fits everything
+        let was = self.sw.s.belief.clone(); let told = std::mem::take(&mut self.told); let (s, other) = shown(b, 1 - side, &c, log, all);
+        if self.arm == Arm::Twin { self.observe(b, side, c); self.g3_saw(b, side, &s, was, told); return; }
+        let keep = (self.open.take(), self.last, self.met.clone(), self.seen.clone()); self.observe(b, side, c); (self.last, self.met, self.seen) = (keep.1, keep.2, keep.3); self.g3_saw(b, side, &s, was, told); if b.request != RequestKind::Move { self.open = keep.0; return; }
+        let foe = 1 - side; let sure = |x: &Option<Shown>| matches!(x, None | Some(Shown::All(_, _, Some(_), _))); let full = s.iter().all(sure) && keep.0.is_some();
         if let Some(mut o) = keep.0 { if o.c.len() > 1 { self.log[0] += 1; self.log[5] += other as usize;
             if s.iter().all(|x| matches!(x, None | Some(Shown::Stayed(..)))) { self.log[3] += 1 } else {
                 let can: Vec<usize> = (0..o.c.len()).filter(|&i| if self.place { o.c[i] == c } else { fits(&o.name[i], &s) }).collect(); if can.is_empty() { self.log[4] += 1 } else { self.log[if can.len() == 1 { 1 } else { 2 }] += 1;
@@ -172,6 +177,16 @@ impl Reader {
                     o.t.y = y; if part.len() > 1 { o.t.part = part } self.turns.push(o.t) } } } }
         let a = [0, 1].map(|q| match s[q] { None => Some(act(b, foe, q, &c.slots[q])), Some(Shown::All(sp, a, aim, _)) => Some((sp, a, aim.unwrap_or(0))), Some(Shown::Stayed(..)) => None }); self.last = a;
         if full { let at = field(b, foe); *self.met.entry(at).or_default() += 1.0; *self.seen.entry((at, hash([a[0].unwrap(), a[1].unwrap()]))).or_default() += 1.0; }
+    }
+    /// Undoes what `observe` told the belief and the memory of turn 1 (the exact choice) and tells them what was shown.
+    fn g3_saw(&mut self, b: &Battle, side: usize, s: &[Option<Shown>; 2], was: salamence::search::Belief, told: Vec<(f32, Vec<(Choice, [f32; 4], Name)>)>) {
+        if self.place || b.request != RequestKind::Move { return; }
+        self.sw.s.belief = was; let did = s.map(|x| match x { Some(Shown::All(_, a, ..)) if a != 30000 => Some(a), _ => None });
+        if !told.is_empty() && did.iter().any(|x| x.is_some()) {
+            let m: Vec<(f32, Vec<(Choice, [f32; 4], bool)>)> = told.into_iter().map(|(w, l)| (w, l.into_iter().map(|(c, q, n)| (c, q, (0..2).all(|i| did[i].map_or(true, |a| n.0[i].1 == a)))).collect())).collect();
+            self.sw.s.belief.saw_marked(&m.iter().map(|(w, l)| (*w, l)).collect::<Vec<_>>()); }
+        if b.turn == 1 { let at = field(b, 1 - side); self.first = Some(Opening { leads: [at[0], at[1]], ours: [at[2], at[3]], acts: (0..2).filter_map(|q| Some((at[q], match s[q] { Some(Shown::All(_, a, aim, mega)) => match a { 9999 | 30000 => return None, a if a >= 20000 => OpeningAct::Switch(a - 20000),
+            a => OpeningAct::Move { mv: a as _, at: match aim { Some(x @ (1 | 2)) => Some(OpeningTarget::Foe(at[1 + x as usize])), Some(x) if x < 0 => Some(OpeningTarget::Own), _ => None }, mega } }, _ => return None }))).collect() }) }
     }
     pub fn over(&mut self, end: &Battle, side: usize, k: &Known, theirs: &TeamChoice, _six: &[PokemonSet], won: f32) {
         let foe = 1 - side; let mut l = [theirs.0[0], theirs.0[1]]; l.sort(); let b: Vec<u8> = (0..4).filter(|&j| k.seen[foe][j]).map(|j| theirs.0[j]).collect();
