@@ -1,0 +1,112 @@
+|t:|1798765129
+|gametype|doubles
+|player|p1|Opponent|backersf|2043
+|player|p2|StockvishTyranitar|265|2178
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798765137
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798765139
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Indeedee|Helping Hand|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Salamence|Hyper Voice|p2a: Indeedee|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2a: Indeedee|122/177
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Sylveon|Hyper Voice|p2a: Indeedee
+|-damage|p2a: Indeedee|26/177
+|
+|upkeep
+|
+|t:|1798765142
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798765144
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Sylveon|Hyper Voice|p2a: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p2b: Basculegion|104/210
+|faint|p2a: Indeedee
+|move|p2b: Basculegion|Last Respects|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|upkeep
+|
+|t:|1798765145
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798765148
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Salamence|Double-Edge|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Dragonite
+|-damage|p2a: Dragonite|87/168
+|move|p2a: Dragonite|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|37/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798765151
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Salamence|Double-Edge|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Salamence|18/100|[from] Recoil
+|move|p1b: Sneasler|Dire Claw|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798765154
+|move|p1a: Salamence|Double-Edge|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|-damage|p1a: Salamence|3/100|[from] Recoil
+|
+|win|Opponent

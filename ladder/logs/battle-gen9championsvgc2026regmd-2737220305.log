@@ -1,0 +1,169 @@
+|t:|1798768095
+|gametype|doubles
+|player|p1|Opponent|265|2255
+|player|p2|StockvishDragonite|102|2370
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798768103
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Ceruledge|atk|1
+|turn|1
+|
+|t:|1798768106
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-activate|p2b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798768108
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|165/207
+|move|p1b: Sylveon|Hyper Voice|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-damage|p2a: Kingambit|63/207
+|move|p2a: Kingambit|Iron Head|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|upkeep
+|
+|t:|1798768108
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798768110
+|switch|p2b: Raichu|Raichu, L50, M|165/165
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Raichu|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Raichu|1
+|-damage|p2b: Raichu|120/165
+|
+|upkeep
+|turn|4
+|
+|t:|1798768113
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|move|p1a: Salamence|Draco Meteor|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2b: Raichu
+|move|p1b: Basculegion|Liquidation|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798768113
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|5
+|
+|t:|1798768116
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-damage|p1b: Sneasler|59/100
+|move|p2a: Ninetales|Blizzard|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-damage|p1b: Sneasler|9/100
+|-status|p1b: Sneasler|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798768118
+|switch|p1a: Basculegion|Basculegion, L50, M|1/100
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Ninetales|Blizzard|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798768119
+|switch|p1a: Salamence|Salamence-Mega, L50, F|100/100
+|turn|7
+|
+|t:|1798768121
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798768123
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Salamence|Hyper Voice|p2a: Ceruledge|[spread] p2a,p2b
+|-damage|p2a: Ceruledge|114/178
+|-damage|p2b: Ninetales|74/149
+|move|p2b: Ninetales|Blizzard|p1a: Salamence
+|-supereffective|p1a: Salamence|2
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|win|StockvishDragonite

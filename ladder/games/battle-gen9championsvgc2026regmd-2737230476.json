@@ -1,0 +1,398 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2737230476",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2027-01-01T02:20:19.000Z",
+ "version": "metagross-0.4",
+ "arm": "ace5",
+ "result": "win",
+ "turns": 7,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737230476",
+ "us": {
+  "name": "StockvishMetagross",
+  "side": "p2",
+  "team": "Mega Tyranitar Sand",
+  "ratingBefore": 1993,
+  "ratingAfter": 2014,
+  "preview": [
+   "Tyranitar",
+   "Salamence",
+   "Excadrill",
+   "Gholdengo",
+   "Sneasler",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Gholdengo",
+   "Sneasler",
+   "Rillaboom",
+   "Tyranitar"
+  ],
+  "leads": [
+   "Gholdengo",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Gholdengo",
+    "moves": [
+     "Make It Rain",
+     "Shadow Ball"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "Wood Hammer"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tyranitar",
+    "moves": [
+     "Dragon Dance",
+     "Knock Off",
+     "Rock Slide"
+    ],
+    "item": "Tyranitarite",
+    "ability": null,
+    "mega": "Tyranitar-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 2011,
+  "preview": [
+   "Tatsugiri",
+   "Dondozo",
+   "Regidrago",
+   "Sneasler",
+   "Kingambit",
+   "Froslass"
+  ],
+  "brought": [
+   "Sneasler",
+   "Froslass",
+   "Dondozo",
+   "Tatsugiri"
+  ],
+  "leads": [
+   "Sneasler",
+   "Froslass"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw",
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Froslass",
+    "moves": [
+     "Aurora Veil"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dondozo",
+    "moves": [
+     "Order Up",
+     "Protect"
+    ],
+    "item": "Leftovers",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tatsugiri",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:ad:mem=mem-metagross-v0.3.json:bk:own:tp=teams_md.json:path=metagross-v0.4/metagross-engine",
+  "decisions": 9,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 4516",
+   "engine": true,
+   "info": [
+    "worlds 2 searches 234 value 0.537 past 107.0 lean 0.90 picks 0.86 own 2 left 159"
+   ],
+   "policy": [
+    {
+     "choice": "team 5612",
+     "p": 0.686
+    },
+    {
+     "choice": "team 4516",
+     "p": 0.314
+    }
+   ],
+   "memory": 107
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 188301 steps 2021 worlds 5 depth 1.7 value 0.715 left 41"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 1",
+     "p": 0.822,
+     "v": 0.715
+    },
+    {
+     "choice": "move 1, move 3",
+     "p": 0.178,
+     "v": 0.715
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, switch 4",
+   "engine": true,
+   "info": [
+    "sims 244061 steps 2200 worlds 4 depth 1.8 value 0.714 left 56"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, switch 4",
+     "p": 0.503,
+     "v": 0.714
+    },
+    {
+     "choice": "switch 3, move 4",
+     "p": 0.255,
+     "v": 0.714
+    },
+    {
+     "choice": "switch 4, switch 3",
+     "p": 0.198,
+     "v": 0.713
+    },
+    {
+     "choice": "move 1, switch 3",
+     "p": 0.023,
+     "v": 0.703
+    },
+    {
+     "choice": "move 1, move 4",
+     "p": 0.02,
+     "v": 0.704
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 3, move 4 2",
+   "engine": true,
+   "info": [
+    "sims 293042 steps 2346 worlds 3 depth 2.0 value 0.876 left 89"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, move 4 2",
+     "p": 1,
+     "v": 0.876
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3 mega, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 357960 steps 3344 worlds 5 depth 2.0 value 0.898 left 91"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 mega, move 1 2",
+     "p": 0.603,
+     "v": 0.898
+    },
+    {
+     "choice": "move 3 mega, move 1 1",
+     "p": 0.397,
+     "v": 0.898
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2 2, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 412249 steps 2806 worlds 4 depth 1.8 value 0.903 left 84"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 0.362,
+     "v": 0.903
+    },
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.228,
+     "v": 0.904
+    },
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.227,
+     "v": 0.903
+    },
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 0.093,
+     "v": 0.903
+    },
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.06,
+     "v": 0.902
+    },
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.03,
+     "v": 0.9
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 1, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 476686 steps 3114 worlds 4 depth 1.7 value 0.997 left 80"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 1",
+     "p": 0.575,
+     "v": 0.997
+    },
+    {
+     "choice": "move 1, switch 4",
+     "p": 0.235,
+     "v": 0.997
+    },
+    {
+     "choice": "move 2 2, switch 4",
+     "p": 0.095,
+     "v": 0.997
+    },
+    {
+     "choice": "move 4, switch 3",
+     "p": 0.093,
+     "v": 0.997
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 506157 steps 1426 worlds 2 depth 2.1 value 1.000 left 59"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1,
+     "v": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 7,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 664928 steps 20159 worlds 4 depth 1.4 value 0.996 left 71"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.862,
+     "v": 0.996
+    },
+    {
+     "choice": "move 1, move 2 1",
+     "p": 0.125,
+     "v": 0.996
+    },
+    {
+     "choice": "move 2 2, move 1",
+     "p": 0.005,
+     "v": 0.996
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

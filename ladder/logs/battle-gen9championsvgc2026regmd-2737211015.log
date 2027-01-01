@@ -1,0 +1,194 @@
+|t:|1798766328
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2078
+|player|p2|Opponent|1|1946
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798766336
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798766350
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Kangaskhan|Fake Out|p1a: Floette
+|-damage|p1a: Floette|130/173
+|-damage|p1a: Floette|121/173
+|-hitcount|p1a: Floette|2
+|cant|p1a: Floette|flinch
+|move|p1b: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-damage|p2b: Farigiraf|43/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|67/100|[from] item: Sitrus Berry
+|-damage|p1b: Rillaboom|161/204|[from] Recoil
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-heal|p2b: Farigiraf|74/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|173/204|[from] Grassy Terrain
+|-heal|p1a: Floette|131/173|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798766362
+|switch|p2b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Torkoal
+|-supereffective|p2b: Torkoal|1
+|-damage|p2b: Torkoal|48/100
+|move|p2a: Kangaskhan|Double-Edge|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Torkoal|54/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|185/204|[from] Grassy Terrain
+|-heal|p1a: Floette|141/173|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798766374
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kangaskhan|atk|1
+|-unboost|p2b: Torkoal|atk|1
+|move|p2b: Torkoal|Eruption|p1a: Floette|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Floette|60/173
+|-damage|p1b: Incineroar|121/172
+|move|p2a: Kangaskhan|Double-Edge|p1a: Floette
+|-crit|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2a: Kangaskhan|90/100|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Torkoal|60/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|131/172|[from] Grassy Terrain
+|-heal|p2a: Kangaskhan|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798766374
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798766381
+|switch|p2a: Farigiraf|Farigiraf, L50, F|74/100
+|move|p1b: Incineroar|Fake Out||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Fake Out|[of] p1b: Incineroar
+|move|p2b: Torkoal|Eruption|p1b: Incineroar|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Sneasler|58/187
+|-damage|p1b: Incineroar|64/172
+|move|p1a: Sneasler|Dire Claw|p2b: Torkoal
+|-damage|p2b: Torkoal|26/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Torkoal|32/100|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|80/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|74/172|[from] Grassy Terrain
+|-heal|p1a: Sneasler|69/187|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798766387
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Torkoal|Eruption|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|42/172
+|move|p2a: Farigiraf|Thunderbolt|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Torkoal|38/100|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|86/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|80/187|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798766388
+|switch|p1b: Rillaboom|Rillaboom, L50, M|185/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|6
+|
+|t:|1798766392
+|switch|p2b: Kangaskhan|Kangaskhan-Mega, L50, F|96/100
+|move|p1a: Sneasler|Rock Slide|p2b: Kangaskhan|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|71/100
+|-damage|p2b: Kangaskhan|77/100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-damage|p2a: Farigiraf|13/100
+|-damage|p1b: Rillaboom|141/204|[from] Recoil
+|move|p2a: Farigiraf|Psychic Noise|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|none
+|-heal|p2b: Kangaskhan|83/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|153/204|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|19/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798766395
+|switch|p2a: Torkoal|Torkoal, L50, F|38/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|move|p2b: Kangaskhan|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|107/204
+|-damage|p1b: Rillaboom|97/204
+|-hitcount|p1b: Rillaboom|2
+|cant|p1b: Rillaboom|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Kangaskhan|90/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|109/204|[from] Grassy Terrain
+|-heal|p2a: Torkoal|45/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798766398
+|switch|p2a: Farigiraf|Farigiraf, L50, F|19/100
+|move|p1b: Rillaboom|Grassy Glide||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p1b: Rillaboom
+|move|p2b: Kangaskhan|Double-Edge|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Kangaskhan|73/100|[from] Recoil
+|
+|win|Opponent

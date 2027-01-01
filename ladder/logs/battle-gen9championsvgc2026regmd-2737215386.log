@@ -1,0 +1,130 @@
+|t:|1798767153
+|gametype|doubles
+|player|p1|Opponent|101|1843
+|player|p2|StockvishMetagross|170|2005
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798767161
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798767166
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Excadrill|High Horsepower|p1a: Indeedee
+|-damage|p1a: Indeedee|48/100
+|-damage|p2b: Excadrill|156/187|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p1b: Metagross|Steel Roller|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|118/183
+|-fieldend|move: Psychic Terrain
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Indeedee|42/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798767176
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Excadrill|Iron Head|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Excadrill|125/187|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|move|p1b: Metagross|Stomping Tantrum|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798767181
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Metagross|atk|1
+|turn|3
+|
+|t:|1798767185
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Metagross|Stomping Tantrum|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Salamence|Hyper Voice|p1b: Metagross|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-resisted|p1b: Metagross|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Metagross|79/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|0 fnt|[from] Sandstorm
+|-damage|p2a: Salamence|162/172|[from] Sandstorm
+|faint|p1a: Whimsicott
+|upkeep
+|
+|t:|1798767189
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Tyranitar|Tyranitar, L50, M|177/177
+|turn|4
+|
+|t:|1798767191
+|move|p1b: Metagross|Steel Roller||[still]
+|-fail|p1b: Metagross
+|move|p1a: Regidrago|Dragon Energy|p2b: Tyranitar|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Tyranitar|52/177
+|faint|p2a: Salamence
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|move|p2b: Tyranitar|Dragon Dance|p2b: Tyranitar
+|-boost|p2b: Tyranitar|atk|1
+|-boost|p2b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|84/100|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798767193
+|move|p1b: Metagross|Stomping Tantrum|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|
+|win|Opponent

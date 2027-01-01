@@ -1,0 +1,144 @@
+|t:|1798772351
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2006
+|player|p2|Opponent|101|2038
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798772359
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798772362
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2b: Golisopod|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|83/183
+|move|p2a: Regidrago|Dragon Energy|p1b: Gholdengo|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Gholdengo|3/183
+|faint|p1a: Salamence
+|move|p1b: Gholdengo|Make It Rain|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Regidrago|19/100
+|-damage|p2b: Golisopod|66/100
+|-unboost|p1b: Gholdengo|spa|2
+|
+|upkeep
+|
+|t:|1798772362
+|switch|p1a: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|2
+|
+|t:|1798772365
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1a: Tyranitar|Rock Slide|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|77/100
+|-damage|p2b: Golisopod|48/100
+|move|p1b: Gholdengo|Make It Rain|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Farigiraf|42/100
+|-damage|p2b: Golisopod|33/100
+|-unboost|p1b: Gholdengo|spa|2
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|66/100|[from] item: Sitrus Berry
+|move|p2b: Golisopod|Leech Life|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|19/177
+|-heal|p2b: Golisopod|76/100|[from] drain|[of] p1a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Farigiraf|60/100|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798772368
+|move|p2b: Golisopod|Aqua Jet|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|move|p1b: Gholdengo|Make It Rain|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Farigiraf|33/100
+|-damage|p2b: Golisopod|65/100
+|-unboost|p1b: Gholdengo|spa|2
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Farigiraf|27/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798772368
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1798772370
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p2b: Golisopod|Leech Life|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|25/207
+|-heal|p2b: Golisopod|100/100|[from] drain|[of] p1a: Rillaboom
+|move|p1a: Rillaboom|High Horsepower|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|move|p1b: Gholdengo|Make It Rain|p2b: Golisopod|[spread] p2b
+|-activate|p2a: Farigiraf|move: Protect
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|91/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Farigiraf|21/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|13/207|[from] Sandstorm
+|-heal|p2b: Golisopod|97/100|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|27/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|25/207|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|14/183|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798772372
+|move|p2b: Golisopod|Leech Life|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-heal|p2b: Golisopod|100/100|[from] drain|[of] p1a: Rillaboom
+|faint|p1a: Rillaboom
+|move|p2a: Farigiraf|Psychic|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|win|Opponent

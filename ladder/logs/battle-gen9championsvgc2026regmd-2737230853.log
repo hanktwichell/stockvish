@@ -1,0 +1,250 @@
+|t:|1798770095
+|gametype|doubles
+|player|p1|Opponent|101|1976
+|player|p2|StockvishMetagross|170|2014
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798770103
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798770106
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Excadrill|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|7/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Excadrill
+|-damage|p2b: Excadrill|64/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|94/100|[from] Sandstorm
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798770108
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Sneasler|Rock Slide|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Farigiraf|76/100
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|165/187|[from] Sandstorm
+|-damage|p1a: Farigiraf|70/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p2a: Sneasler|176/187|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|76/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798770109
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798770111
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Regidrago|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-damage|p1a: Farigiraf|53/100
+|move|p1a: Farigiraf|Psychic Noise|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Rillaboom|Wood Hammer|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Regidrago|93/100|[from] Sandstorm
+|-damage|p1a: Farigiraf|47/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|195/207|[from] Sandstorm
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|71/100|[from] item: Sitrus Berry
+|-heal|p1b: Regidrago|100/100|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|77/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798770112
+|switch|p2a: Excadrill|Excadrill, L50, M|64/187
+|turn|4
+|
+|t:|1798770114
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Regidrago|Protect||[still]
+|-fail|p1b: Regidrago
+|move|p2b: Rillaboom|High Horsepower|p1b: Regidrago
+|-damage|p1b: Regidrago|68/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Rillaboom|195/207|[from] Sandstorm
+|-damage|p1a: Farigiraf|71/100|[from] Sandstorm
+|-damage|p1b: Regidrago|62/100|[from] Sandstorm
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|77/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|68/100|[from] Grassy Terrain
+|-heal|p2a: Excadrill|75/187|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798770117
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1a: Farigiraf|Psychic Noise|p2b: Rillaboom
+|-damage|p2b: Rillaboom|144/207
+|-start|p2b: Rillaboom|move: Heal Block
+|move|p1b: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Excadrill|move: Protect
+|-damage|p2b: Rillaboom|45/207
+|move|p2b: Rillaboom|High Horsepower|p1b: Regidrago
+|-damage|p1b: Regidrago|34/100
+|
+|-weather|none
+|-heal|p1a: Farigiraf|84/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|40/100|[from] Grassy Terrain
+|-heal|p2a: Excadrill|86/187|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798770119
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p1a: Farigiraf|Psychic Noise|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Regidrago|Earth Power|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|101/177
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|77/100|[from] Sandstorm
+|-damage|p1b: Regidrago|34/100|[from] Sandstorm
+|-heal|p1a: Farigiraf|84/100|[from] Grassy Terrain
+|-heal|p1b: Regidrago|40/100|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|112/177|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798770120
+|switch|p2b: Excadrill|Excadrill, L50, M|86/187
+|turn|7
+|
+|t:|1798770122
+|move|p1a: Farigiraf|Helping Hand|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Regidrago|Draco Meteor|p2a: Tyranitar
+|-damage|p2a: Tyranitar|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2a: Tyranitar
+|move|p2b: Excadrill|High Horsepower|p1a: Farigiraf
+|-damage|p1a: Farigiraf|27/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|21/100|[from] Sandstorm
+|-damage|p1b: Regidrago|34/100|[from] Sandstorm
+|upkeep
+|turn|8
+|
+|t:|1798770124
+|switch|p1a: Whimsicott|Whimsicott, L50, M|94/100
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Regidrago|Earth Power|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Regidrago|28/100|[from] Sandstorm
+|-damage|p1a: Whimsicott|88/100|[from] Sandstorm
+|-fieldend|move: Trick Room
+|upkeep
+|turn|9
+|
+|t:|1798770126
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Whimsicott|Encore|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1b: Regidrago|Earth Power|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|82/100|[from] Sandstorm
+|-damage|p1b: Regidrago|22/100|[from] Sandstorm
+|upkeep
+|turn|10
+|
+|t:|1798770128
+|move|p1a: Whimsicott|Encore|p2b: Excadrill
+|-start|p2b: Excadrill|Encore
+|move|p2b: Excadrill|Protect||[still]
+|-fail|p2b: Excadrill
+|move|p1b: Regidrago|Earth Power|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|16/187
+|
+|-weather|none
+|upkeep
+|turn|11
+|
+|t:|1798770129
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1b: Regidrago|Earth Power|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798770129
+|move|p2b: Excadrill|Protect||[still]
+|-fail|p2b: Excadrill
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Earth Power|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-crit|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|win|Opponent

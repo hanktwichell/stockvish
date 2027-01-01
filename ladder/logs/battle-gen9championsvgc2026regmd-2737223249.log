@@ -1,0 +1,171 @@
+|t:|1798768659
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2056
+|player|p2|Opponent|101|1915
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798768669
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Milotic|Milotic, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Staraptor|atk|1
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798768679
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1b: Rillaboom|Wood Hammer|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|-damage|p1b: Rillaboom|140/207|[from] Recoil
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-heal|p1b: Rillaboom|152/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798768689
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|turn|2
+|
+|t:|1798768694
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Salamence|Draco Meteor|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|73/100
+|-unboost|p1a: Salamence|spa|2
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|move|p1b: Rillaboom|High Horsepower|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|31/100
+|
+|-heal|p2a: Gholdengo|37/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|164/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798768702
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Gholdengo|61/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|move|p1b: Rillaboom|Grassy Glide|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|50/100g
+|move|p2a: Gholdengo|Make It Rain|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Rillaboom|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1a: Sneasler
+|faint|p1b: Rillaboom
+|-damage|p2a: Gholdengo|41/100|[from] item: Life Orb
+|
+|-heal|p2a: Gholdengo|47/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798768703
+|switch|p1a: Salamence|Salamence-Mega, L50, M|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|turn|4
+|
+|t:|1798768709
+|move|p2b: Sinistcha|Rage Powder|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|move: Rage Powder
+|move|p1a: Salamence|Hyper Voice|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2a: Gholdengo|30/100
+|-damage|p2b: Sinistcha|17/100
+|move|p2a: Gholdengo|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2a: Gholdengo|20/100y|[from] item: Life Orb
+|
+|-heal|p2a: Gholdengo|26/100|[from] Grassy Terrain
+|-heal|p2b: Sinistcha|23/100|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798768716
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Gholdengo|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|0 fnt
+|faint|p2b: Sinistcha
+|
+|-heal|p2a: Gholdengo|32/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798768724
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|turn|6
+|
+|t:|1798768735
+|move|p1a: Salamence|Draco Meteor|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|3/100
+|-unboost|p1a: Salamence|spa|2
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Gholdengo|Make It Rain|p1a: Salamence
+|-damage|p1a: Salamence|30/172
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p2a: Gholdengo
+|
+|upkeep
+|turn|7
+|
+|t:|1798768741
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Brave Bird|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|-damage|p2b: Staraptor|94/100|[from] Recoil
+|
+|win|Opponent
