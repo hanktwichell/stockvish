@@ -51,11 +51,15 @@ games are played that way, and open sheets change who wins (Salamence does 6 to 
 
 ## Metagross v0.5 against the newest versions, closed sheets, without AMX
 
-Running since January 1, 2027: Metagross v0.5 (`0d18ce28`) against Dragonite v1.17 (`9b7b26e7`), Salamence v1.7 (`a8775b4b`) and Tyranitar v1.14 (`fa6ba893`), 2,250 games with closed sheets each, played like the rounds below.
+Played January 1, 2027: Metagross v0.5 (`0d18ce28`) against Dragonite v1.17 (`9b7b26e7`), Salamence v1.7 (`a8775b4b`) and Tyranitar v1.14 (`fa6ba893`), 2,250 games with closed sheets each, played like the rounds below.
 
 Metagross v0.5 replaced v0.4 on the normal ladder that day. It has a network of a new design, which is told directly who outspeeds whom and how much damage they do to each other, and no longer leans its team preview toward what ladder opponents tend to bring.
 In its own tests without AMX the new network won 52.5% (± 1.3) against the old one. It wasn't tested with open sheets, so v0.3's matches stay the current ones there.
 The ladder's machine has had AMX since December 31, 2026. We still play without it, so the scores compare with the earlier rounds.
+
+- **Dragonite v1.17 beat Metagross v0.5 1,299-951 (Metagross 42.3% ± 2.1) with closed sheets.** v0.5 did 5.8 points better (± 2.8) than v0.4 did. See `results/metagross25/RESULTS.md`.
+- **Salamence v1.7 beat Metagross v0.5 1,456-794 (Metagross 35.3% ± 2.0) with closed sheets.** v0.4 had won 32.9%, so the gain is within chance. See `results/metagross26/RESULTS.md`.
+- **Tyranitar v1.14 beat Metagross v0.5 1,265-985 (Metagross 43.8% ± 2.3) with closed sheets.** v0.5 did 3.4 points better (± 2.7) than v0.4 did, and 3.9 points (± 1.6) over its three matches. See `results/metagross27/RESULTS.md`.
 
 ## Dragonite v1.17 against the newest versions, closed sheets, without AMX
 
