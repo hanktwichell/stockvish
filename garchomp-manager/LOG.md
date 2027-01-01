@@ -1410,3 +1410,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence:** `candidate/docs/LADDER_G4.md` at `82bcfb8d68`; patch sum recomputed, same; `cleanp` output: 600 games, no trouble, slowest 2,432 / 7,028 ms; 900 more in `cleanq`, none (outputs read, raw games not recounted).
 - **Decision:** named to the integrator as its own entry with its own Elo row; its timing check first, `g3` plays until then and comes back on a fault.
 - Gain check: 8 of 10 machines done, by the builder's word.
+
+## 2027-01-01 05:03: track 1's gain check: goes on, narrowly
+- **Question:** does the learner still gain when it sees only what Showdown shows? Rule from before the first game: middle of `seen` less twin +3 or more, else the track ends.
+- **Answer:** **+3.71 ± 1.80 [1.92, 5.51]**, 16,000 games, 40 pairs of runs: the rule is met. Same figures as track 1's and the builder's.
+- **Evidence:** my own count from the raw files at `275e3384c` (track 1's branch), none double or missing; helper 2's and 5's files there match their own branches.
+- **Weak spots:** Metagross +1.30 ± 2.25, not shown; Salamence +6.12 ± 2.54. Closed sheets +2.48 ± 2.62, not shown; open +4.95 ± 2.57. Resampled, the middle falls under 3 in 21 of 100 draws. By stretch (only described, no rule): games 1 to 25 +1.7, 26 to 50 +5.0, 51 to 100 +4.1. So it needs many games against the same opponent with the same teams.
+- **Belief now:** a true gain of 2 to 5 points in that narrow setting; nothing for bar 1 or for strangers.
+- **Decision:** keep going, as the rule says. `copy2` runs on ten machines (read about 13:00 UTC), then `switcher2`; lower end -1 or more each, the first miss ends the track.
