@@ -32,3 +32,16 @@
 ## 2027-01-01: `against`, choices against people's real replies, first with a model from 10,000 games (session)
 - What: the rule and players in `../PLAN.md`, bet 1, set before the first run (`58d0e1f83`). A model from the first 10,000 games is used; the reading is repeated at 50,000 only if the result falls between holding and dropping.
 - Why: reason not given. Rejected: reason not given.
+
+## 2027-01-01: bet 1's first `against` run is the middle case; one more run with a model from 50,000 games or more (session, by the rule set beforehand)
+- What: not held, not dropped. `p3` is `p2` trained on for two passes over 51,500 replays, then `against` with seed 22 for 2.5 hours. If not held, bet 1 is dropped as a large lever; if still above nothing with its widened range, it goes into a candidate version as a small gain and bet 2 is the main work.
+- Why: the best, 80% of the lines, was +0.17 points a choice with widened range +-0.15: below 0.3, above nothing.
+- Evidence: `../PLAN.md`, "Bet 1", read 11:59 UTC; the deciding run's rule in `d099f9df8`.
+
+## 2027-01-01: a first, cheap look at bet 2 before bet 1 is decided (session)
+- What: `train/worth.py`, rule set before its run (`258064eb6`, `../PLAN.md`, bet 2). This begins bet 2 earlier than "only when bets 0 and 1 are read"; only the detailed plan still waits.
+- Why: reason not given. Rejected: reason not given.
+
+## 2027-01-01: accept Ditto's session's offer of an independent `against` run for `p3` (session)
+- What: Ditto's session runs it on its own cores and on replays of Dec 10-25. This project pushes the weights, commit, command and rule first.
+- Why: reason not given. Rejected: reason not given.
