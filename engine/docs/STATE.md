@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-01 17:24 UTC
+Updated: 2027-01-01 17:29 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,11 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- **2027-01-01 17:29 UTC: a likely reason for the gap to Salamence, under test** (`/home/user/cache/v14/mw/go.sh`, resumable, about 4-5 h). Salamence's program makes our moves, yet v1.14-v1.17 lost to it with closed sheets
+  at Versus: 463-437 in round 1, when nobody remembers anything, and 3,762-4,338 (46.4%) in rounds 2-10. At Versus we play with `mw=0.9/4`, Salamence with `mw=0.9/8@0.8`; our ladder bots have the
+  latter too. With open sheets, and against Tyranitar, both sides have the same setting and there is no slide. The match: v1.17 without the book on both sides, 15 Versus teams, 10 rounds, only `mw=` different.
+  Rule, set before it: 52.2% or more over rounds 2-10 for `0.9/8@0.8` = it goes into the settings for closed matches; under 50% = dropped; in between only if round 1 isn't ahead by as much.
 
 - **2027-01-01 17:24 UTC: the next candidate has no preview book.** Confirmation on new seeds (v1.17, new Team S, 600 games an arm): without the book 386-214, with it 365-235, 3.5 ±5.5 points,
   over the 1.5 set beforehand. Both runs together: 744-456 v 704-496, 3.3 ±3.9 (f14 +4.2, f24 +6.0, f07 -1.0; no faults). The book has 24 pages and three were tested. v1.17 on the ladder
