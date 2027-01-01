@@ -45,8 +45,7 @@ The wide network looks only at the position being grown: it writes the menus and
 - Rounds: screen (seed 9901) picked (f) `tw=0.25` and (a) `tw=0.5`; second round (10:26, seed 9902, 4,800 each, about ± 1.2): f 52.0, a 51.2, (g) `tw=0.25` with `wr1` **52.3**, which goes on by the rule (not shown better than f; best of three, so a little high if anything).
 - **The test:** v1.7's battle network with `top=wr1:t8=1:tw=0.25` at 1,667 steps against without at 1,822 (the cost measured as 0.915 of the steps); given leads, dev teams, 16,000 games, seeds 9911-9918. 1,822 is the ladder machine's 2 s move as it was until Dec 31
   (now about 2,920, can change back): taken so the test lasts 16 hours, not 27. Lots in `S/w/v18/test/`, marker `done`; rerun the same, detached, to carry on. **No lot's score is read before all are in.** Lower end above 50 passes.
-- **After a pass:** freshly drawn locked teams (`final5`); the Showdown match's rule written beforehand (v1.8's candidate and v1.7 each against the newest Dragonite and Tyranitar, with the replacement repair); then the number, `wr1` into `nets/` with credit to Garchomp, and to the integrator.
-  **After a fail:** log it, tell the owner, next idea.
+- **After a pass:** freshly drawn locked teams (`final5`); the Showdown match's rule written beforehand (v1.8's candidate and v1.7 each against the newest Dragonite and Tyranitar, with the replacement repair); then the number, `wr1` into `nets/` with credit to Garchomp, and to the integrator. **After a fail:** log it, tell the owner, next idea.
 - **Waiting for:** v1.7's Fake Out round on the ladder. Garchomp's "perfect judge" was dropped (-0.87 ± 4.76), so there is no case for renting machines for self-play now.
 
 ### Finished (LOG.md has each)
