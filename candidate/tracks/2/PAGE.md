@@ -1,4 +1,6 @@
 # Track 2, the page: does the judge misread boards whose Megas are still to come?
+> **Ended Dec 30: dropped at the ceiling test. What this machine does now, and how to take over: [`NOW.md`](NOW.md).** The page below stands as written before the test.
+
 Written Dec 30, 09:57 UTC, before any of its numbers. Machine: 4 cores, VNNI, **no AMX**: nothing with a clock is played here.
 
 **Checked first (code and log)**

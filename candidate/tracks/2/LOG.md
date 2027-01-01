@@ -14,3 +14,10 @@ Raw files committed first (`97f58a08`); output in `result.txt`. Set A: 3,000 of 
 - 5% of the squared error is a typical error of about 12.2 instead of 12.5 points, on games `r8` played against itself at 100 fixed steps. Nothing shows that it wins games.
 - The rule asked for both. (a)'s weakness was mine to see before the test; I don't change the rule after the look. The idea as briefed is **not shown** and stops here. Nothing else was run.
 - Both seats: closed, zero (13,000 positions, at most 0.000004 apart).
+## Dec 31 to Jan 1: jobs for the builder (no score read in any of them)
+- Dec 31, 10:08. The machine had changed: now with AMX. My own patch taken out of the lab tree. Perfect-judge check, part 0: 500 games, 10:14 to Jan 1, 06:10 UTC, 19.9 hours instead of 13, no fault.
+- Jan 1, 06:28. Fault search of `g4` (`cleanh`, units 2601 on). Paused 07:49 to 09:14 for `copy2`, and from 14:12 on for `switcher2`. 18 units, 1,800 games, no fault.
+- Jan 1, 07:59 to 09:13. `copy2`, runs 788 to 799.
+- Jan 1, 13:51. `spare.sh` at the commit named for it ignores `CHUNK`; told the builder, moved to `bdad724950` with their word.
+- Jan 1, 14:12 to 16:59. `switcher2`, runs 824 to 943. Runs 1296 to 1415 since 17:00.
+- Jan 1, 18:19. Hourly copies of unfinished runs start; `NOW.md` written.
