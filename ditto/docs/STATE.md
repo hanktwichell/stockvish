@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2027-01-01 14:11 UTC
+Updated: 2027-01-01 14:13 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -9,7 +9,7 @@ singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random b
 Singles 1.6 (`m67`, the average of `h6`'s and `h7`'s weights) has played on the ladder since 09:02 UTC Dec 31 (main `29e0938c9`); at 550 games performance 2353 +-35, at most slightly above 1.3 to 1.5.
 Doubles development is on hold until Jan 3, 2027 (owner).
 A rebuild of the singles engine, **Stockvish Zoroark** (goal 2800, owner, Jan 1), has its own session ("Stockvish Engine - Zoroark", branch `claude/stockvish-zoroark`, folder `zoroark/`), started by this one. Ditto singles goes on here.
-Better judgement is worth little against ourselves (`eq9`), and `own.5` failed its match: 1.6 stays. `mates=1` (guesses of the foe's team by the generator's rules) goes into the next version. Correcting by kind of choice is out. Running: `rep3`, whether four times the thinking chooses better against people.
+Better judgement is worth little against ourselves (`eq9`), and `own.5` failed its match: 1.6 stays. `mates=1` (guesses of the foe's team by the generator's rules) goes into the next version. Correcting by kind of choice is out. Running: `rep3`, whether more thinking chooses better against people (6,400 lines against 800).
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -33,10 +33,12 @@ The integrator's session plays the ladder games, not this one.
 ## Running now
 ### 1. Singles: does longer thinking choose better against people? (`rep3.sh`)
 - **Why**: until now measured only by our own search (4,000 lines almost as good as 32,000). It decides whether more cores or time are worth asking the owner for.
-- **Command**: `bash ditto/singles/train/scripts/rep3.sh` ([rep3.sh](../singles/train/scripts/rep3.sh)): 1.6 at 6,400 lines (about the ladder's), 25,600 and 1,600, on new positions of replays rated 1800+ (seed 701); binary `kinds1`.
-- **Where and when**: this machine, all four cores; started 14:09 UTC Jan 1, three hours, over about 17:10.
+- **Command**: `bash ditto/singles/train/scripts/rep3.sh` ([rep3.sh](../singles/train/scripts/rep3.sh)): 1.6 at 6,400 lines (about the ladder's) against 800, on new positions of replays rated 1800+ (seed 701); binary `kinds1`.
+  The first design (25,600 and 1,600 beside 6,400) would have given some 4,000 choices, a range of about +-0.14, too coarse for 0.1; it was stopped before any figure was looked at.
+- **Where and when**: this machine, all four cores; started again 14:12 UTC Jan 1, three hours (some 13,000 choices), over about 17:12.
 - **Output**: `sp/rep3.out` (ends "stopped: rep3 over"), `sp/rep3.txt` in the lab folder, not pushed. **If cut off**: run it again.
-- **Rule, before the figures** ([PLAN](../singles/PLAN.md), last section): 25,600 lines 0.1 points a choice or more over 6,400 with its 95% range above nothing: a match of 1.6 against itself at four times the lines, then the owner is asked about more computing. Else more computing is not asked for.
+- **Rule, before the figures** ([PLAN](../singles/PLAN.md), last section): 6,400 lines less than 0.1 points a choice over 800, or a range that holds nothing: more computing is not asked for. 0.1 or more with its range above nothing: 25,600 against 6,400 is run over a night
+  (and only if that brings 0.1 or more, range above nothing, a match at four times the lines and then the question to the owner).
 - **Weakness**: the judge is of the players' own family and looks 150 lines ahead.
 
 **Read at 14:10 UTC: correction by kind of choice is out** (`kinds.sh`; 14,287 choices of `rep1`, 22,185 of `rep2` joined). Fitted on `rep2`, it brought +0.021 +-0.019 points a choice on `rep1` (0.1 asked). The leanings are real but too small to change choices
