@@ -494,3 +494,5 @@ its arithmetic runs on our own matrix routine (150 ms a move in place of 670; wo
 2. No harm: against 1.6 at 0.6 s a choice, two runs of 6,600 s read together (`mf1.sh`, seeds 19001-19004, 19101-19104): the whole range not below 50%. Against ourselves no gain is to be expected, as 1.6 is no person.
 3. A clean local server run and `cargo test`.
 What it will then mean: better choices against people's real replies, as `h9` judges them. **Not** shown to win more; `own.5` had +0.1 by the same measure and won nothing against ourselves. So the ladder is the test: at 500 games, if its performance range lies wholly below 1.6's figure, 1.6 goes back.
+- **Condition 3 holds** (19:13 UTC Jan 1, `sd21.sh`): 18 games on a local server at the ladder's settings, three at once: all ended, 1,054 choices, none refused, none left to chance, an engine killed six times and replaced each time; median 2.02 s a move, 99% within 2.11, longest 3.3 s. The model was asked at every move and never failed to answer; the players' lines with ratings reach the program. `cargo test` passes.
+  `mf1` runs since 19:13 UTC, over about 22:55.
