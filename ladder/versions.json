@@ -1636,8 +1636,16 @@
       "team": "Team A Fake Out (forge)",
       "style": "its own",
       "start": "2027-01-01T01:51:45Z",
-      "end": null,
+      "end": "2027-01-01T13:16:02Z",
       "why": "v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110"
+     },
+     {
+      "arm": "ace3",
+      "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+      "style": "its own",
+      "start": "2027-01-01T13:16:02Z",
+      "end": null,
+      "why": "59% of v1.1’s 300 closed-sheet games with it against Dragonite v1.8 and Tyranitar v1.9"
      }
     ]
    }
@@ -2653,6 +2661,11 @@
    "date": "2027-01-01T12:01:24Z",
    "takes_effect": "now",
    "change": "StockvishMetagross, round 2: Team A (run5 built-02), its own, for 250 games (v0.4 went 110-140 and v0.3 154-97 with it)."
+  },
+  {
+   "date": "2027-01-01T13:16:02Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence, round 3: Mega Raichu-Y + Mega Staraptor Tailwind (Pereira), its own, for 250 games (59% of v1.1’s 300 closed-sheet games with it against Dragonite v1.8 and Tyranitar v1.9)."
   }
  ]
 }
