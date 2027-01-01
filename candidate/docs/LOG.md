@@ -4003,3 +4003,6 @@ The free machines were sent to an older `spare.sh` that ignores `CHUNK=32` and w
 
 
 **20:26 UTC Jan 1: the owner has accepted the three additions to the final test** (20:25:17 UTC, "yes, i approve all three additions", seen in the manager's session). Moved from proposed to accepted in `FINAL_TEST.md`, `FINAL_TEST_DETAILS.md`, `read.py`, `DECISIONS.md`. `switcher2` at 20:20: every machine's copy is there, 1,220 to 2,020 games an hour, as planned; no score read.
+
+
+**20:42 UTC Jan 1, `switcher2`:** track 6's machine (part 9) restarted about 20:39 and plays on since 20:40 with the games it had; its waiting spare job and the hourly copies were started again too. No finished game lost.
