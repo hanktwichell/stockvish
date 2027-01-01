@@ -31,7 +31,7 @@ Counted from the 22,457 recorded ladder games of all our bots, Dec 20 to 27 (`me
 ## 3. What else a pass would carry
 - **Bar 3, returning opponents:** 200 games a side against each of six on one pair of teams. That is the one line of the final test where it could count. Beyond 100 games it was never measured; the program keeps the turns of the last 100.
 - **`g4`'s strength test holds for the build with the reader on the manager's two conditions** (Jan 1, 05:41 UTC): (a) no pair of sixes comes back within one memory anywhere in that test, counted over its list of games before it starts; (b) the exact frozen program passes the check of first meetings again and plays 600 clean games with timing. If `g4` fails the test, the reader doesn't rescue it.
-- **Condition (a) isn't met by itself.** As `pairs.js` draws (80 units, 50 pairs a memory), 77 of 8,000 pairs come back with 75 teams, 416 with 30. So the strength test will draw without repeats inside a memory; that goes into its rule before its first game.
+- **Condition (a) isn't met by itself.** As `pairs.js` draws (80 units, 50 pairs a memory), 77 of 8,000 pairs come back with 75 teams, 416 with 30. So the strength test draws without repeats inside a memory; that is in its rule now ([`STRENGTH_G4.md`](STRENGTH_G4.md)), and its list of 8,000 pairs was tried with the first try's teams: none comes back.
 
 ## 5. Bar 2 with the reader (asked by the manager, Jan 1, 05:41 UTC)
 | Line | Does the reader play there? | Needed for a build with it |
@@ -40,7 +40,7 @@ Counted from the 22,457 recorded ladder games of all our bots, Dec 20 to 27 (`me
 | **E2, the student** | **Yes, from game 2 on.** 200 games on one pair of teams; games 101 to 200 count | Nothing trained: the student learns inside its run. Its entry test was against Metagross v0.2 and stands. New is the victim's program: built, being tried |
 
 - **What the reader does to E2's line isn't known.** The test against fooling with the student measures it before Jan 8, in the simulator at fixed steps.
-- **A hole in the final test:** no line has a copy that holds the reader play it many games on the same teams. Only the other test against fooling does that.
+- **A hole in the final test:** no line has a copy that holds the reader play it many games on the same teams. Only the other test against fooling does that. The manager adds no line, since that is the owner's to decide; if the reader makes the build, it goes to the owner with that test's result.
 - **Hours:** bar 2 itself doesn't get longer. Before the freeze: about three hours of mine, and the two tests against fooling, which were due anyway.
 - **It fits**, if `switcher2` is read tonight; the dates are in section 6.
 
@@ -52,9 +52,10 @@ Counted from the 22,457 recorded ladder games of all our bots, Dec 20 to 27 (`me
 | Against fooling, the student, simulator | 16,000 games a side, 8,000 count | about 10 | the same |
 | Deciding match | 16,000 games a side | about 12 | lower 99% end not above 0 |
 
-- **30 hours in all:** from tonight 22:30 to about Jan 3, 05:00 UTC. The last start of the deciding match is Jan 4, so there is a day to spare. `g4`'s strength test, about 12 hours on the same machines, comes after it or beside it on others.
+- **30 hours in all:** from tonight 22:30 to about Jan 3, 05:00 UTC. The last start of the deciding match is Jan 4, so there is a day to spare.
 - **The hours of the two tests against fooling are reckoned, not measured:** from the stages played so far, with exploiters that search five times as long as the victim. A trial on one of our fast machines will tell.
 - **The real test goes first,** other than in track 1's paper: it costs a third as much and is likelier to end the road.
+- **`g4`'s strength test comes before everything of the reader's from Jan 3 on** (manager, Jan 1, 05:56 UTC; rule: [`STRENGTH_G4.md`](STRENGTH_G4.md), about 6 hours on ten machines). If hours or machines collide, the reader waits; if that costs it Jan 4, it is out.
 - **When to give up:** if a deciding match can't start by Jan 4, or if anything above fails, `g4` without the reader is frozen on Jan 8. A reader that passes too late isn't squeezed in.
 
 I still give the whole road about 15 in 100.

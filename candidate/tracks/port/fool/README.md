@@ -18,6 +18,7 @@
 Track 1's page named 20,000 games a side as a proposal. The exploiters search five times as long as the victim, so that would take some 40 hours on ten machines. 8,000 are enough, because the middle decides: by the scatter of the gain check it is off by about 0.9 points here (one standard deviation). If an exploiter truly gains nothing more, the reader is refused in 1 of 80 tries; if it truly gains 4 points, the reader slips through in 1 of 80; at exactly 2 it is a coin's throw.
 
 **Rule.** The exploiter's points against the reader, less those against the twin. **Above +2 in the middle in either test: the reader isn't kept**, unless the manager decides otherwise with the numbers in front of them. One look each, `fool.py`, when all ten parts say ALL DONE and the raw files are committed. No second form, no more games.
+- **Confirmed by the manager** (Jan 1, 05:56 UTC), before any game: 8,000 counted games a side, and this order. The interval is reported with the middle. **If its upper end is above +4, every later claim about the reader carries "may give away up to X points to an exploiter".**
 
 **Expected:** the copy +0.5 (-2 to +4), the student -1 (-4 to +3). Odds that both hold: 75%.
 
@@ -27,6 +28,6 @@ Track 1's page named 20,000 games a side as a proposal. The exploiters search fi
 
 **The program** (`make.py`): bar 2's own, and every change stands in that file, each fitted exactly once. It also serves bar 2 of the final test if a build with the reader is frozen (`g3read`: as bar 2 has its victim, and the reader).
 
-**State (Jan 1, 06:00 UTC):** built; the check that it plays bar 2's games move for move is running; no machine has tried the runner yet, and `src.sum` and `same.sum` are missing.
+**State:** see the log of Jan 1. Before the first game on ten machines: `src.sum` and `same.sum`, and a trial of the runner.
 
 Play: `bash run.sh STAGE PART WORKDIR [HUBW]`. Read: `python3 fool.py DIR STAGE`.

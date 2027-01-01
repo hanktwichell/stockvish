@@ -8,6 +8,7 @@
 //     A, B            the two checkouts' engine folders (their harness/ plays); A's battle.js referees
 //     A_SPEC, B_SPEC  harness/engine_player.js specs; MEM in them becomes a memory file that starts empty every BLOCK pairs
 //     A_KEY, B_KEY    names in the results     TEAMS  team file     PAIRS  pairs in all     SEED     OUT  results folder
+//     ONCE=1          no two teams meet twice within one memory: a pair that came before is drawn again. LIST=1: prints every pair of this part (block, pair, both teams' numbers) and plays nothing
 //     BLOCK           pairs a memory lasts (default 50)     UNTIL  unix time after which no new pair starts     WARM  teams of the warm-up (default warm.txt here; 'no': none)
 //
 // A pair is two games: teams (i, j) and then (j, i), so each player has each team once, and p1 changes hands too.
@@ -25,6 +26,16 @@ const done = new Set(Object.keys(n).filter(k => n[k] === 2).map(Number));
 // a pair cut in half is played again from its start
 fs.writeFileSync(file, lines.filter(r => done.has(r.pair)).map(r => JSON.stringify(r) + '\n').join(''));
 
+const draw = (pair, k) => { const r = rng(hashSeed(`${SEED}:${pair}${k ? `:again${k}` : ''}`)), i = r.int(teams.length); let j = r.int(teams.length - 1); if (j >= i) j++; return [i, j]; }, blockOf = pair => Math.floor(pair / parts / BLOCK);
+let met = {b: -1};
+function drawn(pair) {
+  if (E.ONCE !== '1') return draw(pair, 0);
+  const b = blockOf(pair); if (met.b !== b) met = {b, seen: new Set(), of: {}};
+  for (let p = part + b * BLOCK * parts; p <= pair; p += parts) if (!met.of[p]) { let k = 0, q, key; do { q = draw(p, k++); key = [...q].sort().join(); } while (met.seen.has(key)); met.seen.add(key); met.of[p] = q; }
+  return met.of[pair];
+}
+if (E.LIST === '1') { for (let p = part; p < PAIRS; p += parts) console.log([SEED, part, blockOf(p), p, ...drawn(p)].join(' ')); process.exit(0); }
+
 const note = x => fs.appendFileSync(path.join(E.OUT, `begun.${part}.jsonl`), JSON.stringify(x) + '\n'); let now = {pair: null, g: null};
 const cold = E.WARM === 'no' ? [] : loadTeams(E.WARM || path.join(__dirname, 'warm.txt'));
 /** One invented game: each engine plans its preview and one turn, then Showdown's default choices end it. The memory file is only read. */
@@ -41,7 +52,7 @@ async function warm(players) {
   for (let pair = part; pair < PAIRS; pair += parts) {
     if (done.has(pair)) continue;
     if (Date.now() / 1000 > +(E.UNTIL || Infinity)) break;
-    const b = Math.floor(pair / parts / BLOCK);
+    const b = blockOf(pair);
     if (b !== block) {
       if (players) for (const p of players) await p.close();
       mem = K.map(k => path.resolve(E.OUT, 'mem', `${k}.${part}.${b}.json`));
@@ -49,7 +60,7 @@ async function warm(players) {
       block = b; now = {pair, g: 'warm-up'};
       if (E.WARM !== 'no') await warm(players);
     }
-    const r = rng(hashSeed(`${SEED}:${pair}`)), i = r.int(teams.length); let j = r.int(teams.length - 1); if (j >= i) j++;
+    const [i, j] = drawn(pair);
     const rows = [];
     for (const g of [0, 1]) {
       const [ta, tb] = g ? [j, i] : [i, j], sides = (pair + g) % 2 ? [1, 0] : [0, 1], memo = [], slow = [0, 0], slowPv = [0, 0], took = [[], []], whole = [0, 0];      // slow: the longest time for one choice, asking again after a refusal included
