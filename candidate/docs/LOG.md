@@ -3915,3 +3915,7 @@ One look by track 1 (13:48), raw files pushed unread before it; recounted here w
 **The spare runs** (track 1 asked): part 4's runs 384 to 399 and part 5's 456 to 479 were played on track 5's machine, part 9's 788 to 799 on track 2's; both arms of a run on one machine; they were added before the slower machine began them, so no run exists in two copies and none was chosen; all unread. The blocks stand in the parts byte for byte as the free machines pushed them. Helper 4's program had two check sums because its machine changed with the restart; each build played the fixed games the same before it went on.
 
 **Next: `switcher2`**, the stranger who changes players after three games. The split over 14 machines is in [`SWITCHER2.md`](../tracks/port/SWITCHER2.md), written before its first game: about 10.3 hours, so toward 00:30 to 01:30 UTC. Further spare runs only after a line here.
+
+
+## 13:51: a slip in the orders for `switcher2`, found by track 2
+The free machines were sent to an older `spare.sh` that ignores `CHUNK=32` and would have played in steps of 8: the same games, more slowly, because cores wait at the end of each step. Corrected to `bdad724950` before any of them had begun; the two scripts differ in nothing else. My mistake, no game affected.

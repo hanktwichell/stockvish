@@ -29,7 +29,7 @@ Each machine plays its whole part with the program of the stage; the spare runs 
 | track 5 | 3 | 3 | helper 3 | 1784 to 1887 (104) | by 9.7 h (planned 9.6 h) |
 
 1. Pause the fault search as above.
-2. Worktrees, if they aren't there: `git fetch origin claude/garchomp-track-1 claude/youthful-thompson-ap1qo2`, `git worktree add --detach /root/t1 f78fcbf9c`, `git worktree add --detach /root/hand d93e453d81`.
+2. Worktrees, if they aren't there: `git fetch origin claude/garchomp-track-1 claude/youthful-thompson-ap1qo2`, `git worktree add --detach /root/t1 f78fcbf9c`, `git worktree add --detach /root/hand bdad724950`. (Corrected 13:53, found by track 2: first `d93e453d81` stood here, whose `spare.sh` ignores `CHUNK`; the games are the same, only slower.)
 3. Your jobs one after the other, in one detached program (END is the last run plus one):
 
    - track 2: `setsid nohup bash -c 'for j in "824 944" "1296 1416" "432 472"; do CHUNK=32 bash /root/hand/candidate/tracks/port/spare.sh /root/t1/candidate/tracks/port switcher2 $j /root/spare || break; done' > /root/spare3.txt 2>&1 &`
