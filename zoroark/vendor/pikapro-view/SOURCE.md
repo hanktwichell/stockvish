@@ -1,0 +1,1 @@
+pikapro-view 0.3.0 from crates.io (MIT), its tests left out. One change for Stockvish Zoroark: `PublicSide::row_of_id` is public, so that a game rebuilt from what one side knows can be played on (`src/bin/room.rs`).

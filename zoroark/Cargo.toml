@@ -16,6 +16,7 @@ pikapro-protocol = "=0.3.0"
 serde_json = "1"
 [patch.crates-io]
 pikapro = { path = "vendor/pikapro" }
+pikapro-view = { path = "vendor/pikapro-view" }
 [profile.release]
 debug = 1
 lto = "thin"

@@ -93,6 +93,17 @@ Whole range above nothing: the candidate is worth showing on the ladder, if the 
 **What the three results say together.** Search has all but stopped paying: with these networks it settles on its answer by 800 lines, right or wrong. Foreseeing people brings a ninth of what there is. What is left is what the search believes: its judgement, and that it judges each guessed world as if both hands lay open.
 **The ladder's top, Jan 1, 2027** (public list): first place 2451, tenth 2361, 50th 2261. 2800 is some 350 points above the best on the whole ladder.
 
+### Before bet 2: how much is there to win by judging moves better? (`room`; rule before its run, 20:40 UTC, Jan 1)
+Bet 2, like every network before it, aims at better judgement. Ditto's later networks judge *positions* better and play no better, and nobody has measured how wrong the engine is about *moves* by games between searching players.
+`room`: games of a quick 1.6 (60 lines, 16 worlds) against itself; at one choice in 20, 1.6 at 800 lines chooses, and its first choice and up to two others it gave 2% of its lines are each played out 32 times: the foe's sets drawn as the chooser may guess them, the foe knowing its own, sets hidden to the end, both sides searching. Guess, reply and luck are shared by the choices.
+The two halves of 16 games agree beyond the engine's own figures only through what it gets wrong, so luck drops out (`train/room.py`, tried on made-up data with known answers). Result: points a choice a player with the same three choices and no error at all would gain.
+Yardstick: knowing every reply is +2.36 points a choice and won 79% (230 points), so 100 points ask for some +1.15 a choice. Rough: the two were measured against different foes.
+**What it decides** (seed 51, four cores, six hours, some 1,500 choices):
+1. Whole range below 1.15: even faultless judgement among the moves the engine considers is worth less than 100 points. Bet 2 is dropped unbuilt, and the owner is told that no 100-point lever is known.
+2. Whole range above 2.3 (a learner that gets half of it would bring 100): bet 2 is built, and learns from such played-out choices.
+3. Otherwise: no build on this alone; the owner gets the figure and what learning it would cost.
+Weakness: the games played on are a quick player's, so what only a strong player can use is missed; choices the engine gave under 2% are not tried. First a check on other seeds: rebuilt games with the true sets must win as often as the games themselves (range holding zero), else the run does not start.
+
 ### Bet 2: a network that learns to play from what a player knows
 Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.
 
