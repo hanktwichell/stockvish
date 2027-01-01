@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:23:42.613Z",
+ "updated": "2027-01-01T01:24:20.676Z",
  "versions": [
   {
    "version": "1.0",
@@ -1830,8 +1830,16 @@
       "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
       "style": "its own",
       "start": "2026-12-31T21:26:57Z",
-      "end": null,
+      "end": "2027-01-01T01:24:02Z",
       "why": "Tyranitar v1.12 stood at 87-34 with this six on its own spreads when v1.13 took over"
+     },
+     {
+      "arm": "ace5",
+      "team": "Mega Tyranitar Sand",
+      "style": "its own",
+      "start": "2027-01-01T01:24:02Z",
+      "end": null,
+      "why": "Salamence v1.0 went 153-97 with it"
      }
     ]
    }
@@ -1938,6 +1946,46 @@
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737212263",
    "file": "replays/battle-gen9championsvgc2026regmd-2737212263.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2737212263.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2737212253",
+   "date": "2027-01-01T01:22:31.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "tyranitar-1.14",
+   "arm": "ace3",
+   "bot": "StockvishTyranitar",
+   "team": "Team A (run5 built-02)",
+   "teamId": "engine/recommended/A",
+   "rating": 2112,
+   "ratingAfter": 2085,
+   "oppRating": 1981,
+   "opp": "d1afb8e476",
+   "oppBot": null,
+   "ourBrought": [
+    "Kingambit",
+    "Dragonite",
+    "Basculegion",
+    "Sneasler"
+   ],
+   "oppTeam": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Torkoal",
+    "Sylveon",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "oppBrought": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Sylveon",
+    "Torkoal"
+   ],
+   "archetype": "Mega Kangaskhan / Mega Tatsugiri-Curly / Torkoal / Dondozo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737212253",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737212253.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737212253.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2737211930",
