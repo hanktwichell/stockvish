@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-31 23:25 UTC
+Updated: 2027-01-01 01:50 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -92,6 +92,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Versus:** v1.14's and v1.14.1's eight matches are final and merged; v1.15's two (salamence31, tyranitar29) have live pages.
 - **Versus, Salamence v1.7's five matches merged** (`4e181940b`, 23:21 UTC Dec 31): 1,184-1,066 Dragonite v1.16 closed, 1,081-944 (open) and 1,229-1,021 (closed) Tyranitar v1.14, 1,155-870 Metagross v0.3 open, 1,509-741 Metagross v0.4 closed. Elo: Salamence v1.7 1950 ± 23, Dragonite v1.16 1926 ± 23, Tyranitar v1.14 1911 ± 22, Metagross v0.4 1839 ± 22. Metagross told on PR 3. Dragonite v1.17's three closed matches are still running; merge when its session names the commit.
 - **Ditto singles 1.6 at 291 games**: 182-109, performance 2382 ± 47, peak 2496 (sent to its session; next at about 500).
+- **Salamence v1.7, Team S Snow** (249 of 250 games read, 01:45 UTC Jan 1): 171-78, mean opponent 2140, performance 2286 ± 48, **peak 2453, the highest of any of our bots** (18:18 UTC Dec 31, checked in Showdown's log, [replay](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737063733)). 65-31 before the machine change, 106-47 after. Only 7 opponents, two of them 73% of the games. Fit: +56 ± 64 against v1.6, +17 ± 66 against v1.4: not settled. Next team: Team A Fake Out.
+- **Metagross v0.4, Mega Floette + Mega Garchomp-Z**: 135-116, performance 2047 ± 45, peak 2210, 9 opponents; level with Tyranitar v1.14 on the same six (-29 ± 66). Round 5 is Mega Tyranitar Sand, then `team-03`; add teams before that one ends.
 
 ## Next steps
 
