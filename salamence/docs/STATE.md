@@ -1,6 +1,6 @@
 # Salamence: state
 
-Updated: 2027-01-01 07:53 UTC
+Updated: 2027-01-01 10:45 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
@@ -15,7 +15,7 @@ same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+
 No spending without the owner's yes. Opponents' names never in the repository. No edits to other projects' folders. Push only to this branch.
 A version number is given only after its tests pass, and never changes.
 
-**Owner's standing requests:** carry v1.5 through tests, ladder and ladder results; report v1.2/v1.3/v1.4 ladder results; keep going through v1.10; keep going until v1.6 is built and tested (08:56 Dec 27); "keep going until v1.7 is on the ladder" (about 03:26 Dec 31); "keep going until v1.8 is built and tested" (Jan 1).
+**Owner's standing requests:** carry v1.5 through tests, ladder and ladder results; report v1.2/v1.3/v1.4 ladder results; keep going through v1.10; keep going until v1.6 is built and tested (08:56 Dec 27); "keep going until v1.7 is on the ladder" (about 03:26 Dec 31); "keep going until v1.8 is built and tested" (Jan 1); "keep going until v1.8 is on the ladder" (about 08:05 Jan 1).
 The owner approved the shared memory for v1.4. v1.5 may go on the ladder if it passes.
 
 **Standing instruction (00:03 Dec 29):** "you should always be replacing the previous version on ladder every time a new version comes out". A Salamence version that has passed its tests and has its number goes to the
@@ -39,14 +39,15 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-### v1.8's second round (`S/v18.round2.sh`, detached; since 07:34 Jan 1): a second opinion from a wide network
+### v1.8's deciding test (`S/v18.test.sh wr1 tw=0.25 1667 1822`, detached; since about 10:46 Jan 1, about 16 hours, to about 03:00 Jan 2; **nothing heavy beside it**)
 The wide network looks only at the position being grown: it writes the menus and its win chance is mixed into the searched value; outcomes stay with v1.7's narrow one. Settings `top=FILE:t8=1`, `tw` share, `tc` correction,
 `tk` visits to half share, `td` depth, `tm` menus; off by default (`f328b9094`, build `S/bin/arena-v18a`). Networks: Garchomp's `w4` (`6d5bda3a`) and `wr1` (`cb68851a`, `claude/garchomp-helper-8`), with their manager's leave, credited; copies in `S/w/v18/`.
-- **Screen done** (07:34, seed 9901, 2,400 games each, about ± 1.6): (a) `tw=0.5` 51.0, (b) `tw=0.5:tc=1` 50.6, (c) `tw=0` 49.2, (d) `tw=0.8:tk=10` 48.8, (e) `tw=0.5:td=1` 51.0, (f) `tw=0.25` 52.0. Only (f)'s interval leaves out 50, and it is the best of six: no proof.
-  (a) and (e) tied as printed; (a) was taken as the simpler, before any second-round game.
-- Running: seed 9902, 4,800 games an arm, about an hour each: (f) `tw=0.25` and (a) `tw=0.5` with `w4`, (g) `tw=0.25` with `wr1`. To carry on after a stop: `S/v18.round2.sh 9902 2400 f=w4:tw=0.25 a=w4:tw=0.5 g=wr1:tw=0.25`. Results `S/w/v18/screen/NAME.9902.log`, marker `done.9902`. **Nothing heavy beside it.**
-- **Rules, set before the games:** the best of these three on this round alone goes on if above 50, else the idea is closed. Then 16,000 games on seeds 9911-9918 at the ladder machine's steps (fewer for the candidate by its cost), read once; lower end above 50: a Showdown match.
-- **Waiting for:** Garchomp's January 1 check on 20 times more self-play; v1.7's Fake Out round on the ladder.
+- Rounds: screen (seed 9901) picked (f) `tw=0.25` and (a) `tw=0.5`; second round (10:26, seed 9902, 4,800 each, about ± 1.2): f 52.0, a 51.2, (g) `tw=0.25` with `wr1` **52.3**, which goes on by the rule (not shown better than f; best of three, so a little high if anything).
+- **The test:** v1.7's battle network with `top=wr1:t8=1:tw=0.25` at 1,667 steps against without at 1,822 (the cost measured as 0.915 of the steps); given leads, dev teams, 16,000 games, seeds 9911-9918. 1,822 is the ladder machine's 2 s move as it was until Dec 31
+  (now about 2,920, can change back): taken so the test lasts 16 hours, not 27. Lots in `S/w/v18/test/`, marker `done`; rerun the same, detached, to carry on. **No lot's score is read before all are in.** Lower end above 50 passes.
+- **After a pass:** freshly drawn locked teams (`final5`); the Showdown match's rule written beforehand (v1.8's candidate and v1.7 each against the newest Dragonite and Tyranitar, with the replacement repair); then the number, `wr1` into `nets/` with credit to Garchomp, and to the integrator.
+  **After a fail:** log it, tell the owner, next idea.
+- **Waiting for:** v1.7's Fake Out round on the ladder. Garchomp's "perfect judge" was dropped (-0.87 ± 4.76), so there is no case for renting machines for self-play now.
 
 ### Finished (LOG.md has each)
 - **v1.7 v v1.6 with closed sheets** (ended 22:12 Dec 31, same 2,000 sets): 1,077 sets, 53.85% ± 1.9 (games 52.4%); no refused choice, crash or time-out. Open minus closed, paired by set, +0.7 ± 2.7: sheets aren't shown to matter.
@@ -98,7 +99,7 @@ The wide network looks only at the position being grown: it writes the menus and
 ## Next steps
 1. Watch v1.7's ladder results and report them to the owner, with the number of opponents.
 2. Measure every ladder candidate also with `SAL_NOTILES=1` (the ladder machine's CPU changes).
-3. **v1.8:** read the second round (Running now) by its rule. Dragonite's look is dropped as a lead: between engines more of it doesn't help. Ruled out, don't repeat: a wide battle network in 8 bits in place of the narrow one (seeds 9704, 9707); what Garchomp did (self-play from `r8`, retrained wide preview; LOG.md).
+3. **v1.8:** read the deciding test (Running now) by its rule, and go on until it is on the ladder (owner). Ruled out, don't repeat: a wide battle network in 8 bits in place of the narrow one (seeds 9704, 9707); what Garchomp did (self-play from `r8`, retrained wide preview; LOG.md).
 
 ## Open questions and known faults
 - **How much v1.7 gained over v1.6:** better with open sheets, but probably about 2 points a game and 2 to 3 a set, not 4.5. Garchomp's matches (neither side had the repairs in the first; the second: repairs against none, 50.29% ± 0.69, no gain shown) put network, 8 bits and repairs together at about 51.75% ± 1.3 a game; our first games (53.9% ± 2.2) lie 2.2 ± 2.6 above that, within chance.

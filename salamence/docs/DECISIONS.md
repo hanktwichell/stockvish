@@ -428,3 +428,12 @@ entry that overturns one names it.
 - What: `59f7311d1` (a replacement no longer wipes what was expected of the turn) goes in as a plain repair whether or not the second opinion passes, and that version's Showdown match plays with it.
 - Why: found by Garchomp's builder and a reviewer; v1.6 and v1.7 have the fault on Showdown, the simulator doesn't. Tested by a unit test, not measured in games.
 - Decided: session.
+
+## D92. The second opinion with `wr1` goes to the deciding test; its steps (Jan 1, 10:46, before its games). Follows D89
+- What: `top=wr1:t8=1:tw=0.25` at 1,667 steps against none at 1,822, 16,000 games (seeds 9911-9918), read once; passes with the lower end above 50.
+- Why: second round (seed 9902): g 52.3, f 52.0, a 51.2 (each about ± 1.2), so g by D89. Cost measured as 0.915 of the steps. 1,822 rather than the ladder machine's present 2,920 steps: 16 hours instead of 27, and it can change back.
+- Decided: session.
+
+## D93. The owner: "keep going until v1.8 is on the ladder" (Jan 1, about 08:05)
+- What: after a pass: locked teams `final5`, the Showdown match's rule written beforehand, then the number, `wr1` into `nets/` with credit to Garchomp, and the integrator. After a fail: log, tell the owner, next idea.
+- Decided: owner (keep going); session (the steps).
