@@ -1,0 +1,194 @@
+|t:|1798826353
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1888
+|player|p2|Opponent|266|1947
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798826361
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p1b: Excadrill|Excadrill, L50, M|187/187
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798826364
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Excadrill|[spread] 
+|-activate|p1a: Tyranitar|move: Protect
+|-activate|p1b: Excadrill|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Regidrago|93/100|[from] Sandstorm
+|-damage|p2b: Basculegion|93/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798826366
+|move|p1b: Excadrill|High Horsepower|p2a: Regidrago
+|-damage|p2a: Regidrago|28/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Tyranitar|[spread] p1a,p1b
+|-resisted|p1b: Excadrill|1
+|-damage|p1a: Tyranitar|152/177
+|-damage|p1b: Excadrill|157/187
+|move|p2b: Basculegion|Wave Crash|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|-damage|p2b: Basculegion|68/100|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Regidrago|22/100|[from] Sandstorm
+|-damage|p2b: Basculegion|62/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798826367
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798826369
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Excadrill|High Horsepower|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1a: Rillaboom|High Horsepower|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Basculegion|56/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|195/207|[from] Sandstorm
+|-heal|p1b: Excadrill|168/187|[from] Grassy Terrain
+|-heal|p2b: Basculegion|62/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798826370
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|turn|4
+|
+|t:|1798826376
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Excadrill|Iron Head|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|41/100
+|move|p1a: Rillaboom|Wood Hammer|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|-damage|p1a: Rillaboom|185/207|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Excadrill|179/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|197/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798826377
+|switch|p2a: Basculegion|Basculegion, L50, M|62/100
+|turn|5
+|
+|t:|1798826381
+|move|p2b: Sneasler|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|169/207
+|cant|p1a: Rillaboom|flinch
+|move|p2a: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Excadrill|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Basculegion|68/100|[from] Grassy Terrain
+|-heal|p1b: Excadrill|187/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798826381
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|6
+|
+|t:|1798826384
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Excadrill|Protect||[still]
+|-fail|p1b: Excadrill
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Basculegion|74/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798826386
+|move|p1a: Sneasler|Rock Slide|p2a: Basculegion
+|-damage|p2a: Basculegion|50/100g
+|move|p2a: Basculegion|Last Respects|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Excadrill|High Horsepower|p2a: Basculegion
+|-damage|p2a: Basculegion|6/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Basculegion|12/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798826388
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Excadrill|Iron Head|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|9
+|
+|t:|1798826390
+|move|p2a: Basculegion|Last Respects|p1b: Excadrill
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/187
+|move|p1b: Excadrill|Iron Head|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|StockvishMetagross
