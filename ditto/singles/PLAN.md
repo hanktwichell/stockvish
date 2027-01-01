@@ -420,3 +420,11 @@ Replays rated 1800 and above, 1,380 games of the half the people's policy has no
 1. A way that brings 0.1 points or more a choice over 1.6's choice with its widened range above nothing goes on, the best of them first: again on other replays (rated 1500 to 1799, same half), where its printed range must be above nothing; then a match against 1.6, with a rule of its own, to see what it costs against ourselves.
 2. If people's habits do it, a better policy of people (the present network's shape, all the replays) is the next work.
 3. If none does, how the foe's reply is foreseen and how the choice is taken from the search are not the lever at this depth, and the next question is where people who beat Ditto choose better than it (`the person` against 1.6, by rating).
+
+### `replies`, first run (Jan 1, 02:36 UTC): one way passes, by a hair
+
+14,287 choices of 1,370 games; points a choice less 1.6's own: people's habits half the time +0.031 ±0.084, always **-0.172 ±0.096**; **our own policy half the time (`foe=` the same network, `habit=0.5`) +0.112 ±0.074** (widened ±0.104); a draw by shares -0.18 ±0.05 (over 0.10), best figure -0.136 ±0.082, figure + 0.25 share +0.032 ±0.031. The person's own choice **-1.29 ±0.14**, alike at every rating.
+- **Being foreseen costs nothing that shows**: the first choice is ahead of the second by 0.95 ±0.20 against people's replies where the search says 0.74. People do not punish the likeliest choice; drawing only loses.
+- People's policy as the foe does not help: so no better policy of people either (case 2 is out).
+- By case 1 `own.5` goes on. The search's foe answers each choice of ours too well (it knows our hand and learns what we choose); drawn from the policy half the time it does so less. One of ten tried, so its true gain is likelier below 0.11 than above.
+**Second run** (`rep2.sh`, three hours from 02:40 UTC): replays rated 1500 to 1799, same half; 1.6, `own.5`, and `habit=1` for understanding only. By the rule `own.5`'s printed 95% range must be above nothing; then its match against 1.6, with its own rule. Else it is out and case 3 applies.
