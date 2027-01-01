@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: Jan 1, 07:53 UTC (copy2 in play, read about 14:00 UTC; switcher2 after it; deciding match of the reader planned for Jan 3; judge check 25 games short)
+Updated: Jan 1, 08:00 UTC (perfect-judge check dropped; copy2 in play, read about 14:00 UTC; switcher2 after it; deciding match of the reader planned for Jan 3)
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -85,4 +85,4 @@ Over at 17:11 UTC, December 31: 250 games, no fault, 2,914 of 2,914 decisions it
 
 ## Tracks (December 31, 12:30 UTC)
 
-Tracks 2 to 6 are closed. Track 1 is open for one team throughout (+6.71 ± 2.88 at its ceiling); three habit players come next, a failure ends it. The perfect-judge check (`candidate/judge/`, bar 7.2) is read on January 1. The fault search found nothing in 8,000 games at its first look. Second look: 16,600 games, no fault. The three players: drawer held, +0.21 ± 0.32 over 80,000 games a side (recounted); copy of people expected about noon UTC Jan 1, switcher about 04:00 Jan 2; both to be played by a form that sees only what the Showdown log shows, and a new ceiling check of that form (middle under +3 ends the track; LOG, Jan 1); one look each, only with all 80,000 games a side saved. **January 1, 05:03 UTC:** the form that sees only the log passed its gain check narrowly, +3.71 ± 1.80 (needed +3); `copy2` runs, read about 13:00 UTC, then `switcher2`.
+Tracks 2 to 6 are closed. Track 1 is open for one team throughout (+6.71 ± 2.88 at its ceiling); three habit players come next, a failure ends it. The perfect-judge check (`candidate/judge/`, bar 7.2) is dropped: -0.87 ± 4.76 points a game (January 1). The fault search found nothing in 8,000 games at its first look. Second look: 16,600 games, no fault. The three players: drawer held, +0.21 ± 0.32 over 80,000 games a side (recounted); copy of people expected about noon UTC Jan 1, switcher about 04:00 Jan 2; both to be played by a form that sees only what the Showdown log shows, and a new ceiling check of that form (middle under +3 ends the track; LOG, Jan 1); one look each, only with all 80,000 games a side saved. **January 1, 05:03 UTC:** the form that sees only the log passed its gain check narrowly, +3.71 ± 1.80 (needed +3); `copy2` runs, read about 13:00 UTC, then `switcher2`.

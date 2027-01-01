@@ -1459,3 +1459,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2027-01-01 07:53: Salamence repaired the belief gap; its trial of the wide network
 - Salamence's session confirms the gap in its code and has repaired it (`59f7311d1`, `claude/determined-brown-qly6k4`, with a test). Not measured in games; goes into its next version. **Decision:** our plan stays: nothing changes in `g4`; the builder may take this repair over after Jan 8.
 - Its trial of the wide network as a second opinion: best of six settings 52.0 ± 1.6 (2,400 games each), a pick of the best, no proof; second round on new games is running. It sends the result either way.
+
+## 2027-01-01 08:00: perfect-judge check: DROPPED
+- **Question:** is there enough left in a better judge that 20 times more training games could bring 1.5 points? Rule from Dec 31: middle at least 7.2 points a game over 2,000 games, one look.
+- **Result:** -0.87 ± 4.76 [-5.63, +3.89]. Recounted by me with my own program from the raw files at `e963c2a977` (equal to those on tracks 2 to 5): 2,000 games, none missing or double, 921 disagreements, `read.py` unchanged since the rule. The builder had expected +4.
+- The quick games that chose the moves had promised +16.66 ± 1.52; nothing of that is left in new games. Example of why a pick must be replayed.
+- **Decision:** dropped, no 900 machine-hours, no repeat. It doesn't show that no better judge exists: three moves a turn, small differences escape.
+- Sent to Salamence's session, as promised.

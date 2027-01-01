@@ -107,3 +107,6 @@ Each entry: date (UTC), what, why, who, and the heading in [LOG.md](../LOG.md) w
 
 ## 2027-01-01: Garchomp stays on the ladder (the owner)
 "put that early build of garchomp back on stockvish bot. make sure it appears on the elo ladder. as we update garchomp engine, keep replacing the engine playing on the account with the latest version". Covers Stockvish Bot and the normal ladder. A newer build needs a clean 600-game fault check and the timing check on the ladder machine first; each build has its own Elo row.
+
+## 2027-01-01: no 900 machine-hours for a better judge
+The perfect-judge check gave -0.87 ± 4.76 points a game and needed 7.2 (2,000 games, one look, recounted). Dropped, no repeat. Not shown: that no better judge exists.
