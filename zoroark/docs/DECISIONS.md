@@ -54,3 +54,16 @@
 - What: the first look (`train/worth.py`) reads no: 0.010 or less means not by this road. This does not drop bet 2 as such.
 - Why: best held-out difference -0.0023 +-0.0025 against a yardstick of 0.5522, then overfitting to +0.018 +-0.012. Whether self-play games with views would show more is not tested (some 100,000 games or more, days on 4 cores).
 - Evidence: `../PLAN.md`, "Bet 2", read 13:12 UTC.
+
+## 2027-01-01: bet 1 is dropped as a large lever; bet 2 is the main work (session, by the rule set beforehand)
+- What: the model of people `p3` goes into a candidate as a small gain (`folk=data/p3.net:habit=1`). No version is frozen and the gain is not yet shown in play.
+- Why: the rule was written before the model was trained, and +0.256 (widened +-0.120) is below the +0.3 it asks for while above nothing. It is only a ninth of what knowing the reply brings.
+- Evidence: `../PLAN.md`, "The deciding run read", 17:44 UTC.
+
+## 2027-01-01: two matches after bet 1: the candidate for harm, and 6,400 lines against 800 (session)
+- What: rules set before the games (`../PLAN.md`, "After bet 1: two matches"): one core for the candidate, three for the search-size match, 5,400 s each.
+- Why: 1.6 is no person, so the first can only show the model's cost. The second is needed for any honest word to the owner on more cores or longer moves.
+
+## 2027-01-01: stop the replay download at about 94,600 games (session)
+- What: `tools/fetch.py` stopped at about 17:45 UTC; `games.jsonl` stays on this machine.
+- Why: reason not given. Rejected: reason not given.
