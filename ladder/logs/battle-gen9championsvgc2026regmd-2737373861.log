@@ -1,0 +1,145 @@
+|t:|1798805827
+|gametype|doubles
+|player|p1|Opponent|backersf|2043
+|player|p2|StockvishDragonite|102|2163
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798805836
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|turn|1
+|
+|t:|1798805839
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Sylveon|[spread] p1b
+|-immune|p1a: Sylveon
+|-damage|p1b: Basculegion|21/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sylveon
+|-damage|p1a: Sylveon|41/100
+|move|p1b: Basculegion|Wave Crash|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|-damage|p1b: Basculegion|0 fnt|[from] Recoil
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798805839
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sylveon|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|2
+|
+|t:|1798805843
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Kingambit|[spread] p1b
+|-immune|p1a: Sylveon
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|64/100
+|move|p1a: Sylveon|Hyper Voice|p2a: Regidrago|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|
+|t:|1798805843
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798805845
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Sylveon|Detect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|
+|upkeep
+|turn|4
+|
+|t:|1798805847
+|move|p2a: Basculegion|Aqua Jet|p1a: Sylveon
+|-damage|p1a: Sylveon|11/100
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Sylveon|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Basculegion|93/195
+|-damage|p2b: Staraptor|84/192
+|
+|upkeep
+|
+|t:|1798805849
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|turn|5
+|
+|t:|1798805852
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Sylveon
+|-resisted|p1a: Sylveon|1
+|-damage|p1a: Sylveon|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Sylveon
+|move|p2a: Basculegion|Last Respects|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798805854
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect||[still]
+|-fail|p1b: Raichu
+|move|p2b: Staraptor|Tailwind||[still]
+|-fail|p2b: Staraptor
+|move|p2a: Basculegion|Last Respects|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|win|StockvishDragonite
