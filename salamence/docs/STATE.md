@@ -1,6 +1,6 @@
 # Salamence: state
 
-Updated: 2026-12-31 23:21 UTC
+Updated: 2027-01-01 01:46 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
@@ -39,8 +39,8 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-No test on this machine (23:22 Dec 31). **Waiting for:** v1.7's 250-game Team S Snow round (the integrator sends counts); Dragonite v1.17 v Salamence v1.7 (closed, being played at Versus); Garchomp's January 1 check on 20 times
-more self-play. v1.8 is not started (Next steps 5).
+No test on this machine (01:46 Jan 1). **Waiting for:** Dragonite v1.17 v Salamence v1.7 (closed, being played at Versus); Garchomp's January 1 check on 20 times more self-play; v1.7's Fake Out round on the ladder.
+v1.8 is not started (Next steps 5).
 
 ### Finished (LOG.md has each)
 - **v1.7 v v1.6 with closed sheets** (ended 22:12 Dec 31, same 2,000 sets): 1,077 sets, 53.85% ± 1.9 (games 52.4%); no refused choice, crash or time-out. Open minus closed, paired by set, +0.7 ± 2.7: sheets aren't shown to matter.
@@ -61,10 +61,12 @@ more self-play. v1.8 is not started (Next steps 5).
   rule 3's Showdown match 698 v 679 of 1,200 (`match/results/v1.6/`). v1.5's final match: `match/results/v1.5/`.
 
 ### Ladder (other machine, run by the integrator)
-- **v1.7 on the normal ladder since 15:11 Dec 31:** 38-16 at 17:13 (15 opponents that day, all bots), Team S Snow, 250 games first (compare v1.6's 170-80 and v1.4's 158-92 there, and the side-by-side figures). The integrator watches its first games for time-outs.
-- **So far at 22:13 Dec 31** (no fallback, time-out or refused choice; read at 250 games): Team S Snow 110-52 of 162 against 6 opponents in each part (65-31 before the machine change, 45-21 after); best of three 33-6 against 2 opponents.
+- **v1.7's first normal-ladder round is done: 171-78 (68.7%)** with Team S Snow (249 of 250 games, 15:12 Dec 31 to 01:29 Jan 1), **7 opponents** (two are 182 of the games; 131 against known bots), mean opponent 2140, performance 2286 ± 48.
+  65-31 before the machine change, 106-47 after (67.7%, 69.3%: no sign the faster machine changed results). Ladder fit +56 ± 64 against v1.6 (170-80, 175-75), +17 ± 66 against v1.4 (158-92, 168-82): **no difference shown**
+  (the intervals cover games, not the choice of opponents). Peak 2453, the highest of any of our bots. No time-out or crash. Best of three at 22:13: 33-6 against 2 opponents.
+- **Next: Team A Fake Out, 250 games** (v1.4 has 250 with it).
 - **The ladder machine changed at 19:56 Dec 31** (restart): 2.8 GHz Xeon without AMX to 2.1 GHz Xeon with AMX, at about v1.7's game 97. Same build and settings, no fault; preview searches median about 146 (64 before), move steps about 2,920 (1,752). `pvgrid=1` stays (with AMX 49.3% ± 1.5 against leaving it out, and the machine can change back).
-  **Report the Snow round in two parts, before and after that time,** with the number of opponents; against v1.6's and v1.4's rounds it isn't at equal speed.
+  Against v1.6's and v1.4's rounds the Snow round isn't at equal speed.
   Before that: one 7 s time-out in a low-priority practice beside the live bots (starvation likely, not proven); a normal-priority run was clean, 16-0, no time-outs.
 - **Side by side, finished** (01:34 Dec 30 to 15:08 Dec 31, Team S Snow, 250 each, read once): v1.6 175-75 (mean opponent 2044, performance 2208 ± 49), v1.4 168-82 (2039, 2178 ± 48); v1.6 minus v1.4 **+23 ± 66, level**.
   By the rule v1.6 stood. Both met the same 14 opponents (bots), two of them in about 60% of games, so it speaks for those, not the ladder in general or people. The question of stopping it early lapsed. v1.6's Team A Fake Out round was cut short at 22-16.
