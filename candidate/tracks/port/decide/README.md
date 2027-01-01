@@ -22,9 +22,10 @@ Who plays what is fixed in the log before the first game: with ten machines eigh
 | `decide.sh` | a machine's pairs; the games themselves are played by [`../real/series.js`](../real/series.js) |
 | `gather.sh DIR WHO...` | the raw files from all branches, unopened; names what is short, missing or double |
 | `read_decide.py DIR` | the one look |
-| `madeup.py` | tries the one look on invented results: 30 cases |
+| `madeup.py` | tries the one look on invented results: 30 cases, all right (Jan 1, 21:05) |
+| `try.sh` | the trial with real games |
 
 ## Still to do before it may start
-- A trial of two games a run on a machine with AMX, both engines, both kinds of sheets, with a stop in the middle.
-- The manager tries `read_decide.py` on made-up results of its own before the match starts.
+- A trial with real games on a machine with AMX: `bash try.sh WHO WORKDIR` (both engines, both kinds of sheets, a standstill and a restart on purpose, no score shown).
+- Done: the manager has tried `read_decide.py` on nine made-up results of its own, all right (Jan 1, 21:00; `garchomp-manager/checks/fake_decide.py` on its branch).
 - The manager has fixed the rule (Jan 1, 20:59) and has given **no go yet**.
