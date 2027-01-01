@@ -4000,3 +4000,6 @@ The free machines were sent to an older `spare.sh` that ignores `CHUNK=32` and w
 
 
 **20:07 UTC Jan 1: the manager has read the third hole's repair: the real test's runner has its go** (starts only if `switcher2` holds; games count after the manager's recount). On the final test the manager agrees with the three additions and puts them to the owner; until a yes they stay "proposed, not accepted". Added to the proposal at the manager's wish: void games stand beside the result by opponent and machine, and more than 1 in 100 of a bar's games hide the score until explained (our own program could starve a machine). In `read.py`, three more invented cases, all as they must. Before the freeze: `play.sh` and `meet.sh` tried as a whole on a machine with AMX.
+
+
+**20:26 UTC Jan 1: the owner has accepted the three additions to the final test** (20:25:17 UTC, "yes, i approve all three additions", seen in the manager's session). Moved from proposed to accepted in `FINAL_TEST.md`, `FINAL_TEST_DETAILS.md`, `read.py`, `DECISIONS.md`. `switcher2` at 20:20: every machine's copy is there, 1,220 to 2,020 games an hour, as planned; no score read.

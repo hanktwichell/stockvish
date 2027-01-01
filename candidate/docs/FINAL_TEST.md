@@ -1,6 +1,6 @@
 # The final test: the page for the owner
 
-**Accepted by the owner on Dec 30, 09:04 UTC, without the ladder part** ("yes. i approve everything"; what was asked: [`DECISIONS.md`](DECISIONS.md)). **Five changes accepted on Dec 31, 04:20 UTC** ("yes, i approve all five changes"; below). Nothing is open. **Not frozen yet:** that happens on Jan 8, together with the build. Run once.
+**Accepted by the owner on Dec 30, 09:04 UTC, without the ladder part** ("yes. i approve everything"; what was asked: [`DECISIONS.md`](DECISIONS.md)). **Five changes accepted on Dec 31, 04:20 UTC** ("yes, i approve all five changes"; below). **Three additions accepted on Jan 1, 20:25 UTC** ("yes, i approve all three additions"; below). Nothing is open. **Not frozen yet:** that happens on Jan 8, together with the build. Run once.
 
 **What this run can't say, whatever comes out.** The brief has six bars. **Five are played. Bar 5, the real ladder, isn't, and best of three is played nowhere.** Bar 2 is played in our simulator, not in Showdown. So no result of it may be called "all six bars" or "passed the final test" without that sentence beside it.
 
@@ -29,6 +29,11 @@
 3. **Bar 6: any move within 3 s is fine.** The brief said 1 to 3 s; we answer sooner when only one choice is left.
 4. **Bar 6: a move refused for something no player could have known** (a hidden trapping ability, for example) **is listed, not counted as a fault.**
 5. **The learning exploiter's 30 runs are read as 15 pairs,** because two runs each play the same two teams swapped. **Found after its entry test had been read** (without Garchomp in it). It makes both verdicts easier to reach: with that test's spread a pass needs about 51 or less instead of 47, a fail about 59 or more instead of 63.
+
+**The three additions of Jan 1**
+1. **A machine freezes:** the game is thrown out and played again, whoever was winning, by a clock program that never sees the score. Such games are counted beside the result; above 1 in 100 they are explained before anyone sees the score. It can help us: a sleeping machine would otherwise look like a slow move of ours in bar 6.
+2. **An opponent's engine crashes or times out:** listed, no score until explained in writing, and Garchomp must also pass without those games. Makes a pass harder.
+3. **The program that runs the match breaks:** the game is played again and handled the same way; caused by our side or by neither engine, it also counts as a fault of ours. Makes a pass harder.
 
 **What the owner accepted that differs from the brief**
 1. More games against the closest opponents; the pass line stays.
