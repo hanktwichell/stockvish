@@ -1,6 +1,6 @@
 # Track 3: where it stands (take over from this section)
 
-Kept up to date at every decision or change. Last: Jan 1, 2027, 22:57 UTC. The plan written before the first game follows below, unchanged.
+Kept up to date at every decision or change. Last: Jan 1, 2027, 23:32 UTC. The plan written before the first game follows below, unchanged.
 
 Reports go to the builder (session_012Cc21XYDz7tqqmuCY71YFC). Rules: `candidate/tracks/README.md`. Commits end with the Claude-Session line only, no model names. Log: `LOG.md` here.
 
@@ -9,12 +9,12 @@ Reports go to the builder (session_012Cc21XYDz7tqqmuCY71YFC). Rules: `candidate/
 - **Part B (working out stat points): dropped at its count** (end of `LOG.md`). Nothing more to try before the final test.
 
 ## This machine now: games for the builder
-1. **Running: the fault search of g4**, units 2801 to 3000. Done and committed: 2801 to 2817, 1,700 games, no fault (`raw/cleanh/`). Resumed at 22:52.
+1. **Running: the fault search of g4**, units 2801 to 3000. Done: 2801 to 2818, 1,800 games, no fault; committed (`raw/cleanh/`). Resumed at 23:32.
    - `cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 2801 3000 >> /root/cleanh.txt 2>&1 &` (worktree at `5a8398d2be`; finished units are skipped).
    - On a new machine `/root/swarm/keep/` is empty: **start at 2818**, not 2801.
    - Unit files unopened to `raw/cleanh/` about every two hours; write at once on a fault or a stop. Stop with `touch /root/swarm/stop`, **Jan 3 at 22:00 UTC at the latest**, or when the builder needs the machine.
    - The builder also asked to keep `/root/swarm` and its g4 build (the g4 strength test may need it from Jan 3).
-2. **Deciding-match trial: ended early at 22:51, waiting for the builder's fix.** `decide.sh` (from `d8c4e0bb5`) exits under `set -e` when a run has no void file (`f=($(ls ...))`). Also told: its commit line in `save()` adds a Co-Authored-By line, which the rules forbid. Start, once fixed, with nothing else computing (move `/root/decide/try` away first): `VS=/root/realrun/vs setsid nohup bash /root/decide.wt/candidate/tracks/port/decide/try.sh track:3 /root/decide > /root/trydecide.out 2>&1 &`. At "TRIED": send `try.txt`, push `/root/decide/try/` without `state` folders as `raw/decide_trial.txz`, look at no score.
+2. **Deciding-match trial: done, TRIED 23:30** (runner at `784ff1cf00`, after `decide.sh` was mended), `raw/decide_trial.txz`. The first try (`d8c4e0bb5`) ended early on that bug. Fault search: 2818 done too, then stopped for the trial and started again after it.
 3. Spare jobs, all sent: 3180 to 3303 (`e306f795d`), 2208 to 2359 (`6ccab94d2`), 2188 to 2207 (`8a684fb83`). Hourly copies are stopped.
 
 ## Earlier jobs for the builder, all sent
