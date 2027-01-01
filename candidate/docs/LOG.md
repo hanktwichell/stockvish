@@ -3964,3 +3964,6 @@ The free machines were sent to an older `spare.sh` that ignores `CHUNK=32` and w
 - In this trial the other engine's preview took up to 8,010 ms beside a budget of 8,000 (its own setting); it isn't a fault by the rule.
 
 **19:15 UTC Jan 1: machine 0's fault search (`cleanq`) up to unit 2040: 36 counted units = 3,600 games, no fault** (`results/phase1/cleanq/so_far.txt`; slowest move 2,593 ms, preview 7,127 ms). Goes on from 2041 with the new runner (clock record, void pairs), so its runner hash changes there.
+
+
+**19:19 UTC Jan 1: the draw of the 100 locked teams repeated from its record: same sha256 again** (`f781c77b…` for the 100, `eaba6b1f…` for the 75; 32 seconds, none of the 25 events' lists changed). So losing both copies would still lose nothing. Only the sums were compared, no team was read; the second copy was deleted at once. Machine 0's fault search goes on since 19:17 from unit 2041 with the new runner (`9d062907fe`).
