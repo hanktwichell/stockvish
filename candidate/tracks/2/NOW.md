@@ -20,12 +20,12 @@ Since then this machine plays jobs for the builder. **Nobody reads a score in th
 
 ## Running now on the machine
 The spare runs, their loops and the hourly copy have ended; their commands stand in this file's history (`9ade0497`) and in `tools/`.
-1. **The trial of the final test's programs**, since 22:10; see "What comes next".
+1. **Nothing computes** (22:32); the trial waits for a repair, see "What comes next".
 2. **A watcher** of the session (`/root/tryall.wait.sh`, 115 minutes at most, then again). A machine whose session idles without one can go down.
 3. **A timer** that touches `/root/swarm/stop` on Jan 3, 22:00 UTC. It is a mere `sleep`: a restart kills it.
 
 ## What comes next
-**RUNNING since 22:10 (allowed 21:32, watched by `tools/tryall.wait.sh`), before the fault search:** the trial of the final test's programs, `candidate/final/tryall.sh`. It plays the fixed opponents; the manager wrote an exception here itself (also in `../README.md` on the builder's branch): once, trial seeds, development teams, **nobody looks at who won**, only a failed part is repeated (by the builder's repair, each repeat in the log), nothing is chosen from it, and this track doesn't work on the engine's play afterwards. About two hours, nothing beside it (hourly copy stopped first, `/root/swarm/stop` stays):
+**STOPPED at 22:32 by a fault of the script (see LOG.md), waits for the builder's repair and its new commit; don't start it again without that. Allowed 21:32, watched by `tools/tryall.wait.sh`, comes before the fault search:** the trial of the final test's programs, `candidate/final/tryall.sh`. It plays the fixed opponents; the manager wrote an exception here itself (also in `../README.md` on the builder's branch): once, trial seeds, development teams, **nobody looks at who won**, only a failed part is repeated (by the builder's repair, each repeat in the log), nothing is chosen from it, and this track doesn't work on the engine's play afterwards. About two hours, nothing beside it (hourly copy stopped first, `/root/swarm/stop` stays):
 `git worktree add --detach /root/final.wt 5e92f2039244bf484cdd050917f1f17a9c8a916e`, then `setsid nohup bash /root/final.wt/candidate/final/tryall.sh /root/final > /root/tryall.out 2>&1 < /dev/null &`. Started again, it skips what is done.
 At "ALL TRIED": only `/root/final/tryall.txt` and `/root/final/blind/` (winners taken out; check that none is left) go to `raw/final_trial/`. Never push or open `keep/`, `final1.trial/`, `logs/`; delete them when the builder has confirmed the trial is done. On FAILED: let it end, then send `tryall.txt` and the last 40 lines of `run.txt`, mend nothing.
 
