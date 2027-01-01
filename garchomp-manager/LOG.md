@@ -1355,3 +1355,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Keep or drop: goes on.** No gain shown against this player, and none was asked for. The learner doesn't notice there is nothing to read (its trust climbs to 5 of 7). This player is weak (we win 89%), so a wrong reading costs little: the easy stage.
 - **Belief:** about 1 in 3 that all three hold (1 in 4 before). Likeliest failure: the switcher.
 - **Next:** copy of people, started 00:10, expected about noon; switcher about 03:00 to 04:00 on January 2.
+
+## 2027-01-01 00:17: track 1 was measured with a form that can't be shipped; the form changes once
+- **Found on paper by track 1 (PORT.md, 302f69025):** the learner that gained +6.71 ± 2.88 is told the opponent's exact choice. Showdown's log hides part of it (knocked out or flinched before moving, aim when redirected), and with closed sheets a port has to go by move name, not by place.
+- **Decision 1, yes:** the ceiling test again with what the log shows, one form against its twin, new seeds, at least 9,600 games. Middle under +3 ends the track. One look, before about 04:00 on January 2. Builder expects +5 (0 to 9).
+- **Decision 2, mine:** the strangers' test is for the form we would ship. The copy stage, minutes old, is stopped unread once the new form passes its checks (if ready by 04:00 today), and copy and switcher are played by the new form, same size and bar, new seeds. Otherwise the copy is repeated after the switcher. The drawer isn't repeated (held by a wide margin), and reports say which form played it.
+- **Guard:** no score of the copy stage seen by anyone; the stopped games stay unread until the track is over; last change of form.
+- **Belief:** all three and the ceiling check together about 1 in 4.
