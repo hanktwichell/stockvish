@@ -3930,3 +3930,5 @@ The free machines were sent to an older `spare.sh` that ignores `CHUNK=32` and w
 - **16:34, fault search on machine 0 (`cleanq`), units 2019 to 2035 in the repo:** see `results/phase1/cleanq/so_far.txt`.
 
 - **16:45, `switcher2`, part 8.** Helper 8 has added the 2,480 spare games to both files (checksums right). Its machine restarted at 16:34; the same command goes on since 16:36, with the games it had. First spare job closed.
+
+- **17:00, `switcher2`, second spare job.** Track 2 has played runs 824 to 943 (14:12 to 16:59, 2.8 h, planned 3.3). Commit 13ea5f8793 on its branch, sha256 2cf50e08… (twin) and cd312d4d… (seen), 2,400 games each, none missing or double, checked here unread; helper 1 is adding them to part 1. Helper 1's own program was started again at 15:31 (its status file shows it) and goes on.
