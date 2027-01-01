@@ -4,7 +4,7 @@ import sys, os, io, json, tarfile, random, subprocess, re
 HERE = os.path.dirname(os.path.abspath(__file__)); D = sys.argv[1]; os.makedirs(D, exist_ok=True)
 src = open(HERE + '/read.py').read(); cut = lambda name: eval(re.search(rf'^{name} = (.*?)(?:      #.*)?$', src, re.M).group(1), dict(dict=dict))
 UNITS1, UNITS2, GAMES2, FROZEN, BASIC, TEAMS = (cut('UNITS1'), cut('UNITS2'), cut('GAMES2'), cut('FROZEN'), cut('BASIC'), re.search(r"^TEAMS = '(\w+)'", src, re.M).group(1))
-CAND = re.search(r'^CAND=\$\{CAND:-(\w+)\}$', open(HERE + '/ours.sh').read(), re.M).group(1); OURS = {k: sorted(v) for k, v in cut('OURS').items()}; OTHER = next(k for k in OURS if k != CAND)
+CAND = re.search(r'^CAND=\$\{CAND:-(\w+)\}$', open(HERE + '/ours.sh').read(), re.M).group(1); OURS = {}; [OURS.setdefault(l.split()[0], []).append(l.split()[1]) for l in open(HERE + '/programs.txt') if l.strip() and l[0] != '#']; OTHER = next(k for k in OURS if k != CAND)
 names = [f'T{i:02d}' for i in range(100)]
 def put(d, job, u, m, files):
     with tarfile.open(f'{d}/f1.{job}.{u}.txz', 'w') as t:
@@ -104,4 +104,10 @@ hurt('the best engine beside ours has a timeout', E3, '4', 'nor', 3, beside, Non
 bars(E3, dict(full, hab0=6), seed=2); want('bar 3, gains as much without a habit', E3, '3', r'BAR 3: (NOT SHOWN|FAIL)')
 bars(E3, dict(full, str=-6, nor=-9), seed=3); want('bar 3, loses 6 to strangers', E3, '3', r'BAR 3: FAIL'); want('bar 4, 9 points worse', E3, '4', r'BAR 4: FAIL')
 bars(E3, dict(full, ret=0), seed=4); want('bar 3, no gain against returning opponents', E3, '3', r'BAR 3: (NOT SHOWN|FAIL)')
+# the question before the first game of a unit (read.py MATCH.JSON check)
+def ask(name, m, ok, *mode):
+    global bad; p = D + '/match.json'; json.dump(m, open(p, 'w')); x = subprocess.run([sys.executable, HERE + '/read.py', p, 'check', *mode], capture_output=True, text=True); good = (x.returncode == 0) == ok; bad += not good; print(('as it must   ' if good else 'WRONG        ') + f'before the first game, {name}: ' + (x.stdout + x.stderr).strip().splitlines()[-1][:200])
+one = base('sal-open', 1, sheets='open', pairs=100, program=OURS[CAND][0], opponent=FROZEN['sal']); two = base('hab', 103, sheets='closed', games=50, foe='hab4', programs=OURS[CAND][0] + ' x', arms=dict(cand='', twin=''))
+ask('a unit of bar 1', one, True); ask('a unit of bar 3', two, True); ask('a program nobody knows', dict(one, program='71dc3f79'), False); ask('the same in a trial: named, not refused', dict(one, program='71dc3f79'), True, 'trial'); ask("the other build's program", dict(one, program=OURS[OTHER][0]), False); ask("the other build's program in a trial", dict(one, program=OURS[OTHER][0]), False, 'trial')
+ask('the other build', dict(one, build=OTHER, program=OURS[OTHER][0]), False); ask('90 pairs', dict(one, pairs=90), False); ask('another opponent', dict(one, opponent='0' * 40), False); ask('development teams', dict(one, teams='b99b4aa1'), False); ask('a unit too many', dict(one, unit=101, seed='final-1-sal-open-101'), False); ask('another seed', dict(one, seed='final-1-sal-open-2'), False); ask('another habit', dict(two, foe='hab8'), False); ask('other arms', dict(two, arms=dict(cand='', best='')), False); ask('other settings', dict(two, set=BASIC), False)
 print('ALL AS IT MUST' if not bad else f'{bad} WRONG')

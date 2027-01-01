@@ -52,6 +52,7 @@ import sys, json
 f, job, u, seed, games, names, fix, foe, s, fb, net, progs, teams, run, V, specs, b, st, old, me, build = sys.argv[1:]
 json.dump(dict(job=job, unit=int(u), build=build, seed=seed, games=int(games), names=int(names), fix=int(fix), foe=foe, sheets={'cts': 'closed', 'ots': 'open'}[s], foe_program=fb, net=net, programs=progs, teams=teams, runner=run, machine=me.split('/')[-1], arms={x.split('=', 1)[0]: x.split('=', 1)[1].replace(V, 'V') for x in specs.split()}, foe_spec=b.replace(V, 'V'), set=st, old_set=old), open(f, 'w'))
 P
+  ask=$(python3 $H/read.py $o/match.json check $([ "$FINAL_TEST" = 1 ] || echo trial) 2>&1) || die "unit $u: the reader wouldn't take it, nothing played: $(echo "$ask" | tail -1)"; case $ask in *"real test would end here") hub status "$ask";; esac
   one() { local x; x=$(arm $1 $s); A=${x%%|*} A_SPEC=${x#*|} KEY=$1 OUT=$o SEED=$SEED-$u GAMES=$L again $o/begun.$1.jsonl $o/err.$1.log; }
   again() { local c n; while :; do c=0; n=$(cat $1 2>/dev/null | wc -l); node $H/meet.js 2>> $2 9>&- || c=$?; [ $c = 75 ] && continue; [ $c = 0 ] || python3 $M/died.py $1 $n $c; return $c; done; }
   for t in 1 2 3; do w=(); for a in $ARMS; do one $a & w+=($!); done; wait ${w[@]}; [ "$(cat $o/games.*.jsonl 2>/dev/null | wc -l)" -ge $((2 * L)) ] && break; done

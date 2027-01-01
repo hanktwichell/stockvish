@@ -41,6 +41,7 @@ import sys, json, os
 f, job, u, k, seed, p, net, prog, st, head, bins, teams, run, me = sys.argv[1:]; V = os.environ['A'].rsplit('/', 2)[0]
 json.dump(dict(job=job, unit=int(u), build=os.environ['CAND'], sheets=k, seed=seed, pairs=int(p), net=net, program=prog, set=st, opponent=head, opponent_programs=bins, teams=teams, runner=run, machine=me.split('/')[-1], a_spec=os.environ['A_SPEC'].replace(V, 'V'), b_spec=os.environ['B_SPEC'].replace(V, 'V'), old_set=os.environ['OLD_SET'], tyr_trust=os.environ.get('TYR_TRUST')), open(f, 'w'))
 P
+  ask=$(python3 $H/read.py $o/match.json check $([ "$FINAL_TEST" = 1 ] || echo trial) 2>&1) || die "unit $u: the reader wouldn't take it, nothing played: $(echo "$ask" | tail -1)"; case $ask in *"real test would end here") hub status "$ask";; esac
   for t in 1 2 3; do [ "$(cat $o/games.*.jsonl 2>/dev/null | wc -l)" -ge $((2 * P)) ] && break; seq 0 1 | OUT=$o SEED=$SEED-$u xargs -P 2 -I{} sh -c "b='$o/begun.{}.jsonl'; while n=\$(cat \$b 2>/dev/null | wc -l); node '$M/pairs.js' {} 2 2>> '$o/err.{}.log'; r=\$?; [ \$r = 75 ]; do :; done; [ \$r = 0 ] || python3 '$M/died.py' \$b \$n \$r; exit \$r" > $W/logs/f1.$JOB.$u.txt 2>&1 9>&-; done
   [ "$(cat $o/games.*.jsonl | wc -l)" = $((2 * P)) ] || die "unit $u: $(tail -c 300 $W/logs/f1.$JOB.$u.txt $o/err.*.log | tr '\n' ' ')"
   cp $CLOCK $o/clock.jsonl; python3 $M/hunt.py unit $o $s > $W/logs/f1.$JOB.unit.txt 2>&1 || die "unit $u: $(tail -1 $W/logs/f1.$JOB.unit.txt)"
