@@ -26,3 +26,4 @@ Raw files committed first (`97f58a08`); output in `result.txt`. Set A: 3,000 of 
 - Jan 1, 21:33. Builder asked for a trial of the final test's programs (`tryall.sh`, `d8c4e0bb5`). Not accepted as it stands: it plays the fixed opponents. Wrote what would be allowed here and what an exception needs. 51 GB free.
 - Jan 1, 21:32. Runs 792 to 823 done, sent. Runs 1268 to 1295 since then. The builder withdrew the trial and asked the manager.
 - Jan 1, 21:33. The manager allowed the trial once, in a message to this session, on conditions (see NOW.md). Accepted; it starts after runs 1268 to 1295, from `5e92f2039`, where `blind.py` takes the winners out.
+- Jan 1, 22:08. Runs 1268 to 1295 done, sent; the last spare job. Hourly copy ended. 22:10: the final test's trial `tryall.sh` (`5e92f2039`) started, about two hours.

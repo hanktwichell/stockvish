@@ -15,7 +15,7 @@ Since then this machine plays jobs for the builder. **Nobody reads a score in th
 | Spare runs `switcher2` 1296 to 1415 (helper 2) | done 19:44, sent | `raw/spare/` (`caf0ecf22`) |
 | Spare runs `switcher2` **432 to 471 (track 1)** | done 20:49, sent | `raw/spare/`, commit `f6e98757` |
 | Spare runs `switcher2` **792 to 823 (helper 1)** | done 21:32, sent | `raw/spare/`, commit `cbff346a` |
-| Spare runs `switcher2` **1268 to 1295 (helper 2)** | playing since 21:32, about 22:10 to 22:20; wanted by 22:45. Cut on the builder's order at 20:50: helper 2 plays 1252 to 1267 itself, **don't play them here** | hourly copy in `raw/hourly/` |
+| Spare runs `switcher2` **1268 to 1295 (helper 2)** | done 22:08 (1252 to 1267 by helper 2), sent | `raw/spare/`, commit `9ade0497` |
 | Fault search of `g4`, job `cleanh`, units 2601 to 2800 | **paused** after unit 2618; 18 units, 1,800 games, no fault | `raw/cleanh/`, unopened |
 
 ## Running now on the machine
@@ -28,7 +28,7 @@ Since then this machine plays jobs for the builder. **Nobody reads a score in th
 
 ## What comes next
 1. After each job: send the builder the commit and the two sha256.
-**Allowed since 21:32, comes right after the last spare job is sent, before the fault search:** the trial of the final test's programs, `candidate/final/tryall.sh`. It plays the fixed opponents; the manager wrote an exception here itself (also in `../README.md` on the builder's branch): once, trial seeds, development teams, **nobody looks at who won**, only a failed part is repeated (by the builder's repair, each repeat in the log), nothing is chosen from it, and this track doesn't work on the engine's play afterwards. About two hours, nothing beside it (hourly copy stopped first, `/root/swarm/stop` stays):
+**RUNNING since 22:10 (allowed 21:32, watched by `tools/tryall.wait.sh`), before the fault search:** the trial of the final test's programs, `candidate/final/tryall.sh`. It plays the fixed opponents; the manager wrote an exception here itself (also in `../README.md` on the builder's branch): once, trial seeds, development teams, **nobody looks at who won**, only a failed part is repeated (by the builder's repair, each repeat in the log), nothing is chosen from it, and this track doesn't work on the engine's play afterwards. About two hours, nothing beside it (hourly copy stopped first, `/root/swarm/stop` stays):
 `git worktree add --detach /root/final.wt 5e92f2039244bf484cdd050917f1f17a9c8a916e`, then `setsid nohup bash /root/final.wt/candidate/final/tryall.sh /root/final > /root/tryall.out 2>&1 < /dev/null &`. Started again, it skips what is done.
 At "ALL TRIED": only `/root/final/tryall.txt` and `/root/final/blind/` (winners taken out; check that none is left) go to `raw/final_trial/`. Never push or open `keep/`, `final1.trial/`, `logs/`; delete them when the builder has confirmed the trial is done. On FAILED: let it end, then send `tryall.txt` and the last 40 lines of `run.txt`, mend nothing.
 
