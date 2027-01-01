@@ -100,7 +100,7 @@ Bar odds (Dec 29): [`FINAL_TEST.md`](FINAL_TEST.md).
 - Not allowed without a new word from the owner: money, rented hardware, more ladder play, pull requests, merging.
 
 ## Standing rules
-- Frozen versions are met only in the final test, with two exceptions: Salamence v1.6 is also the opponent of our strength tests (Dec 29, `g4`'s to come), and track 2 tries the final test's programs once with about 40 games against all five, whose results nobody sees (the manager, Jan 1, 21:32). Never in anything fitted: no v1.4 replies, no frozen Metagross network n122. Older Metagross n76, older Salamence and Dragonite v1.8 are allowed.
+- Frozen versions are met only in the final test, with two exceptions: Salamence v1.6 (or its network in the simulator) is also what our own matches are played against (the check of `r8` and the strength test on Dec 29, the ladder-steps check, `g4`'s strength test to come), and track 2 tries the final test's programs once with about 40 games against all five, whose results nobody sees (the manager, Jan 1, 21:32). Never in anything fitted: no v1.4 replies, no frozen Metagross network n122. Older Metagross n76, older Salamence and Dragonite v1.8 are allowed.
 - On/off tests of base changes use Salamence v1.3's settings on both sides, then a check with v1.4's.
 - A candidate's first Showdown match uses the 6.8 s preview. Any match rule is sent before its first game. `J0.5` stays dropped.
 - No two timed matches share cores and nothing computes beside a timed one. No test cut short, one look. After a restart only unfinished pairs are replayed (check half-written last lines). Log times from `date -u`.
