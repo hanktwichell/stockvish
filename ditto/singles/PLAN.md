@@ -454,3 +454,7 @@ This is a softer test than the networks had, and it is said so wherever 1.7 is d
   Worth, on 1,000 fresh teams (`mates`): a shown set 2.059 -> **2.048 bits**, the next unseen species 8.70 -> **8.52 bits**. Small: no match of a size played here could show it. Without it the games are as before, move for move.
   **Rule, before its match** (`ma1.sh`: 400 lines, one run of 6,600 s, seeds 18000-18003; 16 trial games seen and not counted): the case is the bits, the match only looks for harm. It goes into the next version unless its whole 95% range is below 50%. It is no version by itself, and no gain in rating is claimed for it.
 - `ma1` was cut off by a restart of the machine some ten minutes in, with no figure seen; begun again from the start at 11:42 UTC, same seeds, same rule.
+
+### `ma1` read: no harm told apart (Jan 1, 13:32 UTC)
+
+`mates=1` against 1.6's settings at 400 lines: **49.2% ±1.4 (3,844 games, [47.8, 50.6])**, equal time a choice. The range is not wholly below 50%, so by the rule `mates=1` goes into the next version. The middle is below 50%: the match does not show a gain, and up to some 15 rating points of loss are not ruled out. It rests on the bits alone. No version by itself; 1.6 stays on the ladder.
