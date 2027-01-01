@@ -38,12 +38,14 @@ A new session can take over from here. Rules: `candidate/tracks/README.md`, all 
 - **Hourly copy** of the unfinished files (order of Jan 1, 18:19 UTC), to `candidate/tracks/6/raw/hourly/`: `/root/hourly.sh` is `candidate/tracks/port/hourly.sh` at `1d5d3fa2d89a848d946aab1a79e577b88e560e07`. `rm -f /root/hourly.stop`, set `TRAIL` to the closing lines of a commit, then `setsid nohup bash /root/hourly.sh track:6 "/root/t1port/switcher2/switcher2.9.*" > /root/hourly.txt 2>&1 < /dev/null &`. Only for a lost machine; what is read in the end is the runner's own file.
 - **Spare runs:** runs 4564 to 4719 (track 4, `a9cbaaaf6`) added to both files at 19:52 UTC, 3,120 games each, program not stopped. My program skips them; nothing more to do. If a lost machine's copies lack them, add them again with `spare_add.py` (`candidate/tracks/port/` on `claude/youthful-thompson-ap1qo2`): `FILE.xz TARGET 4564 4720 20`.
 
-## After my part: 44 runs for helper 4 (order of Jan 1, 19:25 UTC; plan in `candidate/docs/LOG.md` at `8eda3d9595`)
-Runs 2164 to 2207, wanted before 23:45 UTC. Queued at 19:26, starts by itself after `ALL DONE` (`/root/hand`: `git worktree add --detach /root/hand bdad724950`):
+## After my part: 24 runs for helper 4 (order of Jan 1, 19:25 UTC, cut from 44 at 20:50; plan in `candidate/docs/LOG.md`)
+Runs 2164 to 2187 (track 3 takes 2188 to 2207), wanted before 23:25 UTC. Queued again at 20:51, starts by itself after `ALL DONE` (`/root/hand`: `git worktree add --detach /root/hand bdad724950`):
 
-    setsid nohup bash -c 'until grep -q "ALL DONE" /root/t1port/switcher2/switcher2.9.status; do sleep 15; done; sleep 30; CHUNK=48 bash /root/hand/candidate/tracks/port/spare.sh /home/user/vgc-engine/candidate/tracks/port switcher2 2164 2208 /root/spare' > /root/spare4.txt 2>&1 < /dev/null &
+    setsid nohup bash -c 'until grep -q "ALL DONE" /root/t1port/switcher2/switcher2.9.status; do sleep 15; done; sleep 30; CHUNK=24 bash /root/hand/candidate/tracks/port/spare.sh /home/user/vgc-engine/candidate/tracks/port switcher2 2164 2188 /root/spare' > /root/spare4.txt 2>&1 < /dev/null &
 
-It must say "same program ...". Watch `/root/spare4.txt`. After "ALL PLAYED", at once: the two `.xz` from `/root/spare/spare/`, unopened, into `candidate/tracks/6/raw/spare/`, commit, push, message the builder the commit and the two sha256. The hourly copy also covers this job (second pattern `"/root/spare/spare/switcher2.2164-2208.*.txt"`).
+It must say "same program ...". Watch `/root/spare4.txt`. After "ALL PLAYED", at once: the two `.xz` from `/root/spare/spare/`, unopened, into `candidate/tracks/6/raw/spare/`, commit, push, message the builder the commit and the two sha256. The hourly copy also covers this job (second pattern `"/root/spare/spare/switcher2.2164-*.txt"`).
+
+The machine restarted about 20:39 UTC; `switcher2`, the queued job and the hourly copy were started again with the same commands at 20:40.
 
 ## At `ALL DONE` (the status file; only then does the branch hold the same bytes)
 1. One message to the builder. 2. The spare job above. 3. `touch /root/hourly.stop`. 4. The fault search again, with the command below.
