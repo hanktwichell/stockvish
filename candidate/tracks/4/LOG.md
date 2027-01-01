@@ -18,3 +18,7 @@
   **The reader was mended after the raw files were in, before any gain was seen.** It took the first line of a position for the judge's, which is wrong when judge and long runs share a file; it stopped with an error after the line with the counts. One line changed (c376b89e5), checked on made-up runs in that same layout.
   **Limits as on the page:** the network itself is the judge, sound replies only, open sheets, no replacements.
 - **Dropped:** causes 1 to 4. The real test (seeds 945000 up) was not run; those seeds are unused.
+- **Dec 30 to Jan 1. Jobs for the builder, no score read here.** `cleang` 1 to 20: 2,000 games, no fault, slowest move 2,229 ms, preview 6,906. `cleann` 4 to 6: 300 games, no fault, 2,172 and 6,865 ms, at most 275 MB. The copy's entry test, runs 4 to 7 (aeff25b6a), and the judge's second part (74e8e1353): played and pushed.
+- **Jan 1, 03:01 UTC.** Fault search `cleanh` starts at unit 2201. Paused 07:36 to 07:46 and since 14:03 (after 2231) for other jobs; no fault in 3,100 games.
+- **Jan 1, 07:37 to 07:46 UTC.** Speed of the two fooling tests (da6f5c7f1, `SPEED=1`, program c2ea87dbb2ca), 4 runs of 2 games at once: copy 97 s against the twin, 91 s against the reader; student 96 and 97 s. Check sums d0a9c34e1ae5717a, 7b1aea908ca99cd6, 1c079bc722653162, 980bd6576943d7cb.
+- **Jan 1, 14:04 UTC.** Spare runs of `switcher2` for slower machines: 4124 to 4247 done 16:32 (e316d231d), then 4564 to 4719. Since 18:19 hourly copies of unfinished runs.
