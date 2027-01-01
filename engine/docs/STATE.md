@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-01 20:40 UTC
+Updated: 2027-01-01 21:47 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -42,6 +42,10 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- **2027-01-01 21:47 UTC: v1.17's ladder round with the new Team S is finished: 151-99** (performance 2089 ±45; round 2 with d-00 runs since about 21:42). The integrator's fit: +1 ±81 points against v1.16 (143-109),
+  -102 ±90 against v1.14.1 (184-68, other opponents): no gain over v1.16, and v1.14.1's round is still the best with this team. The player who is a third of today's games: v1.17 61-49, v1.16 39-37, v1.15 57-14, v1.14.1 4-0.
+  Without that player: v1.14.1 180-68 (73%), v1.15 119-60 (66%), v1.16 104-72 (59%), v1.17 90-50 (64%), so that player explains only part of it. v1.15 chose its own moves; with d-00 it had
+  46-47 against the same player where v1.16 had 54-21, so the 57-14 is no case for those moves.
 - **2027-01-01 20:40 UTC: the field we tune on was out of date; both lead teams are retuned on today's** (`/home/user/cache/v14/f6/`: `go.sh` rebuilds the lists, `tune.sh` starts when they and the
   memory match are done; rerun to resume, then `tuned`). One player with Basculegion / Kingambit / Raichu / Salamence / Sneasler / Sylveon is 33% of all our bots' normal-ladder games since Dec 30 (7,436 games);
   five lists are 70%. Our copy of that one (`tools/swarm/now/f53`) came from 21 games and has wrong items (Choice Scarf for a Kasib Berry, Life Orb for a Chople Berry) and moves. Only tuning and tests used it:
