@@ -1,5 +1,5 @@
 {
- "updated": 1798817586,
+ "updated": 1798818191,
  "ref": "d15",
  "engines": [
   {
@@ -23,12 +23,22 @@
   {
    "key": "s17",
    "name": "Salamence v1.7",
-   "elo": 1942,
+   "elo": 1943,
    "pm": 22,
-   "ladder": 523,
+   "ladder": 528,
    "matches": 11250,
    "only": 2237,
    "onlypm": 33
+  },
+  {
+   "key": "gg4",
+   "name": "Garchomp test build 2",
+   "elo": 1942,
+   "pm": 69,
+   "ladder": 200,
+   "matches": 0,
+   "only": 2189,
+   "onlypm": 54
   },
   {
    "key": "s14",
@@ -39,16 +49,6 @@
    "matches": 13500,
    "only": 2090,
    "onlypm": 24
-  },
-  {
-   "key": "gg4",
-   "name": "Garchomp test build 2",
-   "elo": 1939,
-   "pm": 69,
-   "ladder": 197,
-   "matches": 0,
-   "only": 2185,
-   "onlypm": 54
   },
   {
    "key": "s13",
@@ -123,10 +123,10 @@
    "name": "Dragonite v1.17",
    "elo": 1908,
    "pm": 22,
-   "ladder": 159,
+   "ladder": 163,
    "matches": 9000,
-   "only": 2081,
-   "onlypm": 56
+   "only": 2084,
+   "onlypm": 55
   },
   {
    "key": "d113",
@@ -153,9 +153,9 @@
    "name": "Tyranitar v1.14",
    "elo": 1900,
    "pm": 21,
-   "ladder": 926,
+   "ladder": 931,
    "matches": 15750,
-   "only": 2099,
+   "only": 2098,
    "onlypm": 24
   },
   {
@@ -171,7 +171,7 @@
   {
    "key": "t110",
    "name": "Tyranitar v1.10",
-   "elo": 1872,
+   "elo": 1873,
    "pm": 20,
    "ladder": 425,
    "matches": 9000,
@@ -181,7 +181,7 @@
   {
    "key": "d19",
    "name": "Dragonite v1.9",
-   "elo": 1865,
+   "elo": 1866,
    "pm": 20,
    "ladder": 501,
    "matches": 11250,
@@ -191,7 +191,7 @@
   {
    "key": "t19",
    "name": "Tyranitar v1.9",
-   "elo": 1862,
+   "elo": 1863,
    "pm": 20,
    "ladder": 269,
    "matches": 6750,
@@ -211,7 +211,7 @@
   {
    "key": "d18",
    "name": "Dragonite v1.8",
-   "elo": 1848,
+   "elo": 1849,
    "pm": 18,
    "ladder": 1043,
    "matches": 11250,
@@ -223,7 +223,7 @@
    "name": "Metagross v0.5",
    "elo": 1845,
    "pm": 22,
-   "ladder": 413,
+   "ladder": 429,
    "matches": 6750,
    "only": 1936,
    "onlypm": 35
