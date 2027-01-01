@@ -57,6 +57,8 @@ Metagross v0.5 replaced v0.4 on the normal ladder that day. It has a network of 
 In its own tests without AMX the new network won 52.5% (± 1.3) against the old one. It wasn't tested with open sheets, so v0.3's matches stay the current ones there.
 The ladder's machine has had AMX since December 31, 2026. We still play without it, so the scores compare with the earlier rounds.
 
+- **Dragonite v1.17 beat Metagross v0.5 1,299-951 (Metagross 42.3% ± 2.1) with closed sheets.** v0.5 did 5.8 points better (± 2.8) than v0.4 did. See `results/metagross25/RESULTS.md`.
+
 ## Dragonite v1.17 against the newest versions, closed sheets, without AMX
 
 Played December 31, 2026 and January 1, 2027: Dragonite v1.17 (`9b7b26e7`) against Salamence v1.7 (`a8775b4b`), Tyranitar v1.14 (`fa6ba893`) and Metagross v0.4 (`ef59aac2`), 2,250 games with closed sheets each, played like the rounds below.
