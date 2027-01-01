@@ -4060,3 +4060,7 @@ The go waits for the trial on a machine with AMX and for the manager's own made-
 **21:33 UTC, Jan 1: the manager allows the final test's trial once, unseen; part 1 gets its second spare runs.**
 - The manager's conditions stand in `DECISIONS.md`, `tracks/README.md` and `FINAL_TEST_DETAILS.md`. New: [`../final/blind.py`](../final/blind.py), which takes the winners out of counted, void and begun games and cuts battle logs at the last turn; it ends with an error if one is left. Tried on units of our own clean games and one of the strength test with a battle log in it. `tryall.sh` runs it at the end; only its folder `blind` is pushed.
 - Track 2's runs 792 to 823 for part 1 (commit cbff346ac4): complete, 640 games an arm, sums `fa9f79a6`, `3000b444`; ordered into helper 1's files at 21:34. Track 2 plays 1268 to 1295 now.
+
+**21:35 UTC, Jan 1: part 1 has all its spare runs; part 3's last ones are ordered.**
+- Helper 1 added 792 to 823 (both sums right, 640 games an arm, program not stopped).
+- Track 4's runs 1740 to 1783 for part 3 (commit 29039188ae): complete, 880 games an arm, sums `9643bff3`, `036c2cac`; ordered into helper 3's files. Track 4 plays 4076 to 4123 for part 8 now, about 22:30.
