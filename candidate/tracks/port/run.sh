@@ -4,7 +4,7 @@
 # Parts belong to branches: 0 claude/garchomp-track-1, 1 to 8 claude/garchomp-helper-1 to 8, 9 claude/garchomp-track-6. A helper names HUBW, its work folder whose keep/ holds everything on its branch (hub.py rebuilds the branch from it).
 # Makes the bench and the program, plays a small fixed set and stops if it comes out differently here (TRY=1: ends there), then plays whole runs, each with both arms on this machine. Goes on after a stop. Shows no score.
 # Raw files go unread to the machine's own branch every hour and at the end. ALL DONE is written only once the branch holds the same bytes as this machine.
-set -e; cd "$(dirname "$0")"; H=$PWD; G=${1:?}; K=${2:?}; W=${3:?}; V=; unset STEPS SHOW KEEP; [[ $W = /* && ${4:-/} = /* ]] || { echo "WORKDIR and HUBW as full paths, please"; exit 1; }; mkdir -p "$W"; W=$(cd "$W" && pwd); [ $(nproc) -ge 4 ]; [[ $K =~ ^[0-9]$ ]]
+set -e; cd "$(dirname "$0")"; H=$PWD; G=${1:?}; K=${2:?}; W=${3:?}; V=; unset STEPS SHOW KEEP PV ALL PLACE AUDIT FOG; [[ $W = /* && ${4:-/} = /* ]] || { echo "WORKDIR and HUBW as full paths, please"; exit 1; }; mkdir -p "$W"; W=$(cd "$W" && pwd); [ $(nproc) -ge 4 ]; [[ $K =~ ^[0-9]$ ]]
 RO=$(git rev-parse --show-toplevel)
 case $K in 0) ME=claude/garchomp-track-1;; 9) ME=claude/garchomp-track-6;; *) ME=claude/garchomp-helper-$K;; esac
 if [ $K = 0 ] || [ $K = 9 ]; then [ "$(git branch --show-current)" = $ME ] || { echo "part $K is played on $ME, this checkout stands on '$(git branch --show-current)': git checkout $ME, or take your own part"; exit 1; }
@@ -19,8 +19,8 @@ grep -q amx_tile /proc/cpuinfo && grep -q avx512_vnni /proc/cpuinfo || { echo "n
 bash setup.sh $W/target $W/nets > $W/setup.txt 2>&1 || { tail -5 $W/setup.txt; exit 1; }; grep -q Finished $W/setup.txt || { tail -5 $W/setup.txt; exit 1; }; P=$W/target/release/track1; export NETS=$W/nets
 foe() { local c="sal:$H/../../lab/w/mg/salamence/nets/ladder.bin:policy=1:floor=0:pfloor=0:pv=$2"; case $1 in drawer) echo "sal:$NETS/a64.bin:policy=1:floor=0:pfloor=0:pv=$2";; ceil1) echo "mg:$NETS/n76.bin:steps=$3:floor=1:pfloor=0.15:pv=$((3 * $2))";; ceil2) echo "sw:$NETS/a64.bin:steps=$3:pv=$((3 * $2)):people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:learn=1:floor=1:pfloor=1";; copy2) echo "$c";; switcher2) echo "turn;3;mg:$NETS/n76.bin:steps=$3:floor=1:pfloor=0.15:pv=$2;$c";; *) echo "stage $1" >&2; exit 2;; esac; }
 # the same program? previews without a clock, 60 steps, trial seed; everything but the seconds
-# same.sum: line 1 the old learner, which must still play the games ../1 demanded of it; line 2 the form that sees only the log
-C=$(mktemp -d $W/same.XXXX); Y=$(for a in learn seen; do for g in drawer switcher2; do PV=0 $P play $a same "$(foe $g 0 60)" 60 4 5 4 910990 $C/$a.$g; done; for g in drawer switcher2; do sort -n -k1,1 -k2,2 $C/$a.$g; done | sed 's/ | [0-9 ]*$//' | awk '{$6=""; print}' | sha256sum | cut -c1-16; done)
+# same.sum: line 1 the old learner, which must still play the games ../1 demanded of it; lines 2 and 3 the two arms, which see only the log
+C=$(mktemp -d $W/same.XXXX); Y=$(for a in learn seen twin; do for g in drawer switcher2; do PV=0 $P play $a same "$(foe $g 0 60)" 60 4 5 4 910990 $C/$a.$g; done; for g in drawer switcher2; do sort -n -k1,1 -k2,2 $C/$a.$g; done | sed 's/ | [0-9 ]*$//' | awk '{$6=""; print}' | sha256sum | cut -c1-16; done)
 [ "$SUM" != 1 ] || { echo "$Y"; exit 0; }; [ "$Y" = "$(cat same.sum)" ] || { echo "PLAYS DIFFERENTLY: $Y, wanted $(cat same.sum)"; exit 1; }; [ "$TRY" != 1 ] || { echo "same program"; exit 0; }
 read -r _ R T _ Z < <(grep "^$G " size.txt); [ -n "$Z" ]; N=$((R / 10)); [ $((N % 4)) = 0 ]
 # nothing heavy beside it: over ten seconds the machine must be nine tenths idle
