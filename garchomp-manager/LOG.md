@@ -1483,3 +1483,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **copy2:** all ten parts run, last pushes 09:24 to 10:59, no score opened. My recount program is ready.
 - **Ladder:** `g4` has its row on the Elo page: 1956 ± 83 after 117 games; `g3` 1948 ± 63. Level within the margins, few opponents, all bots; not a strength claim, nothing is chosen by it.
 - **Fault search** of the ladder program without tiles: units to 2018 clean, by the builder's log.
+
+## 2027-01-01 13:51: copy2 HOLDS, switcher2 starts
+- **Question:** does the learner lose anything against a player who copies people's play, 100 games on the same sixes? Rule: lower 95% end of learner less twin at least -1, one look.
+- **Result:** +0.355 ± 0.264 [0.091, 0.619], 80,000 games a side, 800 runs. Recounted by me from raw (`9a8312459` on track 1's branch, equal to the ten machines' files): none missing or double; the spare runs of parts 4, 5 and 9 byte for byte the same.
+- Described only: games 1 to 20 -0.28 ± 0.52, 21 to 50 +0.47 ± 0.47, 51 to 100 +0.54 ± 0.35. Both sides win about 93% here, so it says "no harm", little more.
+- **Decision:** goes on. `switcher2` was ordered at 13:52 on 14 machines, split fixed beforehand (`SWITCHER2.md`, `bdad72495`), read about 00:30 to 01:30 UTC; same rule. The builder puts the whole road into the Jan 8 build at 20 in 100.
