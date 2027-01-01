@@ -145,3 +145,7 @@ earlier 4,933 games showed no difference, so expect a small gain, if any. The co
 - 2027-01-01 02:05 UTC: **The look stays in v1.16 and v1.17.** v1.16 without it scored 624-576 against v1.16, under the 634 of 1,200 set before the
   match. The result leans against the look without settling it (52.0 ±2.8%), while v1.17, with twice as much of it, scored 618-582 closed and
   595-605 open. Between engines its effect is too small for matches of this size; its case rests on ladder games.
+
+- 2027-01-01 11:14 UTC: **No better judge of positions for now.** Garchomp's check (2,000 games) showed no gain from picking by 2,000 quick games a move (-0.87 ±4.76
+  points a game). The next idea studied is reading the opponents our bots keep meeting, turn by turn, because they are most of the
+  ladder's games. It becomes a version only if it beats v1.17 by a rule written before the test.

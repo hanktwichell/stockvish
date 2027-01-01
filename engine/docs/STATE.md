@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-01 05:10 UTC
+Updated: 2027-01-01 11:14 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,14 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- 2027-01-01 11:14 UTC: **Garchomp's "perfect judge" check is done and dropped** (its log, branch `claude/youthful-thompson-ap1qo2`, 07:59 UTC): among three moves a
+  turn, the one 2,000 quick games prefer was worth -0.87 ±4.76 points a game against a one-second search's own (needed 7.2). It
+  doesn't show that our judge is perfect; it gives no reason to spend machine time on a better one now.
+- 2027-01-01 11:14 UTC: **Studied for the next version: the opponents we keep meeting.** Since Dec 25, of 20,041 recorded normal-ladder games by all our bots,
+  five opponents are 50% and twenty are 90%. Question: how much do an opponent's own earlier games tell about their next
+  action, over what everybody does with that team? `pers.py` (local) measures it in time order; no result yet.
+- v1.17's first ladder round: 53-41 after 94 games at about 11:10 UTC. This machine's disk filled up at 09:11 UTC; build leftovers removed.
 
 - 2027-01-01 05:10 UTC: **v1.16's ladder round with d-00 is finished: 172-79** (68.5%; one game over 250). v1.14.1 had 181-69, v1.15 152-98. `ladder_fit.py`: +26 ±75
   points against v1.14.1, +145 ±71 against v1.15 (intervals too narrow). On the 4 opponents shared with v1.14.1: -3.7 points a game (-8.4 to
