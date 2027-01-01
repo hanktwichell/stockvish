@@ -1574,3 +1574,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Deciding match's runner:** would have ended after the first run without a void game; mended, track 3 tries again. Still no go.
 - **Not checked by me:** that the two program files with different sums come from the same source (track 2's comparison).
 - **Decision:** trial accepted; unblinded files to be deleted after track 2's last reading.
+
+## 2027-01-01 23:32: both gaps closed; a repair rule for the final test goes to the owner
+- **Evidence:** `d6424ae0d2` read by me. The runners' sums are written at the freeze and asked for before every unit; without them the real test doesn't start. Starts stopped from outside are listed beside the result; nothing is stopped or changed by it. Made-up cases for both: builder runs them at about 23:40, not seen by me yet.
+- **New text "A repair during the test":** the manager decides on repairs of the match program that can't have touched a game; finished units stand; anything else goes to the owner. It loosens "one frozen commit", so it is a change of the final test. **Decision:** a proposal until the owner says yes; until then every such repair goes to the owner.
+- **Deciding match's runner:** second trial through (48 games, no fault, builder's word, `b01712c27`); 12 hours on ten machines. No go before the earlier stages.
