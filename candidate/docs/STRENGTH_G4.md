@@ -30,5 +30,5 @@
 - [ ] teams counted and drawn once; their sha256 in `pairs.py`
 - [ ] the list of all 8,000 pairs: none comes back within a memory
 - [ ] a trial on every machine (`strength2try`, development teams, no score)
-- [ ] every machine's `g4` program among those of the clean games
+- [x] every machine's `g4` program among those of the clean games: `pairs.sh` asks before every unit's first game (`../final/programs.txt`; Jan 1, 23:22)
 - [ ] the manager's go, with the commit

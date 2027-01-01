@@ -2,10 +2,11 @@
 """madeup.py: tries pairs.py on invented results of the job strength2: what must be counted, stopped and refused. No real game in it."""
 import json, os, random, re, subprocess, sys, tempfile, copy, tarfile, io
 H = os.path.dirname(os.path.abspath(__file__)); rnd = random.Random(5); src = open(f'{H}/pairs.py').read(); TEAMS = re.search(r"'strength2': dict\(.*?teams='([^']*)'\)", src).group(1); BASIC = re.search(r"BASIC = '([^']*)'", src).group(1)
+PROG = next(l.split()[1] for l in open(f'{H}/../final/programs.txt') if l.startswith('g4 '))
 def make():
     U = {}
     for u in range(1, 81):
-        m = dict(job='strength2', unit=u, sheets='cts' if u % 2 else 'ots', ms=2000, again=700, seed=f'strength2{u}', pairs=100, notiles='', new=['dcc70495', 'aaaaaaaa', BASIC + ':w8=1'], old=['46a47ab6', 'bbbbbbbb', BASIC], teams=TEAMS, runner='r')
+        m = dict(job='strength2', unit=u, sheets='cts' if u % 2 else 'ots', ms=2000, again=700, seed=f'strength2{u}', pairs=100, notiles='', new=['dcc70495', PROG, BASIC + ':w8=1'], old=['46a47ab6', 'bbbbbbbb', BASIC], teams=TEAMS, runner='r')
         U[u] = {'match.json': m, 'clock.jsonl': [{'start': 1000}, {'from': 5000, 'to': 5600, 'gap': 600, 'forward': 600}], 'begun.0.jsonl': [dict(pair=p, g=g, **({'first': 'new'} if g else {})) for p in range(100) for g in (0, 1)],
             'games.0.jsonl': [dict(pair=p, g=g, teams=[f'a{p}', f'b{p}'][::1 - 2 * g], p1='new', winner='new' if rnd.random() < .53 else 'old', turns=8, at=[2000 + 100000 * (2 * p + g), 90000 + 100000 * (2 * p + g)], seconds=88, slow=[2100, 2200], slowPv=[6900, 6900], moves=[9, 9], trouble={'new': {}, 'old': {}}) for p in range(100) for g in (0, 1)]}
     return U
@@ -36,4 +37,10 @@ died = lambda U, **x: U[7]['begun.0.jsonl'].__setitem__(slice(8, 8), [dict(pair=
 case('the runner breaks in a player: no score', lambda U: died(U, side='old'), ['unit 7 pair 4 game 0: the runner broke by itself, in the player of old: made up', 'STOPPED: no score'], [NUM]); case('it breaks in neither: no score', died, ['in the player of neither side', 'STOPPED: no score'], [NUM])
 case('the same, explained: a score, and one without this pair', lambda U: died(U, side='new'), [NUM, 'without the 1 pairs'], ['STOPPED'], EXPLAINED='page.md')
 case('a pair stopped from outside: shown, no stop', lambda U: U[7]['begun.0.jsonl'].insert(8, dict(pair=4, g=0)), [NUM, 'unit 7 pair 4: begun 2 times, stopped from outside', 'or the runner: 0'], ['STOPPED'])
+case('a program file that played no clean games', lambda U: U[7]['match.json']['new'].__setitem__(1, '71dc3f79'), ['no program file of g4'], [NUM]); case('other teams in one unit', lambda U: U[7]['match.json'].update(teams='b99b4aa1'), ['not what the rule says'], [NUM]); case('two units, one seed', lambda U: U[7]['match.json'].update(seed='strength29'), ['another match'], [NUM])
+def ask(name, want, **change):      # what pairs.sh asks before the first game of a unit
+    global ok, n; m = {**B[7]['match.json'], **change}
+    with tempfile.NamedTemporaryFile('w', suffix='.json') as f: json.dump(m, f); f.flush(); p = subprocess.run([sys.executable, f'{H}/pairs.py', f.name, 'strength2', 'check'], capture_output=True, text=True)
+    good = (p.returncode == 0) == want; ok += good; n += 1; print('right' if good else 'WRONG', '| before the first game:', name)
+new = B[7]['match.json']['new']; ask('as the rule says', True); ask('a program nobody knows', False, new=[new[0], '71dc3f79', new[2]]); ask("g3's program", False, new=[new[0], 'f1a46446', new[2]]); ask('another network', False, new=['46a47ab6', *new[1:]]); ask('other teams', False, teams='b99b4aa1'); ask('a unit too many', False, unit=81, seed='strength281'); ask('open for closed', False, sheets='ots'); ask('another seed', False, seed='strength28')
 print(ok, 'of', n, 'right'); sys.exit(ok != n)

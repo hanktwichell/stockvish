@@ -6,6 +6,13 @@ WANT = {'strength1': dict(new=['dcc70495', BASIC + ':w8=1'], old=['46a47ab6', BA
         'strength2': dict(new=['dcc70495', BASIC + ':w8=1'], old=['46a47ab6', BASIC], ms=2000, again=700, pairs=100, units=80, teams='NOT YET'),   # g4 against Salamence v1.6, 99%: docs/STRENGTH_G4.md; the teams' sha256 is written at the draw, before the first game
         'repair1': dict(new=['dcc70495', BASIC + ':w8=1'], old=['dcc70495', BASIC + ':w8=1'], ms=1000, again=700, pairs=50, units=160, teams='b99b4aa1'),   # g4 (track 3's repairs) against g3: the programs differ, nothing else; line 49
         'cleanr': dict(new=['dcc70495', BASIC + ':w8=1'], old=['dcc70495', BASIC + ':w8=1'], ms=2000, again=700, pairs=50, units=None, teams='b99b4aa1')}
+def take(m, u, J):
+    """everything a unit's match.json must say; pairs.sh asks the same before the first game of every unit of strength2"""
+    W = WANT[J]; assert (m['job'], m['unit']) == (J, u) and m['sheets'] == ('cts' if u % 2 else 'ots') and (J != 'strength2' or m['seed'] == f'{J}{u}'), f'unit {u}: another match'; assert W['units'] is None or 1 <= u <= W['units'], f'unit {u}: too many'
+    assert [m['new'][0], m['new'][2]] == W['new'] and [m['old'][0], m['old'][2]] == W['old'] and m['teams'] == W['teams'] and all(m[k] == W[k] for k in ('ms', 'again', 'pairs')), f'unit {u}: not what the rule says: {m}'
+    assert (m['new'][1] != m['old'][1] if J in ('repair1', 'strength2') else m['new'][1] in OURS and (W['new'] == W['old']) == (m['new'][1] == m['old'][1])), f'unit {u}: programs {m["new"][1]} and {m["old"][1]}'
+    assert J != 'strength2' or ['g4', m['new'][1]] in [l.split()[:2] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../final/programs.txt'))], f'unit {u}: {m["new"][1]} is no program file of g4 that played clean games (final/programs.txt)'
+if sys.argv[3] == 'check': m = json.load(open(sys.argv[1])); take(m, m['unit'], sys.argv[2]); sys.exit()      # MATCH.JSON JOB check: will the one look take this unit?
 D, J, U = sys.argv[1], sys.argv[2], int(sys.argv[3]); R = {}; same = set(); seeds = set(); bad = {s: collections.Counter() for s in ('new', 'old')}; slow = collections.Counter(); moves = 0; cut = []; run = set(); faults = []; theirs = set(); broke = set(); void = []; W = WANT[J]; assert W['units'] in (None, U), 'another number of units'
 Z = 257.6 if J == 'strength2' else 196   # the second strength test counts at 99%
 def ci(x): n = len(x); m = sum(x) / n; return 100 * m, Z * math.sqrt(sum((a - m) ** 2 for a in x) / (n - 1) / n)
@@ -13,9 +20,8 @@ def say(name, x, k=2): m, e = ci(x); print(f'{name}: {m:.2f} ± {e:.2f} [{m - e:
 for u in range(1, U + 1):
     with tarfile.open(f'{D}/{J}.{u}.txz') as t:
         m = json.load(t.extractfile(f'{u}/match.json')); g, b = [[json.loads(l) for n in t.getnames() if n.startswith(f'{u}/{k}.') for l in t.extractfile(n).read().decode().splitlines()] for k in ('games', 'begun')]
-    assert (m['job'], m['unit']) == (J, u) and m['seed'] not in seeds and m['sheets'] == ('cts' if u % 2 else 'ots'), f'unit {u}: another match'; seeds.add(m['seed']); same.add(json.dumps([m['new'][0], m['new'][2], m['old'][0], m['old'][2], m['ms'], m['again'], m['pairs'], m['teams']])); p = {}
-    assert [m['new'][0], m['new'][2]] == W['new'] and [m['old'][0], m['old'][2]] == W['old'] and m['teams'] == W['teams'] and all(m[k] == W[k] for k in ('ms', 'again', 'pairs')), f'unit {u}: not what the rule says: {m}'
-    assert (m['new'][1] != m['old'][1] if J in ('repair1', 'strength2') else m['new'][1] in OURS and (W['new'] == W['old']) == (m['new'][1] == m['old'][1])), f'unit {u}: programs {m["new"][1]} and {m["old"][1]}'; run.add(m.get('runner')); N = collections.Counter((x['pair'], x['g']) for x in b if 'died' not in x)
+    take(m, u, J); assert m['seed'] not in seeds, f'unit {u}: a seed twice'; seeds.add(m['seed']); same.add(json.dumps([m['new'][0], m['new'][2], m['old'][0], m['old'][2], m['ms'], m['again'], m['pairs'], m['teams']])); p = {}
+    run.add(m.get('runner')); N = collections.Counter((x['pair'], x['g']) for x in b if 'died' not in x)
     assert J not in ('strength1', 'strength2', 'repair1') or (m.get('runner') and len(N) == 2 * m['pairs']), f'unit {u}: no record of its starts'
     for x in g:
         k = x['pair'], x['g']; assert k not in p, (u, k); p[k] = 0.5 if x['winner'] is None else float(x['winner'] == 'new'); moves += sum(x['moves'])

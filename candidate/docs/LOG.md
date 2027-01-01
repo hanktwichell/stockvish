@@ -4120,3 +4120,8 @@ with a fault. `so_far.txt` has shown it since 3,400 games; I had overlooked it i
 - **What the final report must say** is in `FINAL_TEST_DETAILS.md`, with the true numbers: 32 games of ours against the fixed opponents (two more void), 8 of Salamence v1.6 against the simple players.
 - **`switcher2`:** the last spare job is in: track 6 had played 2164 to 2187 (done 23:16; commit e57b4b6085, sums `85beeb93` twin, `ff926c2b` seen, 480 games an arm, complete); helper 4 added them (23:17), program not stopped. All parts now have all their spare runs.
 - **Fault search here:** unit 2050 without a fault: 46 units, 4,600 games. It stops after unit 2051 for `madeup.py` and goes on afterwards.
+
+**23:21 UTC, Jan 1: the same guard for `g4`'s strength test (Jan 3).**
+- `match/pairs.sh` asks `match/pairs.py MATCH.JSON strength2 check` before the first game of every unit whether the one look will take it: networks, settings, teams, seed, sheets, size, and now also `g4`'s program file against [`../final/programs.txt`](../final/programs.txt) (until now a line on the manager's list only, "every machine's `g4` program among those of the clean games"). If not, nothing is played. The rule of the test is unchanged, no game of it has been played.
+- The reader of old matches gives the same numbers as before: `repair1` 50.29 ± 0.69 over 16,000.
+- New cases in `match/madeup.py` (a program without clean games, other teams, one seed twice; eight questions before the first game). It and `final/madeup.py` run as soon as this machine's fault search has ended its unit (about 23:40).
