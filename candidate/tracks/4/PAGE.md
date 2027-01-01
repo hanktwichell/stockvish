@@ -1,4 +1,4 @@
-# Track 4: where things stand (Jan 1, 2027, 19:30 UTC)
+# Track 4: where things stand (Jan 1, 2027, 19:52 UTC)
 
 **My own idea is finished: no.** No cause of points given away by the search reaches 1.0 a game (largest +0.42 ± 0.46), so nothing is built. Result in [`LOG.md`](LOG.md), plan below. Nothing of it is open; seeds 945000 up stay unused. Since then this machine plays jobs the builder sends. **No score of them is read here, ever; raw files are pushed unopened.**
 
@@ -8,8 +8,8 @@ Plan: `candidate/tracks/port/SWITCHER2.md` and, for the last three, `candidate/d
 | Runs | For | State |
 |---|---|---|
 | 4124 to 4247 | part 8, helper 8 | **sent**, e316d231d, `raw/spare/`; checked by the builder |
-| 4564 to 4719 | part 9, track 6 | **playing** since 16:33 UTC, expected end about 19:50 |
-| 3652 to 3695 | part 7, helper 7 | waiting behind it; wanted before 21:55 |
+| 4564 to 4719 | part 9, track 6 | **sent** 19:50, a9cbaaaf6, `raw/spare/` |
+| 3652 to 3695 | part 7, helper 7 | **playing** since 19:50; wanted before 21:55 |
 | 1740 to 1783 | part 3, helper 3 | waiting; wanted before 22:20 |
 | 4076 to 4123 | part 8, helper 8 | waiting; wanted before 23:15 |
 
