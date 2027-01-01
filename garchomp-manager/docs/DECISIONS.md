@@ -104,3 +104,6 @@ Each entry: date (UTC), what, why, who, and the heading in [LOG.md](../LOG.md) w
 - **2026-12-31. The owner approved five changes to the final test** ("yes, i approve all five changes"): Tyranitar v1.13 with 8,000 games in both its matches; the exploiter part in the simulator; any move within 3 s is fine; refusals nobody could foresee are listed, not counted; the student's interval over 15 pairs of runs. Not covered: the ladder part, best of three, money, pull requests, merging, the name. LOG: same heading.
 
 - **December 31, no match of g4 against Salamence v1.7's candidate.** They are the same engine but for the rounding of two networks; 16,000 games (± 0.68) could not show a difference worth acting on.
+
+## 2027-01-01: Garchomp stays on the ladder (the owner)
+"put that early build of garchomp back on stockvish bot. make sure it appears on the elo ladder. as we update garchomp engine, keep replacing the engine playing on the account with the latest version". Covers Stockvish Bot and the normal ladder. A newer build needs a clean 600-game fault check and the timing check on the ladder machine first; each build has its own Elo row.

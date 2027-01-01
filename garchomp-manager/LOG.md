@@ -1378,3 +1378,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence:** branches read at 03:27 to 03:30; no score opened. The builder committed its own counting program before any score (`7ca9f3caa`); I read it: middle of `seen` less twin, +3 or closed, stops on a missing or double game. Nothing else in `candidate/tracks/port` changed since `3024829c5`.
 - **Perfect-judge check:** track 4's part is done and unread, the other three still play. Track 4's idle machine joins the fault search.
 - **Decision:** let it run. Look at helper 7 again at the next check.
+
+## 2027-01-01 04:40: the owner puts the test build back on the ladder
+- **The owner, in this session:** "put that early build of garchomp back on stockvish bot. make sure it appears on the elo ladder. as we update garchomp engine, keep replacing the engine playing on the account with the latest version"
+- **Done:** passed word for word to the integrator and the builder. `g3` goes back on Stockvish Bot's normal ladder, same team, settings and memory, no game limit; a fault still stops it.
+- **Found:** the site's Engine Elo page leaves the test build out by a line in `versus/elo.py` ("no version yet"). Asked the integrator to take it out, with its own row and a sentence saying what the rating rests on.
+- **Decision on updates (mine):** a newer build goes there only as the builder's current candidate, after a 600-game fault check in real Showdown and the integrator's timing check. Each build gets its own row, games aren't pooled. Next is `g4`, when its hand-over page is ready.
+- **Unchanged:** ladder results tune and choose nothing; the final test and the freeze stay as written. The open question about Salamence v1.7 on that account is settled by this: the account is Garchomp's.
