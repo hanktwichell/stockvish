@@ -66,3 +66,7 @@ If it is then still above nothing with its widened range, it goes into a candida
 
 ### Bet 2: a network that learns to play from what a player knows
 Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.
+
+**First look, cheap (`train/worth.py`; rule before its run, 12:55 UTC, Jan 1)**: who wins, from what a player knew with the game so far, against `h9`'s win chance averaged over four guesses. Both may use the two ratings (they say much and are no judgement of the position), so the yardstick is a fit of `h9`'s figure, the ratings' difference and the turn.
+The model starts from `p2`'s weights and learns only a correction to that yardstick, one pass over the same 29,203 games; held-out games as always. Result loss, 95% over whole games. For scale: `h1` over `f4` was 0.010 and won 3 points at equal time, `h9` over 1.6 0.005 and won one at most.
+0.020 or more: what a player knows holds much that guessed worlds lose, and bet 2 is built. 0.010 or less: not by this road. Between: a second look with more games. Weakness: people's games are few and one result each, so a small figure can also mean too few games; the learning curve is looked at for that.
