@@ -1,6 +1,7 @@
 //! `replies GAMES.jsonl SECONDS THREADS SEED LOW HALF JUDGE SPEC...`: how good are players' choices against what people really answer? Ladder replays rated LOW and above (of one half by a hash of the id, as in `people`; 2: all), both sides in turn: each SPEC
 //! chooses for a player at a turn, seeing what the log shows by then (its own hand: what the log shows by the end, the rest guessed; the same for all). Both choose at once, so the other person's reply of that turn stands whatever we choose.
 //! Every serious choice (3% of any SPEC's visits, or the person's own) is then played against that reply, LUCKS times with the same luck, sets as known by the end, and JUDGE searches what follows (150 lines, sets open).
+//! REPLIES_START=N in the environment: begins at the Nth game, to go on with a run cut off.
 //! A line for each: game, rating, turn, side, choices judged; the person's choice (its number, -1 not known); each SPEC's choice; then for each choice: each SPEC's share and win chance, and the judge's sums over the first and the second half of the lucks. `train/scripts/replies.py` adds up.
 use pikapro::*;
 use pikapro_protocol::channel::*;
@@ -14,7 +15,7 @@ type Turn = (Known, [Did; 2]);
 fn main() {
     let a: Vec<String> = std::env::args().collect(); let n = |i: usize| a[i].parse::<u64>().unwrap(); let (most, th, seed, low, half) = (n(2), n(3), n(4), n(5), n(6)); KINDS.store(a[7] == "-", Ordering::Relaxed); let judge = Player::new(&if a[7] == "-" { "rand".to_string() } else { format!("mcts:steer=0.25:iters=150:net={}", a[7]) }); let ps: Vec<Player> = a[8..].iter().map(|s| Player::new(s)).collect();
     let text = std::fs::read_to_string(&a[1]).unwrap(); let mut games: Vec<(u64, u64, String)> = text.lines().filter_map(|l| { let j: serde_json::Value = serde_json::from_str(l).ok()?; let r = j["rating"].as_str().and_then(|r| r.parse().ok()).or(j["rating"].as_u64())?; let h = j["id"].as_str()?.bytes().fold(7u64, |h, b| mix(h ^ b as u64)); (r >= low && (half > 1 || h & 1 == half)).then(|| (h, r, j["log"].as_str().unwrap_or("").to_string())) }).collect();
-    games.sort_by_key(|g| mix(g.0 ^ seed)); eprintln!("{} games", games.len()); pool(); let t0 = std::time::Instant::now(); let next = AtomicUsize::new(0); let out = Mutex::new(()); std::panic::set_hook(Box::new(|_| {})); let bad = AtomicUsize::new(0);
+    games.sort_by_key(|g| mix(g.0 ^ seed)); eprintln!("{} games", games.len()); pool(); let t0 = std::time::Instant::now(); let next = AtomicUsize::new(std::env::var("REPLIES_START").ok().and_then(|x| x.parse().ok()).unwrap_or(0)); let out = Mutex::new(()); std::panic::set_hook(Box::new(|_| {})); let bad = AtomicUsize::new(0);
     std::thread::scope(|sc| for _ in 0..th { sc.spawn(|| { let base = battle(1, 2, 3); let f = Format::gen9_random_battle(); while t0.elapsed().as_secs() < most {
         // four choices of each game, so that many games count; then the games again
         let at = next.fetch_add(1, Ordering::Relaxed); let (g, round) = (at % games.len(), at / games.len()); let (h, rating, log) = &games[g];
