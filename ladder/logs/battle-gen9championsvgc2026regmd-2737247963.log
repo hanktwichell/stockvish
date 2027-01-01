@@ -1,0 +1,142 @@
+|t:|1798773525
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2002
+|player|p2|Opponent|101|1842
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798773533
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-fail|p2b: Metagross|unboost|[from] ability: Clear Body|[of] p2b: Metagross
+|turn|1
+|
+|t:|1798773538
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1b: Gholdengo|Shadow Ball|p2b: Whimsicott
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|move|p2a: Charizard|Heat Wave|p1b: Gholdengo|[spread] p1b
+|-miss|p2a: Charizard|p1a: Salamence
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798773538
+|switch|p1b: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|2
+|
+|t:|1798773543
+|switch|p2a: Metagross|Metagross, L50|100/100
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Whimsicott|Encore|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|162/172|[from] Sandstorm
+|-damage|p2b: Whimsicott|0 fnt|[from] Sandstorm
+|faint|p2b: Whimsicott
+|upkeep
+|
+|t:|1798773549
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798773553
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1a: Salamence|Draco Meteor|p2b: Regidrago|[miss]
+|-miss|p1a: Salamence|p2b: Regidrago
+|move|p1b: Tyranitar|Knock Off|p2a: Metagross
+|-activate|p2a: Metagross|move: Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Tyranitar|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Tyranitar|55/177
+|faint|p1a: Salamence
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Regidrago|84/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798773553
+|switch|p1a: Excadrill|Excadrill, L50, F|187/187
+|turn|4
+|
+|t:|1798773561
+|move|p1a: Excadrill|High Horsepower|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|11/100
+|move|p1b: Tyranitar|Rock Slide|p2a: Metagross|[spread] p2a,p2b
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|-damage|p2b: Regidrago|38/100
+|faint|p2a: Metagross
+|move|p2b: Regidrago|Draco Meteor|p1b: Tyranitar
+|-damage|p1b: Tyranitar|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Tyranitar
+|-damage|p2b: Regidrago|28/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Regidrago|22/100|[from] Sandstorm
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798773566
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|turn|5
+|
+|t:|1798773569
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Excadrill
+|-damage|p1a: Excadrill|77/187
+|move|p2b: Regidrago|Earth Power|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|-damage|p2b: Regidrago|12/100|[from] item: Life Orb
+|
+|win|Opponent
