@@ -955,3 +955,12 @@ v1.6 minus v1.4: **+23 +- 66** points of rating. The rule asked for v1.4 back on
 - With the same team: v1.6 170-80 and 175-75, v1.4 158-92 and 168-82. Ladder fit: +56 +- 64 against v1.6, +17 +- 66 against v1.4 (integrator; the strengths refitted here differ by the same amounts). Neither shows a difference, and the intervals cover games, not the choice of opponents.
 - No sign that the faster machine changed the results: 67.7% before, 69.3% after. The peak came before it.
 - No time-out or crash (integrator). Next: Team A Fake Out, 250 games; v1.4 has 250 with it.
+
+## v1.8: a second opinion from the wide network
+
+The owner, Jan 1: "keep going until v1.8 is built and tested". **The idea:** at equal steps the wide network plays better in battles (`e128` against `c64` 52.4 +- 1.3), at equal time it doesn't, being slower. But a growth step judges about 25 outcomes and grows from one position. So the wide network looks only at that one position: it writes the menus there, and its win chance is mixed into the searched value; the outcomes stay with the narrow one. Cost about 8% of the steps (800 steps: 400 against 378 ms, without tiles 425 against 401, the wide one with 8 bits). Settings `top=FILE:t8=1` and `tw` (share), `tc=1` (share of the correction wide minus narrow instead), `tk` (visits after which the share is halved), `td` (how deep), `tm` (menus). Without `top` the play is as before (40 games with the old and new program: same score and turns). Network: Garchomp's `w4` (`6d5bda3a`), the best wide one there is.
+
+**Screen, set before its games:** 300 steps with it against 325 without, v1.7's battle network with 8 bits, given leads, development teams, seed 9901 for all: 2,400 games each for
+(a) `tw=0.5`; (b) `tw=0.5:tc=1`; (c) menus only (`tw=0`); (d) `tw=0.8:tk=10`; (e) `tw=0.5:td=1`; (f) `tw=0.25`. The two best play 4,800 more on seed 9902. The best of those by both together goes on if that second round alone is above 50; otherwise the idea is closed. The screen picks; it proves nothing.
+
+**Test, rule:** the one picked, 16,000 games on new seeds (9911 to 9918) at the ladder machine's steps, fewer for the candidate by its measured cost, read once at the end. It goes on to a Showdown match if the interval's lower end is above 50.
