@@ -1,0 +1,151 @@
+|t:|1798834262
+|gametype|doubles
+|player|p1|Opponent|backersf|2038
+|player|p2|StockvishTyranitar|265|2051
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798834270
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Volcarona|Volcarona, L50, M|192/192
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798834273
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Volcarona|Protect|p2a: Volcarona
+|-singleturn|p2a: Volcarona|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|196/207
+|move|p1a: Raichu|Zap Cannon|p2a: Volcarona
+|-activate|p2a: Volcarona|move: Protect
+|cant|p2b: Kingambit|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798834275
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Volcarona|Rage Powder|p2a: Volcarona
+|-singleturn|p2a: Volcarona|move: Rage Powder
+|move|p1b: Sneasler|Dire Claw|p2a: Volcarona
+|-damage|p2a: Volcarona|107/192
+|-status|p2a: Volcarona|par
+|-damage|p1b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798834280
+|move|p2a: Volcarona|Rage Powder|p2a: Volcarona
+|-singleturn|p2a: Volcarona|move: Rage Powder
+|move|p1a: Raichu|Zap Cannon|p2a: Volcarona
+|-damage|p2a: Volcarona|23/192 par
+|move|p1b: Sneasler|Close Combat|p2a: Volcarona
+|-resisted|p2a: Volcarona|1
+|-damage|p2a: Volcarona|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|67/100|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|faint|p2a: Volcarona
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Raichu
+|-damage|p1a: Raichu|21/100
+|
+|upkeep
+|
+|t:|1798834282
+|switch|p2a: Dragonite|Dragonite, L50, M|172/172
+|turn|4
+|
+|t:|1798834285
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|17/155
+|-status|p2b: Sneasler|par
+|move|p1b: Sneasler|Dire Claw|p2a: Dragonite
+|-damage|p2a: Dragonite|134/172
+|-status|p2a: Dragonite|psn|[from] ability: Poison Touch|[of] p1b: Sneasler
+|move|p2a: Dragonite|Heat Wave|p1a: Raichu|[spread] p1a
+|-miss|p2a: Dragonite|p1b: Sneasler
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-damage|p2a: Dragonite|113/172 psn|[from] psn
+|upkeep
+|
+|t:|1798834287
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|turn|5
+|
+|t:|1798834290
+|move|p1a: Sylveon|Quick Attack|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Sneasler|Dire Claw|p2a: Dragonite
+|-damage|p2a: Dragonite|37/172 psn
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|-damage|p2a: Dragonite|16/172 psn|[from] psn
+|upkeep
+|
+|t:|1798834291
+|switch|p2b: Kingambit|Kingambit, L50, M|196/207
+|turn|6
+|
+|t:|1798834294
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Sylveon|Quick Attack|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p2b: Kingambit|Iron Head|p1a: Sylveon
+|-supereffective|p1a: Sylveon|1
+|-damage|p1a: Sylveon|4/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798834296
+|move|p2b: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|12/100
+|move|p1b: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Kingambit
+|
+|win|Opponent
