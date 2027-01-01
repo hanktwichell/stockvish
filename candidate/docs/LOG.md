@@ -4009,3 +4009,6 @@ The free machines were sent to an older `spare.sh` that ignores `CHUNK=32` and w
 
 
 **20:43 UTC Jan 1, `switcher2`:** first job of the extra split in: track 4 has played runs 3652 to 3695 (19:50 to 20:42). Commit 9c27fdf314, sha256 601e5966… (twin) and 1c068530… (seen), 880 games each, none missing or double, checked here unread; helper 7 adds them to part 7. New: [`watch/take.sh`](../tracks/port/watch/take.sh) does the adding in one line (tried here: adds once, refuses a second time and with a wrong sum).
+
+
+**20:50 UTC Jan 1, `switcher2`:** helper 7 has added 3652 to 3695 (20:44). Track 2 has played 432 to 471 (19:45 to 20:49). Commit f6e9875714, sha256 d5dc2a6c… (twin) and cc51b40c… (seen), 800 games each, none missing or double, checked here unread; track 1 adds them to part 0.
