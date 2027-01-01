@@ -3830,3 +3830,16 @@ Part 0 has played `ceil1` since 02:02 UTC; parts 1 to 9 ordered at 02:05. The ol
 - **Rules written before any game:** the real test and the two tests against fooling. Confirmed by the manager at 05:56: the real test first, 8,000 counted games a side against fooling.
 - **`g4`'s strength test at 99%** ([`STRENGTH_G4.md`](STRENGTH_G4.md)), Jan 3, before everything of the reader's. New in the runner: no two teams meet twice within a memory (`ONCE=1`). By the list of pairs with the first try's teams: 72 of 8,000 came back without it, none with it. Without the switch the runner draws what it drew before (200 pairs of `strength1` checked), and the reading program still gives the two old results.
 - **`build.sh`** stopped on the reader's patch, because the patch adds files; mended, `g5` builds.
+
+
+## 07:11: track 1's review of the reader's tests: faults in the runners, none in the learning; all mended
+Track 1 read the port and the runners of its three tests before any counted game (`candidate/tracks/1/REVIEW.md` on `claude/garchomp-track-1`). **Nothing wrong in how the reader learns or in the rules.** What was wrong, all mine, all mended in `70801966e`:
+- The fooling tests' copy would have stopped in ordinary games. I saw it happen with the old program. Now the copy is told nothing itself and takes over its victim's state; the program can compare both before every question, byte for byte. Ten games against the reader passed; a program made wrong on purpose was caught.
+- A trial and the real run shared a folder; a stop between two steps could lose what was learned.
+- The one look of the real test accepted a reader that had never learned, and its verdict didn't name faults. Now it refuses wrong seeds, teams, seats and sheets, missing or double games and a reader that skipped a lesson, and says STOPPED if there is a fault of the port. Tried on eleven damaged copies of the trial: each refused or named, and a slow opponent isn't counted as ours.
+- In the harness: an unwritable folder would have cost a move, and in a best of three the next game could find the program still learning. 44 of 44 harness tests pass; the program is the same file as before (`f2d7f44c`), so the check of first meetings stands.
+
+**The real test's runner tried here** (two seconds a move, both engines, 48 games, no tiles): killed in the middle and started again, it went on with the next game. No fault; slowest move 2,210 ms, preview 6,959 ms; 255 replies, none read wrongly. Its score counts for nothing.
+**Learning late in a long run:** two runs of 130 fast games: every game learned, at most 0.4 s after a game (allowed 2 s). Extra time a move: 0.07 ms at the end; once 4.9 ms while I copied files beside it.
+**The fooling tests' program:** 80 of 80 games against the copy are now bar 2's own too. The control of the first-meeting check differs in 240 of 240 games, so that check can fail. Its one look was tried on made-up files with a known gain: right each time, and it refuses a missing part.
+- **Open:** a game with the copy takes about 5.5 minutes on this machine, without tiles and with four at once. My 5 and 10 hours for the two fooling tests may be too low; they need a measurement on a machine with tiles before the order of Jan 2 is fixed.

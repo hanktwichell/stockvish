@@ -1,7 +1,7 @@
-9 units; teams {'b99b4aa1 (dev)': 4, '78965275 (wide)': 5}
+10 units; teams {'b99b4aa1 (dev)': 5, '78965275 (wide)': 5}
 ["dcc70495", "floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own:w8=1", 2000, 700, 50, "by unit"]
-{'other lines in the error logs': 0, 'turns mended': 0, 'turns odd (nothing fitted)': 0, 'pairs begun again (recorded since unit 20)': 0, 'games': 900, 'cts': 400, 'moves': 17634, 'draws': 0, 'ots': 500}
+{'other lines in the error logs': 0, 'turns mended': 0, 'turns odd (nothing fitted)': 0, 'pairs begun again (recorded since unit 20)': 0, 'games': 1000, 'cts': 500, 'moves': 19767, 'draws': 0, 'ots': 500}
 trouble: none
 slowest ms: {'move': 2593, 'preview': 7127} | over 3 s a move or 8 s a preview: none
-runner: {'93a4a2a4': 9}
-program 230029b5 {'cts': '4 units [2001, 2003, 2009, 2011]', 'ots': '5 units [2002, 2004, 2008, 2010, 2012]'}
+runner: {'93a4a2a4': 10}
+program 230029b5 {'cts': '5 units [2001, 2003, 2009, 2011, 2013]', 'ots': '5 units [2002, 2004, 2008, 2010, 2012]'}
