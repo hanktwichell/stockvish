@@ -54,9 +54,6 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
   v1.0 and Dragonite v1.7 on the same games; unit tests; 420-game safety run. The ladder route (ladder evidence plus at least 50% in 800 ladder-setup games) stays.
 - **v1.14 sent and live** (final build and the Integrator's checks passed; also sent to Versus) by the owner's exception to condition 1, not a pass ("yes, send v1.14 if
   the final build passes"). The Integrator sends figures at 250 games a round: relay them to the owner. It suggests sending a refit near a round's end.
-- **v1.14 failed condition 1** (391-409, 48.9% ± 3.5 against v1.13) and met condition 2 (rivals no worse within the error): [DECISIONS.md](DECISIONS.md).
-- **v1.14's refit checks** (real games of Dec 30: previews +1.09 ± 0.39 points a game, turns within the error): [PLAYER.md](PLAYER.md), v1.14.
-**Set aside in v1.14** (hidden sets, speeding up, move-choice work; `regret` fails its check, so don't compare menus with it): [DECISIONS.md](DECISIONS.md).
 
 **v1.14 on the ladder** (Integrator). Round 1, Team S (15:42 Dec 31): **145-105**, opponents 2090, performance **2151 ± 45**, peak 2309, no fault (v1.13 with
 it 149-102, v1.12 159-92, v1.9 176-75; `ladder_fit`: v1.14 minus v1.13 +24 ± 70, minus v1.12 +10 ± 87). Round 2, Floette + Garchomp-Z: **139-112**, opponents
