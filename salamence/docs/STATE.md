@@ -1,6 +1,6 @@
 # Salamence: state
 
-Updated: 2027-01-01 07:34 UTC
+Updated: 2027-01-01 07:53 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
@@ -101,12 +101,12 @@ The wide network looks only at the position being grown: it writes the menus and
 3. **v1.8:** read the second round (Running now) by its rule. Dragonite's look is dropped as a lead: between engines more of it doesn't help. Ruled out, don't repeat: a wide battle network in 8 bits in place of the narrow one (seeds 9704, 9707); what Garchomp did (self-play from `r8`, retrained wide preview; LOG.md).
 
 ## Open questions and known faults
-- **How much v1.7 gained over v1.6:** better with open sheets, but probably about 2 points a game and 2 to 3 a set, not 4.5. Garchomp's matches (neither side had the repairs in the first; the second: repairs against none, 50.29% ± 0.69, no gain shown)
-  put network, 8 bits and repairs together at about 51.75% ± 1.3 a game; our first games (53.9% ± 2.2) lie 2.2 ± 2.6 above that, within chance.
+- **How much v1.7 gained over v1.6:** better with open sheets, but probably about 2 points a game and 2 to 3 a set, not 4.5. Garchomp's matches (neither side had the repairs in the first; the second: repairs against none, 50.29% ± 0.69, no gain shown) put network, 8 bits and repairs together at about 51.75% ± 1.3 a game; our first games (53.9% ± 2.2) lie 2.2 ± 2.6 above that, within chance.
 - **v1.6 faults, repaired in v1.7** (not in v1.6, which stays frozen; Garchomp's `cec37ffbb` patch is already covered by it): opponents' HP about 1 too low in nearly every turn; Leech Seed, Glaive Rush, Destiny Bond, binding moves, Ghost Curse,
   the Protect counter through Baton Pass, formes changed in battle and a Mega's Trace lost when a position is rebuilt; two rare illegal answers (Struggle after Pressure; Encore on Gigaton Hammer after Struggle). Pressure's extra
   use still isn't counted for benched Pokémon or theirs. The first are Dragonite's repairs (`c9e44f272`, `87560e141`), the illegal answers Garchomp's `open_moves.patch`. Worktree `S/w/v17dev`, local branch `sal-v17`, target
   `S/target-v17`. Tests pass. The simulator doesn't use this code, so only real Showdown can show what it is worth (probably little).
+- **v1.6 and v1.7 (on both ladders):** a replacement in mid-turn wipes what was expected of the turn, so the belief doesn't learn from it on Showdown (not in the simulator). Repaired at `59f7311d1` (unit test, not measured in games); goes into the next version.
 - v1.4 (off the ladder since 07:07 Dec 29) can answer `move 1` illegally when Imprison seals what is left (costs nothing) and, with a Zoroark on our team, after its disguise; both repaired in v1.6. It also answers illegally when the one move Showdown leaves open is one our guess at the Imprison seals, beside a choosing ally (v1.6 doesn't).
 - Target (65% against each) not met; v1.4 about 62% on the first locked teams, v1.5 61.1% on `final2` against the newest two.
 - `ladder.bin`, `habit.json` were judged partly by our own network and picked on data they were measured on (LOG).

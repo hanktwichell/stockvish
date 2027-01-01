@@ -423,3 +423,8 @@ entry that overturns one names it.
 ## D90. Dragonite's look is dropped as a lead for v1.8 (Jan 1)
 - Why: Versus has v1.7 over Dragonite v1.17 (look at 0.6; both with v1.7's moves) 54.8% ± 1.8, against 52.6% ± 2.0 over v1.16 (0.3): between engines more of the look doesn't help, as in our own trial (48.5% ± 1.5).
 - Decided: session.
+
+## D91. The replacement repair goes into the next version (Jan 1, about 07:50)
+- What: `59f7311d1` (a replacement no longer wipes what was expected of the turn) goes in as a plain repair whether or not the second opinion passes, and that version's Showdown match plays with it.
+- Why: found by Garchomp's builder and a reviewer; v1.6 and v1.7 have the fault on Showdown, the simulator doesn't. Tested by a unit test, not measured in games.
+- Decided: session.
