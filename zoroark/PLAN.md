@@ -21,5 +21,9 @@ Trained on many more replays than Ditto had, seeing what the person saw (own set
 First question, cheap: how much better than Ditto's own policy (policy loss 1.505 on people's choices) can people be predicted? **Dropped if** the loss on held-out games is not at least 0.10 lower, or if, as the search's foe,
 it does not choose better than 1.6 against people's real replies (`replies`) by 0.3 points a choice, three times what `own.5` brings.
 
+How: `tools/fetch.py` (replays, newest first) -> `folk GAMES OUT NET THREADS` (`src/folk.rs`: each choice as the chooser saw it) -> `train/folk.py`. Ditto's policy (`h9`), averaged over four guesses of the foe's hidden sets, goes in as the starting point,
+and is also the yardstick: the 0.10 is counted against it on the same held-out choices (games whose number % 20 is 0), sharpened as fits people best, since 1.505 was measured on other positions and with both hands open.
+Our own accounts' choices are left out. First reading at some 7,000 games, for the shape of the curve only; the rule is read at 50,000 games or more.
+
 ### Bet 2: a network that learns to play from what a player knows
 Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.
