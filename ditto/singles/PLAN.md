@@ -453,3 +453,4 @@ This is a softer test than the networks had, and it is said so wherever 1.7 is d
   Check: of 30,000 dealt Pokemon none breaks the rules of kind, 190 those of moves (which the generator itself breaks when it runs out of moves).
   Worth, on 1,000 fresh teams (`mates`): a shown set 2.059 -> **2.048 bits**, the next unseen species 8.70 -> **8.52 bits**. Small: no match of a size played here could show it. Without it the games are as before, move for move.
   **Rule, before its match** (`ma1.sh`: 400 lines, one run of 6,600 s, seeds 18000-18003; 16 trial games seen and not counted): the case is the bits, the match only looks for harm. It goes into the next version unless its whole 95% range is below 50%. It is no version by itself, and no gain in rating is claimed for it.
+- `ma1` was cut off by a restart of the machine some ten minutes in, with no figure seen; begun again from the start at 11:42 UTC, same seeds, same rule.
