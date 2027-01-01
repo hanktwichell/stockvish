@@ -3879,3 +3879,7 @@ Track 3's machine, 48 games against both engines at two seconds a move, trial se
 
 ## 08:35: both fooling tests' runners tried from start to finish; fault search goes on here
 The student's stage too: 32 short games in the stand-in repository, saved, the branch held the same bytes, no error. Nothing is missing any more before the reader's tests; they wait for `copy2` and `switcher2`. `cleanq` goes on here from unit 2014 (1,000 clean games so far), with the same runner as before.
+
+
+## 09:18: spare runs 788 to 799 of `copy2` added to part 9
+Played on track 2's machine (its commit `3ec9ec255f`), added on track 6's: 1,200 games in each file, checksums the same, no doubled or broken lines, the program not stopped, its own count then at run 751. Nothing read. Still out: runs 456 to 479, on track 5's machine, for part 5.
