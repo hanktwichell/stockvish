@@ -1,3 +1,46 @@
+# Track 5: where things stand (handover). Updated Jan 1 18:25 UTC
+
+A new session can take over from this page. Reports go to the builder only (session_012Cc21XYDz7tqqmuCY71YFC). The rules in `candidate/tracks/README.md` bind. No score is opened here.
+
+## The own idea: ended Dec 30
+Rule 2 dropped at the pre-check; rule 1 stopped on its price (loses 1.82 [1.09, 2.55]); the manager closed the track. The half page as written before the first game is below; `LOG.md` has the figures. Since then this machine plays jobs the builder sends.
+
+## What runs now: spare runs of `switcher2` (both arms, for other helpers)
+| Runs | For | State |
+|---|---|---|
+| 2668 to 2831 | helper 5 | sent, checked by the builder (`e06648ac7`) |
+| 3696 to 3775 | helper 7 | playing since Jan 1 17:33 |
+| 1784 to 1887 | helper 3 | waits in the same loop |
+
+- Started (detached; output `/root/spare3.txt`):
+  `for j in "2668 2832" "3696 3776" "1784 1888"; do CHUNK=32 bash /root/hand/candidate/tracks/port/spare.sh /root/t1/candidate/tracks/port switcher2 $j /root/spare || break; done`
+- After a restart: the same loop, without the jobs already sent; finished runs are skipped. "same program ..." must stand at the start of each job, else send the builder the last 20 lines of `/root/spare3.txt`.
+- **Nothing else may compute beside it.** Only packing and pushing.
+- After each "ALL PLAYED": copy `/root/spare/spare/switcher2.FIRST-END.{seen,twin}.txt.xz` unopened to `candidate/tracks/5/raw/spare/`, commit, push, send the commit and the two sha256.
+- Hourly copies of unfinished runs (detached; output `/root/hourly.txt`; goes to `raw/hourly/`; `touch /root/hourly.stop` ends it; start again after a restart):
+  `git show 1d5d3fa2d89a848d946aab1a79e577b88e560e07:candidate/tracks/port/hourly.sh > /root/hourly.sh`, then from this checkout
+  `TRAIL='<closing lines of a commit>' setsid nohup bash /root/hourly.sh track:5 "/root/spare/spare/switcher2.3696-3776.*.txt" "/root/spare/spare/switcher2.1784-1888.*.txt" /root/spare3.txt > /root/hourly.txt 2>&1 < /dev/null &`
+- A background watcher (`sleep`, up to 2 hours, started again each time) must stay alive until all three jobs are done: an idle session's machine can go down.
+
+## The fault search (paused)
+- `cleanh`, g4 against g4, programs `a8a2a077`. Units 2401 to 2417 done and pushed (`raw/cleanh/`), each "0 with a fault, 0 only a hidden trap or seal". **Stopped before unit 2418** by `/root/swarm/stop`.
+- After the third spare job: `rm /root/swarm/stop`, then
+  `cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 2401 2600 >> /root/swarm/out.txt 2>&1 < /dev/null &`
+  (finished units are skipped).
+- About every two hours: new `/root/swarm/keep/cleanh.*.txz` unopened to `raw/cleanh/`, commit, push. A unit line that says anything else, FAILED, or an unasked STOPPED goes to the builder at once (with the last 30 lines of `/root/swarm/out.txt`); repair nothing.
+- `touch /root/swarm/stop` on Jan 3 at 22:00 UTC or when asked.
+
+## Only on this machine, and how to get it again
+- Worktrees (fetch `claude/youthful-thompson-ap1qo2` and `claude/garchomp-track-1`, then `git worktree add --detach DIR COMMIT`): `/root/hand` at `bdad724950` (spare.sh), `/root/t1` at `f78fcbf9c` (the program), `/root/g4search` at `7ca9f3caa` (fault search).
+- `/root/spare` (build, networks, run files) and `/root/swarm` (bench, builds, networks, `keep/`) are rebuilt by `spare.sh` and `pairs.sh`. Lost with the machine: runs since the last hourly copy, and units not yet pushed.
+
+## Also
+- Finished and pushed, unread: `repair1` units 1 to 24, `tune` (6 settings), the copy's entry test, part 3 of the judge check, spare runs of `copy2` (384 to 399, 456 to 479). The copy at equal search is unfinished (1309 of 4,000 pairs, `raw/equal.partial.xz`).
+- **Against the rules:** this branch's commit messages up to `e06648ac7` name an AI model in their closing lines. History is not rewritten; later commits leave the name out.
+- The remote answers a push with "This repository moved" (to `hanktwichell/stockvish`); pushes to the old address still arrive. The remote is unchanged.
+
+---
+
 # Track 5: draw only where it costs nothing (bar 2). Written Dec 30, before the first game whose result counts
 
 **The idea and where it lives.** The player takes the likeliest move of the search's mix (`take`). Two other rules, built into a copy of the bench's `many.rs` (`draw.rs` here; `build.sh`), with `Found.each` (win chance of a move against the opponent's solved mix) and `Found.game` (the table). Candidates: the likeliest move, and every other with a share of 0.15 or more whose `each` is at most 0.01 below the likeliest one's.
