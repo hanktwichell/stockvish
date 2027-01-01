@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 226,
+  "up": 221,
   "at": "2027-01-01T12"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,18 +128,18 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 3472,
+    "games": 3479,
     "weak": [
      {
       "mon": "Tatsugiri",
       "w": 127,
-      "l": 127,
+      "l": 128,
       "pts": -7
      },
      {
       "mon": "Dondozo",
       "w": 126,
-      "l": 127,
+      "l": 128,
       "pts": -7
      },
      {
@@ -734,7 +734,7 @@
       "mon": "Farigiraf",
       "w": 86,
       "l": 42,
-      "pts": 8
+      "pts": 9
      },
      {
       "mon": "Heatran",
@@ -749,9 +749,9 @@
       "pts": 7
      },
      {
-      "mon": "Primarina",
-      "w": 68,
-      "l": 37,
+      "mon": "Charizard",
+      "w": 92,
+      "l": 53,
       "pts": 6
      }
     ]
@@ -1127,15 +1127,15 @@
       "pts": 11
      },
      {
-      "mon": "Regidrago",
-      "w": 121,
-      "l": 70,
-      "pts": 11
-     },
-     {
       "mon": "Kingambit",
       "w": 168,
       "l": 93,
+      "pts": 11
+     },
+     {
+      "mon": "Regidrago",
+      "w": 121,
+      "l": 70,
       "pts": 11
      }
     ]
@@ -3027,7 +3027,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2027-01-01T12:41:59.000Z",
+ "trialsTo": "2027-01-01T12:51:51.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3046,7 +3046,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1886,
+    "games": 1890,
     "weak": [
      {
       "mon": "Regieleki",
@@ -3392,19 +3392,19 @@
    },
    "sim": null,
    "foes": {
-    "games": 2276,
+    "games": 2278,
     "weak": [
      {
       "mon": "Tatsugiri",
-      "w": 85,
+      "w": 86,
       "l": 132,
-      "pts": -15
+      "pts": -14
      },
      {
       "mon": "Dondozo",
-      "w": 85,
+      "w": 86,
       "l": 132,
-      "pts": -15
+      "pts": -14
      },
      {
       "mon": "Froslass",
@@ -3439,9 +3439,9 @@
       "pts": 8
      },
      {
-      "mon": "Gholdengo",
-      "w": 211,
-      "l": 77,
+      "mon": "Metagross",
+      "w": 80,
+      "l": 30,
       "pts": 7
      }
     ]
@@ -3569,7 +3569,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1424,
+    "games": 1428,
     "weak": [
      {
       "mon": "Froslass",
@@ -3580,13 +3580,13 @@
      {
       "mon": "Tatsugiri",
       "w": 92,
-      "l": 59,
+      "l": 60,
       "pts": -6
      },
      {
       "mon": "Dondozo",
       "w": 92,
-      "l": 59,
+      "l": 60,
       "pts": -6
      },
      {
@@ -3600,7 +3600,7 @@
      {
       "mon": "Tyranitar",
       "w": 131,
-      "l": 35,
+      "l": 36,
       "pts": 7
      },
      {
@@ -3612,7 +3612,7 @@
      {
       "mon": "Charizard",
       "w": 145,
-      "l": 44,
+      "l": 45,
       "pts": 6
      }
     ]
@@ -3909,19 +3909,19 @@
    },
    "sim": null,
    "foes": {
-    "games": 2276,
+    "games": 2278,
     "weak": [
      {
       "mon": "Tatsugiri",
-      "w": 85,
+      "w": 86,
       "l": 132,
-      "pts": -15
+      "pts": -14
      },
      {
       "mon": "Dondozo",
-      "w": 85,
+      "w": 86,
       "l": 132,
-      "pts": -15
+      "pts": -14
      },
      {
       "mon": "Froslass",
@@ -3956,9 +3956,9 @@
       "pts": 8
      },
      {
-      "mon": "Gholdengo",
-      "w": 211,
-      "l": 77,
+      "mon": "Metagross",
+      "w": 80,
+      "l": 30,
       "pts": 7
      }
     ]
@@ -4255,18 +4255,18 @@
    },
    "sim": null,
    "foes": {
-    "games": 3472,
+    "games": 3479,
     "weak": [
      {
       "mon": "Tatsugiri",
       "w": 127,
-      "l": 127,
+      "l": 128,
       "pts": -7
      },
      {
       "mon": "Dondozo",
       "w": 126,
-      "l": 127,
+      "l": 128,
       "pts": -7
      },
      {
@@ -4608,18 +4608,18 @@
    },
    "sim": null,
    "foes": {
-    "games": 3472,
+    "games": 3479,
     "weak": [
      {
       "mon": "Tatsugiri",
       "w": 127,
-      "l": 127,
+      "l": 128,
       "pts": -7
      },
      {
       "mon": "Dondozo",
       "w": 126,
-      "l": 127,
+      "l": 128,
       "pts": -7
      },
      {
