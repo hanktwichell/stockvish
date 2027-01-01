@@ -16,4 +16,13 @@
 
 `make.py DIR` writes the program (`../port/src` with the arms `gap` and `deaf`); `twin` plays the port's own games move for move.
 
+**The count** (Jan 1, 08:15 UTC; 600 steps, 800 games, no score looked at; `../../results/phase1/gap/count.txt`)
+| Opponent | Turns forgotten | Lean told every turn | As on Showdown | Distance at a choice | Estimate, not measured in games | With the upper end |
+|---|---|---|---|---|---|---|
+| people's player | 17.3% | 0.489 | 0.488 | 0.021 | 0.25 points | 0.39 |
+| a64 | 21.2% | 0.412 | 0.421 | 0.075 | 0.47 | 0.99 |
+| n76 | 19.5% | 0.422 | 0.422 | 0.069 | 0.43 | 0.91 |
+
+**All under 0.7: no games.** The mend waits for after Jan 8. The estimate is on the kind side: it counts every difference as a loss, but on average the lean hardly moves (0.009 at most), so the errors go both ways.
+
 **A repair exists** (07:53 UTC, by the manager's word; not read or tried by me yet): Salamence's session, `59f7311d1` on `claude/determined-brown-qly6k4`, with a test. Not measured in games either. `g4` stays as it is; after Jan 8 it can be taken from there.

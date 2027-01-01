@@ -3867,3 +3867,7 @@ One look at all 2,000 games (raw `e963c2a97`, parts from tracks 2, 3, 4 and 5; r
 - **Means:** the 900 machine-hours for 20 times more training games aren't asked for. **Doesn't mean** that no better judge exists: only three moves a turn were looked at, and differences under about 3 points a move escape quick games.
 - This was a check, not a lever: the count of failed levers stays at 14.
 - **The manager, 08:00 UTC:** recounted with their own program, the same numbers; dropped, no 900 machine-hours, no repeat. Wording to use: "among three moves a turn, picking by 2,000 quick games a move was no better than our one-second search". Not "our judge is perfect".
+
+
+## 08:15: turns forgotten on Showdown: under 0.7 points everywhere, no games
+Count of 800 games without a score ([`../tracks/gap/`](../tracks/gap/README.md)). With 17 to 21% of the turns forgotten, the lean on people's play is off by 0.021 (people's player), 0.075 (a64) and 0.069 (n76) of at most 0.5. Times what leaning was worth in Salamence's own test: **0.25, 0.47 and 0.43 points, an estimate, not measured in games**; with the upper ends 0.39, 0.99 and 0.91. By the rule no games; the mend waits for after Jan 8. Expected were 0.03 and 0.05 of lean and 0.2 to 0.5 points.
