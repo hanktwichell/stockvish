@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2027-01-01 02:37 UTC
+Updated: 2027-01-01 05:38 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -8,7 +8,7 @@ Ditto is Stockvish's pair of players for Showdown's random formats, developed si
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.6, both on the account StockvishDitto.
 Singles 1.6 (`m67`, the average of `h6`'s and `h7`'s weights) has played on the ladder since 09:02 UTC Dec 31 (main `29e0938c9`); at 291 games performance 2382 +-47, not settled.
 Doubles development is on hold until Jan 3, 2027 (owner).
-Better judgement is worth little against ourselves (`eq9`). Against people's real replies one way of choosing passed a first run, by a hair. Running: its second run, on other replays.
+Better judgement is worth little against ourselves (`eq9`). Against people's real replies `own.5` chooses better on two sets of games. Running: its match against 1.6, for what it costs against ourselves.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -25,23 +25,24 @@ Better judgement is worth little against ourselves (`eq9`). Against people's rea
 | `roll` (would have been 1.6) | failed its match; out | `74d2724c0` | 1.5's spec with `roll=1:short=0.3` | against 1.5 at 0.6 s: 40.4% +-3.3 over 676 games |
 | Singles 1.6 | in play since 09:02 UTC Dec 31 | `f31f1b824`; on main at `29e0938c9` | 1.5's spec; `ditto/singles/data/net.bin` (`m67`, average of `h6` and `h7`) `2724e4c00684bdd19436779ba67d6e8efc6e2147373fe65d1022f5634a6e7907` | against 1.5 at 0.3 s: 51.1% +-2.7 (1,144) and 52.7% +-2.5 (1,192), together 51.9% +-1.84 (2,336 games, [50.08, 53.75]): passed, narrowly, and third network tried against 1.5 in two days, so the true gain is likelier below the 13 rating points than above; local server: 18 games, 1,245 choices, none refused or left to chance; `cargo test` passes ; ladder at 291 games (23:17 UTC Dec 31): 182-109, performance 2382 +-47, mean opponent 2273, peak 2496: promising against 1.5's 2324 +-27, not settled (its machine changed twice in that time) |
 | `h9` (would have been 1.7) | failed its match; not released | engine as at `3b30656ee` | 128 wide, 3 layers; `n17.keep.bin` (= `h9.bin`) `abc93fb7e7e9c2b250247d5c2db3b2e93d2b674eeea0097452649374b6c5819e`, not in the repository | against `m67`: result loss -0.0048 +-0.0020, policy -0.0134 +-0.0009, distance from the truth -21.0 +-6.4; engine as the trainer on 10,000 of 10,000 positions; against 1.6 at 0.6 s: 51.7% +-3.3 (590), 49.7% +-3.9 (596), 48.3% +-3.5 (604), together 49.9% +-2.1 (1,790 games); at 800 lines each (`eq9`): 51.0% +-1.8 (2,670 games, [49.2, 52.8]) |
+| `own.5` (1.7 if it passes) | candidate, match running | `1907f609a` | 1.6's spec and network `m67` with `foe=` the same network`:habit=0.5` added (no training) | against people's replies, points a choice over 1.6: +0.112 +-0.074 (games rated 1800+) and +0.097 +-0.061 (1500-1799) |
 
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: `replies`, second run (`rep2.sh`)
-- **Why**: the first run (14,287 choices of 1,370 games rated 1800 and above, over 02:36 UTC Jan 1) passed one way of ten: `own.5` (the search's foe drawn from the same network's policy half the time at the first turn: `foe=` the network, `habit=0.5`),
-  +0.112 +-0.074 points a choice over 1.6's (widened +-0.104). People's habits as the foe do not help (half the time +0.031 +-0.084, always -0.172 +-0.096); drawing choices by shares loses; people's own choices are -1.29 +-0.14.
-- **Command**, from `ditto/singles/`: `bash train/scripts/rep2.sh` ([rep2.sh](../singles/train/scripts/rep2.sh)): 1.6 at 800 lines, `own.5`, and `habit=1` for understanding only, on replays rated 1500 to 1799 of the same half.
-- **Where and when**: this machine, four cores; started 02:37 UTC Jan 1, three hours, over about 05:45.
-- **Output**: `sp/rep2.out` (ends "stopped: rep2 over"), `sp/rep2.txt` in the lab folder, not pushed. **If cut off**: run `rep2.sh` again.
-- **Rule** ([PLAN](../singles/PLAN.md), last section): `own.5`'s printed 95% range above nothing: a match against 1.6, with a rule of its own (to be written), to see what it costs against ourselves. Else it is out, and the next question is where people who beat Ditto choose better than it. One of ten tried, so its true gain is likelier below 0.11 than above.
+### 1. Singles: `own.5` against 1.6 (`mo1.sh`)
+- **Why**: `own.5` (the foe's first reply drawn half the time from our own policy) chose better than 1.6 against people's real replies in both runs: +0.112 +-0.074 (rated 1800+) and +0.097 +-0.061 (23,197 choices, rated 1500-1799, over 05:37 UTC Jan 1). The match asks what it costs against ourselves.
+- **Command**: `bash ditto/singles/train/scripts/mo1.sh` ([mo1.sh](../singles/train/scripts/mo1.sh)): 1.6's exact spec with and without `foe=sp/m67.keep.bin:habit=0.5`, 0.6 s a choice, up to three runs of 6,600 s (seeds 17001-, 17101-, 17201-).
+- **Where and when**: this machine, all four cores (no other heavy work); started 05:37 UTC Jan 1, over about 11:15 at the latest.
+- **Output**: `sp/mo1.out` in the lab folder (ends "stopped: match over"), not pushed. **If cut off**: run `mo1.sh` again from the start.
+- **Rule, before any of its games** ([PLAN](../singles/PLAN.md), last section): the second and third runs only if the first is not below 48%; **50.0% or more over all games together**, a clean local server run ([sd20.sh](../singles/train/scripts/sd20.sh) with the new spec, new tag and user names) and `cargo test`: 1.7. Below 50.0%: not released as it is. No added games.
+  This is a softer test than the networks had (a change worth nothing passes it one time in two); say so wherever 1.7 is described. That it is worth something rests on the replays.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
 1. **Singles: look at 1.6's ladder figures** when the integrator sends them (at about 200 games).
-2. **Singles: read `rep2`** by its rule and record it in PLAN: a match's rule and then the match, or the question of where people who beat Ditto choose better; follow 1.6's ladder figures.
+2. **Singles: read `mo1.out`** by its rule and record it in PLAN; if passed, the local server run, `cargo test`, 1.7 to the integrator; follow 1.6's ladder figures.
 3. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
 4. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
@@ -90,7 +91,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 ## Only on this machine
 | What | Size | How to make it again |
 |---|---|---|
-| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/rep2.*`, `games15.jsonl`, `sp/eq9*.out` | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `rep2`: three, `eq9`: two runs of 1 h 50 min |
+| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/rep2.*`, `games15.jsonl`, `sp/eq9*.out`, `sp/mo1.out` (being written) | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `rep2`: three, `eq9`: two runs of 1 h 50 min |
 | `/home/user/cache/sin/sp/f2.pt` (`f2.bin` is `net.bin` as of `1149bb506`, same weights) | 7 MB | training command in [PLAN](../singles/PLAN.md), "How `f1` and `f2` were made"; needs the games below |
 | Same folder: other networks (r0-r3, k1, k2, f0, f1, s1, w1, b0-b2) | in the 8 GB | r3 and f2 are in the repository's history; the rest only by training again |
 | Same folder: `f3a` to `f3d`, `f4` (none passed) | 7 MB each | [tr5.sh](../singles/train/scripts/tr5.sh), [tr5b.sh](../singles/train/scripts/tr5b.sh), [tr6.sh](../singles/train/scripts/tr6.sh); needs the games below |
