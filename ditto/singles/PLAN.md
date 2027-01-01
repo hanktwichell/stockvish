@@ -442,3 +442,14 @@ This is a softer test than the networks had, and it is said so wherever 1.7 is d
   Result loss there: `m67` 0.5624, `h9` 0.5526 (no range worked out between the two).
 - What is to be had: the best choice knowing the reply is worth 2.2 to 2.3 points a choice more than 1.6's; 1.6's is worth 1.3 to 1.7 more than the person's.
 - The owner asked for a new session to rebuild this engine as **Stockvish Zoroark** (goal 2800). `data/seed/` holds what it starts from: `m67.pt` (1.6's network, trainer's form), `h9.pt`, `h9.bin` (128 wide, 3 layers). `own.5`'s first run against 1.6: 49.0% ±3.6 (624 games); not below 48%, so the other two runs are played.
+
+### `own.5` fails its match; whole teams as the generator deals them (Jan 1, 11:35 UTC)
+
+- **`own.5` against 1.6**, all three runs: 49.0% ±3.6 (624 games), 51.8% ±3.8 (604), 46.9% ±3.4 (652); together **49.2% ±2.1 (1,880 games)**. Below 50.0%: by the rule not released, no more games. 1.6 stays.
+  So +0.1 points a choice by the replays was not enough to outweigh what it may cost against ourselves (not told from nothing either way).
+- **Who does what**: Zoroark has a model of people already 0.13 better in policy loss than ours, and its ceiling test says knowing all of the foe's sets is worth some 160 points, its next choice some 230. The model of people is its work; not begun here.
+- **`mates=1`** (new, `guess.rs`): until now each shown Pokemon's set was guessed by itself and the unseen ones from one dealt team, whatever had been shown. The generator ties a team together: at most two of a type, three weak to one, one doubly so, one at level 100;
+  one Stealth Rock, one remover, one Sticky Web and so on; and the lead, who is always first out, is dealt by rules of its own. With `mates=1` guesses keep to all this.
+  Check: of 30,000 dealt Pokemon none breaks the rules of kind, 190 those of moves (which the generator itself breaks when it runs out of moves).
+  Worth, on 1,000 fresh teams (`mates`): a shown set 2.059 -> **2.048 bits**, the next unseen species 8.70 -> **8.52 bits**. Small: no match of a size played here could show it. Without it the games are as before, move for move.
+  **Rule, before its match** (`ma1.sh`: 400 lines, one run of 6,600 s, seeds 18000-18003; 16 trial games seen and not counted): the case is the bits, the match only looks for harm. It goes into the next version unless its whole 95% range is below 50%. It is no version by itself, and no gain in rating is claimed for it.

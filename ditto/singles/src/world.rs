@@ -15,7 +15,8 @@ use std::collections::HashMap;
 pub struct Did { pub mv: Option<(MoveId, bool)>, pub to: Option<u8>, pub over: bool }
 /// What the foe's choices say of its sets: how things stood when it last chose, turns not read yet, and by row and set (`guess::Pool::class`) the logarithm of its odds.
 #[derive(Clone, Default)]
-pub struct Read { pub start: Option<Box<Known>>, /// Of each: what both sides chose, and what was seen.
+pub struct Read { /// Guesses keep to the generator's rules for a whole team.
+    pub mates: bool, pub start: Option<Box<Known>>, /// Of each: what both sides chose, and what was seen.
     pub todo: Vec<(Box<Known>, [Did; 2], crate::replay::Saw)>, pub odds: HashMap<(u8, u32), f32>, did: [Did; 2], moved: bool, saw: crate::replay::Saw }
 /// What a player knows, kept up to date from what the server tells it.
 #[derive(Clone)]
