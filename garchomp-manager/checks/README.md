@@ -1,0 +1,10 @@
+# The manager's checking programs
+Small programs I use to recount the builder's results from raw files. Kept here so that a new session can go on. Run Python with `python3 -I`, raw files in a new folder of their own. Paths inside the older ones may have to be changed.
+
+- `chk.sh STAGE SINCE`: the two-hour check (builder's commits, every machine's status, spare files, ladder and Elo). Example: `bash garchomp-manager/checks/chk.sh switcher2 2027-01-01T18:00:00Z`. It opens no score.
+- `snap.sh`: the ladder and Elo part alone.
+- `strec_seen.py DIR STAGE FIRSTGAME`: recounts a strangers' stage, learner (`seen`) less `twin`, paired. For `switcher2`: `strec_seen.py DIR switcher2 3` (games 4 to 20 count, numbered from 0). Rule: lower 95% end at least -1, one look.
+- `c2x.py DIR`: `copy2` by stretches of games (description only).
+- `gainrec.py`, `myjudge.py`, `rep1.py`, `bo3r.py`, `cg_h.py`, `cp_r.py`: recounts of closed tests, kept as the record of how they were checked.
+
+**How `switcher2` is recounted:** take all ten parts (`candidate/tracks/1/raw/strangers/switcher2.K.{seen,twin}.txt.xz`) from the one commit on track 1's branch that the builder names; unpack them; compare with the machines' own files (helpers: `swarm/`; parts 0 and 9: tracks 1 and 6); run the program; compare the spare files (`candidate/tracks/N/raw/spare/switcher2.FIRST-END.ARM.txt.xz`, runs FIRST to END-1) byte for byte with the same runs of the ten parts.

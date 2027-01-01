@@ -1489,3 +1489,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Result:** +0.355 ± 0.264 [0.091, 0.619], 80,000 games a side, 800 runs. Recounted by me from raw (`9a8312459` on track 1's branch, equal to the ten machines' files): none missing or double; the spare runs of parts 4, 5 and 9 byte for byte the same.
 - Described only: games 1 to 20 -0.28 ± 0.52, 21 to 50 +0.47 ± 0.47, 51 to 100 +0.54 ± 0.35. Both sides win about 93% here, so it says "no harm", little more.
 - **Decision:** goes on. `switcher2` was ordered at 13:52 on 14 machines, split fixed beforehand (`SWITCHER2.md`, `bdad72495`), read about 00:30 to 01:30 UTC; same rule. The builder puts the whole road into the Jan 8 build at 20 in 100.
+
+## 2027-01-01 18:15: the owner asks for frequent pushing and documenting; two-hour check
+- **The owner's words:** "make sure everything is pushed and documented frequently".
+- **Looked at every Garchomp branch.** Gaps: helpers 2, 4, 6 and 8 last pushed between 14:03 and 14:06, so their `switcher2` games since then are not seen on their branches; the builder's STATE.md is from 13:50 and its DECISIONS.md from Dec 31; most track pages are from Dec 31. My own checking programs were on my machine only: now in `garchomp-manager/checks/`.
+- **Order to the builder:** unread games pushed at least once an hour while a stage plays; its LOG at every event, STATE and DECISIONS at every decision and at least every two hours while work runs; track pages brought up to date. No test stopped, no score opened for it.
+- **`switcher2`:** six of ten parts (0, 1, 2, 4, 6, 8) and machine 0 stood still for a while, because machines went down (builder's log, 17:11 to 17:15). All go on, no game reported lost. Spare jobs of tracks 2, 3, 4 and 5 (first ones) are in. Slowest parts expected about 23:45 UTC, the reading still about 00:30 to 01:30.
+- **Correction:** about 17:00 I told the owner that one machine had restarted and three were only slow to save. In fact those three (2, 4, 6) had stopped.
+- **Ladder:** `g4` at 1952 ± 67 after 223 games, `g3` 1943 ± 63; not a strength claim.
+- **Fault search:** units to 2035 counted, no fault, by the builder's log.

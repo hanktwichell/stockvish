@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: Jan 1, 13:51 UTC (copy2 holds, +0.36 ± 0.26; switcher2 in play on 14 machines, read about 01:00 UTC Jan 2; then the real test; deciding match of the reader planned for Jan 3)
+Updated: Jan 1, 18:15 UTC (switcher2 in play on 14 machines, six parts stood still for a while and go on, read about 00:30 to 01:30 UTC Jan 2; then the real test; deciding match of the reader planned for Jan 3). My checking programs: `garchomp-manager/checks/`. The owner wants everything pushed and documented often.
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
