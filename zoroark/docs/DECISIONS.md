@@ -45,3 +45,12 @@
 ## 2027-01-01: accept Ditto's session's offer of an independent `against` run for `p3` (session)
 - What: Ditto's session runs it on its own cores and on replays of Dec 10-25. This project pushes the weights, commit, command and rule first.
 - Why: reason not given. Rejected: reason not given.
+
+## 2027-01-01: the model of people is put into the engine before the deciding run is read (session)
+- What: player option `folk=FILE:habit=H:rated=R` (`5db5af72a`). No version uses it; whether it goes into one still follows the deciding run's rule.
+- Why: reason not given. Rejected: reason not given.
+
+## 2027-01-01: bet 2 is not pursued from people's results (session, by the rule set beforehand)
+- What: the first look (`train/worth.py`) reads no: 0.010 or less means not by this road. This does not drop bet 2 as such.
+- Why: best held-out difference -0.0023 +-0.0025 against a yardstick of 0.5522, then overfitting to +0.018 +-0.012. Whether self-play games with views would show more is not tested (some 100,000 games or more, days on 4 cores).
+- Evidence: `../PLAN.md`, "Bet 2", read 13:12 UTC.
