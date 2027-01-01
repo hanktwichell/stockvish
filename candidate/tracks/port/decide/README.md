@@ -27,6 +27,6 @@ Who plays what is fixed in the log before the first game: with ten machines eigh
 | `flow.sh DIR` | `decide.sh` and [`../real/real.sh`](../real/real.sh) from the first run to ALL DONE with a stand-in for the games and a GitHub in a folder: sending, void games, a break, a kill, the change of engine (Jan 1, 22:57: all as it must) |
 
 ## Still to do before it may start
-- A trial with real games on a machine with AMX: `bash try.sh WHO WORKDIR` (both engines, both kinds of sheets, a standstill and a restart on purpose, no score shown). First try, track 3, Jan 1, 22:42 to 22:51: ended by a fault of `decide.sh` after the first run without a void game; mended, to be tried again.
+- Done: the trial with real games on a machine with AMX (`try.sh`, track 3). First try, Jan 1, 22:42 to 22:51: ended by a fault of `decide.sh` after the first run without a void game; mended (784ff1cf00). Second, 23:15 to 23:31: 48 games, both games with a standstill void and played again, killed and gone on to ALL DONE, no fault of either side, our slowest move 2,323 ms, preview 6,940 ms (`candidate/tracks/3/raw/decide_trial.txz`, commit b01712c27). 27 s a game: about 120 machine-hours for the whole match, 12 hours on ten machines, 9 on fourteen.
 - Done: the manager has tried `read_decide.py` on nine made-up results of its own, all right (Jan 1, 21:00; `garchomp-manager/checks/fake_decide.py` on its branch).
 - The manager has fixed the rule (Jan 1, 20:59) and has given **no go yet**.
