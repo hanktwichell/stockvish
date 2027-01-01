@@ -1,0 +1,138 @@
+|t:|1798813928
+|gametype|doubles
+|player|p1|Opponent|170|1873
+|player|p2|StockvishMetagross|170|1962
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798813936
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798813940
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Garchomp|Rock Slide|p2a: Indeedee|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-crit|p2b: Dragonite
+|-damage|p2a: Indeedee|138/177
+|-damage|p2b: Dragonite|104/168
+|-damage|p1a: Garchomp|90/100|[from] item: Life Orb
+|move|p2b: Dragonite|Dragon Pulse|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|move|p1b: Pelipper|Weather Ball|p2a: Indeedee
+|-damage|p2a: Indeedee|14/177
+|move|p2a: Indeedee|Psychic|p1b: Pelipper
+|-damage|p1b: Pelipper|34/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|59/100|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798813949
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1798813954
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Dragonite|Dragon Pulse|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p2a: Indeedee|Psychic|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-crit|p1a: Golisopod
+|-damage|p1a: Golisopod|77/100
+|move|p1a: Golisopod|Swords Dance|p1a: Golisopod
+|-boost|p1a: Golisopod|atk|2
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798813956
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798813960
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Dragonite|Heat Wave|p1a: Golisopod|[spread] p1a,p1b
+|-supereffective|p1a: Golisopod|2
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Golisopod|26/100
+|-damage|p1b: Basculegion|91/100
+|move|p1b: Basculegion|Liquidation|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Basculegion|74/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|move|p1a: Golisopod|Leech Life|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|-heal|p1a: Golisopod|55/100|[from] drain|[of] p2b: Dragonite
+|faint|p2b: Dragonite
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798813961
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|turn|4
+|
+|t:|1798813963
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Golisopod
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Basculegion|Last Respects|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798813965
+|move|p2a: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|38/100
+|-status|p1b: Basculegion|slp
+|-damage|p2a: Sneasler|125/155|[from] item: Life Orb
+|cant|p1b: Basculegion|slp
+|move|p2b: Basculegion|Liquidation|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|StockvishMetagross
