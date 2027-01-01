@@ -17,7 +17,7 @@ pub fn battle(a: u64, b: u64, seed: u64) -> Battle {
 }
 pub mod big; pub mod eval;
 pub mod feat;
-pub mod folk;
+pub mod folk; pub mod folk_net;
 pub mod game;
 pub mod guess;
 pub mod net;

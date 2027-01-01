@@ -58,5 +58,11 @@ Seen from play, with the person's hand guessed: 1.3304 against 1.4718 (-0.14 +-0
 By the rule: the best, 80%, is +0.17 with a widened range of +-0.15: below 0.3, above nothing. **The middle case: not held, not dropped**; once more with a model from 50,000 games or more, and if that is again below 0.3, bet 1 is dropped as a large lever (what it then is worth may still go into a version).
 What it says so far: predicting people much better brought only a fourteenth of what knowing the reply would. And nothing shows at 2100 and above, where the engine plays. The split by rating was looked at afterwards, so it is a hint.
 
+**`p2`, 29,203 games (12:48 UTC)**: `p1` trained on for two passes. On the 37,227 held-out choices of the newer files: 1.2053 against `p1`'s 1.2541 and the policy's 1.4252; at 2100 and above 1.084, 1.106, 1.238. Three times the games brought a third more over the policy; the curve has not ended. Not tried in the search, as the rule asks for 50,000.
+`src/folk_net.rs` runs the model in the engine: 0 of 3,045 records off by more than 0.001 (worst 0.000001), 2.1 ms a look on one core.
+
+**The deciding run, written before its model is trained** (`third.sh`, by itself): when 51,500 replays are in, `p3`: `p2` trained on for two passes over all of them; then `against` with seed 22, 2.5 hours, everything else as in the first run, read by the rule above: the best of the three, range widened by 1.25: +0.3 or more with the widened range above +0.1: held. Anything else: bet 1 is dropped as a large lever.
+If it is then still above nothing with its widened range, it goes into a candidate version all the same, as a small gain, and bet 2 is the main work.
+
 ### Bet 2: a network that learns to play from what a player knows
 Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.

@@ -67,6 +67,13 @@ class Folk(nn.Module):
         return (s.out(s.n(x[:, -13:]))[..., 0].float() + s.pull * lp).masked_fill(off, -1e9)
 
 
+def dump(net, path):
+    """For src/folk_net.rs: each weight as name length, name, number of dimensions, dimensions (u32), then f32."""
+    with open(path, 'wb') as f:
+        for n, x in net.state_dict().items():
+            b = n.encode(); f.write(np.array([len(b)], '<u4').tobytes() + b + np.array([x.ndim, *x.shape], '<u4').tobytes() + x.numpy().astype('<f4').tobytes())
+
+
 def tensors(r):
     o = {}
     for n in r.dtype.names:
@@ -106,7 +113,7 @@ def report(net, D, tag, most=40000, full=False):
 
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('out'); a.add_argument('epochs', type=float); a.add_argument('files', nargs='+'); a.add_argument('--init'); a.add_argument('--seed-net'); a.add_argument('--ask'); a.add_argument('--high', type=float, default=0.)
+    a = argparse.ArgumentParser(); a.add_argument('out'); a.add_argument('epochs', type=float); a.add_argument('files', nargs='+'); a.add_argument('--init'); a.add_argument('--seed-net'); a.add_argument('--ask'); a.add_argument('--dump'); a.add_argument('--high', type=float, default=0.)
     for k, v in dict(lr=1e-3, bs=512, drop=.1, wd=.02, threads=4, dim=128, layers=4, heads=8, plain=0).items(): a.add_argument('--' + k, type=type(v), default=v)
     a = a.parse_args(); torch.set_num_threads(a.threads); torch.manual_seed(1); rng = np.random.default_rng(1); D = Data([f for x in a.files for f in sorted(glob.glob(x))])
     net = Folk(a.dim, a.layers, a.heads, a.drop, a.plain)
@@ -115,9 +122,10 @@ if __name__ == '__main__':
         for n in ('mon', 'act', 'fld', 'num'): getattr(net, n).load_state_dict({k[len(n) + 1:]: v for k, v in w.items() if k.startswith(n + '.')})
         net.mv.weight.data[:2000] = w['mv.weight'] * .5
     if a.init: net.load_state_dict(torch.load(a.init))
+    if a.dump: dump(net, a.dump); sys.exit()
     if a.ask:  # folk.py X 0 FILE.folk --init NET.pt --ask OUT.f32: the model's shares for every record of FILE, in order
         r, o = D.d[0], []; net.eval()
-        with torch.no_grad(), torch.autocast('cpu', torch.bfloat16):
+        with torch.no_grad(), torch.autocast('cpu', torch.bfloat16, enabled=not os.environ.get('EXACT')):
             for i in range(0, len(r), 2048): o.append(F.softmax(net(tensors(np.asarray(r[i:i + 2048]))).float(), -1).numpy())
         np.concatenate(o).astype('<f4').tofile(a.ask); report(net, D, 'on these', 10**9, True); sys.exit()
     n = len(D.train); S = int(a.epochs * n / a.bs); opt = torch.optim.AdamW(net.parameters(), a.lr, weight_decay=a.wd, betas=(.9, .98)); sch = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, total_steps=S + 1, pct_start=.08, final_div_factor=50)
