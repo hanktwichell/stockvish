@@ -819,3 +819,15 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   off. A diagnosis, not a pass test.
 - Reading: Versus had v1.14 at 45.4 closed / 46.6 open. Again around 45-46: the loss lies in preview or hidden information, analyse these games. About
   even: it lies in what each remembers of earlier games (Salamence also uses `bk`, we don't) or in the teams (100 tournament teams against 15).
+
+## 2027-01-01: the loss to Salamence v1.7 shows at home without memory (ended about 21:00 UTC)
+- `S/w20/all.sh`, full games, no memory of earlier games, 100 tournament teams: v1.14 open 379/800 (47.4% ± 3.5), hidden 363/800 (45.4% ± 3.5), together
+  742/1,600 = 46.4% ± 2.5, no faults. Same size as at Versus (46.6 open, 45.4 closed), so memory and team choice don't explain it; by the rule the loss
+  lies in preview or hidden information.
+- This is now a home test for v1.15 candidates against Salamence v1.7: same seeds 171000/172000, v1.14's arm as the baseline.
+- Running since about 21:05: `S/w20/pre.sh`, the picks of those games replayed with one player on both sides (100 ms, everything known, twice with each
+  engine), to measure how much preview explains (on Versus's games: closed 1.9 ± 1.5 points, open 0.0 ± 1.6).
+
+## 2027-01-01: v1.14's ladder round 4 (Integrator, final)
+- Team A-Volcarona: 155-95, opponents 2002, performance 2094 ± 46, peak 2210, 11 opponents. v1.12 with it: 130-120, 1941 ± 46. `ladder_fit`: v1.14
+  +15 ± 95 over v1.12, not proven. Round 5 (Mega Floette Goodstuff with Kingambit, our spreads) started about 20:42.
