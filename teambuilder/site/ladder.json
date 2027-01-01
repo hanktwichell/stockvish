@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 247,
+  "up": 258,
   "at": "2027-01-01T18"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -1121,9 +1121,9 @@
       "pts": 11
      },
      {
-      "mon": "Regidrago",
-      "w": 121,
-      "l": 70,
+      "mon": "Froslass",
+      "w": 71,
+      "l": 35,
       "pts": 11
      },
      {
@@ -1133,9 +1133,9 @@
       "pts": 11
      },
      {
-      "mon": "Froslass",
-      "w": 71,
-      "l": 35,
+      "mon": "Regidrago",
+      "w": 121,
+      "l": 70,
       "pts": 11
      }
     ]
@@ -1455,7 +1455,7 @@
     }
    ],
    "foes": {
-    "games": 894,
+    "games": 905,
     "weak": [
      {
       "mon": "Sinistcha",
@@ -1465,13 +1465,13 @@
      },
      {
       "mon": "Milotic",
-      "w": 60,
+      "w": 61,
       "l": 61,
       "pts": -10
      },
      {
       "mon": "Gholdengo",
-      "w": 72,
+      "w": 73,
       "l": 70,
       "pts": -10
      },
@@ -1483,12 +1483,6 @@
      }
     ],
     "good": [
-     {
-      "mon": "Gardevoir",
-      "w": 21,
-      "l": 6,
-      "pts": 13
-     },
      {
       "mon": "Indeedee-F",
       "w": 56,
@@ -1502,9 +1496,15 @@
       "pts": 12
      },
      {
+      "mon": "Gardevoir",
+      "w": 21,
+      "l": 6,
+      "pts": 12
+     },
+     {
       "mon": "Regidrago",
-      "w": 156,
-      "l": 83,
+      "w": 161,
+      "l": 84,
       "pts": 12
      }
     ]
@@ -1973,11 +1973,11 @@
     }
    ],
    "foes": {
-    "games": 1090,
+    "games": 1091,
     "weak": [
      {
       "mon": "Sylveon",
-      "w": 55,
+      "w": 56,
       "l": 76,
       "pts": -8
      },
@@ -1995,7 +1995,7 @@
      },
      {
       "mon": "Farigiraf",
-      "w": 75,
+      "w": 76,
       "l": 74,
       "pts": -6
      }
@@ -2321,15 +2321,15 @@
       "pts": -13
      },
      {
-      "mon": "Whimsicott",
-      "w": 148,
-      "l": 184,
-      "pts": -12
-     },
-     {
       "mon": "Charizard",
       "w": 156,
       "l": 183,
+      "pts": -12
+     },
+     {
+      "mon": "Whimsicott",
+      "w": 148,
+      "l": 184,
       "pts": -12
      },
      {
@@ -3027,7 +3027,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2027-01-01T18:05:42.000Z",
+ "trialsTo": "2027-01-01T18:16:16.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3046,7 +3046,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1936,
+    "games": 1940,
     "weak": [
      {
       "mon": "Primarina",
@@ -3569,31 +3569,31 @@
    },
    "sim": null,
    "foes": {
-    "games": 1480,
+    "games": 1484,
     "weak": [
      {
       "mon": "Froslass",
       "w": 144,
-      "l": 104,
-      "pts": -6
-     },
-     {
-      "mon": "Dondozo",
-      "w": 98,
-      "l": 63,
-      "pts": -6
-     },
-     {
-      "mon": "Tatsugiri",
-      "w": 98,
-      "l": 63,
-      "pts": -6
+      "l": 105,
+      "pts": -7
      },
      {
       "mon": "Incineroar",
       "w": 24,
       "l": 17,
       "pts": -6
+     },
+     {
+      "mon": "Dondozo",
+      "w": 99,
+      "l": 63,
+      "pts": -5
+     },
+     {
+      "mon": "Tatsugiri",
+      "w": 99,
+      "l": 63,
+      "pts": -5
      }
     ],
     "good": [
@@ -4121,15 +4121,15 @@
       "pts": 9
      },
      {
-      "mon": "Golisopod",
-      "w": 37,
-      "l": 15,
-      "pts": 6
-     },
-     {
       "mon": "Rillaboom",
       "w": 50,
       "l": 17,
+      "pts": 6
+     },
+     {
+      "mon": "Golisopod",
+      "w": 37,
+      "l": 15,
       "pts": 6
      }
     ]
