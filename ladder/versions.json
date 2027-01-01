@@ -839,8 +839,16 @@
       "team": "Team S + Basculegion + Regidrago; Dragonite members",
       "style": "cautious",
       "start": "2027-01-01T05:03:03Z",
-      "end": null,
+      "end": "2027-01-01T21:42:51Z",
       "why": "v1.16 went 141-109 with this team and v1.14.1 183-67, so the versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team S (ladder Snow); Dragonite spreads",
+      "style": "cautious",
+      "start": "2027-01-01T21:42:51Z",
+      "end": null,
+      "why": "v1.16, v1.15 and v1.14.1 have played 250 games each with this team, so the versions can be compared"
      }
     ]
    }
@@ -2727,6 +2735,11 @@
    "date": "2027-01-01T20:42:41Z",
    "takes_effect": "now",
    "change": "StockvishTyranitar, round 5: Mega Floette Goodstuff (Kingambit); Tyranitar spreads, mixed, for 250 games (86% of 800 games against simulated ladder opponents, with Tyranitar’s spreads)."
+  },
+  {
+   "date": "2027-01-01T21:42:51Z",
+   "takes_effect": "now",
+   "change": "StockvishDragonite, round 2: Team S (ladder Snow); Dragonite spreads, cautious, for 250 games (v1.16, v1.15 and v1.14.1 have played 250 games each with this team, so the versions can be compared)."
   }
  ]
 }
