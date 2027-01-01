@@ -3928,3 +3928,5 @@ The free machines were sent to an older `spare.sh` that ignores `CHUNK=32` and w
 
 - **16:34, `switcher2`, first spare job.** Track 4 has played runs 4124 to 4247 (14:04 to 16:32, planned 3.4 h, took 2.5). Commit e316d231df on its branch, sha256 2f4d7011… (seen) and 26180ddb… (twin), 2,480 lines each, checked here unread; helper 8 is adding them to part 8. First status lines on the branches: part 0 at run 91 (15:43), part 7 at 3395 (16:18), part 9 at 4339 (16:25). No score read.
 - **16:34, fault search on machine 0 (`cleanq`), units 2019 to 2035 in the repo:** see `results/phase1/cleanq/so_far.txt`.
+
+- **16:45, `switcher2`, part 8.** Helper 8 has added the 2,480 spare games to both files (checksums right). Its machine restarted at 16:34; the same command goes on since 16:36, with the games it had. First spare job closed.
