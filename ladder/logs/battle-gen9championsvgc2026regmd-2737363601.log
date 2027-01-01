@@ -1,0 +1,189 @@
+|t:|1798803042
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2177
+|player|p2|Opponent|101|2109
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798803050
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798803054
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p2b: Sneasler|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|86/224
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|142/224|[from] item: Sitrus Berry
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|45/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798803057
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|move|p1a: Kingambit|Low Kick|p2b: Dondozo
+|-damage|p2b: Dondozo|88/100
+|move|p1b: Farigiraf|Psychic|p2b: Dondozo
+|-damage|p2b: Dondozo|77/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|84/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798803061
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Dondozo
+|-crit|p2b: Dondozo
+|-damage|p2b: Dondozo|27/100
+|move|p1b: Farigiraf|Psychic|p2b: Dondozo
+|-damage|p2b: Dondozo|17/100
+|move|p2b: Dondozo|Order Up|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|180/207
+|-boost|p2b: Dondozo|atk|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|23/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798803064
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Dondozo
+|-crit|p2b: Dondozo
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|move|p1b: Farigiraf|Psychic|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|75/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798803065
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798803067
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|10/100
+|move|p1b: Farigiraf|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/100
+|move|p2a: Tatsugiri|Muddy Water|p1b: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Kingambit|126/207
+|-damage|p1b: Farigiraf|99/224
+|-unboost|p1a: Kingambit|accuracy|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798803068
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798803070
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Tatsugiri|Draco Meteor|p1b: Farigiraf
+|-damage|p1b: Farigiraf|15/224
+|-unboost|p2a: Tatsugiri|spa|2
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798803070
+|switch|p2b: Froslass|Froslass-Mega, L50, F|45/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|turn|7
+|
+|t:|1798803072
+|move|p2a: Tatsugiri|Protect|p2a: Tatsugiri
+|-singleturn|p2a: Tatsugiri|Protect
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Tatsugiri
+|-activate|p2a: Tatsugiri|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798803074
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|0 fnt
+|faint|p2a: Tatsugiri
+|move|p1a: Basculegion|Last Respects|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798803076
+|move|p1a: Basculegion|Aqua Jet|p2b: Froslass
+|-damage|p2b: Froslass|20/100y
+|move|p1b: Farigiraf|Psychic|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|win|StockvishSalamence
