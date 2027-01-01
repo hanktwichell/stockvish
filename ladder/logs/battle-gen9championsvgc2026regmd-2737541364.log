@@ -1,0 +1,158 @@
+|t:|1798836161
+|gametype|doubles
+|player|p1|Opponent|266|2034
+|player|p2|StockvishDragonite|102|2056
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798836164
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798836170
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Regidrago|Dragon Energy|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Froslass|15/100
+|-damage|p1b: Heatran|67/100
+|move|p1a: Froslass|Blizzard|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-crit|p2a: Regidrago
+|-resisted|p2b: Ceruledge|1
+|-crit|p2b: Ceruledge
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Ceruledge|129/178
+|faint|p2a: Regidrago
+|move|p1b: Heatran|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|21/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|65/178|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798836171
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|2
+|
+|t:|1798836173
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798836177
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|45/100
+|move|p1b: Basculegion|Aqua Jet|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Staraptor|Brave Bird|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798836177
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798836181
+|move|p2a: Staraptor|Brave Bird|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Staraptor|183/192|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798836182
+|switch|p1a: Heatran|Heatran, L50, M|67/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798836185
+|move|p2b: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|47/100
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Regidrago
+|move|p1a: Heatran|Heat Wave|p2b: Kingambit|[spread] p2b
+|-miss|p1a: Heatran|p2a: Staraptor
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|49/207
+|
+|-weather|none
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798836187
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2b: Kingambit|Iron Head|p2a: Staraptor
+|-damage|p2a: Staraptor|132/192
+|
+|upkeep
+|turn|7
+|
+|t:|1798836189
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Heatran
+|
+|win|StockvishDragonite
