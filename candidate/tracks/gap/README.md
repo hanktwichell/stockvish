@@ -6,12 +6,12 @@
 
 **Rule, written before any score is played or looked at**
 1. **Count first, no scores** (`count.sh`): three beliefs side by side in the same games, told every turn, as on Showdown, and never told anything. How far is the lean of the second from that of the first, at every choice from turn 2 on?
-2. **The estimate:** that distance, as a share of the whole lean (at most 0.5), times what leaning at all was worth in Salamence's own test (+6.0 ± 3.5 against a player made from people's games, +3.1 ± 3.5 against Dragonite's search; 24 steps, `salamence/docs/LOG.md`). It takes the worth to grow in proportion to the lean, so it is a rough figure, not a proof.
+2. **The estimate:** that distance, as a share of the whole lean (at most 0.5), times what leaning at all was worth in Salamence's own test (+6.0 ± 3.5 against a player made from people's games, +3.1 ± 3.5 against Dragonite's search; 24 steps, `salamence/docs/LOG.md`). It takes the worth to grow in proportion to the lean, so it is a rough figure, **not measured in games**.
 3. **Under 0.7 points against both: no games.** 16,000 games a side can't see less (their interval is about ± 0.7), and that many against a searching engine cost 18 hours on three machines. The mend then waits for after Jan 8 and goes into the next version as a plain repair, with that version's own no-harm match. The upper ends (+9.5 and +6.6) are printed beside it.
 4. **0.7 or more against either:** `gap` against `twin`, 16,000 games a side against that opponent, 1,800 steps, new teams every second game, on the free tracks' machines, one look. Middle +0.5 or more and lower end above 0: proposed to the manager. Else it waits as in 3.
 
 **Seen before this rule was finished** (80 trial games at 60 steps, no score looked at): the lean differs by 0.03 of 0.5 against the people's player and by 0.06 against n76. My first draft asked for games already from 0.5 with the upper ends; those trial numbers would have met it against engines. I changed it because such a test couldn't show what it looks for, not to avoid a result.
 
-**Expected:** 0.03 and 0.05, worth 0.2 to 0.5 points, so no games.
+**Expected:** 0.03 and 0.05, worth 0.2 to 0.5 points (an estimate, not measured in games), so no games.
 
 `make.py DIR` writes the program (`../port/src` with the arms `gap` and `deaf`); `twin` plays the port's own games move for move.
