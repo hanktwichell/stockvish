@@ -16,6 +16,18 @@ It does not bound better long-term judgement, and it is against Ditto itself, no
 1. 2800 is some 420 points above 1.6, a score of 92% against it. If even `mind=1:open=1` stays below 92% with its whole range, no reading of sets and replies gets there, and the owner is told so.
 2. If `mind=0.25` is not above 50% with its whole range **and** `mind=1` is below 65%, foreseeing replies is no large lever: bet 1 is dropped before a model is built. Otherwise bet 1 goes on.
 
+**Read (10:14 UTC, Jan 1)**, against 1.6, 800 lines each; rating points by the usual formula:
+
+| The player is told | Score | Games | Points above 1.6 |
+|---|---|---|---|
+| the foe's reply, one turn in four | 62.7% +-5.1 | 260 | some 90 |
+| the foe's reply, always | 79.3% +-4.4 | 300 | some 230 |
+| all of the foe's sets | 71.4% +-4.8 | 290 | some 160 |
+| both | 91.0% +-3.1 | 322 | some 400 |
+
+1. Not ruled out by the rule (92% lies in the range), but only just: 2800 asks for about what this engine would reach if it knew the foe's whole team **and** its every choice beforehand. No honest player knows either. Better judgement of positions comes on top and is not bounded here.
+2. `mind=0.25` is above 50% with its whole range and `mind=1` above 65%: bet 1 goes on. Even partly foreseeing replies is worth far more than any network so far. Caution: being told for certain one time in four is not the same as being a quarter surer every time.
+
 ### Bet 1: a real model of people
 Trained on many more replays than Ditto had, seeing what the person saw (own sets; of the foe only what had been shown), what happened in the turns before, and the players' rating.
 First question, cheap: how much better than Ditto's own policy (policy loss 1.505 on people's choices) can people be predicted? **Dropped if** the loss on held-out games is not at least 0.10 lower, or if, as the search's foe,
