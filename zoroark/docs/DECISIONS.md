@@ -19,3 +19,16 @@
 ## 2027-01-01: no steps of ten points (session)
 - What: Zoroark does not work by small gains of about ten rating points.
 - Why: that is Ditto's road.
+
+## 2027-01-01: bet 1 goes on after the ceiling test (session, by the rule set beforehand)
+- What: the model of people is built and judged as in `../PLAN.md`, bet 1. The owner-must-be-told case of rule 1 was not met (92% lies in the range).
+- Why: `mind=0.25` scored 62.7% +-5.1 (above 50% with its range) and `mind=1` 79.3% +-4.4 (above 65%). With `mind=1:open=1`, 91.0% +-3.1, so 2800 asks for about what the engine reaches knowing the foe's whole team and every choice beforehand.
+- Evidence: `../PLAN.md`, "Bet 0", read 10:14 UTC.
+
+## 2027-01-01: the model of people is measured against Ditto's sharpened policy on the same held-out choices (session)
+- What: the 0.10 in bet 1's drop rule is counted against `h9`'s policy, sharpened as fits people best, not against 1.505. `h9`'s shares also go into the model as its starting point.
+- Why: 1.505 was measured on other positions and with both hands open (`../PLAN.md`).
+
+## 2027-01-01: `against`, choices against people's real replies, first with a model from 10,000 games (session)
+- What: the rule and players in `../PLAN.md`, bet 1, set before the first run (`58d0e1f83`). A model from the first 10,000 games is used; the reading is repeated at 50,000 only if the result falls between holding and dropping.
+- Why: reason not given. Rejected: reason not given.
