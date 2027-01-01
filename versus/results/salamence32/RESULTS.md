@@ -20,7 +20,7 @@ Games a pairing: 10 in 225 pairings.
 > - That repeats the versions before them: Dragonite v1.14.1 won 47.2% against Salamence v1.6 in the same pairings with the same settings (`../salamence30/`), 0.2 points less, ± 2.7,
 >   and v1.14 won 48.0% against v1.5 (`../salamence28/`). With open sheets v1.16 and v1.7 were level, 50.3% ± 2.1 for Dragonite (`../salamence33/`).
 > - Both sides remember the whole match, starting with nothing. Dragonite won 47.7% of rounds 1 to 5 and 47.0% of rounds 6 to 10 (-0.7 points ± 3.7): neither memory clearly gains more over time.
-> - **This is play without AMX**, a processor feature the ladder's machine lacks. AMX is turned off, and both stop a preview at 35 searches, a little under what the ladder's machine usually manages.
+> - **This is play without AMX**, a processor feature the ladder's machine had to do without until December 31, 2026. AMX is turned off, and both stop a preview at 35 searches, a little under what the ladder's machine usually manages.
 >   Moves still go by the clock, and this machine is faster than the ladder's.
 > - **Neither engine has here the memory its ladder bots share**, as every memory starts empty, so this isn't what they do on the ladder.
 > - In 7 games of the 2,250 one side's preview ran without its second, wide network (`preview` in `games.jsonl`). That is too little to matter.

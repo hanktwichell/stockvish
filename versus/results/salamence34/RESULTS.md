@@ -20,7 +20,7 @@ Games a pairing: 10 in 225 pairings.
 >   v1.17 is v1.16 with its own network's view of the matchup counting for twice as much at team preview. In Dragonite's own test that won 51.5% against v1.16.
 > - Salamence v1.7's program makes all of Dragonite's choices in both versions. Dragonite adds its own look at team preview and its own memory of the opponent, and against Salamence itself those don't help.
 > - Both sides remember the whole match, starting with nothing. Dragonite won 46.2% of rounds 1 to 5 and 44.3% of rounds 6 to 10 (-2.0 points ± 3.7): neither memory clearly gains more over time.
-> - **This is play without AMX**, a processor feature the ladder's machine lacks. AMX is turned off, and both stop a preview at 35 searches, a little under what the ladder's machine usually manages.
+> - **This is play without AMX**, a processor feature the ladder's machine had to do without until December 31, 2026. AMX is turned off, and both stop a preview at 35 searches, a little under what the ladder's machine usually manages.
 >   Moves still go by the clock, and this machine is faster than the ladder's.
 > - **Neither engine has here the memory its ladder bots share**, as every memory starts empty, so this isn't what they do on the ladder.
 > - In 3 games of the 2,250 a preview ran without its second, wide network (`preview` in `games.jsonl`). That is too little to matter.

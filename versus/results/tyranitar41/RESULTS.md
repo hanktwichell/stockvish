@@ -19,7 +19,7 @@ Games a pairing: 10 in 225 pairings.
 > - **It isn't clearly better than Salamence v1.6**, which won 52.0% of the same pairings against the same Tyranitar with the same settings (`../tyranitar35/`): 2.6 points more, ± 2.7, just within chance.
 > - Dragonite v1.16, which lets this same program make its moves, won 51.2% against this Tyranitar (`../tyranitar38/`).
 > - Both sides remember the whole match, starting with nothing. Salamence won 54.8% of rounds 1 to 5 and 54.4% of rounds 6 to 10 (-0.4 points ± 3.5): neither memory clearly gains more over time.
-> - **This is play without AMX**, a processor feature the ladder's machine lacks. AMX is turned off, and Salamence stops a preview at 35 searches, a little under what the ladder's machine usually manages.
+> - **This is play without AMX**, a processor feature the ladder's machine had to do without until December 31, 2026. AMX is turned off, and Salamence stops a preview at 35 searches, a little under what the ladder's machine usually manages.
 >   Moves still go by the clock, and this machine is faster than the ladder's.
 > - **Neither engine has here the memory its ladder bots share**, as every memory starts empty, so this isn't what they do on the ladder.
 > - A team's share is good to about ±8 points, a single pairing's ten games to about ±30.

@@ -19,7 +19,7 @@ Games a pairing: 9 in 225 pairings.
 > - That is close to what they are: Salamence v1.7's program makes all of Dragonite v1.16's choices. Dragonite adds a look of its own at team preview and its own memory of the set, and neither shows a gain here.
 > - The versions before them were level too: Dragonite v1.14.1 won 49.7% against Salamence v1.6 in the same pairings with the same settings (`../salamence29/`), 0.6 points less, ± 2.9.
 > - Dragonite did 1.5 points worse (± 4.9) in second and third games than in first games, which is within chance.
-> - **This is play without AMX**, a processor feature the ladder's machine lacks. AMX is turned off, and both stop a preview at 35 searches, a little under what the ladder's machine usually manages.
+> - **This is play without AMX**, a processor feature the ladder's machine had to do without until December 31, 2026. AMX is turned off, and both stop a preview at 35 searches, a little under what the ladder's machine usually manages.
 >   Moves still go by the clock, and this machine is faster than the ladder's.
 > - In 3 games of the 2,025 one side's preview ran without its second, wide network (`preview` in `games.jsonl`). That is too little to matter.
 > - A team's share is good to about ±8 points, a single pairing's nine games to about ±33.

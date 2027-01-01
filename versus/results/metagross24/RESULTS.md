@@ -20,7 +20,7 @@ Games a pairing: 10 in 225 pairings.
 >   v1.17 is v1.16 with its own network's view of the matchup counting for twice as much at team preview. That makes no visible difference here.
 > - Salamence v1.7, whose program makes all of Dragonite's choices, won 67.1% against this Metagross (`../metagross23/`).
 > - Both sides remember the whole match, starting with nothing. Dragonite won 62.9% of rounds 1 to 5 and 64.2% of rounds 6 to 10 (+1.2 points ± 3.8): neither memory clearly gains more over time.
-> - **This is play without AMX**, a processor feature the ladder's machine lacks. Moves still go by the clock, and this machine is faster than the ladder's.
+> - **This is play without AMX**, a processor feature the ladder's machine had to do without until December 31, 2026. Moves still go by the clock, and this machine is faster than the ladder's.
 > - **Neither engine has here the memory its ladder bots share**, as every memory starts empty, and Dragonite's memory has our matches' settings (`mw=0.9/4`), not the ladder's. It plays without its book of openings.
 > - A team's share is good to about ±8 points, a single pairing's ten games to about ±30.
 > - Every replay's HP matches the simulator (115,560 checks), and neither engine ever needed its fallback.

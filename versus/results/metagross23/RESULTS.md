@@ -19,7 +19,7 @@ Games a pairing: 10 in 225 pairings.
 > - **It isn't clearly better than Salamence v1.6**, which won 65.1% of the same pairings against the same Metagross with the same settings (`../metagross16/`): 2.0 points more, ± 2.5, which is within chance.
 > - Dragonite v1.16, which lets this same program make its moves, won 63.8% against this Metagross (`../metagross20/`).
 > - Both sides remember the whole match, starting with nothing. Salamence won 65.7% of rounds 1 to 5 and 68.4% of rounds 6 to 10 (+2.8 points ± 3.6): neither memory clearly gains more over time.
-> - **This is play without AMX**, a processor feature the ladder's machine lacks. Salamence's preview stops at 35 searches, a little under what the ladder's machine usually manages,
+> - **This is play without AMX**, a processor feature the ladder's machine had to do without until December 31, 2026. Salamence's preview stops at 35 searches, a little under what the ladder's machine usually manages,
 >   while Metagross's has no such limit. Moves go by the clock, and this machine is faster than the ladder's.
 > - In 6 games of the 2,250 Salamence's preview ran without its second, wide network (`preview` in `games.jsonl`). That is too little to matter.
 > - **Neither engine has here the memory its ladder bots share**, as every memory starts empty.
