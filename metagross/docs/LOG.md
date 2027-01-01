@@ -338,3 +338,5 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 15:54 UTC: `open=1` against Salamence v1.3: +3.8 [-0.1, +7.8] points on the same pairs, 1,200 games an arm: passed. Then 40 games at full time, clean.
 - 17:39 UTC (integrator): second ladder round, Team A, 128-122 (v0.4 110-140 against stronger opponents); level.
 - 18:13 UTC: v0.5.1 (`open=1`) offered on PR 3 with the turn-1 finding. `q900` carries on from step 20,500.
+- 18:49 UTC (integrator): v0.5.1 passed its checks (preview 7.4 s, `op` reaches the engine) and plays the normal ladder since 18:44 UTC. v0.5's third round, Mega Tyranitar Sand, cut short at 57-39.
+- 20:14 UTC: `q900` at step 29,500; carried on after the 2 h limit.
