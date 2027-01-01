@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2027-01-01 04:05 UTC
+Updated: 2027-01-01 04:40 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -94,7 +94,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Ditto singles 1.6 at 291 games**: 182-109, performance 2382 ± 47, peak 2496 (sent to its session; next at about 500).
 - **Salamence v1.7, Team S Snow** (249 of 250 games read, 01:45 UTC Jan 1): 171-78, mean opponent 2140, performance 2286 ± 48, **peak 2453, the highest of any of our bots** (18:18 UTC Dec 31, checked in Showdown's log, [replay](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737063733)). 65-31 before the machine change, 106-47 after. Only 7 opponents, two of them 73% of the games. Fit: +56 ± 64 against v1.6, +17 ± 66 against v1.4: not settled. Next team: Team A Fake Out.
 - **Metagross v0.4, Mega Floette + Mega Garchomp-Z**: 135-116, performance 2047 ± 45, peak 2210, 9 opponents; level with Tyranitar v1.14 on the same six (-29 ± 66). Round 5 is Mega Tyranitar Sand, then `team-03`; add teams before that one ends.
-- **Metagross v0.5 (`0d18ce284`) is being checked** to replace v0.4 on the normal ladder (the owner's standing rule; best of three stays on v0.2). Folder `metagross-v0.5`, `engine.sh` sets `MG_NET` to the new network. Builds and tests pass; 12-17% fewer search steps than v0.4, same move times. Practice games run (`mg5reh.sh`, 25 minutes, from 04:02 UTC). Rule: no fallback, time-out, crash or refused choice → `setup/switch/mg05-switch.sh`, which changes versions between two games.
+- **Metagross v0.5 (`0d18ce284`) took over from v0.4 on the normal ladder** at 04:29 UTC Jan 1 (the owner's standing rule; `setup/switch/mg05-switch.sh`); best of three stays on v0.2. Folder `metagross-v0.5`; `engine.sh` sets `MG_NET` to the new network, and without it the old one plays. Checked: builds, tests, 13-17% fewer search steps than v0.4, practice 36-2 with no faults in 38 games. Its project's tests suggest a small gain, not proven. Seven teams are queued. v0.4's last round, Mega Tyranitar Sand, was cut short at 100-89 (2016 ± 53).
+- **After a restart**, `start-all.sh` starts Metagross from `ace-stockvishmetagross.json`, so v0.5 comes back by itself; check `metagross-v0.5/engine.sh` with `quick.py` first.
 
 ## Next steps
 
