@@ -3790,3 +3790,15 @@ Part 0 has played `ceil1` since 02:02 UTC; parts 1 to 9 ordered at 02:05. The ol
 - The manager's rule for later builds: only our current build, only after 600 clean games in real Showdown; trial forms don't go. Ladder results tune and choose nothing and don't count toward the final test.
 - Two practice games with the page's own line, program and recording on a local server: no fault, every choice recorded.
 - **Fault search without tiles so far:** 9 units, 900 games, no fault (units 2008 to 2012 new; `results/phase1/cleanq/so_far.txt`). That is a count, not a look.
+
+
+## 04:59: the gain of the form that sees only Showdown's log: +3.71 ± 1.80, GOES ON, narrowly
+**Seen less twin over both engines, one six throughout: +3.71 ± 1.80 [+1.91, +5.51]**, needed +3 in the middle. 16,000 games in the simulator at 1,800 steps, 40 pairs of runs. Read once by track 1 at 04:57 (raw `275e3384c`, log `b81d6ab54` on `claude/garchomp-track-1`), recounted by me from the ten branches with a program written before any score: the same numbers (`results/phase1/strangers/result.gain.txt`, `recount.gain.txt`).
+- **Expected** +5 (0 to 9), 80% that it goes on. **Happened:** lower than expected.
+- **Against n76 no gain is shown: +1.30 ± 2.25.** Nearly all comes from a64: +6.12 ± 2.54.
+- **Closed sheets: +2.48 ± 2.62, not quite shown.** Open: +4.95 ± 2.57.
+- The first 20 games: +2.31 ± 3.20; the last 50: +4.12 ± 2.41. So it pays late, if at all.
+- Of 64,599 replies to a forecast 64% were seen whole, 26% in part, 10% useless. Where the log named a move, it was always the chosen one.
+- **Means:** seeing less costs part of the gain, not all. The check sorts out a clear loss and doesn't prove +3; redrawing the pairs of runs puts the middle under +3 in a fifth of the cases.
+- **Doesn't mean** anything for changing teams (bar 1), people, or 2 seconds on Showdown.
+- **Next:** `copy2` ordered at 05:02 on all ten machines, about 7 to 8 hours, then `switcher2`. Meanwhile I write the Showdown port by track 1's `PORT.md` on machine 0. With a gain like this one, the port's test (+1 in the middle of 4,000 games a side) and the deciding match (99% lower end above 0) will be hard to pass: I now give the whole road to the build of Jan 8 about 15 in 100.
