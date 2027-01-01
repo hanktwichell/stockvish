@@ -1,0 +1,178 @@
+|t:|1798806671
+|gametype|doubles
+|player|p1|Opponent|backersf|2126
+|player|p2|StockvishTyranitar|265|2060
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798806679
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Volcarona|Volcarona, L50, F|192/192
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798806682
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Volcarona|Protect|p2a: Volcarona
+|-singleturn|p2a: Volcarona|Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Volcarona
+|-activate|p2a: Volcarona|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|8/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798806684
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Volcarona|Rage Powder|p2a: Volcarona
+|-singleturn|p2a: Volcarona|move: Rage Powder
+|move|p1a: Raichu|Zap Cannon|p2a: Volcarona
+|-damage|p2a: Volcarona|102/192
+|-status|p2a: Volcarona|par
+|move|p1b: Basculegion|Wave Crash|p2a: Volcarona
+|-supereffective|p2a: Volcarona|1
+|-damage|p2a: Volcarona|0 fnt
+|-damage|p1b: Basculegion|0 fnt|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|faint|p2a: Volcarona
+|faint|p1b: Basculegion
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Raichu
+|-damage|p1a: Raichu|15/100
+|
+|upkeep
+|
+|t:|1798806686
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1798806689
+|switch|p2a: Dragonite|Dragonite, L50, F|172/172
+|move|p1b: Sneasler|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|196/207
+|cant|p2b: Kingambit|flinch
+|move|p1a: Raichu|Zap Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|116/172
+|-status|p2a: Dragonite|par
+|
+|upkeep
+|turn|4
+|
+|t:|1798806692
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Dragonite|Heat Wave|p1b: Sneasler|[spread] 
+|-activate|p1a: Raichu|move: Protect
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Kingambit|Iron Head|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798806694
+|move|p1a: Raichu|Zap Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|17/172 par
+|move|p1b: Sneasler|Dire Claw|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p2b: Kingambit|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|16/100
+|
+|upkeep
+|
+|t:|1798806694
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798806698
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Sneasler|Rock Slide|p1a: Raichu|[spread] 
+|-activate|p1a: Raichu|move: Protect
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Kingambit|Iron Head|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798806703
+|move|p2b: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Raichu|Encore|p2a: Sneasler
+|-start|p2a: Sneasler|Encore
+|move|p2a: Sneasler|Rock Slide|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798806704
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|8
+|
+|t:|1798806708
+|move|p2a: Sneasler|Rock Slide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|89/100
+|move|p1a: Kingambit|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|41/155
+|move|p2b: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|35/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798806710
+|move|p2a: Sneasler|Rock Slide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|25/100
+|move|p1a: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|78/207
+|move|p2b: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|StockvishTyranitar
