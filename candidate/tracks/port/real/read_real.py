@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """read_real.py DIR: the one look at the reader's real test, once every part says ALL DONE and the raw files are committed. DIR holds mg.twin.R.jsonl.xz and so on (or unpacked).
-Rule (README.md): the reader's share of points less its twin's, run by run; the two runs on the same teams count as one; both engines together. DROPPED if the middle is under +1; STOPPED if there is a fault of the port, or a crash, timeout, restart or stand-in move of the other engine, whatever the number: then no number is shown until the faults are explained in writing (EXPLAINED=the page that does it); the games count as they were played. Everything else printed decides nothing.
+Rule (README.md): the reader's share of points less its twin's, run by run; the two runs on the same teams count as one; both engines together. DROPPED if the middle is under +1; STOPPED if there is a fault of the port, or a crash, timeout, restart or stand-in move of the other engine, whatever the number: then no number is shown until the faults are explained in writing (EXPLAINED=the page that does it); then the games count as they were played, and the verdict must also hold without the games in which the other engine had such a fault and without their partners (same run, same game) in the other arm: if the two disagree, DROPPED. Everything else printed decides nothing.
 A game during which the machine stood still was void and played again, by the record of ../../../match/clock.py alone: here every counted game is held against that record once more, and every void one must have its gap in it.
 It refuses to look if a game is missing, double, of another seed or on other teams than its run, or if the reader didn't learn from every game of its run (or its twin did).
 GAMES=N RUNS=N: for a trial; then there is no verdict."""
@@ -44,9 +44,14 @@ print(f'Faults of ours: {len(bad)} games {bad[:20]}; replies read wrongly: {wron
 print('Faults of the other engine: ' + '; '.join(f"{a} {len(l)} games {l[:20] or ''}".rstrip() for a in ('twin', 'read') for l in [[x for x in theirs if x[2] == a]]))
 print('Void, the machine stood still (played again): ' + ', '.join(f"{a} {sum(len([y for y in v if y['g'] != 'warm-up']) for k, v in V.items() if k[2] == a)} games" for a in ('twin', 'read')))
 if (bad or wrong or theirs) and not os.environ.get('EXPLAINED'): sys.exit('STOPPED: no number until these are explained in writing (EXPLAINED=page)')
-every = [(e, k) for e in ('mg', 'sal') for k in range(RUNS // 2)]; m, w, n = gap(every)
+every = [(e, k) for e in ('mg', 'sal') for k in range(RUNS // 2)]; m, w, n = gap(every); out = {(e, r, g) for e, r, a, g, t in theirs}
 print(f'The reader less its twin: {m:+.2f} ± {w:.2f} points (95%), {n} pairs of teams, {sum(map(len, R.values()))} games')
-print('RULE:', 'A TRIAL, no verdict' if TRIAL else 'DROPPED (middle under +1)' if m < 1 else 'goes on (middle at least +1' + (', faults explained in ' + os.environ['EXPLAINED'] if bad or wrong or theirs else ', no fault') + ')')
+low = m
+if out:
+    for (e, r, a), x in R.items():
+        for y in x: y['left'] = (e, r, y['g']) in out
+    m2, w2, n2 = gap(every, lambda y: not y['left']); low = min(m, m2); print(f"Without {len(out)} games with a fault of the other engine and their {len(out)} partners: {m2:+.2f} ± {w2:.2f}")
+print('RULE:', 'A TRIAL, no verdict' if TRIAL else 'DROPPED (middle under +1' + (' without the faulty games: the two disagree)' if m >= 1 else ')') if low < 1 else 'goes on (middle at least +1' + (', faults explained in ' + os.environ['EXPLAINED'] if bad or wrong or theirs else ', no fault') + ')' + ('; a fault of OURS stands: the road stays stopped until the manager has accepted its explanation' if bad or wrong else ''))
 print('\nDecides nothing:')
 parts = [("Metagross's search, n76", [x for x in every if x[0] == 'mg'], None), ("Salamence's search, a64", [x for x in every if x[0] == 'sal'], None), ('open sheets', [x for x in every if x[1] % 2 == 0], None), ('closed sheets', [x for x in every if x[1] % 2], None)]
 parts += [(f'games {a + 1} to {b}', every, lambda y, a=a, b=b: a <= y['g'] < b) for a, b in ((0, 10), (0, 25), (25, 50), (50, 100)) if b <= GAMES]

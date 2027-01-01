@@ -21,6 +21,13 @@ def case(name, change, want, never=(), **env):
 NUM = 'ALL GAMES, the verdict'; T = lambda U, s, x: U[7]['games.0.jsonl'][31]['trouble'].__setitem__(s, x)
 case('nothing special: a score at 99%', lambda U: None, [NUM, 'intervals: 99%', 'faults of either side: 0', 'played again): 0'])
 case('Salamence crashes once: no score', lambda U: T(U, 'old', {'crashes': 1, 'restarts': 1}), ['faults of either side: 1', 'unit 7 pair 15 game 1, old', 'STOPPED: no score'], [NUM]); case('the same, explained in writing: a score', lambda U: T(U, 'old', {'crashes': 1}), [NUM], ['STOPPED'], EXPLAINED='page.md')
+def lucky(U, n=6, m=0):   # ours leads only through Salamence's crashes (n pairs a unit); m pairs a unit won without one
+    for u in U:
+        for x in U[u]['games.0.jsonl']:
+            x['winner'] = 'new' if x['g'] or x['pair'] < n + m else 'old'
+            if x['pair'] < n: x['trouble']['old'] = {'crashes': 1}
+case('a lead that comes from its crashes alone: not shown', lucky, [NUM + ': 53.00', 'without the 480 pairs in which Salamence had a fault: 50.00', 'NOT SHOWN: the score holds only with'], ['SHOWN: lower end'], EXPLAINED='page.md')
+case('a lead that holds without them too: shown', lambda U: lucky(U, 6, 6), [NUM + ': 56.00', ': 53.19', 'SHOWN: lower end above 50'], ['NOT SHOWN'], EXPLAINED='page.md')
 case('ours has a timeout', lambda U: T(U, 'new', {'timeouts': 1}), ['STOPPED'], [NUM]); case('a hidden trap is no fault', lambda U: T(U, 'new', {'trapped': 1}), [NUM, "'trapped': 1"], ['STOPPED'])
 gap = lambda U, a, b: U[7]['clock.jsonl'].append({'from': a, 'to': b, 'gap': b - a, 'forward': b - a}); void = lambda U: U[7].__setitem__('void.0.jsonl', [dict(pair=3, g=0, at=590500, until=601500, void=[], rows=[])])
 case('the machine stood still in a counted game', lambda U: gap(U, 250000, 260000), ['counted although the machine stood still'], [NUM]); case('a void pair with its gap in the record', lambda U: (void(U), gap(U, 590600, 601000)), [NUM, 'played again): 1'])
