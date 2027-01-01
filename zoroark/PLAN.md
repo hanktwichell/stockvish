@@ -1,0 +1,25 @@
+# Stockvish Zoroark: [Gen 9] Random Battle
+
+A rebuilt engine for Showdown's `gen9randombattle` (singles). The owner's goal, Jan 1, 2027: 2800. It starts from a copy of Ditto singles 1.6
+(`ditto/singles/`, at `data/m67.bin` the same network); what was tried there is in [`../ditto/singles/PLAN.md`](../ditto/singles/PLAN.md).
+Every test's rule stands here before its games; ranges are 95%.
+
+## Log
+
+### Bet 0: how much is there to win? (Jan 1, 2027)
+Nobody has measured how far above Ditto 1.6 any player could stand. `mind=P` (new, `arena` only): the player is told the foe's choice of this turn that often, and searches knowing it (worlds whose sets don't allow it are left out).
+With `open=1` it also sees all of the foe's sets. Such a player cheats; it is an upper end for everything to be had from reading sets and foreseeing replies, by this search and network.
+It does not bound better long-term judgement, and it is against Ditto itself, not against people.
+
+`ceiling.sh`: 1.6's spec at 800 lines on both sides, one core and 3,000 s each, seeds 101 to 104: `mind=1`; `mind=0.25`; `open=1`; `mind=1:open=1`. Some 450 games each, +-4.5.
+**What it decides, before any of its games** (a trial of 12 games was seen and is not counted):
+1. 2800 is some 420 points above 1.6, a score of 92% against it. If even `mind=1:open=1` stays below 92% with its whole range, no reading of sets and replies gets there, and the owner is told so.
+2. If `mind=0.25` is not above 50% with its whole range **and** `mind=1` is below 65%, foreseeing replies is no large lever: bet 1 is dropped before a model is built. Otherwise bet 1 goes on.
+
+### Bet 1: a real model of people
+Trained on many more replays than Ditto had, seeing what the person saw (own sets; of the foe only what had been shown), what happened in the turns before, and the players' rating.
+First question, cheap: how much better than Ditto's own policy (policy loss 1.505 on people's choices) can people be predicted? **Dropped if** the loss on held-out games is not at least 0.10 lower, or if, as the search's foe,
+it does not choose better than 1.6 against people's real replies (`replies`) by 0.3 points a choice, three times what `own.5` brings.
+
+### Bet 2: a network that learns to play from what a player knows
+Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.
