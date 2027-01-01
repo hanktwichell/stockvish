@@ -1,0 +1,168 @@
+|t:|1798777306
+|gametype|doubles
+|player|p1|Opponent|169|2315
+|player|p2|StockvishSalamence|102|2248
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798777314
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798777316
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|73/100
+|move|p1a: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Kingambit|168/207
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|cant|p1b: Sneasler|flinch
+|move|p2a: Kingambit|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798777316
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798777319
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|130/207
+|-damage|p2b: Farigiraf|163/224
+|move|p1b: Basculegion|Liquidation|p2a: Kingambit
+|-damage|p2a: Kingambit|34/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798777321
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Kingambit|Iron Head|p1a: Salamence
+|-damage|p1a: Salamence|44/100
+|move|p2b: Farigiraf|Psychic|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Farigiraf|102/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|158/224|[from] item: Sitrus Berry
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798777322
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798777324
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Farigiraf|Psychic|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2a: Basculegion|Last Respects|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|upkeep
+|
+|t:|1798777324
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798777326
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Salamence|Protect||[still]
+|-fail|p1a: Salamence
+|move|p2b: Farigiraf|Psychic|p1a: Salamence
+|-damage|p1a: Salamence|5/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798777329
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Farigiraf|Psychic|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|move|p2a: Basculegion|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|49/100
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798777331
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p1b: Kingambit|Iron Head|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|upkeep
+|turn|8
+|
+|t:|1798777333
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|win|Opponent
