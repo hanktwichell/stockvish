@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2027-01-01 00:36 UTC
+Updated: 2027-01-01 02:37 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -8,7 +8,7 @@ Ditto is Stockvish's pair of players for Showdown's random formats, developed si
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.6, both on the account StockvishDitto.
 Singles 1.6 (`m67`, the average of `h6`'s and `h7`'s weights) has played on the ladder since 09:02 UTC Dec 31 (main `29e0938c9`); at 291 games performance 2382 +-47, not settled.
 Doubles development is on hold until Jan 3, 2027 (owner).
-Better judgement is worth little against ourselves (`eq9`). Running: `replies`, choices measured against what people rated 1800 and above really answered.
+Better judgement is worth little against ourselves (`eq9`). Against people's real replies one way of choosing passed a first run, by a hair. Running: its second run, on other replays.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -29,21 +29,19 @@ Better judgement is worth little against ourselves (`eq9`). Running: `replies`, 
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: `replies`, choices against people's real replies (`rep1.sh`)
-- **Why**: `eq9` at equal lines gave 51.8% +-2.5 and 50.3% +-2.5, together 51.0% +-1.8 (2,670 games, [49.2, 52.8]): the second case of its rule. Both sides choose at once, so in a replay the other person's reply stands whatever Ditto would have chosen.
-  [replies.rs](../singles/src/bin/replies.rs) plays each choice and the real reply eight times with the same luck; `h9` judges what follows. Replays rated 1800 and above, from the half the people's policy has not learned from.
-- **Command**, from `ditto/singles/`: `bash train/scripts/rep1.sh` ([rep1.sh](../singles/train/scripts/rep1.sh); summed up by [replies.py](../singles/train/scripts/replies.py)): 1.6 at 800 lines, ways of foreseeing the reply and of taking the choice from the search.
-- **Where and when**: this machine, four cores; started 00:36 UTC Jan 1, two hours, over about 02:37.
-- **Output**: `sp/rep1.out` (ends "stopped: rep1 over"), `sp/rep1.txt` in the lab folder, not pushed. **If cut off**: run `rep1.sh` again (it writes the files anew).
-- **Rule, before the run** ([PLAN](../singles/PLAN.md), last section; printed 95% ranges widened by 1.4, as some ten ways are tried): (1) a way 0.1 points or more a choice over 1.6's, widened range above nothing, goes on: again on replays rated 1500 to 1799, then a match against 1.6 with its own rule.
-  (2) If people's habits do it, a better policy of people is next. (3) If none does, the next question is where people who beat Ditto choose better than it. It releases nothing by itself.
-- **Weakness**: the judge is of the players' own family and shares its errors; one turn at a time; the replies were meant for another person.
+### 1. Singles: `replies`, second run (`rep2.sh`)
+- **Why**: the first run (14,287 choices of 1,370 games rated 1800 and above, over 02:36 UTC Jan 1) passed one way of ten: `own.5` (the search's foe drawn from the same network's policy half the time at the first turn: `foe=` the network, `habit=0.5`),
+  +0.112 +-0.074 points a choice over 1.6's (widened +-0.104). People's habits as the foe do not help (half the time +0.031 +-0.084, always -0.172 +-0.096); drawing choices by shares loses; people's own choices are -1.29 +-0.14.
+- **Command**, from `ditto/singles/`: `bash train/scripts/rep2.sh` ([rep2.sh](../singles/train/scripts/rep2.sh)): 1.6 at 800 lines, `own.5`, and `habit=1` for understanding only, on replays rated 1500 to 1799 of the same half.
+- **Where and when**: this machine, four cores; started 02:37 UTC Jan 1, three hours, over about 05:45.
+- **Output**: `sp/rep2.out` (ends "stopped: rep2 over"), `sp/rep2.txt` in the lab folder, not pushed. **If cut off**: run `rep2.sh` again.
+- **Rule** ([PLAN](../singles/PLAN.md), last section): `own.5`'s printed 95% range above nothing: a match against 1.6, with a rule of its own (to be written), to see what it costs against ourselves. Else it is out, and the next question is where people who beat Ditto choose better than it. One of ten tried, so its true gain is likelier below 0.11 than above.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
 1. **Singles: look at 1.6's ladder figures** when the integrator sends them (at about 200 games).
-2. **Singles: read `rep1`** by its rule, record it in PLAN and take up the work it names; follow 1.6's ladder figures.
+2. **Singles: read `rep2`** by its rule and record it in PLAN: a match's rule and then the match, or the question of where people who beat Ditto choose better; follow 1.6's ladder figures.
 3. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
 4. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
@@ -57,6 +55,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 - Time of a line: some 200 us, the network 170. The matrix routine now uses AVX-512 where present: 15 to 20% less a look, the same figures to the last bit, `cargo test` passes; no lever by itself.
 - `h7` (40,000 more games between searching players) failed the judge; with `h4` that is twice: more games of this kind teach the network of this size nothing that shows.
 - `h8` (128 wide, 3 layers) judges positions no better than `m67` (distance -1.0 +-6.5) and its policy is much better (-0.0198 +-0.0016); whether that wins games has not been matched; `h9`, trained on from it, is better on all three measures and played level (49.9% +-2.1), and 51.0% +-1.8 at equal lines: judgement as now measured is worth little in play against ourselves.
+- Against people's real replies (`replies`, first run), being foreseen costs nothing that shows: people do not punish the likeliest choice, and a better policy of people as the search's foe does not help.
 - On the ladder machine the AVX-512 matrix routine brings no more lines (ratios 1.00 and 0.95).
 - Round 8: `h4` failed the judge (result loss less `h3` -0.0006 +-0.0019, policy +0.0070 +-0.0012 on the four held-out files): no match. File by file against `h1` the policy still improves on the newest games, the judgement of positions does not ([PLAN](../singles/PLAN.md)).
 - Ditto's own win estimate is honest against people (result less estimate -0.4 +-2.7 points, 1,265 ladder games of 1.1 to 1.3, [ladder_bias.py](../singles/train/scripts/ladder_bias.py)), and no kind of position stands out as misjudged; only the opponent's strength matters
@@ -91,7 +90,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 ## Only on this machine
 | What | Size | How to make it again |
 |---|---|---|
-| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/eq9*.out` | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `eq9`: two runs of 1 h 50 min |
+| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/rep2.*`, `games15.jsonl`, `sp/eq9*.out` | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `rep2`: three, `eq9`: two runs of 1 h 50 min |
 | `/home/user/cache/sin/sp/f2.pt` (`f2.bin` is `net.bin` as of `1149bb506`, same weights) | 7 MB | training command in [PLAN](../singles/PLAN.md), "How `f1` and `f2` were made"; needs the games below |
 | Same folder: other networks (r0-r3, k1, k2, f0, f1, s1, w1, b0-b2) | in the 8 GB | r3 and f2 are in the repository's history; the rest only by training again |
 | Same folder: `f3a` to `f3d`, `f4` (none passed) | 7 MB each | [tr5.sh](../singles/train/scripts/tr5.sh), [tr5b.sh](../singles/train/scripts/tr5b.sh), [tr6.sh](../singles/train/scripts/tr6.sh); needs the games below |
