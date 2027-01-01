@@ -341,3 +341,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 18:49 UTC (integrator): v0.5.1 passed its checks (preview 7.4 s, `op` reaches the engine) and plays the normal ladder since 18:44 UTC. v0.5's third round, Mega Tyranitar Sand, cut short at 57-39.
 - 20:14 UTC: `q900` at step 29,500; carried on after the 2 h limit.
 - 21:36 UTC: `q900` trained: 0.3446 on unseen games against `q128` 0.3471 (limit 0.3451): passed. `round3m.sh eq1` started.
+- 21:56 UTC: `q900` against `q128`, 100 steps, 4,000 games: 50.6% ± 1.3 (limit 50.5%): passed. `eq2` (8,000 at 200 steps) started.
