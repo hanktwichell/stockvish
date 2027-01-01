@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 224,
+  "up": 239,
   "at": "2027-01-01T18"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 5456,
+    "games": 5462,
     "weak": [
      {
       "mon": "Armarouge",
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 5456,
+    "games": 5462,
     "weak": [
      {
       "mon": "Armarouge",
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 5456,
+    "games": 5462,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 5456,
+    "games": 5462,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1973,14 +1973,8 @@
     }
    ],
    "foes": {
-    "games": 1129,
+    "games": 1135,
     "weak": [
-     {
-      "mon": "Sylveon",
-      "w": 74,
-      "l": 86,
-      "pts": -8
-     },
      {
       "mon": "Charizard",
       "w": 112,
@@ -1992,6 +1986,12 @@
       "w": 48,
       "l": 76,
       "pts": -8
+     },
+     {
+      "mon": "Sylveon",
+      "w": 77,
+      "l": 86,
+      "pts": -7
      },
      {
       "mon": "Farigiraf",
@@ -2008,12 +2008,6 @@
       "pts": 15
      },
      {
-      "mon": "Sinistcha",
-      "w": 83,
-      "l": 15,
-      "pts": 12
-     },
-     {
       "mon": "Armarouge",
       "w": 17,
       "l": 4,
@@ -2023,6 +2017,12 @@
       "mon": "Arcanine-Hisui",
       "w": 37,
       "l": 13,
+      "pts": 11
+     },
+     {
+      "mon": "Sinistcha",
+      "w": 83,
+      "l": 15,
       "pts": 11
      }
     ]
@@ -3027,7 +3027,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2027-01-01T20:55:48.000Z",
+ "trialsTo": "2027-01-01T21:05:47.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3046,7 +3046,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1986,
+    "games": 1991,
     "weak": [
      {
       "mon": "Primarina",
@@ -3072,7 +3072,7 @@
       "mon": "Rhyperior",
       "w": 20,
       "l": 3,
-      "pts": 12
+      "pts": 11
      },
      {
       "mon": "Gardevoir",
@@ -3209,7 +3209,7 @@
    "w": 176,
    "l": 75,
    "now": {
-    "rating": 1997,
+    "rating": 1996,
     "se": 30,
     "w": 176,
     "l": 75
@@ -3569,12 +3569,12 @@
    },
    "sim": null,
    "foes": {
-    "games": 1526,
+    "games": 1529,
     "weak": [
      {
       "mon": "Froslass",
-      "w": 156,
-      "l": 110,
+      "w": 157,
+      "l": 111,
       "pts": -6
      },
      {
@@ -4420,7 +4420,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 5456,
+    "games": 5462,
     "weak": [
      {
       "mon": "Armarouge",
@@ -5118,7 +5118,7 @@
    "w": 113,
    "l": 113,
    "now": {
-    "rating": 1686,
+    "rating": 1685,
     "se": 25,
     "w": 113,
     "l": 113
