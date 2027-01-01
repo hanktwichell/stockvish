@@ -1,0 +1,185 @@
+|t:|1798817084
+|gametype|doubles
+|player|p1|Opponent|266|1945
+|player|p2|StockvishMetagross|170|1877
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798817092
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|turn|1
+|
+|t:|1798817095
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Heatran|Heat Wave|p2b: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|33/207
+|-damage|p2b: Farigiraf|157/224
+|-status|p2a: Kingambit|brn
+|-status|p2b: Farigiraf|brn
+|move|p2a: Kingambit|Low Kick|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|73/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Kingambit|21/207 brn|[from] brn
+|-damage|p2b: Farigiraf|143/224 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798817099
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Farigiraf|Helping Hand|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Kingambit|Low Kick|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|34/100
+|move|p1b: Heatran|Heat Wave|p2b: Farigiraf|[spread] p2a
+|-miss|p1b: Heatran|p2b: Farigiraf
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Farigiraf|129/224 brn|[from] brn
+|upkeep
+|
+|t:|1798817101
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|turn|3
+|
+|t:|1798817106
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Farigiraf|Helping Hand|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Dragonite
+|-damage|p2a: Dragonite|127/168
+|move|p1b: Heatran|Flash Cannon|p2b: Farigiraf
+|-damage|p2b: Farigiraf|57/224 brn
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|113/224 brn|[from] item: Sitrus Berry
+|move|p2a: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1a
+|-start|p1b: Heatran|ability: Flash Fire
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|40/100
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Farigiraf|99/224 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798817110
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p2b: Farigiraf|Psychic|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|25/100
+|move|p1b: Heatran|Heat Wave|p2b: Farigiraf|[spread] p2b
+|-activate|p2a: Dragonite|move: Protect
+|-damage|p2b: Farigiraf|6/224 brn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Farigiraf|0 fnt|[from] brn
+|faint|p2b: Farigiraf
+|upkeep
+|
+|t:|1798817110
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798817112
+|move|p2b: Basculegion|Aqua Jet|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Dragonite
+|-damage|p2a: Dragonite|52/168
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798817113
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1798817117
+|move|p1a: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|move|p2a: Dragonite|Heat Wave|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Regidrago|86/100
+|faint|p1a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1798817118
+|switch|p1a: Froslass|Froslass-Mega, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|turn|7
+|
+|t:|1798817120
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Dragonite|Tailwind||[still]
+|-fail|p2a: Dragonite
+|move|p2b: Basculegion|Last Respects|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798817122
+|move|p1a: Froslass|Protect||[still]
+|-fail|p1a: Froslass
+|move|p2a: Dragonite|Heat Wave|p1a: Froslass|[miss]
+|-miss|p2a: Dragonite|p1a: Froslass
+|move|p2b: Basculegion|Last Respects|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|win|StockvishMetagross

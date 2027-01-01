@@ -1,0 +1,201 @@
+|t:|1798816886
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1947
+|player|p2|Opponent|266|1892
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798816894
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|1
+|
+|t:|1798816897
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|36/100
+|move|p2b: Heatran|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Kingambit|55/207
+|-damage|p1b: Dragonite|153/168
+|-status|p1a: Kingambit|brn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Kingambit|43/207 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798816903
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Kingambit|Low Kick|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|73/100
+|move|p2b: Heatran|Heat Wave|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798816903
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798816910
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Dragonite|Heat Wave|p2a: Kingambit|[spread] p2a
+|-start|p2b: Heatran|ability: Flash Fire
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|61/100
+|-status|p2a: Kingambit|brn
+|move|p2b: Heatran|Flash Cannon|p1b: Dragonite
+|-damage|p1b: Dragonite|81/168
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Dragonite
+|-damage|p1b: Dragonite|42/168
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Kingambit|56/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798816913
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Basculegion|Liquidation|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|10/100
+|move|p2b: Heatran|Heat Wave|p1a: Basculegion|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|146/210
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798816916
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p2b: Heatran|Heat Wave|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798816916
+|switch|p1b: Farigiraf|Farigiraf, L50, F|224/224
+|turn|6
+|
+|t:|1798816921
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-damage|p1b: Farigiraf|89/224
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|145/224|[from] item: Sitrus Berry
+|move|p2b: Heatran|Heat Wave|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-damage|p1b: Farigiraf|52/224
+|-status|p1b: Farigiraf|brn
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-damage|p1b: Farigiraf|38/224 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798816923
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-damage|p1b: Farigiraf|24/224 brn|[from] brn
+|upkeep
+|
+|t:|1798816923
+|switch|p2a: Kingambit|Kingambit, L50, F|56/100 brn
+|turn|8
+|
+|t:|1798816926
+|move|p1b: Farigiraf|Protect||[still]
+|-fail|p1b: Farigiraf
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|34/210
+|
+|-damage|p2a: Kingambit|50/100g brn|[from] brn
+|-damage|p1b: Farigiraf|10/224 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1798816929
+|move|p1b: Farigiraf|Helping Hand|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Basculegion|Aqua Jet|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-damage|p2a: Kingambit|44/100 brn|[from] brn
+|-damage|p1b: Farigiraf|0 fnt|[from] brn
+|faint|p1b: Farigiraf
+|
+|win|Opponent

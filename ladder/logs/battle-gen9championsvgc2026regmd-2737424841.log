@@ -1,0 +1,160 @@
+|t:|1798817052
+|gametype|doubles
+|player|p1|Opponent|1|1912
+|player|p2|StockvishMetagross|170|1911
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798817122
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798817137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Regieleki|Thunderbolt|p2a: Farigiraf
+|-damage|p2a: Farigiraf|134/224
+|move|p1a: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|67/224
+|-damage|p2b: Kingambit|169/207
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|123/224|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798817153
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Regieleki
+|-damage|p1b: Regieleki|1/100
+|move|p2a: Farigiraf|Psychic|p1a: Salamence
+|-crit|p1a: Salamence
+|-damage|p1a: Salamence|42/100
+|move|p1a: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|56/224
+|-damage|p2b: Kingambit|131/207
+|move|p1b: Regieleki|Thunderbolt|p2b: Kingambit
+|-damage|p2b: Kingambit|13/207
+|
+|upkeep
+|turn|3
+|
+|t:|1798817168
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2a: Farigiraf|Psychic|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|86/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798817183
+|switch|p1a: Regieleki|Regieleki, L50|1/100
+|move|p2b: Kingambit|Low Kick|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|7/100
+|move|p2a: Farigiraf|Psychic|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|move|p1b: Heatran|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798817199
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|switch|p1a: Salamence|Salamence-Mega, L50, M|42/100
+|turn|5
+|
+|t:|1798817214
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Farigiraf|Psychic|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p1b: Heatran|Earth Power|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798817229
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2b
+|-activate|p2a: Farigiraf|move: Protect
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Heatran|Earth Power|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|upkeep
+|
+|t:|1798817229
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|7
+|
+|t:|1798817244
+|move|p1a: Salamence|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Basculegion|120/210
+|faint|p2a: Farigiraf
+|move|p1b: Heatran|Earth Power|p2b: Basculegion
+|-damage|p2b: Basculegion|47/210
+|move|p2b: Basculegion|Last Respects|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|upkeep
+|
+|t:|1798817245
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|8
+|
+|t:|1798817260
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent
