@@ -1898,8 +1898,16 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2027-01-01T04:29:02Z",
-      "end": null,
+      "end": "2027-01-01T12:01:24Z",
       "why": "v0.4 went 151-99 and v0.3 141-109 with this team, so the versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A (run5 built-02)",
+      "style": "its own",
+      "start": "2027-01-01T12:01:24Z",
+      "end": null,
+      "why": "v0.4 went 110-140 and v0.3 154-97 with it"
      }
     ]
    }
@@ -2640,6 +2648,11 @@
    "date": "2027-01-01T06:28:36Z",
    "takes_effect": "now",
    "change": "StockvishTyranitar, round 4: Team A-Volcarona (run6 built-04); Tyranitar spreads, mixed, for 250 games (v1.12 went 130-120 with this team, so the versions can be compared)."
+  },
+  {
+   "date": "2027-01-01T12:01:24Z",
+   "takes_effect": "now",
+   "change": "StockvishMetagross, round 2: Team A (run5 built-02), its own, for 250 games (v0.4 went 110-140 and v0.3 154-97 with it)."
   }
  ]
 }
