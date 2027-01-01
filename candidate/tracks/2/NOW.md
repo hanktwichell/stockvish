@@ -14,8 +14,8 @@ Since then this machine plays jobs for the builder. **Nobody reads a score in th
 | Spare runs `switcher2` 824 to 943 (helper 1) | done, sent, checked by the builder | `raw/spare/` (`13ea5f879`) |
 | Spare runs `switcher2` 1296 to 1415 (helper 2) | done 19:44, sent | `raw/spare/` (`caf0ecf22`) |
 | Spare runs `switcher2` **432 to 471 (track 1)** | done 20:49, sent | `raw/spare/`, commit `f6e98757` |
-| Spare runs `switcher2` **792 to 823 (helper 1)** | playing since 20:50, about 21:35 to 21:45; wanted by 22:30 | hourly copy in `raw/hourly/` |
-| Spare runs `switcher2` **1268 to 1295 (helper 2)** | after that, about 22:15 to 22:30; wanted by 22:45. Cut on the builder's order at 20:50: helper 2 plays 1252 to 1267 itself, **don't play them here** | as above |
+| Spare runs `switcher2` **792 to 823 (helper 1)** | done 21:32, sent | `raw/spare/`, commit `cbff346a` |
+| Spare runs `switcher2` **1268 to 1295 (helper 2)** | playing since 21:32, about 22:10 to 22:20; wanted by 22:45. Cut on the builder's order at 20:50: helper 2 plays 1252 to 1267 itself, **don't play them here** | hourly copy in `raw/hourly/` |
 | Fault search of `g4`, job `cleanh`, units 2601 to 2800 | **paused** after unit 2618; 18 units, 1,800 games, no fault | `raw/cleanh/`, unopened |
 
 ## Running now on the machine
@@ -28,7 +28,7 @@ Since then this machine plays jobs for the builder. **Nobody reads a score in th
 
 ## What comes next
 1. After each job: send the builder the commit and the two sha256.
-**Open, 21:33:** the builder asked for `candidate/final/tryall.sh` (`d8c4e0bb5`) after the last spare job. **Don't start it as it is:** its eight `play.sh` jobs and `nor` play the fixed opponents, which the rules forbid here. It needs an exception from the manager or Hank in this session, or a version without these jobs (`setup.sh` and `ret`, `str`, `hab` are allowed). Builder told; until an answer, the fault search goes on as below.
+**Open, 21:33:** the builder asked for `candidate/final/tryall.sh` (`d8c4e0bb5`) after the last spare job. **Don't start it as it is:** its eight `play.sh` jobs and `nor` play the fixed opponents, which the rules forbid here. It needs an exception from the manager or Hank in this session, or a version without these jobs (`setup.sh` and `ret`, `str`, `hab` are allowed). The builder agreed and withdrew the order at 21:32; it asked the manager, who would write here itself. Without that, the fault search goes on as below.
 
 2. After the last (1268 to 1295): `touch /root/hourly.stop`, then `rm /root/swarm/stop` and `cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 2601 2800 >> /root/swarm/run.log 2>&1 &`. It goes on at unit 2619, about 21 minutes a unit. `tools/swarm.wait.sh 999` watches it, and every two hours copies the units unopened to `raw/cleanh/`.
 3. Write at once if a unit reports a fault (`/root/swarm/keep/status.txt`) or the job stops. Ends Jan 3, 22:00 UTC, after the running unit, or when the builder writes; then a last message.
