@@ -770,3 +770,12 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   though about equally strong, so an average may drop each one's errors.
 - Reading of `bt`, as for the screens: clearly above 50% = on to the full pass rule; above 50% but not clearly = 800 more games on a new seed, read the
   total; else dropped. It would put Salamence's program inside Tyranitar (as Dragonite v1.16 does): tell the owner before shipping that.
+
+## 2027-01-01: the combined player gets 800 more games (bt ended 07:49 UTC)
+- `bt`: 1 s + 1 s with the mixes averaged, against v1.14 at 2 s: 51.7% ± 3.0 over 800 games (seed 7701; 2,141 ms a turn against 2,053).
+- Above half but not clearly, so by the fixed rule: 800 more games on a new seed (7702, `S/w19/blend2.sh`, after `bs`), then read the total of 1,600.
+
+## 2027-01-01: v1.14's ladder round 3 (Integrator)
+- Team A, original spreads: 133-117, opponents 2057, performance 2084 ± 46, peak 2266, 12 opponents (top four 80% of games), no faults. v1.12 with the
+  same team: 155-95 against 1858, 1951 ± 46. `ladder_fit`: v1.14 minus v1.12 +66 ± 89, not settled. Also: Dragonite v1.14.1 128-122 (1994 ± 45),
+  Metagross v0.4 110-140 (1920 ± 47). Round 4 (Team A-Volcarona, `t-03`) started 06:29.

@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2027-01-01 05:25 UTC
+Updated: 2027-01-01 07:49 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -39,10 +39,13 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
   won by Salamence's picks, our player / theirs): hidden **53.0 / 50.7 ± 2.1** (together 51.9 ± 1.5; match 54.6), open **50.0 / 50.0 ± 2.2** (match 53.4). None
   visible with open sheets, about 2 of 4.6 points with hidden. The match beyond the picks, +2.8 ± 2.4 hidden, +3.4 ± 2.5 open, is lost after preview: in the turns,
   or through what each remembers or guesses. The turn-1 win-chance hint was misleading. Caveat: fast games with everything known.
-- **Running since about 05:25 Jan 1:** `S/w19/blend.sh` (seed 7701, 800 games, same random fours, everything known, about 2.3 h each): a player in which both engines
-  think 1 s each and the **average of their two mixes** is played, against v1.14 at 2 s (`bt`), then against Salamence v1.7 at 2 s (`bs`). Why: in quick trials they
-  chose differently in 57% of 489 turns (50 ms) though about equally strong, so an average may drop each one's errors. Run nothing heavy beside it.
+- **The combined player** (`S/w19/blend.sh`: both engines think 1 s each, the **average of their two mixes** is played; same random fours, everything known). Why:
+  in quick trials they chose differently in 57% of 489 turns (50 ms) though about equally strong, so an average may drop each one's errors.
+  **`bt` ended 07:49:** against v1.14 at 2 s, **51.7% ± 3.0** over 800 games (seed 7701; 2,141 / 2,053 ms a turn, 4% more).
+- **Running:** `bs`, the same player against Salamence v1.7 at 2 s, started 07:49, ends about 10:10; then `bt2` (`S/w19/blend2.sh`): 800 more games against v1.14,
+  seed 7702, ends about 12:30. Nothing heavy beside them.
 - **Reading of `bt`:** clearly above 50%: on to the full pass rule; above 50% but not clearly: 800 more games on a new seed, read the total; else dropped.
+  So it is **above half, not clearly: read the total of 1,600 (`bt` + `bt2`).**
   **It would put Salamence's program inside Tyranitar** (as Dragonite v1.16 does): **tell the owner before shipping that.**
 - **v1.15's pass rule:** as v1.13's with v1.14 (`S/te42`) to beat: z >= 2.80 over 1,600 games at 2 s, or z >= 1.977 over 3,200; no worse against Salamence
   v1.0 and Dragonite v1.7 on the same games; unit tests; 420-game safety run. The ladder route (ladder evidence plus at least 50% in 800 ladder-setup games) stays.
@@ -55,7 +58,10 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 **v1.14 on the ladder** (Integrator). Round 1, Team S (15:42 Dec 31): **145-105**, opponents 2090, performance **2151 ± 45**, peak 2309, no fault (v1.13 with
 it 149-102, v1.12 159-92, v1.9 176-75; `ladder_fit`: v1.14 minus v1.13 +24 ± 70, minus v1.12 +10 ± 87). Round 2, Floette + Garchomp-Z: **139-112**, opponents
 2018, performance 2059 ± 46, peak 2163, 12 opponents; `ladder_fit` -14 ± 82 vs v1.13, -147 ± 91 vs v1.12 (counts games, not opponents; few opponents; from
-19:56 on a new machine with AMX, about twice the searches). Round 3 (Team A; v1.12 went 155-95) running. **No ladder gain shown.**
+19:56 on a new machine with AMX, about twice the searches). Round 3, Team A (original spreads): **133-117**, opponents 2057, performance 2084 ± 46, peak 2266,
+12 opponents (top four 80% of games), no faults; v1.12 with it 155-95 (1858, 1951 ± 46); `ladder_fit` v1.14 minus v1.12 +66 ± 89 (not settled). Also reported:
+Dragonite v1.14.1 128-122 (1994 ± 45), Metagross v0.4 110-140 (1920 ± 47). Round 4 (Team A-Volcarona, tuned spreads `t-03`) started 06:29 Jan 1.
+**No ladder gain shown.**
 **v1.13.0's own checks, all met** (timings, matches, safety): [PLAYER.md](PLAYER.md); code `c9c32516a`, final `b259b8a74`. A gain seen only at 0.5 s has not held at 2 s: read `leaks` at 2 s.
 **v1.14 in Versus's matches** (reported 13:57 UTC Dec 31; no faults; our score, v1.13's in the same pairing in brackets):
 
@@ -80,7 +86,7 @@ The owner's authorisation: **v1.15** ("yes, start on v1.15 with beating Salamenc
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. v1.15: read the averaged player (Running now). Relay ladder rounds and the rest of Versus's new matches.
+1. v1.15: read `bs`, then the total of `bt` + `bt2` (Running now). Relay ladder rounds and the rest of Versus's new matches.
    Side goal: learn a new opponent quickly (daily refits, stronger learning from earlier games against the same account). Report known and new opponents
    separately in every refit test. Also: measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
 2. Follow the ladder. Still wanted: why gains in our tests don't show there.
