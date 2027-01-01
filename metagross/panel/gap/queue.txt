@@ -1,0 +1,15 @@
+# name|A|B|same (both games from the same random fours) or pv (each side's own preview)
+x100|MG:ms=100|SAL:ms=100|same
+x300|MG:ms=300|SAL:ms=300|same
+m300|MG:ms=300|MG:ms=100|same
+s300|SAL:ms=300|SAL:ms=100|same
+x1000|MG:ms=1000|SAL:ms=1000|same
+m1000|MG:ms=1000|MG:ms=100|same
+s1000|SAL:ms=1000|SAL:ms=100|same
+x2000|MG:ms=2000|SAL:ms=2000|same
+m2000|MG:ms=2000|MG:ms=100|same
+s2000|SAL:ms=2000|SAL:ms=100|same
+p100|MG:ms=100:pv=400|SAL:ms=100:pv=400|pv
+p300|MG:ms=300:pv=1200|SAL:ms=300:pv=1200|pv
+p1000|MG:ms=1000:pv=4000|SAL:ms=1000:pv=4000|pv
+p2000|MG:ms=2000:pv=8000|SAL:ms=2000:pv=8000|pv

@@ -1,0 +1,4 @@
+# every solve anchored to the network's first guesses with weight L (anchor=L), default draw
+x400s_anc01|MG:steps=400:anchor=0.01|SAL:steps=400|62
+x400s_anc02|MG:steps=400:anchor=0.02|SAL:steps=400|62
+x400s_anc05|MG:steps=400:anchor=0.05|SAL:steps=400|62
