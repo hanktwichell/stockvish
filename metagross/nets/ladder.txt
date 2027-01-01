@@ -1,0 +1,3 @@
+nets/ladder.bin (sha256 b7015a4cafc1be1c...): what ladder opponents choose. Metagross's own network n122 trained on, 1,500 steps, on the opponents' choices in 15,632 public ladder games of our
+engines (exp/ladder: data.sh, then train.py data/ladder/net-n122 1500 --init n122 --lr 5e-4). Weights only: no names, no logs. Not a player: used by people=NET. Choice loss a slot on later games
+0.9768 (n122 1.1764, panel2/nets/human.bin 1.2292), on opponents never trained on 1.1371 (1.2302, 1.2858).

@@ -1,0 +1,10 @@
+# likeliest move against the default draw, ours against ours: an exact equilibrium strategy could not lose this
+f1m_400|MG:steps=400:floor=1|MG:steps=400|80
+f1m_100|MG:steps=100:floor=1|MG:steps=100|80
+# the first finding again on other teams and fours
+x400s_b|MG:steps=400|SAL:steps=400|63
+f1_400_b|MG:steps=400:floor=1|SAL:steps=400|63
+# draws kept off weakly held choices
+x400s_rel05|MG:steps=400:rel=0.5|SAL:steps=400|62
+x400s_sharp2|MG:steps=400:sharp=2|SAL:steps=400|62
+x400s_rel05_b|MG:steps=400:rel=0.5|SAL:steps=400|63

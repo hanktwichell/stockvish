@@ -1,0 +1,30 @@
+mean probability on the truth     preview     turn 1  turns 2-3    turn 4+        all
+item                                0.659      0.661      0.685      0.763      0.692
+ability                             0.907      0.893      0.912      0.935      0.913
+nature                              0.622      0.619      0.621      0.637      0.626
+points exact                        0.519      0.516      0.517      0.530      0.522
+speed exact                         0.647      0.643      0.645      0.666      0.652
+unseen move                         0.801      0.801      0.793      0.787      0.794
+moveset                             0.440      0.439      0.470      0.547      0.484
+set (item, ability, moves)          0.324      0.325      0.367      0.459      0.382
+set + nature                        0.247      0.248      0.273      0.341      0.286
+set + nature + points               0.212      0.212      0.232      0.291      0.244
+likeliest set is the true one       0.356      0.357      0.395      0.490      0.412
+true set given no chance            0.181      0.175      0.168      0.145      0.164
+item log loss                       1.151      1.150      1.070      0.784      1.039
+moveset log loss                    2.183      2.211      2.116      1.845      2.057
+set log loss                        3.459      3.431      3.252      2.765      3.162
+nature log loss                     1.008      1.017      1.036      0.995      1.014
+points log loss                     1.884      1.892      1.908      1.843      1.879
+sets listed                       398.640    397.045    375.932    311.333    362.569
+Pokémon scored                       2224       2224       3883       4075      12406
+
+calibration of "item" claims (140903 claims, expected calibration error 0.0222)
+  said       0.003  0.147  0.249  0.337  0.451  0.545  0.648  0.758  0.855  0.981
+  happened   0.013  0.161  0.428  0.374  0.241  0.420  0.309  0.530  0.825  0.850
+  claims    126891   1896   1084    973    685    526    883    932    709   6324
+
+calibration of "move" claims (278121 claims, expected calibration error 0.0295)
+  said       0.003  0.143  0.251  0.346  0.445  0.551  0.652  0.757  0.853  0.987
+  happened   0.019  0.172  0.374  0.400  0.442  0.380  0.530  0.560  0.738  0.906
+  claims    224026   4522   3186   2796   2132   2208   2483   2552   3480  30736
