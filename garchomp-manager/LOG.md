@@ -1466,3 +1466,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - The quick games that chose the moves had promised +16.66 ± 1.52; nothing of that is left in new games. Example of why a pick must be replayed.
 - **Decision:** dropped, no 900 machine-hours, no repeat. It doesn't show that no better judge exists: three moves a turn, small differences escape.
 - Sent to Salamence's session, as promised.
+
+## 2027-01-01 08:15: count of the forgotten turns: no games, repair after Jan 8
+- 800 simulator games without scores (`a7db3174c4`): 17 to 21% of turns forgotten; estimated worth 0.25 (people's player), 0.47 (a64) and 0.43 points (n76), not measured in games. With the upper ends 0.39, 0.99, 0.91. I checked the three products, not the count itself.
+- **Decision by the rule (middle under 0.7):** no games; the repair waits for after Jan 8.
