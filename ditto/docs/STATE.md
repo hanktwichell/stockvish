@@ -1,14 +1,14 @@
 # Ditto: state
 
-Updated: 2026-12-31 22:42 UTC
+Updated: 2027-01-01 00:36 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
 Ditto is Stockvish's pair of players for Showdown's random formats, developed side by side: doubles (`gen9championsrandomdoublesbattle`, `ditto/`) and
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.6, both on the account StockvishDitto.
-Singles 1.6 (`m67`, the average of `h6`'s and `h7`'s weights) has played on the ladder since 09:02 UTC Dec 31 (main `29e0938c9`); first figures at about 200 games.
+Singles 1.6 (`m67`, the average of `h6`'s and `h7`'s weights) has played on the ladder since 09:02 UTC Dec 31 (main `29e0938c9`); at 291 games performance 2382 +-47, not settled.
 Doubles development is on hold until Jan 3, 2027 (owner).
-`h9` judges better and played level with 1.6 at equal time: not released, 1.6 stays. Running: `eq9`, the two at equal lines, to tell whether it is the cost or the judgement.
+Better judgement is worth little against ourselves (`eq9`). Running: `replies`, choices measured against what people rated 1800 and above really answered.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -23,25 +23,27 @@ Doubles development is on hold until Jan 3, 2027 (owner).
 | Singles 1.5 | ended on the ladder | `37f5c79c8`; on main at `53015ebe4` | 1.4's spec; `ditto/singles/data/net.bin` (`h5`) `6f706e675f4fff6fdf363f296c89e93ca8dc47cf5eb0b5686e6244ec7a3f0d11` | against 1.4 at 0.3 s: 52.2% +-2.6 and 51.6% +-2.6, together 51.9% +-1.84 (2,336 games, [50.06, 53.74]): passed, narrowly; local server: 18 games, 1,217 choices, none refused or left to chance, six engines killed and replaced; `cargo test` passes; ladder, final: 475-320 in 795 games, performance 2324 +-27, mean opponent 2242, peak 2493, level with 1.3 (2332 +-28) and 1.4 (2330 +-34) |
 | `h6` (would have been 1.6) | failed its match; not released, not to be played again | engine as at `e2afe66f9` | `h6.keep.bin` `dc059779fc8507b769aa282c5c75ea88fc50fb61b9ca692b0e86ac2a98f6182f`, not in the repository | passed the judge: against `h5`, held-out result loss -0.0056 +-0.0028, policy +0.0003 +-0.0004, squared distance from the truth 268.7 against 289.9 (-21.2 +-6.9); engine as the trainer on 10,000 of 10,000 positions; against 1.5 at 0.3 s: 49.2% +-2.7 over 1,188 games |
 | `roll` (would have been 1.6) | failed its match; out | `74d2724c0` | 1.5's spec with `roll=1:short=0.3` | against 1.5 at 0.6 s: 40.4% +-3.3 over 676 games |
-| Singles 1.6 | in play since 09:02 UTC Dec 31 | `f31f1b824`; on main at `29e0938c9` | 1.5's spec; `ditto/singles/data/net.bin` (`m67`, average of `h6` and `h7`) `2724e4c00684bdd19436779ba67d6e8efc6e2147373fe65d1022f5634a6e7907` | against 1.5 at 0.3 s: 51.1% +-2.7 (1,144) and 52.7% +-2.5 (1,192), together 51.9% +-1.84 (2,336 games, [50.08, 53.75]): passed, narrowly, and third network tried against 1.5 in two days, so the true gain is likelier below the 13 rating points than above; local server: 18 games, 1,245 choices, none refused or left to chance; `cargo test` passes |
-| `h9` (would have been 1.7) | failed its match; not released | engine as at `3b30656ee` | 128 wide, 3 layers; `n17.keep.bin` (= `h9.bin`) `abc93fb7e7e9c2b250247d5c2db3b2e93d2b674eeea0097452649374b6c5819e`, not in the repository | against `m67`: result loss -0.0048 +-0.0020, policy -0.0134 +-0.0009, distance from the truth -21.0 +-6.4; engine as the trainer on 10,000 of 10,000 positions; against 1.6 at 0.6 s: 51.7% +-3.3 (590), 49.7% +-3.9 (596), 48.3% +-3.5 (604), together 49.9% +-2.1 (1,790 games) |
+| Singles 1.6 | in play since 09:02 UTC Dec 31 | `f31f1b824`; on main at `29e0938c9` | 1.5's spec; `ditto/singles/data/net.bin` (`m67`, average of `h6` and `h7`) `2724e4c00684bdd19436779ba67d6e8efc6e2147373fe65d1022f5634a6e7907` | against 1.5 at 0.3 s: 51.1% +-2.7 (1,144) and 52.7% +-2.5 (1,192), together 51.9% +-1.84 (2,336 games, [50.08, 53.75]): passed, narrowly, and third network tried against 1.5 in two days, so the true gain is likelier below the 13 rating points than above; local server: 18 games, 1,245 choices, none refused or left to chance; `cargo test` passes ; ladder at 291 games (23:17 UTC Dec 31): 182-109, performance 2382 +-47, mean opponent 2273, peak 2496: promising against 1.5's 2324 +-27, not settled (its machine changed twice in that time) |
+| `h9` (would have been 1.7) | failed its match; not released | engine as at `3b30656ee` | 128 wide, 3 layers; `n17.keep.bin` (= `h9.bin`) `abc93fb7e7e9c2b250247d5c2db3b2e93d2b674eeea0097452649374b6c5819e`, not in the repository | against `m67`: result loss -0.0048 +-0.0020, policy -0.0134 +-0.0009, distance from the truth -21.0 +-6.4; engine as the trainer on 10,000 of 10,000 positions; against 1.6 at 0.6 s: 51.7% +-3.3 (590), 49.7% +-3.9 (596), 48.3% +-3.5 (604), together 49.9% +-2.1 (1,790 games); at 800 lines each (`eq9`): 51.0% +-1.8 (2,670 games, [49.2, 52.8]) |
 
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: `eq9`, `h9` against `m67` at equal lines
-- **Why**: `h9` judges better than `m67` by every measure and scored 49.9% +-2.1 against it at 0.6 s, with some half the lines. Either the cost eats the gain, or the better judgement does not win games.
-- **Command**: `bash ditto/singles/train/scripts/eq9.sh 16100` ([eq9.sh](../singles/train/scripts/eq9.sh)): both with 1.6's spec and 800 lines a choice in place of the clock, 6,600 s a run (seeds 16101-16104). First run (16001-16004): 51.8% +-2.5 over 1,266 games, [49.3, 54.3]: unclear by the rule, so a second.
-- **Where and when**: this machine, 4 threads, detached; second run started about 22:43 UTC Dec 31, over about 00:34 Jan 1.
-- **Output**: `sp/eq9b.out` (first run: `sp/eq9.out`) in the lab folder, not pushed. **If cut off**: run `eq9.sh 16100` again.
-- **Rule, before any of its games** (for understanding only, releases nothing; [PLAN](../singles/PLAN.md), last section): (1) the whole 95% range above 50%: the judgement wins games, so make `h9`'s judgement cheaper;
-  (2) the range holds 50% and ends below 53%: no more networks trained for these measures; next is what the search does with them, and play against people; (3) neither (the first run's case): a second run, both read together, and then the nearer of the two.
+### 1. Singles: `replies`, choices against people's real replies (`rep1.sh`)
+- **Why**: `eq9` at equal lines gave 51.8% +-2.5 and 50.3% +-2.5, together 51.0% +-1.8 (2,670 games, [49.2, 52.8]): the second case of its rule. Both sides choose at once, so in a replay the other person's reply stands whatever Ditto would have chosen.
+  [replies.rs](../singles/src/bin/replies.rs) plays each choice and the real reply eight times with the same luck; `h9` judges what follows. Replays rated 1800 and above, from the half the people's policy has not learned from.
+- **Command**, from `ditto/singles/`: `bash train/scripts/rep1.sh` ([rep1.sh](../singles/train/scripts/rep1.sh); summed up by [replies.py](../singles/train/scripts/replies.py)): 1.6 at 800 lines, ways of foreseeing the reply and of taking the choice from the search.
+- **Where and when**: this machine, four cores; started 00:36 UTC Jan 1, two hours, over about 02:37.
+- **Output**: `sp/rep1.out` (ends "stopped: rep1 over"), `sp/rep1.txt` in the lab folder, not pushed. **If cut off**: run `rep1.sh` again (it writes the files anew).
+- **Rule, before the run** ([PLAN](../singles/PLAN.md), last section; printed 95% ranges widened by 1.4, as some ten ways are tried): (1) a way 0.1 points or more a choice over 1.6's, widened range above nothing, goes on: again on replays rated 1500 to 1799, then a match against 1.6 with its own rule.
+  (2) If people's habits do it, a better policy of people is next. (3) If none does, the next question is where people who beat Ditto choose better than it. It releases nothing by itself.
+- **Weakness**: the judge is of the players' own family and shares its errors; one turn at a time; the replies were meant for another person.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
 1. **Singles: look at 1.6's ladder figures** when the integrator sends them (at about 200 games).
-2. **Singles: read `eq9`** by its rule, record it in PLAN and take up the work it names.
+2. **Singles: read `rep1`** by its rule, record it in PLAN and take up the work it names; follow 1.6's ladder figures.
 3. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
 4. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
@@ -54,7 +56,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 - Games played on by the policy alone misjudge moves (`roll`: 40.4% +-3.3), though their results come near the searched games' truth for a position as a whole (`truth3`). So `deeds`' readings, that neither the better judge nor more lines choose better included, are not to be relied on; only searched games and matches are.
 - Time of a line: some 200 us, the network 170. The matrix routine now uses AVX-512 where present: 15 to 20% less a look, the same figures to the last bit, `cargo test` passes; no lever by itself.
 - `h7` (40,000 more games between searching players) failed the judge; with `h4` that is twice: more games of this kind teach the network of this size nothing that shows.
-- `h8` (128 wide, 3 layers) judges positions no better than `m67` (distance -1.0 +-6.5) and its policy is much better (-0.0198 +-0.0016); whether that wins games has not been matched; `h9`, trained on from it, is better on all three measures and played level (49.9% +-2.1).
+- `h8` (128 wide, 3 layers) judges positions no better than `m67` (distance -1.0 +-6.5) and its policy is much better (-0.0198 +-0.0016); whether that wins games has not been matched; `h9`, trained on from it, is better on all three measures and played level (49.9% +-2.1), and 51.0% +-1.8 at equal lines: judgement as now measured is worth little in play against ourselves.
 - On the ladder machine the AVX-512 matrix routine brings no more lines (ratios 1.00 and 0.95).
 - Round 8: `h4` failed the judge (result loss less `h3` -0.0006 +-0.0019, policy +0.0070 +-0.0012 on the four held-out files): no match. File by file against `h1` the policy still improves on the newest games, the judgement of positions does not ([PLAN](../singles/PLAN.md)).
 - Ditto's own win estimate is honest against people (result less estimate -0.4 +-2.7 points, 1,265 ladder games of 1.1 to 1.3, [ladder_bias.py](../singles/train/scripts/ladder_bias.py)), and no kind of position stands out as misjudged; only the opponent's strength matters
@@ -89,6 +91,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 ## Only on this machine
 | What | Size | How to make it again |
 |---|---|---|
+| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/eq9*.out` | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `eq9`: two runs of 1 h 50 min |
 | `/home/user/cache/sin/sp/f2.pt` (`f2.bin` is `net.bin` as of `1149bb506`, same weights) | 7 MB | training command in [PLAN](../singles/PLAN.md), "How `f1` and `f2` were made"; needs the games below |
 | Same folder: other networks (r0-r3, k1, k2, f0, f1, s1, w1, b0-b2) | in the 8 GB | r3 and f2 are in the repository's history; the rest only by training again |
 | Same folder: `f3a` to `f3d`, `f4` (none passed) | 7 MB each | [tr5.sh](../singles/train/scripts/tr5.sh), [tr5b.sh](../singles/train/scripts/tr5b.sh), [tr6.sh](../singles/train/scripts/tr6.sh); needs the games below |
