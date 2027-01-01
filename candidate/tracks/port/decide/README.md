@@ -1,0 +1,29 @@
+# The reader's deciding match: runner and rule
+
+Written Jan 1, 2027, 21:00 UTC, while `switcher2` plays and before any score of it, of the real test or of the tests against fooling. Why this size, and what a pass would be worth: [`../../../docs/READER_MATCH.md`](../../../docs/READER_MATCH.md). **Not ordered yet.** It is played only if `switcher2`, the real test ([`../real/`](../real/README.md)) and both tests against fooling ([`../fool/`](../fool/README.md)) hold, after `g4`'s strength test, and with the manager's go. Last start Jan 4.
+
+## Rule
+- **Who:** the reader (`g5` with `rd=`) and its twin (the same program without it), both with `g4`'s own memory, 2 s a move, 6.8 s at preview, in real Showdown.
+- **Against:** Dragonite v1.12 (`c4dcef458`) and Tyranitar v1.10 (program `c1970a17d`, harness of v1.9 `a47ea9f04`, as in Versus). Named on Dec 30, 10:48 (`29d7ce971`), met in no match of ours. At their releases' settings **without a memory**: the claim is about an opponent who remembers nothing. So everything that works only with one is left out (`mem`, `mw`, `op`, `hb`, `bk`, `own`). Neither is one of the final test's versions.
+- **How many:** 160 runs of 100 games in each arm, 80 against each engine, 32,000 games. One pair of development teams throughout a run, then an empty memory. Two runs have the same teams with the sides swapped and count as one: 80 pairs of teams. Half open, half closed sheets. Both arms of a run play at the same time on the same machine with the same teams, seats and seeds (940101 Dragonite, 940102 Tyranitar; nothing else uses them).
+- **PASSED only if** the lower end of the **99%** interval of the reader's share of points less its twin's, both engines together, is above 0. Otherwise the reader is dropped. One look (`read_decide.py`), when all runs are gathered and the raw files committed. Nothing is added near the line, no engine and no kind of sheets is picked out.
+- **Faults, breaks and standstills** as in the real test: a fault of either side or of the runner stops and hides the score until it is explained in writing, then the verdict must also hold without those games and their partners; a fault of ours stops the road until the manager has accepted its explanation; only a recorded gap of the clocks over one second makes a game void, and it is played again.
+- **The wording of a pass:** "Against an opponent who plays the same six against our same six 100 times in a row, and who remembers nothing, the reader wins more than `g4` with its own memory." With it, always: what the single engines and kinds of sheets gave, that nobody who remembers was among them, and what the tests against fooling found.
+
+## Play
+    bash decide.sh WHO WORKDIR HUBW PAIRS...
+
+`WHO` is `helper:K` or `track:N`, `HUBW` a helper's work folder (`-` on a track). Pairs 0 to 39 are Dragonite's, 40 to 79 Tyranitar's, even ones open, odd ones closed; a pair is two runs in both arms, 400 games. `VS=DIR` uses what the real test has already built. A slower machine gives a pair away with `touch WORKDIR/skip.P` before it has begun it; `touch WORKDIR/stop` stops before the next pair. Trial: `TRY=1`.
+
+Who plays what is fixed in the log before the first game: with ten machines eight pairs each, one half against either engine. Every hour a copy of the unfinished games goes to the machine's own branch ([`../hourly.sh`](../hourly.sh), files `WORKDIR/decide/*/*.jsonl`).
+
+| File | Use |
+|---|---|
+| `decide.sh` | a machine's pairs; the games themselves are played by [`../real/series.js`](../real/series.js) |
+| `gather.sh DIR WHO...` | the raw files from all branches, unopened; names what is short, missing or double |
+| `read_decide.py DIR` | the one look |
+| `madeup.py` | tries the one look on invented results: 30 cases |
+
+## Still to do before it may start
+- A trial of two games a run on a machine with AMX, both engines, both kinds of sheets, with a stop in the middle.
+- Nothing above is a go.

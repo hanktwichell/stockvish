@@ -4023,3 +4023,15 @@ It waits for my word before it gathers or reads anything.
 The three changed jobs are confirmed, none had begun: track 2 plays 1268 to 1295 after 792 to 823,
 track 3 plays 2188 to 2207 after 2208 to 2359, track 6 plays 2164 to 2187 after its own part 9.
 Fault search on machine 0: unit 2043 is in the repo, 39 units counted, 3,900 games, no fault.
+
+**20:59 UTC, Jan 1: the reader's deciding match has a runner, a reader of its results and a rule. Not ordered.**
+In [`../tracks/port/decide/`](../tracks/port/decide/README.md), written while nobody has seen a score of
+`switcher2`. The size is the one of `READER_MATCH.md` (160 runs of 100 games in each arm, 80 pairs of teams,
+lower end of the 99% interval above 0, one look). New: the seeds (940101, 940102), and the two opponents'
+exact settings. Both play **without a memory**, since that is what the claim says; so whatever only works with one is
+left out. Dragonite v1.12's settings are those of its own release page, its style as in our other matches of
+Dragonite (greedy with open sheets, cautious with closed ones); Tyranitar v1.10's are those of Versus.
+Faults, breaks and standstills are treated as in the real test. Still to do: invented results for the
+reading program (when this machine is free for a moment) and a trial with real games on a machine with AMX.
+My mistake at 20:53: a fetch of the whole main branch ran beside unit 2044 of the fault search for two and a half
+minutes, with one core. Stopped by hand. It can only make that unit's times worse, not better; the unit counts as it comes out.
