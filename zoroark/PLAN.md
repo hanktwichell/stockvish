@@ -93,6 +93,9 @@ Whole range above nothing: the candidate is worth showing on the ladder, if the 
 **What the three results say together.** Search has all but stopped paying: with these networks it settles on its answer by 800 lines, right or wrong. Foreseeing people brings a ninth of what there is. What is left is what the search believes: its judgement, and that it judges each guessed world as if both hands lay open.
 **The ladder's top, Jan 1, 2027** (public list): first place 2451, tenth 2361, 50th 2261. 2800 is some 350 points above the best on the whole ladder.
 
+**Strong players read (21:00 UTC, Jan 1): passed.** 12,874 choices of 2,429 games the model never saw, both players 2100 and above: `habit=1` **+0.176 +-0.090** points a choice over 1.6 (other choice in 27.7%); by halves, below and above 2200: +0.19 +-0.14 and +0.16 +-0.12. Knowing the reply: +2.17 +-0.10.
+By the rule the candidate is worth showing on the ladder, if the owner agrees. Size: a twelfth of what knowing the reply brings, so some 15 to 20 rating points if that scales evenly, which nobody has shown. It is a judgement of single choices by `h9`, not games won; against 1.6 it scored 46.6% +-4.4.
+
 ### Before bet 2: how much is there to win by judging moves better? (`room`; rule before its run, 20:40 UTC, Jan 1)
 Bet 2, like every network before it, aims at better judgement. Ditto's later networks judge *positions* better and play no better, and nobody has measured how wrong the engine is about *moves* by games between searching players.
 `room`: games of a quick 1.6 (60 lines, 16 worlds) against itself; at one choice in 20, 1.6 at 800 lines chooses, and its first choice and up to two others it gave 2% of its lines are each played out 32 times: the foe's sets drawn as the chooser may guess them, the foe knowing its own, sets hidden to the end, both sides searching. Guess, reply and luck are shared by the choices.
