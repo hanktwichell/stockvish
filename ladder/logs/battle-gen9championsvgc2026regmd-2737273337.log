@@ -1,0 +1,163 @@
+|t:|1798778791
+|gametype|doubles
+|player|p1|Opponent|101|1948
+|player|p2|StockvishSalamence|102|2161
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798778799
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798778804
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Dragonite|Dragon Pulse|p1b: Indeedee
+|-damage|p1b: Indeedee|50/100g
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|30/168
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798778812
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|upkeep
+|
+|t:|1798778817
+|switch|p1a: Metagross|Metagross, L50|100/100
+|turn|3
+|
+|t:|1798778823
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|move|p1a: Metagross|Psychic Fangs|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|upkeep
+|
+|t:|1798778823
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798778832
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|130/155|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Metagross|Psychic Fangs|p2a: Basculegion
+|-crit|p2a: Basculegion
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|move|p2a: Basculegion|Last Respects|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|2/100
+|
+|upkeep
+|
+|t:|1798778841
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|5
+|
+|t:|1798778851
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|move|p2b: Sneasler|Close Combat|p1a: Metagross
+|-crit|p1a: Metagross
+|-damage|p1a: Metagross|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Metagross
+|move|p1b: Charizard|Heat Wave|p2a: Farigiraf|[spread] p2b
+|-miss|p1b: Charizard|p2a: Farigiraf
+|-damage|p2b: Sneasler|34/155
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798778861
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2a: Farigiraf|Psychic|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798778872
+|move|p2b: Sneasler|Dire Claw|p1b: Charizard
+|-damage|p1b: Charizard|55/100
+|move|p1b: Charizard|Heat Wave|p2a: Farigiraf|[spread] p2b
+|-miss|p1b: Charizard|p2a: Farigiraf
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Farigiraf|Psychic|p1b: Charizard
+|-damage|p1b: Charizard|13/100
+|
+|upkeep
+|
+|t:|1798778873
+|switch|p2b: Basculegion|Basculegion, L50, M|1/210
+|turn|8
+|
+|t:|1798778877
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Basculegion|Aqua Jet|p1b: Charizard
+|-supereffective|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|win|StockvishSalamence
