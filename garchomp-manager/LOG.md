@@ -1423,3 +1423,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - `g4` took over from `g3` on Stockvish Bot at 05:15 UTC (integrator's report). Timing check passed: 18 previews, slowest 6.83 s; 38 moves twice, slowest 2.02 s. First game a win, 20 of 20 decisions its own, slowest 1,995 / 6,867 ms. 23 practice games without a fault.
 - `g3` ended at 169-86 over 255 games, no fault. No claim about strength from either.
 - `g4` has its own entry, `garchomp-g4`; its Elo shows at 100 games. Way back to `g3` prepared.
+
+## 2027-01-01 05:45: the learner's deciding match, on paper
+- **Question (mine):** how long are its runs and why; what would a pass change on Jan 8 for an ordinary ladder opponent?
+- **Answer (`candidate/docs/READER_MATCH.md`, `5a8398d2b`, before any `copy2` score):** 100 games a run, fixed on Dec 30; 16,000 games a side, lower 99% end above 0. First meetings: nothing changes. By the builder's count of 22,457 ladder games, 42% had at least ten earlier games against the same opponent with the same sixes (28% on Stockvish Bot's account); about three in four of those games were against bots.
+- **Agreed:** length, size, claim; `g4`'s strength test holds for the build with the learner if no pairing repeats in it and the frozen program passes the first-meeting check and 600 clean games.
+- **Not agreed:** "nothing for bar 2". The student plays 200 games with the same two teams, so the learner acts there; and the second copy's training was waived only because `g4` plays like `g3`. Asked for the cost in hours and dates, before `copy2` is read.
+- **Builder's odds** for the whole road: 15 in 100. Its port checks are reported, not checked by me yet.
