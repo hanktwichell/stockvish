@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-01 11:14 UTC
+Updated: 2027-01-01 11:16 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,14 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- 2027-01-01 11:16 UTC: **Reading repeat opponents turn by turn: closed again.** `pers.py`: over 29,825 games in time order, an opponent's own earlier games make
+  their next action only slightly easier to predict (log loss 1.437 against 1.458 for regulars met 100 times or more). It had been tried
+  before: ENGINE.md, Dec 26, "not tried again": after turn 2 worth +0.1 points [-0.4, +0.6]. The memory already holds these habits.
+- 2027-01-01 11:16 UTC: **Team matchups look larger than engine differences.** Since Dec 29, ten pairs of player and team are 75% of the normal-ladder games.
+  Our recent versions and the other engines win 50% against one of them (Dondozo + Tatsugiri), 54% against another (Mega Salamence +
+  Delphox) and 81% against a third. Weighted by these ten, by our team: Recommended S 66.7%, d-00 65.5%, new Team S 62.8%, the rest 49-61%
+  (different engines and dates, no intervals: a guide, not a ranking). Next: tune Team S against these ten lists.
 
 - 2027-01-01 11:14 UTC: **Garchomp's "perfect judge" check is done and dropped** (its log, branch `claude/youthful-thompson-ap1qo2`, 07:59 UTC): among three moves a
   turn, the one 2,000 quick games prefer was worth -0.87 ±4.76 points a game against a one-second search's own (needed 7.2). It

@@ -149,3 +149,7 @@ earlier 4,933 games showed no difference, so expect a small gain, if any. The co
 - 2027-01-01 11:14 UTC: **No better judge of positions for now.** Garchomp's check (2,000 games) showed no gain from picking by 2,000 quick games a move (-0.87 ±4.76
   points a game). The next idea studied is reading the opponents our bots keep meeting, turn by turn, because they are most of the
   ladder's games. It becomes a version only if it beats v1.17 by a rule written before the test.
+
+- 2027-01-01 11:16 UTC: **Repeat opponents turn by turn: dropped, and it had already been dropped on Dec 26** (ENGINE.md); opening it again was an oversight. Next
+  comes the team: Team S tuned against the ten lists that are 75% of our recent ladder games, above all the two we beat least. A
+  changed team needs the owner's yes before it plays.
