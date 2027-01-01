@@ -4,6 +4,9 @@ use std::sync::Arc;
 use pikapro::*;
 use pikapro_teams::random_battle::RandomSet;
 
+/// How often the model of people could not be asked, and could.
+pub static FORESEEN: [std::sync::atomic::AtomicUsize; 2] = [const { std::sync::atomic::AtomicUsize::new(0) }; 2];
+
 #[derive(Clone)]
 pub struct Player { pub net: Option<Arc<Net>>, pub random: bool, /// Plays as people do: draws from the network's policy, its shares to the power of this; no search.
     pub people: Option<f32>, /// With `people`: a network whose short search weighs the draw: each choice's share times e^(sense x its win chance).
@@ -15,14 +18,15 @@ pub struct Player { pub net: Option<Arc<Net>>, pub random: bool, /// Plays as pe
     pub again: f32, /// With `veil`: how many hands of ours the foe thinks of.
     pub hands: usize, pub worlds: usize, /// Weight of games played on to the end (`roll`; 0: none), at most how many a choice, and the share of the time the search before them gets.
     pub roll: f32, pub rolls: usize, pub short: f32, /// How often it knows what the foe chooses this turn (only in `arena`: how much there is to win by foreseeing).
-    pub mind: f32, pub p: Params }
+    pub mind: f32, /// A model of people for the foe's answer at the root (`folk=FILE`, `habit` of the lines), and the two ratings it is told: the foe's, ours.
+    pub folk: Option<Arc<crate::folk_net::FolkNet>>, pub rated: [f32; 2], pub p: Params }
 impl Player {
     /// `rand`, or `mcts[:iters=N][:ms=N][:c=EXPLORE][:w=WORLDS][:net=FILE][:steer=S][:open=1]` (`open`: sees the foe's sets; 2: only those of Pokemon already seen; `shown=`: of those only moves 1, item 2, ability 4, Tera type 8, added up), or `people:net=FILE[:sharp=P][:w=WORLDS][:val=FILE:sense=S:iters=N]`.
     /// `foe=FILE[:habit=H][:hd=TURNS]`: the foe's choices drawn from people's policy that often. `own=N`: the foe in the search knows its set (`Params::own`); `even=1`: our policy averaged over the worlds.
     /// `roll=WEIGHT[:rolls=N][:short=SHARE]`: a short search, then its best choices played on to the end by the policy.
     pub fn new(spec: &str) -> Player {
-        let mut a = Player { net: None, random: spec == "rand", people: spec.starts_with("people").then_some(1.0), val: None, sense: 0.0, foe: None, open: false, shown: 0, read: 0.0, again: 0.0, hands: 16, worlds: 32, roll: 0.0, rolls: usize::MAX, short: 0.25, mind: 0.0, p: Params::default() };
-        for kv in spec.split(':').skip(1) { let (k, v) = kv.split_once('=').expect("key=value"); match k { "iters" => a.p.iters = v.parse().unwrap(), "c" => a.p.explore = v.parse().unwrap(), "w" => a.worlds = v.parse().unwrap(), "open" => { a.open = v == "1"; a.shown = if v == "2" { 15 } else { 0 } } "shown" => a.shown = v.parse().unwrap(), "val" => a.val = Some(Arc::new(Net::read(v).expect("a network"))), "foe" => a.foe = Some(Arc::new(Net::read(v).expect("a network"))), "sense" => a.sense = v.parse().unwrap(), "habit" => a.p.habit = v.parse().unwrap(), "fine" => a.p.fine = v.parse().unwrap(), "read" => a.read = v.parse().unwrap(), "again" => a.again = v.parse().unwrap(), "veil" => a.p.veil = v.parse().unwrap(), "leak" => a.p.leak = v.parse().unwrap(), "lend" => a.p.lend = v.parse().unwrap(), "roll" => a.roll = v.parse().unwrap(), "rolls" => a.rolls = v.parse().unwrap(), "mind" => a.mind = v.parse().unwrap(), "short" => a.short = v.parse().unwrap(), "hands" => a.hands = v.parse().unwrap(), "own" => a.p.own = Some(v.parse().unwrap()), "even" => a.p.even = v == "1", "hd" => a.p.habit_depth = v.parse().unwrap(), "sharp" => a.people = Some(v.parse().unwrap()), "steer" => a.p.steer = v.parse().unwrap(), "net" => a.net = Some(Arc::new(Net::read(v).expect("a network"))), "fpu" => a.p.fpu = Some(v.parse().unwrap()), "shared" => a.p.shared = v == "1",
+        let mut a = Player { net: None, random: spec == "rand", people: spec.starts_with("people").then_some(1.0), val: None, sense: 0.0, foe: None, open: false, shown: 0, read: 0.0, again: 0.0, hands: 16, worlds: 32, roll: 0.0, rolls: usize::MAX, short: 0.25, mind: 0.0, folk: None, rated: [0.0; 2], p: Params::default() };
+        for kv in spec.split(':').skip(1) { let (k, v) = kv.split_once('=').expect("key=value"); match k { "iters" => a.p.iters = v.parse().unwrap(), "c" => a.p.explore = v.parse().unwrap(), "w" => a.worlds = v.parse().unwrap(), "open" => { a.open = v == "1"; a.shown = if v == "2" { 15 } else { 0 } } "shown" => a.shown = v.parse().unwrap(), "val" => a.val = Some(Arc::new(Net::read(v).expect("a network"))), "foe" => a.foe = Some(Arc::new(Net::read(v).expect("a network"))), "sense" => a.sense = v.parse().unwrap(), "habit" => a.p.habit = v.parse().unwrap(), "fine" => a.p.fine = v.parse().unwrap(), "read" => a.read = v.parse().unwrap(), "again" => a.again = v.parse().unwrap(), "veil" => a.p.veil = v.parse().unwrap(), "leak" => a.p.leak = v.parse().unwrap(), "lend" => a.p.lend = v.parse().unwrap(), "roll" => a.roll = v.parse().unwrap(), "rolls" => a.rolls = v.parse().unwrap(), "folk" => a.folk = Some(Arc::new(crate::folk_net::FolkNet::read(v).expect("a model of people"))), "rated" => a.rated = [v.parse().unwrap(); 2], "mind" => a.mind = v.parse().unwrap(), "short" => a.short = v.parse().unwrap(), "hands" => a.hands = v.parse().unwrap(), "own" => a.p.own = Some(v.parse().unwrap()), "even" => a.p.even = v == "1", "hd" => a.p.habit_depth = v.parse().unwrap(), "sharp" => a.people = Some(v.parse().unwrap()), "steer" => a.p.steer = v.parse().unwrap(), "net" => a.net = Some(Arc::new(Net::read(v).expect("a network"))), "fpu" => a.p.fpu = Some(v.parse().unwrap()), "shared" => a.p.shared = v == "1",
             "ms" => { a.p.time = std::time::Duration::from_millis(v.parse().unwrap()); a.p.iters = usize::MAX } _ => panic!("{kv}") } }
         a
     }
@@ -63,8 +67,23 @@ impl Player {
     /// The search's findings; with one choice, just that.
     pub fn think(&self, k: &Known, truth: &dyn Fn() -> Vec<RandomSet>, b: &Battle, base: &Battle, seed: u64) -> Found {
         let l = *b.legal_actions(k.me); if l.slot(0).len() == 1 { return Found { mix: vec![(l.slot(0)[0], 1.0, 0.5)], value: 0.5, iters: 0, nodes: 0, depth: 0.0, rolls: 0 } }
-        let w = self.worlds(k, truth, base, seed); self.search(k, &w, base, seed)
+        let w = self.worlds(k, truth, base, seed);
+        if let Some(f) = self.folk.as_deref().filter(|_| matches!(k.own.request, pikapro_view::OwnRequest::Move)) && let Some(g) = { let g = self.foresight(f, k, &w, base, seed); FORESEEN[g.is_some() as usize].fetch_add(1, std::sync::atomic::Ordering::Relaxed); g } {
+            let mut p = self.p.clone(); p.folk = Some(g); return run(&w, k.me, &p, self.net.as_deref(), None, seed) }
+        self.search(k, &w, base, seed)
     }
+    /// What the model of people says the foe will do, by world, in the order of its choices there. None where it has none.
+    fn foresight(&self, f: &crate::folk_net::FolkNet, k: &Known, w: &[(f32, Battle)], base: &Battle, seed: u64) -> Option<Vec<Vec<f32>>> {
+        let turns = &k.story.as_ref()?.turns; let foe = k.me.foe(); let net = self.net.as_deref()?; let sets = self.drawn(k, seed);
+        if turns.last()?.known.log.turn != k.log.turn { return None }
+        w.iter().zip(&sets).enumerate().map(|(i, ((_, b), own))| {
+            let acts = b.legal_actions(foe).slot(0); if acts.len() < 2 { return Some(vec![]) }
+            let (mut o, _) = crate::folk::seen(turns, foe, own, base, net, mix(seed ^ 77 ^ (i as u64) << 24))?; o.rating = self.rated; let g = f.shares(&o); let t = &b.state().side(foe).team;
+            let mut g: Vec<f32> = acts.iter().map(|a| { let y = number(t, *a); o.kind.iter().position(|x| *x == y).map_or(0.0, |j| g[j]) }).collect(); let s: f32 = g.iter().sum(); if s <= 0.0 { return Some(vec![]) } for x in &mut g { *x /= s } Some(g)
+        }).collect()
+    }
+    /// The same guesses at the foe's hand as `worlds` makes.
+    fn drawn(&self, k: &Known, seed: u64) -> Vec<Vec<RandomSet>> { let mut r = BattleRng::new(Seed::fast(mix(seed))); let g = Guess::new(k); (0..self.worlds).map(|_| g.draw(k, &mut r)).collect() }
     /// Chooses knowing the foe's choice `c` in the true battle `b`: worlds whose sets do not allow it are left out if others do.
     pub fn foresee(&self, k: &Known, truth: &dyn Fn() -> Vec<RandomSet>, b: &Battle, base: &Battle, seed: u64, c: Choice, row: &dyn Fn(u8) -> Option<u8>) -> Choice {
         let foe = k.me.foe(); let l = *b.legal_actions(k.me); let Choice::Actions([c, _]) = c else { unreachable!() }; let met = k.foe().mons.len() as u8; let t = &b.state().side(foe).team;

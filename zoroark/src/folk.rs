@@ -48,11 +48,38 @@ pub struct Turn { pub known: Known, pub did: [Did; 2], /// The one out fell befo
     pub stayed: [bool; 2] }
 pub struct Watched { pub turns: Vec<Turn>, pub end: Known, pub winner: SideId, pub rating: [f32; 2], pub bot: [bool; 2] }
 
+/// The game so far as the model of people wants it, kept up to date in play from the same events as `Known`.
+#[derive(Clone)]
+pub struct Story { known: Known, pub turns: Vec<Turn>, did: [Did; 2], stayed: [bool; 2], moved: bool }
+impl Story {
+    pub fn new(known: Known) -> Story { Story { known, turns: vec![], did: Default::default(), stayed: [false; 2], moved: false } }
+    /// Closes the turn under way.
+    fn close(&mut self) { if let Some(x) = self.turns.last_mut() { x.did = self.did; x.stayed = self.stayed } }
+    pub fn event(&mut self, e: &BattleEvent) {
+        let (did, stayed, moved) = (&mut self.did, &mut self.stayed, &mut self.moved);
+        if let BattleEvent::Turn { .. } = e { self.close(); self.did = Default::default(); self.stayed = [false; 2]; self.moved = false; self.known.event(e); self.turns.push(Turn { known: self.known.clone(), did: self.did, stayed: self.stayed }); return }
+        match e {
+            BattleEvent::Terastallize { actor, .. } => did[actor.pos.side.index()].mv = Some((Default::default(), true)),
+            BattleEvent::Move { user, move_id, from, .. } => {
+                let d = &mut did[user.pos.side.index()];
+                if from.is_none() && !d.over { d.mv = Some((*move_id, d.mv.is_some_and(|m| m.1))) }
+                d.over = true; *moved = true
+            }
+            BattleEvent::Cant { actor, .. } | BattleEvent::CantNoPp { actor, .. } => { let i = actor.pos.side.index(); if !did[i].over { stayed[i] = true } did[i].over = true; *moved = true }
+            BattleEvent::Faint { actor } => { let i = actor.pos.side.index(); if !did[i].over { stayed[i] = true; did[i].over = true } }
+            BattleEvent::Upkeep => for d in did { d.over = true },
+            _ => {}
+        }
+        // before anyone moves, a switch is a choice; later it is something else's doing
+        self.known.event(e);
+        if let BattleEvent::Switch { actor, .. } = e { let d = &mut self.did[actor.pos.side.index()]; if !self.moved && !d.over { d.to = self.known.log.row_of_actor(actor) } d.over = true }
+    }
+}
+
 /// Reads a replay's log. None: unfinished, a draw or too short.
 pub fn watch(log: &str, f: &Format) -> Option<Watched> {
     let mut p = ChannelParser::new(f, None); p.set_exact_hp(true);
-    let mut k = Known::watching(f); let mut turns: Vec<Turn> = vec![];
-    let (mut did, mut stayed, mut moved, mut win) = ([Did::default(); 2], [false; 2], false, None);
+    let mut t = Story::new(Known::watching(f)); let mut win = None;
     let (mut rating, mut bot, mut named) = ([0.0; 2], [false; 2], [false; 2]);
     for l in log.lines() {
         if let Some(r) = l.strip_prefix("|player|p") {
@@ -62,34 +89,11 @@ pub fn watch(log: &str, f: &Format) -> Option<Watched> {
         }
         let mut ev = vec![];
         if let LineKind::End(w) = p.feed(l, &mut |e| ev.push(e)) { win = Some(w) }
-        for e in ev {
-            if let BattleEvent::Turn { .. } = e {
-                if let Some(x) = turns.last_mut() { x.did = did; x.stayed = stayed }
-                did = Default::default(); stayed = [false; 2]; moved = false;
-                k.event(&e); turns.push(Turn { known: k.clone(), did, stayed }); continue;
-            }
-            match &e {
-                BattleEvent::Terastallize { actor, .. } => did[actor.pos.side.index()].mv = Some((Default::default(), true)),
-                BattleEvent::Move { user, move_id, from, .. } => {
-                    let d = &mut did[user.pos.side.index()];
-                    if from.is_none() && !d.over { d.mv = Some((*move_id, d.mv.is_some_and(|m| m.1))) }
-                    if from.is_none() || !d.over { d.over = true }
-                    moved = true
-                }
-                BattleEvent::Cant { actor, .. } | BattleEvent::CantNoPp { actor, .. } => { let i = actor.pos.side.index(); if !did[i].over { stayed[i] = true } did[i].over = true; moved = true }
-                BattleEvent::Faint { actor } => { let i = actor.pos.side.index(); if !did[i].over { stayed[i] = true; did[i].over = true } }
-                BattleEvent::Upkeep => for d in &mut did { d.over = true },
-                _ => {}
-            }
-            // before anyone moves, a switch is a choice; later it is something else's doing
-            let came = if let BattleEvent::Switch { actor, .. } = &e { Some(*actor) } else { None };
-            k.event(&e);
-            if let Some(a) = came { let d = &mut did[a.pos.side.index()]; if !moved && !d.over { d.to = k.log.row_of_actor(&a) } d.over = true }
-        }
+        for e in ev { t.event(&e) }
     }
-    if let Some(x) = turns.last_mut() { x.did = did; x.stayed = stayed }
+    t.close();
     let winner = win??;
-    (turns.len() >= 3).then_some(Watched { turns, end: k, winner, rating, bot })
+    (t.turns.len() >= 3).then_some(Watched { turns: t.turns, end: t.known, winner, rating, bot })
 }
 
 /// What was chosen, as `net::number` would name it on team `t` of a battle made by `world::both`.
