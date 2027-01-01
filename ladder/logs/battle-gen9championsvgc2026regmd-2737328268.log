@@ -1,0 +1,126 @@
+|t:|1798792620
+|gametype|doubles
+|player|p1|Opponent|1|2046
+|player|p2|StockvishTyranitar|265|1988
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Venusaur, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798792690
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798792705
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Charizard|Weather Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Dragonite|Heat Wave|p1a: Charizard|[spread] p1a
+|-miss|p2a: Dragonite|p1b: Whimsicott
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|82/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798792708
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|2
+|
+|t:|1798792723
+|move|p1b: Whimsicott|Moonblast|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|99/172
+|move|p1a: Charizard|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Dragonite|45/172
+|-damage|p2b: Basculegion|136/197
+|-status|p2a: Dragonite|brn
+|move|p2a: Dragonite|Heat Wave|p1b: Whimsicott|[spread] p1b
+|-miss|p2a: Dragonite|p1a: Charizard
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p2b: Basculegion|Last Respects|p1a: Charizard
+|-damage|p1a: Charizard|2/100
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Dragonite|35/172 brn|[from] brn
+|upkeep
+|
+|t:|1798792738
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|turn|3
+|
+|t:|1798792753
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|89/100
+|move|p1b: Garchomp|Rock Slide|p2a: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Basculegion|80/197
+|faint|p2a: Dragonite
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798792753
+|switch|p2a: Farigiraf|Farigiraf, L50, M|227/227
+|turn|4
+|
+|t:|1798792769
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Farigiraf
+|-damage|p2a: Farigiraf|136/227
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798792784
+|move|p2b: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|79/100
+|move|p1b: Garchomp|Rock Slide|p2b: Basculegion
+|-damage|p2b: Basculegion|9/197
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

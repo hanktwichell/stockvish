@@ -1,0 +1,178 @@
+|t:|1798791331
+|gametype|doubles
+|player|p1|Opponent|101|2025
+|player|p2|Stockvish Bot|2|2218
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798791338
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|159/159
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798791340
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|74/192
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p2a: Glimmora|Sludge Bomb|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|upkeep
+|
+|t:|1798791341
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798791344
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p1b: Regidrago|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-crit|p2a: Glimmora
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/159
+|move|p2a: Glimmora|Sludge Bomb|p1b: Regidrago
+|-damage|p1b: Regidrago|51/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798791346
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Charizard|Heat Wave|p2b: Ninetales|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-activate|p2b: Ninetales|move: Protect
+|move|p1b: Regidrago|Earth Power|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798791348
+|switch|p1b: Whimsicott|Whimsicott, L50, F|1/100
+|move|p2b: Ninetales|Protect||[still]
+|-fail|p2b: Ninetales
+|move|p2a: Glimmora|Spiky Shield||[still]
+|-fail|p2a: Glimmora
+|move|p1a: Charizard|Heat Wave|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-supereffective|p2b: Ninetales|1
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2a: Glimmora
+|faint|p2b: Ninetales
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798791349
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|74/192
+|turn|5
+|
+|t:|1798791352
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Charizard|Weather Ball|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|45/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798791354
+|move|p1b: Whimsicott|Encore|p2b: Ceruledge
+|-start|p2b: Ceruledge|Encore
+|move|p1a: Charizard|Weather Ball|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Ceruledge|Bitter Blade|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-crit|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798791354
+|switch|p1a: Regidrago|Regidrago, L50|51/100
+|turn|7
+|
+|t:|1798791357
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|148/178
+|move|p2b: Ceruledge|Bitter Blade|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798791359
+|move|p1b: Whimsicott|Moonblast|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-crit|p2b: Ceruledge
+|-damage|p2b: Ceruledge|106/178
+|move|p1a: Regidrago|Draco Meteor|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Ceruledge
+|
+|win|Opponent

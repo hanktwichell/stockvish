@@ -1,0 +1,176 @@
+|t:|1798786144
+|gametype|doubles
+|player|p1|Opponent|1|1963
+|player|p2|StockvishDragonite|102|2274
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798786214
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|turn|1
+|
+|t:|1798786230
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Regieleki|Electroweb|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-crit|p2a: Regidrago
+|-damage|p2a: Regidrago|214/277
+|-damage|p2b: Kingambit|158/207
+|-unboost|p2a: Regidrago|spe|1
+|-unboost|p2b: Kingambit|spe|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p1a: Salamence|Draco Meteor|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798786230
+|switch|p2a: Ceruledge|Ceruledge, L50, F|178/178
+|turn|2
+|
+|t:|1798786245
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|move|p1b: Regieleki|Protect|p1b: Regieleki
+|-singleturn|p1b: Regieleki|Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Regieleki
+|-activate|p1b: Regieleki|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|1/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798786261
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Salamence
+|-damage|p1a: Salamence|81/100
+|move|p2b: Kingambit|Sucker Punch|p1b: Regieleki
+|-enditem|p1b: Regieleki|Focus Sash
+|-damage|p1b: Regieleki|1/100
+|move|p1b: Regieleki|Volt Switch|p2b: Kingambit
+|-damage|p2b: Kingambit|68/207
+|
+|t:|1798786276
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100|[from] Volt Switch
+|
+|upkeep
+|turn|4
+|
+|t:|1798786291
+|switch|p1a: Heatran|Heatran, L50, M|1/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798786307
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Kingambit|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798786322
+|switch|p1a: Salamence|Salamence, L50, F|81/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|turn|6
+|
+|t:|1798786337
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|147/195
+|move|p1a: Salamence|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Basculegion|51/195
+|-damage|p2b: Ceruledge|106/178
+|move|p2a: Basculegion|Last Respects|p1b: Sneasler
+|-damage|p1b: Sneasler|15/100
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-heal|p2b: Ceruledge|121/178|[from] drain|[of] p1b: Sneasler
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798786338
+|switch|p1b: Regieleki|Regieleki, L50|1/100
+|turn|7
+|
+|t:|1798786353
+|move|p1b: Regieleki|Protect|p1b: Regieleki
+|-singleturn|p1b: Regieleki|Protect
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Salamence|Hyper Voice|p2a: Ceruledge|[spread] p2a,p2b
+|-crit|p2a: Ceruledge
+|-damage|p2a: Ceruledge|27/178
+|-damage|p2b: Basculegion|0 fnt
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|71/178|[from] item: Sitrus Berry
+|faint|p2b: Basculegion
+|
+|upkeep
+|turn|8
+|
+|t:|1798786368
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Salamence
+|-damage|p1a: Salamence|71/100
+|move|p1b: Regieleki|Thunderbolt|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Opponent

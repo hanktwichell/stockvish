@@ -1,0 +1,158 @@
+|t:|1798805364
+|gametype|doubles
+|player|p1|Opponent|170|1707
+|player|p2|StockvishMetagross|170|1822
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798805373
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798805376
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|8/100
+|move|p2b: Sneasler|Rock Slide|p1a: Arcanine|[spread] p1b
+|-activate|p1a: Arcanine|move: Protect
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798805376
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|turn|2
+|
+|t:|1798805380
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Arcanine|Protect||[still]
+|-fail|p1a: Arcanine
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|21/207
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Sneasler|Close Combat|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|125/155|[from] item: Life Orb
+|move|p2a: Kingambit|Iron Head|p1b: Staraptor
+|-damage|p1b: Staraptor|58/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798805382
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|move|p1a: Arcanine|Extreme Speed|p2b: Basculegion
+|-immune|p2b: Basculegion
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798805383
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|turn|4
+|
+|t:|1798805385
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Basculegion|Aqua Jet|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p1b: Staraptor|Close Combat|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|144/168
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Dragonite|Dragon Pulse|p1b: Staraptor
+|-damage|p1b: Staraptor|35/100
+|
+|upkeep
+|
+|t:|1798805386
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|5
+|
+|t:|1798805388
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-supereffective|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|16/100
+|-status|p1a: Kingambit|brn
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Dragonite
+|-damage|p2a: Dragonite|96/168
+|
+|-damage|p1a: Kingambit|11/100 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1798805391
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Dragonite|Dragon Pulse|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|7/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798805393
+|move|p2b: Basculegion|Aqua Jet|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|win|StockvishMetagross

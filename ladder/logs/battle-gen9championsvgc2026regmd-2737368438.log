@@ -1,0 +1,144 @@
+|t:|1798804355
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2193
+|player|p2|Opponent|backersf|2079
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798804363
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798804366
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Raichu|Zap Cannon|p1a: Indeedee
+|-damage|p1a: Indeedee|80/177
+|-status|p1a: Indeedee|par
+|move|p1b: Sneasler|Dire Claw|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798804367
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1798804371
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Sneasler|Close Combat|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Sneasler|Close Combat|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1798804371
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798804377
+|move|p2a: Raichu|Zap Cannon|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|-status|p1a: Basculegion|par
+|move|p1b: Sneasler|Close Combat|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Raichu
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1798804377
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|turn|4
+|
+|t:|1798804381
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798804385
+|move|p1b: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|25/100
+|-status|p2b: Sneasler|slp
+|cant|p2b: Sneasler|slp
+|move|p1a: Dragonite|Heat Wave|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|47/100
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Dragonite
+|-damage|p1a: Dragonite|135/168
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798804387
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Dragonite|Heat Wave|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|StockvishSalamence

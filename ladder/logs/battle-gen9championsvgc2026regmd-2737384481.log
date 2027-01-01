@@ -1,0 +1,147 @@
+|t:|1798808490
+|gametype|doubles
+|player|p1|Opponent|169|2033
+|player|p2|StockvishDragonite|102|2152
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798808493
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798808510
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2a: Regidrago|Draco Meteor|p1b: Dondozo|[miss]
+|-miss|p2a: Regidrago|p1b: Dondozo
+|move|p1b: Dondozo|Earthquake|p2a: Regidrago|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2a: Regidrago|99/277
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Dondozo|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798808511
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798808519
+|move|p2a: Regidrago|Draco Meteor|p1b: Dondozo
+|-damage|p1b: Dondozo|51/100
+|-unboost|p2a: Regidrago|spa|2
+|move|p2b: Basculegion|Last Respects|p1b: Dondozo
+|-damage|p1b: Dondozo|31/100
+|move|p1b: Dondozo|Earthquake|p2a: Regidrago|[spread] p2a,p2b
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Basculegion|36/195
+|faint|p2a: Regidrago
+|-damage|p1b: Dondozo|21/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798808519
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|turn|3
+|
+|t:|1798808527
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Dondozo|Earthquake|p2b: Basculegion|[spread] 
+|-activate|p2a: Ceruledge|move: Protect
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798808534
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Dondozo
+|-damage|p1b: Dondozo|13/100
+|move|p2b: Basculegion|Last Respects|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|
+|upkeep
+|
+|t:|1798808535
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|5
+|
+|t:|1798808548
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Basculegion|Last Respects|p1a: Tatsugiri
+|-activate|p1a: Tatsugiri|move: Protect
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|6
+|
+|t:|1798808557
+|detailschange|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Farigiraf|Psychic Noise|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Tatsugiri|Muddy Water|p2a: Basculegion|[spread] 
+|-activate|p2a: Basculegion|move: Protect
+|-activate|p2b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798808565
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-damage|p2a: Ceruledge|130/178
+|-start|p2a: Ceruledge|move: Heal Block
+|move|p1a: Tatsugiri|Muddy Water|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Ceruledge|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Ceruledge
+|faint|p2b: Basculegion
+|
+|win|Opponent

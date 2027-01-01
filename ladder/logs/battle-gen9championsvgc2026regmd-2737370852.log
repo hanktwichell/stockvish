@@ -1,0 +1,218 @@
+|t:|1798805023
+|gametype|doubles
+|player|p1|Opponent|101|2048
+|player|p2|Stockvish Bot|2|2244
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798805030
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|159/159
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798805033
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|57/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|10/100
+|move|p1a: Primarina|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|48/192
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-heal|p1a: Primarina|16/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798805036
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Primarina
+|move|p2a: Glimmora|Power Gem|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|upkeep
+|
+|t:|1798805036
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798805039
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/159
+|move|p2a: Glimmora|Sludge Bomb|p1a: Regidrago
+|-damage|p1a: Regidrago|45/100
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|upkeep
+|turn|4
+|
+|t:|1798805041
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Regidrago|Dragon Energy|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|172/207
+|-damage|p2b: Staraptor|12/192
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p1b: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-heal|p1b: Golisopod|100/100|[from] drain|[of] p2a: Kingambit
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798805042
+|switch|p2a: Glimmora|Glimmora, L50, F|1/159
+|turn|5
+|
+|t:|1798805045
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Staraptor|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|52/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|upkeep
+|turn|6
+|
+|t:|1798805047
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|move|p1a: Sneasler|Fake Out|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1b: Golisopod|Sucker Punch|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798805048
+|switch|p2b: Glimmora|Glimmora, L50, F|1/159
+|turn|7
+|
+|t:|1798805050
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Golisopod|Sucker Punch|p2b: Glimmora
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|move|p1a: Sneasler|Dire Claw|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798805052
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|14/100
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Sneasler|Coaching|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|1
+|-boost|p1b: Golisopod|def|1
+|
+|upkeep
+|turn|9
+|
+|t:|1798805054
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Golisopod|Leech Life|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|2
+|-damage|p2a: Ceruledge|71/178
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|115/178|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1798805054
+|switch|p1a: Regidrago|Regidrago, L50|45/100
+|-status|p1a: Regidrago|psn
+|turn|10
+|
+|t:|1798805056
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Regidrago|Earth Power|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-damage|p1a: Regidrago|33/100 psn|[from] psn
+|upkeep
+|turn|11
+|
+|t:|1798805059
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Regidrago
+|-damage|p1a: Regidrago|6/100 psn
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Regidrago|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|23/178
+|
+|-damage|p1a: Regidrago|0 fnt|[from] psn
+|faint|p1a: Regidrago
+|upkeep
+|turn|12
+|
+|t:|1798805062
+|move|p1b: Golisopod|Sucker Punch|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Opponent

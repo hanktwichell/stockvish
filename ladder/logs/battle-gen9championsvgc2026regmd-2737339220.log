@@ -1,0 +1,172 @@
+|t:|1798795952
+|gametype|doubles
+|player|p1|Stockvish Bot|2|2162
+|player|p2|Opponent|backersf|1879
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798795959
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p1b: Staraptor|Staraptor, L50, M|192/192
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798795962
+|switch|p1b: Raichu|Raichu, L50, F|165/165
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Ninetales|Blizzard|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|82/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798795964
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|79/100
+|move|p2a: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|77/165
+|-unboost|p1b: Raichu|spd|1
+|move|p1a: Ninetales|Blizzard|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Raichu|52/100
+|-damage|p2b: Kingambit|63/100
+|-status|p2b: Kingambit|frz
+|cant|p2b: Kingambit|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798795966
+|switch|p1b: Ceruledge|Ceruledge, L50, M|178/178
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|-curestatus|p2b: Kingambit|frz|[msg]
+|move|p2b: Kingambit|Iron Head|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798795969
+|switch|p1a: Raichu|Raichu, L50, F|77/165
+|move|p2a: Raichu|Encore||[still]
+|-fail|p2a: Raichu
+|move|p1b: Ceruledge|Bitter Blade|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798795970
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798795972
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Raichu|Focus Blast|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798795974
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Raichu|Focus Blast|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p1b: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798795975
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|7
+|
+|t:|1798795977
+|move|p2b: Sneasler|Fake Out|p1b: Raichu
+|-damage|p1b: Raichu|42/165
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Raichu
+|-damage|p2a: Raichu|16/100
+|move|p2a: Raichu|Encore|p1a: Ceruledge
+|-start|p1a: Ceruledge|Encore
+|cant|p1b: Raichu|flinch
+|
+|upkeep
+|turn|8
+|
+|t:|1798795979
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|14/100
+|-status|p2b: Sneasler|par
+|move|p2b: Sneasler|Dire Claw|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|129/178
+|-status|p1a: Ceruledge|psn|[from] ability: Poison Touch|[of] p2b: Sneasler
+|
+|-damage|p1a: Ceruledge|107/178 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798795981
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Stockvish Bot

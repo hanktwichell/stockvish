@@ -1,0 +1,210 @@
+|t:|1798787645
+|gametype|doubles
+|player|p1|Opponent|101|2086
+|player|p2|StockvishTyranitar|265|2098
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798787652
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|172/172
+|turn|1
+|
+|t:|1798787655
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|56/100
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Dragonite|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798787656
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|turn|2
+|
+|t:|1798787659
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Froslass|Blizzard|p2b: Dragonite|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|162/207
+|move|p1b: Dondozo|Earthquake|p2a: Kingambit|[spread] p1a,p2a
+|-activate|p2b: Dragonite|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p1a: Froslass|82/100
+|-damage|p2a: Kingambit|100/207
+|move|p2a: Kingambit|Iron Head|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|14/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798787662
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2a: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|89/100
+|move|p1b: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|104/172
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|70/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|76/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798787665
+|move|p2a: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|66/100
+|move|p1b: Dondozo|Order Up|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|57/207
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|73/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798787667
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Dondozo|Order Up|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|
+|-weather|none
+|-heal|p1b: Dondozo|79/100|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798787669
+|move|p2a: Sneasler|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|58/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Dragonite|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|27/100
+|move|p1b: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-boost|p1b: Dondozo|atk|1
+|
+|-heal|p1b: Dondozo|33/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798787671
+|switch|p2b: Kingambit|Kingambit, L50, M|57/207
+|turn|7
+|
+|t:|1798787673
+|move|p2b: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|17/100
+|move|p2a: Sneasler|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Dondozo
+|
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798787674
+|switch|p1b: Froslass|Froslass-Mega, L50, F|14/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|turn|8
+|
+|t:|1798787676
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Sneasler|Rock Slide|p1a: Tatsugiri|[spread] 
+|-activate|p1a: Tatsugiri|move: Protect
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798787678
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Sneasler|Dire Claw|p1b: Froslass
+|-resisted|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p1a: Tatsugiri|Muddy Water|p2b: Kingambit|[spread] p2a,p2b
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Sneasler
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798787679
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|turn|10
+|
+|t:|1798787681
+|move|p1a: Tatsugiri|Muddy Water|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|157/197
+|move|p2a: Basculegion|Last Respects|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|
+|win|StockvishTyranitar

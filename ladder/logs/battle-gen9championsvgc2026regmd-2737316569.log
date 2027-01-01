@@ -1,0 +1,143 @@
+|t:|1798789199
+|gametype|doubles
+|player|p1|Opponent|1|2045
+|player|p2|Stockvish Bot|2|2257
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Venusaur, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798789269
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|159/159
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798789284
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Basculegion|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|108/192
+|-damage|p1b: Basculegion|85/100|[from] Recoil
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p2a: Glimmora|Power Gem|p1a: Garchomp
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|85/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798789300
+|move|p2b: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|34/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|84/192|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p2a: Glimmora|Power Gem|p1b: Basculegion
+|-damage|p1b: Basculegion|28/100
+|move|p1b: Basculegion|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|20/192
+|-damage|p1b: Basculegion|18/100|[from] Recoil
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/159
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|upkeep
+|turn|3
+|
+|t:|1798789315
+|move|p2b: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|0 fnt|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|faint|p2b: Staraptor
+|move|p2a: Glimmora|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798789330
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p1a: Venusaur|Venusaur, L50, M|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1a: Venusaur
+|turn|4
+|
+|t:|1798789345
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Venusaur|Sludge Bomb|p2a: Glimmora
+|-resisted|p2a: Glimmora|2
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p2b: Ceruledge|Bitter Blade|p1a: Venusaur
+|-supereffective|p1a: Venusaur|1
+|-enditem|p1a: Venusaur|Focus Sash
+|-damage|p1a: Venusaur|1/100
+|move|p1b: Charizard|Scorching Sands|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|72/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|116/178|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|
+|t:|1798789345
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798789361
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Venusaur
+|-damage|p1a: Venusaur|0 fnt
+|faint|p1a: Venusaur
+|move|p2a: Kingambit|Sucker Punch|p1b: Charizard
+|-damage|p1b: Charizard|45/100
+|move|p1b: Charizard|Scorching Sands|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-crit|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798789376
+|move|p2a: Kingambit|Sucker Punch|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|win|Stockvish Bot

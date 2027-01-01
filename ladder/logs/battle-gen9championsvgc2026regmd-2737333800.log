@@ -1,0 +1,220 @@
+|t:|1798794299
+|gametype|doubles
+|player|p1|Opponent|101|1904
+|player|p2|StockvishTyranitar|265|1969
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798794307
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Volcarona|Volcarona, L50, M|192/192
+|switch|p2b: Dragonite|Dragonite, L50, M|172/172
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798794311
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Volcarona|Struggle Bug|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Regidrago|move: Protect
+|-resisted|p1b: Sneasler|2
+|-damage|p1b: Sneasler|96/100
+|-unboost|p1b: Sneasler|spa|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798794320
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|move|p1b: Sneasler|Rock Tomb|p2a: Basculegion
+|-damage|p2a: Basculegion|142/197
+|-unboost|p2a: Basculegion|spe|1
+|move|p2b: Dragonite|Dragon Pulse|p1a: Indeedee
+|-damage|p1a: Indeedee|45/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798794326
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|move|p2a: Basculegion|Liquidation|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798794336
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Sneasler|Rock Tomb|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|139/172
+|-unboost|p2b: Dragonite|spe|1
+|move|p2b: Dragonite|Dragon Pulse|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|move|p2a: Basculegion|Liquidation|p1b: Sneasler
+|-damage|p1b: Sneasler|13/100
+|-unboost|p1b: Sneasler|def|1
+|
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798794340
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798794353
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-damage|p2b: Sneasler|15/155
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798794363
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Regidrago|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-damage|p1a: Regidrago|67/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Basculegion|16/197
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Regidrago|58/100|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798794375
+|switch|p2b: Dragonite|Dragonite-Mega, L50, M|139/172
+|switch|p1a: Sneasler|Sneasler, L50, F|13/100
+|turn|7
+|
+|t:|1798794387
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p1b: Charizard|Heat Wave|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Dragonite|94/172
+|faint|p2a: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798794387
+|switch|p2a: Volcarona|Volcarona, L50, M|192/192
+|turn|8
+|
+|t:|1798794398
+|move|p1a: Sneasler|Protect||[still]
+|-fail|p1a: Sneasler
+|move|p2b: Dragonite|Dragon Pulse|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Volcarona|Struggle Bug|p1b: Charizard
+|-resisted|p1b: Charizard|2
+|-damage|p1b: Charizard|94/100
+|-unboost|p1b: Charizard|spa|1
+|move|p1b: Charizard|Heat Wave|p2a: Volcarona|[spread] p2a
+|-miss|p1b: Charizard|p2b: Dragonite
+|-damage|p2a: Volcarona|137/192
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798794402
+|move|p2b: Dragonite|Dragon Pulse|p1b: Charizard
+|-damage|p1b: Charizard|43/100
+|move|p2a: Volcarona|Struggle Bug|p1b: Charizard
+|-resisted|p1b: Charizard|2
+|-damage|p1b: Charizard|37/100
+|-unboost|p1b: Charizard|spa|1
+|move|p1b: Charizard|Heat Wave|p2a: Volcarona|[spread] p2b
+|-miss|p1b: Charizard|p2a: Volcarona
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|73/172
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798794405
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2a: Volcarona|Quiver Dance|p2a: Volcarona
+|-boost|p2a: Volcarona|spa|1
+|-boost|p2a: Volcarona|spd|1
+|-boost|p2a: Volcarona|spe|1
+|
+|-weather|none
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798794407
+|move|p2a: Volcarona|Protect|p2a: Volcarona
+|-singleturn|p2a: Volcarona|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|win|StockvishTyranitar

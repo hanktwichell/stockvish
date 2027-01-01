@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-31 21:55 UTC
+Updated: 2027-01-01 05:10 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -42,6 +42,30 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- 2027-01-01 05:10 UTC: **v1.16's ladder round with d-00 is finished: 172-79** (68.5%; one game over 250). v1.14.1 had 181-69, v1.15 152-98. `ladder_fit.py`: +26 ±75
+  points against v1.14.1, +145 ±71 against v1.15 (intervals too narrow). On the 4 opponents shared with v1.14.1: -3.7 points a game (-8.4 to
+  +1.8); on the 6 shared with v1.15: +10.3 (-6.2 to +21.0). With the new Team S (143-109 in all) it's -3.9 against v1.14.1, 4 opponents, interval very wide.
+  So: no sign that v1.16 is stronger than v1.14.1 on the ladder; the difference can't be told from so few opponents, and the
+  machine changed at about game 32. v1.17 is next. Best of three so far: v1.16 87-16 (v1.14.1 249-126, other opponents).
+- 2027-01-01 05:10 UTC: **Versus, v1.17 closed sheets:** Salamence v1.7 1,018-1,232 (45.2%; v1.16 had 1,066-1,184), Metagross v0.4 1,430-820 (v1.16 1,436-814).
+  Together 2,448 of 4,500 against v1.16's 2,502: v1.17 isn't better against other engines. Tyranitar v1.14: 1,149-1,101 (v1.16 1,152-1,098).
+  Round complete, no faults. Elo 1922 ±23, v1.16 1925 ±23.
+
+- 2027-01-01 02:05 UTC: **v1.16 without the look v v1.16 is finished: 624-576 for the version without it** (52.0 ±2.8%, closed sheets, ladder time, no tiles,
+  35 searches a preview, no memory; `r24.sh`). Under the 634 set beforehand, so the look stays. It is not proof that the look helps: the
+  result leans against it and fits anything from nothing to about 5 points lost between engines. It doesn't explain the gap to Salamence v1.7.
+  v1.16's d-00 ladder round stood at 129-53 after 182 games at 01:58 UTC.
+
+- 2026-12-31 23:24 UTC: **Versus, v1.16 closed against Salamence v1.7, final: 1,066-1,184** (47.4 ±2.0%, 2,250 games, no faults; Elo 1926 ±23, Salamence
+  1950 ±23). Both choose moves with the same engine, so the gap is in what we add. Not `um` (it measurably improves the guesses at
+  sets), nor `hb` and `by=` (memory only; `hb` isn't read by the mover). Never tested by a match: the look itself.
+  **Running: v1.16 without the look against v1.16**, closed sheets, no memory, 1,200 games (`/home/user/cache/v14/r24.sh`, outputs
+  `r24a_`/`r24b_`, then `r24_done`, about 3 h; rerun to resume). Rule, set before any game: 634 or more for "without" reopens
+  the look; anything less and it stays, as ladder games speak for it.
+- 2026-12-31 21:58 UTC: **`pvgrid=1` stays, although the ladder machine now has AMX.** Salamence's own test with tiles (its LOG.md, rule 2) gave
+  49.3 ±1.5% against leaving it out: too small to see in a match of ours. Six trial games here with tiles and each setting: no faults.
+  What comes next depends on Garchomp's "perfect judge" check (is the evaluation what holds the engines back?), 216 of 500 games
+  at 20:30 UTC, due about 10:00 UTC on Jan 1. v1.16's round with d-00 stood at 72-28 at about 21:55 UTC.
 - 2026-12-31 21:55 UTC: **v1.17 did not pass with open sheets: 595-605 against v1.16** (49.6 ±2.8% over 1,200 games; bar 600, set beforehand;
   no faults). Best of three stays with v1.16, and the best-of-three fault check is not run. The normal ladder's plan is
   unchanged: v1.17 passed its closed-sheet test (618-582) and follows v1.16's round with d-00. Both matches together:

@@ -1,0 +1,134 @@
+|t:|1798808441
+|gametype|doubles
+|player|p1|Opponent|169|2049
+|player|p2|StockvishTyranitar|265|2114
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798808449
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|switch|p2a: Volcarona|Volcarona, L50, F|192/192
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798808461
+|switch|p2a: Dragonite|Dragonite, L50, M|172/172
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p1b: Dondozo|Earthquake|p2b: Kingambit|[spread] p2b
+|-immune|p2a: Dragonite
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|22/207
+|-damage|p1b: Dondozo|90/100|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-crit|p1b: Dondozo
+|-damage|p1b: Dondozo|35/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798808467
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-damage|p1b: Dondozo|18/100
+|move|p1b: Dondozo|Order Up|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|68/172
+|-boost|p1b: Dondozo|atk|1
+|-damage|p1b: Dondozo|8/100|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798808471
+|move|p2b: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|move|p2a: Dragonite|Dragon Pulse|p1a: Tatsugiri
+|-supereffective|p1a: Tatsugiri|1
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|
+|upkeep
+|
+|t:|1798808472
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|4
+|
+|t:|1798808480
+|move|p2a: Dragonite|Heat Wave|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Torkoal|1
+|-damage|p1a: Farigiraf|52/100
+|-damage|p1b: Torkoal|71/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-crit|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Torkoal|Weather Ball|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|2/172
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798808482
+|move|p2a: Dragonite|Heat Wave|p1b: Torkoal|[miss]
+|-miss|p2a: Dragonite|p1b: Torkoal
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Torkoal
+|-damage|p1b: Torkoal|35/100
+|move|p1b: Torkoal|Weather Ball|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798808484
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|turn|6
+|
+|t:|1798808486
+|move|p2a: Basculegion|Aqua Jet|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|17/100
+|move|p2b: Kingambit|Iron Head|p1b: Torkoal
+|-resisted|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|
+|win|StockvishTyranitar

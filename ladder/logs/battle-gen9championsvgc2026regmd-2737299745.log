@@ -1,0 +1,176 @@
+|t:|1798784873
+|gametype|doubles
+|player|p1|Opponent|101|1917
+|player|p2|StockvishMetagross|170|2037
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798784881
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|1
+|
+|t:|1798784884
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Raichu|Fake Out|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798784887
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Whimsicott|Encore|p2b: Raichu
+|-start|p2b: Raichu|Encore
+|move|p2b: Raichu|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p2b: Raichu
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|41/100
+|move|p1a: Heatran|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|
+|upkeep
+|turn|3
+|
+|t:|1798784891
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Heatran|Heat Wave|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Staraptor|101/189
+|faint|p2a: Glimmora
+|
+|upkeep
+|
+|t:|1798784892
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|137/137
+|turn|4
+|
+|t:|1798784894
+|move|p1b: Whimsicott|Moonblast|p2a: Raichu
+|-damage|p2a: Raichu|59/137
+|move|p2a: Raichu|Zap Cannon|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|
+|upkeep
+|
+|t:|1798784896
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798784899
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Whimsicott|Encore|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|167/207
+|
+|upkeep
+|turn|6
+|
+|t:|1798784901
+|move|p1b: Whimsicott|Encore|p2b: Staraptor
+|-start|p2b: Staraptor|Encore
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Kingambit
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Basculegion|72/100|[from] Recoil
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798784903
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|59/137
+|turn|7
+|
+|t:|1798784905
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Basculegion|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798784906
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Whimsicott|Tailwind||[still]
+|-fail|p1b: Whimsicott
+|move|p1a: Basculegion|Aqua Jet|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-end|p2b: Staraptor|Encore
+|upkeep
+|turn|9
+|
+|t:|1798784909
+|move|p1b: Whimsicott|Moonblast|p2b: Staraptor
+|-damage|p2b: Staraptor|10/189
+|move|p1a: Basculegion|Last Respects|p2b: Staraptor
+|-immune|p2b: Staraptor
+|move|p2b: Staraptor|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|
+|upkeep
+|turn|10
+|
+|t:|1798784912
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent

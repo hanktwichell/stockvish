@@ -1,0 +1,147 @@
+|t:|1798780430
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1972
+|player|p2|Opponent|101|1751
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798780438
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798780442
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Sneasler|Rock Slide|p2a: Regidrago|[spread] p2a,p2b
+|-damage|p2a: Regidrago|68/100
+|-damage|p2b: Indeedee|72/100
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Dragonite|Heat Wave|p2b: Indeedee|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|51/100
+|-damage|p2b: Indeedee|43/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Dragonite|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|100/168
+|-damage|p1b: Sneasler|30/155
+|-damage|p2a: Regidrago|42/100|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798780448
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1b: Sneasler|Rock Slide|p2b: Indeedee|[spread] p2a
+|-activate|p2b: Indeedee|move: Protect
+|-damage|p2a: Regidrago|11/100
+|-damage|p1b: Sneasler|15/155|[from] item: Life Orb
+|move|p1a: Dragonite|Heat Wave|p2a: Regidrago|[spread] p2a
+|-activate|p2b: Indeedee|move: Protect
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798780453
+|switch|p2a: Metagross|Metagross, L50|100/100
+|turn|3
+|
+|t:|1798780463
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2b: Indeedee|Protect||[still]
+|-fail|p2b: Indeedee
+|move|p1b: Sneasler|Close Combat|p2a: Metagross
+|-damage|p2a: Metagross|30/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|0 fnt|[from] item: Life Orb
+|faint|p1b: Sneasler
+|move|p2a: Metagross|Psychic Fangs|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|
+|upkeep
+|
+|t:|1798780465
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798780477
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Metagross|Psychic Fangs|p1a: Farigiraf
+|-resisted|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|128/224
+|move|p1b: Basculegion|Liquidation|p2b: Indeedee
+|-crit|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Basculegion|175/210|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|
+|upkeep
+|
+|t:|1798780484
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|5
+|
+|t:|1798780497
+|move|p2a: Metagross|Steel Roller|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-fieldend|move: Psychic Terrain
+|faint|p1a: Farigiraf
+|move|p2b: Charizard|Solar Beam||[still]
+|-prepare|p2b: Charizard|Solar Beam
+|move|p1b: Basculegion|Liquidation|p2b: Charizard
+|-supereffective|p2b: Charizard|1
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|upkeep
+|
+|t:|1798780497
+|switch|p1a: Dragonite|Dragonite-Mega, L50, M|100/168
+|turn|6
+|
+|t:|1798780507
+|move|p1b: Basculegion|Aqua Jet|p2a: Metagross
+|-damage|p2a: Metagross|8/100
+|move|p2a: Metagross|Psychic Fangs|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Dragonite|Dragon Pulse|p2a: Metagross
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|win|StockvishTyranitar

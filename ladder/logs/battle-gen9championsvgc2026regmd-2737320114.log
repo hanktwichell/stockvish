@@ -1,0 +1,158 @@
+|t:|1798790196
+|gametype|doubles
+|player|p1|Opponent|1|2024
+|player|p2|Stockvish Bot|2|2275
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Venusaur, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798790267
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Venusaur|Venusaur, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|159/159
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Venusaur|atk|1
+|turn|1
+|
+|t:|1798790282
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Venusaur|Sleep Powder|p2a: Glimmora
+|-status|p2a: Glimmora|slp|[from] move: Sleep Powder
+|move|p2b: Staraptor|Close Combat|p1b: Venusaur
+|-resisted|p1b: Venusaur|1
+|-damage|p1b: Venusaur|63/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|cant|p2a: Glimmora|slp
+|move|p1a: Charizard|Weather Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|65/192
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798790297
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|move|p1b: Venusaur|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/159 slp
+|cant|p2a: Glimmora|slp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798790313
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Venusaur|Sludge Bomb|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|145/178
+|-status|p2a: Ceruledge|psn
+|-curestatus|p2b: Glimmora|slp|[msg]
+|move|p2b: Glimmora|Power Gem|p1b: Venusaur
+|-damage|p1b: Venusaur|13/100
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Ceruledge|123/178 psn|[from] psn
+|upkeep
+|
+|t:|1798790313
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798790328
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, M|100/100
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Charizard
+|-damage|p1b: Charizard|76/100
+|move|p1a: Garchomp|Earthquake|p2b: Kingambit|[spread] p2a,p2b
+|-immune|p1b: Charizard
+|-supereffective|p2a: Ceruledge|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Ceruledge|0 fnt
+|-damage|p2b: Kingambit|87/207
+|faint|p2a: Ceruledge
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Garchomp
+|-damage|p1a: Garchomp|50/100g
+|-damage|p2b: Kingambit|62/207|[from] ability: Rough Skin|[of] p1a: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798790329
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|65/192
+|turn|5
+|
+|t:|1798790344
+|move|p2b: Kingambit|Sucker Punch|p1b: Charizard
+|-damage|p1b: Charizard|21/100
+|move|p2a: Staraptor|Close Combat|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Charizard
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|none
+|upkeep
+|
+|t:|1798790359
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|-status|p1b: Basculegion|psn
+|turn|6
+|
+|t:|1798790374
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Garchomp|Dragon Claw|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-damage|p1b: Basculegion|87/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798790390
+|move|p1b: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Opponent

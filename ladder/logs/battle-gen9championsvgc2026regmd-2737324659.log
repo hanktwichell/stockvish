@@ -1,0 +1,143 @@
+|t:|1798791548
+|gametype|doubles
+|player|p1|Opponent|backersf|2086
+|player|p2|StockvishTyranitar|265|2059
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798791556
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Volcarona|Volcarona, L50, F|192/192
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798791558
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Volcarona|Protect|p2a: Volcarona
+|-singleturn|p2a: Volcarona|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Basculegion
+|-immune|p2b: Basculegion
+|move|p1a: Raichu|Zap Cannon|p2a: Volcarona
+|-activate|p2a: Volcarona|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798791561
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Volcarona|Rage Powder|p2a: Volcarona
+|-singleturn|p2a: Volcarona|move: Rage Powder
+|move|p1b: Sneasler|Dire Claw|p2a: Volcarona
+|-crit|p2a: Volcarona
+|-damage|p2a: Volcarona|69/192
+|-status|p2a: Volcarona|par
+|-damage|p1b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|-status|p1b: Sneasler|brn|[from] ability: Flame Body|[of] p2a: Volcarona
+|move|p2b: Basculegion|Liquidation|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-damage|p1b: Sneasler|78/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798791564
+|move|p2a: Volcarona|Rage Powder|p2a: Volcarona
+|-singleturn|p2a: Volcarona|move: Rage Powder
+|move|p1a: Raichu|Zap Cannon|p2a: Volcarona
+|-damage|p2a: Volcarona|0 fnt
+|faint|p2a: Volcarona
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|167/197
+|move|p2b: Basculegion|Liquidation|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-damage|p1b: Sneasler|72/100 brn|[from] brn
+|upkeep
+|
+|t:|1798791566
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|172/172
+|turn|4
+|
+|t:|1798791570
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Dragonite
+|-damage|p2a: Dragonite|154/172
+|-status|p2a: Dragonite|psn
+|move|p2a: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|49/100
+|-damage|p1b: Sneasler|30/100 brn
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-damage|p2a: Dragonite|133/172 psn|[from] psn
+|-damage|p1b: Sneasler|25/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798791572
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|move|p2b: Basculegion|Aqua Jet|p1a: Sylveon
+|-damage|p1a: Sylveon|69/100
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|137/197
+|-status|p2b: Basculegion|psn
+|move|p2a: Dragonite|Heat Wave|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sylveon|48/100
+|-damage|p1b: Sneasler|0 fnt
+|-status|p1a: Sylveon|brn
+|faint|p1b: Sneasler
+|
+|-damage|p2a: Dragonite|112/172 psn|[from] psn
+|-damage|p2b: Basculegion|113/197 psn|[from] psn
+|-damage|p1a: Sylveon|42/100 brn|[from] brn
+|upkeep
+|
+|t:|1798791572
+|switch|p1b: Kingambit|Kingambit, L50, M|49/100
+|turn|6
+|
+|t:|1798791575
+|move|p2b: Basculegion|Aqua Jet|p1a: Sylveon
+|-damage|p1a: Sylveon|12/100 brn
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Dragonite|Heat Wave|p1a: Sylveon|[spread] p1a,p1b
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Sylveon|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Sylveon
+|faint|p1b: Kingambit
+|
+|win|StockvishTyranitar

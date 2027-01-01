@@ -141,3 +141,7 @@ earlier 4,933 games showed no difference, so expect a small gain, if any. The co
 - 2026-12-31 21:55 UTC: **Best of three stays with v1.16.** v1.17 (`lshare=0.6`) scored 595-605 against it with open sheets, under the 600 of
   1,200 set before the match. It keeps its place on the normal ladder, where closed sheets were tested (618-582). The next
   improvement is to come from outside team preview: raising the look's share further isn't worth another match.
+
+- 2027-01-01 02:05 UTC: **The look stays in v1.16 and v1.17.** v1.16 without it scored 624-576 against v1.16, under the 634 of 1,200 set before the
+  match. The result leans against the look without settling it (52.0 ±2.8%), while v1.17, with twice as much of it, scored 618-582 closed and
+  595-605 open. Between engines its effect is too small for matches of this size; its case rests on ladder games.
