@@ -1541,3 +1541,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - `switcher2`: all ten parts and the spare machines have pushed between 20:15 and 20:41; parts 3 and 4 are furthest behind and wait for spare runs. One machine (part 9) restarted about 20:39, no finished game lost. No score read.
 - Ladder: `g4` 1948 ± 64 after 258 games, `g3` 1945 ± 63: level. Not a strength claim.
 - Fault search: unit 2042 in the builder's log, no fault reported.
+
+## 2027-01-01 20:59: rule of the reader's deciding match
+- Written by the builder before any score (`e9ad8c0b21`, `candidate/tracks/port/decide/`): 16,000 games a side, 99%, lower end above 0, Dragonite v1.12 and Tyranitar v1.10 without a memory. Same as READER_MATCH.md. No objection; the sentence of a pass must also name the development teams. No go yet: a trial on an AMX machine and my own try of its reading program come first.
+- The builder now gives the reader's whole road 15 in 100 (20 before).
+- `switcher2`: all parts expected about 00:20 UTC. Fault search: 3,900 games on machine 0, no fault (the builder).
