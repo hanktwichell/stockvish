@@ -333,3 +333,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 12:20 UTC: why: one plan in 77 of 84 games against the worst bot, 2-19 at the end. `own_bonus` gives a plan we always play no penalty, as it is measured against our own average. Mended as `hope=1`; tests started (`exp/hope/README.md`), `q900` paused at step 20,000.
 - 12:53 UTC: `hope=1` 49.6% ± 3.0 against without, 1,000 games: dropped by its rule.
 - 13:05 UTC: the real reason found in the ladder logs: the bot played the same turn 1 in 70 of 71 games, v0.5's usual answer went 5-43. Memory of their turn 1s built (`open=1`, `exp/open/README.md`), tests started; `q900` paused at step 20,500.
+- 13:36 UTC: `open=1` 51.9% ± 3.0 against without, 1,000 games at 400 steps: over its 50%, not a gain shown. `arms` against Salamence v1.3 started.

@@ -18,3 +18,5 @@ The search answers a mixture: share S·n/(n+2), at most 0.9, plays as forecast, 
 
 Passed: offered as v0.5.1 for the normal ladder, the same network, player line `mem=FILE:bk:own:op:`.
 What it can't tell: both opponents here are engines of ours; how often ladder bots repeat themselves is known only from the logs.
+
+**`mirror` (Jan 1, 13:36 UTC): 51.9% [48.9, 54.9]**, 1,000 games, clean: goes on to `arms`. The range holds 50%, so no gain is shown by it.
