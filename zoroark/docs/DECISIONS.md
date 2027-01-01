@@ -120,3 +120,8 @@
 ## 2027-01-01: releasing the model as a Ditto version is Ditto's session's matter (Ditto's session, as told to Zoroark)
 - What: Ditto's session was sent the result. It plans to release the model as Ditto 1.7 if its own tests pass, and must settle with the owner whether their standing yes for Ditto versions covers it. Adds to "Ditto's standing yes for versions does not cover Zoroark".
 - Why: reason not given.
+
+## 2027-01-01: the request to the owner to show the candidate on the ladder is withdrawn (session)
+- What: overturns the offer in "the model of people passes against strong players; worth showing on the ladder if the owner agrees". Nothing waits on the owner's answer; nothing was approved.
+- Why: the gain against people (+0.176 points a choice) is a judgement of single choices, while the loss against 1.6 is in games. Ditto 1.7 with the model failed its match (46.9% +-2.6 over 1,232 games, as Ditto's session reported at 22:56 UTC), beside Zoroark's own 46.6% +-4.4. This also ends the release as Ditto 1.7 that "releasing the model as a Ditto version is Ditto's session's matter" speaks of.
+- Evidence: `../PLAN.md`, "Ditto's match with the model".

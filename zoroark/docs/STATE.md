@@ -1,13 +1,13 @@
 # Stockvish Zoroark: state
 
-Updated: 2027-01-01 21:00 UTC
+Updated: 2027-01-01 22:57 UTC
 Branch: `claude/stockvish-zoroark` · Folder: `zoroark/` · Session: "Stockvish Zoroark" (session_012Cc21VQz6tm5fittQETbH1)
 
 ## In short
 A rebuilt player for Showdown's `gen9randombattle` (singles); the owner's goal is 2800 Elo. Begun 2027-01-01 from a copy of Ditto singles 1.6 (`ditto/singles/`); no Zoroark version yet.
-Bet 1 (model of people `p3`) is dropped as a large lever. Its small gain is in a candidate (`habit=1`), which passed the test against strong players: worth showing on the ladder if the owner agrees; not shown to win more games.
+Bet 1 (model of people `p3`) is dropped as a large lever. Its small gain is in a candidate (`habit=1`): it judges single choices better against strong players, but against 1.6 it wins less than half, here and in Ditto's larger match. It is not offered for the ladder.
 Now running: `tools/room.sh`, how much better judgement of moves could gain, measured before bet 2 is built (expected end about 03:20 UTC, Jan 2).
-Next: read `room` by its rule, which settles bet 2. The owner has not yet answered about the `strong.sh` result.
+Next: read `room` by its rule, which settles bet 2. Nothing is waiting on an answer from the owner.
 The owner wrote "keep cooking" (about 20:20 UTC, Jan 1): carry on. It approves nothing about the ladder, money or machines.
 
 ## Versions
@@ -16,26 +16,28 @@ No frozen version yet.
 | Version | State | Commit | Settings, network files | Evidence |
 |---|---|---|---|---|
 | Starting point: Ditto singles 1.6 | base to beat | `f8ff84fbc` (copy) | `mcts:steer=0.25:even=1:read=0.3:again=1:net=data/m67.bin:iters=800`; `zoroark/data/m67.bin` sha256 `2724e4c00684bdd19436779ba67d6e8efc6e2147373fe65d1022f5634a6e7907` | `ditto/singles/PLAN.md` |
-| 1.6 with the model of people `p3` | candidate, passed against strong players; no gain shown in games | `824785743` | 1.6's settings plus `:folk=data/p3.net:habit=1:rated=2300`; `data/p3.net` sha256 `3d8a0cf989cb4c1f86690251bdf017cadd2bb964c1e8da54bce9665812ea5360` (committed, `2f0fb3e02`) | `../PLAN.md`, "The deciding run read", "Both matches read", "Strong players read" |
+| 1.6 with the model of people `p3` | candidate, not offered: passed against strong players on single choices; loses games to 1.6 | `824785743` | 1.6's settings plus `:folk=data/p3.net:habit=1:rated=2300`; `data/p3.net` sha256 `3d8a0cf989cb4c1f86690251bdf017cadd2bb964c1e8da54bce9665812ea5360` (committed, `2f0fb3e02`) | `../PLAN.md`, "The deciding run read", "Both matches read", "Strong players read" |
 
 The deciding run (17:44 UTC; `against`, 15,412 choices of 854 games, points a choice less 1.6's own): best `folk1` +0.256 +-0.096 (widened +-0.120); at 2200 and above +0.06 +-0.27; knowing the reply +2.36 +-0.12.
 Held-out loss 1.1809 against the sharpened `h9` policy's 1.4200. Full tables in `../PLAN.md`.
-Against 1.6 (no person, so only its cost can show): 46.6% +-4.4 over 416 games, 227 against 144 ms a decision. 50% is just inside the range.
+Against 1.6 (no person, so only its cost can show): 46.6% +-4.4 over 416 games, 227 against 144 ms a decision. 50% is just inside the range. Ditto's larger match below points the same way.
 The engine side is `folk=FILE:habit=H:rated=R` (`5db5af72a`; `src/folk.rs`, `folk_net.rs`, `player.rs`, `search.rs`, `world.rs`). `cargo test --release` passed (exit 0, as reported by the session, about 17:46 UTC).
 
 ## Running now
 - **How much could a faultless judge of moves gain?** `room` (`src/bin/room.rs`, `train/room.py`, `tools/room.sh`; commit `5d6cf24d1`), before bet 2 is built: Ditto's later networks judge positions better and play no better, and nobody has measured errors about moves by games between searching players.
   - Command, from `zoroark/`: `tools/room.sh`, detached on this machine (`C=` sets the folder). It runs the binary `$C/room` (built from `src/bin/room.rs`), started 20:37 UTC (script), its check at 21:00 UTC.
-  - Order: waited for `strong.sh`; now in a check of 900 s (seed 50) that gates the run (rebuilt games must win as often as the originals, the range of the difference holding zero, else no run); then 21,600 s on 4 cores, seed 51, some 1,500 choices. Expected end about 03:20 UTC, Jan 2. **No result.**
-  - Outputs in `/home/user/cache/zor/`, not pushed: `room.out`, `room.check.txt`, `room.check.out`, `room.txt`. Whether the redirect to `room.out` holds the script's whole output is as the session set it (at 21:00 UTC it held only the start time).
+  - The gate check **passed** at 21:15 UTC, Jan 1 (900 s, seed 50): 682 positions, rebuilt games win 50.8% against 50.3% in the games themselves, difference +0.48 +-3.04.
+  - The six-hour run (seed 51, 4 cores, some 1,500 choices) started 21:15 UTC. Expected end about 03:20 UTC, Jan 2. **No result.**
+  - Outputs in `/home/user/cache/zor/`, not pushed: `room.out` (the script's whole output), `room.check.txt`, `room.check.out`, `room.txt`.
   - Rule, set before the run (`../PLAN.md`, "Before bet 2"), on the points a choice a faultless judge would gain: whole range below 1.15: bet 2 is dropped unbuilt and the owner is told no 100-point lever is known. Whole range above 2.3: bet 2 is built and learns from such played-out choices. Otherwise: no build on this alone; the owner gets the figure and what learning it would cost.
   - Limits: the games played on are a quick player's (60 lines), and choices given under 2% are not tried.
   - If cut off: start again with `tools/room.sh` (no resume; it overwrites `room.txt`). Build `room` first and copy it to `$C/room`.
 
-## The candidate: what is and is not shown (`../PLAN.md`, "Strong players read" and "Both matches read")
-- Strong players (`tools/strong.sh`, ended 21:00 UTC, Jan 1): 12,874 choices of 2,429 games `p3` never saw, both rated 2100 and above: `habit=1` **+0.176 +-0.090** points a choice over 1.6 (other choice in 27.7%); 2000-2200 bucket +0.191 +-0.139, 2200 and above +0.163 +-0.119. Knowing the reply: +2.17 +-0.10. **Passed by its rule**: worth showing on the ladder, if the owner agrees.
-- It is a judgement of single choices by `h9`, not games won. `PLAN.md` guesses some 15 to 20 rating points if it scales evenly, which nobody has shown.
-- Against 1.6 (the harm match; no person, so only its cost can show): 46.6% +-4.4.
+## The candidate: what is and is not shown (`../PLAN.md`, "Strong players read", "Both matches read", "Ditto's match with the model")
+- Against strong players (`tools/strong.sh`): 12,874 choices of 2,429 games `p3` never saw, both rated 2100 and above: `habit=1` **+0.176 +-0.090** points a choice over 1.6 (other choice in 27.7%); 2000-2200 bucket +0.191 +-0.139, 2200 and above +0.163 +-0.119. Knowing the reply: +2.17 +-0.10. It passed its rule, but it is a judgement of single choices by `h9`, not games won.
+- Games against 1.6 (no person, so only the model's cost can show): 46.6% +-4.4 here. Ditto's session reported (22:56 UTC, Jan 1; not checked here) that Ditto 1.7 (`p3`, `habit=1`, `mates=1`) **failed** its match against 1.6 at 0.6 s a choice: 46.9% +-2.6 over 1,232 games, with `mates=1` alone 49.2% +-1.4. Not released, not going to the ladder. The cost against a player that is no person looks real.
+- So the request to the owner for a ladder showing is **withdrawn** (`DECISIONS.md`). Nothing was approved.
+- Ditto's session is playing `habit=0.5` (its run `mf2`, read about 02:45 UTC, Jan 2). If it reaches 49% it may ask Zoroark to score `habit=0.5` on the 2100+ games.
 - 1.6 at 6,400 lines against 800: 51.7% +-4.5 over 360 games, below the 57% mark: **more search is no large lever**, so no more cores or longer moves are asked for to play with.
 - Ladder's top on Jan 1 (public list): first 2451, tenth 2361, 50th 2261. The goal of 2800 is some 350 above the best.
 
@@ -48,12 +50,11 @@ From `../../ditto/singles/PLAN.md`:
 So bet 2 as written (a network from a player's own view in place of guessed worlds) has weak support. `room` is run first, and its rule above decides (`DECISIONS.md`).
 
 ## Next steps
-1. Owner's answer on the candidate: the result is told to the owner in the message ending the 21:00 UTC turn; **no answer yet**. Ladder showing needs their yes.
-   Ditto's session was sent the result. As the session reports: Ditto plans to release the model as Ditto 1.7 if Ditto's own tests pass, and must settle with the owner whether their standing yes for Ditto versions covers it. Zoroark has no such yes.
-2. When `room.sh` ends (about 03:20 UTC, Jan 2): check that the check passed, read `room.txt`'s figures by the rule, enter them in `PLAN.md`.
+1. When `room.sh` ends (about 03:20 UTC, Jan 2): read `room.txt`'s figures (end of `room.out`) by the rule, enter them in `PLAN.md`.
+2. If Ditto's session asks for `habit=0.5` to be scored on the 2100+ games: do it only after `room.sh` has ended, as that run uses all four cores.
 3. No independent `p3` run from Ditto is needed (`DECISIONS.md`).
 
-Waits on the owner (nothing approved for Zoroark): releasing a version, ladder play and an account, anything that costs money, more machines, longer move times.
+Waits on the owner: no question is open. Nothing is approved for Zoroark: releasing a version, ladder play and an account, anything that costs money, more machines, longer move times.
 
 ## Open questions and known faults
 - Remark from the session while building `room`, not followed up and not in `PLAN.md`: an HP difference a player cannot see (80 or 78 of 277) can swing a position from lost to even.
