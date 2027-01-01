@@ -796,3 +796,16 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - The candidate's source is `tyranitar/tools/second.patch` (`79a110d16`).
 - The owner has been asked whether v1.15 may go to the Integrator with Salamence's program inside; no answer yet. Not sent without a yes.
 - Versus, final: v1.14 against Metagross v0.5, closed: 1,265-985 (56.2% ± 2.3), Elo 1901 ± 21, no AMX; 59.6% against v0.4.
+
+## 2027-01-01: candidate cb18 failed part 1 and is dropped (about 15:36 UTC)
+- `S/cb18` against v1.14 at 2 s, complete games: 797.0 of 1,600 = 49.8% ± 2.5, z -0.15; open 48.6% (800), hidden 51.0% (800); 0 faults. Not above half,
+  so no 3,200 extension. Dropped, not sent; v1.14 stays on both ladders. The question to the owner about shipping Salamence's program inside is
+  withdrawn. `tools/second.patch` stays only as a record.
+- The arena total (52.56% ± 2.16, everything known, same random fours) did not carry over; the difference between the two results is within chance.
+
+## 2027-01-01: diagnose whether Salamence's people predictor is its edge (about 15:40 UTC)
+- With everything known, same random fours, 2 s, its network search without the predictor got 51.5 ± 3.1 against v1.14 (`S/w18/mv.txt`), near even,
+  yet scores 53.4-54.6 at Versus. Candidates for the edge: people predictor/habits, preview (about 1.5 points, closed, within error), hidden
+  information. Versus's rounds 1-5 against 6-10 show no growing memory gain.
+- `S/w19/who.sh`: the same 800 games (seed 7501) with the predictor and habits on as at Versus. A diagnosis, not a pass test: clearly above 51.5 = work
+  on being less predictable or on countering the predictor; about the same = look at hidden information and preview next.
