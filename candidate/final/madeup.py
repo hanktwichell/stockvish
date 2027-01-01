@@ -4,6 +4,7 @@ import sys, os, io, json, tarfile, random, subprocess, re
 HERE = os.path.dirname(os.path.abspath(__file__)); D = sys.argv[1]; os.makedirs(D, exist_ok=True)
 src = open(HERE + '/read.py').read(); cut = lambda name: eval(re.search(rf'^{name} = (.*?)(?:      #.*)?$', src, re.M).group(1), dict(dict=dict))
 UNITS1, UNITS2, GAMES2, FROZEN, BASIC, TEAMS = (cut('UNITS1'), cut('UNITS2'), cut('GAMES2'), cut('FROZEN'), cut('BASIC'), re.search(r"^TEAMS = '(\w+)'", src, re.M).group(1))
+CAND = re.search(r'^CAND=\$\{CAND:-(\w+)\}$', open(HERE + '/ours.sh').read(), re.M).group(1); OURS = {k: sorted(v) for k, v in cut('OURS').items()}; OTHER = next(k for k in OURS if k != CAND)
 names = [f'T{i:02d}' for i in range(100)]
 def put(d, job, u, m, files):
     with tarfile.open(f'{d}/f1.{job}.{u}.txz', 'w') as t:
@@ -11,7 +12,7 @@ def put(d, job, u, m, files):
 def lines(x): return ''.join(json.dumps(y) + '\n' for y in x)
 CLOCK = json.dumps({'start': 1000}) + '\n' + json.dumps({'from': 5000, 'to': 5600, 'gap': 600, 'forward': 600}) + '\n'
 def game(**k): return dict(at=[2000 + 100000 * k['g'], 90000 + 100000 * k['g']], turns=8, slow=[2100, 2100], slowPv=[6900, 6900], moves=[9, 9], quick=[0, 0], mean=[1900, 1900], why=[], **k)
-def base(job, u, **k): return dict(job=job, unit=u, seed=f'final-1-{job}-{u}', net='dcc70495', set=BASIC + ':w8=1', teams=TEAMS, runner='r', **k)
+def base(job, u, **k): return dict(job=job, unit=u, seed=f'final-1-{job}-{u}', build=CAND, net='dcc70495', set=BASIC + ':w8=1', teams=TEAMS, runner='r', **k)
 def bar1(d, truth, luck=0.0, team=0.0, memory=0.0, seed=1):
     """truth: our chance in points, for all matches or by name; team, memory: how much it swings with the team's name and the unit's half"""
     r = random.Random(seed); os.makedirs(d, exist_ok=True)
@@ -22,7 +23,7 @@ def bar1(d, truth, luck=0.0, team=0.0, memory=0.0, seed=1):
             for a in range(100):
                 i, j = r.sample(names, 2); q = p + half[a % 2] + good[i] + good[j]      # which two teams it is changes how our engine does against theirs
                 for c in (0, 1): g.append(game(pair=a, g=c, teams=[i, j] if c == 0 else [j, i], p1='new', winner='new' if r.random() * 100 < q else 'old', trouble=dict(new={}, old={})))
-            put(d, job, u, base(job, u, sheets=s, pairs=100, program='f1a46446', opponent=FROZEN.get(e) or FROZEN[f'{e}_{s}']), [('games.0.jsonl', lines(g)), ('begun.0.jsonl', ''), ('clock.jsonl', CLOCK), ('void.0.jsonl', '')])
+            put(d, job, u, base(job, u, sheets=s, pairs=100, program=OURS[CAND][0], opponent=FROZEN.get(e) or FROZEN[f'{e}_{s}']), [('games.0.jsonl', lines(g)), ('begun.0.jsonl', ''), ('clock.jsonl', CLOCK), ('void.0.jsonl', '')])
 def bars(d, gain, linked=0.0, seed=1):
     """gain: our arm's gain over the other in points, by job (hab: with a habit, hab0: without); linked: how much the gain swings from run to run"""
     r = random.Random(seed); os.makedirs(d, exist_ok=True)
@@ -34,7 +35,7 @@ def bars(d, gain, linked=0.0, seed=1):
             for g in range(GAMES2[job]):
                 t = r.sample(names, 2)
                 for a in rows: rows[a].append(game(arm=a, pair=a, g=g, names=0, teams=t, p1='us', winner='us' if r.random() * 100 < 60 + (w if a == 'cand' else 0) else 'them', trouble=dict(us={}, them={})))
-            put(d, job, u, base(job, u, sheets='open', games=GAMES2[job], foe=foe, programs='f1a46446 x', arms={a: '' for a in rows}), [(f'{k}.{a}.jsonl', lines(rows[a]) if k == 'games' else '') for a in rows for k in ('games', 'begun')] + [('clock.jsonl', CLOCK), ('void.cand.jsonl', '')])
+            put(d, job, u, base(job, u, sheets='open', games=GAMES2[job], foe=foe, programs=OURS[CAND][0] + ' x', arms={a: '' for a in rows}), [(f'{k}.{a}.jsonl', lines(rows[a]) if k == 'games' else '') for a in rows for k in ('games', 'begun')] + [('clock.jsonl', CLOCK), ('void.cand.jsonl', '')])
 def read(d, bar, **env):
     x = subprocess.run([sys.executable, HERE + '/read.py', d, bar], capture_output=True, text=True, env={**os.environ, **env}); return x.returncode, x.stdout, x.stderr
 bad = 0
@@ -59,6 +60,9 @@ hurt('another opponent', E1, '1', 'tyr-open', 3, lambda m, g: m.update(opponent=
 hurt("closed sheets' unit under open", E1, '1', 'dra-open', 3, lambda m, g: m.update(sheets='closed'), None)
 hurt('another network of ours', E1, '1', 'sal-open', 3, lambda m, g: m.update(net='46a47ab6'), None)
 hurt('another program of ours', E1, '1', 'sal-open', 3, lambda m, g: m.update(program='00000000'), None)
+hurt('another build than the frozen one in one unit', E1, '1', 'sal-open', 3, lambda m, g: m.update(build=OTHER, program=OURS[OTHER][0]), None)
+hurt("the other build's program under our name", E1, '1', 'sal-open', 3, lambda m, g: m.update(program=OURS[OTHER][0]), None)
+hurt('no build named', E1, '1', 'sal-open', 3, lambda m, g: m.pop('build'), None)
 hurt('development teams', E1, '1', 'sal-open', 3, lambda m, g: m.update(teams='b99b4aa1'), None)
 hurt('another runner', E1, '1', 'sal-open', 3, lambda m, g: m.update(runner='q'), None)
 hurt('one illegal answer of ours', E1, '1', 'sal-open', 3, lambda m, g: g[0]['trouble']['new'].update(illegal=1), r'faults 1; beside them 0 .*NOT CLEAN')

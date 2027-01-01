@@ -1,8 +1,8 @@
 #!/bin/bash
 # play.sh W MYBRANCH JOB FROM TO: bar 1 of the final test (../docs/FINAL_TEST_DETAILS.md): units FROM to TO of one of its eight matches, 100 pairs (200 games) a unit, in real Showdown through ../match/pairs.js, two games at once, nothing else beside it.
-# JOB: ENGINE-SHEETS, ENGINE = sal | dra | tyr | met, SHEETS = open | closed. "new" is our candidate (g3, its own harness), "old" the opponent with its own harness and its release's settings (versus/results/*/run.sh of origin/main 4f2a78ff5; those that only slowed it down to the ladder's machine are left out: no SAL_NOTILES, no MG_NOTILES, no pn=35).
+# JOB: ENGINE-SHEETS, ENGINE = sal | dra | tyr | met, SHEETS = open | closed. "new" is our candidate (ours.sh: g3 or g4, its own harness), "old" the opponent with its own harness and its release's settings (versus/results/*/run.sh of origin/main 4f2a78ff5; those that only slowed it down to the ladder's machine are left out: no SAL_NOTILES, no MG_NOTILES, no pn=35).
 # Real test: FINAL_TEST=1 and TEAMS = the locked file; anything else is a trial: seeds "trial-...", development teams, and no score is printed anywhere. A unit goes to the branch as f1.JOB.U.txz (match.json, games with winners, starts, faults, error logs). Started again after a stop, it goes on at the first unfinished pair.
-W=$1; ME=$2; JOB=$3; FROM=$4; TO=$5; H=$(cd "$(dirname "$0")" && pwd); M=$H/../match; ROOT=${HUBREPO:-$(git -C "$H" rev-parse --show-toplevel)}; V=${VS:-$W/vs}; P=${PAIRS:-100}; MS=2000
+W=$1; ME=$2; JOB=$3; FROM=$4; TO=$5; H=$(cd "$(dirname "$0")" && pwd); . $H/ours.sh; M=$H/../match; ROOT=${HUBREPO:-$(git -C "$H" rev-parse --show-toplevel)}; V=${VS:-$W/vs}; P=${PAIRS:-100}; MS=2000
 hub() { [ "$ME" = none ] && { echo "$*"; return; }; python3 $H/../lab/swarm/hub.py $W $ROOT $ME $ME "$@"; }; die() { hub status "final $JOB: FAILED, $*"; exit 1; }
 if [ "$FINAL_TEST" = 1 ]; then SEED=final-1-$JOB; echo "f781c77b46fae4e9361f2d1cfe0abd7d212da9b1ab7115939b19fb541df81ee1  $TEAMS" | sha256sum -c - > /dev/null 2>&1 || die "not the locked teams"; [ $P = 100 ] || die "a unit has 100 pairs"; G=$W/final1/$JOB; T=; else SEED=trial-$JOB; TEAMS=${TEAMS:-$V/m02/metagross/teams/dev.txt}; G=$W/final1.trial/$JOB; T=trial.; fi
 mkdir -p $G $W/logs $W/keep; exec 9> $W/lock; flock -w 30 9 || { echo "already running"; exit 1; }; rm -f $W/hub.index.lock
@@ -14,7 +14,7 @@ whole() { local f; for f in $(echo "$1" | tr ':,@' '\n\n\n' | sed -n 's/^\(path\
 net() { [ "$(sha256sum $W/nets/$1 2>/dev/null | cut -c1-8)" = $2 ] || timeout 900 python3 $H/../lab/swarm/hub.py $W $ROOT $ME $ME get claude/garchomp-helper-1 $1 $W/nets/$1; [ "$(sha256sum $W/nets/$1 | cut -c1-8)" = $2 ] || die "network $1"; }
 net r8.bin dcc70495; k=${JOB#*-}; case $k in closed) s=cts;; open) s=ots;; *) die "no job";; esac
 # ours: as in the strength test and the clean games
-export NEW_NET=$W/nets/r8.bin NEW_SET=$BASIC:w8=1 NEW_BIN=$V/g3/salamence/target/release/salamence-engine
+export NEW_NET=$W/nets/r8.bin NEW_SET=$BASIC:w8=1 NEW_BIN=$V/$CAND/salamence/target/release/salamence-engine
 [ $s = cts ] && A_SPEC=eng:$MS:cts:pv=6800:ad:mem=MEM:mw=0.9/8@0.8:own:op:bk:tp=$BOOK:again=700:path=$M/new.sh || A_SPEC=eng:$MS:ots:pv=6800:ad:mem=MEM:mw=0.9/8/0.35@0.8:own:op:again=700:path=$M/new.sh
 # theirs
 drago() { echo "eng:$MS:$s:pv=8000:rc=3:pm=0,0,1@$N/salamence_net.bin:lk=0.3/$N/look_v111.bin:mr=4/0.5/1:mw=$1:w=$N/vnet_v16.json:h=$N/human_policy_v16.json:ad:mem=MEM:pick=max:style=$2:te=5:path=$V/$5/engine/target/release/engine:op:hb:bk:tp=$BOOK:own:rp=$N/reply_v17.json:ag=1:$3:mv=$V/$4/salamence/target/release/salamence-engine:ms=$MOVER,look=$V/$5/engine/$N/look_v114.bin,lshare=0.3"; }
@@ -30,16 +30,16 @@ case $JOB in
   *) die "no job";; esac
 unset SAL_NET SAL_SET SAL_NOTILES MG_NOTILES MG_SET MG_NET MG_BOOK TYR_TURN TYR_LADDER; c64=$V/v16/salamence/nets/v15-battle.bin; [ "$(sha256sum $c64 | cut -c1-8)" = 46a47ab6 ] || die "Salamence's network"
 export OLD_NET=$c64 OLD_SET=$BASIC OLD_BIN=$V/v16/salamence/target/release/salamence-engine
-export A=$V/g3/engine B=$V/$D/engine REF=$V/m02/engine A_KEY=new B_KEY=old A_SPEC B_SPEC SHOWDOWN_DIR=$V/sd/pokemon-showdown TEAMS PAIRS=$P BLOCK=50 LOGS=1 ENGINE_DEBUG=1 ENGINE_STDERR=1
+export A=$V/$CAND/engine CAND B=$V/$D/engine REF=$V/m02/engine A_KEY=new B_KEY=old A_SPEC B_SPEC SHOWDOWN_DIR=$V/sd/pokemon-showdown TEAMS PAIRS=$P BLOCK=50 LOGS=1 ENGINE_DEBUG=1 ENGINE_STDERR=1
 case $D in v16) bins="$OLD_BIN";; d1141|d115) bins="$V/$D/engine/target/release/engine $V/$([ $D = d115 ] && echo s16e || echo s16d)/salamence/target/release/salamence-engine";; t1*) bins=$V/$D/tyranitar/ladder/target/release/tyranitar-engine;; m03) bins=$V/m03/metagross/target/release/metagross-engine;; esac
-for f in $NEW_BIN $bins; do [ -x $f ] || die "not built: $f"; done; whole "$A_SPEC" $V/g3; whole "$B_SPEC" $V/$D; sum() { sha256sum "$@" | cut -c1-8 | tr '\n' ' ' | sed 's/ $//'; }
+for f in $NEW_BIN $bins; do [ -x $f ] || die "not built: $f"; done; whole "$A_SPEC" $V/$CAND; whole "$B_SPEC" $V/$D; sum() { sha256sum "$@" | cut -c1-8 | tr '\n' ' ' | sed 's/ $//'; }
 head=$(git -C $V/$D rev-parse HEAD); hub status "final $T$JOB: starts, units $FROM to $TO, ours $(sum $NEW_BIN), $D ${head:0:9} $(sum $bins)"
 export CLOCK=$G/clock.$FROM.jsonl; python3 $M/clock.py $CLOCK 9>&- & CW=$!; trap "kill $CW 2>/dev/null" EXIT; sleep 1      # notes when the machine stands still, knowing no score; such a pair is void and played again (../match/pairs.js)
 for u in $(seq $FROM $TO); do n=f1.$T$JOB.$u; [ -s $W/keep/$n.txz ] && continue; o=$G/$u; mkdir -p $o
-  python3 - $o/match.json "$JOB" $u $k "$SEED-$u" $P "$(sum $NEW_NET)" "$(sum $NEW_BIN)" "$NEW_SET" "$head" "$(sum $bins)" "$(sha256sum $TEAMS | cut -c1-8)" "$(cat $M/pairs.js $H/play.sh $M/netof.sh $M/warm.txt $M/clock.py $M/clock.js $M/died.py | sha256sum | cut -c1-8)" "$ME" <<'P' || die "match.json"
+  python3 - $o/match.json "$JOB" $u $k "$SEED-$u" $P "$(sum $NEW_NET)" "$(sum $NEW_BIN)" "$NEW_SET" "$head" "$(sum $bins)" "$(sha256sum $TEAMS | cut -c1-8)" "$(cat $M/pairs.js $H/play.sh $H/ours.sh $M/netof.sh $M/warm.txt $M/clock.py $M/clock.js $M/died.py | sha256sum | cut -c1-8)" "$ME" <<'P' || die "match.json"
 import sys, json, os
-f, job, u, k, seed, p, net, prog, st, head, bins, teams, run, me = sys.argv[1:]; V = os.environ['A'].rsplit('/g3/', 1)[0]
-json.dump(dict(job=job, unit=int(u), sheets=k, seed=seed, pairs=int(p), net=net, program=prog, set=st, opponent=head, opponent_programs=bins, teams=teams, runner=run, machine=me.split('/')[-1], a_spec=os.environ['A_SPEC'].replace(V, 'V'), b_spec=os.environ['B_SPEC'].replace(V, 'V'), old_set=os.environ['OLD_SET'], tyr_trust=os.environ.get('TYR_TRUST')), open(f, 'w'))
+f, job, u, k, seed, p, net, prog, st, head, bins, teams, run, me = sys.argv[1:]; V = os.environ['A'].rsplit('/', 2)[0]
+json.dump(dict(job=job, unit=int(u), build=os.environ['CAND'], sheets=k, seed=seed, pairs=int(p), net=net, program=prog, set=st, opponent=head, opponent_programs=bins, teams=teams, runner=run, machine=me.split('/')[-1], a_spec=os.environ['A_SPEC'].replace(V, 'V'), b_spec=os.environ['B_SPEC'].replace(V, 'V'), old_set=os.environ['OLD_SET'], tyr_trust=os.environ.get('TYR_TRUST')), open(f, 'w'))
 P
   for t in 1 2 3; do [ "$(cat $o/games.*.jsonl 2>/dev/null | wc -l)" -ge $((2 * P)) ] && break; seq 0 1 | OUT=$o SEED=$SEED-$u xargs -P 2 -I{} sh -c "b='$o/begun.{}.jsonl'; while n=\$(cat \$b 2>/dev/null | wc -l); node '$M/pairs.js' {} 2 2>> '$o/err.{}.log'; r=\$?; [ \$r = 75 ]; do :; done; [ \$r = 0 ] || python3 '$M/died.py' \$b \$n \$r; exit \$r" > $W/logs/f1.$JOB.$u.txt 2>&1 9>&-; done
   [ "$(cat $o/games.*.jsonl | wc -l)" = $((2 * P)) ] || die "unit $u: $(tail -c 300 $W/logs/f1.$JOB.$u.txt $o/err.*.log | tr '\n' ' ')"

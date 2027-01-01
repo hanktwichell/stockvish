@@ -5,6 +5,7 @@ The page for the owner is [`FINAL_TEST.md`](FINAL_TEST.md). This file says how e
 It runs **once**, on one frozen commit with one settings line for every part. Nothing is stopped early because it looks good or bad. If a machine breaks, its unit goes on at the first unfinished pair; no finished pair is replayed or dropped. (The one exception, a machine that stood still: "Three additions" below.) No score is printed before every game of a bar is there: the runners' status shows faults and clocks only, and `read.py` refuses missing, double or wrong units.
 
 ## Frozen before the first game
+- **Which build** stands in [`../final/ours.sh`](../final/ours.sh), set once at the freeze (now `g3`; `g4` if it passes its strength test): one line for the three programs that play and for the one that reads, which refuses any other build, and two builds in one bar.
 - **Candidate:** `g3` ([`../build/README.md`](../build/README.md)): Salamence v1.6 `8b0896f8a` with `../build/garchomp.patch`; `r8` in battle (`dcc70495`, 8-bit weights), Salamence's `c128` at preview (`aff47bdc`); settings `BASIC:w8=1` as in `../final/play.sh`; 2 s a move on one core as its opponents, preview budget 6.8 s. Program files: `f1a46446`, `27b2fca6`, `a5beeec7`. Another build takes its place only by the rules of [`MEGA_SWARM.md`](MEGA_SWARM.md), all read by Jan 7.
 - **Opponents,** each with its own harness and its own release's settings:
 

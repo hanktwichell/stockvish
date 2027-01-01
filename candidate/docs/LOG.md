@@ -4040,3 +4040,9 @@ minutes, with one core. Stopped by hand. It can only make that unit's times wors
 Read against `READER_MATCH.md`: same size, pass line, opponents and claim; no objection to the seeds, to opponents
 without a memory or to the development teams, if the sentence of a pass names both. It now begins "On development teams, ...".
 The go waits for the trial on a machine with AMX and for the manager's own made-up results in `read_decide.py`.
+
+**21:09 UTC, Jan 1: the final test's programs were tied to `g3`; now one file says which build plays. One script tries everything before the freeze.**
+- **Found while preparing the trial:** `setup.sh`, `play.sh`, `meet.sh` and `read.py` (bars 1, 3, 4) all had `g3` written into them. If `g4` passes its strength test, it would have been frozen with programs that play `g3`. Now [`../final/ours.sh`](../final/ours.sh) names the build; each unit says which one it was; the reader takes only the one written there, only with its own program files, and never two in one bar. Bar 2 stays as it is: `g3` and `g4` are the same in the simulator (shown).
+- **[`../final/tryall.sh`](../final/tryall.sh)**: setup, all eight matches of bar 1, every kind of opponent of bars 3 and 4, two games each, trial seeds, then the reader without a score. In one unit of each runner everything stands still for eight seconds, in another everything is killed. For a machine with AMX as soon as one is free (about 22:30, track 2's).
+- **`read_decide.py`** on invented results: 30 of 30 right (21:05); the manager's own nine too (21:00).
+- **Fault search on machine 0:** unit 2044 without a fault (slowest move 2,017 ms), 40 units counted, 4,000 games. On from 2045.

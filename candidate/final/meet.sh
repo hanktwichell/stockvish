@@ -6,7 +6,7 @@
 #   nor  units 1 to 60: normal play. 50 games against the rule-based player (odd units) or the human-like one (even); units 1 to 30 closed, 31 to 60 open. Arms cand, best (Salamence v1.6).
 # cand: our candidate as in play.sh. twin: the same program and networks without its memory and adaptation (no ad, mem, mw, own, op, bk).
 # FINAL_TEST=1 and TEAMS as in play.sh, else a trial (GAMES may be smaller, seeds "trial-..."). A unit goes to the branch as f1.JOB.U.txz. The status never shows a score. Start it again after a stop.
-W=$1; ME=$2; JOB=$3; FROM=$4; TO=$5; H=$(cd "$(dirname "$0")" && pwd); M=$H/../match; ROOT=${HUBREPO:-$(git -C "$H" rev-parse --show-toplevel)}; V=${VS:-$W/vs}; MS=2000
+W=$1; ME=$2; JOB=$3; FROM=$4; TO=$5; H=$(cd "$(dirname "$0")" && pwd); . $H/ours.sh; M=$H/../match; ROOT=${HUBREPO:-$(git -C "$H" rev-parse --show-toplevel)}; V=${VS:-$W/vs}; MS=2000
 hub() { [ "$ME" = none ] && { echo "$*"; return; }; python3 $H/../lab/swarm/hub.py $W $ROOT $ME $ME "$@"; }; die() { hub status "final $JOB: FAILED, $*"; exit 1; }
 case $JOB in ret) L=200 NAMES=200 FIX=1 ARMS="cand twin";; hab) L=50 NAMES=50 FIX=0 ARMS="cand twin";; str) L=100 NAMES=1 FIX=0 ARMS="cand twin";; nor) L=50 NAMES=50 FIX=0 ARMS="cand best";; *) die "no job";; esac
 if [ "$FINAL_TEST" = 1 ]; then SEED=final-1-$JOB; echo "f781c77b46fae4e9361f2d1cfe0abd7d212da9b1ab7115939b19fb541df81ee1  $TEAMS" | sha256sum -c - > /dev/null 2>&1 || die "not the locked teams"; G=$W/final1/$JOB; T=; else SEED=trial-$JOB; TEAMS=${TEAMS:-$V/m02/metagross/teams/dev.txt}; G=$W/final1.trial/$JOB; T=trial.; L=${GAMES:-$L}; fi
@@ -17,14 +17,14 @@ echo "f96b90e93154e84b85842cfc282e4ac9c28a0ea5cabfdb1397f9bf851f0d752e  $BOOK" |
 whole() { local f; for f in $(echo "$1" | tr ':,@' '\n\n\n' | sed -n 's/^\(path\|mv\|look\|tp\|w\|h\|rp\|rh\)=//p; s#^lk=[0-9.]*/##p; /^data\//p; /^\/.*\.\(bin\|json\)$/p'); do [ -e "$f" ] || [ -e "$2/engine/$f" ] || die "a file of the spec is missing: $f"; done; }      # every file a spec names is there (an engine that isn't is replaced by a stand-in without a word)
 net() { [ "$(sha256sum $W/nets/$1 2>/dev/null | cut -c1-8)" = $2 ] || timeout 900 python3 $H/../lab/swarm/hub.py $W $ROOT $ME $ME get claude/garchomp-helper-1 $1 $W/nets/$1; [ "$(sha256sum $W/nets/$1 | cut -c1-8)" = $2 ] || die "network $1"; }; net r8.bin dcc70495
 unset SAL_NET SAL_SET SAL_NOTILES MG_NOTILES MG_SET MG_NET MG_BOOK TYR_TURN TYR_LADDER TYR_TRUST; export SHOWDOWN_DIR=$V/sd/pokemon-showdown REF=$V/m02/engine TEAMS LOGS=1 ENGINE_DEBUG=1 ENGINE_STDERR=1 HL_NET=$V/m02/metagross/panel2/nets/human.bin NAMES FIX
-export NEW_NET=$W/nets/r8.bin NEW_SET=$BASIC:w8=1 NEW_BIN=$V/g3/salamence/target/release/salamence-engine OLD_NET=$V/v16/salamence/nets/v15-battle.bin OLD_SET=$BASIC OLD_BIN=$V/v16/salamence/target/release/salamence-engine
+export NEW_NET=$W/nets/r8.bin NEW_SET=$BASIC:w8=1 NEW_BIN=$V/$CAND/salamence/target/release/salamence-engine OLD_NET=$V/v16/salamence/nets/v15-battle.bin OLD_SET=$BASIC OLD_BIN=$V/v16/salamence/target/release/salamence-engine
 [ "$(sha256sum $OLD_NET | cut -c1-8)" = 46a47ab6 ] || die "Salamence's network"
 printf '#!/bin/bash\nexport SAL_SET=%s\nunset SAL_NET\nexec %s "$@"\n' $OLDER $V/s13/salamence/target/release/salamence-engine > $G/s13.sh
 printf '#!/bin/bash\nexport MG_SET=belief=1:blind=0.3 MG_BOOK=%s\nexec %s "$@"\n' $BOOK $V/m02/metagross/target/release/metagross-engine > $G/m02.sh      # Metagross v0.2 with closed sheets, as in versus/results/metagross8
 for k in 0 1 2 4 8; do printf '#!/bin/bash\nexport SAL_SET=%s:hab=%s\nunset SAL_NET\nexec %s "$@"\n' $OLDER $k $V/s13h/salamence/target/release/salamence-engine > $G/hab$k.sh; done; chmod +x $G/*.sh
 arm() { # ARM SHEETS -> folder|spec
   local m=0.9/8@0.8 c=":bk:tp=$BOOK" t=":tp=$BOOK"; [ $2 = ots ] && m=0.9/8/0.35@0.8 c= t=
-  case $1 in cand) echo "$V/g3/engine|eng:$MS:$2:pv=6800:ad:mem=MEM:mw=$m:own:op$c:again=700:path=$M/new.sh";; twin) echo "$V/g3/engine|eng:$MS:$2:pv=6800$t:again=700:path=$M/new.sh";;
+  case $1 in cand) echo "$V/$CAND/engine|eng:$MS:$2:pv=6800:ad:mem=MEM:mw=$m:own:op$c:again=700:path=$M/new.sh";; twin) echo "$V/$CAND/engine|eng:$MS:$2:pv=6800$t:again=700:path=$M/new.sh";;
     best) [ $2 = ots ] && echo "$V/v16/engine|eng:$MS:ots:pv=8000:ad:mem=MEM:mw=0.9/4/0.35:own:op:path=$M/old.sh" || echo "$V/v16/engine|eng:$MS:cts:pv=8000:ad:mem=MEM:mw=0.9/8@0.8:own:op:bk:tp=$BOOK:path=$M/old.sh";; esac; }
 foe() { # NAME SHEETS -> folder|spec|program; older engines at the settings of their own matches (versus/results, metagross/match/mg.sh, metagross/panel2)
   local N=$V/d18/engine/data/candidates w=0.9/4 t=":tp=$BOOK"; [ $2 = ots ] && w=0.9/4/0.35
@@ -47,10 +47,10 @@ for u in $(seq $FROM $TO); do n=f1.$T$JOB.$u; [ -s $W/keep/$n.txz ] && continue;
     nor) f=$([ $((u % 2)) = 1 ] && echo rules || echo human); s=$([ $u -le 30 ] && echo cts || echo ots);; esac
   [ -n "$f" ] || die "no unit $u"; IFS='|' read -r B B_SPEC bin <<< "$(foe $f $s)"; [ -e "$bin" ] || die "not built: $f"; export B B_SPEC TYR_TRUST=$([ $s = ots ] && echo 0.3/0.05/0.5/0.95 || echo 0.65/0.05/0.2/0.95)
   specs=; for a in $ARMS; do x=$(arm $a $s); whole "${x#*|}" "${x%%/engine|*}"; specs="$specs$a=$x "; done; whole "$B_SPEC" "${B%/engine}"
-  python3 - $o/match.json $JOB $u "$SEED-$u" $L $NAMES $FIX $f $s "$(sum $bin)" "$(sum $NEW_NET)" "$(sum $NEW_BIN) $(sum $OLD_BIN)" "$(sha256sum $TEAMS | cut -c1-8)" "$(cat $H/meet.js $H/meet.sh $M/netof.sh $M/warm.txt $M/clock.py $M/clock.js $M/died.py | sha256sum | cut -c1-8)" "$V" "$specs" "$B_SPEC" "$NEW_SET" "$OLD_SET" "$ME" <<'P' || die "match.json"
+  python3 - $o/match.json $JOB $u "$SEED-$u" $L $NAMES $FIX $f $s "$(sum $bin)" "$(sum $NEW_NET)" "$(sum $NEW_BIN) $(sum $OLD_BIN)" "$(sha256sum $TEAMS | cut -c1-8)" "$(cat $H/meet.js $H/meet.sh $H/ours.sh $M/netof.sh $M/warm.txt $M/clock.py $M/clock.js $M/died.py | sha256sum | cut -c1-8)" "$V" "$specs" "$B_SPEC" "$NEW_SET" "$OLD_SET" "$ME" "$CAND" <<'P' || die "match.json"
 import sys, json
-f, job, u, seed, games, names, fix, foe, s, fb, net, progs, teams, run, V, specs, b, st, old, me = sys.argv[1:]
-json.dump(dict(job=job, unit=int(u), seed=seed, games=int(games), names=int(names), fix=int(fix), foe=foe, sheets={'cts': 'closed', 'ots': 'open'}[s], foe_program=fb, net=net, programs=progs, teams=teams, runner=run, machine=me.split('/')[-1], arms={x.split('=', 1)[0]: x.split('=', 1)[1].replace(V, 'V') for x in specs.split()}, foe_spec=b.replace(V, 'V'), set=st, old_set=old), open(f, 'w'))
+f, job, u, seed, games, names, fix, foe, s, fb, net, progs, teams, run, V, specs, b, st, old, me, build = sys.argv[1:]
+json.dump(dict(job=job, unit=int(u), build=build, seed=seed, games=int(games), names=int(names), fix=int(fix), foe=foe, sheets={'cts': 'closed', 'ots': 'open'}[s], foe_program=fb, net=net, programs=progs, teams=teams, runner=run, machine=me.split('/')[-1], arms={x.split('=', 1)[0]: x.split('=', 1)[1].replace(V, 'V') for x in specs.split()}, foe_spec=b.replace(V, 'V'), set=st, old_set=old), open(f, 'w'))
 P
   one() { local x; x=$(arm $1 $s); A=${x%%|*} A_SPEC=${x#*|} KEY=$1 OUT=$o SEED=$SEED-$u GAMES=$L again $o/begun.$1.jsonl $o/err.$1.log; }
   again() { local c n; while :; do c=0; n=$(cat $1 2>/dev/null | wc -l); node $H/meet.js 2>> $2 9>&- || c=$?; [ $c = 75 ] && continue; [ $c = 0 ] || python3 $M/died.py $1 $n $c; return $c; done; }

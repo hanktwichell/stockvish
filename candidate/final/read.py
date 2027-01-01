@@ -5,7 +5,8 @@ Verdicts: pass, fail or not shown. Intervals are 95%; where games are linked, th
 import sys, os, json, math, glob, re, tarfile, collections
 D, BAR, TRY = sys.argv[1], sys.argv[2], sys.argv[3:] == ['trial']
 BASIC = 'floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own'
-OURS = {'f1a46446', '27b2fca6', 'a5beeec7'}      # the program files of g3 on our machines, all three played the clean games
+OURS = {'g3': {'f1a46446', '27b2fca6', 'a5beeec7'}, 'g4': {'a8a2a077', '5b0040e4', 'e86c0c89', 'a7bb92fa'}}      # the program files of each build on our machines with AMX, all of them played clean games
+CAND = re.search(r'^CAND=\$\{CAND:-(\w+)\}$', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ours.sh')).read(), re.M).group(1); builds = set()      # the build set at the freeze
 FROZEN = dict(sal='8b0896f8ad117529aa256e08ba48906280168b40', dra_open='669ed34fa3804d9d5fa88f9a904460c2aae04f43', dra_closed='30ceec1c2c858c2c729b51198ab9971f480eed33', tyr='b259b8a74de990c1cee66cba4e1f930a700ec943', met='54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c')
 UNITS1 = {'sal-open': 100, 'sal-closed': 100, 'dra-open': 100, 'dra-closed': 10, 'tyr-open': 40, 'tyr-closed': 40, 'met-open': 10, 'met-closed': 10}      # of 200 games
 UNITS2 = {'ret': 6, 'hab': 408, 'str': 120, 'nor': 60}
@@ -30,7 +31,7 @@ def watch(job, u, g, b, C, V, on):
     global played; played += len(g); return out
 def check(job, u, m):
     assert (m['job'], m['unit']) == (job, u) and m['seed'] not in seeds, (job, u); seeds.add(m['seed']); runners.add(m['runner'])
-    assert m['net'] == 'dcc70495' and m['set'] == BASIC + ':w8=1' and (m['program'] if BAR == '1' else m['programs'].split()[0]) in OURS, (job, u, 'not our build')
+    b = m.get('build'); builds.add(b); assert len(builds) == 1 and (TRY or b == CAND), (job, u, 'another build than the one frozen', builds, CAND); assert m['net'] == 'dcc70495' and m['set'] == BASIC + ':w8=1' and (m['program'] if BAR == '1' else m['programs'].split()[0]) in OURS[b], (job, u, 'not our build', m.get('program') or m['programs'])
     assert TRY or (m['teams'] == TEAMS and m['seed'] == f'final-1-{job}-{u}'), (job, u, 'teams or seed')
 def clean(job, u, x, z, k):
     """our side only: z its index in the pairs of numbers, k its name in trouble"""
