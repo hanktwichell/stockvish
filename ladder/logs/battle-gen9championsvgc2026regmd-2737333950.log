@@ -1,0 +1,113 @@
+|t:|1798794346
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2063
+|player|p2|Opponent|101|1907
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798794354
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Milotic|Milotic, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798794368
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Milotic
+|-crit|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|move|p1a: Regidrago|Dragon Energy|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|
+|t:|1798794375
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|turn|2
+|
+|t:|1798794391
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Excadrill
+|-enditem|p2a: Excadrill|Focus Sash
+|-damage|p2a: Excadrill|1/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|
+|upkeep
+|
+|t:|1798794399
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|turn|3
+|
+|t:|1798794404
+|move|p1b: Kingambit|Sucker Punch|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|68/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|68/100
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|
+|upkeep
+|turn|4
+|
+|t:|1798794406
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|move|p1b: Kingambit|Iron Head|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798794410
+|move|p1a: Regidrago|Dragon Energy|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|26/100
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|move|p1b: Kingambit|Iron Head|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|win|StockvishDragonite

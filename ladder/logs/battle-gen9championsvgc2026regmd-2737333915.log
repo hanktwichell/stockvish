@@ -1,0 +1,164 @@
+|t:|1798794337
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1969
+|player|p2|Opponent|265|1862
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|teampreview|4
+|
+|t:|1798794344
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, M|192/192
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Dondozo|Dondozo, L50, F|100/100
+|turn|1
+|
+|t:|1798794360
+|switch|p2a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|move|p2b: Dondozo|Earthquake|p1a: Volcarona|[spread] p1a,p1b
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Volcarona|70/192
+|-damage|p1b: Kingambit|28/207
+|-damage|p2b: Dondozo|90/100|[from] item: Life Orb
+|move|p1a: Volcarona|Struggle Bug|p2b: Dondozo
+|-damage|p2b: Dondozo|78/100
+|-unboost|p2b: Dondozo|spa|1
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Dondozo
+|-damage|p2b: Dondozo|61/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798794366
+|move|p1a: Volcarona|Protect|p1a: Volcarona
+|-singleturn|p1a: Volcarona|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Dondozo
+|-damage|p2b: Dondozo|46/100
+|move|p2b: Dondozo|Earthquake|p1b: Kingambit|[spread] p1b
+|-activate|p1a: Volcarona|move: Protect
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Dondozo|37/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798794369
+|switch|p1b: Dragonite|Dragonite, L50, F|172/172
+|turn|3
+|
+|t:|1798794374
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Dragon Pulse|p2b: Dondozo
+|-damage|p2b: Dondozo|13/100
+|move|p2b: Dondozo|Order Up|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|69/172
+|-boost|p2b: Dondozo|atk|1
+|-damage|p2b: Dondozo|3/100|[from] item: Life Orb
+|move|p1a: Volcarona|Quiver Dance|p1a: Volcarona
+|-boost|p1a: Volcarona|spa|1
+|-boost|p1a: Volcarona|spd|1
+|-boost|p1a: Volcarona|spe|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798794378
+|move|p1a: Volcarona|Struggle Bug|p2b: Dondozo
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|move|p1b: Dragonite|Dragon Pulse|p2a: Tatsugiri
+|-supereffective|p2a: Tatsugiri|1
+|-damage|p2a: Tatsugiri|0 fnt
+|faint|p2a: Tatsugiri
+|
+|upkeep
+|
+|t:|1798794379
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|5
+|
+|t:|1798794387
+|move|p1a: Volcarona|Struggle Bug|p2b: Torkoal|[spread] p2a,p2b
+|-supereffective|p2a: Farigiraf|1
+|-resisted|p2b: Torkoal|1
+|-damage|p2a: Farigiraf|44/100
+|-damage|p2b: Torkoal|84/100
+|-unboost|p2a: Farigiraf|spa|1
+|-unboost|p2b: Torkoal|spa|1
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|69/100|[from] item: Sitrus Berry
+|move|p1b: Dragonite|Dragon Pulse|p2b: Torkoal
+|-damage|p2b: Torkoal|20/100y
+|move|p2b: Torkoal|Weather Ball|p1a: Volcarona
+|-damage|p1a: Volcarona|3/192
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798794391
+|move|p1a: Volcarona|Rage Powder|p1a: Volcarona
+|-singleturn|p1a: Volcarona|move: Rage Powder
+|move|p2b: Torkoal|Weather Ball|p1a: Volcarona
+|-damage|p1a: Volcarona|0 fnt
+|faint|p1a: Volcarona
+|move|p2a: Farigiraf|Psychic Noise|p1b: Dragonite
+|-damage|p1b: Dragonite|39/172
+|-start|p1b: Dragonite|move: Heal Block
+|move|p1b: Dragonite|Heat Wave|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Torkoal|1
+|-damage|p2a: Farigiraf|23/100
+|-damage|p2b: Torkoal|0 fnt
+|faint|p2b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798794391
+|switch|p1a: Basculegion|Basculegion, L50, M|197/197
+|turn|7
+|
+|t:|1798794393
+|move|p2a: Farigiraf|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|139/197
+|move|p1a: Basculegion|Liquidation|p2a: Farigiraf
+|-damage|p2a: Farigiraf|1/100
+|-unboost|p2a: Farigiraf|def|1
+|move|p1b: Dragonite|Heat Wave|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|StockvishTyranitar
