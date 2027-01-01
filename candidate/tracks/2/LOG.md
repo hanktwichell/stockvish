@@ -28,3 +28,4 @@ Raw files committed first (`97f58a08`); output in `result.txt`. Set A: 3,000 of 
 - Jan 1, 21:33. The manager allowed the trial once, in a message to this session, on conditions (see NOW.md). Accepted; it starts after runs 1268 to 1295, from `5e92f2039`, where `blind.py` takes the winners out.
 - Jan 1, 22:08. Runs 1268 to 1295 done, sent; the last spare job. Hourly copy ended. 22:10: the final test's trial `tryall.sh` (`5e92f2039`) started, about two hours.
 - Jan 1, 22:32. The trial ended by itself after its first match: the script waits 60 s before the standstill, the four games were over sooner, its `kill` found nothing and ended it. Setup done (21 minutes), sal-closed played without a fault, standstill not tried. Nothing repeated, builder told.
+- Jan 1, 22:42. Builder's repair `34032e405` (only `tryall.sh`): the blow comes after 15 s, the standstill moves to sal-open. Started again in the same folder; sal-closed isn't repeated.
