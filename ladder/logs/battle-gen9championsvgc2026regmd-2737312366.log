@@ -1,0 +1,190 @@
+|t:|1798788060
+|gametype|doubles
+|player|p1|Opponent|1|1993
+|player|p2|StockvishDragonite|102|2224
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798788130
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798788146
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|236/277
+|cant|p2a: Regidrago|flinch
+|move|p1b: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Regidrago|118/277
+|-damage|p2b: Kingambit|165/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Salamence
+|-damage|p1b: Salamence|26/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798788161
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|move|p2a: Regidrago|Dragon Energy|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Salamence|1
+|-damage|p1a: Sneasler|68/100
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p1a: Sneasler|Close Combat|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|
+|upkeep
+|
+|t:|1798788176
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|3
+|
+|t:|1798788191
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|79/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|65/100
+|move|p1b: Heatran|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|76/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|120/178|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|4
+|
+|t:|1798788206
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p1a: Sneasler|Dire Claw|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|77/178
+|-status|p2b: Ceruledge|par
+|move|p1b: Heatran|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|upkeep
+|
+|t:|1798788207
+|switch|p2b: Regidrago|Regidrago, L50|118/277
+|turn|5
+|
+|t:|1798788222
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Regidrago|Dragon Pulse|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Basculegion|Liquidation|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|74/100
+|
+|-heal|p2b: Regidrago|135/277|[from] Grassy Terrain
+|-heal|p1a: Sneasler|74/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|80/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798788237
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|13/195
+|move|p2b: Regidrago|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|43/100
+|move|p1a: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-heal|p2b: Regidrago|152/277|[from] Grassy Terrain
+|-heal|p1a: Sneasler|80/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|49/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798788238
+|switch|p2a: Kingambit|Kingambit, L50, F|165/207
+|turn|7
+|
+|t:|1798788253
+|switch|p1a: Heatran|Heatran, L50, F|65/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Regidrago|Dragon Pulse|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|43/100
+|move|p1b: Rillaboom|U-turn|p2b: Regidrago
+|-damage|p2b: Regidrago|85/277
+|
+|t:|1798788254
+|switch|p1b: Sneasler|Sneasler, L50, F|80/100|[from] U-turn
+|
+|-heal|p2b: Regidrago|102/277|[from] Grassy Terrain
+|-heal|p1b: Sneasler|86/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|50/100y|[from] Grassy Terrain
+|-heal|p2a: Kingambit|177/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798788269
+|move|p1b: Sneasler|Fake Out|p2b: Regidrago
+|-damage|p2b: Regidrago|63/277
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|cant|p2b: Regidrago|flinch
+|move|p1a: Heatran|Earth Power|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-heal|p1b: Sneasler|92/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|56/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|189/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798788284
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|win|Opponent
