@@ -1348,3 +1348,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2026-12-31 22:50: g4's 600 games in real Showdown, no fault
 - **Rule (pushed before the first game) and result, from the builder's output:** 600 games against itself, 12,516 moves, no illegal or stand-in move, no timeout, crash or refusal; slowest move 2,432 ms (bar 3 s), preview 7,028 ms (bar 8 s). Passed. Alone it only says fewer than about 1 fault in 200 games.
 - **Not done:** the timing check on the ladder's machine, and the owner's word for any ladder play. Machine 0 goes on with a fault search without tiles, counted separately.
+
+## 2027-01-01 00:11: track 1, first of three players: holds
+- **Rule (Dec 31, before the games):** learn less twin, lower end -1 or more, one look. **Expected:** -0.8. **Happened:** +0.21 ± 0.32 [-0.11, +0.52], 80,000 games a side.
+- **Checked by me:** own program from the raw files of all ten parts: 80,000 games in each arm, none missing or double, +0.206 ± 0.316 by pairs of runs, +0.206 ± 0.313 by groups of ten. Rule, size and reader unchanged since 13:19 on Dec 31, before the first game.
+- **Keep or drop: goes on.** No gain shown against this player, and none was asked for. The learner doesn't notice there is nothing to read (its trust climbs to 5 of 7). This player is weak (we win 89%), so a wrong reading costs little: the easy stage.
+- **Belief:** about 1 in 3 that all three hold (1 in 4 before). Likeliest failure: the switcher.
+- **Next:** copy of people, started 00:10, expected about noon; switcher about 03:00 to 04:00 on January 2.

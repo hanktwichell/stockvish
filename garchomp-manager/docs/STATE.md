@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-31 17:13 UTC
+Updated: 2027-01-01 00:11 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -85,4 +85,4 @@ Over at 17:11 UTC, December 31: 250 games, no fault, 2,914 of 2,914 decisions it
 
 ## Tracks (December 31, 12:30 UTC)
 
-Tracks 2 to 6 are closed. Track 1 is open for one team throughout (+6.71 ± 2.88 at its ceiling); three habit players come next, a failure ends it. The perfect-judge check (`candidate/judge/`, bar 7.2) is read on January 1. The fault search found nothing in 8,000 games at its first look. Second look: 16,600 games, no fault. Expected reads of the three players (UTC): drawer about 03:00 Jan 1, copy of people about 16:00 Jan 1, switcher about 08:00 Jan 2; one look each, only with all 80,000 games a side saved.
+Tracks 2 to 6 are closed. Track 1 is open for one team throughout (+6.71 ± 2.88 at its ceiling); three habit players come next, a failure ends it. The perfect-judge check (`candidate/judge/`, bar 7.2) is read on January 1. The fault search found nothing in 8,000 games at its first look. Second look: 16,600 games, no fault. The three players: drawer held, +0.21 ± 0.32 over 80,000 games a side (recounted); copy of people expected about noon UTC Jan 1, switcher about 04:00 Jan 2; one look each, only with all 80,000 games a side saved.
