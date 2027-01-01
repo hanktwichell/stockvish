@@ -1,26 +1,16 @@
 {
- "updated": 1798806416,
+ "updated": 1798807016,
  "ref": "d15",
  "engines": [
   {
    "key": "gg4",
    "name": "Garchomp test build 2",
-   "elo": 1960,
-   "pm": 75,
-   "ladder": 156,
+   "elo": 1964,
+   "pm": 74,
+   "ladder": 162,
    "matches": 0,
-   "only": 2196,
+   "only": 2201,
    "onlypm": 61
-  },
-  {
-   "key": "gtest",
-   "name": "Garchomp test build",
-   "elo": 1948,
-   "pm": 63,
-   "ladder": 255,
-   "matches": 0,
-   "only": 2262,
-   "onlypm": 46
   },
   {
    "key": "s15",
@@ -31,13 +21,23 @@
    "matches": 6750
   },
   {
+   "key": "gtest",
+   "name": "Garchomp test build",
+   "elo": 1947,
+   "pm": 63,
+   "ladder": 255,
+   "matches": 0,
+   "only": 2262,
+   "onlypm": 46
+  },
+  {
    "key": "s17",
    "name": "Salamence v1.7",
    "elo": 1947,
    "pm": 22,
-   "ladder": 483,
+   "ladder": 488,
    "matches": 9000,
-   "only": 2233,
+   "only": 2235,
    "onlypm": 34
   },
   {
@@ -89,24 +89,24 @@
    "onlypm": 32
   },
   {
-   "key": "d117",
-   "name": "Dragonite v1.17",
-   "elo": 1918,
-   "pm": 23,
-   "ladder": 124,
-   "matches": 6750,
-   "only": 2078,
-   "onlypm": 63
-  },
-  {
    "key": "d1141",
    "name": "Dragonite v1.14.1",
-   "elo": 1918,
+   "elo": 1919,
    "pm": 22,
    "ladder": 1252,
    "matches": 4500,
    "only": 2092,
    "onlypm": 21
+  },
+  {
+   "key": "d117",
+   "name": "Dragonite v1.17",
+   "elo": 1918,
+   "pm": 23,
+   "ladder": 130,
+   "matches": 6750,
+   "only": 2077,
+   "onlypm": 62
   },
   {
    "key": "t111",
@@ -143,7 +143,7 @@
    "name": "Tyranitar v1.14",
    "elo": 1907,
    "pm": 21,
-   "ladder": 886,
+   "ladder": 892,
    "matches": 13500,
    "only": 2095,
    "onlypm": 24
@@ -363,12 +363,12 @@
   {
    "key": "m05",
    "name": "Metagross v0.5",
-   "elo": 1762,
-   "pm": 46,
-   "ladder": 280,
+   "elo": 1766,
+   "pm": 45,
+   "ladder": 299,
    "matches": 0,
    "only": 1943,
-   "onlypm": 43
+   "onlypm": 42
   },
   {
    "key": "t13",
@@ -413,7 +413,7 @@
   {
    "key": "d13",
    "name": "Dragonite v1.3",
-   "elo": 1687,
+   "elo": 1688,
    "pm": 17,
    "ladder": 4188,
    "matches": 800,
