@@ -1555,3 +1555,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Question:** the builder wants the whole final test tried before the freeze (`candidate/final/tryall.sh`, `d8c4e0bb557d`, about 40 games). Track 2 declined: our own rule keeps tracks away from the five fixed opponents in any game. Rightly asked.
 - **Evidence:** I read the script: trial seeds, development teams, no score shown, nothing trained or tuned. The owner's rule forbids training and tuning against these versions, and that stays kept.
 - **Decision (mine):** allowed for track 2, this job only, after its spare runs. Nobody looks at who won; winners are taken out before anything is pushed; only failed parts again, logged; nothing is chosen from it; the final report says so.
+
+## 2027-01-01 22:38: round; the trial of the final test stopped after its first match
+- **Question:** is everything moving, and what stopped the trial?
+- **Evidence:** track 2's branch (`eda7b3b373`) and `candidate/final/tryall.sh` read by me. Track 2 accepted the exception at 21:33 and started at 22:10. Setup took 21 minutes; the first match (closed sheets, Salamence) was played without a fault (track 2's word). The script then waited 60 s before its planned standstill, but the match was already over, so its `kill` found nothing and ended the script (`set -e`). The fault is in the trial script, not in the programs that will play the final test. The standstill, the kill and the other matches are still untried. The builder began the repair at 22:34.
+- **Fair repeat:** the finished match is skipped; only what hasn't been tried is played, each repeat in the log. Nobody looked at a winner.
+- **switcher2:** part 9 complete; all spare jobs sent; parts 1, 2, 3 and 4 have theirs ordered or added; hourly copies of all machines are there. No score seen by anyone (their word).
+- **Builder's `STATE.md`:** the rule on frozen versions now names the unseen trial and the strength tests, as asked.
+- **Ladder:** `g4` 1943 ± 61 (312 games), `g3` 1948 ± 63. Level; not a strength claim.
+- **Decision:** no message needed, the builder is at it. Next: switcher2's recount when all ten parts are in one commit.

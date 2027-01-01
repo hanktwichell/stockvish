@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: Jan 1, 20:05 UTC (switcher2 in play on 14 machines, read about 00:30 to 02:00 UTC Jan 2; then the real test, whose runner has my go; deciding match of the reader planned for Jan 3). The owner approved three additions to the final test (DECISIONS, 2027-01-01 20:25). My checking programs: `garchomp-manager/checks/`. The owner wants everything pushed and documented often.
+Updated: 2027-01-01 22:38 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
