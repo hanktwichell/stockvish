@@ -1,0 +1,161 @@
+|t:|1798793954
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1936
+|player|p2|Opponent|101|2106
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|teampreview|4
+|
+|t:|1798793962
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|227/227
+|switch|p1b: Dragonite|Dragonite, L50, M|172/172
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|1
+|
+|t:|1798793965
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Charizard|Heat Wave|p1b: Dragonite|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Farigiraf|101/227
+|-damage|p1b: Dragonite|146/172
+|-status|p1b: Dragonite|brn
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|157/227|[from] item: Sitrus Berry
+|move|p1b: Dragonite|Dragon Pulse|p2b: Charizard
+|-damage|p2b: Charizard|54/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Dragonite|136/172 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798793968
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Farigiraf|Thunderbolt|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p1b: Dragonite|Heat Wave|p2a: Whimsicott|[spread] 
+|-activate|p2a: Whimsicott|move: Protect
+|-activate|p2b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Dragonite|126/172 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798793970
+|move|p1a: Farigiraf|Thunderbolt|p2b: Charizard
+|-supereffective|p2b: Charizard|1
+|-damage|p2b: Charizard|14/100
+|move|p1b: Dragonite|Heat Wave|p2b: Charizard|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-resisted|p2b: Charizard|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|move|p2a: Whimsicott|Moonblast|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|10/172 brn
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Dragonite|0 fnt|[from] brn
+|faint|p1b: Dragonite
+|upkeep
+|
+|t:|1798793973
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798793975
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Regidrago
+|-damage|p2b: Regidrago|62/100
+|move|p1a: Farigiraf|Thunderbolt|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p2b: Regidrago|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|103/207
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798793978
+|move|p1a: Farigiraf|Helping Hand|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Helping Hand|[of] p1a: Farigiraf
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798793980
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p1b: Kingambit
+|move|p2b: Regidrago|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798793980
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|turn|7
+|
+|t:|1798793983
+|move|p1a: Farigiraf|Helping Hand|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Farigiraf|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Regidrago|Draco Meteor|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Farigiraf
+|
+|win|Opponent
