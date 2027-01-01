@@ -435,3 +435,10 @@ Replays rated 1800 and above, 1,380 games of the half the people's policy has no
 **Match against 1.6, its rule before any of its games** (`mo1.sh`): 1.6's exact spec with and without `foe=` its own network`:habit=0.5`, 0.6 s a choice (some 3,000 lines; the replays were judged at 800, the ladder has some 6,400), up to three runs of 6,600 s (seeds 17001-17004, 17101-17104, 17201-17204), the second and third only if the first is not below 48%, read together.
 Here the case for the change is made by people's replies on two sets of games, as with `read=0.3`; the match asks what it costs against ourselves, where the foe does answer as the plain search expects. So **not** "range above 50%" as for networks: **50.0% or more over all games together**, a clean local server run and `cargo test`: 1.7. Below 50.0%: not released as it is. No added games.
 This is a softer test than the networks had, and it is said so wherever 1.7 is described: a change worth nothing would pass it one time in two; that it is worth something rests on the replays.
+
+### Nobody has modelled people yet; Zoroark (Jan 1, 09:20 UTC)
+
+- On 40,000 positions of people's games none of these learned from (`hu/h0`), policy loss: people's own policy of Dec 26 (`people-h1`, small, no damage facts) 1.5091, `m67` 1.5048, `h9` 1.5026 (differences within ±0.015). So **the "people" foe of `replies` predicted people no better than our own policy**: that `people.5` and `people1` brought nothing says nothing about a good model of people. Case 2 is open again.
+  Result loss there: `m67` 0.5624, `h9` 0.5526 (no range worked out between the two).
+- What is to be had: the best choice knowing the reply is worth 2.2 to 2.3 points a choice more than 1.6's; 1.6's is worth 1.3 to 1.7 more than the person's.
+- The owner asked for a new session to rebuild this engine as **Stockvish Zoroark** (goal 2800). `data/seed/` holds what it starts from: `m67.pt` (1.6's network, trainer's form), `h9.pt`, `h9.bin` (128 wide, 3 layers). `own.5`'s first run against 1.6: 49.0% ±3.6 (624 games); not below 48%, so the other two runs are played.
