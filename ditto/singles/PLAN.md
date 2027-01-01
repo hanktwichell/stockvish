@@ -498,3 +498,11 @@ What it will then mean: better choices against people's real replies, as `h9` ju
   `mf1` runs since 19:13 UTC, over about 22:55.
 - **Condition 1 holds** (Zoroark's run, sent 21:00 UTC Jan 1): 2,429 games `p3` never saw, both players 2100+, 12,874 choices: `habit=1` less 1.6 **+0.176 ±0.090** points a choice (foe 2000-2200 +0.19 ±0.14, 2200+ +0.16 ±0.12). By `h9` on single choices, not by games won.
   Zoroark's own match against 1.6 at 800 lines: 46.6% ±4.4 (416 games), so `mf1` may well come out below 50%; the rule for it stays as written. Condition 2 is all that is left.
+- **Condition 2 fails** (`mf1`, 22:55 UTC Jan 1): 46.2% ±3.8 (604 games) and 47.6% ±3.5 (628); together **46.9% ±2.6 (1,232 games)**, the whole range (44.3 to 49.5) below 50%. The model was asked every time and never failed. **Not released in this form; 1.6 stays.**
+  Why, as far as can be told: `mates` alone was 49.2% ±1.4; Zoroark saw 46.6% ±4.4 at equal lines, so the model's time is not the main cause. A search that reckons only with a person's replies is caught by a player that replies better. That does not say it would lose against people.
+  A ladder trial would not settle it: the gain hoped for is 15 to 20 points, and 500 games tell ±35.
+
+### One more try: the model for half of the lines (`mf2`, rule before its games, 23:00 UTC, Jan 1)
+The same with `habit=0.5`: the foe answers like a person in half of the lines, as well as it can in the others. Same two runs of 6,600 s at 0.6 s, seeds 19201-19204 and 19301-19304. As this is a second try, the bar is higher than for `mf1`:
+1. Both runs together at 49.0% or more, and 50% not above the range. Else the model is out of Ditto in every strength, and no third strength is tried.
+2. If it passes: choices against people rated 2100+ on games `p3` never saw, `habit=0.5` less 1.6, whole range above nothing (the model at full strength brought +0.176 ±0.090; by halves less is to be expected). Only then 1.7.
