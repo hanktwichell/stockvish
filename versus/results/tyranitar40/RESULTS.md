@@ -20,7 +20,7 @@ Games a pairing: 9 in 225 pairings.
 >   Salamence's own test found v1.7 level with v1.6, and this fits.
 > - Dragonite v1.16, which lets this same program make its moves, won 54.4% against this Tyranitar (`../tyranitar39/`), about the same.
 > - Salamence did 3.6 points better (± 4.2) in second and third games (54.6%) than in first games (51.0%). That is within chance.
-> - **This is play without AMX**, a processor feature the ladder's machine lacks. Salamence stops a preview at 35 searches, a little under what the ladder's machine usually manages.
+> - **This is play without AMX**, a processor feature the ladder's machine had to do without until December 31, 2026. Salamence stops a preview at 35 searches, a little under what the ladder's machine usually manages.
 >   Moves still go by the clock, and this machine is faster than the ladder's.
 > - The machine restarted twice, after 1,737 and 1,830 games. The match went on from the games already played, on the same kind of processor.
 > - A team's share is good to about ±8 points, a single pairing's nine games to about ±33.

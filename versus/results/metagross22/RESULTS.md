@@ -20,7 +20,7 @@ Games a pairing: 9 in 225 pairings.
 > - Dragonite v1.16, which plays with the same program, did much the same: 58.2% (`../metagross21/`).
 > - **Metagross v0.3 is made for closed sheets.** With open ones it plays without any memory.
 > - Salamence remembers the earlier games of a set. It did 2.4 points better (± 4.3) in second and third games than in first games, which is within chance.
-> - **This is play without AMX**, a processor feature the ladder's machine lacks. Moves still go by the clock, and this machine is faster than the ladder's.
+> - **This is play without AMX**, a processor feature the ladder's machine had to do without until December 31, 2026. Moves still go by the clock, and this machine is faster than the ladder's.
 > - A team's share is good to about ±8 points, a single pairing's nine games to about ±33.
 > - Every replay's HP matches the simulator (109,336 checks), and neither engine ever needed its fallback.
 > - Watch any game at https://hanktwichell.github.io/stockvish/versus/metagross22/. `games.logs.jsonl.gz` has Showdown's own log of each.

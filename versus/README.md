@@ -49,12 +49,23 @@ Commit messages from before that day use other numbers for some versions; the li
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
 games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
 
+## Metagross v0.5 against the newest versions, closed sheets, without AMX
+
+Running since January 1, 2027: Metagross v0.5 (`0d18ce28`) against Dragonite v1.17 (`9b7b26e7`), Salamence v1.7 (`a8775b4b`) and Tyranitar v1.14 (`fa6ba893`), 2,250 games with closed sheets each, played like the rounds below.
+
+Metagross v0.5 replaced v0.4 on the normal ladder that day. It has a network of a new design, which is told directly who outspeeds whom and how much damage they do to each other, and no longer leans its team preview toward what ladder opponents tend to bring.
+In its own tests without AMX the new network won 52.5% (± 1.3) against the old one. It wasn't tested with open sheets, so v0.3's matches stay the current ones there.
+The ladder's machine has had AMX since December 31, 2026. We still play without it, so the scores compare with the earlier rounds.
+
 ## Dragonite v1.17 against the newest versions, closed sheets, without AMX
 
 Running since December 31, 2026: Dragonite v1.17 (`9b7b26e7`) against Salamence v1.7 (`a8775b4b`), Tyranitar v1.14 (`fa6ba893`) and Metagross v0.4 (`ef59aac2`), 2,250 games with closed sheets each, played like the rounds below.
 
 Dragonite v1.17 is v1.16 with one setting changed: at team preview, what its own network thinks of the matchup counts for 0.6 instead of 0.3. Its own test found it about as strong as v1.16 (618-582), so expect a small difference at most.
 With open sheets it lost its own test to v1.16 narrowly (595-605), so v1.16 stays the version for those and v1.17 plays closed sheets only.
+
+- **Salamence v1.7 beat Dragonite v1.17 1,232-1,018 (Dragonite 45.2% ± 1.8) with closed sheets.** v1.16 had won 47.4%, so v1.17 shows no gain here. See `results/salamence34/RESULTS.md`.
+- **Dragonite v1.17 beat Metagross v0.4 1,430-820 (63.6% ± 2.2) with closed sheets.** v1.16 had won 63.8%. See `results/metagross24/RESULTS.md`.
 
 ## Salamence v1.7 against the newest versions, without AMX
 
