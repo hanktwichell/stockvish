@@ -1437,3 +1437,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Confirmed (no game played, no score seen):** the real test comes before the two tests against fooling; those get 8,000 counted games a side, not 20,000. My sum, without clustering: harmless refused 1 in 160, 3 points given away passes 1 in 10, 4 points 1 in 160 (the builder, with clustering: 1 in 80 each for 0 and 4).
 - **Decision:** from Jan 3 `g4`'s strength test goes before everything of the learner's. If a deciding match can't start by Jan 4, `g4` is frozen without it.
 - **Open for the owner only if the learner makes the build:** no line of the final test has a copy that holds the learner play it long on the same teams.
+
+## 2027-01-01 07:25: two-hour check: copy2 in play, the review's faults, speed of the fooling tests
+- **Seen:** nine of ten machines have pushed their first 16 of 80 copy2 runs (1.3 to 2 hours each), so the stage ends between about 12:30 and 15:00 UTC. Helper 5 started 05:15 and has pushed none yet; the builder is asked to look about 07:45. Scores not opened.
+- **Judge check:** 1,975 of 2,000 games there (part 1 at 475 at 06:50). Lines counted only, no score opened.
+- **Track 1's review of the reader's tests** (`20cd6ffd2`): faults in the runners, none in the learning; the builder reports all mended in `70801966e`. I have read both pages, not re-run the mends.
+- **Question:** a fooling game with the copy takes 5.5 minutes on machine 0. Does the 30-hour plan hold? Asked to be measured on a track machine with AMX, with a new timetable; no test is to be shrunk without asking.
+- **Question:** the review says the belief misses every turn in which one of ours fainted, older than the reader. Asked for: confirmation, share of turns, whether Salamence has it too, reachable gain, cheapest test. `g4` is not changed for it now.
+- **Ladder:** `g4` at 25 games on the Elo page; no fault noted there.

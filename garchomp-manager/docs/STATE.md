@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2027-01-01 05:25 UTC
+Updated: Jan 1, 07:25 UTC (copy2 in play on ten machines, read about 13:00 to 15:00 UTC; judge check 25 games short; fooling tests may be slower than planned, measurement asked for)
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
