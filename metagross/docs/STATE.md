@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2027-01-01 18:25 UTC
+Updated: 2027-01-01 18:14 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -35,7 +35,7 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test with AMX (the ladder's machine has it since Dec 31) and without (Versus).
 
 ## Running now
-**Round 3 of self-play**, carried on from step 20,500 of 36,000 at 18:20 UTC Jan 1: `bash exp/scale/round3.sh` carries on (jobs here end after 2 h; again until it prints `q900 ... minus q128`).
+**Round 3 of self-play**, carried on from step 20,500 of 36,000 at 18:13 UTC Jan 1: `bash exp/scale/round3.sh` carries on (jobs here end after 2 h; again until it prints `q900 ... minus q128`).
 300,000 games played by v0.5's network (2 to 3 hours), then `q900` trained on all 900,000 (about 7 hours). Log `data/scale/log.txt`, `data/scale/q900.train.txt`. Rule in `../exp/scale/README.md`. No timed match beside it.
 `q64`, v0.5's network at half width, was dropped: 0.3515 on unseen games, limit 0.3505.
 
