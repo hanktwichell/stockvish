@@ -1,5 +1,5 @@
 {
- "updated": 1798842881,
+ "updated": 1798843478,
  "ref": "d15",
  "engines": [
   {
@@ -25,20 +25,10 @@
    "name": "Salamence v1.7",
    "elo": 1944,
    "pm": 21,
-   "ladder": 609,
+   "ladder": 612,
    "matches": 11250,
-   "only": 2238,
+   "only": 2237,
    "onlypm": 31
-  },
-  {
-   "key": "gg4",
-   "name": "Garchomp test build 2",
-   "elo": 1943,
-   "pm": 61,
-   "ladder": 312,
-   "matches": 0,
-   "only": 2178,
-   "onlypm": 43
   },
   {
    "key": "s14",
@@ -61,6 +51,16 @@
    "onlypm": 47
   },
   {
+   "key": "gg4",
+   "name": "Garchomp test build 2",
+   "elo": 1937,
+   "pm": 60,
+   "ladder": 315,
+   "matches": 0,
+   "only": 2172,
+   "onlypm": 42
+  },
+  {
    "key": "d114",
    "name": "Dragonite v1.14",
    "elo": 1930,
@@ -71,7 +71,7 @@
   {
    "key": "s16",
    "name": "Salamence v1.6",
-   "elo": 1928,
+   "elo": 1929,
    "pm": 21,
    "ladder": 539,
    "matches": 13500,
@@ -133,10 +133,10 @@
    "name": "Dragonite v1.17",
    "elo": 1908,
    "pm": 22,
-   "ladder": 265,
+   "ladder": 270,
    "matches": 9000,
-   "only": 2083,
-   "onlypm": 44
+   "only": 2086,
+   "onlypm": 43
   },
   {
    "key": "t113",
@@ -153,9 +153,9 @@
    "name": "Tyranitar v1.14",
    "elo": 1900,
    "pm": 21,
-   "ladder": 1056,
+   "ladder": 1061,
    "matches": 15750,
-   "only": 2095,
+   "only": 2094,
    "onlypm": 22
   },
   {
@@ -221,7 +221,7 @@
   {
    "key": "m05",
    "name": "Metagross v0.5",
-   "elo": 1845,
+   "elo": 1846,
    "pm": 22,
    "ladder": 596,
    "matches": 6750,
@@ -279,22 +279,22 @@
    "onlypm": 23
   },
   {
+   "key": "m051",
+   "name": "Metagross v0.5.1",
+   "elo": 1831,
+   "pm": 63,
+   "ladder": 137,
+   "matches": 0,
+   "only": 2040,
+   "onlypm": 60
+  },
+  {
    "key": "t15",
    "name": "Tyranitar v1.5",
    "elo": 1831,
    "pm": 22,
    "ladder": 49,
    "matches": 2450
-  },
-  {
-   "key": "m051",
-   "name": "Metagross v0.5.1",
-   "elo": 1829,
-   "pm": 64,
-   "ladder": 134,
-   "matches": 0,
-   "only": 2037,
-   "onlypm": 61
   },
   {
    "key": "m04",
