@@ -66,6 +66,7 @@ With open sheets it lost its own test to v1.16 narrowly (595-605), so v1.16 stay
 
 - **Salamence v1.7 beat Dragonite v1.17 1,232-1,018 (Dragonite 45.2% ± 1.8) with closed sheets.** v1.16 had won 47.4%, so v1.17 shows no gain here. See `results/salamence34/RESULTS.md`.
 - **Dragonite v1.17 beat Metagross v0.4 1,430-820 (63.6% ± 2.2) with closed sheets.** v1.16 had won 63.8%. See `results/metagross24/RESULTS.md`.
+- **Dragonite v1.17 and Tyranitar v1.14 are close to level with closed sheets: 1,149-1,101 (Dragonite 51.1% ± 2.1).** v1.16 had won 51.2%. See `results/tyranitar42/RESULTS.md`.
 
 ## Salamence v1.7 against the newest versions, without AMX
 
