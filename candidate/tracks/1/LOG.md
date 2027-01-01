@@ -46,3 +46,4 @@
 - **Against the old form** (+6.71 ± 2.88, on other seeds): lower, and that is no proof that hiding cost anything, the intervals overlap. I had no guess of my own on the page; the builder's was +5 (0 to 9).
 - **How much was left to read:** 64,599 replies, 63.9% whole, 25.8% in part, 5.9% nothing, 4.4% fit no option. The log named another move than the chosen one 0 times, so the one place where the program peeked at the truth never mattered.
 - `copy2` waits for the recount and the builder's start.
+- **Jan 1, 04:59 UTC.** The builder recounted the gain check with their own program: same number, goes on. Start of `copy2` given by the builder; part 0 starts here, seed 910042, same program. Nothing changed in between.
