@@ -1,0 +1,232 @@
+|t:|1798832843
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1962
+|player|p2|Opponent|101|1837
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798832851
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798832866
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1a: Raichu|Fake Out|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798832875
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Ninetales|Blizzard|p2a: Tyranitar|[spread] p2a,p2b
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Tyranitar|76/100
+|-damage|p2b: Staraptor|22/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|16/100|[from] Sandstorm
+|-damage|p1a: Raichu|129/137|[from] Sandstorm
+|-damage|p1b: Ninetales|141/150|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798832893
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Staraptor|41/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|121/137|[from] Sandstorm
+|-damage|p2a: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798832903
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|turn|4
+|
+|t:|1798832914
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Excadrill|High Horsepower|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Sinistcha|Matcha Gotcha|p1b: Kingambit|[spread] 
+|-activate|p1a: Raichu|move: Protect
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|113/137|[from] Sandstorm
+|-damage|p2a: Sinistcha|88/100|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798832929
+|move|p2b: Excadrill|High Horsepower|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Sinistcha|Matcha Gotcha|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|176/207
+|-heal|p2a: Sinistcha|97/100|[from] drain|[of] p1b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Excadrill
+|-damage|p2b: Excadrill|19/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sinistcha|92/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798832930
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sinistcha|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|turn|6
+|
+|t:|1798832939
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Excadrill|High Horsepower|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|-damage|p1a: Staraptor|177/189|[from] Recoil
+|move|p2a: Sinistcha|Strength Sap|p1a: Staraptor
+|-unboost|p1a: Staraptor|atk|1
+|-heal|p2a: Sinistcha|100/100
+|
+|-weather|none
+|upkeep
+|
+|t:|1798832947
+|switch|p2b: Tyranitar|Tyranitar, L50, F|76/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|7
+|
+|t:|1798832960
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1b: Kingambit|Iron Head|p2a: Sinistcha
+|-damage|p2a: Sinistcha|58/100
+|-damage|p1b: Kingambit|142/207|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|move|p2b: Tyranitar|Dragon Dance|p2b: Tyranitar
+|-boost|p2b: Tyranitar|atk|1
+|-boost|p2b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|166/189|[from] Sandstorm
+|-damage|p2a: Sinistcha|53/100|[from] Sandstorm
+|upkeep
+|turn|8
+|
+|t:|1798832975
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p1a: Staraptor|Close Combat|p2a: Sinistcha
+|-immune|p2a: Sinistcha
+|move|p2b: Tyranitar|Rock Slide|p1a: Staraptor|[spread] p1b
+|-miss|p2b: Tyranitar|p1a: Staraptor
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|113/207
+|cant|p1b: Kingambit|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|155/189|[from] Sandstorm
+|-damage|p2a: Sinistcha|47/100|[from] Sandstorm
+|upkeep
+|turn|9
+|
+|t:|1798832988
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Tyranitar
+|-resisted|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|62/100
+|-damage|p1a: Staraptor|146/189|[from] Recoil
+|move|p2b: Tyranitar|Knock Off|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|54/207
+|-enditem|p1b: Kingambit|Black Glasses|[from] move: Knock Off|[of] p2b: Tyranitar
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|135/189|[from] Sandstorm
+|-damage|p2a: Sinistcha|41/100|[from] Sandstorm
+|upkeep
+|turn|10
+|
+|t:|1798832997
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p1a: Staraptor|Brave Bird|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|0 fnt
+|-damage|p1a: Staraptor|104/189|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|faint|p2a: Sinistcha
+|-damage|p1a: Staraptor|80/189|[from] Recoil
+|move|p2b: Tyranitar|Rock Slide|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Kingambit|24/207
+|faint|p1a: Staraptor
+|move|p1b: Kingambit|Iron Head|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|
+|win|StockvishMetagross
