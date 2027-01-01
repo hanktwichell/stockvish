@@ -164,3 +164,5 @@ the same design and size from nothing on all 900,000, 36,000 steps, so that ever
 **Step 1 (Jan 1, 21:36 UTC): passed.** On unseen games `q900` 0.3446, `q128` 0.3471: 0.0024 ± 0.0013 better (limit 0.3451). `eq1` started.
 
 **Step 2, `eq1` (Jan 1, 21:56 UTC): passed, barely.** 50.6% ± 1.3 over 4,000 games at 100 steps (limit 50.5%); no gain shown by it. `eq2` started.
+
+**Step 3, `eq2` (Jan 1, 23:08 UTC): passed.** 51.2% ± 0.9 over 8,000 games at 200 steps. `full` started; its limit is on the measured difference (-3 or better), as in v0.4's and v0.5's tests, not on the low end of the range.

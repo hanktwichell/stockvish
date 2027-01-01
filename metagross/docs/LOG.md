@@ -342,3 +342,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 20:14 UTC: `q900` at step 29,500; carried on after the 2 h limit.
 - 21:36 UTC: `q900` trained: 0.3446 on unseen games against `q128` 0.3471 (limit 0.3451): passed. `round3m.sh eq1` started.
 - 21:56 UTC: `q900` against `q128`, 100 steps, 4,000 games: 50.6% ± 1.3 (limit 50.5%): passed. `eq2` (8,000 at 200 steps) started.
+- 23:08 UTC: `q900` against `q128`, 200 steps, 8,000 games: 51.2% ± 0.9: passed. `full` (Salamence v1.3, 300 pairs an arm) started.
