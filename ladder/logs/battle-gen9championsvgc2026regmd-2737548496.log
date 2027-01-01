@@ -1,0 +1,183 @@
+|t:|1798837260
+|gametype|doubles
+|player|p1|Opponent|266|2097
+|player|p2|StockvishSalamence|102|2120
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798837268
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|1
+|
+|t:|1798837274
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|85/100
+|cant|p1a: Sneasler|flinch
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798837282
+|move|p2a: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|15/100
+|-status|p1a: Sneasler|par
+|move|p1b: Froslass|Blizzard|p2b: Milotic|[spread] p2a,p2b
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Raichu|46/137
+|-damage|p2b: Milotic|181/202
+|move|p2b: Milotic|Hypnosis|p1b: Froslass
+|-status|p1b: Froslass|slp|[from] move: Hypnosis
+|move|p1a: Sneasler|Close Combat|p2b: Milotic
+|-damage|p2b: Milotic|90/202
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|102/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798837289
+|move|p2a: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|cant|p1b: Froslass|slp
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|114/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798837290
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798837295
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|73/100
+|-status|p1a: Regidrago|par
+|-curestatus|p1b: Froslass|slp|[msg]
+|move|p1b: Froslass|Blizzard|p2b: Milotic|[spread] p2a
+|-activate|p2b: Milotic|move: Protect
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1a: Regidrago|Dragon Energy|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|126/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798837296
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|5
+|
+|t:|1798837302
+|move|p1b: Froslass|Shadow Ball|p2b: Milotic
+|-damage|p2b: Milotic|84/202
+|move|p2a: Arcanine|Head Smash|p1a: Regidrago
+|-damage|p1a: Regidrago|14/100 par
+|move|p2b: Milotic|Hypnosis|p1b: Froslass
+|-status|p1b: Froslass|slp|[from] move: Hypnosis
+|move|p1a: Regidrago|Dragon Energy|p2a: Arcanine|[spread] p2a,p2b
+|-crit|p2a: Arcanine
+|-damage|p2a: Arcanine|135/172
+|-damage|p2b: Milotic|71/202
+|
+|-weather|none
+|-heal|p2b: Milotic|83/202|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798837310
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|cant|p1b: Froslass|slp
+|move|p2a: Arcanine|Flare Blitz|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p2b: Milotic|Muddy Water|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|81/100
+|-unboost|p1a: Basculegion|accuracy|1
+|
+|-heal|p2b: Milotic|95/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798837311
+|switch|p1b: Regidrago|Regidrago, L50|14/100 par
+|turn|7
+|
+|t:|1798837315
+|move|p2a: Arcanine|Extreme Speed|p1b: Regidrago
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Basculegion|Aqua Jet|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p2b: Milotic|Hypnosis|p1a: Basculegion
+|-status|p1a: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|107/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798837315
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|8
+|
+|t:|1798837317
+|cant|p1a: Basculegion|slp
+|move|p2a: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Rillaboom|154/207|[from] Recoil
+|
+|win|StockvishSalamence
