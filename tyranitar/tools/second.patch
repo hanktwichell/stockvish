@@ -1,0 +1,81 @@
+v1.15 candidate: Salamence v1.7's search thinks for half of each turn and the two mixes are averaged. Apply from the repository's root with: git apply tyranitar/tools/second.patch
+--- a/tyranitar/ladder/Cargo.toml
++++ b/tyranitar/ladder/Cargo.toml
+@@ -40,6 +40,7 @@
+ [dependencies]
+ vgc = { path = "../../engine" }
+ tyranitar = { path = ".." }
++salamence = { path = "../../salamence" }
+ serde_json = "1"
+ 
+ [profile.release]
+--- a/tyranitar/ladder/src/main.rs
++++ b/tyranitar/ladder/src/main.rs
+@@ -33,7 +33,26 @@
+     leads: Option<Vec<String>> }
+ /// What we expected the other side to bring at a preview: its six by name, ours, and each plan's chance
+ struct Expected { six: Vec<String>, ours: Vec<String>, plans: Vec<(tyranitar::bring::Plan, f32)> }
+-struct Table { mind: &'static Mind, games: HashMap<String, Game>, state: Value, r: Rng, max: bool, worlds: usize, expected: Vec<Expected>, open: f32, even: bool, led: Option<Vec<String>> }
++/// Salamence's search, which thinks for half of each turn: the average of the two mixes is played. `share`: how much its mix counts
++struct Second { net: &'static salamence::net::Net, st: salamence::net::Store, share: f32 }
++impl Second {
++    /// Its mix of our choices over the same guesses, equal ones taken together
++    fn mix(&mut self, v: &[Position], me: usize, time: Duration, open: &[Choice], seed: u64) -> (Vec<(Choice, f32)>, usize) {
++        use salamence::facts::key;
++        let same = |a: &vgc::state::Battle, b: &vgc::state::Battle| (0..2).all(|s| a.sides[s].n == b.sides[s].n && (0..a.sides[s].n as usize).all(|i| key(&a.sides[s].mons[i]) == key(&b.sides[s].mons[i]) && a.sides[s].mons[i].status_turns == b.sides[s].mons[i].status_turns));
++        let mut w: Vec<(f32, vgc::state::Battle)> = vec![]; for p in v { if p.battle.request != v[0].battle.request { continue; } match w.iter_mut().find(|q| same(&q.1, &p.battle)) { Some(q) => q.0 += 1.0, None => w.push((1.0, p.battle)) } }
++        let p = salamence::search::Params { time, steps: 0, learn: true, ..Default::default() };
++        let f = salamence::search::Search::new(self.net, &mut self.st, p, seed).run(&w, me, Some(&|c: &Choice| open.contains(c)));
++        (f.mix.into_iter().filter(|x| open.contains(&x.0)).collect(), f.steps as usize)
++    }
++}
++/// The average of two mixes, the second counting for `w`
++fn blend(a: &[(Choice, f32)], b: &[(Choice, f32)], w: f32) -> Vec<(Choice, f32)> {
++    let sum = |m: &[(Choice, f32)]| m.iter().map(|x| x.1).sum::<f32>(); let (x, y) = (sum(a), sum(b)); if y <= 0.0 { return a.to_vec(); } if x <= 0.0 { return b.to_vec(); }
++    let mut m: Vec<(Choice, f32)> = a.iter().map(|(c, p)| (*c, p / x * (1.0 - w))).collect();
++    for (c, p) in b { let p = p / y * w; match m.iter_mut().find(|q| q.0 == *c) { Some(q) => q.1 += p, None => m.push((*c, p)) } } m
++}
++struct Table { second: Option<Second>, mind: &'static Mind, games: HashMap<String, Game>, state: Value, r: Rng, max: bool, worlds: usize, expected: Vec<Expected>, open: f32, even: bool, led: Option<Vec<String>> }
+ 
+ /// Makes an item or ability in the state one to be guessed
+ fn reopen(v: &mut Value, key: &str, open: &str, x: &str) { match v { Value::Object(o) => for (k, y) in o.iter_mut() { if k == key && y.as_str() == Some(x) { *y = open.into(); } else { reopen(y, key, open, x); } }, Value::Array(l) => l.iter_mut().for_each(|y| reopen(y, key, open, x)), _ => {} } }
+@@ -92,7 +111,7 @@
+         if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), text))); }
+         let mut worlds: Vec<(tb::Battle, Chart)> = vec![]; let mut from: Vec<&Position> = vec![]; for p in &v { let w = convert::read(p, self.r.next()); worlds.push(w); from.push(p); }
+         let led = self.led.take(); let seed = self.r.next(); let mind = self.mind;
+-        let g = self.games.entry(game.to_string()).or_insert_with(|| { let mut p = Player::new(mind, me, [vec![], vec![]], Duration::from_millis(ms), seed); p.watch.recall(kept); Game { p, last: vec![], leads: led } }); g.p.time = left(ms); g.p.memory = Memory::read(&self.state);
++        let g = self.games.entry(game.to_string()).or_insert_with(|| { let mut p = Player::new(mind, me, [vec![], vec![]], Duration::from_millis(ms), seed); p.watch.recall(kept); Game { p, last: vec![], leads: led } }); g.p.time = left(if self.second.is_some() { ms / 2 } else { ms }); g.p.memory = Memory::read(&self.state);
+         if b.request != RequestKind::Move {
+             // Revival Blessing: whoever leaves us best off comes back, with half its HP
+             let back = b.sides[me].revival; if back != [false; 2] {
+@@ -101,6 +120,7 @@
+             }
+             let l: Vec<_> = worlds.iter().zip(&from).map(|((x, c), p)| (*x, *c, [0, 1, 2, 3].map(|q: usize| p.battle.switch_mask[q >> 1] >> (q & 1) & 1 == 1))).collect(); let mut lim = LIMITS; lim.time = left(ms / 4);
+             let q = search::replace_worlds(&mind.judge, &l, me, lim, seed); let mut c = Choice::PASS; for k in 0..2 { if b.switch_mask[me] >> k & 1 == 1 && q[k] != tb::NONE { c.slots[k] = SlotChoice::Switch(q[k]); } }
++            if let (Some(s), true) = (self.second.as_mut(), open.contains(&c)) { let (m, _) = s.mix(&v, me, left(ms / 2), &open, seed ^ 0x51); c = blend(&[(c, 1.0)], &m, s.share).iter().max_by(|x, y| x.1.total_cmp(&y.1)).unwrap().0; }
+             if !open.contains(&c) { return Ok(format!("info odd replacement {}\nbestmove {}", text(&c), text(&open[0]))); }
+             let left = b.queue[..b.qlen as usize].iter().filter(|a| a.kind == vgc::state::ActionKind::Move).count(); return Ok(format!("{}bestmove {}", if b.mid_turn { format!("info halfway, {left} moves to come\n") } else { String::new() }, text(&c)));
+         }
+@@ -108,9 +128,10 @@
+         let choice = |j: &Joint| -> Option<Choice> { let c = Choice { slots: [convert::action(me, 0, j[0], &slots[0])?, convert::action(me, 1, j[1], &slots[1])?] }; open.contains(&c).then_some(c) };
+         let ok = |j: &Joint| choice(j).is_some(); let f = g.p.choose_worlds(&worlds, Some(&ok)); let trust = g.p.trust.last().copied().unwrap_or(0.0); let who = g.p.watch.odds[0]; g.last = worlds.iter().map(|w| w.0).collect();
+         let mix: Vec<(Choice, f32)> = f.mix[me].iter().filter_map(|(j, p)| choice(j).map(|c| (c, *p))).collect();
++        let mut steps = 0; let mix = if let Some(s) = self.second.as_mut() { let (m, n) = s.mix(&v, me, left(ms.saturating_sub(25)), &open, seed ^ 0x51); steps = n; blend(&mix, &m, s.share) } else { mix };
+         if mix.is_empty() { return Ok(format!("info odd nothing allowed among {:?}\nbestmove {}", f.mix[me].iter().map(|x| x.0).collect::<Vec<_>>(), text(&open[0]))); }
+         let z: f32 = mix.iter().map(|x| x.1).sum(); let mix: Vec<(Choice, f32)> = mix.into_iter().map(|(c, p)| (c, p / z)).collect(); let c = self.take(&tyranitar::player::sharpen(&mix, self.mind.sharp)); let mut pol = mix.clone(); pol.sort_by(|x, y| y.1.total_cmp(&x.1));
+-        Ok(format!("info sims {} nodes {} worlds {} depth {:.1} value {:.3} trust {trust:.2} ladder {:.2}\nbestmove {}\npolicy [{}]", f.sims, f.nodes, worlds.len(), f.mean_depth, if me == 0 { f.value } else { 1.0 - f.value }, who, text(&c), pol.iter().map(|(c, p)| format!("{{\"choice\":\"{}\",\"p\":{p:.3}}}", text(c))).collect::<Vec<_>>().join(",")))
++        Ok(format!("info sims {} nodes {} worlds {} second {steps} depth {:.1} value {:.3} trust {trust:.2} ladder {:.2}\nbestmove {}\npolicy [{}]", f.sims, f.nodes, worlds.len(), f.mean_depth, if me == 0 { f.value } else { 1.0 - f.value }, who, text(&c), pol.iter().map(|(c, p)| format!("{{\"choice\":\"{}\",\"p\":{p:.3}}}", text(c))).collect::<Vec<_>>().join(",")))
+     }
+     /// What the other side's two Pokémon were seen doing on the turn last decided
+     fn did(&mut self, game: &str, seen: &[&str]) -> String {
+@@ -123,7 +144,9 @@
+     let mut mind = Mind::standard(); match std::env::var("TYR_LADDER").as_deref() { Ok("open") => mind = mind.open(), Ok("") | Err(_) => {} Ok(x) => panic!("TYR_LADDER={x}: only \"open\"") } if let Ok(f) = std::env::var("TYR_JUDGE") { mind = mind.judged_by(&f); } if let Ok(x) = std::env::var("TYR_TRUST") { let v: Vec<f32> = x.split('/').map(|x| x.parse().expect("TYR_TRUST=LADDER/DRAGONITE/PEOPLE/CAP")).collect(); assert!(v.len() == 4 || v.len() == 5, "TYR_TRUST=LADDER/DRAGONITE/PEOPLE[/SALAMENCE]/CAP"); let cap = v[v.len() - 1]; let s = if v.len() == 5 { v[3] } else { v[1] }; mind.start = [v[0], v[1], v[2], s, (1.0 - v[0] - v[1] - v[2] - s).max(if cap > 0.0 { 0.01 } else { 0.0 })]; mind.cap = cap; if mind.cap == 0.0 { mind.readers.clear(); } }
+     let set = |k: &str, x: &mut f32| if let Ok(v) = std::env::var(k) { *x = v.parse().expect(k); }; set("TYR_TURN", &mut mind.turn); set("TYR_SHARP", &mut mind.sharp); set("TYR_PRESS", &mut mind.press);
+     let seed = std::env::var("TYR_SEED").ok().and_then(|x| x.parse().ok()).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
+-    let mut t = Table { mind: Box::leak(Box::new(mind)), games: HashMap::new(), state: Value::Null, r: Rng::new(seed), max: std::env::var("VGC_PICK").as_deref() == Ok("max"), worlds: std::env::var("TYR_WORLDS").ok().and_then(|x| x.parse().ok()).unwrap_or(8), expected: vec![], even: std::env::var("TYR_EVEN").as_deref() == Ok("1"), open: std::env::var("TYR_BACK").ok().and_then(|x| x.parse().ok()).unwrap_or(0.1), led: None };
++    // $TYR_SECOND: how much Salamence's mix counts in a turn (0: it isn't asked)
++    let share: f32 = std::env::var("TYR_SECOND").ok().map_or(0.5, |x| x.parse().expect("TYR_SECOND")); let second = (share > 0.0).then(|| Second { net: Box::leak(Box::new(salamence::net::Net::from_bytes(include_bytes!("../../../salamence/nets/v17-battle.bin")))), st: salamence::net::Store::new(), share });
++    let mut t = Table { second, mind: Box::leak(Box::new(mind)), games: HashMap::new(), state: Value::Null, r: Rng::new(seed), max: std::env::var("VGC_PICK").as_deref() == Ok("max"), worlds: std::env::var("TYR_WORLDS").ok().and_then(|x| x.parse().ok()).unwrap_or(8), expected: vec![], even: std::env::var("TYR_EVEN").as_deref() == Ok("1"), open: std::env::var("TYR_BACK").ok().and_then(|x| x.parse().ok()).unwrap_or(0.1), led: None };
+     let mut out = std::io::stdout();
+     for line in std::io::stdin().lock().lines() {
+         let Ok(line) = line else { break }; let line = line.trim(); let (cmd, rest) = line.split_once(' ').unwrap_or((line, "")); let words: Vec<&str> = rest.rsplit('}').next().unwrap_or("").split_whitespace().collect();
