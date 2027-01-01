@@ -1,4 +1,4 @@
-# Track 4: where things stand (Jan 1, 2027, 19:52 UTC)
+# Track 4: where things stand (Jan 1, 2027, 20:43 UTC)
 
 **My own idea is finished: no.** No cause of points given away by the search reaches 1.0 a game (largest +0.42 ± 0.46), so nothing is built. Result in [`LOG.md`](LOG.md), plan below. Nothing of it is open; seeds 945000 up stay unused. Since then this machine plays jobs the builder sends. **No score of them is read here, ever; raw files are pushed unopened.**
 
@@ -9,8 +9,8 @@ Plan: `candidate/tracks/port/SWITCHER2.md` and, for the last three, `candidate/d
 |---|---|---|
 | 4124 to 4247 | part 8, helper 8 | **sent**, e316d231d, `raw/spare/`; checked by the builder |
 | 4564 to 4719 | part 9, track 6 | **sent** 19:50, a9cbaaaf6, `raw/spare/` |
-| 3652 to 3695 | part 7, helper 7 | **playing** since 19:50; wanted before 21:55 |
-| 1740 to 1783 | part 3, helper 3 | waiting; wanted before 22:20 |
+| 3652 to 3695 | part 7, helper 7 | **sent** 20:43, 9c27fdf31, `raw/spare/` |
+| 1740 to 1783 | part 3, helper 3 | **playing**; wanted before 22:20 |
 | 4076 to 4123 | part 8, helper 8 | waiting; wanted before 23:15 |
 
 - Started as: `for j in "4124 4248" "4564 4720"; do CHUNK=32 bash /root/hand/candidate/tracks/port/spare.sh /root/t1/candidate/tracks/port switcher2 $j /root/spare || break; done`, output `/root/spare3.txt`. The last three run in a second loop of the same kind (`CHUNK=48`, output `/root/spare4.txt`), which waits by itself until 4564 to 4719 say ALL PLAYED. Folders: `/root/t1` at f78fcbf9c (the program), `/root/hand` at bdad72495 (the script). Program 6429d3d8292c, "same program" must come first, otherwise stop and write to the builder.
