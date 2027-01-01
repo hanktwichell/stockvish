@@ -1,5 +1,5 @@
 {
- "updated": 1798762924,
+ "updated": 1798763525,
  "ref": "d15",
  "engines": [
   {
@@ -7,10 +7,10 @@
    "name": "Salamence v1.7",
    "elo": 1951,
    "pm": 23,
-   "ladder": 219,
+   "ladder": 225,
    "matches": 6750,
-   "only": 2269,
-   "onlypm": 51
+   "only": 2274,
+   "onlypm": 50
   },
   {
    "key": "s15",
@@ -43,7 +43,7 @@
   {
    "key": "s16",
    "name": "Salamence v1.6",
-   "elo": 1936,
+   "elo": 1937,
    "pm": 21,
    "ladder": 539,
    "matches": 13500,
@@ -63,9 +63,9 @@
    "name": "Dragonite v1.16",
    "elo": 1927,
    "pm": 23,
-   "ladder": 396,
+   "ladder": 402,
    "matches": 6750,
-   "only": 2219,
+   "only": 2214,
    "onlypm": 36
   },
   {
@@ -99,19 +99,9 @@
    "onlypm": 47
   },
   {
-   "key": "t114",
-   "name": "Tyranitar v1.14",
-   "elo": 1912,
-   "pm": 22,
-   "ladder": 600,
-   "matches": 11250,
-   "only": 2117,
-   "onlypm": 29
-  },
-  {
    "key": "d113",
    "name": "Dragonite v1.13",
-   "elo": 1912,
+   "elo": 1913,
    "pm": 24,
    "ladder": 251,
    "matches": 4500,
@@ -119,9 +109,19 @@
    "onlypm": 50
   },
   {
+   "key": "t114",
+   "name": "Tyranitar v1.14",
+   "elo": 1912,
+   "pm": 22,
+   "ladder": 603,
+   "matches": 11250,
+   "only": 2116,
+   "onlypm": 29
+  },
+  {
    "key": "t113",
    "name": "Tyranitar v1.13",
-   "elo": 1910,
+   "elo": 1911,
    "pm": 22,
    "ladder": 364,
    "matches": 9000,
@@ -209,6 +209,16 @@
    "onlypm": 45
   },
   {
+   "key": "m04",
+   "name": "Metagross v0.4",
+   "elo": 1840,
+   "pm": 22,
+   "ladder": 960,
+   "matches": 13500,
+   "only": 2044,
+   "onlypm": 23
+  },
+  {
    "key": "d17",
    "name": "Dragonite v1.7",
    "elo": 1840,
@@ -217,16 +227,6 @@
    "matches": 7750,
    "only": 1874,
    "onlypm": 41
-  },
-  {
-   "key": "m04",
-   "name": "Metagross v0.4",
-   "elo": 1839,
-   "pm": 22,
-   "ladder": 945,
-   "matches": 13500,
-   "only": 2043,
-   "onlypm": 23
   },
   {
    "key": "s11",
@@ -373,7 +373,7 @@
   {
    "key": "d13",
    "name": "Dragonite v1.3",
-   "elo": 1689,
+   "elo": 1688,
    "pm": 17,
    "ladder": 4188,
    "matches": 800,
