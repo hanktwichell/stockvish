@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2027-01-01 20:25 UTC
+Updated: 2027-01-01 22:56 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -9,7 +9,7 @@ singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random b
 Singles 1.6 (`m67`, the average of `h6`'s and `h7`'s weights) has played on the ladder since 09:02 UTC Dec 31 (main `29e0938c9`); at 550 games performance 2353 +-35, at most slightly above 1.3 to 1.5.
 Doubles development is on hold until Jan 3, 2027 (owner).
 A rebuild of the singles engine, **Stockvish Zoroark** (goal 2800, owner, Jan 1), has its own session ("Stockvish Engine - Zoroark", branch `claude/stockvish-zoroark`, folder `zoroark/`), started by this one. Ditto singles goes on here.
-Better judgement is worth little against ourselves (`eq9`), and more lines are worth nothing against people's replies (`rep3`). Being made: 1.7 = 1.6 + `mates=1` + Zoroark's model of people as the foe. 1.6 stays on the ladder.
+Better judgement is worth little against ourselves (`eq9`), and more lines are worth nothing against people's replies (`rep3`). Zoroark's model of people at full strength failed its match against 1.6; running: the same at half strength (`mf2`). 1.6 stays on the ladder, `VERSION` 1.6.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -27,24 +27,23 @@ Better judgement is worth little against ourselves (`eq9`), and more lines are w
 | Singles 1.6 | in play since 09:02 UTC Dec 31 | `f31f1b824`; on main at `29e0938c9` | 1.5's spec; `ditto/singles/data/net.bin` (`m67`, average of `h6` and `h7`) `2724e4c00684bdd19436779ba67d6e8efc6e2147373fe65d1022f5634a6e7907` | against 1.5 at 0.3 s: 51.1% +-2.7 (1,144) and 52.7% +-2.5 (1,192), together 51.9% +-1.84 (2,336 games, [50.08, 53.75]): passed, narrowly, and third network tried against 1.5 in two days, so the true gain is likelier below the 13 rating points than above; local server: 18 games, 1,245 choices, none refused or left to chance; `cargo test` passes ; ladder at 550 games (13:34 UTC Jan 1): 374-176, performance 2353 +-35, mean opponent 2204, peak 2496: at most slightly above 1.5 (2324 +-27); at 291 games it was 2382 +-47 (its machine changed twice then); next figures at about 1,000 |
 | `h9` (would have been 1.7) | failed its match; not released | engine as at `3b30656ee` | 128 wide, 3 layers; `data/seed/h9.bin` (= `n17.keep.bin`) `abc93fb7e7e9c2b250247d5c2db3b2e93d2b674eeea0097452649374b6c5819e` | against `m67`: result loss -0.0048 +-0.0020, policy -0.0134 +-0.0009, distance from the truth -21.0 +-6.4; engine as the trainer on 10,000 of 10,000 positions; against 1.6 at 0.6 s: 51.7% +-3.3 (590), 49.7% +-3.9 (596), 48.3% +-3.5 (604), together 49.9% +-2.1 (1,790 games); at 800 lines each (`eq9`): 51.0% +-1.8 (2,670 games, [49.2, 52.8]) |
 | `own.5` (would have been 1.7) | failed its match; not released | `1907f609a` | 1.6's spec and network `m67` with `foe=` the same network`:habit=0.5` added (no training) | against people's replies, points a choice over 1.6: +0.112 +-0.074 (games rated 1800+) and +0.097 +-0.061 (1500-1799); against 1.6 at 0.6 s: 49.0% +-3.6 (624), 51.8% +-3.8 (604), 46.9% +-3.4 (652), together 49.2% +-2.1 (1,880 games) |
-| Singles 1.7 | to be; local server run clean, match and Zoroark's 2100+ run open | `ece055497` | 1.6's spec and `m67` with `mates=1:folk=ditto/singles/data/folk.net:habit=1:rated=2300`; `folk.net` (Zoroark's `p3`) `3d8a0cf989cb4c1f86690251bdf017cadd2bb964c1e8da54bce9665812ea5360` | by Zoroark's account `p3` as the foe brings +0.256 points a choice over 1.6 against people's replies (15,412 choices); not shown to win more; local server run (19:13 UTC Jan 1): 18 games, 1,054 choices, none refused or left to chance, six engines killed and replaced, median 2.02 s, longest 3.3 s; `cargo test` passes (as reported) |
+| `habit=1` (1.7 as first planned) | failed its match; not released | `ece055497` | 1.6's spec and `m67` with `mates=1:folk=ditto/singles/data/folk.net:habit=1:rated=2300`; `folk.net` (Zoroark's `p3`) `3d8a0cf989cb4c1f86690251bdf017cadd2bb964c1e8da54bce9665812ea5360` | by Zoroark's account `p3` as the foe brings +0.256 points a choice over 1.6 against people's replies (15,412 choices); not shown to win more; local server run (19:13 UTC Jan 1): 18 games, 1,054 choices, none refused or left to chance, six engines killed and replaced, median 2.02 s, longest 3.3 s; `cargo test` passes (as reported); Zoroark's run on players 2100+: +0.176 +-0.090 points a choice (12,874 choices); against 1.6 at 0.6 s: 46.2% +-3.8 (604) and 47.6% +-3.5 (628), together 46.9% +-2.6 (1,232 games, whole range below 50%) |
 
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: 1.7's match (`mf1.sh`)
-- **Why**: `rep3` (18:50 UTC Jan 1; 10,956 choices, rated 1800+): 800 lines less 6,400 is +0.042 +-0.081 points a choice, so **more computing is not asked for**. The most any change has brought by that measure is Zoroark's `p3` as the foe at the root. `folk.rs` and `folk_net.rs` are taken from `claude/stockvish-zoroark` `c5b5f6aff`; Zoroark agrees. With it off, play is as before.
-- **Command**: `bash ditto/singles/train/scripts/mf1.sh` ([mf1.sh](../singles/train/scripts/mf1.sh)): 1.7 to be against 1.6, 0.6 s a choice, two runs of 6,600 s (seeds 19001-19004, 19101-19104). Binary `arena22` in the lab folder, built from the branch.
-- **Where and when**: this machine, all four cores (a timed match: nothing heavy beside it); started 19:13 UTC Jan 1, over about 22:55.
-- **Output**: `sp/mf1.out` (ends "stopped: match over") in the lab folder, not pushed. **If cut off**: run it again from the start.
-- **Rule, before the games** ([PLAN](../singles/PLAN.md), last section): 1.7 is released only if all three hold: (1) Zoroark's run on players rated 2100+ (games `p3` never saw) has its whole 95% range above nothing (due about 21:00 UTC, it sends it);
-  (2) `mf1`'s two runs together: the whole range not below 50% (only looks for harm); (3) a clean local server run and `cargo test`: **holds** ([sd21.sh](../singles/train/scripts/sd21.sh), 19:13 UTC; `VERSION` stays 1.6 until all three do). On the ladder, at 500 games, if 1.7's performance range lies wholly below 1.6's figure, 1.6 goes back.
-- **Not shown**: that it wins more (`own.5` had +0.1 by the same measure and won nothing against ourselves).
+### 1. Singles: the model for half of the lines (`mf2.sh`)
+- **Why**: at `habit=1` conditions 1 (2100+ replays) and 3 (local server) held and condition 2 failed: 46.9% +-2.6 against 1.6. Likely reason: a search that reckons only with a person's replies is caught by a player that replies better; that does not say it would lose against people. No ladder trial: 500 games tell +-35, the gain hoped for is 15 to 20.
+- **Command**: `bash ditto/singles/train/scripts/mf2.sh` ([mf2.sh](../singles/train/scripts/mf2.sh)): as `mf1.sh` with `habit=0.5`, two runs of 6,600 s (seeds 19201-19204, 19301-19304).
+- **Where and when**: this machine, all four cores (a timed match: nothing heavy beside it); started 22:56 UTC Jan 1, about 3 h 40 min.
+- **Output**: `sp/mf2.out` (ends "stopped: match over") in the lab folder, not pushed. **If cut off**: run it again from the start.
+- **Rule, before its games** ([PLAN](../singles/PLAN.md), "One more try"): (1) both runs together 49.0% or more and 50% not above the range; else the model is out of Ditto in every strength, and no third strength is tried.
+  (2) If it passes: choices against people rated 2100+ on games `p3` never saw, `habit=0.5` less 1.6, whole range above nothing. Only then 1.7.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: read `mf1` and Zoroark's 2100+ run (about 21:00 UTC)** by the rule and record them in PLAN; if all three hold, `VERSION` 1.7 and to the integrator; follow 1.6's ladder figures (next at about 1,000 games).
+1. **Singles: read `mf2`** by its rule and record it in PLAN; if it passes, the run against 2100+ people's replies; `mates=1` still goes into the next version; follow 1.6's ladder figures (next at about 1,000 games).
 2. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
 3. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
@@ -97,7 +96,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 | What | Size | How to make it again |
 |---|---|---|
 | (Not only here: `m67.pt`, `h9.pt`, `h9.bin` are pushed to `ditto/singles/data/seed/`, for Zoroark to start from) | 16 MB | |
-| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/rep2.*`, `games15.jsonl`, `sp/eq9*.out`, `sp/mo1.out`, `sp/ma1.out`, `arena20`, `sp/rep*.kinds`, `sp/kinds.out`, `sp/rep3*`, `replies3`, `sp/sd21.out`, `sp/mf1.out` (being made), `play21`, `arena22`, `kinds1` | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `rep2`: three, `eq9`: two runs of 1 h 50 min |
+| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/rep2.*`, `games15.jsonl`, `sp/eq9*.out`, `sp/mo1.out`, `sp/ma1.out`, `arena20`, `sp/rep*.kinds`, `sp/kinds.out`, `sp/rep3*`, `replies3`, `sp/sd21.out`, `sp/mf1.out`, `sp/mf2.out` (being made), `play21`, `arena22`, `kinds1` | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `rep2`: three, `eq9`: two runs of 1 h 50 min |
 | `/home/user/cache/sin/sp/f2.pt` (`f2.bin` is `net.bin` as of `1149bb506`, same weights) | 7 MB | training command in [PLAN](../singles/PLAN.md), "How `f1` and `f2` were made"; needs the games below |
 | Same folder: other networks (r0-r3, k1, k2, f0, f1, s1, w1, b0-b2) | in the 8 GB | r3 and f2 are in the repository's history; the rest only by training again |
 | Same folder: `f3a` to `f3d`, `f4` (none passed) | 7 MB each | [tr5.sh](../singles/train/scripts/tr5.sh), [tr5b.sh](../singles/train/scripts/tr5b.sh), [tr6.sh](../singles/train/scripts/tr6.sh); needs the games below |
