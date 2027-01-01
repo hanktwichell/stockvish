@@ -17,6 +17,7 @@ The newest state of a project is on **its branch**. `main` gets it when the inte
 | Garchomp | `candidate/` | `claude/youthful-thompson-ap1qo2` | `candidate/docs/STATE.md` |
 | Garchomp manager | `garchomp-manager/` | `claude/garchomp-manager` | `garchomp-manager/docs/STATE.md` |
 | Ditto | `ditto/` | `claude/beautiful-ride-kkdkpy` | `ditto/docs/STATE.md` |
+| Zoroark | `zoroark/` | `claude/stockvish-zoroark` | `zoroark/docs/STATE.md` |
 | Versus | `versus/` | `claude/optimistic-fermi-8y2jab` | `versus/docs/STATE.md` |
 | Teams | `teambuilder/` | `claude/bold-rubin-02so0h` | `teambuilder/docs/STATE.md` |
 | App | `app/` | `claude/nice-fermi-jbh448` | `app/docs/STATE.md` |
