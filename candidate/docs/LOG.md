@@ -3967,3 +3967,22 @@ The free machines were sent to an older `spare.sh` that ignores `CHUNK=32` and w
 
 
 **19:19 UTC Jan 1: the draw of the 100 locked teams repeated from its record: same sha256 again** (`f781c77b…` for the 100, `eaba6b1f…` for the 75; 32 seconds, none of the 25 events' lists changed). So losing both copies would still lose nothing. Only the sums were compared, no team was read; the second copy was deleted at once. Machine 0's fault search goes on since 19:17 from unit 2041 with the new runner (`9d062907fe`).
+
+
+**19:25 UTC Jan 1: three entries on `switcher2` and the runner.**
+- **Fifth spare job in** (19:21): track 5 has played runs 3696 to 3775 (done 19:18). Commit 2e3efd3b64, sha256 b0be179d… (twin) and 5755ca8d… (seen), 1,600 games each, none missing or double, checked here unread; helper 7 has added them to part 7.
+- **More spare runs, written here before their first game** (the manager's yes of 18:25; no score seen; where the slower machine has begun such a run its own counts). By the line counts of 19:20 the ten parts still have 4,320 to 8,940 games of their own to play, at 1,220 to 1,980 an hour: without help the last (part 8) ends about 01:40. Split, each to arrive before its part begins the block of 92 runs that holds it:
+
+  | machine, free about | runs | for part (machine) | wanted by |
+  |---|---|---|---|
+  | track 4, 19:50 | 3652 to 3695 | 7 (helper 7) | 21:55 |
+  | then | 1740 to 1783 | 3 (helper 3) | 22:20 |
+  | then | 4076 to 4123 | 8 (helper 8) | 23:15 |
+  | track 2, 20:40 | 792 to 823 | 1 (helper 1) | 22:30 |
+  | then | 1252 to 1295 | 2 (helper 2) | 22:55 |
+  | track 5, 21:40 | 3132 to 3179 | 6 (helper 6) | 23:10 |
+  | track 6, 21:55 (after its own part 9) | 2164 to 2207 | 4 (helper 4) | 23:45 |
+  | track 3, 22:15 | 4052 to 4075 | 8 (helper 8) | 23:15 |
+
+  Expected: all ten parts done about 00:05 instead of 01:40. 320 runs, the same program, seeds and steps.
+- **The manager tried both readers on results of their own** (19:17): numbers, intervals, refusals right. One hole found: if the program that plays the games breaks by itself (not the machine, not an engine), the game was played again with hardly a trace. Closed in `5b51b845fd`: every start, game and break is written down (`begun.*`), a break is a fault and hides the score until explained; 28 and 15 invented cases right. The trial in real games with a program made to throw runs next. The manager's go for the real test's runner stands on that condition.
