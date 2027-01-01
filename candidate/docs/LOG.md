@@ -3883,3 +3883,9 @@ The student's stage too: 32 short games in the stand-in repository, saved, the b
 
 ## 09:18: spare runs 788 to 799 of `copy2` added to part 9
 Played on track 2's machine (its commit `3ec9ec255f`), added on track 6's: 1,200 games in each file, checksums the same, no doubled or broken lines, the program not stopped, its own count then at run 751. Nothing read. Still out: runs 456 to 479, on track 5's machine, for part 5.
+
+
+## 10:16: `copy2`: spare runs 456 to 479 ordered into part 5; sixteen more spare runs, 384 to 399, for part 4
+Track 5's machine has played runs 456 to 479 (its commit `72d416a32`; 2,400 games a file, its checksums the same here, unread); helper 5 has the order to add them.
+
+**A new slow one.** Helper 4's machine restarted at 07:19 and has needed 122 minutes for 16 runs since, where it needed 100 before. Alone it would end at about 15:30 UTC, all others by about 13:30. So, by the rule that this line comes first: **runs 384 to 399 of part 4 are played on track 5's machine**, with the same `spare.sh`, program check, runs and seeds, both arms, and added by `spare_add.py` before helper 4 gets there (about 13:25). If helper 4 has begun them by then, its own count and the spare ones stay unopened. The reason is speed alone; no score of `copy2` has been read by anybody. Raw files: `candidate/tracks/5/raw/spare/`.
