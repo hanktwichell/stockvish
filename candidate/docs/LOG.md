@@ -4154,3 +4154,5 @@ The manager (23:35) finds the section in `FINAL_TEST_DETAILS.md` good, but it lo
 - **`g4`'s strength test and the clean games, `match/madeup.py`:** 26 of 26 right, with the new questions before a unit's first game.
 - **`cleanq` (`g4` without tiles, machine 0):** unit 2051 clean (slowest move 2,368 ms, preview 7,012 ms): **47 counted units, 4,700 games, no fault.** Goes on from 2052.
 - **`switcher2` part 8 (helper 8): ALL DONE 23:38.** Three of ten parts are done (4, 8, 9). No score read.
+
+**23:55 UTC: `switcher2` part 5 (helper 5): ALL DONE 23:43,** both files with the same sums on its branch. Four of ten parts are done (4, 5, 8, 9). No score read.
