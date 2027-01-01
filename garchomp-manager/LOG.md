@@ -1524,3 +1524,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Small hole left:** if the runner itself dies in a game, the game is played again and only an error file shows it. To be recorded, shown, and counted as a fault; the same for the strength test.
 - **Decision:** go for the runner once that is in and tried. The test itself only if `switcher2` holds, and it counts only after my recount. No go yet for the strength test.
 - **Fault search:** 3,600 games on machine 0, no fault (the builder).
+
+## 2027-01-01 20:05: three additions to the final test put to the owner
+- **Runner of the real test:** last hole closed (`5b51b845fd`, trials `c89866a7a3`); I read the code, the trials are the builder's. Go given. `switcher2` expected complete about 00:05 to 01:00 UTC after a further split of 320 runs (written before its first game).
+- **Final test, proposed, not accepted:** (1) a game in which the machine stood still is void by the clock record alone and played again; (2) crashes and the like of an opponent are listed, no score until explained, and a pass must also hold without those games; (3) the same when the program that plays the games breaks, and a fault of ours if it is in our player or in neither. My view: yes to all. The first can help us in bar 6, the others only make a pass harder. My addition: void games are counted beside the result, above 1 in 100 explained first.
+- **Needs the owner's yes before the freeze on Jan 8.** Asked now.
