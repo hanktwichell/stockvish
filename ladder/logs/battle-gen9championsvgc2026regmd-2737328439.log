@@ -1,0 +1,127 @@
+|t:|1798792678
+|gametype|doubles
+|player|p1|Stockvish Bot|2|2166
+|player|p2|Opponent|101|2113
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798792685
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|165/165
+|switch|p1b: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|turn|1
+|
+|t:|1798792688
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Sneasler
+|-damage|p2a: Sneasler|17/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798792691
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Sneasler|Dire Claw|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|21/165
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798792691
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|turn|3
+|
+|t:|1798792694
+|move|p1b: Kingambit|Iron Head|p2a: Primarina
+|-damage|p2a: Primarina|44/100
+|cant|p2a: Primarina|flinch
+|move|p2b: Farigiraf|Thunderbolt|p1b: Kingambit
+|-damage|p1b: Kingambit|164/207
+|move|p1a: Raichu|Zap Cannon|p2b: Farigiraf
+|-damage|p2b: Farigiraf|45/100
+|-status|p2b: Farigiraf|par
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|70/100 par|[from] item: Sitrus Berry
+|
+|-heal|p2a: Primarina|50/100g|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798792696
+|move|p2b: Farigiraf|Thunderbolt|p1b: Kingambit
+|-damage|p1b: Kingambit|115/207
+|move|p1b: Kingambit|Iron Head|p2a: Primarina
+|-crit|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|move|p1a: Raichu|Zap Cannon|p2b: Farigiraf
+|-damage|p2b: Farigiraf|7/100 par
+|
+|upkeep
+|
+|t:|1798792697
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|5
+|
+|t:|1798792699
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Farigiraf|Psychic|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|15/207
+|move|p1b: Kingambit|Iron Head|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798792699
+|switch|p1a: Ceruledge|Ceruledge, L50, M|178/178
+|turn|6
+|
+|t:|1798792701
+|move|p2a: Golisopod|Swords Dance|p2a: Golisopod
+|-boost|p2a: Golisopod|atk|2
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Golisopod
+|-damage|p2a: Golisopod|63/100
+|move|p1a: Ceruledge|Bitter Blade|p2a: Golisopod
+|-supereffective|p2a: Golisopod|2
+|-crit|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|
+|win|Stockvish Bot
