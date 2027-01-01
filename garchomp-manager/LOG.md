@@ -1564,3 +1564,13 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Builder's `STATE.md`:** the rule on frozen versions now names the unseen trial and the strength tests, as asked.
 - **Ladder:** `g4` 1943 ± 61 (312 games), `g3` 1948 ± 63. Level; not a strength claim.
 - **Decision:** no message needed, the builder is at it. Next: switcher2's recount when all ten parts are in one commit.
+
+## 2027-01-01 23:23: the unseen trial of the final test is over; one real hole found by it, two more by me
+- **Question:** do the final test's programs work from start to end, and were the conditions of the exception kept?
+- **Evidence, checked by me:** `tryall.txt` and the 28 blinded units on track 2's branch (`7552e7c332`): no winner, no battle log. 112 counted games, 4 void (both standstills), no fault on the other side listed. Builder's `5599dbbacc` and `784ff1cf00` read; `madeup.py` run by me with the new reader: all as it must.
+- **Hole found by the trial:** `read.py` refused all units, because it knew `g4` by the sum of a program file that depends on the build folder. In the real test that would have come out only after all games. Now every unit is asked for before its first game.
+- **Holes found by me:** (1) another runner file in the middle of the test would still be refused only at the end; (2) games killed from outside are played again and not listed by `read.py` (seen in the trial's own `begun` files), unlike in the two other readers. Both sent to the builder; listing only, no change of what the owner approved.
+- **Used up by the trial, for the final report:** 32 games of ours against the fixed opponents, two more void, 8 of Salamence v1.6 against the simple players.
+- **Deciding match's runner:** would have ended after the first run without a void game; mended, track 3 tries again. Still no go.
+- **Not checked by me:** that the two program files with different sums come from the same source (track 2's comparison).
+- **Decision:** trial accepted; unblinded files to be deleted after track 2's last reading.
