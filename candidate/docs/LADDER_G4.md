@@ -1,6 +1,6 @@
 # Garchomp `g4` for Stockvish Bot
 
-Written Jan 1, 2027, for the integrator and the manager. **It may play once your timing check has passed and the manager has named the build.** Until then `g3` plays on.
+Written Jan 1, 2027, for the integrator and the manager. **The manager named it at 04:47 UTC; it may play once your timing check has passed.** Until then `g3` plays on.
 
 **The owner's words**, Jan 1, 04:32 UTC, in the manager's session: "put that early build of garchomp back on stockvish bot. make sure it appears on the elo ladder. as we update garchomp engine, keep replacing the engine playing on the account with the latest version". The yes covers later builds of Garchomp too. It covers Stockvish Bot and the normal ladder only: no other account, no tournament, no best of three, not the shared memory.
 

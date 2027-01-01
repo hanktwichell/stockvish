@@ -29,7 +29,7 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **Bar 2: both exploiters passed their entry tests and count.** Against Metagross v0.2, needed 55: the student 69.57 ± 3.77 by 15 pairs of runs (`results/phase1/student2/`), the exact copy **71.60 ± 2.42** (6 questions of 1 s, trust 0.75; read Dec 31, 10:43; `results/phase1/copy2/`). Bar 2 is as good as certainly not met.
 
-**Garchomp plays on Stockvish Bot again (the owner, Jan 1, 04:32 UTC):** `g3` now, without a limit, later builds replace it there as the engine is updated; normal ladder and this account only. `g4` is ready for it ([`LADDER_G4.md`](LADDER_G4.md)); missing: the integrator's timing check and the manager's naming it. Only our current build goes there, only after 600 clean games; nothing is tuned or chosen on the ladder's score.
+**Garchomp plays on Stockvish Bot again (the owner, Jan 1, 04:32 UTC):** `g3` now, without a limit, later builds replace it there as the engine is updated; normal ladder and this account only. `g4` is ready for it ([`LADDER_G4.md`](LADDER_G4.md)); named by the manager at 04:47; missing only the integrator's timing check, `g3` plays until then. Only our current build goes there, only after 600 clean games; nothing is tuned or chosen on the ladder's score.
 
 **The early ladder test of `g3` is over** (Dec 31, 08:33 to 17:11 UTC, Stockvish Bot, 250 games, 165-85): 2,914 decisions all its own, no fault, slowest move 2,082 ms, slowest preview 7,377 ms. All nine opponents were bots. No strength claim, nothing tuned on the score; its one planned reading comes from the integrator. Page: [`LADDER_HANDOVER.md`](LADDER_HANDOVER.md). The count of our first guesses: [`../ladder/`](../ladder/README.md).
 
