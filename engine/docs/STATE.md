@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-01 17:29 UTC
+Updated: 2027-01-01 20:40 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -42,6 +42,14 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- **2027-01-01 20:40 UTC: the field we tune on was out of date; both lead teams are retuned on today's** (`/home/user/cache/v14/f6/`: `go.sh` rebuilds the lists, `tune.sh` starts when they and the
+  memory match are done; rerun to resume, then `tuned`). One player with Basculegion / Kingambit / Raichu / Salamence / Sneasler / Sylveon is 33% of all our bots' normal-ladder games since Dec 30 (7,436 games);
+  five lists are 70%. Our copy of that one (`tools/swarm/now/f53`) came from 21 games and has wrong items (Choice Scarf for a Kasib Berry, Life Orb for a Chople Berry) and moves. Only tuning and tests used it:
+  on the ladder the bots read sets from their memory. The two retunes that found nothing are of Dec 26-27, before this player came.
+  Tuned: new Team S and d-00, members, items and moves, spreads, each by itself; a change must be 1.5 standard errors ahead to be taken (it was 0, which let in losing changes).
+  Rule, set before any result: 1.5 points or more on the fast check's new games with its whole interval above 0 = it plays v1.17 against the real lists by the original; the owner decides before it plays on the ladder.
+- 2027-01-01 20:40 UTC: **our two lead teams are still the best of all our bots' teams** (10,504 games since Dec 28, allowing for opponent, list and version): new Team S and d-00 on top, 1 point apart, intervals ±8 to 9.
+  d-00's better raw record against the list above (69% against 59%) is gone with the version held equal (-6.8 ±9.9), so no change of team from it.
 - **2027-01-01 17:29 UTC: a likely reason for the gap to Salamence, under test** (`/home/user/cache/v14/mw/go.sh`, resumable, about 4-5 h). Salamence's program makes our moves, yet v1.14-v1.17 lost to it with closed sheets
   at Versus: 463-437 in round 1, when nobody remembers anything, and 3,762-4,338 (46.4%) in rounds 2-10. At Versus we play with `mw=0.9/4`, Salamence with `mw=0.9/8@0.8`; our ladder bots have the
   latter too. With open sheets, and against Tyranitar, both sides have the same setting and there is no slide. The match: v1.17 without the book on both sides, 15 Versus teams, 10 rounds, only `mw=` different.
