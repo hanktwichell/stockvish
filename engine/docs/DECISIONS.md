@@ -160,3 +160,4 @@ earlier 4,933 games showed no difference, so expect a small gain, if any. The co
 
 - 2027-01-01 17:24 UTC: **The next candidate plays without the preview book.** 1,200 new games decided by the rule set before them: 386-214 without, 365-235 with
   (3.5 points, 1.5 needed). Over both runs 3.3 ±3.9. The book was worked out with v1.9-v1.12's own moves; the searched preview since v1.14 does at least as well.
+- 2027-01-01 22:43 UTC: **Closed matches keep `mw=0.9/4`.** The ladder's setting scored 1,022-1,003 against it over rounds 2-10 (needed 52.2%), with round 1 further ahead by itself. Memory weights aren't tuned further.

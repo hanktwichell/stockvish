@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-01 21:47 UTC
+Updated: 2027-01-01 22:43 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -42,6 +42,10 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- **2027-01-01 22:43 UTC: the memory setting isn't the reason for the gap to Salamence.** v1.17 without the book, `mw=0.9/8@0.8` against `mw=0.9/4`, closed sheets, 2,250 games: 1,143-1,107 in all; round 1 121-104, when
+  nobody remembers anything; rounds 2-10 **1,022-1,003 (50.5 ±2.2%)**. The rule asked for 52.2%, or for round 1 not to be ahead by as much: it is, so the setting for closed matches stays `0.9/4` and nobody is asked to change it.
+  The slide against Salamence after round 1 (about 5 ±3.4 points) may be chance, as it was found after looking; it isn't explained. The ladder bots keep `0.9/8@0.8`, chosen on real ladder games.
+  The retune on today's field started at 22:40 UTC.
 - **2027-01-01 21:47 UTC: v1.17's ladder round with the new Team S is finished: 151-99** (performance 2089 ±45; round 2 with d-00 runs since about 21:42). The integrator's fit: +1 ±81 points against v1.16 (143-109),
   -102 ±90 against v1.14.1 (184-68, other opponents): no gain over v1.16, and v1.14.1's round is still the best with this team. The player who is a third of today's games: v1.17 61-49, v1.16 39-37, v1.15 57-14, v1.14.1 4-0.
   Without that player: v1.14.1 180-68 (73%), v1.15 119-60 (66%), v1.16 104-72 (59%), v1.17 90-50 (64%), so that player explains only part of it. v1.15 chose its own moves; with d-00 it had
