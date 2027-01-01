@@ -56,7 +56,7 @@ Counted from the 22,457 recorded ladder games of all our bots, Dec 20 to 27 (`me
 - **The hours of the two tests against fooling are measured** (Jan 1, 07:45, track 4's machine): 47 seconds a game with four at once, the same for copy and student and for both arms. Our slowest machine needs about half as long again.
 - **The real test goes first,** other than in track 1's paper: it costs a third as much and is likelier to end the road.
 - **`g4`'s strength test comes before everything of the reader's from Jan 3 on** (manager, Jan 1, 05:56 UTC; rule: [`STRENGTH_G4.md`](STRENGTH_G4.md), about 6 hours on ten machines). If hours or machines collide, the reader waits; if that costs it Jan 4, it is out.
-- **Faults and standstills** (Jan 1, 18:30): the deciding match is played by the real test's `series.js` and read under the same two rules, a fault of either side stops and hides the score until explained, and a game in which the machine stood still is void by `match/clock.py`'s record alone.
+- **Faults and standstills** (Jan 1, 18:30): the deciding match is played by the real test's `series.js` and read under the same two rules, a fault of either side stops and hides the score until explained, and a game in which the machine stood still is void by `match/clock.py`'s record alone. A break of the program that plays the games is a fault too (19:25).
 - **When to give up:** if a deciding match can't start by Jan 4, or if anything above fails, `g4` without the reader is frozen on Jan 8. A reader that passes too late isn't squeezed in.
 
 I still give the whole road about 15 in 100.

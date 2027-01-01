@@ -11,6 +11,7 @@ def make():
             for a in ('twin', 'read'):
                 F[f'{e}.{a}.{r}.jsonl'] = [dict(run=r, g=g, arm=a, seed=seed, sheets='ots' if r % 4 < 2 else 'cts', teams=[x + str(r >> 1) for x in t], me=f'p{g % 2 + 1}', won=float(rnd.random() < .6), turns=8, at=[2000 + g * 100000, 90000 + g * 100000], seconds=88, slow=[2100, 2100], slowPv=[6900, 7000], moves=[9, 9], after=3, trouble=[{}, {}],
                     **(dict(other=1, us=40, log=[9, 5, 3, 1], wrong={}, show=[], learned=f'info read learned {g + 1} ms 2 replies [1,2,3,4,0]') if a == 'read' else {})) for g in range(G)]
+                F[f'{e}.begun.{a}.{r}.jsonl'] = [dict(run=r, g='warm-up', arm=a, at=1500)] + [dict(run=r, g=g, arm=a, at=2000 + g * 100000) for g in range(G)]
     return F
 def look(F, **env):
     with tempfile.TemporaryDirectory() as d:
@@ -45,8 +46,23 @@ case('a reply read wrongly', lambda F: F['mg.read.0.jsonl'][5]['wrong'].__setite
 gap = lambda F, a, b: F['mg.clock.0.jsonl'].append({'from': a, 'to': b, 'gap': b - a, 'forward': b - a})
 case('the machine stood still in a counted game', lambda F: gap(F, 250000, 260000), ['counts although the machine stood still'], [NUM])
 case('the machine stood still between two games', lambda F: gap(F, 91000, 101000), [NUM], ['no look'])
-void = lambda F, **x: F.__setitem__('mg.void.read.1.jsonl', [dict(run=1, g=2, arm='read', at=[190500, 199000], until=199500, void=[], won=1.0, **x)])
-case('a void game with its gap in the record', lambda F: (void(F), gap(F, 191000, 198000)), [NUM, 'twin 0 games, read 1 games']); case('a void game without one', void, ["the machine didn't stand still"], [NUM])
+again = lambda F, f, g, end=None, at=190500: F[f].__setitem__(slice(g + 1, g + 1), [dict(run=1, g=g, at=at)] + ([dict(run=1, g=g, at=at, **end)] if end else []) + [dict(run=1, g='warm-up', at=at + 1000)])      # game g begun once more before the one that counts
+void = lambda F, **x: (F.__setitem__('mg.void.read.1.jsonl', [dict(run=1, g=2, arm='read', at=[190500, 199000], until=199500, void=[], won=1.0, **x)]), again(F, 'mg.begun.read.1.jsonl', 2))
+case('a void game with its gap in the record', lambda F: (void(F), gap(F, 191000, 198000)), [NUM, 'twin 0 games, read 1 games', 'Stopped from outside (went on or played again, no fault): 0', 'no fault)']); case('a void game without one', void, ["the machine didn't stand still"], [NUM])
 case('a game nobody watched', lambda F: F['mg.clock.2.jsonl'].__setitem__(0, {'start': 150000}), ["wasn't watched"], [NUM]); case("a machine's record is missing", lambda F: F.pop('sal.clock.3.jsonl'), ['is missing'], [NUM])
 case('a game is missing', lambda F: F['mg.twin.9.jsonl'].pop(), ['missing or double'], [NUM]); case('a game not learned from', lambda F: F['sal.read.2.jsonl'][9].__setitem__('learned', None), ['learned from'], [NUM]); case('another seed', lambda F: F['mg.twin.9.jsonl'][0].__setitem__('seed', '1'), ['another seed'], [NUM])
-print(ok, 'right'); sys.exit(ok != 20)
+broke = lambda side, g=2: lambda F: again(F, 'mg.begun.read.1.jsonl', g, dict(died='made up', **({'side': side} if side else {})))
+case('the runner breaks in a player of ours: no number', broke('ours'), ['broke by itself (the game was played again): 1', 'mg read run 1 game 2, ours: made up', 'STOPPED: no number'], [NUM])
+case('the same, explained: both numbers, and ours stands', lambda F: (good(F), broke('ours', 40)(F)), [NUM, 'Without 241 games', 'OURS stands'], ['STOPPED'], EXPLAINED='page.md')
+case('it breaks in the other engine, explained: both numbers, ours has no fault', lambda F: (good(F), broke('foe', 40)(F)), [NUM, 'Without 241 games', 'faults explained in page.md'], ['STOPPED', 'OURS stands'], EXPLAINED='page.md')
+case('it breaks in neither: no number', broke(None), ['neither side: made up', 'STOPPED: no number'], [NUM])
+case('stopped from outside in a game: shown, no stop', lambda F: again(F, 'mg.begun.read.1.jsonl', 2), [NUM, "no fault): 1 [('mg', 1, 'read', 2)]", 'broke by itself (the game was played again): 0'], ['STOPPED', 'Without'])
+def sly(F):   # whenever the reader is about to lose, the runner breaks, and the game played instead is won
+    for e in ('mg', 'sal'):
+        for r in range(N):
+            for g in range(G):
+                a, b = F[f'{e}.twin.{r}.jsonl'][g], F[f'{e}.read.{r}.jsonl'][g]; b['won'] = a['won']
+            for g in range(5, 0, -1): F[f'{e}.twin.{r}.jsonl'][g]['won'] = 0.0; F[f'{e}.read.{r}.jsonl'][g]['won'] = 1.0; again(F, f'{e}.begun.read.{r}.jsonl', g, dict(died='made up', side='foe'))
+case('a lead that comes from games played again: dropped', sly, [NUM + ': +5.00', 'Without 200 games', ': +0.00 ±', 'RULE: DROPPED', 'the two disagree'], ['goes on'], EXPLAINED='page.md')
+case('a counted game that was never begun', lambda F: F['sal.begun.twin.3.jsonl'].pop(7), ['never begun'], [NUM]); case('no record of the starts', lambda F: F.pop('sal.begun.twin.3.jsonl'), ['is missing'], [NUM])
+print(ok, 'right'); sys.exit(ok != 28)
