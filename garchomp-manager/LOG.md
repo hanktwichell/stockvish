@@ -1475,3 +1475,6 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **copy2:** every part runs. Helper 4's machine restarted about 07:19 and went on at 07:26 from its last saved runs; by its pace it ends about 14:00 UTC, the last one. No score opened.
 - **Runners tried** for the real test (48 games on a machine with AMX) and both fooling tests: no fault, by the builder's log (`19e67a64f`, `4b9d415b7`).
 - **Ladder:** `g4` at 68 games, no fault noted on the integrator's page; its Elo row needs 100.
+
+## 2027-01-01 10:16: one more spare job for copy2
+- Helper 4 is slow since its restart, so track 5 also plays runs 384 to 399 for part 4. Logged by the builder before it was ordered, no score read; my conditions of 07:53 hold for it. To compare byte for byte in my recount: parts 4, 5 and 9. Stage expected complete about 13:45 UTC.
