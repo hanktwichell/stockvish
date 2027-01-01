@@ -12,7 +12,8 @@
 //! preview and the guess of the back what they did before; S scales how much that is trusted, 0: not at all).
 //! A returning opponent (the harness run with `mem=FILE:bk:own`, any sheets): `past=S` (the preview leans on how they led and what
 //! they brought before, `oppPreview`; the share is S·n/(n+2) for n earlier games), `own=W` (how our own plans did between these two
-//! teams, `ownResults`, moves each plan's value by W times `setmem::own_bonus`; with `hope=1` measured against what the preview expects to win, not against our average), `recall=1` (closed sheets: an item, ability or move
+//! teams, `ownResults`, moves each plan's value by W times `setmem::own_bonus`; with `hope=1` measured against what the preview expects to win, not against our average), `open=S` (harness option `op`: on turn 1 a
+//! returning opponent repeats what it did from these leads with share S·n/(n+2), `setmem::opening`), `recall=1` (closed sheets: an item, ability or move
 //! the harness is sure of, as after seeing it in an earlier game, counts as seen). `picks=FILE:pk=S`
 //! (the preview expects with share S what ladder opponents bring, `picks.rs`, default file `nets/picks.json`; `past` takes over as it grows). $MG_SEED fixes the dice.
 use metagross::{player::Mg, preview, search::*, setmem::*};
@@ -31,7 +32,7 @@ use vgc::state::*;
 #[derive(Default)]
 struct Met { mem: SetMem, pred: Vec<(TeamChoice, f32)>, leads: Option<[u8; 2]>, seen: Vec<u8>, live: bool }
 
-struct Table { picks: Option<metagross::picks::Picks>, pk: f32, past: f32, own: f32, hope: bool, recall: bool, set: f32, back: bool, flat: f32, met: HashMap<u64, Met>, s: Mg, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, belief: bool, blind: f32, habit: metagross::habit::Habit, prev: Option<(Battle, usize)>,
+struct Table { picks: Option<metagross::picks::Picks>, pk: f32, past: f32, own: f32, hope: bool, open: f32, recall: bool, set: f32, back: bool, flat: f32, met: HashMap<u64, Met>, s: Mg, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, belief: bool, blind: f32, habit: metagross::habit::Habit, prev: Option<(Battle, usize)>,
     /// The search's guess at the other side's strategy on the turn we last chose for, and how well guesses have predicted so far
     /// (moves seen; summed log chance under the network's priors, under the search's strategy, and the share its likeliest was right).
     guess: Vec<(Choice, f32)>, tally: [f64; 4],
@@ -224,8 +225,21 @@ impl Table {
         }
         if b.request == RequestKind::Move { self.prev = Some((b, me)) }
         let people = if b.request == RequestKind::Move && self.s.plean > 0.0 { self.s.people(&w, 1 - me) } else { vec![] };
+        // turn 1 against a returning opponent: what it did from these leads before
+        let (mut people, mut plean) = (people, self.s.plean);
+        let mut known = String::new();
+        if self.open > 0.0 && b.request == RequestKind::Move && !self.state["oppOpenings"].is_null() {
+            let l: Vec<_> = w.iter().map(|x| { let s = self.s.judge.see(&x.1, true); setmem_opening(&x.1, 1 - me, &self.state["oppOpenings"], s).unwrap_or_default() }).collect();
+            // a guess at their sets in which none of it was possible says nothing, and is answered without
+            let n = l.iter().map(|x| x.2).fold(0.0, f32::max);
+            if n > 0.0 {
+                plean = (self.open * n / (n + 2.0)).min(0.9);
+                known = format!(" open {n:.1} lean {plean:.2}");
+                people = l.into_iter().map(|x| (x.0, x.1)).collect();
+            }
+        }
         let mut se = Search::new(self.s.judge.as_mut(), p, seed);
-        if !people.is_empty() { se.people = people; se.plean = self.s.plean; }
+        if !people.is_empty() { se.people = people; se.plean = plean; }
         se.blind = alts; se.trust = self.blind;
         if self.s.cap > 0.0 { se.habit = Some(self.habit.clone()); se.cap = self.s.cap; }
         se.deadline = Some(target);
@@ -236,7 +250,7 @@ impl Table {
         let mut l: Vec<_> = f.mix.iter().zip(&f.each).filter(|x| x.0 .1 > 0.005).collect();
         l.sort_by(|a, b| b.0 .1.total_cmp(&a.0 .1));
         let pol: Vec<String> = l.iter().map(|((c, p), v)| format!("{{\"choice\":\"{}\",\"p\":{p:.3},\"v\":{v:.3}}}", text(c))).collect();
-        Ok(format!("info sims {} steps {} worlds {} depth {:.1} value {:.3} {clock}{}\nbestmove {}\npolicy [{}]", f.evals, f.steps, f.worlds, f.depth, f.value, if odd { " odd" } else { "" }, if odd { offered(&text(&c), &opts) } else { text(&c) }, pol.join(",")))
+        Ok(format!("info sims {} steps {} worlds {} depth {:.1} value {:.3}{known} {clock}{}\nbestmove {}\npolicy [{}]", f.evals, f.steps, f.worlds, f.depth, f.value, if odd { " odd" } else { "" }, if odd { offered(&text(&c), &opts) } else { text(&c) }, pol.join(",")))
     }
 }
 
@@ -268,6 +282,11 @@ fn commander(state: &mut Value) {
     }
 }
 
+/// `setmem::opening` with the choices it speaks of: (legal, chances, games' worth).
+fn setmem_opening(b: &Battle, foe: usize, past: &Value, s: metagross::judge::Seen) -> Option<(Vec<Choice>, Vec<f32>, f32)> {
+    let (q, n) = opening(b, foe, past, &s.legal[foe], &s.prior[foe])?;
+    Some((s.legal[foe].clone(), q, n))
+}
 /// An answer with each slot's part that Showdown does not offer replaced by the first it does. So with nothing but Struggle left and the
 /// seal hidden from us: any sealed move is refused, and the next request says so.
 fn offered(answer: &str, opts: &[Vec<String>]) -> String {
@@ -327,10 +346,10 @@ fn main() {
     let (sm, back) = (fnum("set="), fnum("back=") > 0.0);
     let (past, own, hope, rc) = (fnum("past="), fnum("own="), fnum("hope=") > 0.0, fnum("recall=") > 0.0);
     let flat = set.split(':').find_map(|x| x.strip_prefix("flat=")).map_or(0.15, |x| x.parse::<f32>().unwrap());
-    let rest: String = set.split(':').filter(|x| !x.is_empty() && !["worlds=", "pworlds=", "belief=", "blind=", "set=", "back=", "flat=", "past=", "own=", "hope=", "recall=", "picks=", "pk="].iter().any(|k| x.starts_with(k))).map(|x| format!(":{x}")).collect();
+    let rest: String = set.split(':').filter(|x| !x.is_empty() && !["worlds=", "pworlds=", "belief=", "blind=", "set=", "back=", "flat=", "past=", "own=", "hope=", "open=", "recall=", "picks=", "pk="].iter().any(|k| x.starts_with(k))).map(|x| format!(":{x}")).collect();
     let pk = fnum("pk=");
     let picks = if pk > 0.0 { let f = set.split(':').find_map(|x| x.strip_prefix("picks=")).map_or_else(|| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/picks.json").to_string(), |x| x.to_string()); Some(metagross::picks::Picks::load(&f).unwrap_or_else(|e| panic!("picks: {e}"))) } else { None };
-    let mut t = Table { picks, pk, past, own, hope, recall: rc, set: sm, back, flat, met: HashMap::new(), s: Mg::new(&format!("mg:{path}:floor=1{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, belief, blind, habit: Default::default(), prev: None, guess: vec![], tally: [0.0; 4], asked: None, gap: Duration::ZERO, slip: Duration::ZERO };
+    let mut t = Table { picks, pk, past, own, hope, open: fnum("open="), recall: rc, set: sm, back, flat, met: HashMap::new(), s: Mg::new(&format!("mg:{path}:floor=1{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, belief, blind, habit: Default::default(), prev: None, guess: vec![], tally: [0.0; 4], asked: None, gap: Duration::ZERO, slip: Duration::ZERO };
     let log = std::env::var("MG_LOG").is_ok();
     let mut out = std::io::stdout();
     for line in std::io::stdin().lock().lines() {

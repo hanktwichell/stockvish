@@ -9,7 +9,8 @@
 //! During a game the same prediction, cut down to the leads we see, says which two wait in the back (`backs`).
 //!
 //! Indexes are places in the other side's six as the sheet lists them.
-use vgc::sim::choice::TeamChoice;
+use vgc::sim::choice::{Choice, SlotChoice, TeamChoice};
+use vgc::state::{Battle, Pos};
 
 #[derive(Clone, Debug, Default)]
 pub struct Past {
@@ -145,6 +146,46 @@ pub fn own_hope(opts: &[TeamChoice], games: &[([u8; 2], Vec<u8>, bool)], prior: 
     }).collect()
 }
 
+/// What `foe` will do on turn 1, from its turn 1s in earlier games (`oppOpenings` of the state, the harness's `op`: [{l: its leads, b: ours, a: [[species, move | switch:species, aimed at, Mega], ...]}],
+/// oldest first): a chance for each of its `legal` choices (`prior`: our network's) and how many games that is worth. Only games in which it led the same pair count, a quarter if we led
+/// another, and each game since takes 7% off. What a log leaves open (a Pokémon that did not get to act) is shared out as the network would. None when nothing fits.
+pub fn opening(b: &Battle, foe: usize, past: &serde_json::Value, legal: &[Choice], prior: &[f32]) -> Option<(Vec<f32>, f32)> {
+    let d = vgc::dex::dex();
+    let on = |side: usize| -> [String; 2] { std::array::from_fn(|q| b.mon(Pos::new(side, q)).map_or(String::new(), |m| d.sp(m.species).id.to_string())) };
+    let (theirs, ours) = (on(foe), on(1 - foe));
+    let same = |v: &serde_json::Value, x: &[String; 2]| v.as_array().map_or(false, |l| l.len() == 2 && x.iter().all(|s| l.iter().any(|y| y.as_str() == Some(s))));
+    let keys: Vec<[Option<String>; 2]> = legal.iter().map(|c| vgc::search::player::slot_keys(b, foe, c)).collect();
+    let (mut out, mut n) = (vec![0f32; legal.len()], 0f32);
+    for (k, g) in past.as_array()?.iter().rev().enumerate() {
+        if !same(&g["l"], &theirs) { continue; }
+        let w = 0.93f32.powi(k as i32) * if same(&g["b"], &ours) { 1.0 } else { 0.25 };
+        let acts: [Option<&serde_json::Value>; 2] = std::array::from_fn(|q| g["a"].as_array().and_then(|a| a.iter().find(|x| x[0].as_str() == Some(&theirs[q]))));
+        if acts.iter().all(|a| a.is_none()) { continue; }
+        // as closely as it can be met: with aim and Mega, then without Mega, then the moves alone
+        for near in 0..3 {
+            let fit = |i: usize| (0..2).all(|q| {
+                let Some(a) = acts[q] else { return true };
+                let what = a[1].as_str().unwrap_or("");
+                let key = if what.starts_with("switch:") { what.to_string() } else { format!("move:{what}") };
+                if keys[i][q].as_deref() != Some(&key) { return false; }
+                let SlotChoice::Move { target, mega, .. } = legal[i].slots[q] else { return true };
+                if near < 1 && mega != (a[3].as_f64().unwrap_or(0.0) > 0.5) { return false; }
+                let aim = a[2].as_str().unwrap_or("");
+                near > 1 || target == 0 || aim.is_empty() || if aim == "own" { target < 0 } else { target > 0 && ours[target as usize - 1] == aim || !ours.iter().any(|x| x == aim) }
+            });
+            let ix: Vec<usize> = (0..legal.len()).filter(|&i| fit(i)).collect();
+            if ix.is_empty() { continue; }
+            let t: f32 = ix.iter().map(|&i| prior[i] + 1e-3).sum();
+            for &i in &ix { out[i] += w * (prior[i] + 1e-3) / t }
+            n += w;
+            break;
+        }
+    }
+    if n <= 0.0 { return None; }
+    for x in out.iter_mut() { *x /= n }
+    Some((out, n))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -174,6 +215,26 @@ mod tests {
         assert_eq!(b.len(), 3);
         assert!(b.iter().all(|w| w.0.len() == 1 && w.0[0] != 2));
         assert_eq!(backs(&pred, [4, 1], &[2, 0], 6, 0.1), vec![(vec![], 1.0)]);
+    }
+    #[test]
+    fn turn_one_as_before() {
+        let t = vgc::team::parse_team_file(include_str!("../exp/open/teams.txt")).unwrap();
+        let b = Battle::new([&t[0].1, &t[1].1]);
+        let at = |side: usize, id: &str| (0..6).find(|&i| vgc::dex::dex().sp(b.sides[side].mons[i].species).id.to_string() == id).unwrap() as u8;
+        let four = |side: usize, l: [&str; 4]| TeamChoice(l.map(|x| at(side, x)));
+        let b = crate::preview::start(&b, [four(0, ["ninetalesalola", "raichu", "ceruledge", "kingambit"]), four(1, ["raichu", "basculegion", "sneasler", "sylveon"])], 1);
+        let s = crate::player::judge(concat!(env!("CARGO_MANIFEST_DIR"), "/nets/metagross.bin")).see(&b, true);
+        let g = |mv: &str, aim: &str, lead: &str| serde_json::json!({"l": ["basculegion", "raichu"], "b": ["ninetalesalola", lead], "a": [["basculegion", mv, aim, 0], ["raichu", "protect", "own", 0]]});
+        let past = serde_json::json!([g("aquajet", "staraptor", "staraptor"), g("wavecrash", "ninetalesalola", "raichu"), g("wavecrash", "ninetalesalola", "raichu"), g("wavecrash", "ninetalesalola", "raichu")]);
+        let (q, n) = opening(&b, 1, &past, &s.legal[1], &s.prior[1]).unwrap();
+        assert!((q.iter().sum::<f32>() - 1.0).abs() < 1e-4 && (n - (1.0 + 0.93 + 0.8649 + 0.25 * 0.804357)).abs() < 1e-3, "{n}");
+        let (c, top) = s.legal[1].iter().zip(&q).max_by(|a, b| a.1.total_cmp(b.1)).unwrap();
+        assert!(*top > 0.9, "{top}");
+        let text = b.choice_string(1, c);
+        // Wave Crash at our first place (Ninetales), Raichu protecting
+        let k = vgc::search::player::slot_keys(&b, 1, c);
+        assert!(k.iter().flatten().any(|x| x == "move:wavecrash") && k.iter().flatten().any(|x| x == "move:protect") && c.slots.iter().any(|x| matches!(x, SlotChoice::Move { target: 1, .. })), "{text}");
+        assert!(opening(&b, 1, &serde_json::json!([{"l": ["sneasler", "raichu"], "b": [], "a": []}]), &s.legal[1], &s.prior[1]).is_none());
     }
     #[test]
     fn past_and_own() {

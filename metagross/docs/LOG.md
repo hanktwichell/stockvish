@@ -331,3 +331,5 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 08:39 UTC: round 3's 300,000 games done; `q900` training since.
 - 12:03 UTC (integrator, PR 3): v0.5's first ladder round, Team S, **129-121** (v0.4 151-99), performance 1959 ± 45, 102 ± 84 under v0.4; mostly two bots (28-56, 21-31). No faults.
 - 12:20 UTC: why: one plan in 77 of 84 games against the worst bot, 2-19 at the end. `own_bonus` gives a plan we always play no penalty, as it is measured against our own average. Mended as `hope=1`; tests started (`exp/hope/README.md`), `q900` paused at step 20,000.
+- 12:53 UTC: `hope=1` 49.6% ± 3.0 against without, 1,000 games: dropped by its rule.
+- 13:05 UTC: the real reason found in the ladder logs: the bot played the same turn 1 in 70 of 71 games, v0.5's usual answer went 5-43. Memory of their turn 1s built (`open=1`, `exp/open/README.md`), tests started; `q900` paused at step 20,500.

@@ -317,7 +317,9 @@ impl<'a> Search<'a> {
         let n = mine.len();
         let mut ws: Vec<(f32, Node)> = vec![];
         for (s, w) in seen.iter().zip(worlds) {
-            let (o, po) = cut(&s.legal[foe], &s.prior[foe], self.p.theirs, self.p.extra, &mut self.r);
+            let (mut o, mut po) = cut(&s.legal[foe], &s.prior[foe], self.p.theirs, self.p.extra, &mut self.r);
+            // what it is known to do belongs on its menu, however unlikely the network finds it
+            if self.plean > 0.0 { if let Some((l, q)) = self.people.get(ws.len()) { for (c, q) in l.iter().zip(q) { if *q > 0.1 && !o.contains(c) && s.legal[foe].contains(c) { o.push(*c); po.push(0.01) } } } }
             let (a, pr) = if me == 0 { ([mine.clone(), o], [pm.clone(), po]) } else { ([o, mine.clone()], [po, pm.clone()]) };
             match self.fill_by(w.1, a, pr, 1, hard) { Some(nd) => ws.push((w.0, nd)), None => break }
         }

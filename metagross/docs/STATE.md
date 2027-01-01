@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2027-01-01 12:24 UTC
+Updated: 2027-01-01 13:05 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -33,10 +33,10 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test with AMX (the ladder's machine has it since Dec 31) and without (Versus).
 
 ## Running now
-**A plan that keeps losing** (`hope=1`, [`../exp/hope/README.md`](../exp/hope/README.md)) since 12:20 UTC Jan 1: v0.5 kept one plan against one bot while it lost 19 of 21, because `own=1` measured plans against our own average. Mended behind `hope=1`; tests
-`bash exp/hope/run.sh mirror`, then `arms`, then `full`, rule in its README. Passed: offered as v0.5.1, with an answer to the integrator's question of 12:03 UTC on PR 3.
+**What they did on turn 1 before** (`open=1`, [`../exp/open/README.md`](../exp/open/README.md)) since 13:05 UTC Jan 1: one ladder bot opened the same way in 70 of 71 games and v0.5 walked into it 48 times (5-43). Tests `bash exp/open/run.sh mirror`, `arms`, `full`, rule in its README.
+Passed: offered as v0.5.1, with an answer to the integrator's question of 12:03 UTC on PR 3. (`hope=1`, holding losing plans against what was expected, was dropped: 49.6% ± 3.0, `../exp/hope/README.md`.)
 
-**Round 3 of self-play**, paused at step 20,000 of 36,000 for those tests: `bash exp/scale/round3.sh` carries on (jobs here end after 2 h; again until it prints `q900 ... minus q128`).
+**Round 3 of self-play**, paused at step 20,500 of 36,000 for those tests: `bash exp/scale/round3.sh` carries on (jobs here end after 2 h; again until it prints `q900 ... minus q128`).
 300,000 games played by v0.5's network (2 to 3 hours), then `q900` trained on all 900,000 (about 7 hours). Log `data/scale/log.txt`, `data/scale/q900.train.txt`. Rule in `../exp/scale/README.md`. No timed match beside it.
 `q64`, v0.5's network at half width, was dropped: 0.3515 on unseen games, limit 0.3505.
 
@@ -51,7 +51,7 @@ User, Dec 31: "keep going until v0.5 is on the ladder": done. Also gained for v0
 **Finished Dec 29-30:** the parts of the memory apart, nothing to change (`../results/memory/README.md`); a larger network taught the search's values, no closer to them, dropped; the network taught by the search's values, 50.3% ± 1.3, dropped (`../exp/distil/README.md`); expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
 ## Next steps
-1. The tests of `hope=1`, then the answer on PR 3.
+1. The tests of `open=1`, then the answer on PR 3.
 2. Finish round 3; `q900` at 0.3451 or lower plays `q128` (rule in `../exp/scale/README.md`), passed it becomes v0.6.
    Read the integrator's v0.5 results on PR 3.
 3. Smaller: a longer match against Salamence v1.3 (does it catch up as it learns us?); re-measure `blind=0.3` at full time (the integrator's suggestion).

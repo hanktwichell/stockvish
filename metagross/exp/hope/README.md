@@ -14,3 +14,6 @@ v0.5 went 129-121 with Team S (v0.4 151-99). The integrator asked what its losse
 3. `full`: 40 games at full time on the development teams: no illegal, late or fallback moves of its own making.
 Passed: offered as v0.5.1 (the same network), for the normal ladder.
 What it can't tell: the ladder's bots may learn in other ways than these two opponents.
+
+**Result (Jan 1, 12:53 UTC): `mirror` 49.6% [46.6, 52.6] over 1,000 games: dropped by the rule** (`arms` was started too early, stopped and thrown away unread). Its plans were a little more spread, and that won nothing. `hope=1` stays in the code, off.
+Against ourselves no plan keeps losing as on the ladder, so this says little about that bot. What did it there is the turn after the preview: [`../open/README.md`](../open/README.md).
