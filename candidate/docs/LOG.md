@@ -3771,3 +3771,8 @@ Job `cleanp`, read once by its rule. Raw: `results/phase1/cleanp/`, output `look
 - The rule, sizes, seeds and bars are unchanged. Every stage now compares two arms that both know only what Showdown shows; the twin differs a little from the drawer's twin.
 
 **Machine 0's container restarted again** (01:28): still no matrix tiles. `cleanq` unit 2006 was cut after 26 games without a fault and doesn't count.
+
+
+## 02:04: the gain check starts on ten machines
+Track 1 filled in the three checksums on a machine with tiles (`f78fcbf9c` on `claude/garchomp-track-1`, folder otherwise unchanged from `3024829c5`), read the mended code again and found nothing that still reaches either arm. Its own leak test on another seed: 80 of 80 games alike in both arms. Limit of that test: it only reaches the third of the replies that have a look-alike.
+Part 0 has played `ceil1` since 02:02 UTC; parts 1 to 9 ordered at 02:05. The old copy stage is stopped unread everywhere.
