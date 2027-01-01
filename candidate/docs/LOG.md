@@ -3889,3 +3889,7 @@ Played on track 2's machine (its commit `3ec9ec255f`), added on track 6's: 1,200
 Track 5's machine has played runs 456 to 479 (its commit `72d416a32`; 2,400 games a file, its checksums the same here, unread); helper 5 has the order to add them.
 
 **A new slow one.** Helper 4's machine restarted at 07:19 and has needed 122 minutes for 16 runs since, where it needed 100 before. Alone it would end at about 15:30 UTC, all others by about 13:30. So, by the rule that this line comes first: **runs 384 to 399 of part 4 are played on track 5's machine**, with the same `spare.sh`, program check, runs and seeds, both arms, and added by `spare_add.py` before helper 4 gets there (about 13:25). If helper 4 has begun them by then, its own count and the spare ones stay unopened. The reason is speed alone; no score of `copy2` has been read by anybody. Raw files: `candidate/tracks/5/raw/spare/`.
+
+
+## 10:16: spare runs 456 to 479 are in part 5
+2,400 games added to each file on helper 5's machine, checksums the same, its program not stopped. That machine too had restarted, at 09:47; its program went on a minute later and skipped the finished runs. It has runs 432 to 455 left, until about 12:40 UTC.
