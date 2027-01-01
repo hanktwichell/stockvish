@@ -409,3 +409,8 @@ entry that overturns one names it.
 - What: the ladder machine changed to one with AMX at about v1.7's normal-ladder game 97 and can change back at any restart. Settings stay, `pvgrid=1` included. The 250-game Team S Snow round is reported as before and after 19:56 UTC, with the number of opponents.
 - Why: `pvgrid=1` with AMX showed no loss against leaving it out (49.3% ± 1.5); the two parts were played at different speeds.
 - Decided: session.
+
+## D88. v1.8's direction: a second opinion from a wide network in the battle search (Jan 1, 04:40, rules set before the games)
+- What: a wide network judges only the position being grown (menus and value); the narrow one keeps the outcomes. Off by default. Screen of six settings (2,400 games each, seed 9901); the two best 4,800 more (seed 9902) with `w4`, plus `wr1` with the better setting; the best on that round alone goes on if above 50; then 16,000 games on seeds 9911-9918, and a Showdown match if the lower end is above 50.
+- Why: at equal steps the wide network plays better in battles (52.4 ± 1.3) but is too slow in the narrow one's place; looking at one position per step costs about 8% of the steps. The owner: "keep going until v1.8 is built and tested". The networks are Garchomp's, used with their manager's leave.
+- Decided: session (direction and rules); owner (keep going).
