@@ -968,3 +968,7 @@ The owner, Jan 1: "keep going until v1.8 is built and tested". **The idea:** at 
 - It is in the program for Showdown too (`src/main.rs`), with a test that it changes nothing without a share and without menus.
 
 **Versus: v1.7 beats Dragonite v1.17, closed sheets** (05:09 UTC, Jan 1; `versus/results/salamence34`, not recounted): 1,232-1,018, 54.8 +- 1.8, no fallback. Against v1.16 it had 52.6 +- 2.0. v1.17 is v1.16 with the look at 0.6 instead of 0.3, and both play v1.7's moves; so between engines more of the look doesn't help, as in our own trial (48.5 +- 1.5). The look is dropped as a lead for v1.8.
+
+**Screen, results** (07:34 UTC, Jan 1; seed 9901, 2,400 games each): (a) 51.0 +- 1.6; (b) 50.6 +- 1.6; (c) 49.2 +- 1.7; (d) 48.8 +- 1.7; (e) 51.0 +- 1.7; (f) 52.0 +- 1.6. Only (f) has an interval that leaves 50 out, and it is the best of six, so that is no proof. Menus alone and a large share don't help.
+
+**Second round, set before its games:** seed 9902, 4,800 games each: (f) `tw=0.25` with `w4`; (a) `tw=0.5` with `w4`; (g) `tw=0.25` with `wr1`. (a) and (e) are equal to the one decimal the program prints; the rule had no tie-break, so (a) is taken as the simpler one, chosen before any game of this round. Then as the rule says: the best score over this round alone goes on, if above 50.
