@@ -1914,8 +1914,16 @@
       "team": "Team A (run5 built-02)",
       "style": "its own",
       "start": "2027-01-01T12:01:24Z",
-      "end": null,
+      "end": "2027-01-01T16:23:28Z",
       "why": "v0.4 went 110-140 and v0.3 154-97 with it"
+     },
+     {
+      "arm": "ace3",
+      "team": "Mega Tyranitar Sand",
+      "style": "its own",
+      "start": "2027-01-01T16:23:28Z",
+      "end": null,
+      "why": "v0.4 was playing it when v0.5 took over"
      }
     ]
    }
@@ -2666,6 +2674,11 @@
    "date": "2027-01-01T13:16:02Z",
    "takes_effect": "now",
    "change": "StockvishSalamence, round 3: Mega Raichu-Y + Mega Staraptor Tailwind (Pereira), its own, for 250 games (59% of v1.1’s 300 closed-sheet games with it against Dragonite v1.8 and Tyranitar v1.9)."
+  },
+  {
+   "date": "2027-01-01T16:23:28Z",
+   "takes_effect": "now",
+   "change": "StockvishMetagross, round 3: Mega Tyranitar Sand, its own, for 250 games (v0.4 was playing it when v0.5 took over)."
   }
  ]
 }

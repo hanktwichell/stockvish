@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T16:23:09.019Z",
+ "updated": "2027-01-01T16:23:51.236Z",
  "versions": [
   {
    "version": "1.0",
@@ -1914,8 +1914,16 @@
       "team": "Team A (run5 built-02)",
       "style": "its own",
       "start": "2027-01-01T12:01:24Z",
-      "end": null,
+      "end": "2027-01-01T16:23:28Z",
       "why": "v0.4 went 110-140 and v0.3 154-97 with it"
+     },
+     {
+      "arm": "ace3",
+      "team": "Mega Tyranitar Sand",
+      "style": "its own",
+      "start": "2027-01-01T16:23:28Z",
+      "end": null,
+      "why": "v0.4 was playing it when v0.5 took over"
      }
     ]
    }
@@ -2055,6 +2063,46 @@
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737444144",
    "file": "replays/battle-gen9championsvgc2026regmd-2737444144.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2737444144.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2737444133",
+   "date": "2027-01-01T16:22:15.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "tyranitar-1.14",
+   "arm": "ace4",
+   "bot": "StockvishTyranitar",
+   "team": "Team A-Volcarona (run6 built-04); Tyranitar spreads",
+   "teamId": null,
+   "rating": 2156,
+   "ratingAfter": 2165,
+   "oppRating": 1945,
+   "opp": "22b3cbbcee",
+   "oppBot": null,
+   "ourBrought": [
+    "Volcarona",
+    "Kingambit",
+    "Dragonite",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Raichu",
+    "Sylveon",
+    "Basculegion",
+    "Kingambit",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Raichu",
+    "Sylveon",
+    "Sneasler",
+    "Kingambit"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737444133",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737444133.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737444133.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2737443791",
