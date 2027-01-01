@@ -71,8 +71,14 @@ const Coach = (() => {
     }
     return out.slice(0, BOOK);
   }
+  /** The field file as the Meta tab's switches have it (the page's own fieldAs of src/engine/teamfinder.ts). */
+  function drawn(f) {
+    const s = f?.views && (Meta.setting() || f.setting), v = s && f.views.find(v => v.teams === s.teams && v.weight === s.weight);
+    return v ? { ...f, setting: s, teams: v.order.map(i => f.teams[i] || f.more[i - f.teams.length]) } : f;
+  }
+  const sameSetting = (a, b) => a?.teams === b?.teams && a?.weight === b?.weight;
   /** What those teams are, for the foot of the book. */
-  const fieldNote = f => (f?.forecast ? `Real teams from recent online events that together look like the field forecast for ${f.forecast}` : f?.teams?.length ? "Teams from this regulation's majors" : 'Recent top-cut teams whose full lists were published');
+  const fieldNote = f => (f?.forecast ? `Real teams from recent online events that together look like the field forecast for ${f.forecast}${vrText(f.setting)}` : f?.teams?.length ? "Teams from this regulation's majors" : 'Recent top-cut teams whose full lists were published');
   const bookKey = () => `${S.format}|${S.my.team.map(t => `${t.species}@${t.item}:${[...t.moves].sort()}`).sort().join('|')}`;
 
   /** Your best lead against one team, and why (/api/lead-coach): null when the quick games can't play one of the two. */
@@ -91,7 +97,7 @@ const Coach = (() => {
     try {
       if (S.my.team.length !== 6) throw new Error('Paste your team of six in the Battle Assistant first.');
       if (!useRust() || !(S.rustOps || []).includes('policy')) throw new Error('The opening book needs Stockvish Dragonite and a Pokémon Champions regulation. Choose them at the top.');
-      const teams = field(S.curated);
+      const from = drawn(S.curated?.field), teams = field({ ...S.curated, field: from });
       if (!teams.length) throw new Error('There are no tournament lists for this regulation yet.');
       making = true; btn.disabled = true;
       const key = bookKey(), format = S.format, mine = S.my.team, rows = [];
@@ -102,7 +108,7 @@ const Coach = (() => {
         if (why) rows.push({ ...t, lead: why.pick.lead, back: why.pick.back, win: why.pick.win, margin: why.pick.margin, first: why.leads[0], weak: why.leads[why.weak], several: why.leads.length > 1 });
       }
       if (!rows.length) throw new Error("The quick games can't play your team, so there is no book for it.");
-      const book = { key, rows, at: Date.now(), note: fieldNote(S.curated?.field) };
+      const book = { key, rows, at: Date.now(), note: fieldNote(from), setting: from?.setting };
       write('vgc.book', book);
       showBook(book);
     } catch (e) { box.innerHTML = `<p class="error">${esc(e.message)}</p>`; }
@@ -114,7 +120,9 @@ const Coach = (() => {
     const by = new Map();
     for (const r of rows) by.set(r.lead.join(' + '), (by.get(r.lead.join(' + ')) || 0) + 1);
     const [top, n] = [...by].sort((a, b) => b[1] - a[1])[0] || [];
+    const now = drawn(S.curated?.field), old = !status && book.at && now?.setting && !sameSetting(book.setting || now.setting, now.setting);
     box.innerHTML = `${status ? `<p class="muted" role="status">${esc(status)}</p>` : ''}
+      ${old ? `<p class="notice small" id="book-old">This book was made for another field${esc(vrText(book.setting))}. Make it again for the one chosen now${esc(vrText(now.setting))}.</p>` : ''}
       ${!status && rows.length ? `<p>Hardest: the team with <b>${rows[0].species.slice(0, 3).map(esc).join(', ')}</b> (${rows[0].win}%). ${n > 1 ? `Your usual lead is <b>${esc(top)}</b>, in ${n} of ${rows.length}.` : 'Each team asks for a different lead.'}</p>` : ''}
       ${rows.length ? `<div class="coach-book">${rows.map(r => `<div class="opening">
         <div class="team-strip">${r.species.map(sp => `<span class="mon-chip">${showdownSprite(sp)}${esc(sp)}</span>`).join('')}</div>
@@ -163,5 +171,5 @@ const Coach = (() => {
     $('#coach-watch').addEventListener('click', () => { showTab('watch'); $('#watch-link').focus(); });
     render();
   }
-  return { init, render, log, habits, trend, field, opening };
+  return { init, render, log, habits, trend, field, drawn, opening };
 })();

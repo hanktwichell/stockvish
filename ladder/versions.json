@@ -1922,11 +1922,11 @@
     "Stockvish Bot"
    ],
    "engine": "81cc5b2",
-   "player": "Salamence v1.6 with a new battle network, 6.8 s for team preview, and its own memory of opponents, empty at the start",
-   "team": "one team, 250 games",
+   "player": "Salamence v1.6 with a new battle network, 6.8 s for team preview, and its own memory of opponents",
+   "team": "one team, no limit on games",
    "settings": "Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
    "evidence": "On faster machines it beat Salamence v1.6 by 0.8 ± 0.7 points over 16,000 games; at this machine’s speed no gain has been shown (50.7 ± 0.7%, simulated). 600 games against itself without a fault.",
-   "notes": "An early test, no numbered version, on Stockvish Bot after Dragonite v1.15, as the owner asked: 250 games, whatever the score. It doesn’t count for Garchomp’s final test. Any fault stops it.",
+   "notes": "An early test, no numbered version, on Stockvish Bot. It played its first 250 games on Dec 31 (165-85). The owner put it back on Jan 1 with no limit on games, until a newer build takes over. Any fault stops it.",
    "aces": {
     "account": "Stockvish Bot",
     "guest": true,
@@ -1937,10 +1937,11 @@
       "team": "Team S (ladder Snow); Dragonite spreads",
       "style": "its own",
       "start": "2026-12-31T08:31:25Z",
-      "end": "2026-12-31T17:09:13Z",
+      "end": null,
       "why": "Dragonite v1.14.1 and v1.15 have played 250 games each with this team on the same ladder"
      }
-    ]
+    ],
+    "noLimit": true
    }
   }
  ],
@@ -2564,6 +2565,11 @@
    "date": "2027-01-01T04:29:02Z",
    "takes_effect": "now",
    "change": "Metagross v0.5 takes over from v0.4. StockvishMetagross, round 1: Recommended S (ladder Snow), its own, for 250 games (v0.4 went 151-99 and v0.3 141-109 with this team, so the versions can be compared)."
+  },
+  {
+   "date": "2027-01-01T04:43:07Z",
+   "takes_effect": "now",
+   "change": "The Garchomp test build plays on Stockvish Bot again, as the owner asked, with the same team and no limit on games, until a newer build takes over."
   }
  ]
 }

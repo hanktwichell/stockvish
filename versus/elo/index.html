@@ -38,12 +38,13 @@ p{color:var(--muted);font-size:16px;margin:20px 0 0}a{color:var(--accent)}
 <p>Salamence v1.6 and Dragonite v1.14.1 are made for machines like the ladder’s, and their matches were played with a similar limit on team preview, as were those of Dragonite v1.15 and v1.16 and Salamence v1.7. Most of their rating comes from those matches.</p>
 <p>Dragonite v1.15’s own moves did better than v1.14.1’s in a study of what ladder players really reply, and worse against our other engines. Its Elo here comes mostly from six matches against those engines, so the ladder may show it stronger. Dragonite v1.16 has since taken its place.</p>
 <p>Metagross is a new engine still in testing. Version 0.1’s rating comes from its ladder games and 400 test games against Tyranitar v1.8, of which it won 223. Version 0.2 played the ladder from December 26, and its rating also counts its four closed-sheet matches. Version 0.3 remembers opponents it has met. It did better on the ladder than in its three closed-sheet matches, and those lowered its Elo by about 20 points. Version 0.4 expects at team preview what ladder players tend to bring, which matches between our engines can’t show.</p>
+<p>Garchomp is a new engine still in testing. The test build’s rating comes only from its ladder games, and in the first 250 it met just 9 opponents, all bots. It has played no matches against the other versions yet, so its rating is less certain than most.</p>
 <p>Tyranitar v1.1 and v1.0 never played the ladder. Their ratings come only from matches where both sides saw full teams.</p>
 </main>
 <script>
 fetch('elo.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   const body=document.getElementById('rows');
-  for(const e of d.engines){const tr=body.insertRow(),mon={d:'dragonite',t:'tyranitar',s:'salamence',m:'metagross'}[e.key[0]];
+  for(const e of d.engines){const tr=body.insertRow(),mon={d:'dragonite',t:'tyranitar',s:'salamence',m:'metagross',g:'garchomp'}[e.key[0]];
     const pic=tr.insertCell();pic.className='pic';const im=new Image;im.src=`https://play.pokemonshowdown.com/sprites/ani/${mon}.gif`;im.alt='';pic.append(im);
     const th=document.createElement('th');th.scope='row';th.textContent=e.name;tr.append(th);
     const elo=tr.insertCell();elo.className='elo';elo.textContent=e.elo??'–';const pm=tr.insertCell();pm.className='pm';if(e.elo)pm.textContent='±'+e.pm;else{const s=document.createElement('small');s.textContent=`${e.ladder+e.matches} games so far`;th.append(s)}

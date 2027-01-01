@@ -1378,9 +1378,10 @@ async function testMyTeam() {
 function against() { const v = $('#against').value; return v === 'field' ? Meta.field() : v || undefined; }
 /** How the forecast counts the Victory Road teams, in words. */
 const vrText = s => (!s ? '' : s.teams === 'off' ? ', without Victory Road' : `, Victory Road ${s.teams === 'day2' ? 'Day 2 only' : 'all teams'} ×${s.weight}`);
-/** The choice of field in the finder says which one it is. */
+/** The choice of field in the finder, and the opening book, say which one it is. */
 function sayField() {
   const f = S.curated?.field, o = $('#against option[value=field]');
+  $('#coach-field').textContent = f?.views ? `The teams come from the field forecast for ${f.forecast}${vrText(Meta.setting() || f.setting)}. The switches on the Meta tab change it.` : '';
   if (o && f) o.textContent = f.forecast ? `the field forecast for ${f.forecast}${f.views ? vrText(Meta.setting() || f.setting) : ''} (${f.teams.length} real teams)` : `the top cuts of its majors (${f.teams.length} real teams)`;
 }
 
