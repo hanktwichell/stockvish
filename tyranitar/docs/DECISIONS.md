@@ -809,3 +809,13 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   information. Versus's rounds 1-5 against 6-10 show no growing memory gain.
 - `S/w19/who.sh`: the same 800 games (seed 7501) with the predictor and habits on as at Versus. A diagnosis, not a pass test: clearly above 51.5 = work
   on being less predictable or on countering the predictor; about the same = look at hidden information and preview next.
+
+## 2027-01-01: Salamence's people predictor shows no sign of being its edge (ended about 17:50 UTC)
+- `S/w19/who.sh`, predictor and habits on, against v1.14, same 800 games as `mv.txt`: 48.5% ± 3.0 for Salamence, against 51.5 ± 3.1 off. Caveats: no
+  AMX in this run, `mv.txt` probably had it; no memory of earlier games in this setup.
+
+## 2027-01-01: full games against Salamence v1.7 without memory (running since 17:52 UTC)
+- `S/w20/all.sh`: 800 open + 800 hidden Showdown games, seeds 171000/172000, 2 s, previews as at Versus, same harness, Versus's `mem`/`mw`/`own`/`op`/`bk`
+  off. A diagnosis, not a pass test.
+- Reading: Versus had v1.14 at 45.4 closed / 46.6 open. Again around 45-46: the loss lies in preview or hidden information, analyse these games. About
+  even: it lies in what each remembers of earlier games (Salamence also uses `bk`, we don't) or in the teams (100 tournament teams against 15).

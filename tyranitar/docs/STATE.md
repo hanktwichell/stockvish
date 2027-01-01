@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2027-01-01 15:37 UTC
+Updated: 2027-01-01 17:52 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -46,10 +46,14 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 - **Where their edge may lie:** with everything known, same random fours, 2 s, their network search WITHOUT its people predictor scored 51.5% ± 3.1 against v1.14
   (`S/w18/mv.txt`), near even, yet 53.4 to 54.6 at Versus. So: its people predictor and habits, preview (about 1.5 points, hidden sheets, within error) or hidden
   information. Versus's rounds 1-5 against 6-10 show no growing memory gain.
-- **Running:** `bash S/w19/who.sh` (started about 15:37, ends about 18:10): the same 800 games as `mv.txt` (seed 7501) with Salamence's people predictor and habits on
-  as at Versus. Output `S/w19/who.txt`, marker `who.done`. Run nothing heavy beside it.
-- **Reading (a diagnosis, not a pass test):** clearly above `mv`'s 51.5: work on being less predictable, or on countering its predictor; about the same: look at
-  hidden information and preview next.
+- **Predictor diagnosis done** (`S/w19/who.sh`, ended 17:50 Jan 1; same 800 games as `mv.txt`, their people predictor and habits on): **48.5% ± 3.0** for Salamence,
+  against 51.5 ± 3.1 off: **no sign the predictor is the source of its edge.** Caveats: this run had no AMX, `mv.txt` probably had; no memory of earlier games here.
+- **Running since 17:52:** `bash S/w20/all.sh`, ends about 20:10: v1.14 against Salamence v1.7 (built from `a8775b4bb` in `S/w20`), 1,600 full Showdown games at 2 s,
+  800 open + 800 hidden, seeds 171000/172000, previews as at Versus, same harness, **no memory of earlier games** (Versus's `mem`/`mw`/`own`/`op`/`bk` off). Finished
+  40-game parts are skipped on a re-run. Marker `S/w20/all.done`; totals `python3 S/w20/tot.py`. Run nothing heavy beside it.
+- **Reading (a diagnosis, not a pass test):** Versus had v1.14 at 45.4 hidden / 46.6 open. Again about 45-46: the loss is in preview or hidden information, and these
+  games get analysed for that. About even: it is in what each remembers of earlier games (Salamence also uses the harness's `bk`, we don't), or in the teams
+  (100 tournament teams here, 15 at Versus).
 - **v1.15's pass rule:** as v1.13's with v1.14 (`S/te42`) to beat: z >= 2.80 over 1,600 games at 2 s, or z >= 1.977 over 3,200; no worse against Salamence
   v1.0 and Dragonite v1.7 on the same games; unit tests; 420-game safety run. The ladder route (ladder evidence plus at least 50% in 800 ladder-setup games) stays.
 - **v1.14 sent and live** (final build and the Integrator's checks passed; also sent to Versus) by the owner's exception to condition 1, not a pass ("yes, send v1.14 if
@@ -84,7 +88,7 @@ The owner's authorisation: **v1.15** ("yes, start on v1.15 with beating Salamenc
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed: after our checks and its own. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. v1.15: no candidate now; read `who.txt` (Running now). Relay ladder rounds and the rest of Versus's new matches.
+1. v1.15: no candidate now; read `S/w20` (Running now). Relay ladder rounds and the rest of Versus's new matches.
    Side goal: learn a new opponent quickly (daily refits, stronger learning from earlier games against the same account). Report known and new opponents
    separately in every refit test. Also: measuring the best-of-three gain. Tell the owner that hidden sets were dropped, if not yet told.
 2. Follow the ladder. Still wanted: why gains in our tests don't show there.
@@ -107,6 +111,7 @@ The owner's authorisation: **v1.15** ("yes, start on v1.15 with beating Salamenc
 | `S/w18`: `jr.net`, `js.net`, `mr.net`, `label_net`, `panel18`, arena (`root/`, `tgt/`, incl. `rows.rs` with the judgement output), scripts (`judge18.py`), `*.pos`, results; `S/w14/root/.../label_net.rs`. **None pushed** | `lad.pos` 0.6 GB, others not measured | `fit.sh`, `real.sh` (training positions; `a.rows` was deleted); swaps and screens about 2.5 h each |
 | `S/w19`: `pre.sh`, `blend.sh`, `who.sh`, `picks.py`, `read.py`, `panel19`, `panelb` (the averaged player), copies of Versus's records, picks, results | small (tens of MB) | records: `versus/results/tyranitar40`, `41`; the arena's `PICKS` and `blend` modes only by writing them again |
 | `S/cb18`: the dropped candidate's build | 31 MB | `tyranitar/tools/second.patch`, then rebuild |
+| `S/w20`: Salamence v1.7 build, `all.sh`, `one.sh`, `tot.py`, match parts `m/` | size not measured | build from `a8775b4bb`; matches about 2.5 h |
 | `S/w17`: ladder rows for the refit check (made from public ladder games; may hold players' names, never commit) | size not measured | `go*.sh`, `fit*.sh`, `real.sh`, `ship.sh`, `queue.sh`, `own.sh`, `ship2.sh`, `final.sh`, `b3/` (replays, holds players' names) and the new networks, with `S/tgt12`'s `decisions` and `picks` |
 | `S/w16`: private harness copy, `patch.py`, `p2.py`, `run*.sh`, `read.py`, `guess*.js`, `prior.js`, outputs `m/`; `S/tz1e` | size not measured | `patch.py` and small edits on a copy of `engine/harness`; `tz1e` from `804102837` |
 | `S/w15`: lesson rows `s1.rows`, networks `b1.net`, `q1.net`, `big.py`, `gen.sh`, `ceil.sh`, copies of `moves` and `regret`, `r1.sh`, `r2.sh`, `m1.sh`, `m2.sh` and outputs; `S/exp16`: their build | about 0.4 GB | rows: about 1 h with `src/bin/moves.rs` (seed 101) |
