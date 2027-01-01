@@ -3875,3 +3875,7 @@ Count of 800 games without a score ([`../tracks/gap/`](../tracks/gap/README.md))
 
 ## 08:17: the real test's runner tried on a machine with tiles: no fault
 Track 3's machine, 48 games against both engines at two seconds a move, trial seed, no score looked at: no fault, slowest move 2,146 ms, preview 6,908 ms, every game learned, no reply read wrongly, nothing in the error files. The program there is `7822c57b` (built with that processor's own instructions; here `f2d7f44c`). About 30 seconds a game, so 3.5 hours a part. Track 3's machine now plays the fault search, units 2801 to 3000.
+
+
+## 08:35: both fooling tests' runners tried from start to finish; fault search goes on here
+The student's stage too: 32 short games in the stand-in repository, saved, the branch held the same bytes, no error. Nothing is missing any more before the reader's tests; they wait for `copy2` and `switcher2`. `cleanq` goes on here from unit 2014 (1,000 clean games so far), with the same runner as before.
