@@ -41,3 +41,19 @@ Each machine plays its whole part with the program of the stage; the spare runs 
 4. After EACH job ("ALL PLAYED"): its two `.xz` files from `/root/spare/spare/` unopened into `candidate/tracks/N/raw/spare/` on your branch (N your track), commit, push, and send the builder the commit and the two sha256. The next job runs on meanwhile; packing and pushing may run beside it, nothing else. Look at least every hour and a half.
 5. After a restart of the machine: the same loop again from the job that was cut (finished runs are skipped; leave out jobs already sent).
 6. After the last job back to the fault search.
+
+## Added at 18:25 on Jan 1, after the start: the builder's side (no rule changes)
+- **A spare job comes in** (commit and two sha256 from a track): `bash candidate/tracks/port/watch/spare_check.sh TRACK COMMIT switcher2 FIRST END 20 DIR` here; then this order to the machine that plays the part (K its part, N the track, END the last run plus one), while its program runs:
+
+      set -e; mkdir -p /root/spare && cd "$(git rev-parse --show-toplevel)"
+      git fetch -q origin claude/youthful-thompson-ap1qo2 && git show FETCH_HEAD:candidate/tracks/port/spare_add.py > /root/spare/spare_add.py
+      git fetch -q origin claude/garchomp-track-N
+      for a in twin seen; do git show COMMIT:candidate/tracks/N/raw/spare/switcher2.FIRST-END.$a.txt.xz > /root/spare/$a.xz; done
+      echo "SHA_TWIN  /root/spare/twin.xz
+      SHA_SEEN  /root/spare/seen.xz" | sed 's/^ *//' | sha256sum -c -
+      for a in twin seen; do python3 /root/spare/spare_add.py /root/spare/$a.xz /root/t1port/switcher2/switcher2.K.$a.txt FIRST END 20; done
+
+  Twice "added N games", N = 20 (END - FIRST). If it refuses, nothing is changed and the builder is told; if only one arm was added, at once.
+- **Every hour each machine sends its unfinished games** ([`hourly.sh`](hourly.sh), since 18:18), in its checkout: helpers `ME=claude/garchomp-helper-K setsid nohup bash /root/hourly.sh hub:/root/swarm "/root/t1port/switcher2/switcher2.K.*" > /root/hourly.txt 2>&1 < /dev/null &`, tracks 1 and 6 with `track:N` instead of `hub:/root/swarm` and without `ME`, tracks 2 to 5 with `track:N` and the files of their spare jobs in `/root/spare/spare/` and `/root/spare3.txt`. What has arrived: `bash candidate/tracks/port/watch/copies.sh`.
+- **A machine is lost:** on another one with AMX, set up as above, unpack its last `hourly.switcher2.K.{twin,seen}.txt.xz` to `/root/t1port/switcher2/switcher2.K.{twin,seen}.txt` and start its command; finished games are skipped.
+- **All ten ALL DONE:** `bash candidate/tracks/port/watch/gather.sh switcher2 DIR`; track 1 reads once from its own copy of the ten parts, committed unread before.

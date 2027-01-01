@@ -187,3 +187,41 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 - **The five, as the manager had put them:** (1) Tyranitar: the newest version, v1.13, instead of v1.12, with 8,000 games in each of its two matches; (2) the exploiter part in our simulator instead of real Showdown; (3) any move within 3 seconds counts as fine; (4) a move refused because of something no player could have known is listed, not counted as a fault; (5) the learning exploiter's 30 sets of games are treated as 15 pairs. With the fifth they were told that it was noticed after seeing the trial's scores, that Garchomp wasn't in that trial, and that it makes a clear pass and a clear fail both easier to reach.
 - **Not covered:** the ladder part (bar 5), best of three, money, pull requests, merging, the name. The sentence that bar 5 and best of three weren't played stays beside every result.
 - **Still not frozen:** rules and build are frozen together on Jan 8. A newer release of one of the four engines before then changes nothing unless the owner says so.
+
+*The entries from here to Jan 1, 18:15 were written on Jan 1, 18:20, from the log; until then they stood only there.*
+
+## Dec 31, 03:28: an early round of `g3` on the ladder
+- **The owner's words** (Garchomp manager's session): "yeah put it on stockvishy or stockvish bot, whichever isn't playing as ditto". **What:** 250 games on Stockvish Bot, done 17:11, 165-85, all nine opponents bots. **Who:** the owner; the integrator played it. No strength claim, nothing tuned on it. Page: [`LADDER_HANDOVER.md`](LADDER_HANDOVER.md).
+
+## Dec 31, 08:48: no match of `g4` against Salamence v1.7
+- **Evidence:** they are the same engine but for the rounding of two networks ([`SALAMENCE_17.md`](SALAMENCE_17.md)); expected 50.0, a pass would be luck. **Rejected:** 16,000 games hoping for it. **Who:** builder's advice, the manager's decision. Whether "better than Salamence" means v1.6 or always the newest is the owner's to say (asked by the manager).
+
+## Dec 31, 11:08 and 12:13: track 6 dropped, track 1 halved
+- **Track 6** (searches ten times as deep in the preview's table): 50.30 ± 1.35, needed 51.0. **Track 1, opponents who change teams:** -0.38 ± 1.66, needed +2, closed; that was the half that could have helped bar 1. **Track 1, one six throughout:** +6.71 ± 2.88, needed +3, goes on. **Who:** by the tracks' rules, recounted by the builder.
+
+## Jan 1, 01:21: track 1 plays only what Showdown's log shows
+- **Why:** its learner had been told every exact choice, which Showdown doesn't tell; found on paper by track 1 before the copy stage was read. **What:** the old copy stage stopped unread; new form `seen` ([`../tracks/port/`](../tracks/port/README.md)); first the gain (+3 or more in the middle), then `copy2` and `switcher2` (lower end -1 or more). **Who:** the manager's word, the builder's order of the stages.
+
+## Jan 1, 04:32: Garchomp goes back to Stockvish Bot, always the latest build
+- **The owner's words** (manager's session): "put that early build of garchomp back on stockvish bot. make sure it appears on the elo ladder. as we update garchomp engine, keep replacing the engine playing on the account with the latest version". **The manager's rules for it:** this account and the normal ladder only; a build goes there only after 600 clean games in real Showdown; any fault stops play and the earlier build returns; nothing is tuned or chosen on the score, and it counts for no bar; no shared memory of the other bots without the owner's own yes. `g4` is ready ([`LADDER_G4.md`](LADDER_G4.md)) and waits only for the integrator's timing check. `g5` doesn't go there.
+
+## Jan 1, 04:57: the reader goes on, narrowly
+- **Evidence:** seen less twin +3.71 ± 1.80 [1.91, 5.51], needed +3 in the middle. Not shown against Metagross's search (+1.30 ± 2.25) nor with closed sheets (+2.48 ± 2.62); a repeat of the same size would land under +3 about one time in five. **Who:** by the rule, recounted by the builder and the manager.
+
+## Jan 1, 05:41 to 05:56: how the reader could get into the build, and what comes before it
+- **What:** real test on Showdown (40 runs of 100 games an arm, dropped under +1, no second try), two tests against fooling (dropped if an exploiter gains more than 2 points), a deciding match of 16,000 games a side (99%, lower end above 0), last start Jan 4 ([`READER_MATCH.md`](READER_MATCH.md)). **From Jan 3 on `g4`'s strength test ([`STRENGTH_G4.md`](STRENGTH_G4.md)) comes before everything of the reader's;** if that costs the reader Jan 4, it is out. A reader doesn't rescue a `g4` that fails. **`g4` itself stays unchanged until Jan 8.** **Who:** the manager, on the builder's page, before any score of `copy2`.
+
+## Jan 1, 07:59: the perfect-judge check is dropped
+- **Evidence:** -0.87 ± 4.76 points a game, needed 7.2 ([`../judge/`](../judge/README.md)). **What:** the 900 machine-hours for 20 times more training games aren't asked for; no repeat. **Who:** by the rule; the manager confirmed.
+
+## Jan 1, 08:15: turns the engine forgets on Showdown get no games
+- **Evidence:** 0.25 to 0.47 points by estimate, not measured in games, all under the 0.7 set beforehand ([`../tracks/gap/`](../tracks/gap/README.md)). **What:** no repair before Jan 8. **Who:** by the rule.
+
+## Jan 1, 13:48: `copy2` holds, `switcher2` starts
+- **Evidence:** +0.355 ± 0.264 [0.091, 0.619] against a player who copies people's moves, needed a lower end of -1 or more; recounted by the builder and the manager. **To be quoted as:** "no harm against somebody who copies people's play; a third of a point more, not a reason to ship by itself; nothing in the first 20 games." **What:** `switcher2` on 14 machines since 13:52 ([`SWITCHER2.md`](../tracks/port/SWITCHER2.md)). **Who:** by the rule.
+
+## Jan 1, 18:15: everything that plays is pushed every hour
+- **The owner's words** (manager's session, passed on by the manager): "make sure everything is pushed and documented frequently". **Why now:** six of ten machines had stood still that afternoon, and four had pushed nothing for four hours, because the runner saves only after a block of about 92 runs. **What:** every machine that plays sends a packed copy of its unfinished games to its own branch at least every hour ([`../tracks/port/hourly.sh`](../tracks/port/hourly.sh)); `LOG.md` at every event, this page at every decision, `STATE.md` at least every two hours while something runs. The same for the real test, the tests against fooling and the deciding match. **Who:** the owner; the details from the manager.
+
+## Jan 1, 18:18: two holes in the real test's runner must be closed before its first counted game
+- **What:** (1) a crash, timeout, restart or fallback of the *other* engine is shown for each arm and stops the test until explained, like ours; (2) what happens to a game during which the machine stood still is written down beforehand and decided without the score. The same for the deciding match and `g4`'s strength test. Rule, size, seeds and bar of the real test stay. **Who:** the manager, who had read and tried the runner; the earlier go for the real test now depends on both.
