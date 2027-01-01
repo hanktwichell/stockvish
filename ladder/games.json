@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:51:25.432Z",
+ "updated": "2027-01-01T01:52:04.721Z",
  "versions": [
   {
    "version": "1.0",
@@ -1606,8 +1606,16 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-31T15:09:53Z",
-      "end": null,
+      "end": "2027-01-01T01:51:45Z",
       "why": "v1.6 went 170-80 with this team and v1.4 158-92, so the versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A Fake Out (forge)",
+      "style": "its own",
+      "start": "2027-01-01T01:51:45Z",
+      "end": null,
+      "why": "v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110"
      }
     ]
    }
@@ -1908,6 +1916,46 @@
  ],
  "games": [
   {
+   "room": "battle-gen9championsvgc2026regmd-2737221021",
+   "date": "2027-01-01T01:50:30.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "metagross-0.4",
+   "arm": "ace5",
+   "bot": "StockvishMetagross",
+   "team": "Mega Tyranitar Sand",
+   "teamId": "tyranitar-sand",
+   "rating": 2063,
+   "ratingAfter": 2079,
+   "oppRating": 1991,
+   "opp": "d1afb8e476",
+   "oppBot": null,
+   "ourBrought": [
+    "Tyranitar",
+    "Gholdengo",
+    "Rillaboom",
+    "Excadrill"
+   ],
+   "oppTeam": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Torkoal",
+    "Sylveon",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "oppBrought": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Sylveon",
+    "Torkoal"
+   ],
+   "archetype": "Mega Kangaskhan / Mega Tatsugiri-Curly / Torkoal / Dondozo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737221021",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737221021.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737221021.log"
+  },
+  {
    "room": "battle-gen9championsvgc2026regmd-2737220952",
    "date": "2027-01-01T01:50:17.000Z",
    "result": "win",
@@ -1946,6 +1994,46 @@
    "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737220952",
    "file": "replays/battle-gen9championsvgc2026regmd-2737220952.html",
    "log": "logs/battle-gen9championsvgc2026regmd-2737220952.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2737220929",
+   "date": "2027-01-01T01:50:14.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "metagross-0.4",
+   "arm": "ace5",
+   "bot": "StockvishMetagross",
+   "team": "Mega Tyranitar Sand",
+   "teamId": "tyranitar-sand",
+   "rating": 2043,
+   "ratingAfter": 2063,
+   "oppRating": 2026,
+   "opp": "22b3cbbcee",
+   "oppBot": null,
+   "ourBrought": [
+    "Tyranitar",
+    "Excadrill",
+    "Sneasler",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Raichu",
+    "Sylveon",
+    "Basculegion",
+    "Kingambit",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Salamence",
+    "Basculegion"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737220929",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737220929.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737220929.log"
   },
   {
    "room": "battle-gen9championsvgc2026regmd-2737220795",

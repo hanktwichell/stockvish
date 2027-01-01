@@ -1606,8 +1606,16 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-31T15:09:53Z",
-      "end": null,
+      "end": "2027-01-01T01:51:45Z",
       "why": "v1.6 went 170-80 with this team and v1.4 158-92, so the versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A Fake Out (forge)",
+      "style": "its own",
+      "start": "2027-01-01T01:51:45Z",
+      "end": null,
+      "why": "v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110"
      }
     ]
    }
@@ -2516,6 +2524,11 @@
    "date": "2027-01-01T01:24:02Z",
    "takes_effect": "now",
    "change": "StockvishMetagross, round 5: Mega Tyranitar Sand, its own, for 250 games (Salamence v1.0 went 153-97 with it)."
+  },
+  {
+   "date": "2027-01-01T01:51:45Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence, round 2: Team A Fake Out (forge), its own, for 250 games (v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110)."
   }
  ]
 }
