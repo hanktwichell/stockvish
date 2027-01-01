@@ -1,0 +1,129 @@
+|t:|1798828564
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2083
+|player|p2|Opponent|101|2064
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|teampreview|4
+|
+|t:|1798828572
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|183/183
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798828580
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p2a: Farigiraf|Helping Hand|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Tatsugiri|Draco Meteor|p1b: Rillaboom|[miss]
+|-miss|p2b: Tatsugiri|p1b: Rillaboom
+|move|p1a: Gholdengo|Make It Rain|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Tatsugiri|1
+|-damage|p2a: Farigiraf|14/100
+|-damage|p2b: Tatsugiri|65/100
+|-unboost|p1a: Gholdengo|spa|2
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|38/100|[from] item: Sitrus Berry
+|move|p1b: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1b: Rillaboom|178/207|[from] Recoil
+|
+|-heal|p2b: Tatsugiri|71/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|190/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798828581
+|switch|p2a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|2
+|
+|t:|1798828586
+|switch|p1a: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|move|p2b: Tatsugiri|Muddy Water|p1a: Tyranitar|[spread] p1b
+|-miss|p2b: Tatsugiri|p1a: Tyranitar
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|150/207
+|move|p1b: Rillaboom|Wood Hammer|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|-damage|p1b: Rillaboom|109/207|[from] Recoil
+|move|p2a: Torkoal|Eruption|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Tyranitar|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Tyranitar|131/177
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Torkoal|93/100|[from] Sandstorm
+|-heal|p1a: Tyranitar|142/177|[from] Grassy Terrain
+|-heal|p2a: Torkoal|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798828586
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|187/187
+|turn|3
+|
+|t:|1798828588
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Excadrill|High Horsepower|p2a: Torkoal
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|11/100
+|move|p1a: Tyranitar|Knock Off|p2a: Torkoal
+|-damage|p2a: Torkoal|0 fnt
+|-enditem|p2a: Torkoal|Choice Specs|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2a: Torkoal
+|move|p2b: Sylveon|Hyper Voice|p1a: Tyranitar|[spread] p1a,p1b
+|-supereffective|p1a: Tyranitar|1
+|-resisted|p1b: Excadrill|1
+|-damage|p1a: Tyranitar|58/177
+|-damage|p1b: Excadrill|129/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sylveon|93/100|[from] Sandstorm
+|-heal|p1b: Excadrill|140/187|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|69/177|[from] Grassy Terrain
+|-heal|p2b: Sylveon|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798828590
+|move|p1b: Excadrill|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|9/100
+|move|p1a: Tyranitar|Knock Off|p2b: Sylveon
+|-resisted|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|-enditem|p2b: Sylveon|Fairy Feather|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2b: Sylveon
+|
+|win|StockvishMetagross
