@@ -1,5 +1,5 @@
 //! How good are choices against what people really answered, with a model of people (`train/folk.py`) in the search? Two steps, the model being asked in between:
-//! `against ask GAMES.jsonl OUT.folk NET SEED LOW PER THREADS`: for PER choices of each replay the model has not learned from (number % 20 is 0), rated LOW and above: how things looked to the other person, for each of 32 guesses at its hand.
+//! `against ask GAMES.jsonl OUT.folk NET SEED LOW PER THREADS`: for PER choices of each replay the model has not learned from (number % 20 is 0; every game with `ALL=1`, for a file it never saw), rated LOW and above: how things looked to the other person, for each of 32 guesses at its hand.
 //! `against play GAMES.jsonl SHARES.f32 NET SEED LOW PER THREADS SECONDS SPEC..`: SHARES: 13 figures for each of those records (`folk.py --ask`). Prints lines as `replies` does (see there). In a SPEC `habit=H:folk=1` makes H of the lines draw the foe's answer from the model.
 use pikapro::*;
 use pikapro_teams::random_battle::RandomSet;
@@ -12,10 +12,10 @@ struct Spot { game: usize, at: usize, side: SideId, seed: u64, sets: [Vec<Random
 struct Game { h: u64, g: Watched }
 
 fn games(path: &str, seed: u64, low: f32) -> Vec<Game> {
-    let f = Format::gen9_random_battle(); let text = std::fs::read_to_string(path).unwrap();
+    let all = std::env::var("ALL").is_ok(); let f = Format::gen9_random_battle(); let text = std::fs::read_to_string(path).unwrap();
     let mut o: Vec<Game> = text.lines().filter_map(|l| {
         let j: serde_json::Value = serde_json::from_str(l).ok()?; let h = j["id"].as_str()?.bytes().fold(7u64, |h, b| mix(h ^ b as u64));
-        if (h as u32) % 20 != 0 { return None }
+        if (h as u32) % 20 != 0 && !all { return None }
         let g = std::panic::catch_unwind(|| watch(j["log"].as_str().unwrap_or(""), &f)).ok()??;
         (g.rating[0].min(g.rating[1]) >= low).then_some(Game { h, g })
     }).collect();

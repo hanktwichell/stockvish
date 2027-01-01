@@ -77,10 +77,13 @@ If it is then still above nothing with its widened range, it goes into a candida
 The best, all of the lines, +0.256, widened range +-0.120: below the 0.3 asked for, above nothing. By the rule: no large lever; a small gain that goes into a candidate (`habit=1`), and bet 2 is the main work.
 It is a ninth of what knowing the reply would bring, with five times the games of the first run. `own.5` got more than half of that here and still did not win its match in Ditto (49.2% +-2.1), so even the small gain is not yet shown in play.
 
-### After bet 1: two matches (rules before their games, 18:00 UTC, Jan 1)
+### After bet 1: two matches (rules before their games, 17:45 UTC, Jan 1)
 One core (seed 31) for the candidate, three (32 to 34) for the other, 5,400 s each, on the crate as of this commit.
 1. **Does the candidate do harm?** 1.6 with `folk=data/p3.net:habit=1:rated=2300` against 1.6, 800 lines each. 1.6 is no person, so the model's gain cannot show here, only its cost. Whole range below 50%: not in this form (one more try with `habit=0.5`, new seed). Otherwise it stays in the candidate. That it gains can only be shown against people.
 2. **What is more search worth?** 1.6 at 6,400 lines against 1.6 at 800. Needed for any honest word to the owner on more cores or longer moves. 64% (100 points) or more: search size is a large lever, and is put to the owner with its cost. Below 57% (50 points): it is not, and more cores are worth asking for only to train. Between: reported as it stands.
+
+3. **Does the model help against strong players?** (rule before its run, 17:47 UTC.) They are who a 2800 player meets, and the runs so far had too few of them. `against` on the 43,122 replays older than all `p3` learned from (`ALL=1`, both rated 2100 and above, 15 choices a game, seed 41, 5,400 s), 1.6 and `habit=1` only, so no widening for a choice among several; `tools/strong.sh`, after the two matches.
+Whole range above nothing: the candidate is worth showing on the ladder, if the owner agrees. Otherwise: no gain shown where it matters, and the model is not offered as strength.
 
 ### Bet 2: a network that learns to play from what a player knows
 Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.
