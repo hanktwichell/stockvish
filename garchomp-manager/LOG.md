@@ -1533,3 +1533,6 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2027-01-01 20:25: the owner approves the three additions to the final test
 - Question: "Do you approve these three additions to the final test?" The owner's words: "yes, i approve all three additions". Passed on to the builder with the quote.
 - Left: the 1 in 100 rule into `read.py`, a full trial of `play.sh` and `meet.sh` on an AMX machine before Jan 8.
+
+## 2027-01-01 20:26: additions written in
+- `08ab3ab17d`: the three additions stand as accepted in the rules, the decisions and `read.py`, with the 1 in 100 rule. In bars 3 and 4 the same treatment covers the player beside ours (our twin, Salamence v1.6), which the question to the owner didn't name: kept, it only makes a pass harder; the owner is told.
