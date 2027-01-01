@@ -4080,3 +4080,7 @@ rule, and nothing to repair; what was wrong in the rebuilt position can't be sai
 with a fault. `so_far.txt` has shown it since 3,400 games; I had overlooked it in my notes.
 
 **22:05 UTC, Jan 1: part 4 has runs 2208 to 2359.** Helper 4 added 3,040 games to each file (both sums right, program not stopped, error file empty).
+
+**22:10 UTC, Jan 1: part 2's last spare runs ordered; the final test's trial has begun.**
+- Track 2's runs 1268 to 1295 for part 2 (commit 9ade049716, done 22:08): complete, 560 games an arm, sums `83b5c5a9`, `76e38cb4`, nothing in the error file; ordered into helper 2's files.
+- That was track 2's last spare job. It has started `final/tryall.sh` from 5e92f20392 (22:10) on the manager's conditions, which it has compared with the manager's own message. About two hours.
