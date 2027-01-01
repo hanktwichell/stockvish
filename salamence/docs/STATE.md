@@ -57,11 +57,8 @@ The wide network looks only at the position being grown: it writes the menus and
 - **`r8`'s test passed** (03:23 Dec 31, all 8 lots read once): 8 bits, 1,822 steps, against v1.6's battle network at 1,623: 51.5% ± 0.65 over 16,000 games (lower end 50.9). `S/r8.sh` ran it, logs `S/w/r8/`.
 - **Best of three, v1.6 against v1.2** (Dec 29): first match not passed (seed `bo3a`, 52.4% ± 3.0, 419 of 800 sets; stays reported so), second passed by itself (seed `bo3b`, 52.8% ± 1.9, 1,057 of 2,000; lower end 50.9);
   no engine fault. A small gain, at the second try. Sets in `S/w/bo3/main/` and `second/`, score with `python3 -I S/bo3.score.py DIR`.
-- **Garchomp's second Imprison form** (their test `the_request_overrules_a_seal_beside_an_ally`): v1.6 legal 12 of 12; `823bb98dc` and v1.4 illegal 12 of 12. The test is in our crate; all 8 crate tests pass.
-- **v1.7's last test failed** (seed 9707): with AMX, wide with 8 bits against v1.5's battle play 50.4% ± 1.3 (4,000 games). **No v1.7 from this work;** Garchomp's builder has been told.
 - **Dragonite's look in the preview: failed** (23:02 Dec 28, seed 9706): 48.5% ± 1.5 over 3,600 games, 0.3 of `look_v114` against without, 30 searches each. Not in v1.7; the settings (`look=FILE:lshare=0.3`, commit `5d674dca1`) stay in the program, off. Dragonite's session has been told. Whether it helps against people on the ladder this test can't say. `S/v17.look.sh` ran it.
-- **The other v1.7 tries** (Dec 28): ladder machine's ratio of steps, wide with 8 bits 51.1% ± 1.3 and narrow with 8 bits 50.2% ± 1.3, both failed (seeds 9704, 9705); all-wide preview 51.1% ± 1.5, passed only as not worse
-  (seed 9703); first tests at equal time without tiles, wide with 8 bits 52.0% ± 1.3, narrow 51.2% ± 1.3 (9701, 9702). 8 bits stay in the program (`src/big.rs`), off by default.
+- **The 8-bit and wide-network tries for v1.7** (Dec 28-29) all failed or showed only no harm (seeds 9701-9707; LOG.md). 8 bits stay in the program (`src/big.rs`).
 - **v1.6's checks** (LOG.md has the commands): 400 games, no illegal answer or fallback; rule 1 52.9% ± 1.5 against v1.4; slowest counts 55.5% ± 1.4; rule 2 failed (49.3% ± 1.5 against v1.5), so `pvgrid=1` only without tiles;
   rule 3's Showdown match 698 v 679 of 1,200 (`match/results/v1.6/`). v1.5's final match: `match/results/v1.5/`.
 
@@ -99,9 +96,8 @@ The wide network looks only at the position being grown: it writes the menus and
 
 ## Next steps
 1. Watch v1.7's ladder results and report them to the owner, with the number of opponents.
-2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
-3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
-4. **v1.8:** carry the screen (Running now) through its rounds. Lead kept apart, for the ladder only: the look at 0.6 (Dragonite v1.17); our simulator trial failed (48.5% ± 1.5).
+2. Measure every ladder candidate also with `SAL_NOTILES=1` (the ladder machine's CPU changes).
+3. **v1.8:** carry the screen (Running now) through its rounds. Lead kept apart, for the ladder only: the look at 0.6 (Dragonite v1.17); our simulator trial failed (48.5% ± 1.5).
    Ruled out, don't repeat: a wide battle network in 8 bits in place of the narrow one (seeds 9704, 9707); what Garchomp did (self-play from `r8`, retrained wide preview; LOG.md).
 
 ## Open questions and known faults
