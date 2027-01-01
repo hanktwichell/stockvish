@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2027-01-01T06:29:10.758Z",
+ "updated": "2027-01-01T06:31:22.767Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2737299603",
@@ -13,8 +13,8 @@
    "bot": "StockvishMetagross",
    "team": "Recommended S (ladder Snow)",
    "rating": 1476,
-   "ratingAfter": null,
-   "oppRating": 1355,
+   "ratingAfter": 1448,
+   "oppRating": 1335,
    "opp": "a9c531a082",
    "oppBot": true,
    "oppTeam": [
@@ -62,6 +62,24 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2737299781"
+    },
+    {
+     "result": "loss",
+     "turns": 8,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Raichu",
+      "Ceruledge"
+     ],
+     "oppBrought": [
+      "Arcanine-Hisui",
+      "Milotic",
+      "Staraptor",
+      "Raichu"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2737299911"
     }
    ],
    "archetype": "Mega Raichu Y / Mega Staraptor / Arcanine-Hisui / Gholdengo"
