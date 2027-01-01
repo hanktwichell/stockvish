@@ -22,3 +22,4 @@
 - **Jan 1, 03:01 UTC.** Fault search `cleanh` starts at unit 2201. Paused 07:36 to 07:46 and since 14:03 (after 2231) for other jobs; no fault in 3,100 games.
 - **Jan 1, 07:37 to 07:46 UTC.** Speed of the two fooling tests (da6f5c7f1, `SPEED=1`, program c2ea87dbb2ca), 4 runs of 2 games at once: copy 97 s against the twin, 91 s against the reader; student 96 and 97 s. Check sums d0a9c34e1ae5717a, 7b1aea908ca99cd6, 1c079bc722653162, 980bd6576943d7cb.
 - **Jan 1, 14:04 UTC.** Spare runs of `switcher2` for slower machines: 4124 to 4247 done 16:32 (e316d231d), then 4564 to 4719. Since 18:19 hourly copies of unfinished runs.
+- **Jan 1, 22:32 UTC.** All five spare jobs of `switcher2` sent, 416 runs in both arms: 4124 to 4247, 4564 to 4719, 3652 to 3695, 1740 to 1783, 4076 to 4123. Hourly copies stopped. Fault search on again from unit 2232.

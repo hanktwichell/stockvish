@@ -1,8 +1,14 @@
-# Track 4: where things stand (Jan 1, 2027, 21:34 UTC)
+# Track 4: where things stand (Jan 1, 2027, 22:35 UTC)
 
 **My own idea is finished: no.** No cause of points given away by the search reaches 1.0 a game (largest +0.42 ± 0.46), so nothing is built. Result in [`LOG.md`](LOG.md), plan below. Nothing of it is open; seeds 945000 up stay unused. Since then this machine plays jobs the builder sends. **No score of them is read here, ever; raw files are pushed unopened.**
 
-## Now: spare runs of `switcher2`, for slower machines
+## Now: the fault search `cleanh`
+`g4` against itself in Showdown, units 2201 to 2400 of 100 games. **When this was written 31 units were done (2201 to 2231), 3,100 games, none with a fault; slowest move 2,207 ms (limit 3,000), slowest preview 6,911 ms (limit 8,000).** Status lines: `raw/status.txt`; files: `raw/cleanh/`.
+- Runs since 22:32 UTC, from unit 2232 on, detached, from `/root/g4search` at 19d07a6ae; "programs a8a2a077 and a8a2a077" must stand in its start line. Output `/root/swarm/out.txt`. Nothing else may compute beside it. Pause: `touch /root/swarm/stop`, wait for STOPPED. **After a pause or a restart of this machine:** `bash now/start_search.sh` (removes the stop file, skips finished units). Keep the word `none` in the command: with a branch's name there the script would replace the whole branch.
+- About every two hours `bash now/save.sh search`. Write to the builder only if a unit isn't "0 with a fault, 0 only ...", at FAILED or STOPPED (with the last 30 lines of `/root/swarm/out.txt`). A fault is no reason to stop; repair nothing.
+- Ends when the builder says so, otherwise Jan 3, about 22:00 UTC: `touch /root/swarm/stop`, wait for STOPPED, save, report.
+
+## Done: spare runs of `switcher2`, for slower machines
 Plan: `candidate/tracks/port/SWITCHER2.md` and, for the last three, `candidate/docs/LOG.md` (Jan 1, 19:2x, 8eda3d959), on `claude/youthful-thompson-ap1qo2`.
 
 | Runs | For | State |
@@ -11,30 +17,20 @@ Plan: `candidate/tracks/port/SWITCHER2.md` and, for the last three, `candidate/d
 | 4564 to 4719 | part 9, track 6 | **sent** 19:50, a9cbaaaf6, `raw/spare/` |
 | 3652 to 3695 | part 7, helper 7 | **sent** 20:43, 9c27fdf31, `raw/spare/` |
 | 1740 to 1783 | part 3, helper 3 | **sent** 21:34, 29039188a, `raw/spare/` |
-| 4076 to 4123 | part 8, helper 8 | **playing**; wanted before 23:15 |
+| 4076 to 4123 | part 8, helper 8 | **sent** 22:32, 0be28ae1c, `raw/spare/` |
 
-- Started as: `for j in "4124 4248" "4564 4720"; do CHUNK=32 bash /root/hand/candidate/tracks/port/spare.sh /root/t1/candidate/tracks/port switcher2 $j /root/spare || break; done`, output `/root/spare3.txt`. The last three run in a second loop of the same kind (`CHUNK=48`, output `/root/spare4.txt`), which waits by itself until 4564 to 4719 say ALL PLAYED. Folders: `/root/t1` at f78fcbf9c (the program), `/root/hand` at bdad72495 (the script). Program 6429d3d8292c, "same program" must come first, otherwise stop and write to the builder.
-- Hourly copies of all these files into `raw/hourly/`: `/root/hourly.sh`, output `/root/hourly.txt`, ends with `touch /root/hourly.stop`. They only serve if the machine is lost.
-- **After a restart of this machine:** `bash now/start_spare.sh "4564 4720" "3652 3696" "1740 1784" "4076 4124"`, without the jobs already sent (starts the copies too; finished runs are kept).
-- **When a job says ALL PLAYED:** at once `bash now/save.sh spare 4564-4720` (its FIRST-END), send the builder the commit and both sha256. After the last one `touch /root/hourly.stop` and back to the search.
-
-## Next: the fault search `cleanh` goes on
-`g4` against itself in Showdown, units 2201 to 2400 of 100 games. **31 units done (2201 to 2231), 3,100 games, none with a fault; slowest move 2,207 ms (limit 3,000), slowest preview 6,911 ms (limit 8,000).** Status lines: `raw/status.txt`; files: `raw/cleanh/`.
-- Paused at 14:03 UTC by the stop file `/root/swarm/stop`. Going on, only when nothing else computes: `bash now/start_search.sh` (it removes the stop file itself). It runs from `/root/g4search` at 19d07a6ae and must say "programs a8a2a077 and a8a2a077". Keep the word `none` in the command: with a branch's name there the script would replace the whole branch.
-- About every two hours `bash now/save.sh search`. Write to the builder only if a unit isn't "0 with a fault, 0 only ...", at FAILED or STOPPED (with the last 30 lines of `/root/swarm/out.txt`). A fault is no reason to stop; repair nothing.
-- Ends when the builder says so, otherwise Jan 3, about 22:00 UTC: `touch /root/swarm/stop`, wait for STOPPED, save, report.
+All five are sent; nothing of them runs. Folders, if more are ordered: `/root/t1` at f78fcbf9c (the program), `/root/hand` at bdad724950 (the script); `bash now/start_spare.sh "FIRST END" ...` starts them and the hourly copies (`raw/hourly/`, only for a lost machine; the ones there now are finished jobs'). When a job says ALL PLAYED: `bash now/save.sh spare FIRST-END`, send the builder the commit and both sha256. Pause the search first.
 
 ## Finished earlier on this machine
 All reported and on this branch: `cleang` 1 to 20 (2,000 games, no fault), `cleann` 4 to 6 (300, no fault), `raw/copy` and `raw/judge` (not read here). Jan 1: speed of the fooling tests at da6f5c7f1, numbers in the log.
 
 ## What is only on this machine
-- The spare runs since the last hourly copy, and a unit of the search that isn't finished. Nothing else that matters: worktrees, programs, networks and the bench are made again by the scripts.
+- The unit of the search that isn't finished, and units since the last `save.sh search`. Nothing else that matters: worktrees, programs, networks and the bench are made again by the scripts.
 
 **On a new machine** (4 processors with AMX and VNNI), from a checkout of this branch:
-1. `git fetch origin claude/garchomp-track-1 claude/youthful-thompson-ap1qo2`, then `git worktree add --detach` for `/root/t1` at f78fcbf9c, `/root/hand` at bdad724950, `/root/g4search` at 19d07a6ae.
-2. Spare job, if not sent: `mkdir -p /root/spare/spare`, unpack `raw/hourly/hourly.switcher2.FIRST-END.{twin,seen}.txt.xz` of the jobs not sent there as `switcher2.FIRST-END.{twin,seen}.txt`, compare with `hourly.sums`, then `now/start_spare.sh` as after a restart.
-3. Then the search: `bash now/start_search.sh 2232` (or the first unit missing in `raw/cleanh/`).
-4. Keep one background command waiting (`now/watch_spare.sh DONE`, `now/watch_search.sh DONE 99`; DONE = jobs or units finished so far, in this machine's own files): a machine whose session is idle can go down. `save.sh` and `start_spare.sh` want `TRAIL`, the closing lines of a commit.
+1. `git fetch origin claude/youthful-thompson-ap1qo2`, `git worktree add --detach /root/g4search 19d07a6ae`.
+2. `bash now/start_search.sh N`, N the first unit missing in `raw/cleanh/`.
+3. Keep one background command waiting (`now/watch_spare.sh DONE`, `now/watch_search.sh DONE 99`; DONE = jobs or units finished so far, in this machine's own files): a machine whose session is idle can go down. `save.sh` and `start_spare.sh` want `TRAIL`, the closing lines of a commit.
 
 **Rules that bind here:** `candidate/tracks/README.md`, "Never". Push to this branch only, no pull request, no merge, no force; messages only to the builder's session.
 
