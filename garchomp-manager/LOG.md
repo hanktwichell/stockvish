@@ -1367,3 +1367,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Read before any game:** `candidate/tracks/port/README.md` (dcd0d1725). Of 6,548 replies 66% are seen whole, 25% in part, 9% useless. No wrong reading in about 188,000 Showdown places (builder's count); with nothing hidden it plays the old form's games bit for bit (80 games).
 - **Order, agreed:** the gain check first, on all ten machines (16,000 games, seeds 910111 and 910112, middle +3 or the track ends), then copy and switcher in the new form (seeds 910042, 910043, lower end -1). The old copy stage is stopped unread.
 - **Builder expects** +5 (0 to 9), 80% that it goes on, 55% that both strangers then hold. Nothing changes after this.
+
+## 2027-01-01 01:55: a leak closed before the gain check
+- Track 1 read the builder's code: g3's own belief about the kind of player and its memory of turn 1 still got the exact choice, in both arms; and the twin got no log at all. Both put right before any counted game (3024829c5). Leak test: what the log hides is swapped for another choice that looks the same; 80 of 80 games stay alike in both arms (builder's count).
+- Rule, sizes, seeds and bars unchanged. The twin differs slightly from the drawer stage's. Start about 02:00, half an hour late.
