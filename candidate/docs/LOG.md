@@ -3897,3 +3897,7 @@ Track 5's machine has played runs 456 to 479 (its commit `72d416a32`; 2,400 game
 
 ## 12:05: runs 384 to 399 of `copy2` played on track 5's machine, ordered into part 4
 Its commit `0c0818a24`, 1,600 games a file, checksums the same here, unread. Helper 4's machine has got faster again (96 minutes for its last 16 runs) and stands in runs 368 to 383, so they are still in time. Part 0 is complete (11:52).
+
+
+## 12:06: the split of `switcher2`, a tool for it
+[`split.py`](../tracks/port/split.py) takes the speeds measured in `copy2` and looks for the earliest end at which the four free machines (tracks 2, 3, 4, 5) have each job done half an hour before the slower part wants it. With the speeds so far: all parts done after 9.9 hours, where the slowest part alone would need 16. The split itself is written here, with the final speeds, before the first game of `switcher2`, and only if `copy2` holds.
