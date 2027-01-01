@@ -1,0 +1,196 @@
+|t:|1798764090
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1955
+|player|p2|Opponent|101|1848
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|teampreview|4
+|
+|t:|1798764098
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798764101
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Charizard|move: Protect
+|-damage|p2a: Farigiraf|83/100
+|move|p1a: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-damage|p2a: Farigiraf|21/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|45/100|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|157/204|[from] Recoil
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Farigiraf|51/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|169/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798764103
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Farigiraf|Hyper Voice|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Rillaboom|126/204
+|move|p1a: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1a: Rillaboom|87/204|[from] Recoil
+|move|p2b: Charizard|Heat Wave|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798764105
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Charizard|atk|1
+|turn|3
+|
+|t:|1798764107
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Incineroar|Fake Out|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p1b: Sneasler|Rock Slide|p2b: Charizard|[spread] 
+|-activate|p2a: Whimsicott|move: Protect
+|-activate|p2b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798764110
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Charizard|Heat Wave|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|106/172
+|move|p1a: Incineroar|Flare Blitz|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|-status|p2a: Whimsicott|brn
+|-damage|p1a: Incineroar|51/172|[from] Recoil
+|move|p2a: Whimsicott|Moonblast|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Incineroar|61/172|[from] Grassy Terrain
+|-heal|p2a: Whimsicott|6/100 brn|[from] Grassy Terrain
+|-damage|p2a: Whimsicott|1/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798764112
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p2b: Charizard|Heat Wave|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-damage|p1b: Sneasler|30/187
+|faint|p1a: Incineroar
+|
+|-weather|none
+|-heal|p2a: Whimsicott|6/100 brn|[from] Grassy Terrain
+|-heal|p1b: Sneasler|41/187|[from] Grassy Terrain
+|-damage|p2a: Whimsicott|1/100 brn|[from] brn
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798764112
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|turn|6
+|
+|t:|1798764115
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Whimsicott|Encore|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2b: Charizard|Heat Wave|p1a: Floette|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Floette|131/173
+|
+|-damage|p2a: Whimsicott|0 fnt|[from] brn
+|faint|p2a: Whimsicott
+|upkeep
+|
+|t:|1798764116
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|7
+|
+|t:|1798764118
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Sneasler|Rock Slide|p2b: Charizard|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-supereffective|p2b: Charizard|2
+|-damage|p2b: Charizard|4/100
+|move|p1a: Floette|Dazzling Gleam|p2a: Regidrago|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|upkeep
+|turn|8
+|
+|t:|1798764120
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|win|StockvishMetagross

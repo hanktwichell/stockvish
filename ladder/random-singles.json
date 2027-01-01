@@ -1,7 +1,37 @@
 {
  "about": "Random singles ladder games, newest first. Written by ladder/record-random.js.",
- "updated": "2027-01-01T00:39:12.321Z",
+ "updated": "2027-01-01T00:49:39.095Z",
  "games": [
+  {
+   "room": "battle-gen9randombattle-2737198925",
+   "date": "2027-01-01T00:40:50Z",
+   "result": "win",
+   "turns": 20,
+   "version": "ditto-singles-1.6",
+   "bot": "StockvishDitto",
+   "rating": 2342,
+   "ratingAfter": 2349,
+   "oppRating": 2070,
+   "opp": "c204c8693f",
+   "oppBot": null,
+   "ourTeam": [
+    "Volcarona",
+    "Ursaring",
+    "Iron Crown",
+    "Sceptile"
+   ],
+   "oppTeam": [
+    "Ditto",
+    "Sudowoodo",
+    "Gastrodon",
+    "Zacian",
+    "Registeel",
+    "Kyogre"
+   ],
+   "decisions": 23,
+   "missed": 0,
+   "replay": "https://replay.pokemonshowdown.com/gen9randombattle-2737198925"
+  },
   {
    "room": "battle-gen9randombattle-2737197849",
    "date": "2027-01-01T00:37:27Z",
@@ -59,6 +89,37 @@
     "Oranguru"
    ],
    "decisions": 10,
+   "missed": 0,
+   "replay": null
+  },
+  {
+   "room": "battle-gen9randombattle-2737194873",
+   "date": "2027-01-01T00:28:04Z",
+   "result": "loss",
+   "turns": 70,
+   "version": "ditto-singles-1.6",
+   "bot": "StockvishDitto",
+   "rating": 2375,
+   "ratingAfter": 2342,
+   "oppRating": 2109,
+   "opp": "2b3551ad2b",
+   "oppBot": null,
+   "ourTeam": [
+    "Komala",
+    "Primarina",
+    "Dragalge",
+    "Minun",
+    "Whiscash",
+    "Gouging Fire"
+   ],
+   "oppTeam": [
+    "Avalugg-Hisui",
+    "Exeggutor",
+    "Latios",
+    "Glastrier",
+    "Zamazenta-Crowned"
+   ],
+   "decisions": 86,
    "missed": 0,
    "replay": null
   },
