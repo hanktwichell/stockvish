@@ -38,8 +38,15 @@ A new session can take over from here. Rules: `candidate/tracks/README.md`, all 
 - **Hourly copy** of the unfinished files (order of Jan 1, 18:19 UTC), to `candidate/tracks/6/raw/hourly/`: `/root/hourly.sh` is `candidate/tracks/port/hourly.sh` at `1d5d3fa2d89a848d946aab1a79e577b88e560e07`. `rm -f /root/hourly.stop`, set `TRAIL` to the closing lines of a commit, then `setsid nohup bash /root/hourly.sh track:6 "/root/t1port/switcher2/switcher2.9.*" > /root/hourly.txt 2>&1 < /dev/null &`. Only for a lost machine; what is read in the end is the runner's own file.
 - **Spare runs:** track 4's machine plays runs 4564 to 4719 (156) for part 9, wanted about 22:30 UTC. The builder sends the command that adds them to my files; the program is not stopped. Check the script and the checksums, run it, send the builder its output and the last status line. If my program has already begun those runs, my own count stands.
 
+## After my part: 44 runs for helper 4 (order of Jan 1, 19:25 UTC; plan in `candidate/docs/LOG.md` at `8eda3d9595`)
+Runs 2164 to 2207, wanted before 23:45 UTC. Queued at 19:26, starts by itself after `ALL DONE` (`/root/hand`: `git worktree add --detach /root/hand bdad724950`):
+
+    setsid nohup bash -c 'until grep -q "ALL DONE" /root/t1port/switcher2/switcher2.9.status; do sleep 15; done; sleep 30; CHUNK=48 bash /root/hand/candidate/tracks/port/spare.sh /home/user/vgc-engine/candidate/tracks/port switcher2 2164 2208 /root/spare' > /root/spare4.txt 2>&1 < /dev/null &
+
+It must say "same program ...". Watch `/root/spare4.txt`. After "ALL PLAYED", at once: the two `.xz` from `/root/spare/spare/`, unopened, into `candidate/tracks/6/raw/spare/`, commit, push, message the builder the commit and the two sha256. The hourly copy also covers this job (second pattern `"/root/spare/spare/switcher2.2164-2208.*.txt"`).
+
 ## At `ALL DONE` (the status file; only then does the branch hold the same bytes)
-1. One message to the builder. 2. `touch /root/hourly.stop`. 3. The fault search again, with the command below.
+1. One message to the builder. 2. The spare job above. 3. `touch /root/hourly.stop`. 4. The fault search again, with the command below.
 
 ## The fault search (paused for `switcher2`)
 `g4` against itself; units 1601 to 1800; done and pushed unopened: **1601 to 1610**, all "0 with a fault, 0 only a hidden trap or seal". Next: 1611. Stopped with `touch /root/swarm/stop` ("cleanh: STOPPED before unit 1611"; the script removes the stop file when it starts). Worktree `/root/g4search`, detached at `79babcf769e4e315963d8720b8d3d0ac1a918449`:
