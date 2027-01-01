@@ -745,3 +745,15 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   without AMX, Elo 1911 ± 22. `versus/results/tyranitar40`, `41`. Versus says the hidden drop from v1.6 is within chance.
 - Meaning: v1.15 needs roughly 4 points to draw level. If the new networks win but v1.15 still trails, preview or hidden information is a possible next
   place to look (not shown). The screens' reading rule is unchanged.
+
+## 2027-01-01: both screens failed; js.net and mr.net dropped
+- Against v1.14, 800 games each on the same games at 2 s: `js.net` + `mr.net` 48.6% ± 3.1, `mr.net` alone 48.2% ± 3.1, difference +0.4 ± 4.0. By the
+  rule fixed beforehand neither goes on. Both networks dropped; v1.14 stays on both ladders. Lesson: lower log loss again did not win games.
+
+## 2027-01-01: look for where the Salamence v1.7 games are lost (about 04:05 UTC)
+- Hint from `tyranitar40` (open), `41` (hidden): the middle of both engines' own win chances at turn 1, before any move, already gives Salamence 54.2%
+  hidden / 52.3% open, against 54.6 / 53.4 won, and barely drifts afterwards. Points at team preview; not proof, as both engines are optimistic.
+- Test: `S/w19/pre.sh` replays the recorded fours and leads of all 4,275 games with the same player on both sides, everything known, 100 ms a move, once
+  with our player and once with Salamence's.
+- Reading: teams are played both ways round, so equal previews give 50%. Both players clearly above 50% for Salamence's picks, near the match's own
+  share: preview is the main loss and v1.15 works on preview. Near 50%: it is the turns or hidden information.
