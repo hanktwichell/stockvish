@@ -4147,3 +4147,10 @@ The manager (23:35) finds the section in `FINAL_TEST_DETAILS.md` good, but it lo
 
 - **Final test's trial, closed.** Track 2 (23:34, reader of `5599dbbacc`): all eight matches 1 unit each, 32 games counted and 2 void; bar 3 "6 5 5", 64 and 2 void; bar 4 "4", 16. 317, 285 and 57 moves of ours, no fault, nothing hidden, slowest 2,295 ms, preview 6,890 ms, "clean". The unknown program file is named, and the real test would have refused it before its first game. Its folders with the games are deleted unopened, as agreed. Outputs: `candidate/tracks/2/raw/final_trial/reread.txt` on track 2's branch, `f49c21fc3e`. Not tried with real games: the question before a unit's first game inside `play.sh` and `meet.sh`; `madeup.py` covers the reader's side of it.
 - **[`../tracks/port/real/WHO.md`](../tracks/port/real/WHO.md):** who plays what in the reader's real test, with every command, written before any score of `switcher2`. Runner `c89866a7a3`, compared: none of its files has changed since the manager's go. New: `watch/gather_real.sh` collects the forty runs unopened; tried on a made-up GitHub (whole: takes it; a game short, a part not done: refuses).
+
+**23:44 UTC, Jan 1: both programs that read a result are tried on made-up ones in their newest form; `switcher2` part 8 done.**
+
+- **Final test's reader, `final/madeup.py`:** first run 74 of 75 right, one wrong: "bar 3: a game of one arm begun twice: listed". **The case was wrong, not the reader:** it listed the start rightly as "str s13 unit 3" (bars 3 and 4 name the opponent too), my pattern had left the opponent out. Pattern mended, whole set again: **75 of 75, ALL AS IT MUST.** Nothing in `read.py` changed.
+- **`g4`'s strength test and the clean games, `match/madeup.py`:** 26 of 26 right, with the new questions before a unit's first game.
+- **`cleanq` (`g4` without tiles, machine 0):** unit 2051 clean (slowest move 2,368 ms, preview 7,012 ms): **47 counted units, 4,700 games, no fault.** Goes on from 2052.
+- **`switcher2` part 8 (helper 8): ALL DONE 23:38.** Three of ten parts are done (4, 8, 9). No score read.
