@@ -479,3 +479,7 @@ Until now measured only by our own search (4,000 lines almost as good as 32,000)
   **Rule now**: eight times the lines bringing less than 0.1 points a choice, or a range that holds nothing, means that four times more on top brings less still (each doubling has brought less than the one before): more computing is not asked for. 0.1 or more with its range above nothing: 25,600 against 6,400 is run over a night, by the rule above.
 - `rep3` was cut off by the machine going down at 16:13 UTC, 7,260 s into its 10,800; its 7,607 choices are kept, unread, and the remaining 3,540 s are run from the first game not surely finished (`rep3b.sh`, from 17:55 UTC). Same rule.
 - **Zoroark's people model, second try** (its message, 17:49 UTC): +0.256 ±0.120 points a choice over 1.6, where 0.3 was asked: no large lever, kept there as a small gain. `own.5` +0.14 ±0.08 in the same run. It needs no independent run from here.
+
+### Longer thinking does not choose better against people (Jan 1, 18:50 UTC)
+
+`rep3`, 10,956 choices of 1,370 games rated 1800 and above: **800 lines less 6,400: +0.042 ±0.081** points a choice, another choice one time in four. Eight times the lines brings 0.04 at the very most. By the rule more computing is not asked for, and 25,600 is not run. (The judge is of our own family and looks 150 lines ahead: what only a deep search sees, it may miss.)
