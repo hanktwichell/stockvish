@@ -4069,3 +4069,14 @@ The go waits for the trial on a machine with AMX and for the manager's own made-
 - Helper 3 added 1740 to 1783 at 21:35 (both sums right, 880 games an arm, program not stopped).
 - Track 3's runs 2208 to 2359 for part 4 (commit 6ccab94d23, done 22:04): complete, 3,040 games an arm, sums `8e3f5974`, `f6cb27d7`, nothing in the error file; ordered into helper 4's files. Track 3 plays 2188 to 2207 now.
 - Fault search on machine 0: unit 2046 without a fault (slowest move 2,015 ms), 42 units counted, 4,200 games.
+
+**22:05 UTC, Jan 1: one mended turn in the fault search, not written down until now.**
+Unit 2028 of `cleanq` (open sheets, played this afternoon) has one turn marked "mended": the
+position we had rebuilt allowed none of the choices Showdown offered, and the repair made since `g3` brought them
+together. The program searched, played `move 3, move 3 1` (probability 1), and Showdown refused nothing.
+The build before `g3` would have had no answer there, which is how the strength test's fault came about. So it is the repair
+at work, the first time in real games since it was built (none in `g3`'s 20,100, none in the 21,800 of `g4` before). Not a fault by the
+rule, and nothing to repair; what was wrong in the rebuilt position can't be said, since battle logs are kept only for games
+with a fault. `so_far.txt` has shown it since 3,400 games; I had overlooked it in my notes.
+
+**22:05 UTC, Jan 1: part 4 has runs 2208 to 2359.** Helper 4 added 3,040 games to each file (both sums right, program not stopped, error file empty).
