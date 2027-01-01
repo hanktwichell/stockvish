@@ -1,0 +1,146 @@
+|t:|1798816565
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2227
+|player|p2|Opponent|backersf|2042
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798816573
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798816576
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|83/100
+|cant|p2b: Sneasler|flinch
+|move|p1b: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798816577
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|turn|2
+|
+|t:|1798816579
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Arcanine|Head Smash|p2a: Salamence|[miss]
+|-miss|p1b: Arcanine|p2a: Salamence
+|
+|upkeep
+|
+|t:|1798816579
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798816582
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Arcanine|[spread] 
+|-activate|p1a: Raichu|move: Protect
+|-activate|p1b: Arcanine|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798816584
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|move|p2a: Salamence|Hyper Voice|p1a: Gholdengo|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Gholdengo|130/164
+|-damage|p1b: Arcanine|135/172
+|move|p2b: Basculegion|Last Respects|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|upkeep
+|
+|t:|1798816585
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|turn|5
+|
+|t:|1798816590
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Gholdengo|[spread] 
+|-activate|p1a: Gholdengo|move: Protect
+|-activate|p1b: Raichu|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798816593
+|move|p1b: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|upkeep
+|turn|7
+|
+|t:|1798816596
+|move|p2a: Salamence|Hyper Voice|p1a: Gholdengo|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-resisted|p1b: Raichu|1
+|-damage|p1a: Gholdengo|98/164
+|-damage|p1b: Raichu|102/137
+|move|p1b: Raichu|Zap Cannon|p2a: Salamence
+|-damage|p2a: Salamence|37/100
+|-status|p2a: Salamence|par
+|move|p1a: Gholdengo|Shadow Ball|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|-damage|p1a: Gholdengo|82/164|[from] item: Life Orb
+|
+|win|StockvishSalamence
