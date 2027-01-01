@@ -42,5 +42,21 @@ Players: 1.6; `own.5`; the model for 50%, 80% and all of the lines. Read: the be
 First run: seed 21, 75 minutes, `tools/against.sh`.
 In between: again with a model from many more games. A model learned from the first 10,000 games is used; the same reading is repeated at 50,000 only in that middle case.
 
+**First model and first run read (11:59 UTC, Jan 1).** `p1`, 10,093 games, three passes: on 18,985 held-out choices loss 1.2416 against the policy's 1.3921 (sharpened to fit), -0.1505 +-0.0120; its first choice is the person's 53.8% of the time, the policy's 50.1%. The gain shrinks as people get stronger: -0.20 below 1300, -0.087 +-0.014 at 2100 and above.
+Seen from play, with the person's hand guessed: 1.3304 against 1.4718 (-0.14 +-0.02).
+
+`against`, 7,997 choices of 306 games, points a choice less 1.6's own:
+
+| | all | 1500-1799 | 1800-2099 | 2100 and above |
+|---|---|---|---|---|
+| `own.5` | +0.04 +-0.11 | +0.03 | +0.13 | +0.00 |
+| model, half the lines | +0.11 +-0.11 | +0.17 | +0.27 | -0.02 |
+| model, 80% | **+0.17 +-0.12** | +0.15 | +0.37 | +0.08 +-0.20 |
+| model, all | +0.11 +-0.12 | +0.14 | +0.34 | -0.05 |
+| knowing the reply | +2.34 +-0.18 | | | |
+
+By the rule: the best, 80%, is +0.17 with a widened range of +-0.15: below 0.3, above nothing. **The middle case: not held, not dropped**; once more with a model from 50,000 games or more, and if that is again below 0.3, bet 1 is dropped as a large lever (what it then is worth may still go into a version).
+What it says so far: predicting people much better brought only a fourteenth of what knowing the reply would. And nothing shows at 2100 and above, where the engine plays. The split by rating was looked at afterwards, so it is a hint.
+
 ### Bet 2: a network that learns to play from what a player knows
 Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.
