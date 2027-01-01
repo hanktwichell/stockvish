@@ -1,0 +1,271 @@
+|t:|1798812574
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2323
+|player|p2|Opponent|169|2067
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, F|
+|teampreview|4
+|
+|t:|1798812583
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-fail|p2a: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p2a: Kangaskhan
+|-unboost|p2b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798812597
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798812613
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Torkoal|Eruption|p1a: Milotic|[spread] p1a
+|-activate|p1b: Gholdengo|move: Protect
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|145/202
+|move|p2b: Farigiraf|Thunderbolt|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|91/202
+|move|p1a: Milotic|Muddy Water|p2a: Torkoal|[spread] p2a,p2b
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|71/100
+|-damage|p2b: Farigiraf|88/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Milotic|103/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798812623
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|move|p2a: Torkoal|Eruption|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-resisted|p1b: Arcanine|2
+|-damage|p1a: Milotic|61/202
+|-damage|p1b: Arcanine|132/172
+|move|p2b: Farigiraf|Thunderbolt|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|7/202
+|move|p1a: Milotic|Muddy Water|p2a: Torkoal|[spread] p2a,p2b
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|41/100
+|-damage|p2b: Farigiraf|75/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Milotic|19/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798812632
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Farigiraf
+|-damage|p2b: Farigiraf|11/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|36/100|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldend|move: Trick Room
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Milotic|31/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798812643
+|move|p2a: Kangaskhan|Fake Out|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|111/172
+|cant|p1b: Arcanine|flinch
+|move|p1a: Milotic|Hypnosis|p2a: Kangaskhan
+|-status|p2a: Kangaskhan|slp|[from] move: Hypnosis
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|none
+|-heal|p1a: Milotic|43/202|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798812655
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Torkoal|Torkoal, L50, M|41/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|move|p1a: Milotic|Hypnosis|p2b: Sylveon
+|-status|p2b: Sylveon|slp|[from] move: Hypnosis
+|move|p1b: Arcanine|Head Smash|p2a: Torkoal|[miss]
+|-miss|p1b: Arcanine|p2a: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Milotic|55/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798812668
+|move|p1b: Arcanine|Extreme Speed|p2a: Torkoal
+|-damage|p2a: Torkoal|20/100y
+|move|p2a: Torkoal|Earth Power|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|cant|p2b: Sylveon|slp
+|move|p1a: Milotic|Muddy Water|p2b: Sylveon|[spread] p2a,p2b
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|0 fnt
+|-damage|p2b: Sylveon|92/100 slp
+|faint|p2a: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Milotic|67/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798812669
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100 slp
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|turn|8
+|
+|t:|1798812680
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|cant|p2b: Sylveon|slp
+|cant|p2a: Kangaskhan|slp
+|move|p1a: Milotic|Muddy Water|p2b: Sylveon|[spread] p2a,p2b
+|-damage|p2a: Kangaskhan|91/100 slp
+|-damage|p2b: Sylveon|84/100 slp
+|-unboost|p2a: Kangaskhan|accuracy|1
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Milotic|79/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798812688
+|cant|p2a: Kangaskhan|slp
+|-curestatus|p2b: Sylveon|slp|[msg]
+|move|p2b: Sylveon|Hyper Voice|p1b: Gholdengo|[spread] p1a,p1b
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Milotic|34/202
+|-damage|p1b: Gholdengo|122/164
+|move|p1a: Milotic|Hypnosis|p2b: Sylveon
+|-status|p2b: Sylveon|slp|[from] move: Hypnosis
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Milotic|46/202|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|turn|10
+|
+|t:|1798812694
+|switch|p2b: Farigiraf|Farigiraf, L50, M|36/100
+|-curestatus|p2a: Kangaskhan|slp|[msg]
+|move|p2a: Kangaskhan|Sucker Punch||[still]
+|-fail|p2a: Kangaskhan
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p1a: Milotic|Hypnosis|p2a: Kangaskhan|[miss]
+|-miss|p1a: Milotic|p2a: Kangaskhan
+|
+|-weather|none
+|-heal|p1a: Milotic|58/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798812701
+|move|p2b: Farigiraf|Helping Hand|p2a: Kangaskhan
+|-singleturn|p2a: Kangaskhan|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2a: Kangaskhan|Sucker Punch||[still]
+|-fail|p2a: Kangaskhan
+|
+|-heal|p1a: Milotic|70/202|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798812709
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kangaskhan|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|move|p2b: Farigiraf|Helping Hand|p2a: Kangaskhan
+|-singleturn|p2a: Kangaskhan|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Kangaskhan|Sucker Punch||[still]
+|-fail|p2a: Kangaskhan
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|0
+|
+|upkeep
+|turn|13
+|
+|t:|1798812714
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Kangaskhan|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|60/164
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|44/164
+|-hitcount|p1b: Gholdengo|2
+|move|p1a: Staraptor|Brave Bird|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|-damage|p1a: Staraptor|135/162|[from] Recoil
+|move|p1b: Gholdengo|Make It Rain|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Kangaskhan
+|-damage|p1b: Gholdengo|28/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798812715
+|switch|p2a: Sylveon|Sylveon, L50, F|84/100 slp
+|turn|14
+|
+|t:|1798812717
+|switch|p1a: Milotic|Milotic, L50, M|70/202
+|cant|p2a: Sylveon|slp
+|move|p1b: Gholdengo|Shadow Ball|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|-damage|p1b: Gholdengo|12/164|[from] item: Life Orb
+|
+|win|StockvishSalamence
