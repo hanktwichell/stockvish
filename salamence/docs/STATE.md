@@ -39,8 +39,7 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-No test on this machine (01:46 Jan 1). **Waiting for:** Dragonite v1.17 v Salamence v1.7 (closed, being played at Versus); Garchomp's January 1 check on 20 times more self-play; v1.7's Fake Out round on the ladder.
-v1.8 is not started (Next steps 5).
+No test on this machine (01:46 Jan 1). **Waiting for:** Dragonite v1.17 v Salamence v1.7 (closed, being played at Versus); Garchomp's January 1 check on 20 times more self-play; v1.7's Fake Out round on the ladder. v1.8 is not started (Next steps 4).
 
 ### Finished (LOG.md has each)
 - **v1.7 v v1.6 with closed sheets** (ended 22:12 Dec 31, same 2,000 sets): 1,077 sets, 53.85% ± 1.9 (games 52.4%); no refused choice, crash or time-out. Open minus closed, paired by set, +0.7 ± 2.7: sheets aren't shown to matter.
@@ -96,8 +95,7 @@ v1.8 is not started (Next steps 5).
 1. Watch v1.7's ladder results and report them to the owner, with the number of opponents.
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
-4. **v1.7:** it is on both ladders; follow its results.
-5. **v1.8: no promising direction now, nothing started.** One lead, for the ladder only: the look at 0.6 in the preview (Dragonite v1.17: 618-582 v their v1.16; 13 opponents on their ladder correlation). Our own simulator trial failed (48.5% ± 1.5), so only ladder results or a Versus match of v1.17 v our v1.7 would reopen it.
+4. **v1.8: no promising direction now, nothing started.** One lead, for the ladder only: the look at 0.6 in the preview (Dragonite v1.17: 618-582 v their v1.16; 13 opponents on their ladder correlation). Our own simulator trial failed (48.5% ± 1.5), so only ladder results or a Versus match of v1.17 v our v1.7 would reopen it.
   Before that: Neither more self-play from `r8` nor a retrained wide preview is started: Garchomp did both (flat by round 8; their `w4` at preview 50.43% ± 0.69), declined the split and don't train on. Waiting for their check,
    due Jan 1, on whether about 20 times more self-play is worth it (their reckoning: 900 machine-hours, odds 1 in 6 of 1.5 points or more). Also **don't repeat** a wide battle network in 8 bits (failed, seeds 9704, 9707). LOG.md has what else they rule out.
 
