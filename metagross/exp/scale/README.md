@@ -136,3 +136,8 @@ Now they take the 8-bit numbers (`Bytes::tiles`, the same results to the last bi
 - `TILES=1 match.sh`: `q128` against n122 at equal time with tiles, 400 ms, 2,000 games, seed 103. 50.5% or more: v0.5 is offered. Less: not offered for this machine until it is faster.
 
 **Result (Jan 1, 00:47 UTC): failed. 50.0% ± 1.8 (49.2 and 50.8): v0.5 is not offered yet.** With tiles the gain in judging is still eaten by the cost. Twelve full-time games of the same build with tiles against Salamence v1.3: 7-5, no faults. Next: where the time goes with tiles.
+
+**Made faster (Jan 1, 2027), same numbers** (`netcheck` unchanged on 3,000 positions, PyTorch within 1e-6): buffers kept between calls, a block of weights used for all rows before the next, sums written straight where they are needed, pair facts four heads at a time.
+`q128` with tiles 33.5 µs a position against n122's 26 (1.3 times; 1.5 in the failed match, 1.9 before), without tiles 42 against 34 (1.25 times). Whole games at 300 steps took 1.3 times as long before the last of these changes.
+
+**Second try (rule written before it starts):** `TILES=1 match.sh`, seed 104, **4,000 games**, twice as many as before because it is a second try. 50.5% or more: v0.5 is offered. Less: closed for this machine, no third try with this network at this cost.

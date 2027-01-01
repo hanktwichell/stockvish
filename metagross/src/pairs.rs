@@ -52,8 +52,8 @@ pub struct Pairs {
     /// What species, ability, item and move add to a set's first layer.
     tab: [Vec<f32>; 4],
     st1: Lin, st2: Lin, inp: Lin, gin: Lin,
-    /// A pair's facts to a weight a layer and head: [fact][layer·H + head].
-    edge: Vec<f32>,
+    /// A pair's facts to a weight a layer and head: for four layer·H + head at a time, the `E` facts, each head's weight four times over.
+    edge: Vec<[f32; 16]>,
     /// The bias of a pair of places: [layer][head][i][j], sixteen a row.
     rel: Vec<[f32; 16]>,
     layers: Vec<Layer>, lnf: Ln, v1: Lin, v2: Vec<f32>,
@@ -164,7 +164,7 @@ impl Pairs {
         let mut at = 0; let mut tab: Vec<Vec<f32>> = vec![];
         for k in ["emb_species", "emb_ability", "emb_item", ""] {
             let (n, e) = if k.is_empty() { fold("emb_move", "move_static")? } else { let (d, e) = get(&format!("{k}.weight"))?; (d[1], e) };
-            tab.push(through(n, &e, &s1w[at * ST..(at + n) * ST], ST)); at += n;
+            let mut r = through(n, &e, &s1w[at * ST..(at + n) * ST], ST); r[..ST].fill(0.0); tab.push(r); at += n;
         }
         if s1w.len() != (at + 32) * ST { return Err(format!("{path}: st1 has the wrong shape")); }
         let (gw, gb) = two("gin")?; let mut g64 = gw; g64.resize(64 * D, 0.0);
@@ -175,11 +175,13 @@ impl Pairs {
             let k = if i == j { 6 } else { (match (fi, fj) { (false, false) => 0, (false, true) => 2, (true, _) => 4 }) + !same as usize };
             rel[(l * H + h) * T + i][j] = r[(l * H + h) * 7 + k];
         } } } }
+        let ew = tr("edge.weight")?; let heads = rd[0] * H;
+        let edge = (0..heads / 4).flat_map(|i| { let ew = &ew; (0..E).map(move |k| std::array::from_fn(|q| ew[k * heads + 4 * i + q / 4])) }).collect();
         let mut layers = vec![];
         for l in 0..rd[0] { layers.push(Layer { ln1: ln(&format!("ln1.{l}"))?, qkv: l2(&format!("qkv.{l}"))?, o: l2(&format!("o.{l}"))?, ln2: ln(&format!("ln2.{l}"))?, ff1: l2(&format!("ff1.{l}"))?, ff2: l2(&format!("ff2.{l}"))? }) }
         let (pw, pb) = two("p1")?; let (pe, pmv) = fold("pol_move", "pol_static")?;
         let row = |a: usize, n: usize| pw[a * PH..(a + n) * PH].to_vec();
-        Ok(Pairs { tab: tab.try_into().unwrap(), st1: mk(s1w[at * ST..].to_vec(), s1b), st2: l2("st2")?, inp: mk(tr("inp.weight")?, vec![0.0; D]), gin: mk(g64, gb), edge: tr("edge.weight")?, rel, layers, lnf: ln("lnf")?,
+        Ok(Pairs { tab: tab.try_into().unwrap(), st1: mk(s1w[at * ST..].to_vec(), s1b), st2: l2("st2")?, inp: mk(tr("inp.weight")?, vec![0.0; D]), gin: mk(g64, gb), edge, rel, layers, lnf: ln("lnf")?,
             v1: l2("v1")?, v2: get("v2.weight")?.1, ps: row(0, D), own: row(D, D), foe: row(2 * D, D), pg: row(3 * D, D), pm: through(pe, &pmv, &row(4 * D, pe), PH), pf: row(4 * D + pe, OF), pb, p2: two("p2")? })
     }
 
@@ -203,8 +205,9 @@ impl Pairs {
         self.st1.go(r8, xs, xh, s, exact);
         for (r, &(p, t)) in mons.iter().enumerate() {
             let o: &mut [f32; ST] = (&mut s[r * ST..(r + 1) * ST]).try_into().unwrap();
-            for k in 0..7 { let i = fs[p].ids[t][k] as usize; if i > 0 { let e: &[f32; ST] = self.tab[k.min(3)][i * ST..(i + 1) * ST].try_into().unwrap(); for q in 0..ST { o[q] += e[q] } } }
-            for v in o.iter_mut() { *v = v.max(0.0) }
+            // row 0 of every table, nothing, is made zero on loading
+            let e: [&[f32; ST]; 7] = std::array::from_fn(|k| { let i = fs[p].ids[t][k] as usize; self.tab[k.min(3)][i * ST..(i + 1) * ST].try_into().unwrap() });
+            for q in 0..ST { o[q] = (o[q] + e[0][q] + e[1][q] + e[2][q] + e[3][q] + e[4][q] + e[5][q] + e[6][q]).max(0.0) }
         }
         self.st2.quick(r8, s, xh, xq, a, Put::Set, exact);
         self.inp.quick(r8, xa, xh, xq, a, Put::Add, exact);
@@ -225,17 +228,20 @@ impl Pairs {
             for i in 0..2 { h[row(p, 5 * i + 4) * D..][..D].copy_from_slice(&go[(2 * p + i) * D..(2 * p + i + 1) * D]) }
             let b = &mut bias[p * nl * H * T..(p + 1) * nl * H * T];
             b.copy_from_slice(&self.rel);
-            for t in 0..8 { if f.ids[t][0] == 0 { continue; } for o in 0..4 {
-                let u = if t < 4 { o + 4 } else { o };
-                if f.ids[u][0] == 0 { continue; }
-                let x = |k: usize| f.x[t][64 + 4 * k + o];
-                let ko = |r: f32| ((1.0 - 0.925 / r.max(1e-3)) / 0.15).clamp(0.0, 1.0);
-                let e = [x(0), x(1), x(2), x(3), x(4), ko(2.0 * x(1)), ko(2.0 * x(3))];
-                debug_assert!(e.len() == E);
-                let mut w = [0f32; 8 * H];
-                for k in 0..E { if e[k] != 0.0 { for (a, c) in w[..nl * H].iter_mut().zip(&self.edge[k * nl * H..(k + 1) * nl * H]) { *a += e[k] * c } } }
-                for (i, a) in w[..nl * H].iter().enumerate() { b[i * T + tok(t)][tok(u)] += a }
-            } }
+            for t in 0..8 {
+                if f.ids[t][0] == 0 { continue; }
+                // its facts about the four opposite (an empty place's are all zero), each row four times over: four heads' sums at once
+                let x = |k: usize| -> [f32; 4] { f.x[t][64 + 4 * k..68 + 4 * k].try_into().unwrap() };
+                let ko = |r: [f32; 4]| r.map(|r| ((1.0 - 0.925 / (2.0 * r).max(1e-3)) / 0.15).clamp(0.0, 1.0));
+                let e: [[f32; 4]; E] = [x(0), x(1), x(2), x(3), x(4), ko(x(1)), ko(x(3))];
+                let e: [[f32; 16]; E] = e.map(|r| std::array::from_fn(|i| r[i % 4]));
+                let (tt, from) = (tok(t), if t < 4 { 5 } else { 0 });
+                for (i, g) in self.edge.chunks_exact(E).enumerate() {
+                    let mut w = [0f32; 16];
+                    for k in 0..E { for q in 0..16 { w[q] += e[k][q] * g[k][q] } }
+                    for q in 0..4 { let o: &mut [f32; 4] = (&mut b[(4 * i + q) * T + tt][from..from + 4]).try_into().unwrap(); for u in 0..4 { o[u] += w[4 * q + u] } }
+                }
+            }
         }
         let (y, qkv, mix, ff) = (take(y, up(r10) * D), take(qkv, up(r10) * 3 * D), take(mix, up(r10) * D), take(ff, up(r10) * 2 * D));
         for (n, l) in self.layers.iter().enumerate() {

@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2026-12-31 23:35 UTC
+Updated: 2027-01-01 01:16 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -10,7 +10,7 @@ is no v1.0. Opponent memory helps against Salamence v1.1, v1.2 and v1.3 (+8 to +
 Memory on open sheets: not shown. A better-weighed team preview: not shown. Expecting people's choices: not shown.
 Teaching the network the search's own judgement: no gain. A larger network does not learn it either. The parts of the memory apart: nothing to change.
 v0.4 on the ladder: Team S 151-99 (v0.3 141-109; rating fit -89 ± 85 against v0.3), Team A 110-140 (v0.3 154-97; -91 ± 80; one strong opponent beat it 54-12): it may be weaker than v0.3. The third round is being played. The integrator posts results on PR 3 (read them with `gh api`; no events arrive here).
-**Running for v0.5:** `nets/q128.bin`, a network of a new design in 8-bit numbers, beat n122 at equal time: 52.7% ± 1.8, then 52.5% ± 1.3 over 4,000 new games. Full time against Salamence v1.3 52.8%, +5.2 [-0.1, +10.5] against v0.3, no faults: passed. The ladder machine has AMX since Dec 31, so last: `TILES=1 bash exp/scale/match.sh data/scale/q128.bin q128t 103 1000` (2,000 games, 50.5% or more; nothing heavy beside it), then a few games of the final build, then PR 3.
+**Running for v0.5:** `nets/q128.bin`, a network of a new design in 8-bit numbers, beat n122 at equal time: 52.7% ± 1.8, then 52.5% ± 1.3 over 4,000 new games. Full time against Salamence v1.3 52.8%, +5.2 [-0.1, +10.5] against v0.3, no faults: passed. The ladder machine has AMX since Dec 31, where n122 is faster: with AMX 50.0% ± 1.8 (seed 103), failed. Made faster since (1.3 times n122's cost). Running: `TILES=1 bash exp/scale/match.sh data/scale/q128.bin q128t 104 2000` (4,000 games; 50.5% or more: a few games of the final build, then PR 3; less: no third try; same command again after a 2 h stop; nothing heavy beside it).
 v0.3 has a rare Imprison fault (illegal answers), mended in v0.4.
 
 ## Versions
