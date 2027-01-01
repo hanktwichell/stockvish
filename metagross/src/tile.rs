@@ -140,6 +140,16 @@ pub fn bytes() -> bool {
         { false }
     })
 }
+/// What becomes of a layer's sums: written, written with negatives as zero, or added to what is there.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Put { Set, Relu, Add }
+#[cfg(target_arch = "x86_64")]
+#[inline]
+#[target_feature(enable = "avx512f")]
+unsafe fn put(o: *mut f32, v: std::arch::x86_64::__m512, how: Put) {
+    use std::arch::x86_64::*;
+    _mm512_storeu_ps(o, match how { Put::Set => v, Put::Relu => _mm512_max_ps(v, _mm512_setzero_ps()), Put::Add => _mm512_add_ps(_mm512_loadu_ps(o), v) })
+}
 /// Whether the tiles have the 8-bit product (bit 25).
 #[cfg(target_arch = "x86_64")]
 #[allow(unused_unsafe)]
@@ -156,51 +166,63 @@ impl Bytes {
         Bytes { n, m, w: lined(&p), s, t, b: b.to_vec() }
     }
     /// `rows` rows of `n` numbers in, `rows` of `m` out. Only where `bytes()`.
-    pub fn go(&self, rows: usize, x: &[f32], xq: &mut Vec<u8>, out: &mut [f32]) {
+    pub fn go(&self, rows: usize, x: &[f32], xq: &mut Vec<u8>, out: &mut [f32], how: Put) {
         let (n, m) = (self.n, self.m);
         assert!(bytes() && x.len() >= rows * n && out.len() >= rows * m);
         if xq.len() < rows * n { xq.resize(rows * n, 0) }
         #[cfg(target_arch = "x86_64")]
         // SAFETY: as below, and `whole()` says the tiles have the 8-bit product
-        if rows >= 8 && n % 64 == 0 && whole() { return unsafe { self.tiles(rows, x, xq, out) }; }
-        self.words(rows, x, xq, out)
+        if rows >= 8 && n % 64 == 0 && whole() { return unsafe { self.tiles(rows, x, xq, out, how) }; }
+        self.words(rows, x, xq, out, how)
     }
-    /// `go` by the tiles; `xq` holds `rows * n`.
+    /// `go` by the tiles; `xq` holds `rows * n`. Up to 32 rows by 32 outputs at a time, block of outputs by block, so that a block's weights stay in the nearest cache for all rows.
     #[cfg(target_arch = "x86_64")]
     #[target_feature(enable = "avx512f,avx512bw")]
-    unsafe fn tiles(&self, rows: usize, x: &[f32], xq: &mut [u8], out: &mut [f32]) {
+    unsafe fn tiles(&self, rows: usize, x: &[f32], xq: &mut [u8], out: &mut [f32], how: Put) {
         use std::arch::x86_64::*;
         let (n, m) = (self.n, self.m);
-        let mut lo = [(0f32, 0f32); 16];
-        // 0, 1 sums and 2 inputs of sixteen rows; 3, 4, 5 the same of the rows left over; 6, 7 weights
-        let (mut mine, mut was) = (ours(), Cfg([0; 64]));
-        if rows % 16 > 0 { for t in 3..6 { mine.0[48 + t] = (rows % 16) as u8 } }
-        asm!("sttilecfg [{w}]", "ldtilecfg [{m}]", w = in(reg) &mut was, m = in(reg) &mine, options(nostack));
+        let mut lo = [(0f32, 0f32); 256];
+        // sums 0, 1 (first sixteen rows) and 2, 3 (the next), inputs 4 and 5, weights 6 and 7
+        let (full, mut was) = (ours(), Cfg([0; 64]));
+        asm!("sttilecfg [{w}]", w = in(reg) &mut was, options(nostack));
         #[repr(C, align(64))]
-        struct Sums([i32; 512]);
-        let mut z = Sums([0; 512]);
-        for r0 in (0..rows).step_by(16) {
-            let k = 16.min(rows - r0);
-            for r in 0..k { lo[r] = spread(x.as_ptr().add((r0 + r) * n), n, xq.as_mut_ptr().add((r0 + r) * n)) }
-            for c in (0..m).step_by(32) {
-                let w = (self.w.as_ptr() as *const i8).add(c * n);
-                let q = xq.as_ptr().add(r0 * n);
-                if k == 16 {
-                    asm!("tilezero tmm0", "tilezero tmm1", options(nostack, nomem));
-                    for i in 0..n / 64 { asm!("tileloadd tmm2, [{a} + {n}*1]", "tileloadd tmm6, [{b} + {s}*1]", "tileloadd tmm7, [{d} + {s}*1]", "tdpbusd tmm0, tmm2, tmm6", "tdpbusd tmm1, tmm2, tmm7",
-                        a = in(reg) q.add(64 * i), n = in(reg) n, b = in(reg) w.add(2048 * i), d = in(reg) w.add(2048 * i + 64), s = in(reg) 128usize, options(nostack, readonly)); }
-                    asm!("tilestored [{t} + {s}*1], tmm0", "tilestored [{u} + {s}*1], tmm1", t = in(reg) z.0.as_mut_ptr(), u = in(reg) z.0.as_mut_ptr().add(16), s = in(reg) 128usize, options(nostack));
-                } else {
-                    asm!("tilezero tmm3", "tilezero tmm4", options(nostack, nomem));
-                    for i in 0..n / 64 { asm!("tileloadd tmm5, [{a} + {n}*1]", "tileloadd tmm6, [{b} + {s}*1]", "tileloadd tmm7, [{d} + {s}*1]", "tdpbusd tmm3, tmm5, tmm6", "tdpbusd tmm4, tmm5, tmm7",
-                        a = in(reg) q.add(64 * i), n = in(reg) n, b = in(reg) w.add(2048 * i), d = in(reg) w.add(2048 * i + 64), s = in(reg) 128usize, options(nostack, readonly)); }
-                    asm!("tilestored [{t} + {s}*1], tmm3", "tilestored [{u} + {s}*1], tmm4", t = in(reg) z.0.as_mut_ptr(), u = in(reg) z.0.as_mut_ptr().add(16), s = in(reg) 128usize, options(nostack));
-                }
-                for h in [0, 16] {
-                    let (s, t, b) = (_mm512_loadu_ps(self.s.as_ptr().add(c + h)), _mm512_loadu_ps(self.t.as_ptr().add(c + h)), _mm512_loadu_ps(self.b.as_ptr().add(c + h)));
-                    for r in 0..k {
-                        let v = _mm512_cvtepi32_ps(_mm512_loadu_si512(z.0.as_ptr().add(32 * r + h) as *const _));
-                        _mm512_storeu_ps(out.as_mut_ptr().add((r0 + r) * m + c + h), _mm512_fmadd_ps(v, _mm512_mul_ps(s, _mm512_set1_ps(lo[r].1)), _mm512_fmadd_ps(t, _mm512_set1_ps(lo[r].0), b)));
+        struct Sums([i32; 1024]);
+        let mut z = std::mem::MaybeUninit::<Sums>::uninit();
+        let z = z.as_mut_ptr() as *mut i32;
+        for r1 in (0..rows).step_by(256) {
+            let all = 256.min(rows - r1);
+            for r in 0..all { lo[r] = spread(x.as_ptr().add((r1 + r) * n), n, xq.as_mut_ptr().add((r1 + r) * n)) }
+            let rest = all % 32;
+            // the whole pairs of tiles first, then what is left with tiles cut to its rows
+            for (from, to, k) in [(0, all - rest, 32), (all - rest, all, rest)] {
+                if from == to { continue; }
+                let mut cfg = Cfg(full.0);
+                if k < 16 { for t in [0, 1, 4] { cfg.0[48 + t] = k as u8 } } else if k > 16 { for t in [2, 3, 5] { cfg.0[48 + t] = (k - 16) as u8 } }
+                asm!("ldtilecfg [{m}]", m = in(reg) &cfg, options(nostack, readonly));
+                for c in (0..m).step_by(32) {
+                    let w = (self.w.as_ptr() as *const i8).add(c * n);
+                    let (s, t, b) = ([0, 16].map(|h| _mm512_loadu_ps(self.s.as_ptr().add(c + h))), [0, 16].map(|h| _mm512_loadu_ps(self.t.as_ptr().add(c + h))), [0, 16].map(|h| _mm512_loadu_ps(self.b.as_ptr().add(c + h))));
+                    for r0 in (from..to).step_by(32) {
+                        let q = xq.as_ptr().add((r1 + r0) * n);
+                        if k > 16 {
+                            asm!("tilezero tmm0", "tilezero tmm1", "tilezero tmm2", "tilezero tmm3", options(nostack, nomem));
+                            for i in 0..n / 64 { asm!("tileloadd tmm4, [{a} + {n}*1]", "tileloadd tmm6, [{b} + {s}*1]", "tileloadd tmm7, [{d} + {s}*1]", "tdpbusd tmm0, tmm4, tmm6", "tileloadd tmm5, [{e} + {n}*1]", "tdpbusd tmm1, tmm4, tmm7", "tdpbusd tmm2, tmm5, tmm6", "tdpbusd tmm3, tmm5, tmm7",
+                                a = in(reg) q.add(64 * i), e = in(reg) q.add(64 * i + 16 * n), n = in(reg) n, b = in(reg) w.add(2048 * i), d = in(reg) w.add(2048 * i + 64), s = in(reg) 128usize, options(nostack, readonly)); }
+                            asm!("tilestored [{t} + {s}*1], tmm0", "tilestored [{t} + {s}*1 + 64], tmm1", "tilestored [{u} + {s}*1], tmm2", "tilestored [{u} + {s}*1 + 64], tmm3", t = in(reg) z, u = in(reg) z.add(512), s = in(reg) 128usize, options(nostack));
+                        } else {
+                            asm!("tilezero tmm0", "tilezero tmm1", options(nostack, nomem));
+                            for i in 0..n / 64 { asm!("tileloadd tmm4, [{a} + {n}*1]", "tileloadd tmm6, [{b} + {s}*1]", "tileloadd tmm7, [{d} + {s}*1]", "tdpbusd tmm0, tmm4, tmm6", "tdpbusd tmm1, tmm4, tmm7",
+                                a = in(reg) q.add(64 * i), n = in(reg) n, b = in(reg) w.add(2048 * i), d = in(reg) w.add(2048 * i + 64), s = in(reg) 128usize, options(nostack, readonly)); }
+                            asm!("tilestored [{t} + {s}*1], tmm0", "tilestored [{t} + {s}*1 + 64], tmm1", t = in(reg) z, s = in(reg) 128usize, options(nostack));
+                        }
+                        for r in 0..k {
+                            let (l, d) = lo[r0 + r]; let (l, d) = (_mm512_set1_ps(l), _mm512_set1_ps(d));
+                            let o = out.as_mut_ptr().add((r1 + r0 + r) * m + c);
+                            for h in 0..2 {
+                                let v = _mm512_cvtepi32_ps(_mm512_load_si512(z.add(32 * r + 16 * h) as *const _));
+                                put(o.add(16 * h), _mm512_fmadd_ps(v, _mm512_mul_ps(s[h], d), _mm512_fmadd_ps(t[h], l, b[h])), how);
+                            }
+                        }
                     }
                 }
             }
@@ -208,7 +230,7 @@ impl Bytes {
         asm!("ldtilecfg [{w}]", w = in(reg) &was, options(nostack, readonly));
     }
     /// `go` by 512-bit instructions.
-    fn words(&self, rows: usize, x: &[f32], xq: &mut [u8], out: &mut [f32]) {
+    fn words(&self, rows: usize, x: &[f32], xq: &mut [u8], out: &mut [f32], how: Put) {
         let (n, m) = (self.n, self.m);
         #[cfg(target_arch = "x86_64")]
         // SAFETY: the lengths are checked above and `bytes()` says the instructions exist
@@ -220,8 +242,8 @@ impl Bytes {
                 for c in (0..m).step_by(32) {
                     let (q, w, o) = (xq.as_ptr(), (self.w.as_ptr() as *const i8).add(c * n), out.as_mut_ptr().add(r0 * m + c));
                     let (s, t, b) = (self.s.as_ptr().add(c), self.t.as_ptr().add(c), self.b.as_ptr().add(c));
-                    match k { 1 => bblock::<1>(q, n, w, s, t, b, &lo, o, m), 2 => bblock::<2>(q, n, w, s, t, b, &lo, o, m), 3 => bblock::<3>(q, n, w, s, t, b, &lo, o, m), 4 => bblock::<4>(q, n, w, s, t, b, &lo, o, m), 5 => bblock::<5>(q, n, w, s, t, b, &lo, o, m),
-                        6 => bblock::<6>(q, n, w, s, t, b, &lo, o, m), 7 => bblock::<7>(q, n, w, s, t, b, &lo, o, m), 8 => bblock::<8>(q, n, w, s, t, b, &lo, o, m), _ => bblock::<9>(q, n, w, s, t, b, &lo, o, m) }
+                    match k { 1 => bblock::<1>(q, n, w, s, t, b, &lo, o, m, how), 2 => bblock::<2>(q, n, w, s, t, b, &lo, o, m, how), 3 => bblock::<3>(q, n, w, s, t, b, &lo, o, m, how), 4 => bblock::<4>(q, n, w, s, t, b, &lo, o, m, how), 5 => bblock::<5>(q, n, w, s, t, b, &lo, o, m, how),
+                        6 => bblock::<6>(q, n, w, s, t, b, &lo, o, m, how), 7 => bblock::<7>(q, n, w, s, t, b, &lo, o, m, how), 8 => bblock::<8>(q, n, w, s, t, b, &lo, o, m, how), _ => bblock::<9>(q, n, w, s, t, b, &lo, o, m, how) }
                 }
             }
         }
@@ -241,7 +263,7 @@ unsafe fn spread(x: *const f32, n: usize, q: *mut u8) -> (f32, f32) {
 }
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx512f,avx512bw,avx512vnni")]
-unsafe fn bblock<const R: usize>(q: *const u8, n: usize, w: *const i8, s: *const f32, t: *const f32, b: *const f32, lo: &[(f32, f32); 9], out: *mut f32, m: usize) {
+unsafe fn bblock<const R: usize>(q: *const u8, n: usize, w: *const i8, s: *const f32, t: *const f32, b: *const f32, lo: &[(f32, f32); 9], out: *mut f32, m: usize, how: Put) {
     use std::arch::x86_64::*;
     let (mut a, mut c) = ([_mm512_setzero_si512(); R], [_mm512_setzero_si512(); R]);
     for i in 0..n / 4 {
@@ -250,7 +272,7 @@ unsafe fn bblock<const R: usize>(q: *const u8, n: usize, w: *const i8, s: *const
     }
     for (h, z) in [(0, &a), (16, &c)] {
         let (s, t, b) = (_mm512_loadu_ps(s.add(h)), _mm512_loadu_ps(t.add(h)), _mm512_loadu_ps(b.add(h)));
-        for r in 0..R { _mm512_storeu_ps(out.add(r * m + h), _mm512_fmadd_ps(_mm512_cvtepi32_ps(z[r]), _mm512_mul_ps(s, _mm512_set1_ps(lo[r].1)), _mm512_fmadd_ps(t, _mm512_set1_ps(lo[r].0), b))) }
+        for r in 0..R { put(out.add(r * m + h), _mm512_fmadd_ps(_mm512_cvtepi32_ps(z[r]), _mm512_mul_ps(s, _mm512_set1_ps(lo[r].1)), _mm512_fmadd_ps(t, _mm512_set1_ps(lo[r].0), b)), how) }
     }
 }
 
@@ -278,12 +300,13 @@ mod tests {
         let f = |i: usize| ((i * 7919 % 1009) as f32 / 1009.0) - 0.5;
         let (w, b): (Vec<f32>, Vec<f32>) = ((0..n * m).map(f).collect(), (0..m).map(f).collect());
         let mat = Bytes::new(&w, &b, n, m);
-        for rows in 1..=40 {
+        for rows in (1..=70).chain([255, 256, 257, 300]) {
             let x: Vec<f32> = (0..rows * n).map(|i| 3.0 * f(i + 31) + 0.5).collect();
             let mut out = vec![0f32; rows * m];
-            mat.go(rows, &x, &mut vec![], &mut out);
+            mat.go(rows, &x, &mut vec![], &mut out, Put::Set);
             let mut two = vec![0f32; rows * m];
-            mat.words(rows, &x, &mut vec![0; rows * n], &mut two);
+            mat.words(rows, &x, &mut vec![0; rows * n], &mut two, Put::Set);
+            for how in [Put::Relu, Put::Add] { let (mut p, mut q) = (vec![0.25f32; rows * m], vec![0.25f32; rows * m]); mat.go(rows, &x, &mut vec![], &mut p, how); mat.words(rows, &x, &mut vec![0; rows * n], &mut q, how); assert!(p == q && p.iter().zip(&two).all(|(a, b)| *a == if how == Put::Add { 0.25 + b } else { b.max(0.0) }), "{rows} rows, {how:?}"); }
             assert!(out == two, "{rows} rows: tiles and instructions differ");
             // rounding both to a 250th: errors of a hundredth on sums of 128 products
             for r in 0..rows { for j in 0..m { let want: f32 = b[j] + (0..n).map(|i| x[r * n + i] * w[i * m + j]).sum::<f32>(); assert!((want - out[r * m + j]).abs() < 0.1, "{want} {}", out[r * m + j]); } }

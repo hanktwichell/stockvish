@@ -134,3 +134,5 @@ Passed, it is v0.5 and goes to PR 3 for the integrator's checks. `src/main.rs` i
 The integrator (21:29 UTC): since 19:56 UTC the ladder machine has AMX. Everything above was tested without it. With tiles n122 cost 24 to 26 µs a position and `q128` 45 (1.9 times as much; without them 1.4 times): the tiles were still fed 16-bit floats.
 Now they take the 8-bit numbers (`Bytes::tiles`, the same results to the last bit as without tiles, tested): 38 µs, 1.5 times n122's.
 - `TILES=1 match.sh`: `q128` against n122 at equal time with tiles, 400 ms, 2,000 games, seed 103. 50.5% or more: v0.5 is offered. Less: not offered for this machine until it is faster.
+
+**Result (Jan 1, 00:47 UTC): failed. 50.0% ± 1.8 (49.2 and 50.8): v0.5 is not offered yet.** With tiles the gain in judging is still eaten by the cost. Twelve full-time games of the same build with tiles against Salamence v1.3: 7-5, no faults. Next: where the time goes with tiles.

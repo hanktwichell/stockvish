@@ -2,7 +2,7 @@
 //! in the attention between them. The value of one side is exactly the other's turned round. `train/check.py` holds it against PyTorch.
 use crate::feat::*;
 use crate::net::{add_lin, layer_norm, lin, tensors};
-use crate::tile::{batches, bytes, have, Bytes, Mat};
+use crate::tile::{batches, bytes, have, Bytes, Mat, Put};
 use std::sync::OnceLock;
 
 pub const D: usize = 128;
@@ -20,10 +20,16 @@ pub const TRUNK: usize = T * D;
 struct Lin { w: Vec<f32>, b: Vec<f32>, m: OnceLock<Mat>, q: OnceLock<Bytes> }
 impl Lin {
     /// `go` in 8-bit whole numbers where the processor has them: for the layers, which are nearly all the work.
-    fn quick(&self, rows: usize, x: &[f32], xh: &mut Vec<u16>, xq: &mut Vec<u8>, out: &mut [f32], exact: bool) {
-        if exact || !bytes() { return self.go(rows, x, xh, out, exact); }
+    fn quick(&self, rows: usize, x: &[f32], xh: &mut Vec<u16>, xq: &mut Vec<u8>, out: &mut [f32], how: Put, exact: bool) {
         let m = self.b.len();
-        self.q.get_or_init(|| Bytes::new(&self.w, &self.b, self.w.len() / m, m)).go(rows, x, xq, out)
+        if exact || !bytes() {
+            if how != Put::Add { self.go(rows, x, xh, out, exact); if how == Put::Relu { for v in out[..rows * m].iter_mut() { *v = v.max(0.0) } } return; }
+            let mut t = vec![0f32; rows.next_multiple_of(16) * m];
+            self.go(rows, x, xh, &mut t, exact);
+            for (a, b) in out[..rows * m].iter_mut().zip(&t) { *a += b }
+            return;
+        }
+        self.q.get_or_init(|| Bytes::new(&self.w, &self.b, self.w.len() / m, m)).go(rows, x, xq, out, how)
     }
     /// x·W + b for `rows` rows; x and out must have room for `rows` rounded up to 16. `exact`: not by the tiles' 16-bit floats.
     fn go(&self, rows: usize, x: &[f32], xh: &mut Vec<u16>, out: &mut [f32], exact: bool) {
@@ -34,6 +40,12 @@ impl Lin {
         self.m.get_or_init(|| Mat::new(&self.w, &self.b, n, m)).go(rows, x, xh, out)
     }
 }
+/// What `run` works in, kept from call to call: a batch takes about a megabyte, and getting that from the system each time cost more than some of the layers.
+#[derive(Default)]
+struct Room { xh: Vec<u16>, xq: Vec<u8>, xs: Vec<f32>, s: Vec<f32>, xa: Vec<f32>, a: Vec<f32>, gs: Vec<f32>, go: Vec<f32>, h: Vec<f32>, bias: Vec<[f32; 16]>, y: Vec<f32>, qkv: Vec<f32>, mix: Vec<f32>, ff: Vec<f32>, z: Vec<f32>, vi: Vec<f32>, vh: Vec<f32> }
+thread_local! { static ROOM: std::cell::RefCell<Room> = std::cell::RefCell::default(); }
+/// The first `n` of a buffer, with whatever was left in them.
+fn take<A: Copy + Default>(v: &mut Vec<A>, n: usize) -> &mut [A] { if v.len() < n { v.resize(n, A::default()) } &mut v[..n] }
 type Ln = (Vec<f32>, Vec<f32>);
 struct Layer { ln1: Ln, qkv: Lin, o: Lin, ln2: Ln, ff1: Lin, ff2: Lin }
 pub struct Pairs {
@@ -172,7 +184,8 @@ impl Pairs {
     }
 
     /// The viewer's chance of winning in each position; its tokens as the heads read them go to `kept`.
-    fn run(&self, fs: &[Feat], mut kept: Option<&mut Vec<f32>>, exact: bool) -> Vec<f32> {
+    fn run(&self, fs: &[Feat], kept: Option<&mut Vec<f32>>, exact: bool) -> Vec<f32> { ROOM.with(|r| self.run_in(&mut r.borrow_mut(), fs, kept, exact)) }
+    fn run_in(&self, room: &mut Room, fs: &[Feat], mut kept: Option<&mut Vec<f32>>, exact: bool) -> Vec<f32> {
         if fs.is_empty() { return vec![]; }
         let (np, nl) = (fs.len(), self.layers.len());
         let up = |r: usize| r.next_multiple_of(16);
@@ -183,30 +196,31 @@ impl Pairs {
         for p in 0..np { off[p + 1] = off[p] + live[p].count_ones() as usize }
         let row = |p: usize, t: usize| off[p] + (live[p] & ((1 << t) - 1)).count_ones() as usize;
         let (r8, r10) = (mons.len(), off[np]);
-        let (mut xh, mut xq) = (vec![], vec![]);
+        let Room { xh, xq, xs, s, xa, a, gs, go, h, bias, y, qkv, mix, ff, z, vi, vh } = room;
         // the Pokémon: what the set is through a layer of its own, plus all its numbers
-        let (mut xs, mut s, mut xa, mut a, mut c) = (vec![0f32; up(r8) * 32], vec![0f32; up(r8) * ST], vec![0f32; up(r8) * F], vec![0f32; up(r8) * D], vec![0f32; up(r8) * D]);
+        let (xs, s, xa, a) = (take(xs, up(r8) * 32), take(s, up(r8) * ST), take(xa, up(r8) * F), take(a, up(r8) * D));
         for (r, &(p, t)) in mons.iter().enumerate() { let x = &fs[p].x[t]; xs[r * 32..r * 32 + 24].copy_from_slice(&x[..24]); xs[r * 32 + 24..r * 32 + 32].copy_from_slice(&x[56..64]); xa[r * F..(r + 1) * F].copy_from_slice(x) }
-        self.st1.go(r8, &xs, &mut xh, &mut s, exact);
+        self.st1.go(r8, xs, xh, s, exact);
         for (r, &(p, t)) in mons.iter().enumerate() {
             let o: &mut [f32; ST] = (&mut s[r * ST..(r + 1) * ST]).try_into().unwrap();
             for k in 0..7 { let i = fs[p].ids[t][k] as usize; if i > 0 { let e: &[f32; ST] = self.tab[k.min(3)][i * ST..(i + 1) * ST].try_into().unwrap(); for q in 0..ST { o[q] += e[q] } } }
             for v in o.iter_mut() { *v = v.max(0.0) }
         }
-        self.st2.quick(r8, &s, &mut xh, &mut xq, &mut a, exact);
-        self.inp.quick(r8, &xa, &mut xh, &mut xq, &mut c, exact);
+        self.st2.quick(r8, s, xh, xq, a, Put::Set, exact);
+        self.inp.quick(r8, xa, xh, xq, a, Put::Add, exact);
         // how the field stands, from either side
-        let (mut gs, mut go) = (vec![0f32; up(np * 2) * 64], vec![0f32; up(np * 2) * D]);
+        let (gs, go) = (take(gs, up(np * 2) * 64), take(go, up(np * 2) * D));
+        gs.fill(0.0);
         for (p, f) in fs.iter().enumerate() {
             gs[p * 128..p * 128 + G].copy_from_slice(&f.g);
             let o = &mut gs[p * 128 + 64..p * 128 + 64 + G];
             o[..16].copy_from_slice(&f.g[..16]); o[16..28].copy_from_slice(&f.g[28..40]); o[28..40].copy_from_slice(&f.g[16..28]);
         }
-        self.gin.go(np * 2, &gs, &mut xh, &mut go, exact);
-        let mut h = vec![0f32; up(r10) * D];
-        for (r, &(p, t)) in mons.iter().enumerate() { let o = &mut h[row(p, tok(t)) * D..][..D]; for q in 0..D { o[q] = a[r * D + q] + c[r * D + q] } }
+        self.gin.go(np * 2, gs, xh, go, exact);
+        let h = take(h, up(r10) * D);
+        for (r, &(p, t)) in mons.iter().enumerate() { h[row(p, tok(t)) * D..][..D].copy_from_slice(&a[r * D..][..D]) }
         // the attention's biases, laid out as `rel`
-        let mut bias = vec![[0f32; 16]; np * nl * H * T];
+        let bias = take(bias, np * nl * H * T);
         for (p, f) in fs.iter().enumerate() {
             for i in 0..2 { h[row(p, 5 * i + 4) * D..][..D].copy_from_slice(&go[(2 * p + i) * D..(2 * p + i + 1) * D]) }
             let b = &mut bias[p * nl * H * T..(p + 1) * nl * H * T];
@@ -223,32 +237,30 @@ impl Pairs {
                 for (i, a) in w[..nl * H].iter().enumerate() { b[i * T + tok(t)][tok(u)] += a }
             } }
         }
-        let (mut y, mut qkv, mut mix, mut ff, mut o) = (vec![0f32; up(r10) * D], vec![0f32; up(r10) * 3 * D], vec![0f32; up(r10) * D], vec![0f32; up(r10) * 2 * D], vec![0f32; up(r10) * D]);
+        let (y, qkv, mix, ff) = (take(y, up(r10) * D), take(qkv, up(r10) * 3 * D), take(mix, up(r10) * D), take(ff, up(r10) * 2 * D));
         for (n, l) in self.layers.iter().enumerate() {
             for r in 0..r10 { layer_norm(&h[r * D..(r + 1) * D], &l.ln1, &mut y[r * D..(r + 1) * D]) }
-            l.qkv.quick(r10, &y, &mut xh, &mut xq, &mut qkv, exact);
+            l.qkv.quick(r10, y, xh, xq, qkv, Put::Set, exact);
             for p in 0..np { attend(&qkv[off[p] * 3 * D..off[p + 1] * 3 * D], &bias[(p * nl + n) * H * T..(p * nl + n + 1) * H * T], live[p], &mut mix[off[p] * D..off[p + 1] * D]) }
-            l.o.quick(r10, &mix, &mut xh, &mut xq, &mut o, exact);
-            for i in 0..r10 * D { h[i] += o[i] }
+            l.o.quick(r10, mix, xh, xq, h, Put::Add, exact);
             for r in 0..r10 { layer_norm(&h[r * D..(r + 1) * D], &l.ln2, &mut y[r * D..(r + 1) * D]) }
-            l.ff1.quick(r10, &y, &mut xh, &mut xq, &mut ff, exact);
-            for v in ff.iter_mut() { *v = v.max(0.0) }
-            l.ff2.quick(r10, &ff, &mut xh, &mut xq, &mut o, exact);
-            for i in 0..r10 * D { h[i] += o[i] }
+            l.ff1.quick(r10, y, xh, xq, ff, Put::Relu, exact);
+            l.ff2.quick(r10, ff, xh, xq, h, Put::Add, exact);
         }
         // back to ten places a position, the empty ones zero
-        let mut y = vec![0f32; np * T * D];
+        let y = take(z, np * T * D);
+        y.fill(0.0);
         for p in 0..np { for t in 0..T { if live[p] >> t & 1 == 1 { layer_norm(&h[row(p, t) * D..][..D], &self.lnf, &mut y[(p * T + t) * D..][..D]) } } }
-        if let Some(k) = kept.as_mut() { k.extend_from_slice(&y) }
+        if let Some(k) = kept.as_mut() { k.extend_from_slice(y) }
         // the value: each side's field and Pokémon beside the other's, both ways round
-        let (mut vi, mut vh) = (vec![0f32; up(np * 2) * 4 * D], vec![0f32; up(np * 2) * VH]);
+        let (vi, vh) = (take(vi, up(np * 2) * 4 * D), take(vh, up(np * 2) * VH));
         for p in 0..np { for i in 0..2 {
             let mut z = [0f32; 2 * D];
             z[..D].copy_from_slice(&y[(p * T + 5 * i + 4) * D..][..D]);
             for t in 0..4 { let m = &y[(p * T + 5 * i + t) * D..][..D]; for q in 0..D { z[D + q] += 0.5 * m[q] } }
             vi[(2 * p + i) * 4 * D..][..2 * D].copy_from_slice(&z); vi[(2 * p + 1 - i) * 4 * D + 2 * D..][..2 * D].copy_from_slice(&z);
         } }
-        self.v1.quick(np * 2, &vi, &mut xh, &mut xq, &mut vh, exact);
+        self.v1.quick(np * 2, vi, xh, xq, vh, Put::Set, exact);
         let v = |r: usize| vh[r * VH..(r + 1) * VH].iter().zip(&self.v2).map(|(a, b)| a.max(0.0) * b).sum::<f32>();
         (0..np).map(|p| 1.0 / (1.0 + (-(v(2 * p) - v(2 * p + 1)) * 0.5).exp())).collect()
     }
