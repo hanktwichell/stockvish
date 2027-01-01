@@ -1,0 +1,343 @@
+|t:|1798797685
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1976
+|player|p2|Opponent|1|2031
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Regieleki, L50|
+|teampreview|4
+|
+|t:|1798797755
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798797770
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|91/100
+|move|p1a: Glimmora|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|44/100
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Heatran|Earth Power|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/160
+|-unboost|p1a: Glimmora|spd|1
+|
+|-heal|p1a: Glimmora|11/160|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|97/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|50/100g|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798797786
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Regieleki|Regieleki, L50|100/100
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|111/150
+|
+|-heal|p2b: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p1a: Ceruledge|120/150|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798797801
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Rillaboom|Grassy Glide|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|180/207
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Regieleki
+|-damage|p2a: Regieleki|57/100
+|move|p2a: Regieleki|Volt Switch|p1b: Kingambit
+|-damage|p1b: Kingambit|90/207
+|
+|t:|1798797816
+|switch|p2a: Heatran|Heatran, L50, M|50/100g|[from] Volt Switch
+|
+|-heal|p1a: Ceruledge|129/150|[from] Grassy Terrain
+|-heal|p2a: Heatran|56/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|102/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798797831
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Ceruledge|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Heatran|Substitute|p2a: Heatran
+|-start|p2a: Heatran|Substitute
+|-damage|p2a: Heatran|31/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Heatran
+|-end|p2a: Heatran|Substitute
+|
+|-heal|p1b: Ceruledge|138/150|[from] Grassy Terrain
+|-heal|p2a: Heatran|37/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|114/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798797847
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Salamence|Hyper Voice|p1b: Raichu|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Raichu|1
+|-damage|p1a: Kingambit|73/207
+|-damage|p1b: Raichu|98/137
+|move|p2a: Heatran|Substitute|p2a: Heatran
+|-start|p2a: Heatran|Substitute
+|-damage|p2a: Heatran|13/100
+|
+|-heal|p1b: Raichu|106/137|[from] Grassy Terrain
+|-heal|p2a: Heatran|19/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|85/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798797862
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Raichu|Zap Cannon|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|75/100
+|-status|p2b: Rillaboom|par
+|
+|-heal|p1b: Raichu|114/137|[from] Grassy Terrain
+|-heal|p2a: Heatran|25/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|97/207|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|81/100 par|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798797877
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Heatran|Substitute|p2a: Heatran
+|-fail|p2a: Heatran|move: Substitute
+|
+|-heal|p1b: Raichu|122/137|[from] Grassy Terrain
+|-heal|p2a: Heatran|31/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|109/207|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|87/100 par|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798797893
+|switch|p1b: Glimmora|Glimmora, L50, M|11/160
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|4/100 par
+|
+|-heal|p2a: Heatran|37/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|121/207|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|10/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798797893
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|122/137
+|turn|9
+|
+|t:|1798797908
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Rillaboom|Grassy Glide|p1b: Raichu
+|-damage|p1b: Raichu|19/137
+|move|p1b: Raichu|Focus Blast|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-end|p2a: Heatran|Substitute
+|move|p2a: Heatran|Substitute|p2a: Heatran
+|-start|p2a: Heatran|Substitute
+|-damage|p2a: Heatran|12/100
+|
+|-heal|p1b: Raichu|27/137|[from] Grassy Terrain
+|-heal|p2a: Heatran|18/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|133/207|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|16/100 par|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798797920
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|cant|p2b: Rillaboom|par
+|move|p2a: Heatran|Magma Storm|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-heal|p1b: Raichu|35/137|[from] Grassy Terrain
+|-heal|p2a: Heatran|24/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|145/207|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|22/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798797931
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|upkeep
+|
+|t:|1798797942
+|switch|p2b: Salamence|Salamence-Mega, L50, M|100/100
+|turn|12
+|
+|t:|1798797953
+|move|p2a: Heatran|Protect||[still]
+|-fail|p2a: Heatran
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Raichu|Focus Blast|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-end|p2a: Heatran|Substitute
+|move|p2b: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Raichu|1
+|-damage|p1a: Kingambit|104/207
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798797953
+|switch|p1b: Ceruledge|Ceruledge, L50, M|138/150
+|turn|13
+|
+|t:|1798797968
+|move|p1a: Kingambit|Sucker Punch|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p2b: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|62/207
+|-damage|p1b: Ceruledge|81/150
+|move|p1b: Ceruledge|Bitter Blade|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|78/100
+|-heal|p1b: Ceruledge|99/150|[from] drain|[of] p2b: Salamence
+|
+|upkeep
+|
+|t:|1798797968
+|switch|p2a: Regieleki|Regieleki, L50|57/100
+|-status|p2a: Regieleki|psn
+|turn|14
+|
+|t:|1798797983
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Regieleki|Electroweb|p1a: Kingambit|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Kingambit|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-damage|p2a: Regieleki|45/100 psn|[from] psn
+|upkeep
+|turn|15
+|
+|t:|1798797999
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Salamence|Draco Meteor|p1b: Ceruledge
+|-damage|p1b: Ceruledge|5/150
+|-unboost|p2b: Salamence|spa|2
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|42/150|[from] item: Sitrus Berry
+|move|p1b: Ceruledge|Bitter Blade|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|56/100
+|-heal|p1b: Ceruledge|62/150|[from] drain|[of] p2b: Salamence
+|
+|-damage|p2a: Regieleki|33/100 psn|[from] psn
+|upkeep
+|turn|16
+|
+|t:|1798798014
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-damage|p2a: Regieleki|21/100 psn|[from] psn
+|upkeep
+|turn|17
+|
+|t:|1798798028
+|move|p2a: Regieleki|Protect||[still]
+|-fail|p2a: Regieleki
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|move|p1a: Kingambit|Sucker Punch|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|StockvishMetagross

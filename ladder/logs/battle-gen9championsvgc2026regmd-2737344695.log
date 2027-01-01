@@ -1,0 +1,141 @@
+|t:|1798797573
+|gametype|doubles
+|player|p1|Opponent|101|1969
+|player|p2|Stockvish Bot|2|2174
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798797580
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, F|165/165
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|turn|1
+|
+|t:|1798797583
+|move|p2a: Raichu|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|90/100
+|cant|p1b: Regidrago|flinch
+|move|p1a: Sneasler|Close Combat|p2a: Raichu
+|-damage|p2a: Raichu|14/165
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798797586
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Regidrago|Dragon Energy|p2a: Raichu|[spread] p2a,p2b
+|-crit|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Ceruledge|60/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|104/178|[from] item: Sitrus Berry
+|faint|p2a: Raichu
+|
+|upkeep
+|
+|t:|1798797586
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|3
+|
+|t:|1798797589
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|47/100
+|move|p1a: Primarina|Moonblast|p2a: Ninetales
+|-damage|p2a: Ninetales|59/149
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|53/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798797591
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Ceruledge|Bitter Blade|p1b: Farigiraf
+|-damage|p1b: Farigiraf|47/100
+|-heal|p2b: Ceruledge|164/178|[from] drain|[of] p1b: Farigiraf
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|71/100|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Psychic|p2a: Kingambit
+|-immune|p2a: Kingambit
+|move|p1a: Primarina|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Kingambit|132/207
+|-damage|p2b: Ceruledge|30/178
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|59/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798797594
+|move|p2b: Ceruledge|Bitter Blade|p1b: Farigiraf
+|-damage|p1b: Farigiraf|21/100
+|-heal|p2b: Ceruledge|87/178|[from] drain|[of] p1b: Farigiraf
+|move|p1b: Farigiraf|Thunderbolt|p2a: Kingambit
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|68/207
+|-status|p2a: Kingambit|par
+|move|p1a: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Primarina|65/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798797595
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|59/149
+|turn|6
+|
+|t:|1798797597
+|move|p2a: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-crit|p1b: Farigiraf
+|-damage|p1a: Primarina|49/100
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p1a: Primarina|Hyper Voice|p2a: Ninetales
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|win|Opponent
