@@ -3919,3 +3919,9 @@ One look by track 1 (13:48), raw files pushed unread before it; recounted here w
 
 ## 13:51: a slip in the orders for `switcher2`, found by track 2
 The free machines were sent to an older `spare.sh` that ignores `CHUNK=32` and would have played in steps of 8: the same games, more slowly, because cores wait at the end of each step. Corrected to `bdad724950` before any of them had begun; the two scripts differ in nothing else. My mistake, no game affected.
+
+
+## 13:51: `copy2` recounted by the manager too: holds, `switcher2` goes on
++0.355 ± 0.264 [0.091, 0.619], by tens of runs [0.084, 0.626]; spare runs byte for byte. The raw files that stay are on track 1's branch at `9a8312459` (a helper's branch is rebuilt with every push, so its commits vanish); for `switcher2` I name that branch's commit too. **Wording:** "no harm against somebody who copies people's play; a third of a point more, not a reason to ship by itself; nothing in the first 20 games."
+
+**Expected of `switcher2`, before its games:** it counts games 4 to 20 of a run, the stretch in which `copy2` gained nothing, against a player who has just changed. So zero or slightly below; a middle of -0.3 changes nothing, the rule is the lower end at -1.
