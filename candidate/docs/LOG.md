@@ -4093,3 +4093,9 @@ with a fault. `so_far.txt` has shown it since 3,400 games; I had overlooked it i
 - **The trial of the final test's programs** (`final/tryall.sh`, track 2, from 22:10) ended by itself at 22:32, after setup (21 minutes) and the first match (Salamence v1.6, closed, four games, no fault). Cause: my script let everything stand still 60 s after the first game began; with two pairs all four games were over by then, so there was nothing left to stop and the script ended. So the standstill hasn't been tried in `play.sh` yet. No engine or runner had a fault. (That unit's slowest preview, 8,041 ms, is Salamence's own: it is given 8.0 s, ours 6.8. Only ours counts in bar 6.)
 - **Mended:** the blow comes 15 s after the first game begins; if nothing runs any more the script says FAILED and goes on; it also says FAILED if everything stood still and no game became void. Tried here with stand-ins for the runners, with long and with short games: both said what they must. The match already played isn't repeated; the standstill is tried in the next one (Salamence v1.6, open).
 - **Fault search on this machine:** units 2047 and 2048 without a fault: 44 units, 4,400 games, 87,338 moves, slowest 2,593 ms, preview 7,127 ms, still one mended turn.
+
+**22:42 UTC, Jan 1: `switcher2`, part 8 complete with spare runs, part 4's next ordered.**
+- Helper 8 added 4076 to 4123 (22:41): both sums right, 960 games an arm, program not stopped.
+- Track 3 has played 2188 to 2207 for part 4 (done 22:41, error file empty; commit 8a684fb837, sums `b650024c` twin, `e4227c7d` seen, 400 games an arm, complete); ordered into helper 4's files. Left: 2164 to 2187 from track 6.
+- Track 3 now tries the deciding match's runner with real games (`decide/try.sh`, commit d8c4e0bb55); track 2 goes on with the final test's trial from 34032e4055.
+- Slowest part by its own status lines: part 7 (92 runs in 3 h, 72 left at 22:12), so the end is about 00:35, not 00:20.
