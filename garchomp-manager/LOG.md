@@ -1741,3 +1741,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **State of the repair for the frozen build:** A holds for g4t (asked again for g6t if g6 holds), B holds, C (the unseen trial) open.
 - **Decision (builder's proposal):** the reader's deciding match is played without the repair on both sides, as the strength test. Harness sums go into its rule before the first game. If the frozen build has reader and repair together, that exact build needs its own 600 clean games with tiles, and the final report says the match had no repair.
 - student plays on nine of ten machines since 14:38-14:49; helper 6 follows.
+
+## 2027-01-02 15:03: deciding match, harness sums corrected; final runner tried on all eight helpers
+
+- **My mistake, corrected by the builder:** both arms of the deciding match go through harness `0deeb967`; I had written `5fc7ff68` for the twin. The twin is the same program and harness without the reader's switch. Now demanded by the match's reader (`31820186ba`).
+- **Stays open, in the builder's words:** that g7 without the switch plays as g6 rests on 2,343 recorded decisions, not on counted games.
+- **strength2try:** helper 6's two units done, so all eight machines have tried the final runner (sum `04aea7a9`), 64 games, no fault by the units' own lines, slowest move 2,305 ms, preview 7,008 ms. I read the files with the go for the strength test.
