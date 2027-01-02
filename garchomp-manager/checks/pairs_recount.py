@@ -15,7 +15,7 @@ for u in range(1, N + 1):
         if n.startswith('begun.'): again += sum(c - 1 for c in C.Counter((x['pair'], x['g']) for x in map(json.loads, F[n].splitlines())).values())
     assert set(g) == {(a, b) for a in range(m['pairs']) for b in (0, 1)}, f'unit {u}: games missing'
     for (a, b), x in g.items():
-        assert x['winner'] in ('new', 'old', None) and x['p1'] == ('new' if b == 0 else 'old'), (u, a, b, x['p1']); y = g[a, 1 - b]; assert sorted(x['teams']) == sorted(y['teams'])
+        assert x['winner'] in ('new', 'old', None), x; y = g[a, 1 - b]; assert x['teams'] == y['teams'][::-1] and x['p1'] != y['p1'], (u, a, b)
         for s in ('new', 'old'):
             for q, v in x['trouble'][s].items():
                 trouble[s, q] += v if isinstance(v, (int, float)) else 1
