@@ -4170,3 +4170,5 @@ The manager (23:35) finds the section in `FINAL_TEST_DETAILS.md` good, but it lo
 **00:24 UTC: `switcher2` part 7 (helper 7): ALL DONE 00:23,** both files with the same sums on its branch. Nine of ten parts are done (0, 1, 3, 4, 5, 6, 7, 8, 9). No score read.
 
 **00:25 UTC: `switcher2` part 2 (helper 2): ALL DONE 00:09,** both files with the same sums on its branch. All ten of ten parts are done (0 to 9). No score read.
+
+**00:25 UTC: all ten parts of `switcher2` are in, 188,800 games.** Gathered here unopened: 9,440 games an arm in each part, the sums of the twenty files kept. Track 1 has the word: one commit with the raw files, then one look. Nobody has read a score.
