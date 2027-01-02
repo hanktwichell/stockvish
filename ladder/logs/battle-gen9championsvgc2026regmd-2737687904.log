@@ -1,0 +1,210 @@
+|t:|1798860511
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2008
+|player|p2|Opponent|266|1881
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798860518
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|198/198
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Ceruledge|Ceruledge, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798860522
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|77/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|135/187
+|
+|-heal|p1a: Sneasler|146/187|[from] Grassy Terrain
+|-heal|p1b: Kingambit|199/207|[from] Grassy Terrain
+|-heal|p2a: Kingambit|83/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798860528
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Kingambit|Sucker Punch|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|-damage|p1b: Kingambit|179/207|[from] item: Life Orb
+|move|p1a: Sneasler|Rock Slide|p2a: Basculegion
+|-damage|p2a: Basculegion|61/100
+|
+|-heal|p1a: Sneasler|157/187|[from] Grassy Terrain
+|-heal|p2a: Basculegion|68/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|191/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798860531
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|3
+|
+|t:|1798860534
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|109/187
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|73/100
+|-status|p2b: Staraptor|psn
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-heal|p2a: Basculegion|74/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|120/187|[from] Grassy Terrain
+|-heal|p1b: Kingambit|203/207|[from] Grassy Terrain
+|-damage|p2b: Staraptor|60/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798860538
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-heal|p2a: Basculegion|80/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|131/187|[from] Grassy Terrain
+|-heal|p1b: Kingambit|207/207|[from] Grassy Terrain
+|-damage|p2b: Staraptor|48/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798860540
+|switch|p2a: Kingambit|Kingambit, L50, F|83/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|181/181
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Staraptor|25/100 psn|[from] Recoil
+|
+|-heal|p2a: Kingambit|88/100|[from] Grassy Terrain
+|-damage|p2b: Staraptor|13/100 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798860543
+|switch|p1a: Rillaboom|Rillaboom, L50, F|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798860546
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Kingambit|Iron Head|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|17/181
+|move|p1b: Floette|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|17/100
+|-unboost|p2a: Kingambit|spa|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|
+|-heal|p2a: Kingambit|23/100|[from] Grassy Terrain
+|-heal|p1b: Floette|28/181|[from] Grassy Terrain
+|-damage|p2b: Staraptor|1/100 psn|[from] psn
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798860551
+|move|p1a: Rillaboom|Grassy Glide|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Kingambit|Sucker Punch|p1b: Floette
+|-resisted|p1b: Floette|1
+|-crit|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|-heal|p2a: Kingambit|28/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798860554
+|switch|p2b: Basculegion|Basculegion, L50, M|80/100
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|8
+|
+|t:|1798860556
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|3/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|-heal|p2b: Basculegion|86/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|199/207|[from] Grassy Terrain
+|-heal|p2a: Kingambit|9/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798860559
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Kingambit|179/207|[from] item: Life Orb
+|
+|win|StockvishTyranitar
