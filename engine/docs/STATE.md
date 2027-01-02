@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-02 00:30 UTC
+Updated: 2027-01-02 00:32 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,8 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- **Member change under test (00:32 UTC, Jan 2 2027).** `/home/user/cache/v14/f6/ma/go.sh` (waits for `tuned`, then about 5.5 h; resumes by seed; done file `ma/done`): new Team S as it plays against the same team with Golisopod for Ninetales-Alola, each v1.17 (no book, no memory, closed) against v1.17 with today's lists as often as met, the same seeds, 1,200 games each. Rule set before any game: 24 games (2 points) ahead and no faults = the owner is asked about a ladder round; otherwise the team stays. The two arms together carry about ±3.7 points, so a pass is a reason for a ladder round, not proof.
 
 - **Retune on today's field, interim (00:30 UTC, Jan 2 2027).** New Team S: members Golisopod (Golisopite) for Ninetales-Alola **+1.66 ±0.85** on the fast check's 12,000 new games each (ladder regulars +2.39 ±0.98, people's teams −1.25 ±1.70), which passes the rule set beforehand (1.5 points, interval above 0): it plays v1.17 against the real lists next. Sets +1.25 ±1.17: under 1.5, dropped. Spreads and all of d-00 still running (`/home/user/cache/v14/f6`, `tune.sh`, done file `tuned`).
 
