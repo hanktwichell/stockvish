@@ -1,0 +1,15 @@
+#!/bin/bash
+# learn.sh W MYBRANCH|none HOURS: E1b's own network, trained by results against the frozen candidate for HOURS (24 in the real run) on one machine with four cores, nothing beside it. Rounds: $G games by the newest network (src/bin/learn.rs, victim at 100 steps), then $ST training steps on the newest $WIN rounds' games from the newest network.
+# A round's games also test the network that played them, on games it hasn't learned from: W/e1b.txt, one line a round: round, network, its score, games a second. When the time is over, the last network plays one more round of games, and the network with the highest score is e1b.bin. Goes on after a stop.
+# W is a folder made by ../../lab/swarm/setup.sh (PyTorch, tables, team pools without the locked and development sixes). FOE=FILE in W/nets: another victim (trials).
+W=$1; ME=$2; HOURS=$3; H=$(cd "$(dirname "$0")" && pwd); SW=$H/../../lab/swarm; ROOT=$(git -C "$H" rev-parse --show-toplevel); PY=$W/venv/bin/python; G=${G:-16000}; ST=${ST:-1500}; WIN=${WIN:-6}; LR=${LR:-3e-4}; N=${NAME:-e1b}; mkdir -p $W/{keep,logs,sp,nets,x}; exec 9> $W/bar2.lock; flock -n 9 || { echo "already running"; exit 1; }
+hub() { [ "$ME" = none ] && { echo "$*"; return; }; python3 $SW/hub.py $W $ROOT $ME $ME "$@"; }; die() { hub status "$N: FAILED, $*"; exit 1; }
+bash $H/setup.sh $W > $W/logs/bar2.setup.txt 2>&1 || die "setup: $(tail -1 $W/logs/bar2.setup.txt)"; export NETS=$W/nets VICTIM_NET=${FOE:-r8.bin}; [ -s $W/tables.json ] && [ -s $W/pool/ok ] || die "W wasn't made by lab/swarm/setup.sh"
+[ -s $W/$N.begun ] || { date +%s > $W/$N.begun; cp $W/nets/r8.bin $W/nets/$N.0.bin; }; end=$(($(cat $W/$N.begun) + $(python3 -c "print(int($HOURS * 3600))"))); hub status "$N: rounds until $(date -u -d @$end '+%m-%d %H:%M'), $G games and $ST steps each, against $VICTIM_NET"; k=0
+while :; do
+  if ! grep -qs "^$k " $W/$N.txt; then $W/bar2target/release/learn $W/nets/$N.$k.bin $W/pool/train_all.txt $W/sp/$N.$k.rec $G 4 $((7000 + k)) more=$W/pool/own.txt:0.12 more=$W/pool/lad.txt:0.25 $KEYS > $W/logs/$N.$k.txt 2>&1 || die "games of round $k: $(tail -1 $W/logs/$N.$k.txt)"; : > $W/sp/$N.$k.rec.val
+    echo "$k $(sha256sum $W/nets/$N.$k.bin | cut -c1-8) $(tail -1 $W/logs/$N.$k.txt | grep -o '[0-9.]* ± [0-9.]*' | tr -d '±') $(tail -1 $W/logs/$N.$k.txt | grep -o '[0-9.]* games a second' | cut -d' ' -f1)" >> $W/$N.txt; [ "$ME" = none ] || hub put $W/$N.txt; fi
+  [ $(date +%s) -ge $end ] && break; n=$((k + 1)); a=$((n - WIN > 0 ? n - WIN : 0)); for z in $(seq 0 $((a - 1))); do rm -f $W/sp/$N.$z.rec $W/sp/$N.$z.rec.val; done
+  [ -s $W/nets/$N.$n.pt ] || $PY $SW/apart.py $W $W/nets/$N.$n --init $W/nets/$N.$k.bin --files "$N.{}" --shards $a:$k --parts 1 --mine 0 --procs 4 --local $ST --every $((ST / 3)) --lr $LR --seed $n --port 29537 >> $W/logs/$N.train.log 2>&1 || die "training of round $n: $(tail -1 $W/logs/$N.train.log)"
+  rm -f $W/x/$N.$n.*; k=$n; done
+b=$(sort -k3,3 -g -r $W/$N.txt | head -1 | cut -d' ' -f1); cp $W/nets/$N.$b.bin $W/nets/$N.bin; [ "$ME" = none ] || hub put $W/nets/$N.bin $W/$N.txt; hub status "$N: ALL DONE, $k rounds, network of round $b"
