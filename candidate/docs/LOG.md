@@ -4172,3 +4172,23 @@ The manager (23:35) finds the section in `FINAL_TEST_DETAILS.md` good, but it lo
 **00:25 UTC: `switcher2` part 2 (helper 2): ALL DONE 00:09,** both files with the same sums on its branch. All ten of ten parts are done (0 to 9). No score read.
 
 **00:25 UTC: all ten parts of `switcher2` are in, 188,800 games.** Gathered here unopened: 9,440 games an arm in each part, the sums of the twenty files kept. Track 1 has the word: one commit with the raw files, then one look. Nobody has read a score.
+
+## 00:28 UTC, Jan 2: `switcher2`, the last stage of the strangers' test: HOLDS by the rule, and it is a real loss
+Somebody who plays like Metagross's search for three games and from then on copies people's play; 4,720 runs of 20 games an arm, games 4 to 20 count. Read once by track 1 at 00:27 from `236c7785a2` (all twenty files, committed unread), recounted here from that commit with my own program: the same.
+
+| | reader less twin |
+|---|---|
+| **The number** (80,240 games a side) | **-0.56 ± 0.25 [-0.81, -0.31]**, lower end needed: -1 |
+| twin, reader | 92.22, 91.66 |
+| games 4 to 8, right after the change (decides nothing) | -1.60 ± 0.45 |
+| games 9 to 20 (decides nothing) | -0.13 ± 0.30 |
+| games 1 to 3 (decides nothing) | -0.33 ± 0.76 |
+| open, closed sheets | -0.67 ± 0.35, -0.46 ± 0.35 |
+
+- **Bad news first:** the whole interval lies below 0, on all ten machines. The reader loses about one game in 180 to somebody who changes their play, most of it in the five games after the change. Its trust in itself hardly falls when that happens (3.5 of 7 before, 3.4 after), so noticing doesn't protect it.
+- **Against what I expected:** -0.8 when the rule was written, "zero or slightly below, a middle of -0.3 changes nothing" last evening. It came out between the two, and worse than my last word.
+- **To be quoted** (proposal, the manager decides): "Within the line set beforehand, but a real loss: about half a point over games 4 to 20 against somebody who changes their play after three games, 1.6 points in the five games after the change."
+- **The three strangers together:** the drawer +0.21 ± 0.32 (old form), who copies people +0.36 ± 0.26, who changes -0.56 ± 0.25. Against them stands +3.71 ± 1.80 over 100 games against returning engines that never change.
+- **Nothing is changed in the reader because of it.** A reader that lets go faster would be a new one and would need all stages again; there is no time for that before Jan 8.
+- **Odds of the whole road, corrected:** I had said 20 in 100. Multiplied out, `g4`'s strength test (40), the real test (75), both tests against fooling (75) and the deciding match (about 70) give **about 15 in 100**.
+- **Next:** the manager's recount, then the real test ([`WHO.md`](../tracks/port/real/WHO.md)). The ten machines finish their running units of the fault search first.
