@@ -1752,3 +1752,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 - second1: 40 of 80 units on the branches at about 14:20, end still about 21:00 to 21:30. student runs on all ten first parts. No failure reported. The builder plays 600 clean games of the portable g6 on its own machine meanwhile, rule pushed before (`ba2bd7d3cc`).
 - Ladder: g4 is getting games again. Salamence v1.8 is on its own account since 15:00.
+
+## 2027-01-02 17:20: Portable g6, 600 clean games
+- Question: does the build of g6 meant for the ladder's machine (program 3c8e22cc) play without a fault? Rule was committed before its first game (`ba2bd7d3cc`).
+- Evidence: raw `f36c3e6192`, opened by me: 600 games, no fault, no refused choice, slowest move 2,549 ms, slowest preview 7,016 ms (limits 3,000 and 8,000).
+- Decision: clean-games condition met. It excludes only faults in more than about one game in 200 and says nothing about strength. It goes to the ladder only if g6 holds second1 and I have recounted that; the integrator's timing check on the ladder's machine is still needed.
+- second1: 51 of 80 units at 17:10 by the builder; 51 on the four tracks' branches at 17:20. End about 21:30 UTC. student runs on all ten machines.
