@@ -62,14 +62,18 @@ pub struct Params {
     pub td: usize,
     /// Whether it also writes the menus where it is asked.
     pub tm: bool,
+    /// What growing some outcomes of a node taught about the network's error there also moves its outcomes not grown yet:
+    /// the share of that (0: none), and how many grown cells count as much as the guess that there is no error.
+    pub sib: f32,
+    pub sk: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false, wont: 0.0, pgames: 12.0, pmost: 0.75, pn: 0, tw: 0.0, tc: false, tk: 0.0, td: 8, tm: true } }
+    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false, wont: 0.0, pgames: 12.0, pmost: 0.75, pn: 0, tw: 0.0, tc: false, tk: 0.0, td: 8, tm: true, sib: 0.0, sk: 2.0 } }
 }
 
 const LEAF: u32 = u32::MAX;
 #[derive(Copy, Clone)]
-struct Sample { v: f32, node: u32, seed: u64, n: u32 }
+struct Sample { v: f32, was: f32, node: u32, seed: u64, n: u32 }
 
 pub struct Game { pub n: [usize; 2], pub m: Vec<f32>, pub reg: [Vec<f32>; 2], pub mix: [Vec<f32>; 2] }
 impl Game { pub fn new(n: [usize; 2]) -> Game { Game { n, m: vec![0.0; n[0] * n[1]], reg: [vec![0.0; n[0]], vec![0.0; n[1]]], mix: [vec![1.0 / n[0] as f32; n[0]], vec![1.0 / n[1] as f32; n[1]]] } } }
@@ -107,6 +111,29 @@ pub fn solve(g: &mut Game, iters: usize) -> f32 {
 }
 #[inline]
 fn from_regrets(r: &[f32], x: &mut [f32]) { let t: f32 = r.iter().sum(); if t > 1e-12 { for (a, b) in x.iter_mut().zip(r) { *a = b / t } } else { let u = 1.0 / x.len() as f32; x.fill(u) } }
+
+/// Fills in a node's game with what its grown outcomes taught about the others: the network's error there, fitted as one
+/// part for the whole node and one for each row and column (each held towards none by `k` cells' worth), is taken off the
+/// outcomes that were only looked at. An error counts for more near even chances; the end of a game has none.
+fn carry(g: &mut Game, cells: &[Vec<Sample>], share: f32, k: f32) {
+    let [n, m] = g.n;
+    let scale = |x: f32| 4.0 * x * (1.0 - x);
+    let mut seen: Vec<(usize, usize, f32, f32)> = vec![];
+    for (q, l) in cells.iter().enumerate() {
+        let (mut e, mut h, mut c) = (0.0, 0.0, 0.0);
+        for s in l { if s.node != LEAF { e += s.v - s.was; h += scale(s.was); c += 1.0 } }
+        if c > 0.0 { seen.push((q / m, q % m, e / c, h / c)) }
+    }
+    if seen.is_empty() { return; }
+    let fit = |it: &mut dyn Iterator<Item = (f32, f32)>| { let (mut a, mut b) = (0.0, k); for (e, h) in it { a += e * h; b += h * h } a / b.max(1e-6) };
+    let all = fit(&mut seen.iter().map(|x| (x.2, x.3)));
+    let row: Vec<f32> = (0..n).map(|i| fit(&mut seen.iter().filter(|x| x.0 == i).map(|x| (x.2 - all * x.3, x.3)))).collect();
+    let col: Vec<f32> = (0..m).map(|j| fit(&mut seen.iter().filter(|x| x.1 == j).map(|x| (x.2 - (all + row[x.0]) * x.3, x.3)))).collect();
+    for (q, l) in cells.iter().enumerate() {
+        let d = share * (all + row[q / m] + col[q % m]);
+        g.m[q] = l.iter().map(|s| if s.node == LEAF { (s.v + d * scale(s.v)).clamp(0.0, 1.0) } else { s.v }).sum::<f32>() / l.len() as f32;
+    }
+}
 
 /// Several games (worlds with weights) in which side `me` must play one mix. Leaves the mixes in the games and
 /// returns the value for side 0.
@@ -278,7 +305,7 @@ impl<'a> Search<'a> {
         let seeds: Vec<u64> = (0..base).map(|_| self.r.next_u64()).collect();
         let mut cells = Vec::with_capacity(n[0] * n[1]);
         if self.judge.is_some() {
-            for i in 0..n[0] { for j in 0..n[1] { let l: Vec<Sample> = seeds.iter().map(|&seed| Sample { v: self.sample(&b, [a[0][i], a[1][j]], seed).1, node: LEAF, seed, n: 0 }).collect(); cells.push(l); } }
+            for i in 0..n[0] { for j in 0..n[1] { let l: Vec<Sample> = seeds.iter().map(|&seed| { let v = self.sample(&b, [a[0][i], a[1][j]], seed).1; Sample { v, was: v, node: LEAF, seed, n: 0 } }).collect(); cells.push(l); } }
         } else {
             // the network looks at a row's outcomes together
             let mut out: Vec<Battle> = Vec::with_capacity(n[1] * base);
@@ -287,7 +314,7 @@ impl<'a> Search<'a> {
                 for j in 0..n[1] { for &seed in &seeds { let mut t = b; t.choose(&mut Ctx::new(&mut Xoshiro::new(seed)), [a[0][i], a[1][j]]); out.push(t); } }
                 self.sims += out.len() as u64;
                 let v = self.net.values(&out.iter().collect::<Vec<_>>(), self.st);
-                for j in 0..n[1] { cells.push(seeds.iter().zip(&v[j * base..]).map(|(&seed, &v)| Sample { v, node: LEAF, seed, n: 0 }).collect()) }
+                for j in 0..n[1] { cells.push(seeds.iter().zip(&v[j * base..]).map(|(&seed, &v)| Sample { v, was: v, node: LEAF, seed, n: 0 }).collect()) }
             }
         }
         for (m, l) in g.m.iter_mut().zip(&cells) { *m = l.iter().map(|x: &Sample| x.v).sum::<f32>() / base as f32 }
@@ -331,7 +358,7 @@ impl<'a> Search<'a> {
         if cell.len() < want {
             let seed = self.r.next_u64();
             let (_, v) = self.sample(b, c, seed);
-            cell.push(Sample { v, node: LEAF, seed, n: 0 });
+            cell.push(Sample { v, was: v, node: LEAF, seed, n: 0 });
         }
         {
             let i = (0..cell.len()).min_by_key(|&i| cell[i].n).unwrap();
@@ -355,6 +382,7 @@ impl<'a> Search<'a> {
         let it = self.p.iters[1];
         let nd = &mut self.nodes[n];
         nd.cells[q] = cell; nd.visits[q] = vis; nd.g.m[q] = v;
+        if self.p.sib > 0.0 { carry(&mut nd.g, &nd.cells, self.p.sib, self.p.sk) }
         for s in 0..2 { for r in nd.g.reg[s].iter_mut() { *r *= 0.5 } }
         nd.n += 1;
         let v = solve(&mut nd.g, it);
@@ -439,11 +467,13 @@ impl<'a> Search<'a> {
             deep += d;
             nd.cells[q] = cell; nd.visits[q] = vis; nd.g.m[q] = x;
             if steps % 16 == 0 {
+                if self.p.sib > 0.0 { for y in w.iter_mut() { carry(&mut y.1.g, &y.1.cells, self.p.sib, self.p.sk) } }
                 for r in reg.iter_mut() { *r *= 0.5 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.5 } }
                 model = blend(&w);
                 v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] / 2, lean, &model);
             }
         }
+        if steps > 0 && self.p.sib > 0.0 { for y in w.iter_mut() { carry(&mut y.1.g, &y.1.cells, self.p.sib, self.p.sk) } }
         if steps > 0 { model = blend(&w); for r in reg.iter_mut() { *r *= 0.2 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.2 } } v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2, lean, &model); }
         let each = (0..n).map(|i| { let mut u = 0.0; for (p, nd) in &w { let k = nd.g.n[1 - me]; for j in 0..k { u += p * nd.g.mix[1 - me][j] * if me == 0 { nd.g.m[i * k + j] } else { 1.0 - nd.g.m[j * n + i] } } } u }).collect();
         let types = if known { let e = engine(&w); w.iter().enumerate().map(|(q, (_, nd))| nd.a[1 - me].iter().enumerate().map(|(j, c)| (*c, [person[q][j], e[q][j], strong[q][j], nd.best[j]])).collect()).collect() } else { vec![] };
@@ -494,3 +524,19 @@ impl Belief {
 
 /// For the arena's report: actions seen, how likely each type and the running mix made them (log), mean odds.
 pub static SEEN: std::sync::Mutex<(f64, [f64; 4], f64, [f64; 4])> = std::sync::Mutex::new((0.0, [0.0; 4], 0.0, [0.0; 4]));
+
+#[cfg(test)]
+mod carry_tests {
+    use super::*;
+    #[test]
+    fn what_was_grown_moves_the_rest() {
+        let leaf = |v: f32| vec![Sample { v, was: v, node: LEAF, seed: 0, n: 0 }];
+        let mut cells = vec![leaf(0.5), leaf(0.6), leaf(0.4), leaf(1.0)];
+        let mut g = Game::new([2, 2]); g.m = cells.iter().map(|l| l[0].v).collect();
+        let was = g.m.clone(); carry(&mut g, &cells, 1.0, 2.0); assert_eq!(g.m, was); // nothing grown, nothing learnt
+        cells[0][0].node = 7; cells[0][0].v = 0.3;
+        carry(&mut g, &cells, 1.0, 2.0);
+        assert_eq!(g.m[0], 0.3); assert_eq!(g.m[3], 1.0); // what is known stays
+        assert!(g.m[1] < 0.6 && g.m[1] > 0.4, "{:?}", g.m); assert!(g.m[2] < 0.4 && g.m[2] > 0.2, "{:?}", g.m);
+    }
+}
