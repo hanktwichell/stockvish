@@ -54,6 +54,8 @@ Four runs of 100 games in both arms: 800 games a machine, about 3.5 hours with t
 | Part | Machine | Showdown, changed, built files | m02, changed | teams, book | metagross-engine | our g5 |
 |---|---|---|---|---|---|---|
 | 2 | helper 2 | 6b6a5c7b17, 0, f6cf092d | 7c52c5f27a, 0 | b99b4aa1, f96b90e9 | cda8300f | 7822c57b |
+| 3 | helper 3 | the same | the same | the same | cc272384 | 3b2f5ba4 (processor model 207) |
 | 4 | helper 4 | the same | the same | the same | 2c2552c8 | 3b2f5ba4 |
 | 5 | helper 5 | the same | the same | the same | 2c2552c8 | ef523eb8 |
 | 6 | helper 6 | the same | the same | the same | cc272384 | ef523eb8 |
+| 9 | track 6 | the same | the same | the same | cc272384 | 3b2f5ba4 (processor model 207) |
