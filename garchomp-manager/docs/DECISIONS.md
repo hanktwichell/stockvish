@@ -134,3 +134,6 @@ The perfect-judge check gave -0.87 ± 4.76 points a game and needed 7.2 (2,000 g
 
 ## 2027-01-02 07:29: refused moves are counted by the accepted words
 - **What:** every move of ours that Showdown refuses in the final test is read by hand; if a player could have known, it is a fault. The harness is repaired so that it doesn't try a refused move again. **Why:** the reader program forgave more than the owner's wording. **Limits:** no change of the final test, only stricter counting; the repair counts after 600 clean games.
+
+### 2027-01-02 11:48: a second form of the sealing test counts
+- **What:** the repaired harness's sealing test is played again with moves our book of teams doesn't know, 450 games, rule in `candidate/told/WHO.md` at `10903eb726`. **Why:** the first form never reached the case it was to test (no refusal in 90 games). **Limits:** once only; any failure or fewer than 100 first refusals means the strength test is played without the repair. **Who:** the manager.

@@ -1678,3 +1678,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence (read by me):** the change `3b9e2090c7`: in meet.sh the settings text was kept in the switch's own variable, in read.py the list of older engines was overwritten; with the switch off the old and new lines do the same, so the claim holds. Output `2664150d38`, rehearsal/pass2.txt: 347 + 314 + 58 = 719 moves of ours, 0 faults, slowest move 2.31 s, slowest preview 6.96 s, 4 void games, winners not shown.
 - **Not shown:** the four fixed opponents, a machine with tiles, the exact program files (the reader names this machine's file as unknown, as it must). That is for the one allowed trial, latest start Jan 5, 24:00 UTC.
 - **Decision:** rehearsal accepted. second1 (to about 21:00-22:00) and the fooling test copy (to about 11:30) go on.
+
+## 2027-01-02 11:48: the sealing test showed nothing; a better one allowed
+
+- **Question (builder):** may a new sealing test stand in for the manager's third condition for the repaired harness (told.patch)?
+- **What happened:** helper 7, 90 games at full time, a seal in force at 153 decisions, no refusal at all. By the rule that is no pass: the test never reached the case. Cause: the program's book of teams holds the sealing Pokémon's very set in 90 of 90 games.
+- **Evidence (read by me):** `10903eb726`: seal.js, tiles.sh, inbook.py, told.patch and six quick outputs (300 ms, no tiles, 90 games each): old harness 52 and 66 first refusals with 3 and 3 repeats, repaired 43 and 55 with none.
+- **Decision:** yes, once. 450 games on helpers 1, 3, 4, 5, 7; holds only if all five hold, with at least 100 first refusals together and no repeat; no extra games, no third version; if it fails, the strength test is played without the repair. The first test stays in the record as "showed nothing". The 15 repeats expected of the old harness are a projection from quick games, not measured at full time.
+- **Else:** copy: helpers 6 and 8 still play, to about 13:00 (helper 6's machine restarted at 11:30, no finished game lost). Clean games so far by the units' own lines: 500 of 800 with tiles, 800 without, no fault; not yet read together.
