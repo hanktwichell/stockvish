@@ -345,3 +345,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 23:08 UTC: `q900` against `q128`, 200 steps, 8,000 games: 51.2% ± 0.9: passed. `full` (Salamence v1.3, 300 pairs an arm) started.
 - Jan 2, 03:44 UTC: full time against Salamence v1.3, 300 pairs an arm: `q900` 56.0%, `q128` 50.8%, +5.2 [+0.4, +9.9], no faults: passed. 03:45 UTC: offered as v0.6 on PR 3.
 - 04:14 UTC (integrator): v0.6 passed its checks; takes over when v0.5.1's first round (Team S, 103-79 after 182) reaches 250 games.
+- 04:51 UTC (integrator): v0.5.1's Versus matches, 2,250 games each: Dragonite v1.17 41.8%, Salamence v1.7 38.5%, Tyranitar v1.14 44.6%; +1.2 ± 1.6 points on v0.5 on average: no gain shown, no harm. v0.6's three are running, due 13:00 to 14:00 UTC.
