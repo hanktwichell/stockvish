@@ -1,0 +1,165 @@
+|t:|1798853467
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2253
+|player|p2|Opponent|backersf|1986
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798853475
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798853477
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Ceruledge
+|-damage|p1b: Ceruledge|69/178
+|-status|p1b: Ceruledge|par
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|113/178 par|[from] item: Sitrus Berry
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|22/100
+|-heal|p1b: Ceruledge|173/178 par|[from] drain|[of] p2b: Sneasler
+|
+|upkeep
+|turn|2
+|
+|t:|1798853480
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Ceruledge|Bitter Blade|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798853482
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Raichu|Encore|p1a: Ceruledge
+|-start|p1a: Ceruledge|Encore
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|174/207
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|upkeep
+|
+|t:|1798853482
+|switch|p2a: Sneasler|Sneasler, L50, M|22/100
+|turn|4
+|
+|t:|1798853485
+|switch|p1a: Raichu|Raichu, L50, F|165/165
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Raichu
+|-damage|p1a: Raichu|65/165
+|
+|upkeep
+|turn|5
+|
+|t:|1798853487
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Ceruledge|Ceruledge, L50, F|173/178 par
+|move|p2b: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798853488
+|switch|p1a: Staraptor|Staraptor, L50, M|192/192
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|6
+|
+|t:|1798853490
+|switch|p1b: Kingambit|Kingambit, L50, M|174/207
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Staraptor|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|23/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2a: Basculegion|Last Respects|p1a: Staraptor
+|-damage|p1a: Staraptor|142/192
+|
+|upkeep
+|turn|7
+|
+|t:|1798853492
+|move|p2b: Kingambit|Sucker Punch|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|107/192
+|move|p1a: Staraptor|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Kingambit
+|move|p2a: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|96/207
+|-damage|p2a: Basculegion|87/100|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1798853492
+|switch|p2a: Sneasler|Sneasler, L50, M|22/100
+|turn|8
+|
+|t:|1798853494
+|move|p1a: Staraptor|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Sneasler
+|
+|win|StockvishDragonite
