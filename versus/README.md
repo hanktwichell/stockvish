@@ -57,6 +57,7 @@ Metagross v0.5.1 replaced v0.5 on the normal ladder that day. Its one change: on
 In its own tests it did 3.8 points better with this than without [-0.1, +7.8] against Salamence v1.3, so the gain is likely but not proven. Both sides of our matches remember earlier games, so it is at work here.
 
 - **Salamence v1.7 beat Metagross v0.5.1 1,384-866 (Metagross 38.5% ± 1.9) with closed sheets.** v0.5.1 did 3.2 points better (± 2.5) than v0.5 did. See `results/metagross29/RESULTS.md`.
+- **Dragonite v1.17 beat Metagross v0.5.1 1,310-940 (Metagross 41.8% ± 2.2) with closed sheets.** v0.5 had won 42.3%, so there is no gain here. See `results/metagross28/RESULTS.md`.
 
 ## Metagross v0.5 against the newest versions, closed sheets, without AMX
 
