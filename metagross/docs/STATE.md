@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2027-01-01 23:09 UTC
+Updated: 2027-01-02 03:50 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -25,6 +25,7 @@ Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd590
 | v0.4 | replaced by v0.5 at 04:29 UTC Jan 1 | `ef59aac25` | v0.3's with `:pk=0.5` added to `MG_SET` (file `nets/picks.json`); closed sheets only; v0.3's memory file carries on | no harm shown: +0.8 [-4.4, +6.1] against v0.3 (`../results/ladder-model/README.md`); [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8227263681) |
 | v0.5 | replaced by v0.5.1 at 18:44 UTC Jan 1 | `0d18ce284` | `nets/q128.bin`; closed sheets only: v0.3's `MG_SET`, no `pk`; the memory file carries on | 52.5% ± 1.3 against n122 at equal time without AMX, 51.0% ± 1.3 with; full time +5.2 [-0.1, +10.5] against v0.3 (`../results/v05/README.md`) |
 | v0.5.1 | in play on the normal ladder since 18:44 UTC Jan 1 | `8b60c72b8` | v0.5's with `:open=1` added to `MG_SET` and player line `mem=FILE:bk:own:op:`; closed sheets only | +3.8 [-0.1, +7.8] against Salamence v1.3 on the same pairs, 51.9% ± 3.0 against v0.5 (`../exp/open/README.md`); [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8287644197) |
+| v0.6 | offered 03:50 UTC Jan 2, not in play yet | `5a9042b77` | v0.5.1's with `nets/q900.bin`; code unchanged; closed sheets only | 51.2% ± 0.9 against v0.5's network; full time +5.2 [+0.4, +9.9] against Salamence v1.3 (`../results/v06/README.md`); [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8298101332) |
 | v1.0 | does not exist | - | passing `FINAL_TEST.md`, never run | - |
 
 v0.x are ladder builds. "A candidate, not a version" in `../README.md` means the final test has not been passed.
@@ -35,7 +36,7 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test with AMX (the ladder's machine has it since Dec 31) and without (Versus).
 
 ## Running now
-**Round 3 of self-play, towards v0.6** (owner, Jan 1: "keep going until v0.6 is on the ladder"). `q900` (300,000 more games by v0.5's network, 900,000 in all) is trained, `nets/q900.bin` = `data/scale/q900.bin` (a candidate, in no version yet), and better on unseen games. Against `q128`: 50.6% ± 1.3 at 100 steps, 51.2% ± 0.9 at 200: passed. Running: `bash exp/scale/round3m.sh full`, again until both arms hold 600 games; limits in `../exp/scale/README.md`, "round 3". All passed: offered as v0.6 on PR 3. Nothing else beside them.
+Nothing. **v0.6** (owner, Jan 1: "keep going until v0.6 is on the ladder") passed all its tests and is offered on PR 3; waiting for the integrator's checks and v0.5.1's first ladder round.
 
 **How v0.5 came about** (user, Dec 30: go on after v0.4). The swap test named our network, value and first guesses together, as the gap to the newest engines ([`../exp/swap/README.md`](../exp/swap/README.md)).
 Self-play on a larger scale: one round of 300,000 games, 50.3% ± 1.3, dropped ([`../exp/scale/README.md`](../exp/scale/README.md)). Both engines' networks on the same positions: at our size our value is as good as Salamence's, its wide network's is clearly better.

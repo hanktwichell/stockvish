@@ -102,3 +102,5 @@ The idea comes from Salamence's log; the design, code, games and training are ou
 **Why:** the first network to beat n122 at equal time. The preview lean was left out on Dec 31, when v0.4's first two ladder rounds were no better than v0.3's; its two rounds since were better, so whether it helps is still open.
 **Weak spot:** with AMX, which the ladder machine now has, the gain is small (51.0% ± 1.3, after a failed 50.0% ± 1.8 with a slower build).
 **Outcome:** in play on the normal ladder since 04:29 UTC Jan 1, after the integrator's checks.
+
+- **Jan 2: v0.6 is v0.5.1 with `q900`** (900,000 self-play games, 300,000 of them by v0.5's network). More games of this kind still help, a little: 0.0024 on unseen games, about 1 point head to head.
