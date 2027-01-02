@@ -1,0 +1,71 @@
+02 09:05:00 setup, build g4t, older
+02 09:05:00 engines of S/older/vs, ours 230029b5
+02 09:06:00 sal-closed 1 to 1 done
+02 09:06:35 sal-open 1: everything stood still for 8 s
+02 09:07:51 sal-open 1 to 1 done
+02 09:07:51 dra-open 1 is there
+02 09:07:51 dra-closed 1 is there
+02 09:07:51 tyr-open 1 is there
+02 09:07:51 tyr-closed 1 is there
+02 09:07:51 met-open 1 is there
+02 09:07:51 met-closed 1 is there
+02 09:07:52 ret 1 to 2 done
+02 09:07:53 str 1 to 2 done
+02 09:12:17 ret 3 to 6 done
+02 09:15:55 str 3 to 5 done
+02 09:17:01 hab 1 to 1 done
+02 09:18:04 hab 52 to 52 done
+02 09:19:26 hab 103 to 103 done
+02 09:20:52 hab 154 to 154 done
+02 09:22:08 hab 205 to 205 done
+02 09:24:07 nor 1 to 2 done
+02 09:25:59 nor 31 to 32 done
+02 09:25:59 read.py, bar 1
+our refused choices: 0, 0 of them for something a player could have known, 0 not judged yet
+void, the machine stood still (played again): 2 beside 32 counted games
+   sal-open, on none: 2
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+sal-open: 1 units read
+sal-closed: 1 units read
+dra-open: 1 units read
+dra-closed: 1 units read
+tyr-open: 1 units read
+tyr-closed: 1 units read
+met-open: 1 units read
+met-closed: 1 units read
+NOT A PROGRAM FILE WE KNOW (programs.txt), the real test would have refused before its first game: 230029b5
+bar 6, our side: 347 moves; faults 0, 0 of them choices refused for something a player could have known; beside them 0 refused for something no player could have known (listed above, not counted); no trouble; breaks of the runner in our player or in neither, counted as faults: 0
+   slowest move 2314 ms, preview 6950 ms; over 3 s or 8 s: none; answers under 1 s (fine): 61 of 347
+begun again after a stop from outside (listed, stops nothing): 2 starts in 2 pairs
+   dra-open unit 1, pair 0, on none: 1 time
+   dra-open unit 1, pair 1, on none: 1 time
+   clean
+02 09:25:59 read.py, bar 3
+our refused choices: 0, 0 of them for something a player could have known, 0 not judged yet
+void, the machine stood still (played again): 2 beside 64 counted games
+   ret d18, on none: 2
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+units read: 6 5 5
+NOT A PROGRAM FILE WE KNOW (programs.txt), the real test would have refused before its first game: 230029b5
+bar 6, our side: 314 moves; faults 0, 0 of them choices refused for something a player could have known; beside them 0 refused for something no player could have known (listed above, not counted); no trouble; breaks of the runner in our player or in neither, counted as faults: 0
+   slowest move 2282 ms, preview 6960 ms; over 3 s or 8 s: none; answers under 1 s (fine): 48 of 314
+begun again after a stop from outside (listed, stops nothing): 2 starts in 2 games
+   str d18 unit 1, arm cand game 0, on none: 1 time
+   str d18 unit 1, arm twin game 0, on none: 1 time
+   clean
+02 09:25:59 read.py, bar 4
+our refused choices: 0, 0 of them for something a player could have known, 0 not judged yet
+void, the machine stood still (played again): 0 beside 16 counted games
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+units read: 4
+NOT A PROGRAM FILE WE KNOW (programs.txt), the real test would have refused before its first game: 230029b5
+bar 6, our side: 58 moves; faults 0, 0 of them choices refused for something a player could have known; beside them 0 refused for something no player could have known (listed above, not counted); no trouble; breaks of the runner in our player or in neither, counted as faults: 0
+   slowest move 2253 ms, preview 6878 ms; over 3 s or 8 s: none; answers under 1 s (fine): 8 of 58
+begun again after a stop from outside (listed, stops nothing): 0 starts in 0 games
+   clean
+02 09:25:59 void games: 4, broken starts: 0
+02 09:25:59 28 units without winners in S/older/w/blind; taken out: {'first': 16, 'error log lines left out': 158, 'winner': 116}
+02 09:25:59 ALL TRIED

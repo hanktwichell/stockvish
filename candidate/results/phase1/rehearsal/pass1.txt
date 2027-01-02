@@ -1,0 +1,72 @@
+02 08:43:58 setup, build g4t, older
+02 08:43:58 engines of S/older/vs, ours 230029b5
+02 08:44:29 sal-closed 1 to 1 FAILED: status the reader takes sal-closed 1, but not its program {'230029b5'}: the real test would end here status final sal-closed: FAILED, unit 1: ==> S/older/w/logs/f1.sal-closed.1.txt <==  ==> S/older/w/final1.trial/sal-closed/1/err.0.log <== ine died: signal SIGILL","lastInfo":""}]     at warm (S/oq/candidate/match/pairs.js:55:112)     at process.processTicksAndRejections (node:int
+02 08:45:03 sal-open 1: everything stood still for 8 s
+02 08:45:15 sal-open 1 to 1 FAILED: status the reader takes sal-open 1, but not its program {'230029b5'}: the real test would end here status final sal-open: FAILED, unit 1: ==> S/older/w/logs/f1.sal-open.1.txt <==  ==> S/older/w/final1.trial/sal-open/1/err.0.log <== ine died: signal SIGILL","lastInfo":""}]     at warm (S/oq/candidate/match/pairs.js:55:112)     at process.processTicksAndRejections (node:internal/proc
+02 08:45:43 dra-open 1: everything killed, started again
+02 08:47:16 dra-open 1 to 1 done
+02 08:48:25 dra-closed 1 to 1 done
+02 08:49:37 tyr-open 1 to 1 done
+02 08:50:49 tyr-closed 1 to 1 done
+02 08:52:03 met-open 1 to 1 done
+02 08:53:31 met-closed 1 to 1 done
+02 08:54:07 ret 1: everything stood still for 8 s
+02 08:56:06 ret 1 to 2 done
+02 08:56:35 str 1: everything killed, started again
+02 08:59:00 str 1 to 2 done
+02 08:59:31 ret 3 to 6 FAILED: status the reader takes ret 3, but not its program {'230029b5'}: the real test would end here status final ret: FAILED, unit 3: ngine died: signal SIGILL","lastInfo":""}]     at warm (S/oq/candidate/final/meet.js:29:125)     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)     at async S/oq/candidate/final/meet.js:42:26 ngine died: signal SIGILL","lastInfo"
+02 09:00:02 str 3 to 5 FAILED: status the reader takes str 3, but not its program {'230029b5'}: the real test would end here status final str: FAILED, unit 3: ngine died: signal SIGILL","lastInfo":""}]     at warm (S/oq/candidate/final/meet.js:29:125)     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)     at async S/oq/candidate/final/meet.js:42:26 ngine died: signal SIGILL","lastInfo"
+02 09:00:33 hab 1 to 1 FAILED: status the reader takes hab 1, but not its program {'230029b5'}: the real test would end here status final hab: FAILED, unit 1: ngine died: signal SIGILL","lastInfo":""}]     at warm (S/oq/candidate/final/meet.js:29:125)     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)     at async S/oq/candidate/final/meet.js:42:26 ngine died: signal SIGILL","lastInfo"
+02 09:01:04 hab 52 to 52 FAILED: status the reader takes hab 52, but not its program {'230029b5'}: the real test would end here status final hab: FAILED, unit 52: ngine died: signal SIGILL","lastInfo":""}]     at warm (S/oq/candidate/final/meet.js:29:125)     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)     at async S/oq/candidate/final/meet.js:42:26 ngine died: signal SIGILL","lastI
+02 09:01:35 hab 103 to 103 FAILED: status the reader takes hab 103, but not its program {'230029b5'}: the real test would end here status final hab: FAILED, unit 103: ngine died: signal SIGILL","lastInfo":""}]     at warm (S/oq/candidate/final/meet.js:29:125)     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)     at async S/oq/candidate/final/meet.js:42:26 ngine died: signal SIGILL","l
+02 09:02:05 hab 154 to 154 FAILED: status the reader takes hab 154, but not its program {'230029b5'}: the real test would end here status final hab: FAILED, unit 154: ngine died: signal SIGILL","lastInfo":""}]     at warm (S/oq/candidate/final/meet.js:29:125)     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)     at async S/oq/candidate/final/meet.js:42:26 ngine died: signal SIGILL","l
+02 09:02:36 hab 205 to 205 FAILED: status the reader takes hab 205, but not its program {'230029b5'}: the real test would end here status final hab: FAILED, unit 205: ngine died: signal SIGILL","lastInfo":""}]     at warm (S/oq/candidate/final/meet.js:29:125)     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)     at async S/oq/candidate/final/meet.js:42:26 ngine died: signal SIGILL","l
+02 09:03:27 nor 1 to 2 FAILED: status the reader takes nor 1, but not its program {'230029b5'}: the real test would end here status final nor: FAILED, unit 1:  died: signal SIGILL","lastInfo":""},null]     at warm (S/oq/candidate/final/meet.js:29:125)     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)     at async S/oq/candidate/final/meet.js:42:26 warm-up: 34, 6926, 16, 2033 ms  
+02 09:04:27 nor 31 to 32 FAILED: status the reader takes nor 31, but not its program {'230029b5'}: the real test would end here status final nor: FAILED, unit 31:  died: signal SIGILL","lastInfo":""},null]     at warm (S/oq/candidate/final/meet.js:29:125)     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)     at async S/oq/candidate/final/meet.js:42:26 warm-up: 42, 6842, 16, 2001 ms  
+02 09:04:27 read.py, bar 1
+our refused choices: 0, 0 of them for something a player could have known, 0 not judged yet
+void, the machine stood still (played again): 0 beside 24 counted games
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+sal-open: 0 units read
+sal-closed: 0 units read
+dra-open: 1 units read
+dra-closed: 1 units read
+tyr-open: 1 units read
+tyr-closed: 1 units read
+met-open: 1 units read
+met-closed: 1 units read
+NOT A PROGRAM FILE WE KNOW (programs.txt), the real test would have refused before its first game: 230029b5
+bar 6, our side: 272 moves; faults 0, 0 of them choices refused for something a player could have known; beside them 0 refused for something no player could have known (listed above, not counted); no trouble; breaks of the runner in our player or in neither, counted as faults: 0
+   slowest move 2314 ms, preview 6950 ms; over 3 s or 8 s: none; answers under 1 s (fine): 45 of 272
+begun again after a stop from outside (listed, stops nothing): 2 starts in 2 pairs
+   dra-open unit 1, pair 0, on none: 1 time
+   dra-open unit 1, pair 1, on none: 1 time
+   clean
+02 09:04:27 read.py, bar 3
+our refused choices: 0, 0 of them for something a player could have known, 0 not judged yet
+void, the machine stood still (played again): 2 beside 16 counted games
+   ret d18, on none: 2
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+units read: 2 0 2
+NOT A PROGRAM FILE WE KNOW (programs.txt), the real test would have refused before its first game: 230029b5
+bar 6, our side: 61 moves; faults 0, 0 of them choices refused for something a player could have known; beside them 0 refused for something no player could have known (listed above, not counted); no trouble; breaks of the runner in our player or in neither, counted as faults: 0
+   slowest move 2282 ms, preview 6960 ms; over 3 s or 8 s: none; answers under 1 s (fine): 8 of 61
+begun again after a stop from outside (listed, stops nothing): 2 starts in 2 games
+   str d18 unit 1, arm cand game 0, on none: 1 time
+   str d18 unit 1, arm twin game 0, on none: 1 time
+   clean
+02 09:04:27 read.py, bar 4
+our refused choices: 0, 0 of them for something a player could have known, 0 not judged yet
+void, the machine stood still (played again): 0 beside 0 counted games
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+units read: 0
+bar 6, our side: 0 moves; faults 0, 0 of them choices refused for something a player could have known; beside them 0 refused for something no player could have known (listed above, not counted); no trouble; breaks of the runner in our player or in neither, counted as faults: 0
+   slowest move 0 ms, preview 0 ms; over 3 s or 8 s: none; answers under 1 s (fine): 0 of 0
+begun again after a stop from outside (listed, stops nothing): 0 starts in 0 games
+   clean
+02 09:04:27 void games: 4, broken starts: 60
+02 09:04:27 10 units without winners in S/older/w/blind; taken out: {'first': 12, 'error log lines left out': 4, 'winner': 42}
+02 09:04:27 ALL TRIED
