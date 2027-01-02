@@ -26,6 +26,10 @@ After the real test. No winner is looked at, nothing is chosen from it, only a f
 
 It builds `v16` and, where missing, `g3` and `g4` in `/root/swarm/vs`: always this folder, because the program's sum depends on it. The machine reports the line "starts, units ..., programs A and B" and the last line. **A must be one of the `g4` sums in [`../final/programs.txt`](../final/programs.txt)**; if it isn't, the builder hears it before anything is played (a machine may have moved to another processor). Any fault in these games is reported like one in the match.
 
+**Once more on Jan 2, 14:12 UTC, with the final runner** (the manager, 14:08; `pairs.js` and `pairs.sh` have changed since the first trial, and from now on they stay as they are unless there is a fault): commit `76e4c0fb3b`, units 17 and 18 on helper 1, 19 and 20 on helper 2 and so on to 31 and 32 on helper 8; helper 6 (27, 28) only after its part of `copy`. Two units of four games each against Salamence v1.6, no winner kept or looked at; only faults, times, warm-up lines, harness sums and refusals are read. If `g6` plays, `strength2btry` follows with units of the same numbers.
+
+**Start one by one (the manager, 14:08):** each helper may start its units when its own trial is without a fault and the manager has given the go for the draw, the pair list and the made-up cases. The same commit on all eight; units stay as assigned; nobody sees a score before all 80 units are committed unread; which build plays is fixed for all eight before the first unit; no unit before `second1` has been read and recounted.
+
 ## The match
 The same with the commit of the draw (`git -C /root/st checkout -q COMMIT`), job `strength2` and the machine's units, in the background:
 
