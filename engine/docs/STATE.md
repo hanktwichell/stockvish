@@ -48,7 +48,7 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
   |---|---|---|---|
   | new Team S with Golisopod | 73.8 ±2.5 | not known, never played | - |
   | new Team S | 66.9 ±2.7 | 60.3 ±2.8 | 294-208 (58.6%) |
-  | d-00 | 57.4 ±2.8 | 65.2 ±2.7 | 260-105 (71.2%) |
+  | d-00 | 57.4 ±2.8 | 65.2 ±2.7 | 282-111 (71.8%) |
 
   With their own picks d-00 is 4.9 ±3.8 points ahead of the new Team S, as on the ladder in sign. Regulars answer the new Team S well (-6.6 for it) and d-00 badly (+7.8 for it). So a team nobody has met has an unknown of about 7 points either way: Golisopod's 73.8% is before anyone answers it.
   The engine itself already counts games against our present six eight times at preview; only our offline comparisons pooled them.
