@@ -1,4 +1,4 @@
-# Track 1: where it stands (kept up to date; last change Jan 2, 08:40 UTC)
+# Track 1: where it stands (kept up to date; last change Jan 2, 14:42 UTC)
 
 **For a new session: this part is enough to go on from; the plan written before the first game follows below it unchanged.** Rules: `candidate/tracks/README.md` and `../1.md`. Reports go to the builder only. What happened when: `LOG.md`.
 
@@ -15,11 +15,13 @@
 
 **In every report beside the numbers:** no gain shown against n76 (+1.30 ± 2.25); closed sheets not quite shown (+2.48 ± 2.62); a true gain under +3 quite possible; the drawer was held by the old form only. `copy2`: nothing gained in the first 20 games of a run (-0.28 ± 0.52). `switcher2`: the learner loses to such a player, most in the five games after the change (-1.60 ± 0.45), and its trust hardly falls. All of it is the simulator at 1,800 steps; nothing of it says anything about people or the clock.
 
-**Nothing runs now. The first test against fooling, `copy`, part 0, is played** (runs 0 to 7, seed 920201, simulator only; 800 games an arm, done Jan 2, 08:37 UTC, files unread in `raw/fool/`). Waiting for the builder: their one look when all ten parts are done, then their word for `student`, part 0 (same command with `student`; remove `/root/hourly.stop` before the hourly copy). How `copy` ran: Rule: `../port/fool/README.md`; split: `fool/WHO.md` on the builder's branch. The real test was played on ten other machines and holds, by the builder's word; the strangers' test is over (raw files of its last stage: `236c7785a`).
-- In this checkout, nothing else computing beside it: `setsid nohup bash candidate/tracks/port/fool/run.sh copy 0 /root/foolrun > /root/foolrun.txt 2>&1 < /dev/null &`. After any stop the same command again (then `>>`), finished games are kept.
-- Hourly copy, closing lines of the commit in `TRAIL`: `setsid nohup bash /root/hourly.sh track:1 "/root/foolrun/fool/copy/copy.0.*" > /root/hourly.txt 2>&1 < /dev/null &` (`/root/hourly.sh` is `../port/hourly.sh`). Only on this machine: the games since the last copy.
+**First test against fooling, `copy`: holds, narrowly** (the exploiter's gain +1.88 ± 1.42, allowed +2 in the middle; by the builder's word, recounted by the manager). My part 0 is in `raw/fool/`.
+
+**Runs now: the second and last test against fooling, `student`, part 0** (runs 0 to 7 of 80, 200 games each in both arms, seed 920202, simulator only), since Jan 2, 14:38 UTC, about 8 hours by the builder's estimate. Rule: `../port/fool/README.md`; split: `../port/fool/WHO.md`. The folders `candidate/tracks/port candidate/match candidate/build candidate/lab candidate/final/bar2 versus` are those of the builder's commit `76e4c0fb3b`. The real test holds by the builder's word.
+- In this checkout, nothing else computing beside it: `setsid nohup bash candidate/tracks/port/fool/run.sh student 0 /root/foolrun > /root/foolrun.txt 2>&1 < /dev/null &`. After any stop the same command again (then `>>`), finished games are kept.
+- Hourly copy, closing lines of the commit in `TRAIL`: `setsid nohup bash /root/hourly.sh track:1 "/root/foolrun/fool/student/student.0.*" > /root/hourly.txt 2>&1 < /dev/null &` (`/root/hourly.sh` is `../port/hourly.sh`). Only on this machine: the games since the last copy.
 - A background command of at most 115 minutes, again and again, to look whether it runs. Nobody opens a game file.
-- To the builder: the starts line, FAILED or a stop, ALL DONE. **The one look is the builder's, not ours.** Then `student`, part 0, on the builder's word.
+- To the builder: the starts line, FAILED or a stop, ALL DONE. **The one look is the builder's, not ours.**
 
 What follows is how `switcher2` was run and read, all of it done.
 
