@@ -1716,3 +1716,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 - **Question (mine, 14:01):** from copy's own times student would end near 10:00 on Jan 3 and hold up the strength test. **Answer:** parts 2, 6 and 8 in halves, second halves on tracks 5, 3, 4 after second1 (`76e4c0fb3b`, before any game of student); all done about 03:00 to 04:00. Changes read by me: both arms and both runs of a pair stay on one machine; reader and gathering still demand every run once. My own counter takes halves too and gives the same as with whole parts.
 - **Decision:** accepted. Helpers may start the strength test one by one after their own trial and my go; same commit, no score before all 80 units; the build is fixed before the first unit, after second1 is recounted. strength2try now on helpers 1, 2, 3, 4, 5, 7, 8 (at most 56 games against Salamence v1.6, no winner kept; for the list of used-up games).
+
+## 2027-01-02 14:09: Salamence v1.8 is out (information only)
+
+- **What:** Salamence's session released `1a6589c98` as v1.8 (v1.7 with the second opinion of our network wr1 and the repair of the forgotten turn). Real Showdown, 1 s a move, 2,400 games a side on the same draws: 1,286 wins against v1.7's 1,227, +2.46 points, its interval just touches zero. Recounted by me from the raw files by pairs of games: same middle, same teams and seats in both arms.
+- **Meaning for us:** it points the same way as the idea behind g6 but decides nothing for it: second1 keeps its rule, and the difference includes a repair g6 doesn't have. The final test's opponent stays Salamence v1.6. Against the newest Salamence, Garchomp is **not shown** to be better; g6 would probably be about level.
+- **Owed:** tell Salamence's session and the integrator when our draw is done.
