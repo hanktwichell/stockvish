@@ -280,3 +280,9 @@ Asked at 07:26 to 07:30 ([`../told/README.md`](../told/README.md)).
 - **Bar 6 is read more strictly than proposed:** every refused choice of ours is listed and judged by somebody who doesn't know who won; one that a player could have known is a fault; until all are judged bar 6 is "not decided" and no score is shown ([`FINAL_TEST_DETAILS.md`](FINAL_TEST_DETAILS.md), "Refused choices"). No new yes of the owner needed: it keeps to the accepted words and makes a pass harder. The manager tells the owner.
 - **`second1` goes on unchanged:** both sides have the same harness.
 - "43,100 games, no fault" was by the old count; by the accepted words two of them have a fault of ours. Salamence's session gets the finding and the patch; what it does with it is its own decision.
+
+## Jan 2, 07:58: one more trial of the final test, and who judges refused choices (the manager)
+- **One second trial against the four fixed opponents,** to try the thing we freeze: after the strength test and, if the reader gets that far, after its deciding match; latest start Jan 5, 24:00 UTC. Track 2 only, development teams, trial seeds, at most 40 games, no winner looked at or pushed, one sentence in the final report beside the first trial. No third one without asking.
+- **Until then the same small form against older engines** (Salamence v1.3, Dragonite v1.12, Tyranitar v1.10, Metagross v0.2): no permission needed (`OLDER=1`, `final/older.sh`).
+- **Refused choices in the final test:** the builder fills in `refused.txt` before any score, the manager checks every line against the game's log before the reader is run.
+- Three refusals in a row after which the referee moves count as written (a stand-in move). 800 clean games and the sealing test as in [`../told/WHO.md`](../told/WHO.md): yes.
