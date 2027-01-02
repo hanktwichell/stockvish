@@ -1,0 +1,146 @@
+|t:|1798833016
+|gametype|doubles
+|player|p1|Opponent|170|1874
+|player|p2|StockvishMetagross|170|1993
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798833024
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798833028
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|147/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Staraptor|137/189|[from] Recoil
+|cant|p2a: Glimmora|flinch
+|move|p1a: Pelipper|Weather Ball|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798833030
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-status|p1b: Basculegion|psn
+|turn|2
+|
+|t:|1798833033
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|29/100 psn
+|-damage|p2b: Staraptor|91/189|[from] Recoil
+|move|p2a: Ninetales|Freeze-Dry|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798833034
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|turn|3
+|
+|t:|1798833038
+|move|p1a: Pelipper|Weather Ball|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|move|p2a: Ninetales|Freeze-Dry|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798833038
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798833040
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Archaludon|Electro Shot|p2a: Ninetales|[from] lockedmove
+|-activate|p2a: Ninetales|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Archaludon
+|-damage|p1b: Archaludon|61/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798833042
+|move|p2b: Kingambit|Sucker Punch|p1b: Archaludon
+|-damage|p1b: Archaludon|39/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Aura Sphere|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Ninetales|Blizzard|p1b: Archaludon
+|-damage|p1b: Archaludon|6/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798833044
+|move|p2a: Ninetales|Blizzard|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|win|StockvishMetagross

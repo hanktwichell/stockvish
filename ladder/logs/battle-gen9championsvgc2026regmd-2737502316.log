@@ -1,0 +1,158 @@
+|t:|1798830153
+|gametype|doubles
+|player|p1|Opponent|backersf|2049
+|player|p2|StockvishSalamence|102|2354
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798830161
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|1
+|
+|t:|1798830164
+|move|p2a: Raichu|Fake Out|p1a: Sylveon
+|-damage|p1a: Sylveon|91/100
+|move|p2b: Arcanine|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|12/100
+|cant|p1a: Sylveon|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Raichu
+|-damage|p2a: Raichu|7/137
+|
+|upkeep
+|turn|2
+|
+|t:|1798830169
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Sylveon|Hyper Voice|p2a: Gholdengo|[spread] p2a
+|-activate|p2b: Arcanine|move: Protect
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|118/164
+|move|p1b: Kingambit|Low Kick|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798830172
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p2b: Arcanine|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Sylveon|Hyper Voice|p2b: Arcanine|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|123/172
+|
+|upkeep
+|
+|t:|1798830174
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798830177
+|move|p1b: Basculegion|Aqua Jet|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Gholdengo|Make It Rain|p1a: Sylveon|[spread] p1a,p1b
+|-supereffective|p1a: Sylveon|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Sylveon|0 fnt
+|-damage|p1b: Basculegion|65/100
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1a: Sylveon
+|-damage|p2a: Gholdengo|102/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798830179
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|5
+|
+|t:|1798830184
+|switch|p2a: Raichu|Raichu, L50, F|7/137
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Rillaboom|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|91/100
+|cant|p1a: Salamence|flinch
+|move|p1b: Basculegion|Last Respects|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-heal|p1b: Basculegion|71/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798830184
+|switch|p2a: Gholdengo|Gholdengo, L50|102/164
+|turn|6
+|
+|t:|1798830186
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Salamence|Double-Edge|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Salamence|54/100|[from] Recoil
+|move|p2a: Gholdengo|Make It Rain|p1a: Salamence|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-damage|p1a: Salamence|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1a: Salamence
+|-damage|p2a: Gholdengo|86/164|[from] item: Life Orb
+|
+|-heal|p2a: Gholdengo|96/164|[from] Grassy Terrain
+|-heal|p1b: Basculegion|77/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798830190
+|move|p2a: Gholdengo|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Kasib Berry|[eat]
+|-enditem|p1b: Basculegion|Kasib Berry|[weaken]
+|-damage|p1b: Basculegion|43/100
+|-damage|p2a: Gholdengo|80/164|[from] item: Life Orb
+|move|p1b: Basculegion|Last Respects|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-crit|p2a: Gholdengo
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|win|Opponent

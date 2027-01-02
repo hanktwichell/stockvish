@@ -1,0 +1,157 @@
+|t:|1798830363
+|gametype|doubles
+|player|p1|Opponent|101|1992
+|player|p2|StockvishTyranitar|265|2087
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798830370
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|switch|p2a: Volcarona|Volcarona, L50, M|192/192
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798830388
+|switch|p2a: Dragonite|Dragonite, L50, M|172/172
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798830397
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Dragonite|Dragon Pulse|p1b: Dondozo
+|-damage|p1b: Dondozo|77/100
+|move|p1b: Dondozo|Order Up|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|63/172
+|-boost|p1b: Dondozo|atk|1
+|-damage|p1b: Dondozo|67/100|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-damage|p1b: Dondozo|51/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798830405
+|move|p2b: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|37/100
+|move|p2a: Dragonite|Dragon Pulse|p1b: Dondozo
+|-crit|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|
+|upkeep
+|
+|t:|1798830407
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|4
+|
+|t:|1798830422
+|detailschange|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|move|p2a: Dragonite|Dragon Pulse|p1b: Farigiraf
+|-damage|p1b: Farigiraf|47/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|71/100|[from] item: Sitrus Berry
+|move|p1a: Tatsugiri|Baton Pass|p1a: Tatsugiri
+|
+|t:|1798830423
+|switch|p1a: Torkoal|Torkoal, L50, M|100/100|[from] Baton Pass
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|5/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798830437
+|move|p1b: Farigiraf|Helping Hand|p1a: Torkoal
+|-singleturn|p1a: Torkoal|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Torkoal|Eruption|p2a: Dragonite|[spread] p2b
+|-activate|p2a: Dragonite|move: Protect
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798830440
+|switch|p2b: Volcarona|Volcarona, L50, M|192/192
+|turn|6
+|
+|t:|1798830446
+|move|p1b: Farigiraf|Helping Hand|p1a: Torkoal
+|-singleturn|p1a: Torkoal|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Volcarona|Protect|p2b: Volcarona
+|-singleturn|p2b: Volcarona|Protect
+|move|p1a: Torkoal|Eruption|p2b: Volcarona|[spread] p2a
+|-activate|p2b: Volcarona|move: Protect
+|-resisted|p2a: Dragonite|1
+|-crit|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798830446
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|turn|7
+|
+|t:|1798830451
+|move|p2b: Volcarona|Protect||[still]
+|-fail|p2b: Volcarona
+|move|p1a: Torkoal|Eruption|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|63/197
+|-damage|p2b: Volcarona|0 fnt
+|faint|p2b: Volcarona
+|move|p1b: Farigiraf|Thunderbolt|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

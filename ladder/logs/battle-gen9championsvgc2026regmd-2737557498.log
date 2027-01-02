@@ -1,0 +1,128 @@
+|t:|1798838643
+|gametype|doubles
+|player|p1|Opponent|266|1996
+|player|p2|StockvishTyranitar|265|2054
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798838650
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798838656
+|switch|p2a: Rillaboom|Rillaboom, L50, F|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|40/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Regidrago|Draco Meteor|p2a: Rillaboom
+|-damage|p2a: Rillaboom|68/198
+|-unboost|p1a: Regidrago|spa|2
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p1a: Regidrago|46/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798838658
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1798838661
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|63/100
+|move|p2b: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Kingambit|179/207|[from] item: Life Orb
+|move|p1b: Kingambit|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|105/187
+|
+|-heal|p2a: Sneasler|116/187|[from] Grassy Terrain
+|-heal|p2b: Kingambit|191/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798838662
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798838667
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-damage|p2b: Kingambit|171/207|[from] item: Life Orb
+|
+|-heal|p2a: Sneasler|127/187|[from] Grassy Terrain
+|-heal|p1a: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|183/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798838671
+|switch|p1b: Regidrago|Regidrago, L50|46/100
+|move|p2b: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Kingambit|163/207|[from] item: Life Orb
+|move|p2a: Sneasler|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Regidrago
+|
+|-heal|p2a: Sneasler|138/187|[from] Grassy Terrain
+|-heal|p2b: Kingambit|175/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798838672
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|5
+|
+|t:|1798838674
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|
+|win|StockvishTyranitar

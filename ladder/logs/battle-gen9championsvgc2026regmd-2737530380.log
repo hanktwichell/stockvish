@@ -1,0 +1,127 @@
+|t:|1798834458
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2044
+|player|p2|Opponent|backersf|2058
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798834466
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, M|192/192
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798834468
+|switch|p1b: Basculegion|Basculegion, L50, M|197/197
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Volcarona|Protect|p1a: Volcarona
+|-singleturn|p1a: Volcarona|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p2a: Raichu|Zap Cannon|p1a: Volcarona
+|-activate|p1a: Volcarona|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798834470
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Volcarona|Rage Powder|p1a: Volcarona
+|-singleturn|p1a: Volcarona|move: Rage Powder
+|move|p2b: Sneasler|Dire Claw|p1a: Volcarona
+|-damage|p1a: Volcarona|102/192
+|-damage|p2b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p1a: Volcarona
+|move|p1b: Basculegion|Liquidation|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798834472
+|move|p1a: Volcarona|Rage Powder|p1a: Volcarona
+|-singleturn|p1a: Volcarona|move: Rage Powder
+|move|p2a: Raichu|Zap Cannon|p1a: Volcarona
+|-damage|p1a: Volcarona|3/192
+|-status|p1a: Volcarona|par
+|move|p2b: Sneasler|Dire Claw|p1a: Volcarona
+|-damage|p1a: Volcarona|0 fnt
+|-damage|p2b: Sneasler|67/100|[from] item: Rocky Helmet|[of] p1a: Volcarona
+|-status|p2b: Sneasler|brn|[from] ability: Flame Body|[of] p1a: Volcarona
+|faint|p1a: Volcarona
+|move|p1b: Basculegion|Liquidation|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-damage|p2b: Sneasler|61/100 brn|[from] brn
+|upkeep
+|
+|t:|1798834474
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1a: Dragonite|Dragonite, L50, F|172/172
+|turn|4
+|
+|t:|1798834477
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Sneasler|Dire Claw|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p1a: Dragonite|Heat Wave|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|43/100
+|-damage|p2b: Sneasler|17/100 brn
+|
+|-damage|p2b: Sneasler|11/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798834479
+|move|p1b: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Dragonite|Heat Wave|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798834480
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|turn|6
+|
+|t:|1798834482
+|move|p1a: Dragonite|Heat Wave|p2a: Sylveon
+|-damage|p2a: Sylveon|71/100
+|-status|p2a: Sylveon|brn
+|move|p1b: Basculegion|Last Respects|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|
+|win|StockvishTyranitar

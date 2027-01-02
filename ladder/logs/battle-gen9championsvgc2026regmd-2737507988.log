@@ -1,0 +1,142 @@
+|t:|1798831045
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2093
+|player|p2|Opponent|backersf|2085
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798831054
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, M|192/192
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Volcarona|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798831056
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Volcarona|Protect|p1a: Volcarona
+|-singleturn|p1a: Volcarona|Protect
+|move|p2a: Salamence|Double-Edge|p1a: Volcarona
+|-activate|p1a: Volcarona|move: Protect
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798831058
+|switch|p1b: Dragonite|Dragonite, L50, M|172/172
+|turn|2
+|
+|t:|1798831063
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Salamence|Double-Edge|p1a: Volcarona
+|-supereffective|p1a: Volcarona|1
+|-damage|p1a: Volcarona|0 fnt
+|-damage|p2a: Salamence|83/100|[from] item: Rocky Helmet|[of] p1a: Volcarona
+|faint|p1a: Volcarona
+|-damage|p2a: Salamence|49/100|[from] Recoil
+|move|p2b: Sneasler|Dire Claw|p1b: Dragonite
+|-damage|p1b: Dragonite|133/172
+|-status|p1b: Dragonite|psn|[from] ability: Poison Touch|[of] p2b: Sneasler
+|move|p1b: Dragonite|Dragon Pulse|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|-damage|p1b: Dragonite|112/172 psn|[from] psn
+|upkeep
+|
+|t:|1798831064
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|197/197
+|turn|3
+|
+|t:|1798831067
+|move|p2a: Sylveon|Detect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|143/197
+|move|p1b: Dragonite|Heat Wave|p2b: Sneasler|[spread] p2b
+|-activate|p2a: Sylveon|move: Protect
+|-damage|p2b: Sneasler|36/100
+|move|p1a: Basculegion|Last Respects|p2a: Sylveon
+|-activate|p2a: Sylveon|move: Protect
+|
+|-damage|p1b: Dragonite|91/172 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798831071
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Sylveon|Quick Attack|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|
+|-damage|p1b: Dragonite|70/172 psn|[from] psn
+|upkeep
+|
+|t:|1798831073
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798831075
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Dragonite|Heat Wave|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|29/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-damage|p1b: Dragonite|49/172 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798831081
+|move|p2a: Kingambit|Sucker Punch|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|win|Opponent

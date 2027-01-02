@@ -1,0 +1,146 @@
+|t:|1798837405
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2074
+|player|p2|Opponent|backersf|2003
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798837413
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798837415
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Ninetales|Blizzard|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|79/100
+|move|p1b: Ceruledge|Bitter Blade|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798837417
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1a: Ninetales
+|-damage|p1a: Ninetales|47/150
+|-status|p1a: Ninetales|par
+|move|p1b: Ceruledge|Bitter Blade|p2a: Raichu
+|-damage|p2a: Raichu|15/100
+|move|p2b: Basculegion|Wave Crash|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|-damage|p2b: Basculegion|55/100|[from] Recoil
+|move|p1a: Ninetales|Blizzard|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Basculegion|34/100
+|faint|p2a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798837419
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|turn|3
+|
+|t:|1798837422
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1a: Ninetales|Blizzard|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|77/100
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798837423
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798837426
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Kingambit|Iron Head|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p1b: Kingambit|Iron Head|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798837428
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|51/100
+|-damage|p2b: Sneasler|47/100
+|move|p2a: Kingambit|Iron Head|p1a: Ninetales
+|-supereffective|p1a: Ninetales|2
+|-crit|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798837430
+|move|p1b: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|3/100
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|
+|win|Opponent

@@ -1,0 +1,140 @@
+|t:|1798838830
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2199
+|player|p2|Opponent|backersf|2048
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798838838
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p1b: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|turn|1
+|
+|t:|1798838841
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Ninetales|Blizzard|p2b: Sylveon|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|84/100
+|-damage|p2b: Sylveon|69/100
+|-status|p2a: Kingambit|frz
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sylveon
+|-damage|p2b: Sylveon|33/100
+|move|p2b: Sylveon|Hyper Voice|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Ninetales|71/149
+|-damage|p1b: Ceruledge|139/178
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798838843
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Sylveon
+|-damage|p2b: Sylveon|17/100
+|move|p1a: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|68/100 frz
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|cant|p2a: Kingambit|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798838843
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|turn|3
+|
+|t:|1798838846
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|cant|p2a: Kingambit|frz
+|move|p2b: Raichu|Zap Cannon|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|21/100 frz
+|-heal|p1b: Ceruledge|178/178|[from] drain|[of] p2a: Kingambit
+|-curestatus|p2a: Kingambit|frz|[msg]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798838848
+|move|p2b: Raichu|Zap Cannon|p1b: Ceruledge
+|-damage|p1b: Ceruledge|63/178
+|-status|p1b: Ceruledge|par
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|107/178 par|[from] item: Sitrus Berry
+|move|p1a: Ninetales|Blizzard|p2b: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|5/100
+|-damage|p2b: Raichu|57/100
+|-status|p2a: Kingambit|frz
+|-status|p2b: Raichu|frz
+|cant|p2a: Kingambit|frz
+|move|p1b: Ceruledge|Bitter Blade|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-heal|p1b: Ceruledge|113/178 par|[from] drain|[of] p2a: Kingambit
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798838849
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|turn|5
+|
+|t:|1798838851
+|cant|p2b: Raichu|frz
+|move|p1a: Ninetales|Blizzard|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Raichu|10/100 frz
+|faint|p2a: Salamence
+|cant|p1b: Ceruledge|par
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798838853
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|win|StockvishDragonite

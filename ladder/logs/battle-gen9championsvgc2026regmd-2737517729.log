@@ -1,0 +1,203 @@
+|t:|1798832515
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2029
+|player|p2|Opponent|101|1829
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798832523
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798832536
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Metagross|Stomping Tantrum|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|85/207
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1a: Kingambit|51/207|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|
+|upkeep
+|
+|t:|1798832542
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798832556
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Metagross|Psychic Fangs|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Kingambit|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-damage|p1a: Ceruledge|17/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|54/150|[from] item: Sitrus Berry
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798832570
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Metagross|Psychic Fangs|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Ceruledge|[spread] p1b
+|-activate|p1a: Ceruledge|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Regidrago|80/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798832571
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|4
+|
+|t:|1798832585
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Ninetales|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Metagross|1
+|-damage|p2a: Sneasler|69/100
+|-damage|p2b: Metagross|82/100
+|move|p2b: Metagross|Psychic Fangs|p1a: Ninetales
+|-damage|p1a: Ninetales|8/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798832599
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Sneasler|Rock Tomb|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p1a: Ninetales|Freeze-Dry|p2a: Sneasler
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|6/100
+|move|p2b: Metagross|Psychic Fangs|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798832599
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Metagross|atk|1
+|turn|6
+|
+|t:|1798832611
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1a: Staraptor|Close Combat|p2b: Metagross
+|-damage|p2b: Metagross|37/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2b: Metagross|Psychic Fangs|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|91/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798832620
+|switch|p2a: Regidrago|Regidrago, L50|80/100
+|turn|7
+|
+|t:|1798832629
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Metagross|Psychic Fangs|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2a: Regidrago|Draco Meteor|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798832640
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Regidrago
+|-damage|p2a: Regidrago|56/100
+|move|p1a: Staraptor|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Regidrago
+|move|p2b: Metagross|Psychic Fangs|p1b: Ceruledge
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798832644
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798832653
+|move|p1a: Staraptor|Close Combat|p2b: Metagross
+|-damage|p2b: Metagross|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Metagross
+|
+|win|StockvishMetagross

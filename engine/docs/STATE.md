@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-01 05:10 UTC
+Updated: 2027-01-02 00:32 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,63 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- **Member change under test (00:32 UTC, Jan 2 2027).** `/home/user/cache/v14/f6/ma/go.sh` (waits for `tuned`, then about 5.5 h; resumes by seed; done file `ma/done`): new Team S as it plays against the same team with Golisopod for Ninetales-Alola, each v1.17 (no book, no memory, closed) against v1.17 with today's lists as often as met, the same seeds, 1,200 games each. Rule set before any game: 24 games (2 points) ahead and no faults = the owner is asked about a ladder round; otherwise the team stays. The two arms together carry about ±3.7 points, so a pass is a reason for a ladder round, not proof.
+
+- **Retune on today's field, interim (00:30 UTC, Jan 2 2027).** New Team S: members Golisopod (Golisopite) for Ninetales-Alola **+1.66 ±0.85** on the fast check's 12,000 new games each (ladder regulars +2.39 ±0.98, people's teams −1.25 ±1.70), which passes the rule set beforehand (1.5 points, interval above 0): it plays v1.17 against the real lists next. Sets +1.25 ±1.17: under 1.5, dropped. Spreads and all of d-00 still running (`/home/user/cache/v14/f6`, `tune.sh`, done file `tuned`).
+
+- **2027-01-01 22:43 UTC: the memory setting isn't the reason for the gap to Salamence.** v1.17 without the book, `mw=0.9/8@0.8` against `mw=0.9/4`, closed sheets, 2,250 games: 1,143-1,107 in all; round 1 121-104, when
+  nobody remembers anything; rounds 2-10 **1,022-1,003 (50.5 ±2.2%)**. The rule asked for 52.2%, or for round 1 not to be ahead by as much: it is, so the setting for closed matches stays `0.9/4` and nobody is asked to change it.
+  The slide against Salamence after round 1 (about 5 ±3.4 points) may be chance, as it was found after looking; it isn't explained. The ladder bots keep `0.9/8@0.8`, chosen on real ladder games.
+  The retune on today's field started at 22:40 UTC.
+- **2027-01-01 21:47 UTC: v1.17's ladder round with the new Team S is finished: 151-99** (performance 2089 ±45; round 2 with d-00 runs since about 21:42). The integrator's fit: +1 ±81 points against v1.16 (143-109),
+  -102 ±90 against v1.14.1 (184-68, other opponents): no gain over v1.16, and v1.14.1's round is still the best with this team. The player who is a third of today's games: v1.17 61-49, v1.16 39-37, v1.15 57-14, v1.14.1 4-0.
+  Without that player: v1.14.1 180-68 (73%), v1.15 119-60 (66%), v1.16 104-72 (59%), v1.17 90-50 (64%), so that player explains only part of it. v1.15 chose its own moves; with d-00 it had
+  46-47 against the same player where v1.16 had 54-21, so the 57-14 is no case for those moves.
+- **2027-01-01 20:40 UTC: the field we tune on was out of date; both lead teams are retuned on today's** (`/home/user/cache/v14/f6/`: `go.sh` rebuilds the lists, `tune.sh` starts when they and the
+  memory match are done; rerun to resume, then `tuned`). One player with Basculegion / Kingambit / Raichu / Salamence / Sneasler / Sylveon is 33% of all our bots' normal-ladder games since Dec 30 (7,436 games);
+  five lists are 70%. Our copy of that one (`tools/swarm/now/f53`) came from 21 games and has wrong items (Choice Scarf for a Kasib Berry, Life Orb for a Chople Berry) and moves. Only tuning and tests used it:
+  on the ladder the bots read sets from their memory. The two retunes that found nothing are of Dec 26-27, before this player came.
+  Tuned: new Team S and d-00, members, items and moves, spreads, each by itself; a change must be 1.5 standard errors ahead to be taken (it was 0, which let in losing changes).
+  Rule, set before any result: 1.5 points or more on the fast check's new games with its whole interval above 0 = it plays v1.17 against the real lists by the original; the owner decides before it plays on the ladder.
+- 2027-01-01 20:40 UTC: **our two lead teams are still the best of all our bots' teams** (10,504 games since Dec 28, allowing for opponent, list and version): new Team S and d-00 on top, 1 point apart, intervals ±8 to 9.
+  d-00's better raw record against the list above (69% against 59%) is gone with the version held equal (-6.8 ±9.9), so no change of team from it.
+- **2027-01-01 17:29 UTC: a likely reason for the gap to Salamence, under test** (`/home/user/cache/v14/mw/go.sh`, resumable, about 4-5 h). Salamence's program makes our moves, yet v1.14-v1.17 lost to it with closed sheets
+  at Versus: 463-437 in round 1, when nobody remembers anything, and 3,762-4,338 (46.4%) in rounds 2-10. At Versus we play with `mw=0.9/4`, Salamence with `mw=0.9/8@0.8`; our ladder bots have the
+  latter too. With open sheets, and against Tyranitar, both sides have the same setting and there is no slide. The match: v1.17 without the book on both sides, 15 Versus teams, 10 rounds, only `mw=` different.
+  Rule, set before it: 52.2% or more over rounds 2-10 for `0.9/8@0.8` = it goes into the settings for closed matches; under 50% = dropped; in between only if round 1 isn't ahead by as much.
+
+- **2027-01-01 17:24 UTC: the next candidate has no preview book.** Confirmation on new seeds (v1.17, new Team S, 600 games an arm): without the book 386-214, with it 365-235, 3.5 ±5.5 points,
+  over the 1.5 set beforehand. Both runs together: 744-456 v 704-496, 3.3 ±3.9 (f14 +4.2, f24 +6.0, f07 -1.0; no faults). The book has 24 pages and three were tested. v1.17 on the ladder
+  keeps its book; its round stood at 101-72 after 173 games (16:52 UTC). Versus: v1.17 v Metagross v0.5 1,299-951 (57.7 ±2.1%), Elo 1910 ±22.
+
+- **2027-01-01 14:16 UTC: the preview book's confirmation is running** (`/home/user/cache/v14/bk/go2.sh`, seeds 7601-7603, 1,200 games, about 3 h). The first run, v1.17 with the new
+  Team S against v1.17: **without the book 358-242, with it 339-261**, 3.2 ±5.6 points for no book (f14 201-99 v 194-106, f24 99-51 v 90-60, f07 58-92 v 55-95),
+  no faults; just over the 3 points set for a confirmation. Rule for the new games alone, set before them: no book at least 1.5 points ahead = the next candidate has none.
+
+- 2027-01-01 11:19 UTC: **Running: is the preview book still worth having?** (`/home/user/cache/v14/bk/go.sh`, resumes by file, about 3.5 hours, `done` when over.) The new Team S's book was worked
+  out on Dec 27 with our own moves and preview; since v1.14 the preview is Salamence's searched one, and the book was never compared with it. v1.17 with the book (B) and without (N)
+  against v1.17 on three lists the ladder meets often (f14 300 games an arm, f24 150, f07 150; closed sheets, ladder time, tiles on, no memory, same seeds).
+  Rule, set before any game: N at least 3 points ahead over all 600 = confirm on new seeds, then drop the book; otherwise it stays. Limits:
+  the opponents pick as our engine does, not as the real ones do; the error is about ±5.5 points, so only a large effect shows.
+  The ladder gives no answer: new Team S with v1.16 went 62-56 with a page and 81-53 without, but against different opponents.
+  Retuning the team again isn't planned: two retunes on met teams gained nothing (ENGINE.md, Dec 27).
+
+- 2027-01-01 11:16 UTC: **Reading repeat opponents turn by turn: closed again.** `pers.py`: over 29,825 games in time order, an opponent's own earlier games make
+  their next action only slightly easier to predict (log loss 1.437 against 1.458 for regulars met 100 times or more). It had been tried
+  before: ENGINE.md, Dec 26, "not tried again": after turn 2 worth +0.1 points [-0.4, +0.6]. The memory already holds these habits.
+- 2027-01-01 11:16 UTC: **Team matchups look larger than engine differences.** Since Dec 29, ten pairs of player and team are 75% of the normal-ladder games.
+  Our recent versions and the other engines win 50% against one of them (Dondozo + Tatsugiri), 54% against another (Mega Salamence +
+  Delphox) and 81% against a third. Weighted by these ten, by our team: Recommended S 66.7%, d-00 65.5%, new Team S 62.8%, the rest 49-61%
+  (different engines and dates, no intervals: a guide, not a ranking). Next: tune Team S against these ten lists.
+
+- 2027-01-01 11:14 UTC: **Garchomp's "perfect judge" check is done and dropped** (its log, branch `claude/youthful-thompson-ap1qo2`, 07:59 UTC): among three moves a
+  turn, the one 2,000 quick games prefer was worth -0.87 ±4.76 points a game against a one-second search's own (needed 7.2). It
+  doesn't show that our judge is perfect; it gives no reason to spend machine time on a better one now.
+- 2027-01-01 11:14 UTC: **Studied for the next version: the opponents we keep meeting.** Since Dec 25, of 20,041 recorded normal-ladder games by all our bots,
+  five opponents are 50% and twenty are 90%. Question: how much do an opponent's own earlier games tell about their next
+  action, over what everybody does with that team? `pers.py` (local) measures it in time order; no result yet.
+- v1.17's first ladder round: 53-41 after 94 games at about 11:10 UTC. This machine's disk filled up at 09:11 UTC; build leftovers removed.
 
 - 2027-01-01 05:10 UTC: **v1.16's ladder round with d-00 is finished: 172-79** (68.5%; one game over 250). v1.14.1 had 181-69, v1.15 152-98. `ladder_fit.py`: +26 ±75
   points against v1.14.1, +145 ±71 against v1.15 (intervals too narrow). On the 4 opponents shared with v1.14.1: -3.7 points a game (-8.4 to

@@ -1,0 +1,131 @@
+|t:|1798845614
+|gametype|doubles
+|player|p1|Opponent|169|1972
+|player|p2|StockvishDragonite|102|2109
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798845624
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798845626
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|47/100
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Staraptor|161/192|[from] Recoil
+|
+|upkeep
+|
+|t:|1798845626
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|turn|2
+|
+|t:|1798845628
+|switch|p2b: Raichu|Raichu, L50, F|165/165
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2b: Raichu
+|-activate|p2b: Raichu|ability: Lightning Rod
+|-ability|p2b: Raichu|Lightning Rod|boost
+|-boost|p2b: Raichu|spa|1
+|move|p2a: Ceruledge|Bitter Blade|p1b: Raichu
+|-damage|p1b: Raichu|34/100
+|move|p1a: Rillaboom|Wood Hammer|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|102/178
+|-damage|p1a: Rillaboom|87/100|[from] Recoil
+|
+|-heal|p1b: Raichu|40/100|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|113/178|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|93/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798845630
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|23/100
+|-status|p1a: Sneasler|par
+|move|p2a: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-heal|p2a: Ceruledge|133/178|[from] drain|[of] p1a: Sneasler
+|faint|p1a: Sneasler
+|
+|-heal|p1b: Raichu|46/100|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|144/178|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798845631
+|switch|p1a: Rillaboom|Rillaboom, L50, F|93/100
+|turn|4
+|
+|t:|1798845633
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Raichu
+|-activate|p2b: Raichu|ability: Lightning Rod
+|-activate|p2b: Raichu|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|6/100
+|-heal|p2a: Ceruledge|178/178|[from] drain|[of] p1a: Rillaboom
+|move|p1a: Rillaboom|Wood Hammer|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|92/178
+|-damage|p1a: Rillaboom|0 fnt|[from] Recoil
+|faint|p1a: Rillaboom
+|
+|-heal|p1b: Raichu|51/100|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|103/178|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798845635
+|move|p1b: Raichu|Focus Blast|p2b: Raichu
+|-damage|p2b: Raichu|70/165
+|move|p2b: Raichu|Focus Blast|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p2a: Ceruledge|Bitter Blade|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-heal|p2a: Ceruledge|143/178|[from] drain|[of] p1b: Raichu
+|faint|p1b: Raichu
+|
+|win|StockvishDragonite
