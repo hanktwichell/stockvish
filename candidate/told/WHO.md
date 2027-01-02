@@ -21,3 +21,22 @@ It changes `/root/swarm/vs/g4` where it stands: the harness, not the program, wh
     cd /root/st && bash candidate/told/tiles.sh /root/swarm /root/seal
 
 Report: the line "starts ... programs", the unit's last line, and from helper 7 the whole of `/root/seal/seal.txt` and the last line of `tiles.sh`.
+
+## The sealing test showed nothing; a better one (Jan 2, 11:50 UTC)
+**What happened.** Helper 7, 11:22: 90 games, 811 decisions, 153 of them with a seal in force on our right-hand Pokémon, and **not one refusal**. By the rule above that is not SEAL HOLDS. Nothing went wrong either: no fault, slowest move 2,257 ms, preview 6,917 ms.
+**Why, checked here:** at full time the program has its book of teams, and the test's teams come from the same pool. In 90 of 90 games the book holds the sealing Pokémon's very set, so our program knows what is sealed and never tries it. The quick test of 07:21 had no book. In the two games of the fault search the guess was wrong; that is the case the repair is for.
+**The better test:** the same, but the sealing Pokémon has Imprison and three moves that no list of its team shows, and ours has the same three (`WRONG=1` in `seal.js`, now the default of `tiles.sh`). Tried here quickly (300 ms, no tiles, book and memory as in a match, 90 games each):
+
+| | first refusals | the same move again |
+|---|---|---|
+| as ordered this morning, repaired harness | 0 | 0 |
+| two unknown moves: old harness / repaired | 52 / 43 | 3 / 0 |
+| three unknown moves: old harness / repaired | 66 / 55 | 3 / 0 |
+
+**Rule, before any of its games at full time; it counts only with the manager's yes.** Helpers 1, 3, 4, 5 and 7, which wait for the others anyway, 90 games each, 450 in all (`tiles.sh /root/swarm /root/seal2 90 FROM`, FROM 0, 90, 180, 270, 360), about 16 minutes. **It holds if** all five say SEAL HOLDS, with at least 100 first refusals together: the same move never refused twice in a game, nothing else refused, no stand-in, illegal move, crash or timeout, no move over 3 s, no preview over 8 s. The old harness would show about 15 repeats in as many games (6 in 180 here). If one fails, the strength test is played without the repair. No third version of this test.
+
+    git fetch -q origin claude/youthful-thompson-ap1qo2
+    git -C /root/st checkout -q --detach COMMIT
+    cd /root/st && setsid nohup bash candidate/told/tiles.sh /root/swarm /root/seal2 90 FROM > /root/seal2.txt 2>&1 < /dev/null &
+
+Report: the whole of `/root/seal2/seal.txt` and the last line of `/root/seal2.txt`.
