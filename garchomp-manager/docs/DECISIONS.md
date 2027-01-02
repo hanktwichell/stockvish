@@ -119,3 +119,6 @@ The perfect-judge check gave -0.87 ± 4.76 points a game and needed 7.2 (2,000 g
 
 ## 2027-01-01 21:32: one trial of the final test against its fixed opponents, results unseen
 - **What:** track 2 may run `candidate/final/tryall.sh` once (about 40 games, trial seeds, development teams). **Why:** the programs changed since their last trial; an error would cost a day of the real test. **Limits:** nobody looks at who won, winners are removed before pushing, nothing is chosen from it, the final report names it. **Who:** the manager; the owner was told.
+
+## 2027-01-02 00:29: the reader goes on to the real test, with a shown loss beside it
+- **What:** `switcher2` holds by its rule (-0.562 ± 0.248, lower end -0.811, needed -1; recounted by me). The real test may start (8,000 games, middle below +1 drops the reader). **Why:** the rule was written first and is kept. **Limits:** the loss stands beside every later claim, with the win rate of 92 in 100 at which it was measured; the reader isn't changed; a version that lets go faster is a new one and waits until after January 8.

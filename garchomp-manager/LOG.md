@@ -1584,3 +1584,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - `madeup.py` 75 of 75 in the newest form, `match/madeup.py` 26 of 26 (`c750b6d399`); one case had been written wrongly and was mended, the reader wasn't changed. Track 2's files read again, unblinded folders deleted unopened. Repair rule marked as a proposal (`342c73b322`); the owner was asked at about 23:35, no answer yet.
 - Last starts: `g4`'s strength test Jan 4, 16:00 UTC; deciding match Jan 4, 24:00 UTC.
 - `switcher2`: parts 4, 8 and 9 done, the rest about 00:35. The real test is ordered only after my recount.
+
+## 2027-01-02 00:29: switcher2 recounted: holds by its rule, and it is a shown loss
+- **Question:** does the reader lose more than one point against somebody who changes their play after three games? Rule from before: lower 95% end of reader less twin at least -1, games 4 to 20, one look.
+- **Evidence, my own count from the raw files** (`236c7785a2`, track 1's branch; `checks/strec_seen.py`): 80,240 counted games an arm, 94,400 in all, none missing or double. **-0.562 ± 0.248 [-0.811, -0.314]**; by single runs ± 0.246, by ten runs ± 0.243. Twin 92.22, reader 91.66. Same as the builder's numbers. The files of parts 1 to 9 equal the machines' own; all 32 spare files equal the counted lines; no line of the earlier unread hourly copies is missing in the final files.
+- **Where it loses:** games 4 to 8 -1.60 ± 0.45 (game 4 alone -3.88 ± 1.06), games 9 to 20 -0.13 ± 0.29. Games 1 to 3, before the change: -0.33 ± 0.76. Looked at afterwards, decides nothing.
+- **Weak spot of the rule, seen too late:** both win 92 in 100 here. Half a point there is as much in odds as about 1.9 points at 50 in 100, and 1.6 as much as about 5. So "-1" was a softer line than it sounds. The rule stays as written, but the win rate must stand beside the number.
+- **Builder expected** "zero or slightly below"; it says that was too kind.
+- **Decision: holds, goes on to the real test** (rule: middle below +1 drops it; 8,000 games). The reader isn't changed. The loss is named beside every later claim. Odds of the whole road: 15 in 100 (builder).

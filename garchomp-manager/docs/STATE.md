@@ -1,7 +1,9 @@
 # Garchomp manager: state
 
-Updated: 2027-01-01 23:44 UTC
+Updated: 2027-01-02 00:29 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
+
+**Newest (Jan 2, 00:30 UTC):** `switcher2` holds (-0.56 ± 0.25 at 92 in 100, a real loss within the line); the real test of the reader was released, about 3.5 hours; then the fooling tests, `g4`'s strength test (last start Jan 4, 16:00) and the deciding match (last start Jan 4, 24:00; 12 h on ten machines). The final test's programs were tried as a whole and mended. Open with the owner: may the manager decide on repairs of the match program during the final test (until a yes, the owner decides).
 
 ## In short
 This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. The owner wants the best bot by Jan 8 to 14, 2027, and at the least better than the newest Salamence; the aim and the six bars are unchanged. Sixteen levers (ideas for more strength) are finished, one is kept: the network after eight rounds of self-play (`dcc70495`) beats the one it replaces, `c64` (`46a47ab6`), with 51.54 ± 0.65 in the simulator and 51.08 ± 0.98 in real Showdown. **Strength test passed on Dec 29: 50.78 ± 0.68 [50.09, 51.46] over 16,000 Showdown games on fresh teams against Salamence v1.6.** Not shown: closed sheets alone (50.46 ± 0.99), the ladder machine's number of steps (50.66 ± 0.69 over 16,200 simulator games), people. Bar 2 is not met and no way is known.
