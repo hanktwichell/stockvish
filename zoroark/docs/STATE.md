@@ -1,13 +1,13 @@
 # Stockvish Zoroark: state
 
-Updated: 2027-01-01 22:57 UTC
+Updated: 2027-01-02 02:41 UTC
 Branch: `claude/stockvish-zoroark` · Folder: `zoroark/` · Session: "Stockvish Zoroark" (session_012Cc21VQz6tm5fittQETbH1)
 
 ## In short
 A rebuilt player for Showdown's `gen9randombattle` (singles); the owner's goal is 2800 Elo. Begun 2027-01-01 from a copy of Ditto singles 1.6 (`ditto/singles/`); no Zoroark version yet.
 Bet 1 (model of people `p3`) is dropped as a large lever. Its small gain is in a candidate (`habit=1`): it judges single choices better against strong players, but against 1.6 it wins less than half, here and in Ditto's larger match. It is not offered for the ladder.
-Now running: `tools/room.sh`, how much better judgement of moves could gain, measured before bet 2 is built (expected end about 03:20 UTC, Jan 2).
-Next: read `room` by its rule, which settles bet 2. Nothing is waiting on an answer from the owner.
+Now running: `tools/room.sh`, how much better judgement of moves could gain, before bet 2 is built (expected end about 03:20 UTC, Jan 2), and `tools/half.sh` queued behind it: `habit=0.5` on strong players, asked for by Ditto (result about 05:10 UTC).
+Next: read `room` by its rule, which settles bet 2; then read `half` and send Ditto's session the figure. Nothing is waiting on an answer from the owner.
 The owner wrote "keep cooking" (about 20:20 UTC, Jan 1): carry on. It approves nothing about the ladder, money or machines.
 
 ## Versions
@@ -32,12 +32,18 @@ The engine side is `folk=FILE:habit=H:rated=R` (`5db5af72a`; `src/folk.rs`, `fol
   - Rule, set before the run (`../PLAN.md`, "Before bet 2"), on the points a choice a faultless judge would gain: whole range below 1.15: bet 2 is dropped unbuilt and the owner is told no 100-point lever is known. Whole range above 2.3: bet 2 is built and learns from such played-out choices. Otherwise: no build on this alone; the owner gets the figure and what learning it would cost.
   - Limits: the games played on are a quick player's (60 lines), and choices given under 2% are not tried.
   - If cut off: start again with `tools/room.sh` (no resume; it overwrites `room.txt`). Build `room` first and copy it to `$C/room`.
+- **`habit=0.5` on strong players** (`tools/half.sh`, commit `410ff3ada`), asked for by Ditto's session at 02:40 UTC, Jan 2: the last step of its rule for the model at half strength.
+  - Command, from `zoroark/`: `tools/half.sh`, detached on this machine. It waits for `room.sh` to end (about 03:20 UTC), asks the model for fresh choices (seed 42) on the same unseen games of `late.jsonl`, both players 2100 and above, then plays them for 5,400 s on 4 cores at 800 lines. Result about 05:10 UTC. **No result.**
+  - Outputs in `/home/user/cache/zor/`, not pushed: `half.out` (the script's output, empty while it waits), `half.txt`, `half.folk`.
+  - Rule, set before the run (`../PLAN.md`, "Half strength"): `habit=0.5` less 1.6, whole printed 95% range above nothing: passed. Anything else: the model stays out of Ditto in every strength. One run, no extension.
+  - Then: send Ditto's session the figure, the number of choices and the split at 2200.
+  - If cut off: start again with `tools/half.sh > /home/user/cache/zor/half.out 2>&1` (no resume). It needs `against2`, `late.jsonl`, `p3.pt` and the venv, all on this machine only.
 
 ## The candidate: what is and is not shown (`../PLAN.md`, "Strong players read", "Both matches read", "Ditto's match with the model")
 - Against strong players (`tools/strong.sh`): 12,874 choices of 2,429 games `p3` never saw, both rated 2100 and above: `habit=1` **+0.176 +-0.090** points a choice over 1.6 (other choice in 27.7%); 2000-2200 bucket +0.191 +-0.139, 2200 and above +0.163 +-0.119. Knowing the reply: +2.17 +-0.10. It passed its rule, but it is a judgement of single choices by `h9`, not games won.
 - Games against 1.6 (no person, so only the model's cost can show): 46.6% +-4.4 here. Ditto's session reported (22:56 UTC, Jan 1; not checked here) that Ditto 1.7 (`p3`, `habit=1`, `mates=1`) **failed** its match against 1.6 at 0.6 s a choice: 46.9% +-2.6 over 1,232 games, with `mates=1` alone 49.2% +-1.4. Not released, not going to the ladder. The cost against a player that is no person looks real.
 - So the request to the owner for a ladder showing is **withdrawn** (`DECISIONS.md`). Nothing was approved.
-- Ditto's session is playing `habit=0.5` (its run `mf2`, read about 02:45 UTC, Jan 2). If it reaches 49% it may ask Zoroark to score `habit=0.5` on the 2100+ games.
+- Ditto's session reports `habit=0.5` against 1.6 at 49.3% +-2.5 over 1,256 games: its first step passed (no gain against 1.6, a small cost not ruled out). Its next step is the `half` run above; it also says it will make its local server run again at `habit=0.5` before any release.
 - 1.6 at 6,400 lines against 800: 51.7% +-4.5 over 360 games, below the 57% mark: **more search is no large lever**, so no more cores or longer moves are asked for to play with.
 - Ladder's top on Jan 1 (public list): first 2451, tenth 2361, 50th 2261. The goal of 2800 is some 350 above the best.
 
@@ -51,7 +57,7 @@ So bet 2 as written (a network from a player's own view in place of guessed worl
 
 ## Next steps
 1. When `room.sh` ends (about 03:20 UTC, Jan 2): read `room.txt`'s figures (end of `room.out`) by the rule, enter them in `PLAN.md`.
-2. If Ditto's session asks for `habit=0.5` to be scored on the 2100+ games: do it only after `room.sh` has ended, as that run uses all four cores.
+2. When `half.sh` ends (about 05:10 UTC): read it by its rule, enter it in `PLAN.md`, send Ditto's session the figure, number of choices and split at 2200.
 3. No independent `p3` run from Ditto is needed (`DECISIONS.md`).
 
 Waits on the owner: no question is open. Nothing is approved for Zoroark: releasing a version, ladder play and an account, anything that costs money, more machines, longer move times.
@@ -73,6 +79,7 @@ All in `/home/user/cache/zor/` unless said:
 - `strong.sh`'s data and outputs: `late.jsonl` (352 MB, players' names, never push), `late.folk` (1.3 GB), `late.folk.ix`, `late.folk.f32`, `late.txt`, `strong.out`. Figures are in `PLAN.md`; made again by `tools/strong.sh > /home/user/cache/zor/strong.out 2>&1` from `zoroark/` (needs `against2`, `games.jsonl`, `p3.pt` there; the working part took some 100 minutes; delete `late.jsonl` only to cut it again).
 - `aft.*.out`, `after1.out`: the two matches' outputs; figures are in `PLAN.md`; again with `tools/after1.sh <OUTDIR>` (some 90 minutes on 4 cores).
 - `ceil.*.out`: copied into `PLAN.md`; again with `tools/ceiling.sh <OUTDIR>` (about 50 minutes on 4 cores).
+- `half.sh`'s outputs `half.folk`, `half.folk.f32`, `half.txt`, `half.out` (from `late.jsonl`, above).
 - `arena`, `arena2`, `folk`, `against`, `against2`, `room`, `pool-40000.bin` (a cache, see `src/guess.rs`) and `zoroark/target`: builds, made again from the repository.
 - `/home/user/venv`: Python with torch 2.16 (CPU) and numpy; install again with pip.
 

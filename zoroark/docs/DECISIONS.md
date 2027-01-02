@@ -125,3 +125,8 @@
 - What: overturns the offer in "the model of people passes against strong players; worth showing on the ladder if the owner agrees". Nothing waits on the owner's answer; nothing was approved.
 - Why: the gain against people (+0.176 points a choice) is a judgement of single choices, while the loss against 1.6 is in games. Ditto 1.7 with the model failed its match (46.9% +-2.6 over 1,232 games, as Ditto's session reported at 22:56 UTC), beside Zoroark's own 46.6% +-4.4. This also ends the release as Ditto 1.7 that "releasing the model as a Ditto version is Ditto's session's matter" speaks of.
 - Evidence: `../PLAN.md`, "Ditto's match with the model".
+
+## 2027-01-02: score `habit=0.5` on strong players, as Ditto's session asked (session; rule from Ditto's session)
+- What: `tools/half.sh` (`410ff3ada`): the strong-player run with `habit=0.5` and seed 42, one run, no extension. Whole 95% range of `habit=0.5` less 1.6 above nothing: passed; anything else: the model stays out of Ditto in every strength. Overturns the "No `habit=0.5` retry" of the earlier entry on `habit=1` for this test only; nothing about Zoroark's ladder play is decided.
+- Why: Ditto's session reports `habit=0.5` passed its match against 1.6 (49.3% +-2.5, 1,256 games), and this is its last step; Zoroark holds the games.
+- Evidence: `../PLAN.md`, "Half strength".
