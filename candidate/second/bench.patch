@@ -1,0 +1,194 @@
+--- a/salamence/src/search.rs
++++ b/salamence/src/search.rs
+@@ -48,9 +48,18 @@
+     /// Lever test: `cheap`·√n more throws of a visited cell's dice, looked at by the network alone. A cell is then worth the mean of all first looks plus what growing
+     /// the tree has changed on the samples it grew (0: only the samples).
+     pub cheap: usize,
++    /// The second opinion (`Search::top`): its share in a position's value (0: none), whether it corrects what the battle
++    /// network thought of the position instead (then the share is of the correction), after how many visits the share is
++    /// halved (0: never), and down to which depth it is asked.
++    pub tw: f32,
++    pub tc: bool,
++    pub tk: f32,
++    pub td: usize,
++    /// Whether it also writes the menus where it is asked.
++    pub tm: bool,
+ }
+ impl Default for Params {
+-    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false, cheap: 0 } }
++    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false, cheap: 0, tw: 0.0, tc: false, tk: 0.0, td: 8, tm: true } }
+ }
+ 
+ const LEAF: u32 = u32::MAX;
+@@ -60,7 +69,7 @@
+ pub struct Game { pub n: [usize; 2], pub m: Vec<f32>, pub reg: [Vec<f32>; 2], pub mix: [Vec<f32>; 2] }
+ impl Game { pub fn new(n: [usize; 2]) -> Game { Game { n, m: vec![0.0; n[0] * n[1]], reg: [vec![0.0; n[0]], vec![0.0; n[1]]], mix: [vec![1.0 / n[0] as f32; n[0]], vec![1.0 / n[1] as f32; n[1]]] } } }
+ 
+-struct Node { b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], g: Game, cells: Vec<Vec<Sample>>, visits: Vec<u32>, /** sum and number of the cells' cheap looks */ looks: Vec<(f32, u32)>, v: f32, best: Vec<f32> }
++struct Node { b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], g: Game, cells: Vec<Vec<Sample>>, visits: Vec<u32>, /** sum and number of the cells' cheap looks */ looks: Vec<(f32, u32)>, v: f32, best: Vec<f32>, top: Option<(f32, f32)>, n: u32 }
+ 
+ /// Regret matching (the "plus" kind, later rounds weighing more) on a game side 0 wants high; warm-started from the
+ /// regrets in `g`. Returns the value under the average strategies, which it leaves in `g.mix`.
+@@ -179,6 +188,29 @@
+     pub static HINT: std::cell::Cell<Option<Choice>> = const { std::cell::Cell::new(None) };
+ }
+ 
++impl Params {
++    /// A grown position's value with the second opinion in it: `top` is the better network's and the battle network's view.
++    fn opinion(&self, v: f32, top: Option<(f32, f32)>, n: u32) -> f32 {
++        let Some((t, was)) = top else { return v };
++        let w = if self.tk > 0.0 { self.tw * self.tk / (self.tk + n as f32) } else { self.tw };
++        if self.tc { (v + w * (t - was)).clamp(0.0, 1.0) } else { v + w * (t - v) }
++    }
++}
++/// Both sides' likeliest choices by a network that has looked at the position, with their chances.
++fn menus(net: &Net, st: &Store, z: &Seen, b: &Battle, k: [usize; 2], extra: usize, r: &mut Xoshiro) -> ([Vec<Choice>; 2], [Vec<f32>; 2]) {
++    let mut a: [Vec<Choice>; 2] = Default::default(); let mut pr: [Vec<f32>; 2] = Default::default();
++    for s in 0..2 {
++        let ch = b.legal_choices(s, false);
++        let p = net.policy(b, z, st, s, &ch);
++        let mut ix: Vec<usize> = (0..ch.len()).collect();
++        if ch.len() > k[s] { ix.select_nth_unstable_by(k[s] - 1, |&x, &y| p[y].total_cmp(&p[x])); }
++        let mut rest = ix.split_off(k[s].min(ch.len()));
++        for _ in 0..extra { if rest.is_empty() { break; } let j = r.random(rest.len() as u32) as usize; ix.push(rest.swap_remove(j)); }
++        a[s] = ix.iter().map(|&i| ch[i]).collect(); pr[s] = ix.iter().map(|&i| p[i]).collect();
++    }
++    (a, pr)
++}
++
+ pub struct Search<'a> {
+     pub net: &'a Net,
+     pub st: &'a mut Store,
+@@ -194,6 +226,9 @@
+     pub past: Option<&'a Openings>,
+     /// Lever test: the win chance of another network, with its own cache; the choices stay `net`'s.
+     pub worth: Option<(&'a Net, &'a mut Store)>,
++    /// A slower, better network for a second opinion on the positions the tree grows from, one look at each; the many
++    /// outcomes below them stay with `net`.
++    pub top: Option<(&'a Net, &'a mut Store)>,
+ }
+ 
+ pub struct Found {
+@@ -216,7 +251,7 @@
+ }
+ 
+ impl<'a> Search<'a> {
+-    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None, worth: None } }
++    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None, worth: None, top: None } }
+ 
+     fn leaf(&mut self, b: &Battle) -> f32 {
+         if b.ended { return match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 }; }
+@@ -233,17 +268,7 @@
+     }
+     fn menus(&mut self, b: &Battle, k: [usize; 2], extra: usize) -> ([Vec<Choice>; 2], [Vec<f32>; 2]) {
+         let z = self.net.see(b, self.st);
+-        let mut a: [Vec<Choice>; 2] = Default::default(); let mut pr: [Vec<f32>; 2] = Default::default();
+-        for s in 0..2 {
+-            let ch = b.legal_choices(s, false);
+-            let p = self.net.policy(b, &z, self.st, s, &ch);
+-            let mut ix: Vec<usize> = (0..ch.len()).collect();
+-            if ch.len() > k[s] { ix.select_nth_unstable_by(k[s] - 1, |&x, &y| p[y].total_cmp(&p[x])); }
+-            let mut rest = ix.split_off(k[s].min(ch.len()));
+-            for _ in 0..extra { if rest.is_empty() { break; } let j = self.r.random(rest.len() as u32) as usize; ix.push(rest.swap_remove(j)); }
+-            a[s] = ix.iter().map(|&i| ch[i]).collect(); pr[s] = ix.iter().map(|&i| p[i]).collect();
+-        }
+-        (a, pr)
++        menus(self.net, self.st, &z, b, k, extra, &mut self.r)
+     }
+     fn fill(&mut self, b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], base: usize) -> Node {
+         let n = [a[0].len(), a[1].len()];
+@@ -267,13 +292,24 @@
+         // start from the policy, so that ties and noise fall its way
+         for s in 0..2 { for (r, p) in g.reg[s].iter_mut().zip(&prior[s]) { *r = p * 0.1 } }
+         let visits = vec![0; n[0] * n[1]]; let looks = if self.p.cheap > 0 { vec![(0.0, 0); n[0] * n[1]] } else { vec![] };
+-        Node { b, a, prior, g, cells, visits, looks, v: 0.5, best: vec![] }
++        Node { b, a, prior, g, cells, visits, looks, v: 0.5, best: vec![], top: None, n: 0 }
+     }
+-    fn expand(&mut self, b: Battle) -> u32 {
++    /// `was`: what the battle network thought of the position.
++    fn expand(&mut self, b: Battle, was: f32, depth: usize) -> u32 {
+         let k = self.p.inner;
+-        let (a, pr) = self.menus(&b, [k, k], 0);
++        let mut second = None;
++        let (a, pr) = if self.top.is_some() && depth < self.p.td {
++            let (net, st) = self.top.take().unwrap();
++            if st.full() { *st = Store::new() }
++            let z = net.see(&b, st);
++            second = Some((1.0 / (1.0 + (-net.logit(&b, &z, 0)).exp()), was));
++            let m = if self.p.tm { menus(net, st, &z, &b, [k, k], 0, &mut self.r) } else { self.menus(&b, [k, k], 0) };
++            self.top = Some((net, st)); m
++        } else { self.menus(&b, [k, k], 0) };
+         let mut n = self.fill(b, a, pr, 1);
++        n.top = second;
+         n.v = solve(&mut n.g, self.p.iters[0]);
++        n.v = self.p.opinion(n.v, n.top, 0);
+         self.nodes.push(n);
+         self.nodes.len() as u32 - 1
+     }
+@@ -301,7 +337,7 @@
+             if cell[i].node == LEAF {
+                 let mut t = *b; let mut g = Xoshiro::new(cell[i].seed);
+                 t.choose(&mut Ctx::new(&mut g), c);
+-                if !t.ended && depth < self.p.depth { let n = self.expand(t); cell[i].node = n; cell[i].v = self.nodes[n as usize].v; deep = 1; }
++                if !t.ended && depth < self.p.depth { let n = self.expand(t, cell[i].v, depth); cell[i].node = n; cell[i].v = self.nodes[n as usize].v; deep = 1; }
+             } else { deep = 1 + self.grow(cell[i].node, depth + 1); cell[i].v = self.nodes[cell[i].node as usize].v; }
+         }
+         if self.p.cheap > 0 {
+@@ -330,7 +366,9 @@
+         let nd = &mut self.nodes[n];
+         nd.cells[q] = cell; nd.visits[q] = vis; nd.g.m[q] = v; if let Some(x) = nd.looks.get_mut(q) { *x = lk }
+         for s in 0..2 { for r in nd.g.reg[s].iter_mut() { *r *= 0.5 } }
+-        nd.v = solve(&mut nd.g, it);
++        nd.n += 1;
++        let v = solve(&mut nd.g, it);
++        nd.v = self.p.opinion(v, nd.top, nd.n);
+         d
+     }
+ 
+@@ -351,10 +389,12 @@
+         let tys = ty[0] + ty[1] + ty[2];
+         let lean = if met > 0 { (0.9 * met as f32 / (met as f32 + 8.0)).max(tys) } else { tys };
+         for (w, b) in worlds {
+-            let z = self.net.see(b, self.st);
+-            for (x, y) in pm.iter_mut().zip(self.net.policy(b, &z, self.st, me, &mine)) { *x += w / tot * y }
+             let ch = b.legal_choices(1 - me, false);
+-            let mut p = self.net.policy(b, &z, self.st, 1 - me, &ch);
++            let (q, mut p) = match self.top.as_mut().filter(|_| self.p.tm) {
++                Some((net, st)) => { if st.full() { **st = Store::new() } let z = net.see(b, st); (net.policy(b, &z, st, me, &mine), net.policy(b, &z, st, 1 - me, &ch)) }
++                None => { let z = self.net.see(b, self.st); (self.net.policy(b, &z, self.st, me, &mine), self.net.policy(b, &z, self.st, 1 - me, &ch)) }
++            };
++            for (x, y) in pm.iter_mut().zip(q) { *x += w / tot * y }
+             if let Some((net, st)) = self.people.as_mut() {
+                 if st.full() { **st = Store::new() }
+                 let z = net.see(b, st); let q = net.policy(b, &z, st, 1 - me, &ch);
+--- a/salamence/src/player.rs
++++ b/salamence/src/player.rs
+@@ -17,17 +17,17 @@
+     m.entry(path.to_string()).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
+ }
+ 
+-pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub belief: Belief, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
++pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub top: Option<(&'static Net, Store)>, pub belief: Belief, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
+ impl Sal {
+     pub fn new(spec: &str, seed: u64) -> Sal {
+         let mut it = spec.split(':'); it.next();
+-        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), seen: vec![], r: Xoshiro::new(seed), last: None };
++        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, top: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), seen: vec![], r: Xoshiro::new(seed), last: None };
+         s.p.time = Duration::from_millis(100);
+         for kv in it {
+             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
+             let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
+             match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
+-                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "cheap" => s.p.cheap = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
++                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "cheap" => s.p.cheap = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "top" => s.top = Some((net(v), Store::new())), "tw" => s.p.tw = f(), "tc" => s.p.tc = f() > 0.0, "tk" => s.p.tk = f(), "td" => s.p.td = f() as usize, "tm" => s.p.tm = f() > 0.0, "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
+         }
+         s.belief.odds[3] = (1.0 - s.belief.odds[0] - s.belief.odds[1] - s.belief.odds[2]).max(0.0);
+         s
+@@ -44,6 +44,7 @@
+         let mut z = Search::new(self.net, &mut self.st, p, self.r.next_u64());
+         if self.judge > 0 { z.judge = Some(&mut j) }
+         if let Some((n, st)) = self.people.as_mut() { z.people = Some((*n, st)) }
++        if let Some((n, st)) = self.top.as_mut() { z.top = Some((*n, st)) }
+         let f = z.run(&[(1.0, *b)], side, None);
+         self.last = Some(f.value); self.seen = f.types;
+         take(&f.mix, self.floor, &mut self.r)

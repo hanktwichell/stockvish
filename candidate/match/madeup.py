@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""madeup.py: tries pairs.py on invented results of the job strength2: what must be counted, stopped and refused. No real game in it."""
-import json, os, random, re, subprocess, sys, tempfile, copy, tarfile, io
+"""madeup.py: tries pairs.py on invented results of the jobs strength2 and second1: what must be counted, stopped and refused. No real game in it."""
+import json, os, random, re, shutil, subprocess, sys, tempfile, copy, tarfile, io
 H = os.path.dirname(os.path.abspath(__file__)); rnd = random.Random(5); src = open(f'{H}/pairs.py').read(); TEAMS = re.search(r"'strength2': dict\(.*?teams='([^']*)'\)", src).group(1); BASIC = re.search(r"BASIC = '([^']*)'", src).group(1)
 PROG = next(l.split()[1] for l in open(f'{H}/../final/programs.txt') if l.startswith('g4 '))
 def make():
@@ -10,12 +10,13 @@ def make():
         U[u] = {'match.json': m, 'clock.jsonl': [{'start': 1000}, {'from': 5000, 'to': 5600, 'gap': 600, 'forward': 600}], 'begun.0.jsonl': [dict(pair=p, g=g, **({'first': 'new'} if g else {})) for p in range(100) for g in (0, 1)],
             'games.0.jsonl': [dict(pair=p, g=g, teams=[f'a{p}', f'b{p}'][::1 - 2 * g], p1='new', winner='new' if rnd.random() < .53 else 'old', turns=8, at=[2000 + 100000 * (2 * p + g), 90000 + 100000 * (2 * p + g)], seconds=88, slow=[2100, 2200], slowPv=[6900, 6900], moves=[9, 9], trouble={'new': {}, 'old': {}}) for p in range(100) for g in (0, 1)]}
     return U
+JOB, READER = 'strength2', f'{H}/pairs.py'
 def look(U, **env):
     with tempfile.TemporaryDirectory() as d:
         for u, F in U.items():
-            with tarfile.open(f'{d}/strength2.{u}.txz', 'w:xz', preset=0) as t:
+            with tarfile.open(f'{d}/{JOB}.{u}.txz', 'w:xz', preset=0) as t:
                 for f, x in F.items(): b = (json.dumps(x) if f == 'match.json' else ''.join(json.dumps(y) + '\n' for y in x)).encode(); i = tarfile.TarInfo(f'{u}/{f}'); i.size = len(b); t.addfile(i, io.BytesIO(b))
-        p = subprocess.run([sys.executable, f'{H}/pairs.py', d, 'strength2', '80'], capture_output=True, text=True, env={**os.environ, **env}); return p.stdout + p.stderr
+        p = subprocess.run([sys.executable, READER, d, JOB, '80'], capture_output=True, text=True, env={**os.environ, **env}); return p.stdout + p.stderr
 B = make(); ok = n = 0
 def case(name, change, want, never=(), **env):
     global ok, n; U = copy.deepcopy(B); change(U); o = look(U, **env); good = all(w in o for w in want) and not any(x in o for x in never); ok += good; n += 1; print('right' if good else 'WRONG', '|', name); good or print(o[-1500:])
@@ -40,7 +41,19 @@ case('a pair stopped from outside: shown, no stop', lambda U: U[7]['begun.0.json
 case('a program file that played no clean games', lambda U: U[7]['match.json']['new'].__setitem__(1, '71dc3f79'), ['no program file of g4'], [NUM]); case('other teams in one unit', lambda U: U[7]['match.json'].update(teams='b99b4aa1'), ['not what the rule says'], [NUM]); case('two units, one seed', lambda U: U[7]['match.json'].update(seed='strength29'), ['another match'], [NUM])
 def ask(name, want, **change):      # what pairs.sh asks before the first game of a unit
     global ok, n; m = {**B[7]['match.json'], **change}
-    with tempfile.NamedTemporaryFile('w', suffix='.json') as f: json.dump(m, f); f.flush(); p = subprocess.run([sys.executable, f'{H}/pairs.py', f.name, 'strength2', 'check'], capture_output=True, text=True)
+    with tempfile.NamedTemporaryFile('w', suffix='.json') as f: json.dump(m, f); f.flush(); p = subprocess.run([sys.executable, READER, f.name, JOB, 'check'], capture_output=True, text=True)
     good = (p.returncode == 0) == want; ok += good; n += 1; print('right' if good else 'WRONG', '| before the first game:', name)
 new = B[7]['match.json']['new']; ask('as the rule says', True); ask('a program nobody knows', False, new=[new[0], '71dc3f79', new[2]]); ask("g3's program", False, new=[new[0], 'f1a46446', new[2]]); ask('another network', False, new=['46a47ab6', *new[1:]]); ask('other teams', False, teams='b99b4aa1'); ask('a unit too many', False, unit=81, seed='strength281'); ask('open for closed', False, sheets='ots'); ask('another seed', False, seed='strength28')
+# second1: g6 against g4. Until the trials' programs stand in pairs.py a copy with an invented one is tried
+JOB = 'second1'; top = tempfile.TemporaryDirectory(); [os.mkdir(f'{top.name}/{x}') for x in ('match', 'final')]; shutil.copy(f'{H}/../final/programs.txt', f'{top.name}/final/'); READER = f'{top.name}/match/pairs.py'; known = re.search(r"'second1': .*programs=\((.*?)\)", src).group(1)
+open(READER, 'w').write(src if known else src.replace('programs=()', "programs=('66666666',)")); G6 = (re.findall(r"'(\w{8})'", known) or ['66666666'])[0]; WITH = BASIC + ':w8=1:top=cb68851a:t8=1:tw=0.25'
+for u, F in B.items(): F['match.json'].update(job=JOB, seed=f'{JOB}{u}', new=['dcc70495', G6, WITH], old=['dcc70495', PROG, BASIC + ':w8=1'], teams='b99b4aa1')
+for x in B[7]['games.0.jsonl'][:4]: x['teams'] = ['a0', 'b0'][::1 - 2 * x['g']]     # two teams that meet twice: allowed here
+def even(U): [x.update(winner='new' if x['g'] else 'old') for F in U.values() for x in F['games.0.jsonl']]
+case('second1: a lead at 95%', lambda U: None, [NUM, 'SHOWN: lower end above 50'], ['intervals: 99%', 'NOT SHOWN', 'STOPPED']); case('second1: no lead', even, [NUM + ': 50.00', 'NOT SHOWN'], ['SHOWN: lower end'])
+case('second1: g4 crashes, no score', lambda U: T(U, 'old', {'crashes': 1}), ['STOPPED: no score'], [NUM]); case('second1: g6 plays a stand-in move, no score', lambda U: T(U, 'new', {'fallbacks': 1}), ['STOPPED: no score'], [NUM]); case("second1: a lead that comes from g4's crashes alone", lucky, ['pairs in which g4 had a fault', 'NOT SHOWN: the score holds only with the games in which g4 had'], ['SHOWN: lower end'], EXPLAINED='page.md')
+case('second1: the machine stood still in a counted game', lambda U: gap(U, 250000, 260000), ['counted although the machine stood still'], [NUM]); case('second1: a slow move', lambda U: U[7]['games.0.jsonl'][3].update(slow=[3001, 2200]), ['STOPPED: no score'], [NUM])
+case('second1: a program no trial had', lambda U: U[7]['match.json']['new'].__setitem__(1, '71dc3f79'), ['no program file of the trials'], [NUM]); case('second1: a g4 nobody knows', lambda U: U[7]['match.json']['old'].__setitem__(1, '71dc3f79'), ['no program file of g4'], [NUM])
+case('second1: another second network', lambda U: U[7]['match.json']['new'].__setitem__(2, WITH.replace('cb68851a', '6d5bda3a')), ['not what the rule says'], [NUM]); case('second1: another share', lambda U: U[7]['match.json']['new'].__setitem__(2, WITH.replace('0.25', '0.5')), ['not what the rule says'], [NUM])
+ask('second1, as the rule says', True); ask('second1 on other teams', False, teams='eaba6b1f'); ask('second1 without the second opinion', False, new=['dcc70495', G6, BASIC + ':w8=1']); ask('second1, a unit too many', False, unit=81, seed='second181')
 print(ok, 'of', n, 'right'); sys.exit(ok != n)

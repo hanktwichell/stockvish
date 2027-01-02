@@ -21,6 +21,9 @@ Written Jan 2, 04:43 UTC, on the manager's word (04:39), before the program exis
 - `g4`'s tests all pass.
 - On a quiet machine with AMX at 2 s: steps a move of `g6` and `g4` on the same recorded positions, two and four searches at once; slowest move, preview, memory of one process. **If `g6` loses more than 20% of its steps, the match waits and the manager hears it** (Salamence measured 8.5% at 1,822 steps).
 - A trial of eight games on every machine, no winner kept.
+- The reader of the results, `pairs.py`, tried on invented results of this match (`match/madeup.py`).
+
+**The go.** The manager gets one message with the patch, its difference to Salamence's lines and what these checks say, reads the patch, and then says go or not. The tools: `../second/off.sh` (recorded turns), `../second/same.sh` (whole games), `../second/cost.py` (time and memory), `../second/WHO.md` (who plays what).
 
 ## The match, `second1`
 | | |
@@ -59,8 +62,10 @@ Written into [`STRENGTH_G4.md`](STRENGTH_G4.md) before the draw and before any s
 | Its learning, bit for bit (`same.py`); the log read on Showdown (`reading.js`) | no: none of it touches the search |
 | A first meeting plays as the build without it (`first.sh`), 600 clean games | **yes**, about two hours; due for the frozen program anyway |
 | Gain check, strangers, copiers, changers, real test | not again: each compared the reader with its own twin on the same search. They stand as measured **on `g4`'s search**, and every sentence says so |
-| The two tests against fooling, running now | the same; to be played again on `g6` only if the manager wants it (5.5 and 11 hours on ten machines, free from Jan 5) |
+| The two tests against fooling, running now | stand as measured **on `g4`'s search**. **Played again on `g6` if the reader wins its deciding match** (the manager, 04:45; see below) |
 | **Deciding match** | **played on `g6`: reader against twin, both with the second opinion.** That is the build that would be shipped, and the only test that decides |
+
+**The manager's ruling (Jan 2, 04:45 UTC).** What the reader has passed on `g4` stands "as measured on `g4`'s search". Its deciding match is played on `g6`, reader against twin. If it wins that, both tests against fooling are played again on `g6`: same rules, new seeds, from Jan 5, read by Jan 7, 24:00 UTC. **Not read or not held by then: the reader is out of the Jan 8 build, and `g6` goes without it.**
 
 **They don't compete if `g6` is read tonight.** Strength test Jan 3 from about 02:00 to 09:30, deciding match from about 11:00 to 21:30, its last start stays Jan 4, 24:00. If hours collide, the reader waits, as before. If `g6` is dropped, everything of the reader's goes on as written.
 
