@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T14:53:47.577Z",
+ "updated": "2027-01-02T14:54:36.161Z",
  "versions": [
   {
    "version": "1.0",
@@ -1358,8 +1358,16 @@
       "team": "Mega Floette Goodstuff (Kingambit); Tyranitar spreads",
       "style": "mixed",
       "start": "2027-01-01T20:42:41Z",
-      "end": null,
+      "end": "2027-01-02T14:54:13Z",
       "why": "86% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
+     },
+     {
+      "arm": "ace6",
+      "team": "Team B (run3 built-02); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2027-01-02T14:54:13Z",
+      "end": null,
+      "why": "81% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
      }
     ]
    }
@@ -2117,6 +2125,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2737866161",
+   "date": "2027-01-02T14:53:28.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "salamence-1.7",
+   "arm": "ace3",
+   "bot": "StockvishSalamence",
+   "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+   "teamId": "raichu-staraptor-tailwind",
+   "rating": 2273,
+   "ratingAfter": 2291,
+   "oppRating": 2226,
+   "opp": "22b3cbbcee",
+   "oppBot": null,
+   "ourBrought": [
+    "Raichu",
+    "Arcanine-Hisui",
+    "Gholdengo",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Raichu",
+    "Sylveon",
+    "Basculegion",
+    "Kingambit",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Salamence"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737866161-d5is8w3vuimgx25ah81po5k2lbxjxuopw",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737866161.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737866161.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2737865883",
    "date": "2027-01-02T14:52:35.000Z",

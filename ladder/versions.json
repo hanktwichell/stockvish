@@ -1358,8 +1358,16 @@
       "team": "Mega Floette Goodstuff (Kingambit); Tyranitar spreads",
       "style": "mixed",
       "start": "2027-01-01T20:42:41Z",
-      "end": null,
+      "end": "2027-01-02T14:54:13Z",
       "why": "86% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
+     },
+     {
+      "arm": "ace6",
+      "team": "Team B (run3 built-02); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2027-01-02T14:54:13Z",
+      "end": null,
+      "why": "81% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
      }
     ]
    }
@@ -2791,6 +2799,11 @@
    "date": "2027-01-02T08:36:32Z",
    "takes_effect": "now",
    "change": "Metagross v0.6 takes over from v0.5.1. StockvishMetagross, round 1: Recommended S (ladder Snow), its own, for 250 games (v0.5.1, v0.5 and v0.4 all played 250 games with this team, so the versions can be compared)."
+  },
+  {
+   "date": "2027-01-02T14:54:13Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 6: Team B (run3 built-02); Tyranitar spreads, mixed, for 250 games (81% of 800 games against simulated ladder opponents, with Tyranitar’s spreads)."
   }
  ]
 }
