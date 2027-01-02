@@ -1,4 +1,4 @@
-# Track 5: where things stand (handover). Updated Jan 2 05:15 UTC
+# Track 5: where things stand (handover). Updated Jan 2 06:40 UTC
 
 A new session can take over from this page. Reports go to the builder only (session_012Cc21XYDz7tqqmuCY71YFC). The rules in `candidate/tracks/README.md` bind. No score is opened here.
 
@@ -26,10 +26,15 @@ All four sent; the hourly copies are stopped. The commands below are the record.
   `TRAIL='<closing lines of a commit>' setsid nohup bash /root/hourly.sh track:5 "/root/spare/spare/switcher2.1784-1888.*.txt" "/root/spare/spare/switcher2.3132-3180.*.txt" /root/spare3.txt /root/spare4.txt > /root/hourly.txt 2>&1 < /dev/null &`
 - A background watcher (`sleep`, up to 2 hours, started again each time) must stay alive until all jobs are done: an idle session's machine can go down.
 
-## What runs now: the fault search
-Jan 2 05:09 to 05:12: paused for the trial `secondtry` units 1, 2 (`g6` against `g4`, from `/root/second` at `6be9ac1777`; no fault). The match `second1`, units 61 to 80 for this machine, waits for the builder's word (`candidate/second/WHO.md`).
-`g4`'s strength test is not for this machine (it plays Salamence v1.6; the builder withdrew the order, no game begun).
-Started again Jan 1 22:30 UTC, units from 2418.
+## What runs now: the match `second1`, units 61 to 80 (`g6` against `g4`, both ours)
+Started Jan 2 06:37 UTC from `/root/second` at `e5ba9b92c0`, programs `28bbadaf` and `a8a2a077`; about 45 minutes a unit, 14 to 16 hours. Rule: `candidate/second/WHO.md`.
+- Command (detached, output `/root/swarm/second1.txt`), the same after a restart: `cd /root/second && setsid nohup bash candidate/match/pairs.sh /root/swarm none second1 61 80 > /root/swarm/second1.txt 2>&1 &`
+- Every two hours and at the end: `/root/swarm/keep/second1.U.txz` **unopened** to `candidate/tracks/5/raw/second1/`, commit, push. Nobody computes or looks at a score.
+- Keep a background watcher. Nothing else runs beside the games.
+- To the builder at once: FAILED, or a unit line that isn't "0 with a fault" (a fault doesn't stop the match); and at ALL DONE.
+
+## The fault search (paused for the match)
+Stopped Jan 2 06:36 before unit 2441 (`/root/swarm/stop` is there; units to 2440 pushed; unit 2437 had `{'trapped': 2}`, no fault). It goes on only on the builder's word.
 - `cleanh`, g4 against g4, programs `a8a2a077`. Units 2401 to 2417 done and pushed (`raw/cleanh/`), each "0 with a fault, 0 only a hidden trap or seal". **Stopped before unit 2418** by `/root/swarm/stop`.
 - To start (again, also after a restart): `rm -f /root/swarm/stop`, then
   `cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 2401 2600 >> /root/swarm/out.txt 2>&1 < /dev/null &`
