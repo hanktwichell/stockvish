@@ -64,7 +64,9 @@ def main():
             d = p.get('decklist') or []
             if len(d) != 6: continue
             total += 1
-            k = six(species(x) for x in d)
+            # a Pokémon that isn't in the format: its team is no legal one
+            try: k = six(species(x) for x in d)
+            except KeyError: continue
             if k in seen or k in teams or any(not x.get('nature') or len(x['attacks']) < 4 for x in d): continue
             teams[k] = '\n\n'.join('\n'.join([f"{species(x)} @ {x['item']}", f"Ability: {x['ability']}", 'Level: 50', f"{x['nature']} Nature"] + [f'- {a}' for a in x['attacks']]) for x in d)
     print(total, 'teams,', len(teams), 'with an unseen six')
