@@ -1,0 +1,22 @@
+Faults of ours: 0 games []; replies read wrongly: 0
+Faults of the other engine: twin 0 games; read 0 games
+Void, the machine stood still (played again): twin 0 games, read 0 games
+The runner broke by itself (the game was played again): 0
+Stopped from outside (went on or played again, no fault): 2 [('mg', 10, 'twin', 66), ('mg', 10, 'read', 65)]
+The reader less its twin: +4.62 ± 2.89 points (95%), 20 pairs of teams, 8000 games
+RULE: goes on (middle at least +1, no fault)
+
+Decides nothing:
+  Metagross's search, n76: +4.10 ± 3.41
+  Salamence's search, a64: +5.15 ± 5.41
+  open sheets: +5.10 ± 5.10
+  closed sheets: +4.15 ± 3.87
+  games 1 to 10: +6.25 ± 7.28
+  games 1 to 25: +5.90 ± 5.04
+  games 26 to 50: +6.30 ± 5.21
+  games 51 to 100: +3.15 ± 3.96
+  points: twin 65.58, reader 70.20
+  replies: 32508, known whole 55.7%, in part 34.0%, nothing 10.3%; no option of ours fits: 4.1%
+  moves other than the search's own: 19.8%; longest extra time for a move 2.04 ms, to learn after a game 256 ms
+  slowest move 2405 ms, preview 6999 ms; the other engine 2325 and 8013 ms
+  all that the other engine's harness counted: twin {}, reader {}

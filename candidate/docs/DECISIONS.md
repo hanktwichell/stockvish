@@ -253,3 +253,7 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 - **The go for the match needs,** in one commit: the draw with its record and sum, the list of pairs without a second meeting, all eight machines' trials, `match/madeup.py` with the new sum; then the manager tries the reader itself.
 - **Only helpers 1 to 8 play it** (the builder, 01:52): the tracks may not meet Salamence v1.6. **The manager, 01:55: yes** for the trials after the real test, and for the match in principle, with a separate go; v1.6 only. Its word about trials on tracks, 01:54, is withdrawn by itself.
 - **Hours:** about 7.2 on eight machines, so the match starts by Jan 4, 15:00 UTC (before: 16:00), or the reader is out. The deciding match uses the same eight and can have tracks 2 to 6 as well.
+
+## Jan 2, 04:30: the reader's real test holds (waiting for the manager's recount)
+- **Evidence:** +4.62 ± 2.89 [+1.73, +7.51] over 8,000 games on real Showdown, needed +1 in the middle, no fault on either side; `results/phase1/real/`, raw committed unread in `09d78fa389`, recounted by the builder with separate code.
+- **What follows by the rule:** the two tests against fooling, the copy first; then the deciding match, which alone says whether the reader goes into the build of Jan 8 (+0.076 in odds). Nothing in the build changes now. **Who:** the rule of Jan 1; the manager's recount before it counts.
