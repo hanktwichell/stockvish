@@ -344,3 +344,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 21:56 UTC: `q900` against `q128`, 100 steps, 4,000 games: 50.6% ± 1.3 (limit 50.5%): passed. `eq2` (8,000 at 200 steps) started.
 - 23:08 UTC: `q900` against `q128`, 200 steps, 8,000 games: 51.2% ± 0.9: passed. `full` (Salamence v1.3, 300 pairs an arm) started.
 - Jan 2, 03:44 UTC: full time against Salamence v1.3, 300 pairs an arm: `q900` 56.0%, `q128` 50.8%, +5.2 [+0.4, +9.9], no faults: passed. 03:45 UTC: offered as v0.6 on PR 3.
+- 04:14 UTC (integrator): v0.6 passed its checks; takes over when v0.5.1's first round (Team S, 103-79 after 182) reaches 250 games.
