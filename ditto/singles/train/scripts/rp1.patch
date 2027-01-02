@@ -1,0 +1,83 @@
+diff --git a/ditto/singles/src/bin/arena.rs b/ditto/singles/src/bin/arena.rs
+index 15e998206..01072e612 100644
+--- a/ditto/singles/src/bin/arena.rs
++++ b/ditto/singles/src/bin/arena.rs
+@@ -6,18 +6,19 @@ use std::sync::{atomic::{AtomicUsize, Ordering}, Mutex};
+ fn main() {
+     let a: Vec<String> = std::env::args().collect(); let (pairs, th, seed): (usize, usize, u64) = (a[3].parse().unwrap(), a[4].parse().unwrap(), a[5].parse().unwrap()); let most: f64 = a.get(6).map_or(1e9, |x| x.parse().unwrap()); let t0 = std::time::Instant::now(); let ps = [Player::new(&a[1]), Player::new(&a[2])];
+     if ps.iter().any(|p| !p.random && !p.open) { guess::pool(); } let t1 = t0.elapsed(); let t0 = std::time::Instant::now();
+-    let next = AtomicUsize::new(0); let out = Mutex::new((vec![], 0u64, [0u64; 2], [0f64; 2]));
++    let (old, only) = (std::env::var("OLD").is_ok(), std::env::var("ONLY").is_ok()); let skipped = AtomicUsize::new(0); let next = AtomicUsize::new(0); let out = Mutex::new((vec![], 0u64, [0u64; 2], [0f64; 2]));
+     std::thread::scope(|sc| for _ in 0..th { sc.spawn(|| { let base = battle(1, 2, 3); loop {
+         let g = next.fetch_add(1, Ordering::Relaxed); if g >= pairs || t0.elapsed().as_secs_f64() > most { break; }
+-        let z = mix(seed ^ (g as u64) << 16); let mut w = 0.0; let mut turns = 0; let (mut n, mut ms) = ([0; 2], [0.0; 2]);
++        let z = mix(seed ^ (g as u64) << 16); if only && !Game::new(mix(z), mix(z + 1), z + 2).sets.iter().flatten().any(|s| { use pikapro_data::gen9::{abilities as ab, moves as mv, species as sp}; s.ability == ab::CUD_CHEW || [sp::ZACIAN, sp::ZAMAZENTA, sp::TERAPAGOS].contains(&guess::base(s.species)) || s.moves.iter().any(|m| [mv::SUBSTITUTE, mv::FUTURE_SIGHT, mv::NO_RETREAT].contains(m)) }) { skipped.fetch_add(1, Ordering::Relaxed); continue } let mut w = 0.0; let mut turns = 0; let (mut n, mut ms) = ([0; 2], [0.0; 2]);
+         for k in 0..2 {
+             let mut x = Game::new(mix(z), mix(z + 1), z + 2 + k); let mut step = 0;
+-            while !x.b.is_over() { step += 1; let c = SideId::BOTH.map(|s| x.asked(s).then(|| { let i = ((s == SideId::P1) != (k == 0)) as usize; let t = std::time::Instant::now(); ps[i].read(&mut x.known[s.index()], &base, mix(z ^ step << 9)); let c = ps[i].choose(&x.known[s.index()], &|| x.truth(s), &x.b, &base, mix(z ^ step << 8 ^ k << 4 ^ s.index() as u64)); n[i] += 1; ms[i] += t.elapsed().as_secs_f64() * 1e3; c })); x.play(c) }
++            while !x.b.is_over() { step += 1; let c = SideId::BOTH.map(|s| x.asked(s).then(|| { let i = ((s == SideId::P1) != (k == 0)) as usize; world::OLD.set(i == 1 && old); let t = std::time::Instant::now(); ps[i].read(&mut x.known[s.index()], &base, mix(z ^ step << 9)); let c = ps[i].choose(&x.known[s.index()], &|| x.truth(s), &x.b, &base, mix(z ^ step << 8 ^ k << 4 ^ s.index() as u64)); n[i] += 1; ms[i] += t.elapsed().as_secs_f64() * 1e3; c })); x.play(c) }
+             w += match x.b.result().unwrap().winner { Some(s) => ((s == SideId::P1) == (k == 0)) as u8 as f64, None => 0.5 }; turns += x.b.turn() as u64;
+         }
+         let mut o = out.lock().unwrap(); o.0.push(w / 2.0); o.1 += turns; for i in 0..2 { o.2[i] += n[i]; o.3[i] += ms[i] }
+     } }); });
+     let (v, t, n, ms) = out.into_inner().unwrap(); let k = v.len() as f64; let m = v.iter().sum::<f64>() / k; let sd = (v.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (k - 1.0).max(1.0)).sqrt();
++    if only { eprintln!("{} deals skipped", skipped.load(Ordering::Relaxed)) }
+     println!("{} vs {}: {:.1}% ± {:.1} over {} games, {:.1} turns, {:.1} / {:.1} ms a decision, {:.0} s (pool {:.1} s)", a[1], a[2], 100.0 * m, 196.0 * sd / k.sqrt(), 2 * v.len(), t as f64 / k / 2.0, ms[0] / n[0] as f64, ms[1] / n[1] as f64, t0.elapsed().as_secs_f64(), t1.as_secs_f64());
+     if ps.iter().any(|p| p.folk.is_some()) { eprintln!("model of people: could not be asked, asked: {FORESEEN:?}") }
+ }
+diff --git a/ditto/singles/src/world.rs b/ditto/singles/src/world.rs
+index 763d5d1dc..cbc44609e 100644
+--- a/ditto/singles/src/world.rs
++++ b/ditto/singles/src/world.rs
+@@ -82,6 +82,7 @@ const PLAIN: [(u64, u128); 23] = [(V::CURSE, Volatiles::CURSE), (V::TORMENT, Vol
+     (V::FLASH_FIRE, Volatiles::FLASH_FIRE), (V::MINIMIZE, Volatiles::MINIMIZE), (V::DEFENSE_CURL, Volatiles::DEFENSE_CURL), (V::DESTINY_BOND, Volatiles::DESTINY_BOND), (V::LOCK_ON, Volatiles::LOCK_ON), (V::MUST_RECHARGE, Volatiles::MUST_RECHARGE), (V::ROOST, Volatiles::ROOST)];
+ const CHOICE: [ItemId; 3] = [it::CHOICE_BAND, it::CHOICE_SCARF, it::CHOICE_SPECS];
+ 
++thread_local! { pub static OLD: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
+ /// Dresses a Pokémon as another forme of its own.
+ fn forme(p: &mut PokemonState, f: &Format, s: SpeciesId, for_good: bool) {
+     let d = f.dex.species(s); let mut st = p.stats;
+@@ -89,10 +90,10 @@ fn forme(p: &mut PokemonState, f: &Format, s: SpeciesId, for_good: bool) {
+     p.species = s; p.species_types = d.types; p.stats = st; if !p.terastallized { p.types = d.types }
+     if for_good { p.base_species = s; p.base_types = d.types; p.set_stats = st }
+     // the one forme in play that has HP of its own; what is missing stays missing
+-    if f.dex.species(s).base_species == sp::TERAPAGOS { let (x, y) = (p.stats[Stat::Hp], pikapro::stats::calc_stat(Stat::Hp, d.base_stats[Stat::Hp], p.ivs[Stat::Hp], p.evs[Stat::Hp], p.level, p.nature)); if x != y { p.hp = if p.hp == 0 { 0 } else { (p.hp as u32 * y as u32 / x.max(1) as u32).clamp(1, y as u32) as u16 }; p.stats[Stat::Hp] = y; p.set_stats[Stat::Hp] = y } }
++    if !OLD.get() && f.dex.species(s).base_species == sp::TERAPAGOS { let (x, y) = (p.stats[Stat::Hp], pikapro::stats::calc_stat(Stat::Hp, d.base_stats[Stat::Hp], p.ivs[Stat::Hp], p.evs[Stat::Hp], p.level, p.nature)); if x != y { p.hp = if p.hp == 0 { 0 } else { (p.hp as u32 * y as u32 / x.max(1) as u32).clamp(1, y as u32) as u16 }; p.stats[Stat::Hp] = y; p.set_stats[Stat::Hp] = y } }
+ }
+ /// Zacian and Zamazenta with their items are crowned from the start of the battle, on the bench as well.
+-fn crowned(p: &mut PokemonState, f: &Format) {
++fn crowned(p: &mut PokemonState, f: &Format) { if OLD.get() { return }
+     use pikapro_data::gen9::moves as mv; let (s, m) = match (p.species, p.item) { (sp::ZACIAN, Some(it::RUSTED_SWORD)) => (sp::ZACIAN_CROWNED, mv::BEHEMOTH_BLADE), (sp::ZAMAZENTA, Some(it::RUSTED_SHIELD)) => (sp::ZAMAZENTA_CROWNED, mv::BEHEMOTH_BASH), _ => return };
+     forme(p, f, s, true); if let Some(x) = p.moves.iter_mut().find(|x| x.id == mv::IRON_HEAD) { x.id = m; x.max_pp = 8; x.pp = 8 }
+ }
+@@ -140,8 +141,8 @@ fn active(p: &mut PokemonState, k: &Known, s: SideId, a: &ActiveView, m: &MonVie
+     if v.has(V::LOCK_ON) { c.lock_on = Some(foe); c.lock_on_turns = 2u8.saturating_sub(n.lock_on_turns).max(1) }
+     if v.has(V::SUBSTITUTE) { vs.set(Volatiles::SUBSTITUTE); c.substitute_hp_halves = (p.stats[Stat::Hp] / 4).max(1) * 2;
+         // each hit it stood took some of it, nobody is told how much
+-        for _ in 0..k.sub[s.index()].min(4) { c.substitute_hp_halves = (c.substitute_hp_halves as u32 * (10 + r.random(81)) / 100).max(1) as u16 } }
+-    if p.ability == ab::CUD_CHEW && let Some((t, w, i)) = k.berry[s.index()] && a.row == Some(w) && f.dex.item(i).is_berry { let n = if t == k.log.turn { if k.over { 1 } else { 2 } } else if t + 1 == k.log.turn && !k.over { 1 } else { 0 }; if n > 0 { c.ability_state.cud_chew_berry = Some(i); c.ability_state.cud_chew_counter = n } }
++        for _ in 0..if OLD.get() { 0 } else { k.sub[s.index()].min(4) } { c.substitute_hp_halves = (c.substitute_hp_halves as u32 * (10 + r.random(81)) / 100).max(1) as u16 } }
++    if !OLD.get() && p.ability == ab::CUD_CHEW && let Some((t, w, i)) = k.berry[s.index()] && a.row == Some(w) && f.dex.item(i).is_berry { let n = if t == k.log.turn { if k.over { 1 } else { 2 } } else if t + 1 == k.log.turn && !k.over { 1 } else { 0 }; if n > 0 { c.ability_state.cud_chew_berry = Some(i); c.ability_state.cud_chew_counter = n } }
+     if v.has(V::CONFUSION) { vs.set(Volatiles::CONFUSION); let d = n.confusion_checks; let lo = (d + 1).max(2); c.confusion = if lo >= 5 { 1 } else { lo + r.random((6 - lo) as u32) as u8 - d } }
+     let left = |all: u8, gone: u8| all.saturating_sub(gone).max(1);
+     if v.has(V::TAUNT) { vs.set(Volatiles::TAUNT); c.taunt = left(3 + n.taunt_long as u8, n.taunt_turns) }
+@@ -157,7 +158,7 @@ fn active(p: &mut PokemonState, k: &Known, s: SideId, a: &ActiveView, m: &MonVie
+     if v.has(V::THROAT_CHOP) { vs.set(Volatiles::THROAT_CHOP); c.throat_chop = left(2, n.throat_chop_turns) }
+     if v.has(V::HEAL_BLOCK) { vs.set(Volatiles::HEAL_BLOCK); c.heal_block = left(2, n.heal_block_turns) }
+     if v.has(V::MAGNET_RISE) { vs.set(Volatiles::MAGNET_RISE); c.magnet_rise = left(5, n.magnet_rise_turns) }
+-    if v.has(V::TRAPPED) { if a.octolocked { vs.set(Volatiles::OCTOLOCK); c.octolock_by = (s.foe(), fid) } else { vs.set(Volatiles::TRAPPED); c.trapped_by = if v.has(V::NO_RETREAT) { (SideId::P1, u8::MAX) } else { (s.foe(), fid) } } }
++    if v.has(V::TRAPPED) { if a.octolocked { vs.set(Volatiles::OCTOLOCK); c.octolock_by = (s.foe(), fid) } else { vs.set(Volatiles::TRAPPED); c.trapped_by = if !OLD.get() && v.has(V::NO_RETREAT) { (SideId::P1, u8::MAX) } else { (s.foe(), fid) } } }
+     if let (true, Some((ts, tw, mv))) = (v.has(V::PARTIALLY_TRAPPED), a.partial_trap) {
+         vs.set(Volatiles::PARTIALLY_TRAPPED); c.partially_trapped_move = mv; c.partially_trapped_by = (ts, id_of(k, ts, tw)); c.bound_divisor = 8;
+         // four or five more ends of turn, the first at once
+@@ -244,8 +245,8 @@ pub fn both(k: &Known, mine: &[RandomSet], foe: &[RandomSet], reply: Option<Slot
+         let out = &mut st.sides[s.index()]; let slot = &side.slots[0];
+         if let Some(m) = slot.row.and_then(|w| side.mon(w)) && !m.is_fainted() && out.team[0].hp > 0 { out.active[0] = Some(0); active(&mut out.team[0], k, s, slot, m, f, turn, &mut r) }
+         if s == k.me && !k.watch && out.active[0].is_some() && let Some(w) = slot.row { let id = id_of(k, s, w); if out.team[0].ability == ab::ILLUSION && out.team[0].id != id { out.team[0].illusion = Some(id) } }
+-        let its: Vec<(u8, Option<ItemId>)> = out.team.iter().map(|p| (p.id, p.item)).collect(); hazards(&mut out.conditions, side, st.turn, |w| { let id = id_of(k, s, w); its.contains(&(id, Some(it::LIGHT_CLAY))) || side.mon(w).is_some_and(|m| gone(m.item) == Some(it::LIGHT_CLAY)) }); out.fainted_this_turn = force && k.fell[s.index()] == Some(k.log.turn); out.fainted_last_turn = k.fell[s.index()].is_some_and(|t| t + 1 == k.log.turn); out.total_fainted = side.fainted; if side.tera_used { out.gimmicks_used.insert(Gimmick::Terastallize) }
+-        if let Some(mv) = side.future[0].move_id { out.future_moves[0] = Some(FutureMove { move_id: mv, source_side: s.foe(), source_id: 0, ending_turn: (st.turn + 1 + k.over as u16).saturating_sub(side.future[0].turns as u16) }); out.conditions.slots[0].order.push(SlotCondition::FutureMove) }
++        let its: Vec<(u8, Option<ItemId>)> = out.team.iter().map(|p| (p.id, p.item)).collect(); hazards(&mut out.conditions, side, st.turn, |w| { let id = id_of(k, s, w); its.contains(&(id, Some(it::LIGHT_CLAY))) || !OLD.get() && side.mon(w).is_some_and(|m| gone(m.item) == Some(it::LIGHT_CLAY)) }); out.fainted_this_turn = force && k.fell[s.index()] == Some(k.log.turn); out.fainted_last_turn = k.fell[s.index()].is_some_and(|t| t + 1 == k.log.turn); out.total_fainted = side.fainted; if side.tera_used { out.gimmicks_used.insert(Gimmick::Terastallize) }
++        if let Some(mv) = side.future[0].move_id { out.future_moves[0] = Some(FutureMove { move_id: mv, source_side: s.foe(), source_id: 0, ending_turn: (st.turn + 1 + (k.over || OLD.get()) as u16).saturating_sub(side.future[0].turns as u16) }); out.conditions.slots[0].order.push(SlotCondition::FutureMove) }
+         for (i, p) in out.team.iter_mut().enumerate() { let w = if s == k.me && !k.watch { k.view().own_row(p.id) } else { Some(p.id) }; if let Some(w) = w { p.record.times_attacked = k.hits[s.index()][w as usize & 7] } p.volatile_counters.ability_order = i as u16 * 2 + 1; p.volatile_counters.item_order = i as u16 * 2 + 2 }
+     }
+     // the exact figures of our own Pokémon on the field
