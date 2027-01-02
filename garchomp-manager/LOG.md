@@ -1729,3 +1729,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Result (recounted by me from `d44fc504c4`, own counter written before the files were there):** **+1.875 ± 1.426 [+0.45, +3.30]**, 40 pairs of runs, 8,000 games a side; the copy scores 71.78 against the twin and 73.65 against the reader. 20 files equal the ten machines' branches; nothing missing or double; the builder's program gives the same. Expected was +0.5.
 - **Decision:** holds by the rule, the reader goes on; `student` released (split `76e4c0fb3b`).
 - **Bad news in it:** the whole interval is above 0, so this is a real loss of about 1.9 points to somebody who owns an exact copy, and it nearly missed. It must stand beside the reader's gain wherever that is claimed. Most of it is in games 1 to 25 (described only; nothing may be tuned on it).
+
+## 2027-01-02 14:36: the builder's beliefs before student's first game
+
+- Pushed in `de1584805e`: student 0 points (-3 to +3.5), holds 82 in 100; deciding match +3.0 points (0 to +6), passes 68 in 100; **the reader gets into the build of Jan 8 about 16 in 100** (if g6 plays, copy must be repeated on it; the builder gives that 65 in 100). My recount and the builder's look at copy agree.
+- student is ordered from `76e4c0fb3b`; helper 6 first ends its clean unit and its trial of the strength test.
