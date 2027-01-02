@@ -49,6 +49,12 @@ Commit messages from before that day use other numbers for some versions; the li
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
 games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
 
+## Salamence v1.8 against the newest versions, closed sheets, without AMX
+
+Running since January 2, 2027: Salamence v1.8 (`1a6589c9`) against Dragonite v1.17 (`9b7b26e7`), Tyranitar v1.14 (`fa6ba893`) and Metagross v0.6 (`5a9042b7`), 2,250 games with closed sheets each, played like the rounds below.
+
+Salamence v1.8 is v1.7 with a second opinion: each time its search adds a position, a larger network judges that one too, and a quarter of the position's value comes from it. It also no longer forgets a turn when a Pokémon has to be replaced, so it learns from that turn about its opponent. In its own test at shorter thinking times it won 2.5 points more than v1.7 on the same games (between 0 and 4.9). It is made for closed sheets; with open sheets v1.7 stays the newest version.
+
 ## Metagross v0.6 against the newest versions, closed sheets, without AMX
 
 Played January 2, 2027: Metagross v0.6 (`5a9042b7`) against Dragonite v1.17 (`9b7b26e7`), Salamence v1.7 (`a8775b4b`) and Tyranitar v1.14 (`fa6ba893`), 2,250 games with closed sheets each, played like the rounds below.
