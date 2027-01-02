@@ -1,0 +1,195 @@
+|t:|1798908565
+|gametype|doubles
+|player|p1|Opponent|backersf|1980
+|player|p2|StockvishTyranitar|265|1999
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798908573
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|174/174
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798908576
+|switch|p2b: Rillaboom|Rillaboom, L50, M|189/189
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|116/189
+|-damage|p1a: Basculegion|88/100|[from] Recoil
+|
+|-heal|p2b: Rillaboom|127/189|[from] Grassy Terrain
+|-heal|p1a: Basculegion|94/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798908579
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|76/100
+|cant|p1b: Sneasler|flinch
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|-heal|p2b: Rillaboom|138/189|[from] Grassy Terrain
+|-heal|p1b: Sneasler|81/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798908583
+|move|p1a: Sylveon|Detect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Sneasler
+|-damage|p1b: Sneasler|4/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Dragonite
+|-damage|p2a: Dragonite|139/174
+|-status|p2a: Dragonite|slp
+|
+|-heal|p2b: Rillaboom|149/189|[from] Grassy Terrain
+|-heal|p1b: Sneasler|10/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798908585
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|cant|p2a: Dragonite|slp
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sylveon
+|-damage|p1a: Sylveon|26/100
+|-damage|p2b: Rillaboom|103/189|[from] Recoil
+|move|p1a: Sylveon|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Rillaboom|16/189
+|faint|p2a: Dragonite
+|
+|-heal|p2b: Rillaboom|27/189|[from] Grassy Terrain
+|-heal|p1a: Sylveon|32/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798908588
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|5
+|
+|t:|1798908593
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Sylveon|Detect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Salamence
+|-damage|p1b: Salamence|50/100g
+|-status|p1b: Salamence|psn
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p1b: Salamence|Hyper Voice|p2b: Indeedee|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|8/155
+|-damage|p2b: Indeedee|132/177
+|
+|-damage|p1b: Salamence|38/100 psn|[from] psn
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798908597
+|move|p2a: Sneasler|Close Combat|p1a: Sylveon
+|-resisted|p1a: Sylveon|1
+|-damage|p1a: Sylveon|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Sylveon
+|-damage|p2a: Sneasler|0 fnt|[from] item: Life Orb
+|faint|p2a: Sneasler
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|-damage|p1b: Salamence|25/100 psn|[from] psn
+|upkeep
+|
+|t:|1798908602
+|switch|p1a: Basculegion|Basculegion, L50, M|94/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|27/189
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|7
+|
+|t:|1798908605
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Salamence
+|-damage|p1b: Salamence|12/100 psn
+|move|p2b: Indeedee|Psychic|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|cant|p1b: Salamence|flinch
+|
+|-heal|p2a: Rillaboom|38/189|[from] Grassy Terrain
+|-heal|p2b: Indeedee|143/177|[from] Grassy Terrain
+|-heal|p1a: Basculegion|100/100|[from] Grassy Terrain
+|-damage|p1b: Salamence|1/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798908608
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|1/100
+|move|p2b: Indeedee|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Salamence|Hyper Voice|p2b: Indeedee|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Indeedee|91/177
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Indeedee|102/177|[from] Grassy Terrain
+|-damage|p1b: Salamence|0 fnt|[from] psn
+|faint|p1b: Salamence
+|upkeep
+|
+|t:|1798908609
+|switch|p1a: Sneasler|Sneasler, L50, F|10/100
+|turn|9
+|
+|t:|1798908611
+|move|p1a: Sneasler|Fake Out|p2b: Indeedee
+|-damage|p2b: Indeedee|70/177
+|-damage|p1a: Sneasler|0 fnt|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-status|p2b: Indeedee|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|faint|p1a: Sneasler
+|
+|win|StockvishTyranitar
