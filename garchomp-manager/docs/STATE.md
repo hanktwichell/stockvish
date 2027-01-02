@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2027-01-02 01:52 UTC
+Updated: 2027-01-02 02:41 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 **Newest (Jan 2, 00:30 UTC):** `switcher2` holds (-0.56 ± 0.25 at 92 in 100, a real loss within the line); the real test of the reader was released, about 3.5 hours; then the fooling tests, `g4`'s strength test (last start Jan 4, 16:00) and the deciding match (last start Jan 4, 24:00; 12 h on ten machines). The final test's programs were tried as a whole and mended. Open with the owner: may the manager decide on repairs of the match program during the final test (until a yes, the owner decides).

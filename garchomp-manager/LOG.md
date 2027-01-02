@@ -1615,3 +1615,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Mistake, the builder's and mine:** the plan gave units to tracks 2 to 6, which by our own rule never meet the fixed opponents; at 01:54 I had allowed trials there. All three tracks held back by themselves, no game was begun (their word, passed on by the builder). My permission is withdrawn.
 - **Decision:** helpers 1 to 8 may play the trial (`strength2try`, 64 games, development teams, no winner kept) after the real test; the match itself (ten units each, about 7 hours) only on my separate go. Only Salamence v1.6 is covered.
 - **Later:** who plays the final test against the fixed opponents is settled at the freeze.
+
+## 2027-01-02 02:41: round
+- Real test of the reader: all ten parts have two or more of four runs on their branches, no FAILED line; about 04:30 UTC for the last. No score opened.
+- g4's strength test corrected on the builder's pages (`e207169666`): helpers 1 to 8, about 7.2 hours, last start Jan 4, 15:00 UTC. A broken draw goes on with the same commit, list and cache; the resumed draw was tried without events (`1eb33bb4de`, builder's word).
+- Fault search on machine 0: 5,400 games, no fault (builder). Ladder: `g4` 1934 ± 59 (354 games), `g3` 1944 ± 63; level.
