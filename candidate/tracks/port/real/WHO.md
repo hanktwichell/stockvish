@@ -5,7 +5,6 @@ Written Jan 1, 23:38 UTC, before any score of `switcher2` and before its own fir
 | Part | Machine | Against | Runs |
 |---|---|---|---|
 | 0 | ~~track 1~~ **track 3**, with `ZERO=3` | Metagross's search, n76 | 0 to 3 |
-| 0 | track 3 | the same | the same | the same | cda8300f | 7822c57b (processor model 207) |
 | 1 | helper 1 | Salamence's search, a64 | 0 to 3 |
 | 2 | helper 2 | Metagross's | 4 to 7 |
 | 3 | helper 3 | Salamence's | 4 to 7 |
@@ -54,6 +53,7 @@ Four runs of 100 games in both arms: 800 games a machine, about 3.5 hours with t
 
 | Part | Machine | Showdown, changed, built files | m02, changed | teams, book | metagross-engine | our g5 |
 |---|---|---|---|---|---|---|
+| 0 | track 3 | the same | the same | the same | cda8300f | 7822c57b (processor model 207) |
 | 1 | helper 1 | the same | the same | the same | 2c2552c8 | ef523eb8 (processor model 167) |
 | 2 | helper 2 | 6b6a5c7b17, 0, f6cf092d | 7c52c5f27a, 0 | b99b4aa1, f96b90e9 | cda8300f | 7822c57b |
 | 3 | helper 3 | the same | the same | the same | cc272384 | 3b2f5ba4 (processor model 207) |
