@@ -23,12 +23,13 @@ pub struct Known { pub me: SideId, /// Only watching, with exact HP (a replay): 
     pub watch: bool, pub log: PublicTracker, pub own: OwnOverlay, pub team: OwnTeam, /// The end of this turn has passed: only replacements are left of it.
     pub over: bool, pub last_move: Option<MoveId>, /// Hits taken by each side's rows (Rage Fist), and the turn of each side's last faint.
     pub hits: [[u8; 8]; 2], pub fell: [Option<u16>; 2], /// What each row's item cannot be, from what did not happen (`NOT_*`).
-    pub not: [[u8; 8]; 2], pub read: Read, /// In play: the game so far, turn by turn, for a model of people (`folk`).
+    pub not: [[u8; 8]; 2], /// Of the one out: hits its substitute has stood, and the berry it ate (turn, row) that Cud Chew brings back a turn later.
+    pub sub: [u8; 2], pub berry: [Option<(u16, u8, ItemId)>; 2], chews: bool, pub read: Read, /// In play: the game so far, turn by turn, for a model of people (`folk`).
     pub story: Option<Box<crate::folk::Story>> }
 pub const NOT_BOOTS: u8 = 1; pub const NOT_LEFTOVERS: u8 = 2; pub const NOT_ORB: u8 = 4; pub const NOT_CHOICE: u8 = 8;
 impl Known {
     pub fn new(me: SideId, f: &Format) -> Known { Known { story: Some(Box::new(crate::folk::Story::new(Known { watch: true, ..Known::bare(SideId::P1, f) }))), ..Known::bare(me, f) } }
-    fn bare(me: SideId, f: &Format) -> Known { Known { story: None, me, watch: false, log: PublicTracker::for_format(f), own: OwnOverlay::default(), team: OwnTeam::default(), over: true, last_move: None, hits: [[0; 8]; 2], fell: [None; 2], not: [[0; 8]; 2], read: Read::default() } }
+    fn bare(me: SideId, f: &Format) -> Known { Known { story: None, me, watch: false, log: PublicTracker::for_format(f), own: OwnOverlay::default(), team: OwnTeam::default(), over: true, last_move: None, hits: [[0; 8]; 2], fell: [None; 2], not: [[0; 8]; 2], sub: [0; 2], berry: [None; 2], chews: false, read: Read::default() } }
     pub fn watching(f: &Format) -> Known { Known { watch: true, log: PublicTracker::new(ViewConfig::new(f).with_hp(HpReport::Exact)), ..Known::bare(SideId::P1, f) } }
     pub fn event(&mut self, e: &BattleEvent) {
         if let Some(s) = &mut self.story { s.event(e) }
@@ -41,6 +42,10 @@ impl Known {
                 let t = &self.log.sides[s].this_turn[0]; if let Some((w, m)) = self.log.sides[s].active(0) && !m.is_fainted() && t.action == TurnAction::Move && t.dealt[0] > 0 && m.item == Item::Unknown { self.not[s][w as usize & 7] |= NOT_ORB } },
             BattleEvent::ConditionDamage { target, condition: SideCondition::StealthRock | SideCondition::Spikes, .. } => if let Some(w) = self.log.row_of_actor(target) { self.not[target.pos.side.index()][w as usize & 7] |= NOT_BOOTS },
             BattleEvent::Damage { target, source: event::DamageSource::Move, .. } => if let Some(w) = self.log.row_of_actor(target) { let h = &mut self.hits[target.pos.side.index()][w as usize & 7]; *h = h.saturating_add(1) },
+            BattleEvent::EffectStart { actor, effect: event::VolatileEffect::Substitute, .. } => self.sub[actor.pos.side.index()] = 0,
+            BattleEvent::EffectActivate { actor, effect: event::VolatileEffect::Substitute, .. } => { let h = &mut self.sub[actor.pos.side.index()]; *h = h.saturating_add(1) }
+            BattleEvent::ActivateEffect { effect: event::EffectName::Ability(ab::CUD_CHEW), .. } => self.chews = true,
+            BattleEvent::ItemEnd { actor, item, note: event::ItemEndNote::Eat, .. } => { let i = actor.pos.side.index(); self.berry[i] = if std::mem::take(&mut self.chews) { None } else { self.log.row_of_actor(actor).map(|w| (self.log.turn, w, *item)) } }
             BattleEvent::Faint { actor } => self.fell[actor.pos.side.index()] = Some(self.log.turn), _ => {}
         }
     }
@@ -82,10 +87,17 @@ fn forme(p: &mut PokemonState, f: &Format, s: SpeciesId, for_good: bool) {
     for k in Stat::ALL { if k != Stat::Hp { st[k] = pikapro::stats::calc_stat(k, d.base_stats[k], p.ivs[k], p.evs[k], p.level, p.nature) } }
     p.species = s; p.species_types = d.types; p.stats = st; if !p.terastallized { p.types = d.types }
     if for_good { p.base_species = s; p.base_types = d.types; p.set_stats = st }
+    // the one forme in play that has HP of its own; what is missing stays missing
+    if f.dex.species(s).base_species == sp::TERAPAGOS { let (x, y) = (p.stats[Stat::Hp], pikapro::stats::calc_stat(Stat::Hp, d.base_stats[Stat::Hp], p.ivs[Stat::Hp], p.evs[Stat::Hp], p.level, p.nature)); if x != y { p.hp = if p.hp == 0 { 0 } else { (p.hp as u32 * y as u32 / x.max(1) as u32).clamp(1, y as u32) as u16 }; p.stats[Stat::Hp] = y; p.set_stats[Stat::Hp] = y } }
+}
+/// Zacian and Zamazenta with their items are crowned from the start of the battle, on the bench as well.
+fn crowned(p: &mut PokemonState, f: &Format) {
+    use pikapro_data::gen9::moves as mv; let (s, m) = match (p.species, p.item) { (sp::ZACIAN, Some(it::RUSTED_SWORD)) => (sp::ZACIAN_CROWNED, mv::BEHEMOTH_BLADE), (sp::ZAMAZENTA, Some(it::RUSTED_SHIELD)) => (sp::ZAMAZENTA_CROWNED, mv::BEHEMOTH_BASH), _ => return };
+    forme(p, f, s, true); if let Some(x) = p.moves.iter_mut().find(|x| x.id == mv::IRON_HEAD) { x.id = m; x.max_pp = 8; x.pp = 8 }
 }
 /// A foe's Pokémon from its guessed set and what the log said of it.
 fn foe_mon(f: &Format, set: &RandomSet, id: u8, m: Option<&MonView>, r: &mut BattleRng) -> PokemonState {
-    let mut p = Battle::pokemon(f, &set.to_set(), id); let Some(m) = m else { return p };
+    let mut p = Battle::pokemon(f, &set.to_set(), id); crowned(&mut p, f); let Some(m) = m else { return p };
     p.gender = m.gender;
     shown(&mut p, f, m);
     if m.hp.is_known() { let (h, x) = (m.hp.hp as u32, p.stats[Stat::Hp] as u32); p.hp = if m.is_fainted() || h == 0 { 0 } else if m.hp.max != 100 { (h * x / m.hp.max.max(1) as u32).clamp(1, x) as u16 } else if h >= 100 { x as u16 } else { ((2 * h - 1) * x / 200).clamp(1, x - 1) as u16 } }
@@ -96,8 +108,6 @@ fn foe_mon(f: &Format, set: &RandomSet, id: u8, m: Option<&MonView>, r: &mut Bat
     for s in p.moves.iter_mut() { if let Some(u) = m.revealed(s.id) { s.pp = s.max_pp.saturating_sub(u.pp_spent) } }
     status(&mut p, m, r); p
 }
-/// Who left the field with Regenerator got a third back as it left, which the log does not show until it returns.
-fn rested(p: &mut PokemonState) { if p.ability == ab::REGENERATOR && p.hp > 0 { let x = p.stats[Stat::Hp]; p.hp = (p.hp + x / 3).min(x) } }
 /// What the log shows of either side's Pokémon alike.
 fn shown(p: &mut PokemonState, f: &Format, m: &MonView) {
     if m.flags.has(MonFlags::TERASTALLIZED) { p.terastallized = true; if let Some(t) = m.tera_type { p.tera_type = t } }
@@ -127,7 +137,10 @@ fn active(p: &mut PokemonState, k: &Known, s: SideId, a: &ActiveView, m: &MonVie
     let c = &mut p.volatile_counters; let vs = &mut p.volatiles;
     c.settled = a.turns_active > 0; if v.has(V::MUST_RECHARGE) { c.must_recharge = 1 }
     if v.has(V::LOCK_ON) { c.lock_on = Some(foe); c.lock_on_turns = 2u8.saturating_sub(n.lock_on_turns).max(1) }
-    if v.has(V::SUBSTITUTE) { vs.set(Volatiles::SUBSTITUTE); c.substitute_hp_halves = (p.stats[Stat::Hp] / 4).max(1) * 2 }
+    if v.has(V::SUBSTITUTE) { vs.set(Volatiles::SUBSTITUTE); c.substitute_hp_halves = (p.stats[Stat::Hp] / 4).max(1) * 2;
+        // each hit it stood took some of it, nobody is told how much
+        for _ in 0..k.sub[s.index()].min(4) { c.substitute_hp_halves = (c.substitute_hp_halves as u32 * (10 + r.random(81)) / 100).max(1) as u16 } }
+    if p.ability == ab::CUD_CHEW && let Some((t, w, i)) = k.berry[s.index()] && a.row == Some(w) && f.dex.item(i).is_berry { let n = if t == k.log.turn { if k.over { 1 } else { 2 } } else if t + 1 == k.log.turn && !k.over { 1 } else { 0 }; if n > 0 { c.ability_state.cud_chew_berry = Some(i); c.ability_state.cud_chew_counter = n } }
     if v.has(V::CONFUSION) { vs.set(Volatiles::CONFUSION); let d = n.confusion_checks; let lo = (d + 1).max(2); c.confusion = if lo >= 5 { 1 } else { lo + r.random((6 - lo) as u32) as u8 - d } }
     let left = |all: u8, gone: u8| all.saturating_sub(gone).max(1);
     if v.has(V::TAUNT) { vs.set(Volatiles::TAUNT); c.taunt = left(3 + n.taunt_long as u8, n.taunt_turns) }
@@ -143,7 +156,7 @@ fn active(p: &mut PokemonState, k: &Known, s: SideId, a: &ActiveView, m: &MonVie
     if v.has(V::THROAT_CHOP) { vs.set(Volatiles::THROAT_CHOP); c.throat_chop = left(2, n.throat_chop_turns) }
     if v.has(V::HEAL_BLOCK) { vs.set(Volatiles::HEAL_BLOCK); c.heal_block = left(2, n.heal_block_turns) }
     if v.has(V::MAGNET_RISE) { vs.set(Volatiles::MAGNET_RISE); c.magnet_rise = left(5, n.magnet_rise_turns) }
-    if v.has(V::TRAPPED) { if a.octolocked { vs.set(Volatiles::OCTOLOCK); c.octolock_by = (s.foe(), fid) } else { vs.set(Volatiles::TRAPPED); c.trapped_by = (s.foe(), fid) } }
+    if v.has(V::TRAPPED) { if a.octolocked { vs.set(Volatiles::OCTOLOCK); c.octolock_by = (s.foe(), fid) } else { vs.set(Volatiles::TRAPPED); c.trapped_by = if v.has(V::NO_RETREAT) { (SideId::P1, u8::MAX) } else { (s.foe(), fid) } } }
     if let (true, Some((ts, tw, mv))) = (v.has(V::PARTIALLY_TRAPPED), a.partial_trap) {
         vs.set(Volatiles::PARTIALLY_TRAPPED); c.partially_trapped_move = mv; c.partially_trapped_by = (ts, id_of(k, ts, tw)); c.bound_divisor = 8;
         // four or five more ends of turn, the first at once
@@ -184,7 +197,7 @@ fn own_mon(k: &Known, f: &Format, o: &OwnMon, r: &mut BattleRng) -> PokemonState
     let t = k.team.get(o.id).copied().unwrap_or_default(); let row = k.view().own_row(o.id); let m = row.and_then(|w| k.mine().mon(w));
     // the set, as far as its stats show it
     let known = t.stats[0] > 0; let st = if known { t.stats } else { [o.max_hp, o.stats[0], o.stats[1], o.stats[2], o.stats[3], o.stats[4]] };
-    let base = if known { t.species } else { o.species }; let d = f.dex.species(base);
+    let base = match (if known { t.species } else { o.species }, o.item) { (sp::ZACIAN, Some(it::RUSTED_SWORD)) => sp::ZACIAN_CROWNED, (sp::ZAMAZENTA, Some(it::RUSTED_SHIELD)) => sp::ZAMAZENTA_CROWNED, (s, _) => s }; let d = f.dex.species(base);
     let (mut evs, mut ivs) = (Stats::splat(85u8), Stats::splat(31u8));
     for (i, s) in Stat::ALL.into_iter().enumerate() { if s != Stat::Hp && st[i] == pikapro::stats::calc_stat(s, d.base_stats[s], 0, 0, o.level, Nature::default()) { evs[s] = 0; ivs[s] = 0 } }
     while evs[Stat::Hp] >= 4 && pikapro::stats::calc_stat(Stat::Hp, d.base_stats[Stat::Hp], 31, evs[Stat::Hp], o.level, Nature::default()) > o.max_hp { evs[Stat::Hp] -= 4 }
@@ -211,6 +224,8 @@ fn hazards(c: &mut SideConditions, s: &PublicSide, turn: u16, clay: impl Fn(u8) 
     if let Some(n) = w.wish { o.order.push(SlotCondition::Wish); o.wish = Wish { starting_turn: turn.saturating_sub(n as u16 + 1), hp: 0, wisher: SpeciesId(0), wisher_id: 0 } }
     if w.healing_wish { o.order.push(SlotCondition::HealingWish) } if w.lunar_dance { o.order.push(SlotCondition::LunarDance) }
 }
+/// A Pokémon on the bench as the log last saw it, when it left: Regenerator has given it a third of its HP since, which the log shows only on its return.
+fn rested(p: &mut PokemonState) { let x = p.stats[Stat::Hp]; if p.hp > 0 && p.base_ability == ab::REGENERATOR { p.hp = (p.hp + x / 3).min(x) } }
 /// A full battle that agrees with what the player knows. `foe`: the sets of the foe's Pokémon in the order they appeared, then of
 /// those not seen yet. `reply`: in the middle of a turn, the foe's move still to come. `base`: any battle of the format.
 pub fn world(k: &Known, foe: &[RandomSet], reply: Option<SlotAction>, base: &Battle, seed: u64) -> Battle { both(k, &[], foe, reply, base, seed) }
@@ -228,8 +243,8 @@ pub fn both(k: &Known, mine: &[RandomSet], foe: &[RandomSet], reply: Option<Slot
         let out = &mut st.sides[s.index()]; let slot = &side.slots[0];
         if let Some(m) = slot.row.and_then(|w| side.mon(w)) && !m.is_fainted() && out.team[0].hp > 0 { out.active[0] = Some(0); active(&mut out.team[0], k, s, slot, m, f, turn, &mut r) }
         if s == k.me && !k.watch && out.active[0].is_some() && let Some(w) = slot.row { let id = id_of(k, s, w); if out.team[0].ability == ab::ILLUSION && out.team[0].id != id { out.team[0].illusion = Some(id) } }
-        let its: Vec<(u8, Option<ItemId>)> = out.team.iter().map(|p| (p.id, p.item)).collect(); hazards(&mut out.conditions, side, st.turn, |w| { let id = id_of(k, s, w); its.contains(&(id, Some(it::LIGHT_CLAY))) }); out.fainted_this_turn = force && k.fell[s.index()] == Some(k.log.turn); out.fainted_last_turn = k.fell[s.index()].is_some_and(|t| t + 1 == k.log.turn); out.total_fainted = side.fainted; if side.tera_used { out.gimmicks_used.insert(Gimmick::Terastallize) }
-        if let Some(mv) = side.future[0].move_id { out.future_moves[0] = Some(FutureMove { move_id: mv, source_side: s.foe(), source_id: 0, ending_turn: st.turn + 2u16.saturating_sub(side.future[0].turns as u16) }); out.conditions.slots[0].order.push(SlotCondition::FutureMove) }
+        let its: Vec<(u8, Option<ItemId>)> = out.team.iter().map(|p| (p.id, p.item)).collect(); hazards(&mut out.conditions, side, st.turn, |w| { let id = id_of(k, s, w); its.contains(&(id, Some(it::LIGHT_CLAY))) || side.mon(w).is_some_and(|m| gone(m.item) == Some(it::LIGHT_CLAY)) }); out.fainted_this_turn = force && k.fell[s.index()] == Some(k.log.turn); out.fainted_last_turn = k.fell[s.index()].is_some_and(|t| t + 1 == k.log.turn); out.total_fainted = side.fainted; if side.tera_used { out.gimmicks_used.insert(Gimmick::Terastallize) }
+        if let Some(mv) = side.future[0].move_id { out.future_moves[0] = Some(FutureMove { move_id: mv, source_side: s.foe(), source_id: 0, ending_turn: (st.turn + 1 + k.over as u16).saturating_sub(side.future[0].turns as u16) }); out.conditions.slots[0].order.push(SlotCondition::FutureMove) }
         for (i, p) in out.team.iter_mut().enumerate() { let w = if s == k.me && !k.watch { k.view().own_row(p.id) } else { Some(p.id) }; if let Some(w) = w { p.record.times_attacked = k.hits[s.index()][w as usize & 7] } p.volatile_counters.ability_order = i as u16 * 2 + 1; p.volatile_counters.item_order = i as u16 * 2 + 2 }
     }
     // the exact figures of our own Pokémon on the field

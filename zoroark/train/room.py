@@ -18,9 +18,14 @@ def read(w):
     u = w[g]; W = F * u[:, None]; c = np.linalg.lstsq(W.T @ F, W.T @ ((A + B) / 2), rcond=None)[0]; m = F @ c; e2 = (u * (A - m) * (B - m)).sum() / u.sum(); e = max(e2, 0) ** .5
     th = m[:, None] + e / 2 ** .5 * (eps[at, 0] - eps[at, 1 + num]); gain = np.zeros((len(R), 400)); np.maximum.at(gain, at, -th); uu = w[np.array(G)]
     pick = np.zeros(len(R))  # what is had without any model: the best by one half where it beats the fit by enough, judged by the other
+    k = max(e2, 0) / max((u * ((A - m) ** 2 + (B - m) ** 2)).sum() / 2 / u.sum(), 1e-9)  # what the games weigh: the error's share of all they stray from the fit
     for a_, b_ in ((A, B), (B, A)):
-        for i in np.where((.25 * a_ + .75 * m) < 0)[0]: pick[at[i]] -= b_[i] / 2
-    return np.array([c[0] * 100, c[1], c[2] * 100, e2 * 1e4, (uu * gain.mean(1)).sum() / uu.sum() * 100, (uu * pick).sum() / uu.sum() * 100, (u * (A + B) / 2).sum() / u.sum() * 100])
+        s = k * a_ + (1 - k) * m; best = np.zeros(len(R)); np.minimum.at(best, at, s)
+        for i in np.where((s < 0) & (s == best[at]))[0]: pick[at[i]] -= b_[i] / 2
+    return np.array([c[0] * 100, c[1], c[2] * 100, e2 * 1e4, (uu * gain.mean(1)).sum() / uu.sum() * 100, (uu * pick).sum() / uu.sum() * 100, (u * (A + B) / 2).sum() / u.sum() * 100, k])
 n = len(ids); o = read(np.ones(n)); S = np.array([read(np.bincount(rng.integers(0, n, n), minlength=n).astype(float)) for _ in range(300)]); lo, hi = np.percentile(S, [2.5, 97.5], 0)
 print(f'{len(R)} choices of {n} games, {len(X)} other choices played out, {2 * T} games each')
-for k, t in enumerate(['fit: always', 'fit: a point of its figure', 'fit: all of the share', "variance of its error about a choice, points squared", 'GAIN a choice with no error, points', 'had by a quarter of the played games (no model)', 'first choice over the others, points']): print(f'{t:52s} {o[k]:+8.3f}  [{lo[k]:+.3f}, {hi[k]:+.3f}]')
+for k, t in enumerate(['fit: always', 'fit: a point of its figure', 'fit: all of the share', "variance of its error about a choice, points squared", 'GAIN a choice with no error, points', 'had by choosing with half of the games (no model)', 'first choice over the others, points', 'weight of the games']): print(f'{t:52s} {o[k]:+8.3f}  [{lo[k]:+.3f}, {hi[k]:+.3f}]')
+
+open(a[1] + '.fit', 'w').write(f'{o[7]:.4f},{o[0] / 100:.5f},{o[1]:.5f},{o[2] / 100:.5f}')
+sys.exit(int(lo[5] <= 0))

@@ -11,7 +11,7 @@ fn main() {
         let (mut w, mut turns, mut c3, mut ms) = (0.0, 0, [0u32; 3], [0f64; 2]);
         for k in 0..2u64 { let mut x = Game::new(mix(z), mix(z + 1), z + 2 + k); let mut step = 0u64;
             while !x.b.is_over() { step += 1; let mut c = [None; 2];
-                for s in SideId::BOTH { if !x.asked(s) { continue } let sd = mix(z ^ step << 8 ^ k << 4 ^ s.index() as u64); let deep = (s == SideId::P1) == (k == 0); let t = std::time::Instant::now(); let plain = || spec.choose(&x.known[s.index()], &|| x.truth(s), &x.b, &base, sd);
+                for s in SideId::BOTH { if !x.asked(s) { continue } let sd0 = mix(z ^ step << 8 ^ k << 4 ^ 0x4e ^ s.index() as u64); spec.read(&mut x.known[s.index()], &base, sd0); let sd = mix(z ^ step << 8 ^ k << 4 ^ s.index() as u64); let deep = (s == SideId::P1) == (k == 0); let t = std::time::Instant::now(); let plain = || spec.choose(&x.known[s.index()], &|| x.truth(s), &x.b, &base, sd);
                     c[s.index()] = Some(if !deep { plain() } else { c3[0] += 1; match played::choose(&spec, &play, times, 3, &x, s, &base, sd) { Some((c, o)) => { c3[1] += (c != o) as u32; c } None => { c3[2] += 1; plain() } } }); ms[!deep as usize] += t.elapsed().as_secs_f64() * 1e3 }
                 x.play(c) }
             w += match x.b.result().unwrap().winner { Some(s) => ((s == SideId::P1) == (k == 0)) as u8 as f64, None => 0.5 }; turns += x.b.turn() as u32 }

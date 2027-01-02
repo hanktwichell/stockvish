@@ -115,7 +115,7 @@ Yardstick: knowing every reply is +2.36 points a choice and won 79% (230 points)
 3. Otherwise: no build on this alone; the owner gets the figure and what learning it would cost.
 Weakness: the games played on are a quick player's, so what only a strong player can use is missed; choices the engine gave under 2% are not tried. First a check on other seeds: rebuilt games with the true sets must win as often as the games themselves (range holding zero), else the run does not start.
 
-**Read (03:17 UTC, Jan 2): above 2.3.** The check had passed (682 positions, rebuilt 50.8%, the games themselves 50.3%, difference +0.48 +-3.04). 1,629 choices of 500 games, 2,299 other choices played out 32 times each, none broke off:
+**(Void: see "Blind players".)** **Read (03:17 UTC, Jan 2): above 2.3.** The check had passed (682 positions, rebuilt 50.8%, the games themselves 50.3%, difference +0.48 +-3.04). 1,629 choices of 500 games, 2,299 other choices played out 32 times each, none broke off:
 a player with the same choices and no error would gain **+3.03 points a choice, range 2.50 to 3.47**. The engine's error about the difference between two moves is some 7.4 points (variance 55, 41 to 69); a point of difference in its own figures is worth 0.38 (0.15 to 0.59).
 With no model at all, 16 games a move choosing and the other 16 judging: **+1.21 (0.78 to 1.68)** by the program's figure, which gives those games a quarter of the weight; about what 100 rating points ask for by the yardstick above.
 By the rule (case 2) bet 2 is to be built on played-out choices.
@@ -131,7 +131,7 @@ Two parts of four hours on four cores (seeds 61, 62), some 200 games in all; the
 Weakness: the foe is the player whose games were played on, at more lines; people are a further test. Teams with Illusion are left out.
 Cost if it passes, rough: 27 s of a core a choice; 100,000 choices to learn from are some 8 days on these four cores.
 
-**Read (09:32 UTC, Jan 2): failed.** **35.1% +-11.3** over 74 games (part 1; slower than reckoned), 32.4% of 2,729 choices made otherwise, 22 s a choice. Below 50%: part 2 is not played, and by the rule nothing is learnt from played-out choices on this alone.
+**(Void: see "Blind players".)** **Read (09:32 UTC, Jan 2): failed.** **35.1% +-11.3** over 74 games (part 1; slower than reckoned), 32.4% of 2,729 choices made otherwise, 22 s a choice. Below 50%: part 2 is not played, and by the rule nothing is learnt from played-out choices on this alone.
 So `room`'s +3.03 (and the +1.21 taken by 16 games a move) does not hold in games: it is a figure from inside the measurement's own world. It is not to be quoted as what better judgement would bring. Ditto's `roll` fell into the same hole.
 
 ### Why it lost (`why`, `tools/why.sh`; rule before its run, 09:40 UTC, Jan 2)
@@ -145,7 +145,7 @@ Reading, by the 95% ranges:
 4. a not above nothing: `room`'s figure itself does not repeat, and is searched for a fault.
 5. None of these: no cause found; choices by played-out games are given up.
 
-**Read (14:42 UTC, Jan 2): case 1, the guesses.** 747 choices of 136 games, 300 made otherwise. Points a changed choice: a) as believed **+2.96** (1.44 to 4.55); b) the true game **-2.04** (-4.04 to -0.09); c) guesses, 1.6 replies +0.95 (-0.61 to 2.48); d) true game, 1.6 replies -0.88 (-2.59 to 0.84); e) 1.6 to the end -0.08 (-2.64 to 2.54).
+**(The guesses were not the cause: see "Blind players".)** **Read (14:42 UTC, Jan 2): case 1, the guesses.** 747 choices of 136 games, 300 made otherwise. Points a changed choice: a) as believed **+2.96** (1.44 to 4.55); b) the true game **-2.04** (-4.04 to -0.09); c) guesses, 1.6 replies +0.95 (-0.61 to 2.48); d) true game, 1.6 replies -0.88 (-2.59 to 0.84); e) 1.6 to the end -0.08 (-2.64 to 2.54).
 b less a **-5.00** (-7.26 to -2.60): what is gained in guessed games is lost in the true one. The quick foe's replies may take some as well: c less a -2.01 (-4.07 to +0.01), just not told from nothing.
 
 **What is wrong with the guesses** (`calib`, 516 games, 10,831 positions; a look, no rule):
@@ -159,6 +159,21 @@ As `why`, the chooser now reading the foe's turns as 1.6 does and Regenerator me
 2. Else, b less r wholly below nothing: rebuilding still misleads, and the fault is looked for.
 3. Else, r less a wholly below nothing: the guesses still mislead. How much a better guesser could bring is put beside its cost before anything is built.
 4. Else: no cause to work on. Choices by played-out games are given up, and the owner gets the overall advice.
+
+**Read (18:58 UTC, Jan 2): case 2, rebuilding.** 1,045 choices, 409 made otherwise, of 199 games. a) guessed sets **+1.83** (0.38 to 3.35); r) true sets, rebuilt **+2.57** (0.91 to 4.27); b) the true game **-1.21** (-2.64 to +0.11). r less a +0.73 (-1.09 to 2.57); b less r **-3.77** (-5.88 to -1.73).
+
+### Blind players: the fault, and all of it once more (19:30 UTC, Jan 2)
+**The fault, mine**: rebuilt games are set up on a `base` battle that keeps no event log, and the log is how players learn what happens. So from the first move on both players of every rebuilt game chose from a frozen picture of it.
+Found with `seek`: 31 points between the rebuilt and the true game's figure for the same position, where luck makes 11 to 18; the true state itself, put into such a battle, did the same (0 wins of 64 for 31 and 25). With the log on, six such positions agree (36, 42, 33, 32, 51, 30 of 64 for 28, 37, 37, 27, 59.5, 29.5).
+**Void by it**: `room` (+3.03, +1.21 and its fit), `deep` (35.1%: its choices came from blind games), `why` and `why2` as far as the guesses are blamed. "The guesses are the cause" was wrong. Not touched: `calib`, the Regenerator fault, everything before `room`.
+**Why it was missed**: `room`'s check compared averages over positions; blindness hurts both sides alike and cancels there. `seek` now compares position by position, and `tests/rebuilt.rs` fails if the log is off.
+Also taken over from Ditto's session: seven faults in rebuilt positions (Future Sight's turn, crowned formes, Terapagos, Cud Chew, No Retreat, hit Substitutes, Light Clay). The chooser now reads the foe's turns (`read=0.3:again=1`) in `room` and in `deep`, there for both players.
+
+**`tools/again.sh`; rule before its run, 20:10 UTC, Jan 2.** Four cores, one after the other, no games added:
+1. `seek`, seed 81, 20 minutes: rebuilt with the true sets against the true game. Apart by more than 8 points a position, or the whole range above nothing: no run, the next fault is looked for.
+2. `room`, seed 82, three hours: the figure and the fit anew; the games' weight is the share of the error in what they stray from the fit. If what half the games bring without a model is not wholly above nothing: the idea is dropped here.
+3. `deep`, seeds 83 and 84, as before: 1.6 with played-out choices against 1.6, both mended and reading, four hours and, if not below 50%, four more. Whole range above 50%: the gain is real, and the owner is told what learning from it costs. Anything else: not shown; if the two parts are above 50% without being told from it, the owner gets that as it stands. Below 50%: dropped for good.
+Seen before the rule: a trial of a minute each (6 choices), too small to say anything.
 
 ### Bet 2: a network that learns to play from what a player knows
 Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.
