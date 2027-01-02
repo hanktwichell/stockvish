@@ -52,4 +52,5 @@ Tracks 1 and 6: `track:N` instead of `hub:/root/swarm`, without `ME`. See [`../h
 | `same.py` | makes the program that compares `read.rs` with `../src/reader.rs` after every step |
 | `series.js`, `real.sh`, `read_real.py` | one run, a machine's part, the one look |
 | `madeup.py` | tries the reader of the results on invented ones: 17 cases, what counts, stops and is refused |
+| [`WHO.md`](WHO.md), [`../watch/gather_real.sh`](../watch/gather_real.sh) | which machine plays which part, with every command; collects the raw files unopened |
 | `meetings.py` | how often the same two sixes met again on the ladder; prints no name |

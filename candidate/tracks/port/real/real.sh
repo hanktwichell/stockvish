@@ -1,12 +1,13 @@
 #!/bin/bash
 # real.sh PART WORKDIR [HUBW]: part PART (0 to 9) of the reader's real test in real Showdown (rule: README.md here), on one of our machines; WORKDIR is a folder of its own. Timed play: nothing else may compute beside it.
 # Parts belong to branches as in ../run.sh: 0 claude/garchomp-track-1, 1 to 8 claude/garchomp-helper-1 to 8 (they name HUBW, the work folder whose keep/ holds everything on their branch), 9 claude/garchomp-track-6.
+# ZERO=3: part 0 on claude/garchomp-track-3 instead (Jan 2, 2027: track 1's session may not fetch Showdown, track 3's machine has it). Only the branch differs.
 # 40 runs of 100 games, each in both arms at the same time on the same machine: 20 against Metagross's search with n76 (even parts), 20 against Salamence's with a64 (odd parts). A part is four runs: two pairs of teams, each from both sides, one pair open, one closed.
 # A game during which the machine stood still (match/clock.py notes it, knowing no score) is void and played again; the void row and the record are kept and sent.
 # Goes on after a stop, with the next game. Shows no score. Raw files go unread to the machine's own branch after every run. ALL DONE is written only once the branch holds the same bytes.
 # TRY=1: two games a run (or GAMES), trial seed, a folder of its own (WORKDIR/try), nothing is sent; SMALL=1 with it: on a machine without AMX.
 set -e; cd "$(dirname "$0")"; H=$PWD; K=${1:?}; W=${2:?}; V=; [[ $W = /* && ${3:-/} = /* ]] || { echo "full paths, please"; exit 1; }; mkdir -p "$W"; RO=$(git rev-parse --show-toplevel); [[ $K =~ ^[0-9]$ ]]; [ $(nproc) -ge 4 ]
-case $K in 0) ME=claude/garchomp-track-1;; 9) ME=claude/garchomp-track-6;; *) ME=claude/garchomp-helper-$K;; esac
+case $K in 0) ME=claude/garchomp-track-${ZERO:-1};; 9) ME=claude/garchomp-track-6;; *) ME=claude/garchomp-helper-$K;; esac
 if [ "$TRY" != 1 ]; then if [ $K = 0 ] || [ $K = 9 ]; then [ "$(git branch --show-current)" = $ME ] || { echo "part $K is played on $ME"; exit 1; }
   else V=${3:?a helper needs HUBW}; [ -s $V/keep/status.txt ] || { echo "$V/keep/status.txt isn't there"; exit 1; }; git fetch -q origin +refs/heads/$ME:refs/real/me; [ "$(git cat-file -p refs/real/me:swarm/status.txt | head -1)" = "$(head -1 $V/keep/status.txt)" ] || { echo "$V/keep is not the folder of $ME"; exit 1; }
     for f in $(git -C $RO ls-tree -r --name-only refs/real/me -- swarm/ | sed 's,^swarm/,,'); do [ -e $V/keep/$f ] || { echo "$f stands on $ME but not in $V/keep: saving would delete it"; exit 1; }; done; fi; fi
