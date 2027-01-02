@@ -73,7 +73,7 @@ I still give the whole road about 15 in 100.
 
 **Does the deciding match settle it? No, not by itself.** Its two opponents never change, so the loss can't show there, and its line only asks that the gain isn't nothing.
 
-**So one more condition, which can only make it harder:** the reader goes into the build only if, in the deciding match, its gain in odds is **at least 0.076 in the middle**, as large as this loss. For each of the two engines ln(p / (1 - p)) of the reader's share less its twin's, then the mean of the two. This is for the build; the match's own verdict and its wording stay as written.
+**So one more condition, which can only make it harder** (accepted by the manager, 00:38): the reader goes into the build only if, in the deciding match, its gain in odds is **at least 0.076 in the middle**, as large as this loss. For each of the two engines ln(p / (1 - p)) of the reader's share less its twin's, then the mean of the two. This is for the build; the match's own verdict and its wording stay as written.
 - **What that assumes:** that a returning opponent is as likely to change as not. Nobody has counted that. If fewer change, the line is stricter than needed, if more, too soft.
 - **How often it bites:** rarely. With ± 1.7 points at 99%, a pass needs about 1.7 in the middle anyway, near 60 in 100 that is 0.071. It is there for a narrower interval than I expect.
 - **What it leaves out:** the loss was measured over 17 games after one change, the gain over 100. After game 8 the loss was nearly gone (-0.13 ± 0.30, decides nothing), so a long row of games with one change costs less than this.

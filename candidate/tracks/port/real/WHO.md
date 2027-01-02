@@ -18,7 +18,7 @@ Written Jan 1, 23:38 UTC, before any score of `switcher2` and before its own fir
 Four runs of 100 games in both arms: 800 games a machine, about 3.5 hours with two games at a time, and some minutes of building before.
 
 ## Changed on Jan 2, 00:34 UTC, before its first game
-- **Part 0 goes from track 1 to track 3.** The runner fetches Showdown from its own repository, and track 1's session may read ours alone; track 1 stopped and said so. Track 3's machine has Showdown and the engines from its trial. The runner ties part 0 to a branch, so it got a switch, `ZERO=3`: the branch, nothing else. Parts 1 to 9 play `c89866a7a3` unchanged. Tried with a stand-in for the games (`../decide/flow.sh`, all as it must); part 0 waits for the manager's look at the line.
+- **Part 0 goes from track 1 to track 3.** The runner fetches Showdown from its own repository, and track 1's session may read ours alone; track 1 stopped and said so. Track 3's machine has Showdown and the engines from its trial. The runner ties part 0 to a branch, so it got a switch, `ZERO=3`: the branch, nothing else. Parts 1 to 9 play `c89866a7a3` unchanged. Tried with a stand-in for the games (`../decide/flow.sh`, all as it must); the manager read the whole difference and said yes (00:38), before any game of part 0 (`92e811bccd`).
 - **`VS=DIR` in front of every command:** the folder with Showdown and the engines that the fault search already uses (`/root/swarm/vs` on a helper), so nothing is fetched or built twice.
 
 ## Each machine
@@ -47,3 +47,9 @@ Four runs of 100 games in both arms: 800 games a machine, about 3.5 hours with t
 
 ## Afterwards (the builder)
 `bash candidate/tracks/port/watch/gather_real.sh DIR` (tried on a made-up GitHub: whole, a game short, a part not done), the files committed unread to `candidate/results/phase1/real/`, then once `python3 candidate/tracks/port/real/read_real.py DIR`. The manager recounts from the commit.
+
+## With which Showdown and engines (asked for by the manager, Jan 2, 00:38; filled in before the look)
+`VS=` skips the setup that checks out Showdown and Metagross's engine, and the runner itself checks only the book, the networks and our build. Both arms of a run meet the same ones, so this can't favour the reader, but ten machines must be one test. So every machine sends the line of [`../watch/fingerprint.sh`](../watch/fingerprint.sh). Showdown's commit and built files, m02's commit, the teams and the book must be the same everywhere, nothing changed in the two trees; the programs' sums may differ by folder and processor. **Another Showdown anywhere: the manager hears it before anyone reads a score.** Here on machine 0, which doesn't play: `sd 6b6a5c7b17 changed 0`, `m02 7c52c5f27a changed 0`, teams `b99b4aa1`, book `f96b90e9`.
+
+| Part | Machine | Line |
+|---|---|---|
