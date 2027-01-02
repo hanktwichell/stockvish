@@ -61,3 +61,21 @@ Counted from the 22,457 recorded ladder games of all our bots, Dec 20 to 27 (`me
 - **When to give up:** if a deciding match can't start by Jan 4, or if anything above fails, `g4` without the reader is frozen on Jan 8. A reader that passes too late isn't squeezed in.
 
 I still give the whole road about 15 in 100.
+
+## 7. What the reader has to gain to be worth its loss (Jan 2, 00:34 UTC, asked by the manager; before any score of the real test)
+**The loss** (`switcher2`, Jan 2): -0.56 ± 0.25 points over games 4 to 20 against somebody who changes their play after three games. Both win 92 in 100 there, and half a point near the top weighs more than in an even match. So here everything stands in odds, as the change of ln(p / (1 - p)), p the share of points:
+
+| | twin, reader | change in odds | the same in an even match |
+|---|---|---|---|
+| who changes (`switcher2`) | 92.22, 91.66 | **-0.076** [-0.108, -0.043] | **-1.9 points** [-2.7, -1.1] |
+| who copies people (`copy2`) | 92.56, 92.92 | +0.053 | +1.3 |
+| engines that never change (gain check, mean of the two) | 61.1, 62.4 and 65.5, 71.6 | +0.17 | +4.3 |
+
+**Does the deciding match settle it? No, not by itself.** Its two opponents never change, so the loss can't show there, and its line only asks that the gain isn't nothing.
+
+**So one more condition, which can only make it harder:** the reader goes into the build only if, in the deciding match, its gain in odds is **at least 0.076 in the middle**, as large as this loss. For each of the two engines ln(p / (1 - p)) of the reader's share less its twin's, then the mean of the two. This is for the build; the match's own verdict and its wording stay as written.
+- **What that assumes:** that a returning opponent is as likely to change as not. Nobody has counted that. If fewer change, the line is stricter than needed, if more, too soft.
+- **How often it bites:** rarely. With ± 1.7 points at 99%, a pass needs about 1.7 in the middle anyway, near 60 in 100 that is 0.071. It is there for a narrower interval than I expect.
+- **What it leaves out:** the loss was measured over 17 games after one change, the gain over 100. After game 8 the loss was nearly gone (-0.13 ± 0.30, decides nothing), so a long row of games with one change costs less than this.
+
+**A reader that lets go faster is a new reader.** It would need the gain check, the strangers, the real test, both tests against fooling and the deciding match again. It isn't built before Jan 8, and nothing in this one is changed.

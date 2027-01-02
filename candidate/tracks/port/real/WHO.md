@@ -4,7 +4,7 @@ Written Jan 1, 23:38 UTC, before any score of `switcher2` and before its own fir
 
 | Part | Machine | Against | Runs |
 |---|---|---|---|
-| 0 | track 1 | Metagross's search, n76 | 0 to 3 |
+| 0 | ~~track 1~~ **track 3**, with `ZERO=3` | Metagross's search, n76 | 0 to 3 |
 | 1 | helper 1 | Salamence's search, a64 | 0 to 3 |
 | 2 | helper 2 | Metagross's | 4 to 7 |
 | 3 | helper 3 | Salamence's | 4 to 7 |
@@ -16,6 +16,10 @@ Written Jan 1, 23:38 UTC, before any score of `switcher2` and before its own fir
 | 9 | track 6 | Salamence's | 16 to 19 |
 
 Four runs of 100 games in both arms: 800 games a machine, about 3.5 hours with two games at a time, and some minutes of building before.
+
+## Changed on Jan 2, 00:34 UTC, before its first game
+- **Part 0 goes from track 1 to track 3.** The runner fetches Showdown from its own repository, and track 1's session may read ours alone; track 1 stopped and said so. Track 3's machine has Showdown and the engines from its trial. The runner ties part 0 to a branch, so it got a switch, `ZERO=3`: the branch, nothing else. Parts 1 to 9 play `c89866a7a3` unchanged. Tried with a stand-in for the games (`../decide/flow.sh`, all as it must); part 0 waits for the manager's look at the line.
+- **`VS=DIR` in front of every command:** the folder with Showdown and the engines that the fault search already uses (`/root/swarm/vs` on a helper), so nothing is fetched or built twice.
 
 ## Each machine
 1. Stop the fault search (`touch` its stop file) and wait until it says STOPPED. Nothing else may compute beside timed games; the runner refuses a busy machine.

@@ -29,6 +29,8 @@ go() { local n=$1 b=$2 p=$3 w=$4 g; shift 4; case $b in *helper*) NAP=0.06 setsi
   timeout 300 bash "$@" > $D/last.txt 2>&1 || true; cat $D/last.txt >> $D/out.txt; git fetch -q origin +refs/heads/$b:refs/look/b 2>> $D/out.txt; h=$(git ls-tree -r --name-only refs/look/b -- $p/ | wc -l); grep -q "ALL DONE" $D/last.txt && [ $h = $w ] && echo "right: $n" || { echo "WRONG: $n, $h files on the branch, wanted $w: $(tail -2 $D/last.txt | tr '\n' ' ')"; bad=1; }; }
 bad=0; P=candidate/tracks/port
 go "real test, track, part 0" claude/garchomp-track-1 candidate/tracks/1/raw/real 21 $P/real/real.sh 0 $D/r0        # 4 runs x 4 files, void in both arms of the first, clock, errors, status
+export ZERO=3; go "real test, part 0 on track 3 (ZERO=3)" claude/garchomp-track-3 candidate/tracks/1/raw/real 21 $P/real/real.sh 0 $D/r03; unset ZERO
+git checkout -q claude/garchomp-track-3; bash $P/real/real.sh 0 $D/r0x > $D/last.txt 2>&1 || true; grep -q "part 0 is played on claude/garchomp-track-1" $D/last.txt && echo "right: without ZERO it refuses there" || { echo "WRONG: without ZERO track 3 plays part 0"; bad=1; }
 go "deciding match, track, pairs 0 1 40 41" claude/garchomp-track-3 candidate/tracks/3/raw/decide 43 $P/decide/decide.sh track:3 $D/d3 - 0 1 40 41      # two engines x (4 runs x 4 files, 2 void, 2 clocks, errors), status
 go "real test, helper, part 4, killed once" claude/garchomp-helper-4 swarm 23 $P/real/real.sh 4 $D/r4 $D/hub      # as part 0, and the two files it held before
 mkdir -p $D/d4; touch $D/d4/skip.42; go "deciding match, helper, pairs 3 43, 42 left out, killed once" claude/garchomp-helper-4 swarm 44 $P/decide/decide.sh helper:4 $D/d4 $D/hub 3 42 43      # 23, two engines x (2 runs x 4 files, clock, errors), status
