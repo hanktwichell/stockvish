@@ -153,7 +153,45 @@
     "style": "its own",
     "why": "52% of v1.1’s 300 closed-sheet games with it"
    }
-  ]
+  ],
+  "next": {
+   "version": "salamence-1.8",
+   "keep": true,
+   "from": "Salamence v1.8 takes v1.7’s place on the normal ladder. ",
+   "notes": "Takes v1.7’s place on the normal ladder, by the owner’s rule that each new version replaces the one before. Best of three stays with v1.7, because this version was not tested on open sheets. It uses the shared memory of opponents, as v1.7 does.",
+   "queue": [
+    {
+     "file": "team-00.txt",
+     "style": "its own",
+     "why": "v1.7 went 172-78 with this team, v1.6 170-80 and v1.4 158-92, so the versions can be compared"
+    },
+    {
+     "file": "x-team-a-fake-out.txt",
+     "style": "its own",
+     "why": "v1.7 went 162-90 with it"
+    },
+    {
+     "file": "team-08.txt",
+     "style": "its own",
+     "why": "v1.7’s last round was with it, so the versions can be compared"
+    },
+    {
+     "file": "team-06.txt",
+     "style": "its own",
+     "why": "55% of v1.1’s 300 closed-sheet games with it"
+    },
+    {
+     "file": "team-10.txt",
+     "style": "its own",
+     "why": "55% of v1.1’s 300 closed-sheet games with it"
+    },
+    {
+     "file": "x-forge-floette-kingambit.txt",
+     "style": "its own",
+     "why": "52% of v1.1’s 300 closed-sheet games with it"
+    }
+   ]
+  }
  },
  "stockvishmetagross": {
   "account": "StockvishMetagross",

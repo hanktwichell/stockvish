@@ -1667,6 +1667,22 @@
    }
   },
   {
+   "version": "salamence-1.8",
+   "kind": "salamence",
+   "label": "Stockvish Salamence v1.8",
+   "start": null,
+   "end": null,
+   "accounts": [
+    "StockvishSalamence"
+   ],
+   "engine": "1a6589c",
+   "player": "v1.7 with a second opinion: a wider network also judges the position each step of the search looks at, and counts for a quarter of its value; the turn before a replacement is no longer forgotten when it learns about the opponent",
+   "team": "normal ladder: one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s.",
+   "evidence": "The second opinion won 52.0 ± 0.7% of 16,000 simulated games against v1.7’s search at equal time. In 2,400 Showdown games against Dragonite v1.17 and Tyranitar v1.14 it won 1,286 and v1.7 won 1,227 of the same games: 2.5 points more (95% range 0.0 to 4.9), so probably a little stronger.",
+   "notes": "Takes v1.7’s place on the normal ladder, by the owner’s rule that each new version replaces the one before. Best of three stays with v1.7, because this version was not tested on open sheets. It uses the shared memory of opponents, as v1.7 does."
+  },
+  {
    "version": "metagross-0.1",
    "kind": "metagross",
    "label": "Stockvish Metagross v0.1",
