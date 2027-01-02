@@ -1,6 +1,6 @@
 # Track 3: where it stands (take over from this section)
 
-Kept up to date at every decision or change. Last: Jan 1, 2027, 23:32 UTC. The plan written before the first game follows below, unchanged.
+Kept up to date at every decision or change. Last: Jan 2, 2027, 00:57 UTC. The plan written before the first game follows below, unchanged.
 
 Reports go to the builder (session_012Cc21XYDz7tqqmuCY71YFC). Rules: `candidate/tracks/README.md`. Commits end with the Claude-Session line only, no model names. Log: `LOG.md` here.
 
@@ -9,13 +9,14 @@ Reports go to the builder (session_012Cc21XYDz7tqqmuCY71YFC). Rules: `candidate/
 - **Part B (working out stat points): dropped at its count** (end of `LOG.md`). Nothing more to try before the final test.
 
 ## This machine now: games for the builder
-1. **Running: the fault search of g4**, units 2801 to 3000. Done: 2801 to 2818, 1,800 games, no fault; committed (`raw/cleanh/`). Resumed at 23:32.
-   - `cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 2801 3000 >> /root/cleanh.txt 2>&1 &` (worktree at `5a8398d2be`; finished units are skipped).
-   - On a new machine `/root/swarm/keep/` is empty: **start at 2818**, not 2801.
-   - Unit files unopened to `raw/cleanh/` about every two hours; write at once on a fault or a stop. Stop with `touch /root/swarm/stop`, **Jan 3 at 22:00 UTC at the latest**, or when the builder needs the machine.
-   - The builder also asked to keep `/root/swarm` and its g4 build (the g4 strength test may need it from Jan 3).
-2. **Deciding-match trial: done, TRIED 23:30** (runner at `784ff1cf00`, after `decide.sh` was mended), `raw/decide_trial.txz`. The first try (`d8c4e0bb5`) ended early on that bug. Fault search: 2818 done too, then stopped for the trial and started again after it.
-3. Spare jobs, all sent: 3180 to 3303 (`e306f795d`), 2208 to 2359 (`6ccab94d2`), 2188 to 2207 (`8a684fb83`). Hourly copies are stopped.
+1. **Running since 00:54 Jan 2: part 0 of the reader's real test** (runs 0 to 3 against Metagross's search, 800 games, about 3.5 hours). Nothing else may compute beside it; nobody opens a game file.
+   - Command (also after a restart, from this checkout): `ZERO=3 VS=/root/realrun/vs setsid nohup bash candidate/tracks/port/real/real.sh 0 /root/realrun > /root/realrun.txt 2>&1 < /dev/null &`. Finished games are kept. It writes its raw files to `candidate/tracks/1/raw/real/` on this branch (the builder's gather script expects that).
+   - Hourly copy: `rm -f /root/hourly.stop; setsid nohup bash /root/hourly.sh track:3 "/root/realrun/real/mg/*.jsonl" "/root/realrun/real/mg/status.0.txt" > /root/hourly.txt 2>&1 < /dev/null &` (TRAIL set to the commit line).
+   - Write to the builder at "FAILED", at a stop and at "ALL DONE". Then `touch /root/hourly.stop`, and back to the fault search.
+2. **Then the fault search of g4 goes on** (units 2801 to 3000; done 2801 to 2822, 2,200 games, no fault, in `raw/cleanh/`).
+   - `cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 2801 3000 >> /root/cleanh.txt 2>&1 &` (finished units are skipped; on a new machine start at 2823).
+   - Unit files unopened to `raw/cleanh/` about every two hours; write at once on a fault or a stop. Stop with `touch /root/swarm/stop`, **Jan 3 at 22:00 UTC at the latest**.
+3. Sent: the deciding-match trial (`b01712c27`), spare jobs 3180 to 3303, 2208 to 2359, 2188 to 2207.
 
 ## Earlier jobs for the builder, all sent
 Clean games of g4, units 21 to 32 (`raw/cleang/`); of g3 in the ladder machine's mode, units 1 to 3 (`raw/cleann/`); the copy exploiter's entry test, runs 8 and 9 (`raw/copy/`, same-moves check equal); perfect-judge check part 1, 500 games (`raw/judge/`; the builder read the check: dropped); the trial of the reader's real test (48 games, no fault, nothing committed).
