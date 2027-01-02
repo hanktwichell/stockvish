@@ -257,3 +257,9 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 ## Jan 2, 04:30: the reader's real test holds (recounted by the manager)
 - **Evidence:** +4.62 ± 2.89 [+1.73, +7.51] over 8,000 games on real Showdown, needed +1 in the middle, no fault on either side; `results/phase1/real/`, raw committed unread in `09d78fa389`, recounted by the builder with separate code.
 - **What follows by the rule:** the two tests against fooling, the copy first; then the deciding match, which alone says whether the reader goes into the build of Jan 8 (+0.076 in odds). Nothing in the build changes now. **Who:** the rule of Jan 1; the manager, who recounted it (+4.625 ± 2.892) and gave the go for `copy` at 04:30.
+
+## Jan 2, 04:39 to 04:45: one match for `g6`, and what it means for everything else (the manager)
+- **What:** `g6` = `g4` and a second opinion of our wide network, found by Salamence's session. One match against `g4`, 16,000 games on real Showdown, 95%, one look; kept only if the lower end is above 50. Over 20% of the steps lost: no match, the manager hears it. Rule: [`SECOND_OPINION.md`](SECOND_OPINION.md). **The go for the match itself is still missing:** it comes after the manager has read the patch and the checks.
+- **The strength test is played once, by `g6` if it has held by then, otherwise by `g4`** ([`STRENGTH_G4.md`](STRENGTH_G4.md)). If the one that plays fails, `g3` stays.
+- **The reader:** tests passed on `g4` stand "as measured on `g4`'s search". Deciding match on `g6`; if won, both tests against fooling again on `g6` from Jan 5, read by Jan 7, 24:00 UTC, otherwise `g6` goes without it.
+- **Not in it:** the repair of forgotten turns (after Jan 8). **Said with every report:** it doesn't make Garchomp better than Salamence's newest, which has the same change.
