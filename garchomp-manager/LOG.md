@@ -1747,3 +1747,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **My mistake, corrected by the builder:** both arms of the deciding match go through harness `0deeb967`; I had written `5fc7ff68` for the twin. The twin is the same program and harness without the reader's switch. Now demanded by the match's reader (`31820186ba`).
 - **Stays open, in the builder's words:** that g7 without the switch plays as g6 rests on 2,343 recorded decisions, not on counted games.
 - **strength2try:** helper 6's two units done, so all eight machines have tried the final runner (sum `04aea7a9`), 64 games, no fault by the units' own lines, slowest move 2,305 ms, preview 7,008 ms. I read the files with the go for the strength test.
+
+## 2027-01-02 15:53: round
+
+- second1: 40 of 80 units on the branches at about 14:20, end still about 21:00 to 21:30. student runs on all ten first parts. No failure reported. The builder plays 600 clean games of the portable g6 on its own machine meanwhile, rule pushed before (`ba2bd7d3cc`).
+- Ladder: g4 is getting games again. Salamence v1.8 is on its own account since 15:00.
