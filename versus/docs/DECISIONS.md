@@ -140,3 +140,9 @@ and the day it was decided is not. Where no reason is written, none was given.
 | No. | Date | Decision | Why, evidence | Rejected |
 |---|---|---|---|---|
 | 58 | Jan 1 | Metagross v0.5.1 (`8b60c72b`) is matched with closed sheets only, against Dragonite v1.17, Salamence v1.7 and Tyranitar v1.14, 2,250 games each, without AMX (`metagross28` to `30`; set up in `a1ba19dad6`, started about 19:00 UTC). It is played although the integrator suggested skipping it if our matches had no memory. Compared pairing by pairing with `metagross25` to `27`; a difference within its ± is "no clear change". Decided by the Versus session | Closed-sheet matches here do keep an opponent memory, so they can show v0.5.1's one change (`open=1` with `op`: on turn 1 it partly expects what a returning opponent did from the same leads). It replaced v0.5 on the normal ladder at 18:44 UTC; the owner's standing order (4) | Skipping v0.5.1; open-sheet matches (the change is for closed sheets only) |
+
+## Session, the round with Metagross v0.6
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 59 | Jan 2 | Metagross v0.6 (`5a9042b7`: v0.5.1's code with network `q900.bin`) is matched with closed sheets only, against Dragonite v1.17, Salamence v1.7 and Tyranitar v1.14, 2,250 games each, without AMX (`metagross31` to `33`; set up in `c523448316`, started about 04:26 UTC). Compared pairing by pairing with `metagross28` to `30`; a difference within its ± is "no clear change". Started by the Versus session under the owner's standing order | It is the newest Metagross (passed the integrator's checks at 04:13 UTC); the owner's standing order to match each newest version (4) | |

@@ -1,19 +1,20 @@
 # Versus: state
 
-Updated: 2027-01-02 04:20 UTC
+Updated: 2027-01-02 04:27 UTC
 Branch: `claude/optimistic-fermi-8y2jab` · Folder: `versus/` · Session: "Stockvish - Intra-engine battles"
 
 ## In short
 
 Versus plays the newest versions of the engines against each other on 15 teams (225 pairings), shows the games live on the site, reports
-final scores and keeps the engine Elo page. Of **Metagross v0.5.1**'s three closed-sheet matches, `metagross28` and `29` are final, written up and
-pushed; **only `metagross30` still runs** (2,203 of 2,250 at 04:15 UTC Jan 2). The user is being told the two results. Neither is in the Elo,
-merged to `main` or sent to the engine sessions yet.
+final scores and keeps the engine Elo page. **Four matches run:** `metagross30` (the last of Metagross v0.5.1's three, about to finish) and
+**Metagross v0.6**'s three closed-sheet matches, `metagross31` to `33`, due about 13:00-14:00 UTC Jan 2. `metagross28` and `29` are final,
+written up and pushed, not yet in the Elo or sent to the engine sessions. Next: take in `metagross30`.
 
 ## Versions
 
 | Version | State | Commit | Settings, network files | Evidence |
 |---|---|---|---|---|
+| Metagross v0.6 | newest Metagross; passed the integrator's checks at 04:13 UTC Jan 2 (PR 3), takes over the normal ladder after v0.5.1's first round; closed sheets only; `metagross31` to `33` running | `5a9042b779cb57531cf09c2cba50c1db8cd3869d` (on `claude/nice-allen-92zq92`) | v0.5.1's code with network `metagross/nets/q900.bin`, **named in `MG_NET`**; match settings in `results/metagross31/run.sh` | Metagross's state file; README: its network 51.2% (± 0.9) against the old one at equal steps |
 | Dragonite v1.17 | final, closed sheets only (decisions 53, 55): it did not pass its own open-sheet match, 595-605 against v1.16 (1,200 games, bar 600) | `9b7b26e77246327a5d2e0a39c9cb89cd0479aa80` (on `claude/cool-planck-6y2thk`) | v1.16's with `lshare=0.6` instead of 0.3; same mover (`s17e`); match settings in `results/tyranitar42/run.sh` | its own test: 618-582 against v1.16, closed; `salamence34`, `tyranitar42`, `metagross24` final; Elo 1910 ± 22. Its session's commit `f130b20e46`: on `main` and queued for the ladder |
 | Metagross v0.5.1 | on the normal ladder since 18:44 UTC Jan 1, in place of v0.5; closed sheets only; `metagross28`, `29` final, `30` running | `8b60c72b87a9b592ac26841f5cd076b88f04b87a` (on `claude/nice-allen-92zq92`) | v0.5's with `MG_SET` `open=1` and player option `op`: on turn 1 it partly expects what a returning opponent did from the same leads. Network `q128.bin` in `MG_NET`, as v0.5; match settings in `results/metagross28/run.sh` | `metagross28` to `30` (below); Metagross's state file |
 | Metagross v0.5 | replaced by v0.5.1 on the normal ladder; was on it since 04:29 UTC Jan 1; closed sheets only (offered by its project as tested on PR 3; not tested with open sheets, so v0.3 stays our open-sheet Metagross) | `0d18ce284c3428717e9deebead5e73382adedbe7` | network `metagross/nets/q128.bin`, **must be named in `MG_NET`** (without it the old network plays silently); `MG_SET` is v0.4's without `pk=0.5`; match settings in `results/metagross25/run.sh` | its own tests without AMX: 52.5% ± 1.3 against n122; `metagross25` to `27` final (below); Elo 1847 ± 22 |
@@ -31,13 +32,20 @@ All matches use the file of real teams without our 15 teams (checksum in
 
 ## Running now
 
-One match, closed sheets, 2,250 games, without AMX, started about 19:00 UTC Jan 1: **`metagross30`**, Metagross v0.5.1 v. Tyranitar v1.14,
-session `session_012Cc21ZUGuanFeiKtTS47EQ`, branch `claude/versus-metagross30`. 2,203 games at 04:15 UTC Jan 2 (its last push then seen);
-no result until all 2,250 are in. Games on the branch while it runs: `versus/results/metagross30/saved/games.jsonl`.
+All closed sheets, 2,250 games each, without AMX. Command for each: `results/<name>/run.sh W`, from `versus/`, with `W` built by the `setup.sh` line
+in that script's header (about 10 minutes). Each match session follows `RUNNING.md` and pushes to its own branch `claude/versus-<name>`.
 
-- Command: `results/metagross30/run.sh W`, with `W` built by the `setup.sh` line in that script's header. The session follows `RUNNING.md`.
-- **Rule for reading, set beforehand:** the pairing-by-pairing difference from v0.5's match (`metagross27`); within its ± it is "no clear change".
-- If cut off: check the branch for pushed games and follow `RUNNING.md`. Don't read half a match.
+| Match | What | Session | Compare with | State |
+|---|---|---|---|---|
+| `metagross30` | Metagross v0.5.1 v. Tyranitar v1.14 | `session_012Cc21ZUGuanFeiKtTS47EQ` | `metagross27` (v0.5) | started about 19:00 UTC Jan 1; 2,203 games at 04:15 UTC Jan 2 (last push seen); about to finish |
+| `metagross31` | Dragonite v1.17 v. Metagross v0.6 | `session_012Cc21VngaLRgRr18ysqvV5` | `metagross28` | started about 04:26 UTC Jan 2, due about 13:00-14:00 UTC |
+| `metagross32` | Salamence v1.7 v. Metagross v0.6 | `session_012Cc21W2M7HmMFGaXXfMbu5` | `metagross29` | the same |
+| `metagross33` | Metagross v0.6 v. Tyranitar v1.14 | `session_012Cc21VBTkza13uStS5UmWb` | `metagross30` | the same |
+
+- `metagross31` to `33`: set up in `c523448316` (`tools/gen28.py`); 17 dry games clean, `MG_NET` and `open=1` checked in the running engine.
+  Their branches were not yet on the remote at 04:28 UTC (just started).
+- **Rule for reading, set beforehand:** the pairing-by-pairing difference from the match in "Compare with"; within its ± it is "no clear change".
+- If cut off: check the match's branch for pushed games (`results/<name>/saved/games.jsonl`) and follow `RUNNING.md`. Don't read half a match.
 
 ## Next steps
 
@@ -45,13 +53,13 @@ no result until all 2,250 are in. Games on the branch while it runs: `versus/res
 2. **Elo:** add to `MATCHES` in `elo.py` `('d117','m051',*score('results/metagross28/games.jsonl'))`,
    `('s17','m051',*score('results/metagross29/games.jsonl','salamence'))`, `('m051','t114',*score('results/metagross30/games.jsonl','metagross'))`, then refit.
 3. **Texts:** README v0.5.1 section, "Running since January 1, 2027" to "Played January 1 and 2, 2027"; the sentence in `elo/index.html`.
-4. **Merge request** to the integrator, then messages: results to the engine sessions.
-5. **Newer final versions:** standing order (the owner's): match each against the newest of the others with closed sheets, and with open
-   sheets if it is made for them. **No matches for the Garchomp test builds** unless the owner asks. Metagross v0.6 (`5a9042b77`) is on
-   `main`'s ladder plan to follow v0.5.1's round (`4a8aa9598`; Metagross's state file: checked by the integrator, next on the normal ladder);
-   no match of it is set up here.
-
-Done: the set-up and three live pages (`a1ba19dad6`) are on `main` as `d2f2439f5`.
+4. **Merge requests** to the integrator: the one for `c523448316` (live pages of v0.6's round, plus `metagross28` and `29`) was sent and is not
+   confirmed (not in `origin/main` at 04:28 UTC). After `metagross30` is taken in, another; then results to the engine sessions.
+5. **Take in `metagross31` to `33`** when final (`tools/done.sh` and `tools/relink.py` are ready; `'m06'` is already in `NAMES` in `elo.py`).
+   `MATCHES` lines: `('d117','m06',...)` from `metagross31`, `('s17','m06',...)` from `metagross32` (`'salamence'`), `('m06','t114',...)` from
+   `metagross33` (`'metagross'`).
+6. **Newer final versions:** standing order (the owner's): match each against the newest of the others with closed sheets, and with open
+   sheets if it is made for them. **No matches for the Garchomp test builds** unless the owner asks.
 
 ## Latest results and Elo
 
@@ -120,7 +128,7 @@ owner's request): **keep them**.
 - The scratch folder's working copies of the finishing scripts; copies, `chk_all.sh` included, are in `versus/tools/`. They hold the scratch
   path (`S=...`): change it. `done.sh` also expects in that folder the report as `r.md` and the README bullet as `bullet.md`, written by hand
   or with `report.py` for each match. `chk6.js` needs Playwright.
-- Builds in `/tmp/w`, where present: made again with `setup.sh` (about 10 minutes).
+- Builds in `/tmp/w`, where present (the disk was nearly full and old builds were removed): made again with `setup.sh` (about 10 minutes).
 Match games and hourly memory copies are on the match branches.
 
 ## What to read
