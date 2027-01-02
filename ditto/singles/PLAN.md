@@ -540,3 +540,8 @@ Regenerator showed that a fault in the rebuilt positions can go unseen for weeks
 Left as they are: a foe's Zoroark (1% of teams), Revival Blessing (only this check does not play it on), formes that differ in looks, Encore into a failing Protect.
 In all about one game in ten has one of them (Substitutes hit 6%, crowned 2%, Terapagos 2%, No Retreat 1.5%, Future Sight 0.7%, Cud Chew 0.4%).
 **Match** (`rp1.sh`; rule before its games): with the fixes against 1.7.1, 800 lines each, only games in which a team has one of these Pokemon or moves, seeds 21001-21004, one run of 6,600 s. As with Regenerator: taken unless the whole 95% range is below 50%, no gain claimed unless the whole range is above it. Passed, and after `cargo test` and a clean local server run: **1.7.2**; the 500 ladder games count on through it.
+**Result** (19:15 UTC): 49.5% +-2.8 over 1,020 games. Passed by the rule; no gain claimed. `cargo test --release`: all passed. Local server run (`sd24.sh`, a build of this source, ladder settings): 18 games, 1,040 choices, 0 default, 6 killed engines recovered, median 2.02 s, longest 3.6 s; 1 refused: a switch from a Dugtrio's Arena Trap, which Showdown only tells once one tries; played on at once. **Singles 1.7.2**: 1.7.1's settings and data files, new build.
+Seen in that game: trapped for certain, the search still gave 40% to switching out. To be looked at next.
+
+### 1.7 on the ladder (Jan 2, 17:28 UTC)
+212 games, 159-53, performance 2311 +-56, mean opponent 2104, when 1.7.1 took over (1.6: 2337 +-28 over 838). The 500 games run on through 1.7.1 and 1.7.2.
