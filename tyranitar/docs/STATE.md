@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2027-01-01 22:02 UTC
+Updated: 2027-01-02 04:42 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -31,7 +31,7 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
 ## Running now
 **v1.15, goal: beat Salamence v1.7** (side goal: learn new ladder opponents faster). v1.7 = `a8775b4bb`: v1.6 with Garchomp's `r8` as battle network
 (`salamence/nets/v17-battle.bin`, sha256 `dcc70495`; 51.5% ± 0.65 over v1.6's network in their simulator).
-- **Nothing is running, and there is no v1.15 candidate.** v1.14 stays on both ladders. **The owner is being asked which way to go; not decided:** (a) train
+- **Nothing is running, and there is no v1.15 candidate.** v1.14 stays on both ladders. **The owner has been asked which way to go and hasn't answered:** (a) train
   Tyranitar's position judge on its own full games with hidden information, taking a network only if it wins matches; (b) **recommended:** tune teams and spreads
   for the current ladder (retrained judges have repeatedly gained nothing in matches, no single cause of the Salamence loss is left to fix, and tuned spreads
   are this engine's stated purpose).
@@ -69,7 +69,7 @@ Kingambit, our spreads) started about 20:42 Jan 1.
 Each difference ± 2.6 to 2.9, mean -0.2: **v1.14 is level with v1.13 against engines**; the feared one-point loss didn't show. Elo 1909 ± 23 (v1.13
 now 1910 ± 22). Tables: `versus/results/tyranitar34` to `38`, `metagross18`, `19`.
 - **Dragonite v1.16, final** (no faults): hidden 1,098-1,152, **48.8% ± 2.1** (v1.14 against v1.15: 55.6); open 923-1,102, **45.6% ± 1.9**, sets 305-370.
-  Versus says v1.16 leaves every choice to Salamence v1.7's program, so in effect this measures us against Salamence v1.7. v1.14 against Dragonite v1.17, hidden (final): 1,101-1,149, **48.9% ± 2.1**, Elo 1909 ± 22 (`tyranitar42`, on Versus's branch). Metagross v0.5 hidden (final): 1,265-985, **56.2% ± 2.3** (v0.4: 59.6), Elo 1901 ± 21, no AMX, no trouble (`metagross27`, branch `claude/optimistic-fermi-8y2jab`).
+  Versus says v1.16 leaves every choice to Salamence v1.7's program, so in effect this measures us against Salamence v1.7. v1.14 against Dragonite v1.17, hidden (final): 1,101-1,149, **48.9% ± 2.1**, Elo 1909 ± 22 (`tyranitar42`, on Versus's branch). Metagross v0.5 hidden (final): 1,265-985, **56.2% ± 2.3** (v0.4: 59.6), Elo 1901 ± 21, no AMX, no trouble (`metagross27`, branch `claude/optimistic-fermi-8y2jab`). v1.14 against Metagross v0.5.1, hidden (final): 1,246-1,004, **55.4% ± 2.3**, Elo 1899 ± 21, no AMX, no trouble (`metagross30`). Metagross v0.6 running.
 - **Salamence v1.7, final** (no faults, without AMX; `tyranitar40`, `41`): hidden 1,021-1,229, **45.4% ± 2.0** (v1.6: 48.0); open 944-1,081, **46.6% ± 2.2**
   (v1.6: 48.2), sets 299-376; Elo 1911 ± 22. Versus: the hidden drop from v1.6 is within chance. **v1.15 needs about 4 points to draw level.** If the new networks
   win but v1.15 still trails, a possible next place to look is preview or hidden information (not shown).
