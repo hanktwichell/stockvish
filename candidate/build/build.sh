@@ -4,6 +4,7 @@
 # PATCH=g4.patch: g4, the same and track 3's six repairs of what the search believes (../tracks/README.md; candidate/tracks/3/repairs.patch of cec37ffbb on claude/garchomp-track-3, sha256 88b12f78); a candidate only if its match says so (../docs/LOG.md, job repair1).
 # PATCH=g5.patch: a TRIAL, not a candidate and not for the ladder: g4 with the reader of a returning opponent's replies (../tracks/port/real/). Without `rd=DIR` in the harness's spec it plays as g4.
 # PATCH=g6.patch: a TRIAL until its match says otherwise (../docs/SECOND_OPINION.md): g4 and Salamence's second opinion (search.rs of its 1a6589c981, whose base is ours). Without `top=FILE` in the settings it plays as g4 (../second/off.sh, same.sh).
+# PATCH=g7.patch: a TRIAL, only for the reader's deciding match should g6 be kept: g6 with the reader of g5 (a three-way merge without a conflict).
 # PORTABLE=1: for the ladder's machine (../docs/LADDER_HANDOVER.md), x86-64-v3 instead of this processor's own instructions; the networks' fast paths are chosen when the program runs. Its file has the same sha256 wherever DIR and rustc are the same.
 # Networks come from outside: SAL_NET=FILE (battle), SAL_SET=...:pvnet=FILE (preview). PLAIN=1: the base as it is, for the other side of a match. Not a version: nothing here has passed the strength test.
 set -e; H=$(cd "$(dirname "$0")" && pwd); R=$(git -C "$H" rev-parse --show-toplevel); D=$1; P=$H/${PATCH:-garchomp.patch}; BASE=8b0896f8ad117529aa256e08ba48906280168b40
