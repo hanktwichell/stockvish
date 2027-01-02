@@ -82,7 +82,7 @@ I still give the whole road about 15 in 100.
 
 **A reader that lets go faster is a new reader.** It would need the gain check, the strangers, the real test, both tests against fooling and the deciding match again. It isn't built before Jan 8, and nothing in this one is changed.
 
-## 8. Belief for the deciding match, written after `copy` and before `student` and `second1` (Jan 2, 14:38 UTC, asked by the manager)
+## 8. Belief for the deciding match, written after `copy` and before `student` and `second1` (Jan 2, 14:34 UTC, asked by the manager)
 - **The match:** the reader's gain over its twin +3.0 points (0 to +6), in odds +0.13. Odds that the lower 99% end is above 0 and the middle at least +0.076 in odds: 68%.
 - **Why lower than the +3.7 and +4.6 already seen:** both are picked from what passed; the later half of the real test alone wasn't shown; against Metagross's search in the simulator it was +1.3; and both engines here are new to it.
 - **The whole road into the build of Jan 8: about 16 in 100** (`student` 82, the strength test 42, this match 68, all in time 85; and, if `g6` plays, both fooling tests once more: `copy` came out near its line, so a repeat of it holds about 65 times in 100). Before: 15, with `copy` still to come.
