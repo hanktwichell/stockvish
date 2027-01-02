@@ -19,12 +19,14 @@ for f in pools:
 for f in DRAWN:
     b = [[re.sub(r'\s*\((M|F)\)$', '', l.split('@')[0].strip()) for l in t.splitlines() if '@' in l] for t in re.split(r'^===.*$', open(f).read(), flags=re.M)]; b = [ns['six']((re.match(r'.*\((.+)\)$', x) or [0, x])[1] for x in l) for l in b if l]; assert b and all(len(k) == 6 for k in b), f; known.update(b); print(len(b), 'teams drawn before count as known:', os.path.basename(f))
 print(n0, 'known sixes,', n1, 'with the newest ladder games,', len(known), 'with the training pools'); days = collections.defaultdict(lambda: [0] * 5); seen = {}; odd = 0
-for e in get(f'{API}?game=VGC&limit=300'):
+L = f'{CACHE}/list'      # kept like the events' lists: a run that broke goes on with the same tournaments
+if not os.path.exists(L): json.dump(get(f'{API}?game=VGC&limit=300'), open(L + '.new', 'w')); os.replace(L + '.new', L)
+for e in json.load(open(L)):
     d = e['date'][:10]
     if d < FROM or e['players'] < LEAST or SAME and e['id'] not in SAME['events']: continue
     p = f"{CACHE}/{e['id']}.json"; new = not os.path.exists(p) or os.path.getsize(p) < 100
     t = get(f"{API}/{e['id']}/standings") if new else json.load(open(p)); r = days[d]; r[0] += 1
-    if new: t = [{'decklist': x.get('decklist')} for x in t]; json.dump(t, open(p, 'w'))
+    if new: t = [{'decklist': x.get('decklist')} for x in t]; json.dump(t, open(p + '.new', 'w')); os.replace(p + '.new', p)
     if SAME and hashlib.sha256(open(p, 'rb').read()).hexdigest() != SAME['events'][e['id']]: print('changed since:', e['id'])
     for x in t:
         x = x['decklist'] or []
