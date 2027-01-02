@@ -5,7 +5,7 @@ Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "St
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. **v1.8 (`1a6589c98`) is on the normal ladder since 15:00 Jan 2** in v1.7's place (the owner's "keep going until v1.8 is on the ladder" is met). **The ladder machine has had AMX since 19:56 Dec 31** (can change back at any restart).
-**v1.7 also plays best of three since 18:15 Dec 31,** in v1.6's place: it now plays both ladders. Head to head it beat v1.6 with either sheets, 54.5% ± 1.9 of sets open and 53.85% ± 1.9 closed (the true gain is probably smaller, Open questions). **v1.8 is `1a6589c98`, numbered Jan 2** (v1.7 with a second opinion from a wide network); Best of three stays with v1.7 until v1.8 passes its test there, running here.
+**v1.7 also plays best of three since 18:15 Dec 31,** in v1.6's place. Head to head it beat v1.6 with either sheets, 54.5% ± 1.9 of sets open and 53.85% ± 1.9 closed (the true gain is probably smaller, Open questions). **v1.8 is `1a6589c98`, numbered Jan 2** (v1.7 with a second opinion from a wide network). Best of three stays with v1.7 until v1.8 passes its test there, running here.
 Against other engines in closed sheets v1.7 is level with v1.6 (chance alone could explain the difference from head to head). The side-by-side ladder test found v1.4 and v1.6 level. The owner, about 03:26 Dec 31: "keep going until v1.7 is on the ladder" (it is).
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
