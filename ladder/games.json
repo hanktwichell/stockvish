@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T01:14:45.452Z",
+ "updated": "2027-01-02T01:25:06.332Z",
  "versions": [
   {
    "version": "1.0",
@@ -2071,6 +2071,85 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2737644911",
+   "date": "2027-01-02T01:20:57.000Z",
+   "result": "win",
+   "turns": 10,
+   "version": "metagross-0.5.1",
+   "arm": "ace1",
+   "bot": "StockvishMetagross",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 2043,
+   "ratingAfter": 2062,
+   "oppRating": 2021,
+   "opp": "22b3cbbcee",
+   "oppBot": null,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Ceruledge",
+    "Kingambit",
+    "Raichu"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Raichu",
+    "Sylveon",
+    "Basculegion",
+    "Kingambit",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Raichu",
+    "Basculegion",
+    "Kingambit",
+    "Sneasler"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737644911-eroxe0ezig0zkx3j2ap183kg60panshpw",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737644911.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737644911.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2737643193",
+   "date": "2027-01-02T01:15:49.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "metagross-0.5.1",
+   "arm": "ace1",
+   "bot": "StockvishMetagross",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 2067,
+   "ratingAfter": 2043,
+   "oppRating": 1984,
+   "opp": "22b3cbbcee",
+   "oppBot": null,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Ceruledge",
+    "Raichu",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Raichu",
+    "Sylveon",
+    "Basculegion",
+    "Kingambit",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Raichu",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737643193",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737643193.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737643193.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2737639722",
    "date": "2027-01-02T01:05:36.000Z",
