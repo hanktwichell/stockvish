@@ -169,7 +169,7 @@ Found with `seek`: 31 points between the rebuilt and the true game's figure for 
 **Why it was missed**: `room`'s check compared averages over positions; blindness hurts both sides alike and cancels there. `seek` now compares position by position, and `tests/rebuilt.rs` fails if the log is off.
 Also taken over from Ditto's session: seven faults in rebuilt positions (Future Sight's turn, crowned formes, Terapagos, Cud Chew, No Retreat, hit Substitutes, Light Clay). The chooser now reads the foe's turns (`read=0.3:again=1`) in `room` and in `deep`, there for both players.
 
-**`tools/again.sh`; rule before its run, 20:10 UTC, Jan 2.** Four cores, one after the other, no games added:
+**`tools/again.sh`; rule before its run, 20:00 UTC, Jan 2.** Four cores, one after the other, no games added:
 1. `seek`, seed 81, 20 minutes: rebuilt with the true sets against the true game. Apart by more than 8 points a position, or the whole range above nothing: no run, the next fault is looked for.
 2. `room`, seed 82, three hours: the figure and the fit anew; the games' weight is the share of the error in what they stray from the fit. If what half the games bring without a model is not wholly above nothing: the idea is dropped here.
 3. `deep`, seeds 83 and 84, as before: 1.6 with played-out choices against 1.6, both mended and reading, four hours and, if not below 50%, four more. Whole range above 50%: the gain is real, and the owner is told what learning from it costs. Anything else: not shown; if the two parts are above 50% without being told from it, the owner gets that as it stands. Below 50%: dropped for good.
