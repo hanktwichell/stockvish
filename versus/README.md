@@ -56,6 +56,8 @@ Running since January 1, 2027: Metagross v0.5.1 (`8b60c72b`) against Dragonite v
 Metagross v0.5.1 replaced v0.5 on the normal ladder that day. Its one change: on turn 1 against an opponent who led the same two before, it partly expects what they did then.
 In its own tests it did 3.8 points better with this than without [-0.1, +7.8] against Salamence v1.3, so the gain is likely but not proven. Both sides of our matches remember earlier games, so it is at work here.
 
+- **Salamence v1.7 beat Metagross v0.5.1 1,384-866 (Metagross 38.5% ± 1.9) with closed sheets.** v0.5.1 did 3.2 points better (± 2.5) than v0.5 did. See `results/metagross29/RESULTS.md`.
+
 ## Metagross v0.5 against the newest versions, closed sheets, without AMX
 
 Played January 1, 2027: Metagross v0.5 (`0d18ce28`) against Dragonite v1.17 (`9b7b26e7`), Salamence v1.7 (`a8775b4b`) and Tyranitar v1.14 (`fa6ba893`), 2,250 games with closed sheets each, played like the rounds below.
