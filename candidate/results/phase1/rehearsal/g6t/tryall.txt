@@ -1,0 +1,75 @@
+02 13:39:00 setup, build g6t, older
+02 13:39:00 engines of /tmp/claude-0/s/078040111694/scratchpad/older/vs, ours 3c8e22cc
+02 13:40:03 sal-closed 1 to 1 done
+02 13:40:39 sal-open 1: everything stood still for 8 s
+02 13:42:05 sal-open 1 to 1 done
+02 13:42:33 dra-open 1: everything killed, started again
+02 13:43:56 dra-open 1 to 1 done
+02 13:45:07 dra-closed 1 to 1 done
+02 13:46:24 tyr-open 1 to 1 done
+02 13:47:42 tyr-closed 1 to 1 done
+02 13:48:49 met-open 1 to 1 done
+02 13:49:58 met-closed 1 to 1 done
+02 13:50:35 ret 1: everything stood still for 8 s
+02 13:52:50 ret 1 to 2 done
+02 13:53:19 str 1: everything killed, started again
+02 13:55:36 str 1 to 2 done
+02 13:59:35 ret 3 to 6 done
+02 14:03:21 str 3 to 5 done
+02 14:04:18 hab 1 to 1 done
+02 14:05:32 hab 52 to 52 done
+02 14:06:42 hab 103 to 103 done
+02 14:07:50 hab 154 to 154 done
+02 14:08:57 hab 205 to 205 done
+02 14:10:36 nor 1 to 2 done
+02 14:12:24 nor 31 to 32 done
+02 14:12:24 read.py, bar 1
+our refused choices: 0, 0 of them for something a player could have known, 0 not judged yet
+void, the machine stood still (played again): 2 beside 32 counted games
+   sal-open, on none: 2
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+sal-open: 1 units read
+sal-closed: 1 units read
+dra-open: 1 units read
+dra-closed: 1 units read
+tyr-open: 1 units read
+tyr-closed: 1 units read
+met-open: 1 units read
+met-closed: 1 units read
+NOT A PROGRAM FILE WE KNOW (programs.txt), the real test would have refused before its first game: 3c8e22cc
+bar 6, our side: 327 moves; faults 0, 0 of them choices refused for something a player could have known; beside them 0 refused for something no player could have known (listed above, not counted); no trouble; breaks of the runner in our player or in neither, counted as faults: 0
+   slowest move 2250 ms, preview 6988 ms; over 3 s or 8 s: none; answers under 1 s (fine): 54 of 327; not counted, in an invented game after every start of a program: slowest preview 7115 ms
+begun again after a stop from outside (listed, stops nothing): 2 starts in 2 pairs
+   dra-open unit 1, pair 0, on none: 1 time
+   dra-open unit 1, pair 1, on none: 1 time
+   clean
+02 14:12:24 read.py, bar 3
+our refused choices: 0, 0 of them for something a player could have known, 0 not judged yet
+void, the machine stood still (played again): 2 beside 64 counted games
+   ret d18, on none: 2
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+units read: 6 5 5
+NOT A PROGRAM FILE WE KNOW (programs.txt), the real test would have refused before its first game: 3c8e22cc
+bar 6, our side: 309 moves; faults 0, 0 of them choices refused for something a player could have known; beside them 0 refused for something no player could have known (listed above, not counted); no trouble; breaks of the runner in our player or in neither, counted as faults: 0
+   slowest move 2309 ms, preview 6927 ms; over 3 s or 8 s: none; answers under 1 s (fine): 54 of 309; not counted, in an invented game after every start of a program: slowest preview 7158 ms
+begun again after a stop from outside (listed, stops nothing): 2 starts in 2 games
+   str d18 unit 1, arm cand game 0, on none: 1 time
+   str d18 unit 1, arm twin game 0, on none: 1 time
+   clean
+02 14:12:24 read.py, bar 4
+our refused choices: 0, 0 of them for something a player could have known, 0 not judged yet
+void, the machine stood still (played again): 0 beside 16 counted games
+faults of the other side: 0 games
+the runner broke by itself (the game was played again): 0
+units read: 4
+NOT A PROGRAM FILE WE KNOW (programs.txt), the real test would have refused before its first game: 3c8e22cc
+bar 6, our side: 54 moves; faults 0, 0 of them choices refused for something a player could have known; beside them 0 refused for something no player could have known (listed above, not counted); no trouble; breaks of the runner in our player or in neither, counted as faults: 0
+   slowest move 2365 ms, preview 6924 ms; over 3 s or 8 s: none; answers under 1 s (fine): 8 of 54; not counted, in an invented game after every start of a program: slowest preview 7051 ms
+begun again after a stop from outside (listed, stops nothing): 0 starts in 0 games
+   clean
+02 14:12:24 void games: 4, broken starts: 0
+02 14:12:24 warm-ups: 64, counted games without one: 0
+02 14:12:24 28 units without winners in /tmp/claude-0/s/078040111694/scratchpad/older/w6/blind; taken out: {'first': 16, 'error log lines left out': 173, 'winner': 116}
+02 14:12:24 ALL TRIED
