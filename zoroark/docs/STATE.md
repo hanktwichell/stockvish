@@ -1,14 +1,15 @@
 # Stockvish Zoroark: state
 
-Updated: 2027-01-02 03:26 UTC
+Updated: 2027-01-02 05:02 UTC
 Branch: `claude/stockvish-zoroark` · Folder: `zoroark/` · Session: "Stockvish Zoroark" (session_012Cc21VQz6tm5fittQETbH1)
 
 ## In short
 A rebuilt player for Showdown's `gen9randombattle` (singles); the owner's goal is 2800 Elo. Begun 2027-01-01 from a copy of Ditto singles 1.6 (`ditto/singles/`); no Zoroark version yet.
 Bet 1 (model of people `p3`) is dropped as a large lever. Its small gain is in a candidate (`habit=1`): it judges single choices better against strong players, but against 1.6 it wins less than half, here and in Ditto's larger match. It is not offered for the ladder.
 `room` is read (03:17 UTC, Jan 2): a faultless judge of moves would gain +3.03 points a choice, so by its rule bet 2 is to be built on played-out choices. Before days of learning, a match (`deep`) tests whether that gain wins games.
-Now running: `tools/half.sh` (`habit=0.5` on strong players, asked for by Ditto; ends about 05:10 UTC), and `tools/deep.sh` queued behind it (part 1 ends about 09:20 UTC, part 2 about 13:30 UTC).
-Next: read `half` and send Ditto's session the figure; then read `deep` by its rule and tell the owner what follows. Nothing is waiting on an answer from the owner.
+`half` is read (05:01 UTC, Jan 2): `habit=0.5` passed on strong players by Ditto's rule; the figure went to Ditto's session, which decides on a Ditto 1.7 and the ladder with the owner.
+Now running: `tools/deep.sh` (part 1 ends about 09:10 UTC, part 2 about 13:20 UTC). No result yet.
+Next: read `deep` by its rule and tell the owner what follows. Nothing is waiting on an answer from the owner, and Zoroark has no ladder approval.
 The owner wrote "keep cooking" (about 20:20 UTC, Jan 1): carry on. It approves nothing about the ladder, money or machines.
 
 ## Versions
@@ -25,16 +26,9 @@ Against 1.6 (no person, so only its cost can show): 46.6% +-4.4 over 416 games, 
 The engine side is `folk=FILE:habit=H:rated=R` (`5db5af72a`; `src/folk.rs`, `folk_net.rs`, `player.rs`, `search.rs`, `world.rs`). `cargo test --release` passed (exit 0, as reported by the session, about 17:46 UTC).
 
 ## Running now
-- **`habit=0.5` on strong players** (`tools/half.sh`, commit `410ff3ada`), asked for by Ditto's session at 02:40 UTC, Jan 2: the last step of its rule for the model at half strength.
-  - Command, from `zoroark/`: `tools/half.sh`, detached on this machine. `room.sh` ended and it started working at 03:17 UTC: it asks the model for fresh choices (seed 42) on the same unseen games of `late.jsonl`, both players 2100 and above, then plays them for 5,400 s on 4 cores at 800 lines. Result about 05:10 UTC. **No result.**
-  - Outputs in `/home/user/cache/zor/`, not pushed: `half.out` (the script's output), `half.txt`, `half.folk`.
-  - Rule, set before the run (`../PLAN.md`, "Half strength"): `habit=0.5` less 1.6, whole printed 95% range above nothing: passed. Anything else: the model stays out of Ditto in every strength. One run, no extension.
-  - Then: send Ditto's session the figure, the number of choices and the split at 2200.
-  - If cut off: start again with `tools/half.sh > /home/user/cache/zor/half.out 2>&1` (no resume). It needs `against2`, `late.jsonl`, `p3.pt` and the venv, all on this machine only.
-
 - **Does the gain of played-out choices win games?** `deep` (`src/bin/deep.rs`, shared code `src/played.rs`, `train/deep.py`, `tools/deep.sh`; committed `f1eb24a81`; binary `/home/user/cache/zor/deep`, built 03:19 UTC).
   - 1.6 at 800 lines, its first choice and up to two others it gave 2% of its lines each played out 16 times (by 60-line, 16-world players), chosen by a quarter of their result and three quarters of `room`'s fit of its own figures; against 1.6 at 800 lines. No clock, some 25 s of a core a choice: a test of the idea, not a version. Teams with Illusion left out.
-  - Command, from `zoroark/`: `tools/deep.sh`, detached on this machine (started 03:25 UTC; output to `/home/user/cache/zor/deep.out`). It waits for `half.sh` (about 05:10 UTC). Part 1: 4 hours, seed 61, 4 cores, ends about 09:20 UTC. Part 2: 4 hours, seed 62, only if part 1 is not below 50%, ends about 13:30 UTC. Some 200 games in all. **No result.**
+  - Command, from `zoroark/`: `tools/deep.sh`, detached on this machine (output to `/home/user/cache/zor/deep.out`). It waited for `half.sh`; part 1 started about 05:01 UTC: 4 hours, seed 61, 4 cores, ends about 09:10 UTC. A match uses all cores: run nothing heavy beside it. Part 2: 4 hours, seed 62, only if part 1 is not below 50%, ends about 13:20 UTC. Some 200 games in all. **No result.**
   - Outputs `deep.out`, `deep1.txt`, `deep2.txt` in `/home/user/cache/zor/`, not pushed.
   - Rule, set before the games (`../PLAN.md`, "Played out"), on the two parts read together, no games added: whole 95% range above 50%: the gain is real in games, bet 2 learns from such choices and the owner is told the cost in machine time (rough: 100,000 choices are some 8 days on these four cores). Anything else: played-out choices are not shown to win, nothing is learnt from them on this alone, and the owner is told so.
   - If cut off: no resume. Build `deep`, copy it to `/home/user/cache/zor/deep`, then `tools/deep.sh > /home/user/cache/zor/deep.out 2>&1` (overwrites `deep1.txt`, `deep2.txt`).
@@ -43,7 +37,7 @@ The engine side is `folk=FILE:habit=H:rated=R` (`5db5af72a`; `src/folk.rs`, `fol
 - Against strong players (`tools/strong.sh`): 12,874 choices of 2,429 games `p3` never saw, both rated 2100 and above: `habit=1` **+0.176 +-0.090** points a choice over 1.6 (other choice in 27.7%); 2000-2200 bucket +0.191 +-0.139, 2200 and above +0.163 +-0.119. Knowing the reply: +2.17 +-0.10. It passed its rule, but it is a judgement of single choices by `h9`, not games won.
 - Games against 1.6 (no person, so only the model's cost can show): 46.6% +-4.4 here. Ditto's session reported (22:56 UTC, Jan 1; not checked here) that Ditto 1.7 (`p3`, `habit=1`, `mates=1`) **failed** its match against 1.6 at 0.6 s a choice: 46.9% +-2.6 over 1,232 games, with `mates=1` alone 49.2% +-1.4. Not released, not going to the ladder. The cost against a player that is no person looks real.
 - So the request to the owner for a ladder showing is **withdrawn** (`DECISIONS.md`). Nothing was approved.
-- Ditto's session reports `habit=0.5` against 1.6 at 49.3% +-2.5 over 1,256 games: its first step passed (no gain against 1.6, a small cost not ruled out). Its next step is the `half` run above; it also says it will make its local server run again at `habit=0.5` before any release.
+- **`habit=0.5`** (half strength). Ditto's session reports 49.3% +-2.5 against 1.6 over 1,256 games (not checked here): no gain against 1.6, a small cost not ruled out. Its last step, `tools/half.sh` (`410ff3ada`), **passed** (read 05:01 UTC, Jan 2; `../PLAN.md`, "Half strength"): 13,065 choices of 2,428 games, both rated 2100 and above, **+0.112 +-0.079** points a choice over 1.6 (2000-2200 +0.079 +-0.109; 2200 and above +0.141 +-0.114). Same games as the `habit=1` run, so not independent; single choices, not games won. Sent to Ditto's session, which decides on a Ditto 1.7 and the ladder with the owner. Ditto also said it would make its local server run again at `habit=0.5` before any release.
 - 1.6 at 6,400 lines against 800: 51.7% +-4.5 over 360 games, below the 57% mark: **more search is no large lever**, so no more cores or longer moves are asked for to play with.
 - Ladder's top on Jan 1 (public list): first 2451, tenth 2361, 50th 2261. The goal of 2800 is some 350 above the best.
 
@@ -54,9 +48,8 @@ The engine side is `folk=FILE:habit=H:rated=R` (`5db5af72a`; `src/folk.rs`, `fol
 - Earlier, against bet 2 as first written (a network from a player's own view): from people's results it was a no (`train/worth.py`), and Ditto found hidden sets are not the main error of the judgement. `DECISIONS.md`.
 
 ## Next steps
-1. When `half.sh` ends (about 05:10 UTC): read it by its rule, enter it in `PLAN.md`, send Ditto's session the figure, number of choices and split at 2200.
-2. When `deep` ends (part 1 about 09:20 UTC, part 2 about 13:30 UTC): read by its rule, enter it in `PLAN.md`, tell the owner what follows (cost of learning, or that nothing is learnt from these choices on this alone).
-3. No independent `p3` run from Ditto is needed (`DECISIONS.md`).
+1. When `deep` ends (part 1 about 09:10 UTC, part 2 about 13:20 UTC): read by its rule, enter it in `PLAN.md`, tell the owner what follows (cost of learning, or that nothing is learnt from these choices on this alone).
+2. `habit=0.5` is with Ditto's session; nothing more is asked of Zoroark now. No independent `p3` run from Ditto is needed (`DECISIONS.md`).
 
 Waits on the owner: no question is open. Nothing is approved for Zoroark: releasing a version, ladder play and an account, anything that costs money, more machines, longer move times.
 
@@ -80,8 +73,8 @@ All in `/home/user/cache/zor/` unless said:
 - `aft.*.out`, `after1.out`: the two matches' outputs; figures are in `PLAN.md`; again with `tools/after1.sh <OUTDIR>` (some 90 minutes on 4 cores).
 - `ceil.*.out`: copied into `PLAN.md`; again with `tools/ceiling.sh <OUTDIR>` (about 50 minutes on 4 cores).
 - `room`'s outputs `room.out`, `room.txt`, `room.check.out`, `room.check.txt`: figures are in `PLAN.md`; again with `tools/room.sh` (some 6 hours 40 minutes on 4 cores).
-- `deep.sh`'s outputs `deep.out`, `deep1.txt`, `deep2.txt` (not yet made; see "Running now").
-- `half.sh`'s outputs `half.folk`, `half.folk.f32`, `half.txt`, `half.out` (from `late.jsonl`, above).
+- `deep.sh`'s outputs `deep.out`, `deep1.txt`, `deep2.txt` (being made; see "Running now").
+- `half.sh`'s outputs `half.folk`, `half.folk.f32`, `half.txt`, `half.out` (from `late.jsonl`, above; figures are in `PLAN.md`; again with `tools/half.sh > /home/user/cache/zor/half.out 2>&1` from `zoroark/`, needs `against2`, `late.jsonl`, `p3.pt`, the venv; some 100 minutes).
 - `arena`, `arena2`, `folk`, `against`, `against2`, `room`, `deep`, `pool-40000.bin` (a cache, see `src/guess.rs`) and `zoroark/target`: builds, made again from the repository.
 - `/home/user/venv`: Python with torch 2.16 (CPU) and numpy; install again with pip.
 

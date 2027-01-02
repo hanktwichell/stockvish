@@ -140,3 +140,8 @@
 - What: `deep` (`src/bin/deep.rs`, `src/played.rs`, `tools/deep.sh`, `f1eb24a81`), rule set before its games. Bet 2 learns from played-out choices only if the whole 95% range is above 50%; anything else: nothing is learnt from them on this alone, and the owner is told. This is stricter than `room`'s rule, adding a step to the entry above.
 - Why: Ditto's earlier `deeds` (moves played out by the bare policy) also promised +0.31 a choice and its player `roll` lost 40.4% +-3.3; played-out games may reward what only works against the player used.
 - Evidence: `../PLAN.md`, "Played out".
+
+## 2027-01-02: `habit=0.5` passed on strong players; what to do with it is Ditto's session's matter (session, by Ditto's rule set beforehand)
+- What: the run of "score `habit=0.5` on strong players" passed. The figure was sent to Ditto's session, which decides on a Ditto 1.7 and the ladder with the owner. Zoroark has no ladder approval.
+- Why: +0.112 +-0.079 points a choice over 1.6 (13,065 choices of 2,428 games, both rated 2100 and above), the whole range above nothing. Single choices, not games won, on the same games as the `habit=1` run.
+- Evidence: `../PLAN.md`, "Half strength", read 05:01 UTC.
