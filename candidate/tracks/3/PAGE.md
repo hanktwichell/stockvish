@@ -1,6 +1,6 @@
 # Track 3: where it stands (take over from this section)
 
-Kept up to date at every decision or change. Last: Jan 2, 2027, 04:27 UTC. The plan written before the first game follows below, unchanged.
+Kept up to date at every decision or change. Last: Jan 2, 2027, 05:48 UTC. The plan written before the first game follows below, unchanged.
 
 Reports go to the builder (session_012Cc21XYDz7tqqmuCY71YFC). Rules: `candidate/tracks/README.md`. Commits end with the Claude-Session line only, no model names. Log: `LOG.md` here.
 
@@ -9,10 +9,11 @@ Reports go to the builder (session_012Cc21XYDz7tqqmuCY71YFC). Rules: `candidate/
 - **Part B (working out stat points): dropped at its count** (end of `LOG.md`). Nothing more to try before the final test.
 
 ## This machine now: games for the builder
-1. **Running: the fault search of g4**, units 2801 to 3000, resumed Jan 2, 04:27. Done 2801 to 2822, 2,200 games, no fault (`raw/cleanh/`).
-   - `cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 2801 3000 >> /root/cleanh.txt 2>&1 &` (finished units are skipped; on a new machine start at 2823).
+1. **Running: the fault search of g4**, units 2801 to 3000, resumed Jan 2, 05:48. Done 2801 to 2825, 2,500 games, no fault (`raw/cleanh/`).
+   - `cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 2801 3000 >> /root/cleanh.txt 2>&1 &` (finished units are skipped; on a new machine start at 2826).
    - Unit files unopened to `raw/cleanh/` about every two hours; write at once on a fault or a stop. Stop with `touch /root/swarm/stop`, **Jan 3 at 22:00 UTC at the latest**, or when the builder needs the machine.
-2. Sent: part 0 of the reader's real test (ALL DONE 04:25, `63aed2a3e`, in `candidate/tracks/1/raw/real/`, unread), the deciding-match trial (`b01712c27`), spare jobs 3180 to 3303, 2208 to 2359, 2188 to 2207. Hourly copies stopped.
+2. **Maybe next: the match `second1`** (g6 against g4), units 21 to 40 for this machine, **only when the builder writes** (manager's go first). Rules: `candidate/second/WHO.md` (`6be9ac1777` of `claude/youthful-thompson-ap1qo2`, worktree `/root/second`). Step 1 (trial, speed) sent Jan 2, 05:48.
+3. Sent: part 0 of the reader's real test (`63aed2a3e`), the deciding-match trial (`b01712c27`), spare jobs 3180 to 3303, 2208 to 2359, 2188 to 2207.
 
 ## Earlier jobs for the builder, all sent
 Clean games of g4, units 21 to 32 (`raw/cleang/`); of g3 in the ladder machine's mode, units 1 to 3 (`raw/cleann/`); the copy exploiter's entry test, runs 8 and 9 (`raw/copy/`, same-moves check equal); perfect-judge check part 1, 500 games (`raw/judge/`; the builder read the check: dropped); the trial of the reader's real test (48 games, no fault, nothing committed).
