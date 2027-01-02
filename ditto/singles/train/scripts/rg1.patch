@@ -1,0 +1,35 @@
+diff --git a/ditto/singles/src/bin/arena.rs b/ditto/singles/src/bin/arena.rs
+index 15e998206..ae8bbccce 100644
+--- a/ditto/singles/src/bin/arena.rs
++++ b/ditto/singles/src/bin/arena.rs
+@@ -6,13 +6,13 @@ use std::sync::{atomic::{AtomicUsize, Ordering}, Mutex};
+ fn main() {
+     let a: Vec<String> = std::env::args().collect(); let (pairs, th, seed): (usize, usize, u64) = (a[3].parse().unwrap(), a[4].parse().unwrap(), a[5].parse().unwrap()); let most: f64 = a.get(6).map_or(1e9, |x| x.parse().unwrap()); let t0 = std::time::Instant::now(); let ps = [Player::new(&a[1]), Player::new(&a[2])];
+     if ps.iter().any(|p| !p.random && !p.open) { guess::pool(); } let t1 = t0.elapsed(); let t0 = std::time::Instant::now();
+-    let next = AtomicUsize::new(0); let out = Mutex::new((vec![], 0u64, [0u64; 2], [0f64; 2]));
++    let (old, only) = (std::env::var("OLD").is_ok(), std::env::var("ONLY").is_ok()); let next = AtomicUsize::new(0); let out = Mutex::new((vec![], 0u64, [0u64; 2], [0f64; 2]));
+     std::thread::scope(|sc| for _ in 0..th { sc.spawn(|| { let base = battle(1, 2, 3); loop {
+         let g = next.fetch_add(1, Ordering::Relaxed); if g >= pairs || t0.elapsed().as_secs_f64() > most { break; }
+-        let z = mix(seed ^ (g as u64) << 16); let mut w = 0.0; let mut turns = 0; let (mut n, mut ms) = ([0; 2], [0.0; 2]);
++        let z = mix(seed ^ (g as u64) << 16); if only && !Game::new(mix(z), mix(z + 1), z + 2).sets.iter().flatten().any(|s| s.ability == pikapro_data::gen9::abilities::REGENERATOR) { continue } let mut w = 0.0; let mut turns = 0; let (mut n, mut ms) = ([0; 2], [0.0; 2]);
+         for k in 0..2 {
+             let mut x = Game::new(mix(z), mix(z + 1), z + 2 + k); let mut step = 0;
+-            while !x.b.is_over() { step += 1; let c = SideId::BOTH.map(|s| x.asked(s).then(|| { let i = ((s == SideId::P1) != (k == 0)) as usize; let t = std::time::Instant::now(); ps[i].read(&mut x.known[s.index()], &base, mix(z ^ step << 9)); let c = ps[i].choose(&x.known[s.index()], &|| x.truth(s), &x.b, &base, mix(z ^ step << 8 ^ k << 4 ^ s.index() as u64)); n[i] += 1; ms[i] += t.elapsed().as_secs_f64() * 1e3; c })); x.play(c) }
++            while !x.b.is_over() { step += 1; let c = SideId::BOTH.map(|s| x.asked(s).then(|| { let i = ((s == SideId::P1) != (k == 0)) as usize; world::OLD.set(i == 1 && old); let t = std::time::Instant::now(); ps[i].read(&mut x.known[s.index()], &base, mix(z ^ step << 9)); let c = ps[i].choose(&x.known[s.index()], &|| x.truth(s), &x.b, &base, mix(z ^ step << 8 ^ k << 4 ^ s.index() as u64)); n[i] += 1; ms[i] += t.elapsed().as_secs_f64() * 1e3; c })); x.play(c) }
+             w += match x.b.result().unwrap().winner { Some(s) => ((s == SideId::P1) == (k == 0)) as u8 as f64, None => 0.5 }; turns += x.b.turn() as u64;
+         }
+         let mut o = out.lock().unwrap(); o.0.push(w / 2.0); o.1 += turns; for i in 0..2 { o.2[i] += n[i]; o.3[i] += ms[i] }
+diff --git a/ditto/singles/src/world.rs b/ditto/singles/src/world.rs
+index fd298ade6..3b4cf8b9f 100644
+--- a/ditto/singles/src/world.rs
++++ b/ditto/singles/src/world.rs
+@@ -211,7 +211,8 @@ fn hazards(c: &mut SideConditions, s: &PublicSide, turn: u16, clay: impl Fn(u8)
+     if w.healing_wish { o.order.push(SlotCondition::HealingWish) } if w.lunar_dance { o.order.push(SlotCondition::LunarDance) }
+ }
+ /// A Pokémon on the bench as the log last saw it, when it left: Regenerator has given it a third of its HP since, which the log shows only on its return.
+-fn rested(p: &mut PokemonState) { let x = p.stats[Stat::Hp]; if p.hp > 0 && p.base_ability == ab::REGENERATOR { p.hp = (p.hp + x / 3).min(x) } }
++thread_local! { pub static OLD: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
++fn rested(p: &mut PokemonState) { if OLD.get() { return } let x = p.stats[Stat::Hp]; if p.hp > 0 && p.base_ability == ab::REGENERATOR { p.hp = (p.hp + x / 3).min(x) } }
+ /// A full battle that agrees with what the player knows. `foe`: the sets of the foe's Pokémon in the order they appeared, then of
+ /// those not seen yet. `reply`: in the middle of a turn, the foe's move still to come. `base`: any battle of the format.
+ pub fn world(k: &Known, foe: &[RandomSet], reply: Option<SlotAction>, base: &Battle, seed: u64) -> Battle { both(k, &[], foe, reply, base, seed) }
