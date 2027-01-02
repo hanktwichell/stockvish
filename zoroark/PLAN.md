@@ -101,6 +101,8 @@ So the request to the owner to show the candidate on the ladder is **withdrawn**
 
 **Half strength (`tools/half.sh`; Ditto's rule, sent 02:40 UTC, Jan 2, before the run).** Ditto's session reports `habit=0.5` against 1.6: 49.3% +-2.5 over 1,256 games, which passed its bar there. Its last step, run here as Ditto asked: as the strong-player run above, with `habit=0.5` and seed 42 for fresh choices (the same unseen games, both players 2100 and above; 800 lines, 5,400 s).
 Rule: `habit=0.5` less 1.6, whole printed 95% range above nothing: passed; anything else: the model stays out of Ditto in every strength. One run, no extension.
+**Read (05:01 UTC, Jan 2): passed.** 13,065 choices of 2,428 games: `habit=0.5` **+0.112 +-0.079** points a choice over 1.6 (range 0.03 to 0.19; other choice in 22.4%); ratings 2000 to 2200 +0.08 +-0.11, 2200 and above +0.14 +-0.11. Knowing the reply: +2.18 +-0.11.
+Small: a twentieth of what knowing the reply brings, by the same scaling as before some 10 rating points, unproven. The games are those of the `habit=1` run, so the two runs are not independent. Ditto decides what to do with it.
 
 ### Before bet 2: how much is there to win by judging moves better? (`room`; rule before its run, 20:40 UTC, Jan 1)
 Bet 2, like every network before it, aims at better judgement. Ditto's later networks judge *positions* better and play no better, and nobody has measured how wrong the engine is about *moves* by games between searching players.
