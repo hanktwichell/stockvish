@@ -49,12 +49,21 @@ Commit messages from before that day use other numbers for some versions; the li
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
 games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
 
+## Metagross v0.6 against the newest versions, closed sheets, without AMX
+
+Running since January 2, 2027: Metagross v0.6 (`5a9042b7`) against Dragonite v1.17 (`9b7b26e7`), Salamence v1.7 (`a8775b4b`) and Tyranitar v1.14 (`fa6ba893`), 2,250 games with closed sheets each, played like the rounds below.
+
+Metagross v0.6 is v0.5.1 with a new network: the same design and size, trained from scratch on 900,000 of its own games instead of 600,000. In its own tests that network won 51.2% (± 0.9) against the old one at equal steps, so expect a small difference.
+
 ## Metagross v0.5.1 against the newest versions, closed sheets, without AMX
 
 Running since January 1, 2027: Metagross v0.5.1 (`8b60c72b`) against Dragonite v1.17 (`9b7b26e7`), Salamence v1.7 (`a8775b4b`) and Tyranitar v1.14 (`fa6ba893`), 2,250 games with closed sheets each, played like the rounds below.
 
 Metagross v0.5.1 replaced v0.5 on the normal ladder that day. Its one change: on turn 1 against an opponent who led the same two before, it partly expects what they did then.
 In its own tests it did 3.8 points better with this than without [-0.1, +7.8] against Salamence v1.3, so the gain is likely but not proven. Both sides of our matches remember earlier games, so it is at work here.
+
+- **Salamence v1.7 beat Metagross v0.5.1 1,384-866 (Metagross 38.5% ± 1.9) with closed sheets.** v0.5.1 did 3.2 points better (± 2.5) than v0.5 did. See `results/metagross29/RESULTS.md`.
+- **Dragonite v1.17 beat Metagross v0.5.1 1,310-940 (Metagross 41.8% ± 2.2) with closed sheets.** v0.5 had won 42.3%, so there is no gain here. See `results/metagross28/RESULTS.md`.
 
 ## Metagross v0.5 against the newest versions, closed sheets, without AMX
 
