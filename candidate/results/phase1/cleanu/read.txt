@@ -1,0 +1,12 @@
+8 units; teams {'b99b4aa1 (dev)': 4, '78965275 (wide)': 4}
+["dcc70495", "floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own:w8=1", 2000, 700, 50, "by unit"]
+{'other lines in the error logs': 0, 'turns mended': 0, 'turns odd (nothing fitted)': 0, 'pairs begun again (recorded since unit 20)': 0, 'games': 800, 'cts': 400, 'moves': 16131, 'draws': 0, 'ots': 400}
+trouble: none
+slowest ms: {'move': 2365, 'preview': 7032} | over 3 s a move or 8 s a preview: none
+choices refused, whoever's: 0
+the same refused again in one game: never
+harness of both sides (harness.txt): {'c15b6b64 c15b6b64': 8}
+the runner broke by itself (a fault): never
+runner: {'c2212d23': 8}
+program e86c0c89 {'cts': '3 units [1, 5, 7]', 'ots': '3 units [2, 4, 8]'}
+program 5b0040e4 {'cts': '1 units [3]', 'ots': '1 units [6]'}
