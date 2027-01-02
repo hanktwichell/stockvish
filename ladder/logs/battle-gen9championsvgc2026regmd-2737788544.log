@@ -1,0 +1,162 @@
+|t:|1798884274
+|gametype|doubles
+|player|p1|Opponent|backersf|1992
+|player|p2|StockvishMetagross|170|2061
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798884282
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798884285
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Raichu|Focus Blast|p2b: Raichu
+|-damage|p2b: Raichu|46/137
+|move|p2a: Ninetales|Blizzard|p1a: Raichu
+|-damage|p1a: Raichu|36/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798884288
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1798884292
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Raichu|Zap Cannon|p2a: Ninetales
+|-damage|p2a: Ninetales|35/150
+|-status|p2a: Ninetales|par
+|move|p2a: Ninetales|Blizzard|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Kingambit|84/100
+|-status|p1b: Kingambit|frz
+|faint|p1a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798884293
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1798884297
+|move|p1a: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|cant|p1b: Kingambit|frz
+|move|p2b: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|24/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798884298
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|46/137
+|turn|4
+|
+|t:|1798884301
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|cant|p1b: Kingambit|frz
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Raichu|Zap Cannon|p1b: Kingambit
+|-damage|p1b: Kingambit|19/100 frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798884304
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|-curestatus|p1b: Kingambit|frz|[msg]
+|move|p1b: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-weather|none
+|upkeep
+|
+|t:|1798884304
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|6
+|
+|t:|1798884307
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|7
+|
+|t:|1798884310
+|move|p1a: Sneasler|Protect||[still]
+|-fail|p1a: Sneasler
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|8
+|
+|t:|1798884312
+|move|p1b: Kingambit|Sucker Punch|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|StockvishMetagross

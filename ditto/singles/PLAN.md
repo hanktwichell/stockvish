@@ -380,3 +380,139 @@ Then its match (`mh8.sh`) against 1.5's exact spec at equal time. It costs some 
   To be kept in mind: it is the third network in two days to be tried against 1.5 (`h6` played and lost, `h7` was judged out), so the true gain is likelier below 13 than above. The local server run (`sd20.sh`) began 08:33 UTC Dec 31; until it is clean and the tests pass `VERSION` stays 1.5. `h8` waits for it.
 - **Dec 31: singles 1.6 has passed.** 18 games on a local Showdown server as on the ladder (three at once, 2 s a move): all ended, 1,245 choices, none refused, none left to chance, an engine killed six times and replaced each time; median 2.02 s a move, 99% within 2.10, longest 3.7 s; `cargo test` passes.
   The network is `m67`, now `data/net.bin` (sha256 2724e4c0...); the spec is 1.5's word for word. `h8`'s training began at once; its match is now against **1.6**: `mh8.sh` plays `m67`, and the judge compares with it too, else by the rule as written.
+- **1.6 is on the ladder since 09:02 UTC Dec 31** (main 29e0938c9). 1.5's last count: 475-320 in 795 games, performance **2324 ±27**, peak 2493, mean opponent 2242. 1.3 2332 ±28, 1.4 2330 ±34: the three cannot be told apart. By the matches 1.5 should stand some 27 points above 1.3; the ladder says -8 ±39, which neither bears that out nor rules it out.
+  On its machine 1.6 gets as many lines as 1.5 (ratios 1.00 and 0.95): the faster matrix routine does not show there.
+
+### `h8` fails the judge, but picks moves better (Dec 31, 12:23 UTC); `h9`
+
+`h8` less `m67` (1.6): result +0.0015 ±0.0019, policy **-0.0198 ±0.0016**, distance 272.6 against 273.7 (-1.0 ±6.5). Neither result nor distance wholly better: no match, by the rule. (Beside `h5`, as first planned, it would have passed; 1.6 is the bar since 08:41, before its training.)
+Size did bring something: from searched games and `around` alone it stands as near the truth as `m67`, half of which has seen `quick`'s 3 million positions, and its policy is the largest step since `h1`. `h7`, on much the same games, brought neither.
+**`h9`, its rule before its training** (`then9.sh`, by itself): `h8` trained on as `h6` was from `h5`: `quick` (3 million positions), `around`, rounds 7 and 8, here also round 9 (01 to 79); two passes at 1e-3, some three hours. And `m89`, the average of `h8` and `h9`, since `m67` played better than `h6`.
+Both judged beside `m67` on the five files and on distance. The one of the two with the lower result loss goes on if its result loss or its distance is better with its whole range and none of result, policy, distance is worse with its whole range.
+Then the match (`mh9.sh`) as written for `h8`: against 1.6's exact spec, 0.6 s a choice, up to three runs of 6,600 s (seeds 15001-15004, 15101-15104, 15201-15204), the second and third only if the first is not below 50%, read together: whole 95% interval above 50%, clean local server run, `cargo test`: 1.7. No added games.
+
+### `h9` passes the judge on all three (Dec 31, 15:17 UTC)
+
+Less `m67` (1.6): result, policy, distance: `h9` **-0.0048 ±0.0020, -0.0134 ±0.0009, -21.0 ±6.4** (252.7 against 273.7; root 15.9 against 16.5); `m89` -0.0029 ±0.0015, -0.0165 ±0.0011, -14.6 ±5.9. `h9` has the lower result loss and meets the rule; the engine reads it as the trainer does (0 of 10,000 off).
+The first network since `h1` better on all three at once. Its match against 1.6 (`mh9.sh`, 0.6 s a choice, seeds 15001-15004 first) began 15:17 UTC. If it passes, the ladder machine's lines a move with it are to be looked at: it costs some twice as much a line.
+- **`h9` against 1.6, first two runs** (15001-15004, 15101-15104): 51.7% ± 3.3 over 590 games;49.7% ± 3.9 over 596 games. The third (15201-15204) is under way; nothing is decided before all three are read together.
+
+### `h9` fails its match (Dec 31, 20:50 UTC): is it the cost or the judgement?
+
+Against 1.6 at 0.6 s a choice: 51.7% ±3.3 (590 games), 49.7% ±3.9 (596), 48.3% ±3.5 (604); together **49.9% ±2.1 (1,790 games)**. Not above 50%: `h9` is not released, 1.6 stays, no more games of this match.
+It judges better by every measure and plays level at equal time, with some half the lines. Two explanations, which lead to different work:
+
+**`eq9`, written before any of its games** (`eq9.sh`): `h9` against `m67`, both 1.6's spec with 800 lines a choice in place of the clock, one run of 6,600 s (seeds 16001-16004). For understanding only: it releases nothing.
+1. Whole 95% range above 50%: the better judgement does win games and its cost eats that. Next: `h9`'s judgement at the smaller network's price (one reading in place of two, or the smaller network taught by `h9`'s figures).
+2. Range holds 50% and its upper end is below 53%: judgement as now measured is worth little in play against ourselves. No more networks trained for these measures; next is what the search does with them, and play against people.
+3. Neither: unclear; a second run of the same length (seeds 16101-16104), read together, and then the nearer of the two.
+- **`eq9`, first run (16001-16004)**: 51.8% ±2.5 (1,266 games, 380 against 186 ms a choice), [49.3, 54.3]: the third case, unclear. The second run (16101-16104) began 22:43 UTC Dec 31, to be read together with it.
+- **1.6 on the ladder at 291 games** (23:17 UTC Dec 31): 182-109, performance **2382 ±47**, mean opponent 2273, peak 2496. Best first figures of any version; 58 ±54 above 1.5 (2324 ±27), a hint only: 1.3 and 1.4 also looked better or worse early than they ended. Its machine changed twice during these games (19:56, 20:17 UTC).
+
+### `eq9` read: better judgement is worth little against ourselves (Jan 1, 00:32 UTC)
+
+Second run 50.3% ±2.5 (1,404 games); both together **51.0% ±1.8 (2,670 games, [49.2, 52.8])** at equal lines. The second case of the rule: the range holds 50% and its upper end is below 53%. So no more networks trained for these measures; the work goes to what the search does with them and to play against people.
+
+**`replies`** (new): choices measured against what people really answered, not against ourselves. Both sides choose at once, so in a replay the other person's reply of a turn stands whatever we would have chosen. For each serious choice: it and the person's real reply are played, eight times with the same luck, and `h9` (150 lines, sets open) judges what follows.
+Replays rated 1800 and above, 1,380 games of the half the people's policy has not learned from. Some 6,000 choices an hour and no game's luck in it: differences to some 0.05 points a choice, where the ladder needs a thousand games for 25 rating points. Weakness: the judge is of the players' own family and shares its errors; one turn at a time; the replies were meant for another person, not for Ditto.
+**First run** (`rep1.sh`, two hours, 800 lines; a one-minute trial of 86 choices was seen and is not counted). Players: 1.6; 1.6 whose foe answers as people do at the first turn half the time, and always; or half the time by our own policy. And ways to choose from 1.6's own figures: a draw by shares, the best figure instead of the most visited, and between the two (`replies.py`).
+**What it decides, written before the run** (some ten ways are tried, so the printed 95% ranges are widened by 1.4):
+1. A way that brings 0.1 points or more a choice over 1.6's choice with its widened range above nothing goes on, the best of them first: again on other replays (rated 1500 to 1799, same half), where its printed range must be above nothing; then a match against 1.6, with a rule of its own, to see what it costs against ourselves.
+2. If people's habits do it, a better policy of people (the present network's shape, all the replays) is the next work.
+3. If none does, how the foe's reply is foreseen and how the choice is taken from the search are not the lever at this depth, and the next question is where people who beat Ditto choose better than it (`the person` against 1.6, by rating).
+
+### `replies`, first run (Jan 1, 02:36 UTC): one way passes, by a hair
+
+14,287 choices of 1,370 games; points a choice less 1.6's own: people's habits half the time +0.031 ±0.084, always **-0.172 ±0.096**; **our own policy half the time (`foe=` the same network, `habit=0.5`) +0.112 ±0.074** (widened ±0.104); a draw by shares -0.18 ±0.05 (over 0.10), best figure -0.136 ±0.082, figure + 0.25 share +0.032 ±0.031. The person's own choice **-1.29 ±0.14**, alike at every rating.
+- **Being foreseen costs nothing that shows**: the first choice is ahead of the second by 0.95 ±0.20 against people's replies where the search says 0.74. People do not punish the likeliest choice; drawing only loses.
+- People's policy as the foe does not help: so no better policy of people either (case 2 is out).
+- By case 1 `own.5` goes on. The search's foe answers each choice of ours too well (it knows our hand and learns what we choose); drawn from the policy half the time it does so less. One of ten tried, so its true gain is likelier below 0.11 than above.
+**Second run** (`rep2.sh`, three hours from 02:40 UTC): replays rated 1500 to 1799, same half; 1.6, `own.5`, and `habit=1` for understanding only. By the rule `own.5`'s printed 95% range must be above nothing; then its match against 1.6, with its own rule. Else it is out and case 3 applies.
+
+### `replies`, second run (Jan 1, 05:37 UTC): `own.5` holds on other replays
+
+23,197 choices of 1,587 games rated 1500 to 1799: `own.5` **+0.097 ±0.061** points a choice, its printed range above nothing: passed. Always drawn from our policy (`own1`) +0.110 ±0.077, no better told apart; drawing by shares -0.11 to -0.28, best figure -0.25 ±0.06, the person's choice -1.70 ±0.13 (-1.29 ±0.14 at 1800 and above: stronger people do choose better by this measure, as it should be).
+**Match against 1.6, its rule before any of its games** (`mo1.sh`): 1.6's exact spec with and without `foe=` its own network`:habit=0.5`, 0.6 s a choice (some 3,000 lines; the replays were judged at 800, the ladder has some 6,400), up to three runs of 6,600 s (seeds 17001-17004, 17101-17104, 17201-17204), the second and third only if the first is not below 48%, read together.
+Here the case for the change is made by people's replies on two sets of games, as with `read=0.3`; the match asks what it costs against ourselves, where the foe does answer as the plain search expects. So **not** "range above 50%" as for networks: **50.0% or more over all games together**, a clean local server run and `cargo test`: 1.7. Below 50.0%: not released as it is. No added games.
+This is a softer test than the networks had, and it is said so wherever 1.7 is described: a change worth nothing would pass it one time in two; that it is worth something rests on the replays.
+
+### Nobody has modelled people yet; Zoroark (Jan 1, 09:20 UTC)
+
+- On 40,000 positions of people's games none of these learned from (`hu/h0`), policy loss: people's own policy of Dec 26 (`people-h1`, small, no damage facts) 1.5091, `m67` 1.5048, `h9` 1.5026 (differences within ±0.015). So **the "people" foe of `replies` predicted people no better than our own policy**: that `people.5` and `people1` brought nothing says nothing about a good model of people. Case 2 is open again.
+  Result loss there: `m67` 0.5624, `h9` 0.5526 (no range worked out between the two).
+- What is to be had: the best choice knowing the reply is worth 2.2 to 2.3 points a choice more than 1.6's; 1.6's is worth 1.3 to 1.7 more than the person's.
+- The owner asked for a new session to rebuild this engine as **Stockvish Zoroark** (goal 2800). `data/seed/` holds what it starts from: `m67.pt` (1.6's network, trainer's form), `h9.pt`, `h9.bin` (128 wide, 3 layers). `own.5`'s first run against 1.6: 49.0% ±3.6 (624 games); not below 48%, so the other two runs are played.
+
+### `own.5` fails its match; whole teams as the generator deals them (Jan 1, 11:35 UTC)
+
+- **`own.5` against 1.6**, all three runs: 49.0% ±3.6 (624 games), 51.8% ±3.8 (604), 46.9% ±3.4 (652); together **49.2% ±2.1 (1,880 games)**. Below 50.0%: by the rule not released, no more games. 1.6 stays.
+  So +0.1 points a choice by the replays was not enough to outweigh what it may cost against ourselves (not told from nothing either way).
+- **Who does what**: Zoroark has a model of people already 0.13 better in policy loss than ours, and its ceiling test says knowing all of the foe's sets is worth some 160 points, its next choice some 230. The model of people is its work; not begun here.
+- **`mates=1`** (new, `guess.rs`): until now each shown Pokemon's set was guessed by itself and the unseen ones from one dealt team, whatever had been shown. The generator ties a team together: at most two of a type, three weak to one, one doubly so, one at level 100;
+  one Stealth Rock, one remover, one Sticky Web and so on; and the lead, who is always first out, is dealt by rules of its own. With `mates=1` guesses keep to all this.
+  Check: of 30,000 dealt Pokemon none breaks the rules of kind, 190 those of moves (which the generator itself breaks when it runs out of moves).
+  Worth, on 1,000 fresh teams (`mates`): a shown set 2.059 -> **2.048 bits**, the next unseen species 8.70 -> **8.52 bits**. Small: no match of a size played here could show it. Without it the games are as before, move for move.
+  **Rule, before its match** (`ma1.sh`: 400 lines, one run of 6,600 s, seeds 18000-18003; 16 trial games seen and not counted): the case is the bits, the match only looks for harm. It goes into the next version unless its whole 95% range is below 50%. It is no version by itself, and no gain in rating is claimed for it.
+- `ma1` was cut off by a restart of the machine some ten minutes in, with no figure seen; begun again from the start at 11:42 UTC, same seeds, same rule.
+
+### `ma1` read: no harm told apart (Jan 1, 13:32 UTC)
+
+`mates=1` against 1.6's settings at 400 lines: **49.2% ±1.4 (3,844 games, [47.8, 50.6])**, equal time a choice. The range is not wholly below 50%, so by the rule `mates=1` goes into the next version. The middle is below 50%: the match does not show a gain, and up to some 15 rating points of loss are not ruled out. It rests on the bits alone. No version by itself; 1.6 stays on the ladder.
+
+### Does 1.6 misjudge a kind of choice against people? (Jan 1, rule before the figures)
+
+On the judged choices of `rep1` and `rep2` people choose worse than 1.6 at every stage of the game and every win chance (both runs, 1.5 to 7 points where they differ; 1.6's estimate of itself is 2 points too high in the first three turns and 1 to 2 too low after the 15th, in both). So there is no stage to copy from people.
+Left: the kind of choice. `replies` with judge `-` repeats 1.6's searches (same figures to the last digit) and writes each choice's kind: switch, attack, other move, each with Terastallization or not (`kinds.sh`, half an hour).
+**Rule**: for pairs of 1.6's two first choices of different kinds, how far its own figures' gap is from the gap against people's real replies. A correction by kind (added to the figure plus the share) is fitted on `rep2` only and tried once on `rep1`. It goes on only if it brings 0.1 points a choice or more there with its 95% range above nothing; then new replays, then a match not below 50.0%. Else kinds are out too, and nothing is refitted.
+- **1.6 on the ladder at 550 games** (13:34 UTC Jan 1, the integrator): 374-176, performance **2353 ±35**, mean opponent 2204, peak 2496. 1.3 to 1.5: 2332 ±28, 2330 ±34, 2324 ±27. At most slightly above them.
+
+### Kinds read (Jan 1, 14:10 UTC): out
+
+22,185 choices of `rep2` joined (1,012 not reached in the time given), all 14,287 of `rep1`. Against people's replies, beyond what 1.6 thinks and measured against an attack: Terastallization +1.55 ±0.92 and +1.61 ±1.18, a switch +0.62 ±0.35 and +0.59 ±0.41, another move +0.14 ±0.31 and +0.43 ±0.35, priority -1.08 ±0.91 and -0.14 ±0.87.
+**The test**: the correction fitted on `rep2` brings **+0.021 ±0.019** points a choice on `rep1` and changes 0.6% of the choices; asked were 0.1. Out by the rule. The leanings are real but smaller than what parts the first choice from the second.
+
+### Does longer thinking choose better against people? (`rep3.sh`, rule before the figures)
+
+Until now measured only by our own search (4,000 lines almost as good as 32,000). It decides whether more cores or time are worth asking the owner for. Replays of 1800 and above, the same half, new positions (seed 701), three hours: 1.6 at 6,400 lines (about the ladder's), 25,600 (four times as much) and 1,600.
+**Rule**: if 25,600 brings 0.1 points a choice or more over 6,400 with its 95% range above nothing, a match of 1.6 against itself at four times the lines follows, to put the gain in rating points, and then the owner is asked. Else more computing is not asked for. The judge's limits stand: it is of our family and looks 150 lines ahead.
+- **Changed at 14:13 UTC, before any figure was looked at**: `rep3` made 22 choices a minute, some 4,000 in its three hours, a range of some ±0.14: too coarse for 0.1. Stopped and begun again as **6,400 lines against 800** (same seed, three hours, some 13,000 choices).
+  **Rule now**: eight times the lines bringing less than 0.1 points a choice, or a range that holds nothing, means that four times more on top brings less still (each doubling has brought less than the one before): more computing is not asked for. 0.1 or more with its range above nothing: 25,600 against 6,400 is run over a night, by the rule above.
+- `rep3` was cut off by the machine going down at 16:13 UTC, 7,260 s into its 10,800; its 7,607 choices are kept, unread, and the remaining 3,540 s are run from the first game not surely finished (`rep3b.sh`, from 17:55 UTC). Same rule.
+- **Zoroark's people model, second try** (its message, 17:49 UTC): +0.256 ±0.120 points a choice over 1.6, where 0.3 was asked: no large lever, kept there as a small gain. `own.5` +0.14 ±0.08 in the same run. It needs no independent run from here.
+
+### Longer thinking does not choose better against people (Jan 1, 18:50 UTC)
+
+`rep3`, 10,956 choices of 1,370 games rated 1800 and above: **800 lines less 6,400: +0.042 ±0.081** points a choice, another choice one time in four. Eight times the lines brings 0.04 at the very most. By the rule more computing is not asked for, and 25,600 is not run. (The judge is of our own family and looks 150 lines ahead: what only a deep search sees, it may miss.)
+
+### Towards 1.7: Zoroark's model of people in Ditto (Jan 1, 19:10 UTC, rules before the games)
+
+What is at hand: `rep3` says the lines beyond 800 are worth nothing against people's replies, `p3` +0.256 ±0.10 points a choice (Zoroark, 15,412 choices), the most any change has brought by that measure. Nothing shows at 2100 and above yet: Zoroark's run on those players alone is read about 21:00 UTC.
+Taken over as they are at `c5b5f6aff`: `folk.rs`, `folk_net.rs`, `p3.net`, options `folk=FILE:habit=1:rated=R`. Changed here: the ladder program took another way into the search and would have left the model out; it now reads both ratings from the players' lines; a fault inside the model costs only its word, not the move; its time comes out of the move's;
+its arithmetic runs on our own matrix routine (150 ms a move in place of 670; worst difference 0.0000005 over 2,000 looks). With it off, play is as before.
+**1.7** = 1.6 + `mates=1` + `folk=p3:habit=1`. It is released if all three hold:
+1. Zoroark's strong-player run (2100+, games `p3` never saw) has its whole 95% range above nothing.
+2. No harm: against 1.6 at 0.6 s a choice, two runs of 6,600 s read together (`mf1.sh`, seeds 19001-19004, 19101-19104): the whole range not below 50%. Against ourselves no gain is to be expected, as 1.6 is no person.
+3. A clean local server run and `cargo test`.
+What it will then mean: better choices against people's real replies, as `h9` judges them. **Not** shown to win more; `own.5` had +0.1 by the same measure and won nothing against ourselves. So the ladder is the test: at 500 games, if its performance range lies wholly below 1.6's figure, 1.6 goes back.
+- **Condition 3 holds** (19:13 UTC Jan 1, `sd21.sh`): 18 games on a local server at the ladder's settings, three at once: all ended, 1,054 choices, none refused, none left to chance, an engine killed six times and replaced each time; median 2.02 s a move, 99% within 2.11, longest 3.3 s. The model was asked at every move and never failed to answer; the players' lines with ratings reach the program. `cargo test` passes.
+  `mf1` runs since 19:13 UTC, over about 22:55.
+- **Condition 1 holds** (Zoroark's run, sent 21:00 UTC Jan 1): 2,429 games `p3` never saw, both players 2100+, 12,874 choices: `habit=1` less 1.6 **+0.176 ±0.090** points a choice (foe 2000-2200 +0.19 ±0.14, 2200+ +0.16 ±0.12). By `h9` on single choices, not by games won.
+  Zoroark's own match against 1.6 at 800 lines: 46.6% ±4.4 (416 games), so `mf1` may well come out below 50%; the rule for it stays as written. Condition 2 is all that is left.
+- **Condition 2 fails** (`mf1`, 22:55 UTC Jan 1): 46.2% ±3.8 (604 games) and 47.6% ±3.5 (628); together **46.9% ±2.6 (1,232 games)**, the whole range (44.3 to 49.5) below 50%. The model was asked every time and never failed. **Not released in this form; 1.6 stays.**
+  Why, as far as can be told: `mates` alone was 49.2% ±1.4; Zoroark saw 46.6% ±4.4 at equal lines, so the model's time is not the main cause. A search that reckons only with a person's replies is caught by a player that replies better. That does not say it would lose against people.
+  A ladder trial would not settle it: the gain hoped for is 15 to 20 points, and 500 games tell ±35.
+
+### One more try: the model for half of the lines (`mf2`, rule before its games, 23:00 UTC, Jan 1)
+The same with `habit=0.5`: the foe answers like a person in half of the lines, as well as it can in the others. Same two runs of 6,600 s at 0.6 s, seeds 19201-19204 and 19301-19304. As this is a second try, the bar is higher than for `mf1`:
+1. Both runs together at 49.0% or more, and 50% not above the range. Else the model is out of Ditto in every strength, and no third strength is tried.
+2. If it passes: choices against people rated 2100+ on games `p3` never saw, `habit=0.5` less 1.6, whole range above nothing (the model at full strength brought +0.176 ±0.090; by halves less is to be expected). Only then 1.7.
+- **`mf2` read** (02:40 UTC Jan 2): 49.2% ±3.5 (630 games) and 49.5% ±3.6 (626); together **49.3% ±2.5 (1,256 games)**: at 49.0% or more, 50% inside the range: step 1 passed. No gain against 1.6, and a cost of up to 3 points in the hundred not ruled out. Step 2, people's replies at 2100+, decides.
+  Step 2 is asked of Zoroark (02:45 UTC Jan 2), which holds the games: its `strong.sh` with `habit=0.5` and seed 42 (fresh choices), 5,400 s after its own run ends about 03:20 UTC. One run, whole printed 95% range above nothing, no extension.
+- **Local server run at half strength is clean** (`sd22.sh`, 02:51 UTC Jan 2): 18 games, 1,425 choices, none refused, none left to chance, an engine killed six times and replaced; median 2.02 s a move, 99% within 2.08, longest 3.7 s. Only step 2 is left.
+- **Step 2 passed** (Zoroark's run, 05:01 UTC Jan 2): 13,065 fresh choices of 2,428 games `p3` never saw, both players 2100+: `habit=0.5` less 1.6 **+0.112 ±0.079** points a choice (foe 2000-2200 +0.08 ±0.11, 2200+ +0.14 ±0.11). The same games as the run at full strength, so no independent second proof.
+
+### Singles 1.7 (Jan 2, 2027)
+1.6 and `mates=1:folk=ditto/singles/data/folk.net:habit=0.5:rated=2300`; `data/net.bin` is unchanged, `data/folk.net` (sha256 3d8a0cf9...) is new. `cargo test` passes.
+What is shown: better choices against strong people's replies, as `h9` judges them, by some 10 rating points if that scales evenly. **Not** shown: that it wins more. Against 1.6 it is level (49.3% ±2.5), and a small loss is not ruled out.
+On the ladder: at 500 games, if its performance range lies wholly below 1.6's last figure, 1.6 goes back.
+Zoroark's `room`, for the next step: 1.6's errors about its own moves are worth +3.0 points a choice (2.5 to 3.5), 27 times what 1.7 brings. That is where the next work lies; Zoroark tests it in games, read about 13:15 UTC.

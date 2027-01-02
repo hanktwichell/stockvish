@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-02 00:32 UTC
+Updated: 2027-01-02 03:30 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,8 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- **Retune finished (2027-01-02 03:30 UTC); the Golisopod match is running** (since about 03:30 UTC, waiter on `f6/ma/done`). New Team S: spreads +0.77 ±1.12, not passed. d-00: members −0.16 ±0.93, sets +2.01 ±2.41, spreads +0.06 ±0.70, none passed. **Flaw found in `spreadtune`:** our preview plan is raced once per team and opponent (400 ms) and reused for every game, and one list is a third of the games, so one lucky plan moves a whole result. d-00's swaps were taken at +6.7 and +2.5 and came to −0.16 in the check, and the same original team scored 79.0, 75.7 and 78.2% in three checks. Its ± leaves this out, Golisopod's +1.66 ±0.85 included. The full match races a new plan every game, so it alone decides. To do once the machine is free: several plans per opponent before the tool is used again.
 
 - **Member change under test (00:32 UTC, Jan 2 2027).** `/home/user/cache/v14/f6/ma/go.sh` (waits for `tuned`, then about 5.5 h; resumes by seed; done file `ma/done`): new Team S as it plays against the same team with Golisopod for Ninetales-Alola, each v1.17 (no book, no memory, closed) against v1.17 with today's lists as often as met, the same seeds, 1,200 games each. Rule set before any game: 24 games (2 points) ahead and no faults = the owner is asked about a ladder round; otherwise the team stays. The two arms together carry about ±3.7 points, so a pass is a reason for a ladder round, not proof.
 

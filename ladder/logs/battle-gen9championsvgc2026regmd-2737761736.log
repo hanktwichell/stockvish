@@ -1,0 +1,160 @@
+|t:|1798876809
+|gametype|doubles
+|player|p1|Opponent|265|1837
+|player|p2|StockvishMetagross|170|2030
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798876817
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798876822
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Rillaboom|78/100|[from] Recoil
+|
+|-heal|p1b: Rillaboom|84/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798876822
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|2
+|
+|t:|1798876826
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|39/100
+|move|p2b: Ceruledge|Bitter Blade|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|76/100
+|move|p1a: Heatran|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-unboost|p2a: Glimmora|spd|1
+|
+|-heal|p2a: Glimmora|11/160|[from] Grassy Terrain
+|-heal|p1a: Heatran|45/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|82/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|88/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798876830
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Glimmora|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p2b: Ceruledge|Bitter Blade|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-heal|p2a: Glimmora|21/160|[from] Grassy Terrain
+|-heal|p1b: Primarina|94/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798876831
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798876835
+|move|p1a: Sneasler|Acrobatics|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p2b: Ceruledge|Bitter Blade|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-crit|p1b: Primarina
+|-damage|p1b: Primarina|63/100
+|move|p1b: Primarina|Hyper Voice|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|6/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|43/150|[from] item: Sitrus Berry
+|
+|-heal|p2b: Ceruledge|52/150|[from] Grassy Terrain
+|-heal|p1b: Primarina|69/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|75/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798876835
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798876838
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|56/100
+|-heal|p2b: Ceruledge|90/150|[from] drain|[of] p1a: Sneasler
+|move|p1b: Primarina|Hyper Voice|p2b: Ceruledge|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-supereffective|p2b: Ceruledge|1
+|-crit|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-heal|p1a: Sneasler|62/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|81/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|87/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798876840
+|move|p2a: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|38/100
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|win|Opponent

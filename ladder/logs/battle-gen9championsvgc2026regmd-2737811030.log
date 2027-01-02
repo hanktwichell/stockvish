@@ -1,0 +1,136 @@
+|t:|1798889978
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2396
+|player|p2|Opponent|backersf|2143
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798889985
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798889988
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|157/172
+|cant|p1b: Arcanine|flinch
+|move|p2a: Basculegion|Wave Crash|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798889990
+|move|p1b: Arcanine|Extreme Speed|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|25/100
+|move|p2a: Basculegion|Aqua Jet|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798889993
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798889995
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Rillaboom|Wood Hammer|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798889999
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|move|p2b: Salamence|Double-Edge|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|105/164
+|-damage|p2b: Salamence|89/100|[from] Recoil
+|move|p2a: Basculegion|Wave Crash|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Basculegion|78/100|[from] Recoil
+|
+|-heal|p2a: Basculegion|84/100|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|115/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798889999
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|turn|5
+|
+|t:|1798890004
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Salamence|Double-Edge|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Salamence|52/100|[from] Recoil
+|move|p1b: Gholdengo|Make It Rain|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Salamence
+|-damage|p1b: Gholdengo|99/164|[from] item: Life Orb
+|
+|-heal|p1b: Gholdengo|109/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798890005
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|6
+|
+|t:|1798890007
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|win|Opponent

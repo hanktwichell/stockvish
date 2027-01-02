@@ -9,7 +9,8 @@ use std::sync::OnceLock;
 
 /// Many dealt teams, and their sets by base species and level (a level tells most formes apart).
 pub struct Pool { pub teams: Vec<Vec<RandomSet>>, /// A number for each set, the same for equal ones.
-    pub class: Vec<Vec<u32>>, by: HashMap<(SpeciesId, u8), Vec<(u32, u8)>>, base: HashMap<SpeciesId, Vec<(u32, u8)>> }
+    pub class: Vec<Vec<u32>>, /// Of each number, what it means for the rest of its team.
+    pub kin: Vec<Kin>, by: HashMap<(SpeciesId, u8), Vec<(u32, u8)>>, base: HashMap<SpeciesId, Vec<(u32, u8)>> }
 pub fn base(s: SpeciesId) -> SpeciesId { Format::gen9_random_battle().dex.species(s).base_species }
 pub fn pool() -> &'static Pool {
     static P: OnceLock<Pool> = OnceLock::new();
@@ -19,7 +20,8 @@ pub fn pool() -> &'static Pool {
         for (i, t) in teams.iter().enumerate() { for (j, s) in t.iter().enumerate() { let b = base(s.species); by.entry((b, s.level)).or_insert_with(Vec::new).push((i as u32, j as u8)); all.entry(b).or_insert_with(Vec::new).push((i as u32, j as u8)) } }
         let mut seen: HashMap<(SpeciesId, Vec<MoveId>, Option<ItemId>, AbilityId, Type, u8), u32> = HashMap::new();
         let class = teams.iter().map(|t| t.iter().map(|s| { let mut m: Vec<MoveId> = s.moves.iter().copied().collect(); m.sort(); let n = seen.len() as u32; *seen.entry((s.species, m, s.item, s.ability, s.tera_type, s.level)).or_insert(n) }).collect()).collect();
-        Pool { teams, class, by, base: all }
+        let class: Vec<Vec<u32>> = class; let mut kin = vec![Kin::default(); seen.len()]; let mut done = vec![false; seen.len()]; for (t, c) in teams.iter().zip(&class) { for (s, c) in t.iter().zip(c) { let c = *c as usize; if !done[c] { done[c] = true; kin[c] = self::kin(s) } } }
+        Pool { teams, class, kin, by, base: all }
     })
 }
 fn dealt(i: usize) -> Vec<RandomSet> { deal(mix(0x5EED_0000_0000 ^ i as u64)) }
@@ -69,7 +71,8 @@ fn against(s: &RandomSet, m: &MonView, not: u8) -> u32 {
 }
 /// One guess for each Pokémon the foe has shown: all sets that agree best, as places in the pool.
 pub struct Guess { pub rows: Vec<Vec<(u32, u8)>>, /// Running sums of their odds, where the foe's choices said something of them.
-    odds: Vec<Vec<f32>>, shown: Vec<SpeciesId>, side: SideId, size: usize }
+    odds: Vec<Vec<f32>>, /// What those shown leave room for, by the generator's rules for a whole team (`mates`).
+    room: Option<Room>, shown: Vec<SpeciesId>, side: SideId, size: usize }
 impl Guess {
     pub fn new(k: &Known) -> Guess { Guess::of(k, k.me.foe()) }
     pub fn of(k: &Known, s: SideId) -> Guess {
@@ -79,13 +82,18 @@ impl Guess {
             let s: Vec<u32> = all.iter().map(|x| against(&p.teams[x.0 as usize][x.1 as usize], m, k.not[f][i & 7])).collect(); let best = *s.iter().min().unwrap();
             all.iter().zip(&s).filter(|x| *x.1 == best).map(|x| *x.0).collect()
         }).collect();
+        // the rules for a whole team: what its mates have shown, and that who came first leads
+        let said: Vec<u16> = side.mons.iter().map(|m| gives(&m.moves.iter().map(|u| u.id).collect::<Vec<_>>(), None).0).collect();
+        let rule = |i: usize, x: &(u32, u8)| -> f32 { if !k.read.mates { return 0.0 } let mut r = Room::default(); for (j, h) in said.iter().enumerate() { if j != i { r.add_gives(*h) } }
+            (if (x.1 == 0) == (i == 0) { 0.0 } else { LEAD }) + if r.clash(&p.kin[p.class[x.0 as usize][x.1 as usize] as usize]) { CLASH } else { 0.0 } };
         // the odds, those of a set never looked at being the lowest of the others
         let odds = rows.iter().enumerate().map(|(i, r)| {
             if s == k.me { return vec![] } let l: Vec<Option<f32>> = r.iter().map(|x| k.read.odds.get(&(i as u8, p.class[x.0 as usize][x.1 as usize])).copied()).collect();
-            let known = || l.iter().flatten().copied(); let (lo, hi) = (known().fold(f32::MAX, f32::min), known().fold(f32::MIN, f32::max)); if hi <= lo { return vec![] }
-            let mut n = 0.0; l.iter().map(|x| { n += (x.unwrap_or(lo) - hi).exp(); n }).collect()
+            let known = || l.iter().flatten().copied(); let (lo, hi) = (known().fold(f32::MAX, f32::min), known().fold(f32::MIN, f32::max)); if hi <= lo && !k.read.mates { return vec![] } let (lo, hi) = if hi <= lo { (0.0, 0.0) } else { (lo, hi) };
+            let mut n = 0.0; l.iter().zip(r).map(|(x, y)| { n += (x.unwrap_or(lo) - hi + rule(i, y)).exp(); n }).collect()
         }).collect();
-        Guess { odds, rows, shown: side.mons.iter().map(|m| base(m.details_species)).collect(), side: s, size: if side.team_size > 0 { side.team_size as usize } else { 6 } }
+        let room = k.read.mates.then(|| { let mut r = Room::default(); for (i, h) in said.iter().enumerate() { if let Some(x) = rows[i].first() { r.add_kind(&p.kin[p.class[x.0 as usize][x.1 as usize] as usize]) } r.add_gives(*h) } r });
+        Guess { odds, room, rows, shown: side.mons.iter().map(|m| base(m.details_species)).collect(), side: s, size: if side.team_size > 0 { side.team_size as usize } else { 6 } }
     }
     /// How many sets each Pokémon shown may still have.
     pub fn left(&self) -> Vec<usize> { self.rows.iter().map(|r| r.len()).collect() }
@@ -98,7 +106,50 @@ impl Guess {
         }).collect();
         // the rest from one dealt team, then others
         let mut had = self.shown.clone(); let mut tries = 0;
-        while out.len() < self.size && tries < 200 { tries += 1; let t = &p.teams[r.random(p.teams.len() as u32) as usize]; for s in t { let b = base(s.species); if out.len() < self.size && !had.contains(&b) { had.push(b); out.push(s.clone()) } } }
+        let mut room = self.room.clone();
+        while out.len() < self.size && tries < 200 && let Some(m) = &mut room { tries += 1; let i = r.random(p.teams.len() as u32) as usize;
+            for (j, s) in p.teams[i].iter().enumerate().skip(1) { let b = base(s.species); let mut c = p.class[i][j]; if out.len() >= self.size || had.contains(&b) || !m.takes(&p.kin[c as usize]) { continue }
+                // a species that fits is dealt other moves, where those would not do
+                let mut s = s; for _ in 0..8 { if !m.clash(&p.kin[c as usize]) { break } let l = &p.by[&(b, s.level)]; let x = l[r.random(l.len() as u32) as usize]; c = p.class[x.0 as usize][x.1 as usize]; s = &p.teams[x.0 as usize][x.1 as usize] }
+                had.push(b); m.add(&p.kin[c as usize]); out.push(s.clone()) } }
+        tries = 0; while out.len() < self.size && tries < 200 { tries += 1; let t = &p.teams[r.random(p.teams.len() as u32) as usize]; for s in t { let b = base(s.species); if out.len() < self.size && !had.contains(&b) { had.push(b); out.push(s.clone()) } } }
         out
     }
+}
+
+// What the generator does to a team as a whole (`randomTeam`, `cullMovePool`): at most two of a type, three weak to one, one doubly so; one Stealth
+// Rock, one remover and so on, those dealt later doing without.
+/// The weight (its logarithm) of a set dealt to a lead, for one that is none, and the other way round; and of one that would hardly be dealt beside what its mates have shown.
+const LEAD: f32 = -1.386; const CLASH: f32 = -2.303;
+const ROCK: u16 = 1; const WEB: u16 = 2; const SPIN: u16 = 4; const TOXIC: u16 = 8; const BELL: u16 = 16; const VEIL: u16 = 32; const BLAST: u16 = 64; const SPIKES: u16 = 128;
+/// What of a set matters to the rest of its team. `has`: what it gives the team; `needs`: what it would not have been dealt after another that has it.
+#[derive(Clone, Copy, Default, Debug)]
+pub struct Kin { types: u32, weak: u32, twice: u32, dry: bool, top: bool, pub has: u16, pub needs: u16 }
+/// What these moves (and ability) mean for the others: (`has`, `needs`).
+pub fn gives(m: &[MoveId], a: Option<AbilityId>) -> (u16, u16) {
+    use pikapro_data::gen9::moves as mv; let h = |x: MoveId| m.contains(&x); let b = |x: bool, y: u16| if x { y } else { 0 };
+    let needs = b(h(mv::STEALTH_ROCK), ROCK) | b(h(mv::STICKY_WEB), WEB) | b(h(mv::DEFOG) || h(mv::RAPID_SPIN), SPIN) | b(h(mv::TOXIC_SPIKES), TOXIC) | b(h(mv::HEAL_BELL), BELL) | b(h(mv::AURORA_VEIL), VEIL) | b(h(mv::SPIKES), SPIKES);
+    (needs | b(h(mv::STONE_AXE), ROCK) | b(h(mv::MORTAL_SPIN), SPIN) | b(a == Some(ab::TOXIC_DEBRIS), TOXIC) | b(h(mv::REFLECT) && h(mv::LIGHT_SCREEN), VEIL) | b(h(mv::CEASELESS_EDGE), SPIKES), needs)
+}
+pub fn kin(s: &RandomSet) -> Kin {
+    use pikapro_data::gen9::{moves as mv, species as sp}; let dex = &Format::gen9_random_battle().dex; let t = dex.species(s.species_id).types; let t: Vec<Type> = [Some(t.primary), t.secondary].into_iter().flatten().collect(); let mut k = Kin::default();
+    for (i, a) in Type::TERA.into_iter().enumerate().filter(|x| x.1 != Type::Stellar) {
+        let e: i8 = t.iter().map(|x| match a.against(*x) { Effectiveness::Exp(n) => n, Effectiveness::Immune => 0 }).sum(); if t.contains(&a) { k.types |= 1 << i }
+        if e > 0 || a == Type::Fire && e == 0 && matches!(s.ability, ab::DRY_SKIN | ab::FLUFFY) { k.weak |= 1 << i } if e > 1 { k.twice |= 1 << i }
+        if a == Type::Ice { k.dry = e > 0 || e > -2 && t.contains(&Type::Water) }
+    }
+    k.top = s.level == 100; (k.has, k.needs) = gives(&s.moves, Some(s.ability));
+    if s.role == "Tera Blast user" || [sp::OGERPON, sp::OGERPON_HEARTHFLAME, sp::TERAPAGOS].contains(&s.species_id) { k.has |= BLAST; k.needs |= BLAST } k
+}
+/// What a team so far leaves room for.
+#[derive(Clone, Default)]
+pub struct Room { types: [u8; 20], weak: [u8; 20], twice: u32, dry: u8, top: bool, has: u16, spikes: u8 }
+impl Room {
+    pub fn add(&mut self, k: &Kin) { self.add_kind(k); self.add_gives(k.has) }
+    /// What its species alone says.
+    pub fn add_kind(&mut self, k: &Kin) { for i in 0..20 { self.types[i] += (k.types >> i & 1) as u8; self.weak[i] += (k.weak >> i & 1) as u8 } self.twice |= k.twice; self.dry += k.dry as u8; self.top |= k.top }
+    pub fn add_gives(&mut self, has: u16) { self.spikes += (has & SPIKES != 0) as u8; self.has |= has & !SPIKES; if self.spikes >= 2 { self.has |= SPIKES } }
+    pub fn takes(&self, k: &Kin) -> bool { self.twice & k.twice == 0 && !(self.top && k.top) && (!k.dry || self.dry < 4) && (0..20).all(|i| (k.types >> i & 1 == 0 || self.types[i] < 2) && (k.weak >> i & 1 == 0 || self.weak[i] < 3)) }
+    /// A set that would not have been dealt beside these, or only before them.
+    pub fn clash(&self, k: &Kin) -> bool { self.has & k.needs != 0 }
 }

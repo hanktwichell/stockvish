@@ -1,0 +1,183 @@
+|t:|1798893630
+|gametype|doubles
+|player|p1|Opponent|2|2234
+|player|p2|StockvishSalamence|102|2348
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798893637
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|1
+|
+|t:|1798893640
+|detailschange|p1a: Delphox|Delphox-Mega, L50, M
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1a: Delphox|Heat Wave|p2a: Arcanine|[spread] p2b
+|-miss|p1a: Delphox|p2a: Arcanine
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|183/202
+|move|p1b: Sneasler|Close Combat|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/172
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2a: Arcanine|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Milotic|Muddy Water|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|39/100
+|-unboost|p1a: Delphox|accuracy|1
+|
+|-heal|p2b: Milotic|195/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798893640
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798893642
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Delphox|Psychic|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|202/202|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798893645
+|move|p2a: Rillaboom|Fake Out|p1a: Delphox
+|-crit|p1a: Delphox
+|-damage|p1a: Delphox|11/100
+|cant|p1a: Delphox|flinch
+|move|p1b: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|75/207
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2a: Rillaboom|87/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798893647
+|move|p2a: Rillaboom|Grassy Glide|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|move|p1b: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|upkeep
+|
+|t:|1798893647
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sylveon|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798893650
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|13/100
+|-damage|p2a: Staraptor|106/162|[from] Recoil
+|move|p1b: Basculegion|Liquidation|p2a: Staraptor
+|-damage|p2a: Staraptor|32/162
+|move|p2b: Milotic|Hypnosis|p1a: Sylveon
+|-status|p1a: Sylveon|slp|[from] move: Hypnosis
+|cant|p1a: Sylveon|slp
+|
+|-heal|p1b: Basculegion|19/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798893652
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Sylveon
+|-damage|p1a: Sylveon|30/100 slp
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p2b: Milotic|Muddy Water|p1b: Basculegion|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-damage|p1a: Sylveon|12/100 slp
+|cant|p1a: Sylveon|slp
+|
+|-heal|p1b: Basculegion|25/100|[from] Grassy Terrain
+|-heal|p1a: Sylveon|18/100 slp|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798893653
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|1/172
+|turn|7
+|
+|t:|1798893655
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|-curestatus|p1a: Sylveon|slp|[msg]
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p2b: Milotic|Muddy Water|p1b: Basculegion|[spread] p1b
+|-activate|p1a: Sylveon|move: Protect
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|11/100
+|-unboost|p1b: Basculegion|accuracy|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798893657
+|move|p2a: Arcanine|Extreme Speed|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|112/202
+|move|p2b: Milotic|Muddy Water|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|StockvishSalamence

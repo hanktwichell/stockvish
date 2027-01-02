@@ -1,0 +1,141 @@
+|t:|1798876597
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2421
+|player|p2|Opponent|backersf|2212
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798876605
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798876607
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|86/100
+|cant|p2b: Sneasler|flinch
+|move|p1b: Arcanine|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Basculegion|Wave Crash|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Basculegion|78/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798876609
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1798876614
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Rillaboom|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|90/100
+|move|p2a: Basculegion|Aqua Jet|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/172
+|cant|p2b: Salamence|flinch
+|move|p1b: Arcanine|Head Smash|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|-heal|p1b: Arcanine|11/172|[from] Grassy Terrain
+|-heal|p2a: Basculegion|84/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798876614
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798876617
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|move|p2a: Basculegion|Aqua Jet|p1b: Gholdengo
+|-damage|p1b: Gholdengo|112/164
+|move|p1a: Rillaboom|Wood Hammer|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Rillaboom|148/207|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|54/207
+|
+|-heal|p1b: Gholdengo|122/164|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|66/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798876620
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|11/172
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|-heal|p1a: Arcanine|21/172|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|132/164|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798876622
+|move|p2b: Kingambit|Sucker Punch|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p1b: Gholdengo|Shadow Ball|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|49/100
+|-damage|p1b: Gholdengo|116/164|[from] item: Life Orb
+|
+|-heal|p1b: Gholdengo|126/164|[from] Grassy Terrain
+|-heal|p2b: Kingambit|55/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798876623
+|switch|p1a: Rillaboom|Rillaboom, L50, M|66/207
+|turn|6
+|
+|t:|1798876625
+|move|p1a: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|49/100
+|cant|p2b: Kingambit|flinch
+|move|p1b: Gholdengo|Shadow Ball|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Gholdengo|110/164|[from] item: Life Orb
+|
+|win|StockvishSalamence
