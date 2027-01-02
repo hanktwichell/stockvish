@@ -1,4 +1,4 @@
-# Track 5: where things stand (handover). Updated Jan 2 21:16 UTC
+# Track 5: where things stand (handover). Updated Jan 2 21:20 UTC
 
 A new session can take over from this page. Reports go to the builder only (session_012Cc21XYDz7tqqmuCY71YFC). The rules in `candidate/tracks/README.md` bind. No score is opened here.
 
@@ -26,9 +26,14 @@ All four sent; the hourly copies are stopped. The commands below are the record.
   `TRAIL='<closing lines of a commit>' setsid nohup bash /root/hourly.sh track:5 "/root/spare/spare/switcher2.1784-1888.*.txt" "/root/spare/spare/switcher2.3132-3180.*.txt" /root/spare3.txt /root/spare4.txt > /root/hourly.txt 2>&1 < /dev/null &`
 - A background watcher (`sleep`, up to 2 hours, started again each time) must stay alive until all jobs are done: an idle session's machine can go down.
 
-## Done Jan 2: the match `second1`, units 61 to 80 (`g6` against `g4`, both ours)
-All done 21:14 UTC, from `/root/second` at `e5ba9b92c0`; 20 units pushed unread in `raw/second1/`. No fault; unit 79 had `{'trapped': 3}` in 2 games. Nothing runs on this machine now; waiting for the builder.
+## What runs now: `student 2b` (test against fooling, second half of part 2: runs 20 to 23)
+Started Jan 2 21:18 UTC from this checkout (files of `76e4c0fb3`, committed here as `8204e22cb`), program `c2ea87dbb2ca`; 7 to 10 hours, simulator only. Rule: `candidate/tracks/port/fool/README.md`, `WHO.md`. **Nothing else may compute beside it.**
+- Command (the same after a restart, finished games are kept): `setsid nohup bash candidate/tracks/port/fool/run.sh student 2b /root/foolrun > /root/foolrun.txt 2>&1 < /dev/null &`; it pushes its raw files itself (to `candidate/tracks/1/raw/fool/` on this branch). A game file grows only when 200 games end (2 to 5 hours).
+- Hourly copy: `cp candidate/tracks/port/hourly.sh /root/hourly.sh; rm -f /root/hourly.stop`, then with `TRAIL`: `setsid nohup bash /root/hourly.sh track:5 "/root/foolrun/fool/student/student.2b.*" > /root/hourly.txt 2>&1 < /dev/null &`
+- Keep a background wait (at most 115 minutes each). Message the builder at "starts", PLAYS DIFFERENTLY, FAILED, a stop and ALL DONE. Nobody opens a file; mend nothing.
 
+## Done Jan 2: the match `second1`, units 61 to 80 (`g6` against `g4`, both ours)
+All done 21:14 UTC, from `/root/second` at `e5ba9b92c0`; 20 units pushed unread in `raw/second1/`. No fault; unit 79 had `{'trapped': 3}` in 2 games. 
 ## The fault search (paused for the match)
 Stopped Jan 2 06:36 before unit 2441 (`/root/swarm/stop` is there; units to 2440 pushed; unit 2437 had `{'trapped': 2}`, no fault). It goes on only on the builder's word.
 - `cleanh`, g4 against g4, programs `a8a2a077`. Units 2401 to 2417 done and pushed (`raw/cleanh/`), each "0 with a fault, 0 only a hidden trap or seal". **Stopped before unit 2418** by `/root/swarm/stop`.
