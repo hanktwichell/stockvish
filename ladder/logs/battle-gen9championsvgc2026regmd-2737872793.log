@@ -1,0 +1,158 @@
+|t:|1798902799
+|gametype|doubles
+|player|p1|Opponent|backersf|2214
+|player|p2|StockvishTyranitar|265|2142
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798902806
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, M|201/201
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798902811
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|65/201
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|115/201|[from] item: Sitrus Berry
+|move|p2a: Milotic|Scald|p1b: Sneasler
+|-damage|p1b: Sneasler|23/100
+|-status|p1b: Sneasler|brn
+|
+|-damage|p1b: Sneasler|18/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798902819
+|switch|p2b: Rillaboom|Rillaboom, L50, F|189/189
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|95/189
+|move|p1a: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|31/189
+|
+|-heal|p1b: Sneasler|23/100 brn|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|42/189|[from] Grassy Terrain
+|-heal|p2a: Milotic|127/201|[from] Grassy Terrain
+|-damage|p1b: Sneasler|18/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798902824
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Milotic|Scald|p1a: Sylveon
+|-damage|p1a: Sylveon|68/100
+|
+|-heal|p2b: Rillaboom|53/189|[from] Grassy Terrain
+|-heal|p2a: Milotic|139/201|[from] Grassy Terrain
+|-heal|p1a: Sylveon|74/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798902826
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Rillaboom|atk|1
+|turn|4
+|
+|t:|1798902831
+|switch|p2b: Dragonite|Dragonite, L50, F|174/174
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Sylveon|Hyper Beam|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|-mustrecharge|p1a: Sylveon
+|faint|p2a: Milotic
+|
+|-heal|p1a: Sylveon|79/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798902834
+|switch|p2a: Rillaboom|Rillaboom, L50, F|53/189
+|turn|5
+|
+|t:|1798902838
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|cant|p1a: Sylveon|recharge
+|move|p2b: Dragonite|Dragon Pulse|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|-heal|p1a: Sylveon|85/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|64/189|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798902841
+|move|p2a: Rillaboom|Grassy Glide|p1a: Sylveon
+|-damage|p1a: Sylveon|33/100
+|move|p1b: Salamence|Hyper Voice|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Dragonite|151/174
+|faint|p2a: Rillaboom
+|move|p1a: Sylveon|Hyper Voice|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-heal|p1a: Sylveon|39/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798902843
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|turn|7
+|
+|t:|1798902846
+|move|p1a: Sylveon|Quick Attack|p2a: Sneasler
+|-damage|p2a: Sneasler|121/155
+|move|p1b: Salamence|Double-Edge|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Salamence|78/100|[from] Recoil
+|
+|win|Opponent
