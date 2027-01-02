@@ -174,3 +174,27 @@
 - What: `why2` (`tools/why2.sh`), rule set before its run, with 1.6's reading of the foe's turns and Regenerator mended. Only if the true game's gain is wholly above nothing is `deep` played again; if no cause is left to work on, choices by played-out games are given up.
 - Why: neither fault found in the guessing looks large enough for five points a choice, so it is measured and not assumed.
 - Evidence: `../PLAN.md`, "Once more, with 1.6's whole guessing".
+
+## 2027-01-02: `why2` reads as case 2, rebuilding misleads (session, by the rule set beforehand)
+- What: the fault is looked for in how games are rebuilt.
+- Why: the true sets in a rebuilt game less the true game is -3.77 points a changed choice (-5.88 to -1.73); guessed sets +1.83, rebuilt true sets +2.57, true game -1.21.
+- Evidence: `../PLAN.md`, "Once more, with 1.6's whole guessing", read 18:58 UTC.
+
+## 2027-01-02: results from blind rebuilt games are void (session)
+- What: `room` (+3.03, +1.21, its fit), `deep` (35.1%) and the blaming of the guesses in `why` and `why2` are void. Overturns "bet 2 is to be built on played-out choices", "`deep` failed; nothing is learnt from played-out choices on this alone" and "`why` reads as case 1, the guesses" as readings; nothing is learnt from played-out choices until measured again. Not affected: `calib`, the Regenerator fault, the `habit=0.5` run, everything before `room`.
+- Why: the session's own bug: `rebuilt` (`src/played.rs`) set games up on `battle()`, which keeps no event log, so both players were blind after the first move. Fixed with `set_logging(true)`. `room`'s check missed it because it compared averages, where blindness of both sides cancels; `src/bin/seek.rs` now compares position by position and `tests/rebuilt.rs` guards the log.
+- Evidence: `../PLAN.md`, "Blind players".
+
+## 2027-01-02: take over Ditto's seven fixes of rebuilt positions, and let the players read turns in `room` and `deep` (session)
+- What: Ditto's session's seven fixes in `src/world.rs` are taken over; `read=0.3:again=1` now takes effect in `room` and `deep`.
+- Why: the fixes mend faults in rebuilt positions; reason for the reading not given beyond `../PLAN.md`, "Blind players".
+
+## 2027-01-02: measure everything about played-out choices once more (session)
+- What: `tools/again.sh`, rule set before its run: `seek` as a check, then `room`, then `deep` against 1.6 in up to two parts. Ditto's session was told of the correction.
+- Why: the earlier measurements came from blind games.
+- Evidence: rule in `../PLAN.md`, "Blind players".
+
+## 2027-01-02: stop `again.sh` unread after its first start, add one more mend, start it again (session)
+- What: `unlike` in `src/guess.rs` (`6f60f98cd`, from Ditto's session): guesses now tell apart formes dealt at one level. The run of "measure everything about played-out choices once more" was started again at 20:04 UTC; rule and seeds unchanged.
+- Why: such formes (3% of Pokemon) had shared their guesses.
+- Evidence: `../PLAN.md`, "Blind players".
