@@ -526,3 +526,22 @@ Found by Zoroark, checked here. A foe's Pokemon with Regenerator gets a third of
 **Match** (`rg1.sh`; rule before its games): with the fix against 1.7 as it is, 800 lines each, only games in which a team has such a Pokemon, seeds 20001-20004, one run of 6,600 s. The fix makes the engine see what is true, so it is taken unless the whole 95% range is below 50%. No gain is claimed unless the whole range is above it.
 Passed, and after `cargo test` and a clean local server run, it becomes **1.7.1**. 1.7's 500 ladder games then count on through 1.7.1: the difference is far too small for the ladder to see.
 **Result** (16:52 UTC): 50.5% +-2.9 over 912 games. Passed; no gain claimed. `cargo test --release`: all passed. Local server run (`sd23.sh`, a build of this source, ladder settings): 18 games, 1,258 choices, 0 refused, 0 default, 6 killed engines recovered, median 2.02 s, longest 3.9 s. **Singles 1.7.1**: 1.7's settings and data files, new build.
+
+### Our rules against Showdown's: 316,000 real turns (Jan 2, 17:20 UTC)
+Regenerator showed that a fault in the rebuilt positions can go unseen for weeks. `src/bin/real.rs` looks for the rest: each turn of 23,211 ladder replays is played again, both sides choosing what they chose, from 8 hands of sets that agree with all the game showed by its end, 16 times each. Where the next turn of the real game (HP, status, stages, volatiles, field, forme ...) is like none of them, it is written down with who and what was there; a pile for one Pokemon or move is a fault, a thin spread is rare luck. Four minutes on four cores. `games*.jsonl` hold players' names: outside the repository.
+98% of the 316,039 turns played again agreed in everything. The rules themselves (the simulator) showed no fault beyond rare corners; **the rebuilt positions had these**, all mended in `world.rs`, each pile gone in the next run:
+- **Future Sight** landed a turn late, so never where it should: 151 turns, all of them.
+- **Zacian and Zamazenta with their items** stood on the bench in their plain formes (no Steel type, lower stats): some 90 and 70 turns of switching in.
+- **Terapagos** after its Tera (and as Terastal) kept its first forme's HP, too small: 71.
+- **Cud Chew**: the berry eaten again a turn later was not expected: 68.
+- **No Retreat**: its user was free again once the foe switched: 50.
+- **Substitute**: always rebuilt whole, whatever it had stood: 133. Now each hit it stood takes an unknown share.
+- **Light Clay** knocked off its holder after the screen was up: a few.
+Left as they are: a foe's Zoroark (1% of teams), Revival Blessing (only this check does not play it on), formes that differ in looks, Encore into a failing Protect.
+In all about one game in ten has one of them (Substitutes hit 6%, crowned 2%, Terapagos 2%, No Retreat 1.5%, Future Sight 0.7%, Cud Chew 0.4%).
+**Match** (`rp1.sh`; rule before its games): with the fixes against 1.7.1, 800 lines each, only games in which a team has one of these Pokemon or moves, seeds 21001-21004, one run of 6,600 s. As with Regenerator: taken unless the whole 95% range is below 50%, no gain claimed unless the whole range is above it. Passed, and after `cargo test` and a clean local server run: **1.7.2**; the 500 ladder games count on through it.
+**Result** (19:15 UTC): 49.5% +-2.8 over 1,020 games. Passed by the rule; no gain claimed. `cargo test --release`: all passed. Local server run (`sd24.sh`, a build of this source, ladder settings): 18 games, 1,040 choices, 0 default, 6 killed engines recovered, median 2.02 s, longest 3.6 s; 1 refused: a switch from a Dugtrio's Arena Trap, which Showdown only tells once one tries; played on at once. **Singles 1.7.2**: 1.7.1's settings and data files, new build.
+Seen in that game: trapped for certain, the search still gave 40% to switching out. To be looked at next.
+
+### 1.7 on the ladder (Jan 2, 17:28 UTC)
+212 games, 159-53, performance 2311 +-56, mean opponent 2104, when 1.7.1 took over (1.6: 2337 +-28 over 838). The 500 games run on through 1.7.1 and 1.7.2.
