@@ -176,6 +176,8 @@ Also taken over from Ditto's session: seven faults in rebuilt positions (Future 
 Started at 20:00, stopped after two minutes unread and started again at 20:10 with one more mend from Ditto's session: formes dealt at one level (Dugtrio's two, Ogerpon's masks and others, 3% of Pokemon) had shared their guesses (`unlike` in `src/guess.rs`).
 Seen before the rule: a trial of a minute each (6 choices), too small to say anything.
 
+**1, read (20:25 UTC, Jan 2): passed.** 129 positions of 51 games: beyond luck the rebuilt and the true game are apart by nothing that shows (-1.7 points a position, -6.6 to 5.9; before the mend some 16 to 26). On average the chooser wins 1.8 points less in rebuilt games (-3.5 to -0.2): small, just told from nothing, and the same for every choice compared, so it is noted and not chased.
+
 ### Bet 2: a network that learns to play from what a player knows
 Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.
 
