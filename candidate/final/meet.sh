@@ -12,16 +12,16 @@ case $JOB in ret) L=200 NAMES=200 FIX=1 ARMS="cand twin";; hab) L=50 NAMES=50 FI
 if [ "$FINAL_TEST" = 1 ]; then SEED=final-1-$JOB; echo "f781c77b46fae4e9361f2d1cfe0abd7d212da9b1ab7115939b19fb541df81ee1  $TEAMS" | sha256sum -c - > /dev/null 2>&1 || die "not the locked teams"; G=$W/final1/$JOB; T=; else SEED=trial-$JOB; TEAMS=${TEAMS:-$V/m02/metagross/teams/dev.txt}; G=$W/final1.trial/$JOB; T=trial.; L=${GAMES:-$L}; fi
 mkdir -p $G $W/logs $W/keep; exec 9> $W/lock; flock -w 30 9 || { echo "already running"; exit 1; }; rm -f $W/hub.index.lock
 { grep -q amx_tile /proc/cpuinfo || [ "$OLDER" = 1 ]; } && grep -q avx512_vnni /proc/cpuinfo || die "another processor: no AMX or no VNNI"
-BASIC=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own; OLDER=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5; BOOK=$V/book/book.json
+BASIC=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own; OSET=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5; BOOK=$V/book/book.json
 echo "f96b90e93154e84b85842cfc282e4ac9c28a0ea5cabfdb1397f9bf851f0d752e  $BOOK" | sha256sum -c - > /dev/null 2>&1 || die "book is another one"
 whole() { local f; for f in $(echo "$1" | tr ':,@' '\n\n\n' | sed -n 's/^\(path\|mv\|look\|tp\|w\|h\|rp\|rh\)=//p; s#^lk=[0-9.]*/##p; /^data\//p; /^\/.*\.\(bin\|json\)$/p'); do [ -e "$f" ] || [ -e "$2/engine/$f" ] || die "a file of the spec is missing: $f"; done; }      # every file a spec names is there (an engine that isn't is replaced by a stand-in without a word)
 net() { [ "$(sha256sum $W/nets/$1 2>/dev/null | cut -c1-8)" = $2 ] || timeout 900 python3 $H/../lab/swarm/hub.py $W $ROOT $ME $ME get ${3:-claude/garchomp-helper-1} $1 $W/nets/$1; [ "$(sha256sum $W/nets/$1 | cut -c1-8)" = $2 ] || die "network $1"; }; [ -z "$TOP" ] || net ${TOP//:/ }; net r8.bin dcc70495
 unset SAL_NET SAL_SET SAL_NOTILES MG_NOTILES MG_SET MG_NET MG_BOOK TYR_TURN TYR_LADDER TYR_TRUST; export SHOWDOWN_DIR=$V/sd/pokemon-showdown REF=$V/m02/engine TEAMS LOGS=1 ENGINE_DEBUG=1 ENGINE_STDERR=1 HL_NET=$V/m02/metagross/panel2/nets/human.bin NAMES FIX
 export NEW_NET=$W/nets/r8.bin NEW_SET=$BASIC:w8=1$(top $W/nets/${TOP%%:*}) NEW_BIN=$V/$CDIR/salamence/target/release/salamence-engine OLD_NET=$V/v16/salamence/nets/v15-battle.bin OLD_SET=$BASIC OLD_BIN=$V/v16/salamence/target/release/salamence-engine
 [ "$OLDER" = 1 ] || [ "$(sha256sum $OLD_NET | cut -c1-8)" = 46a47ab6 ] || die "Salamence's network"
-printf '#!/bin/bash\nexport SAL_SET=%s\nunset SAL_NET\nexec %s "$@"\n' $OLDER $V/s13/salamence/target/release/salamence-engine > $G/s13.sh
+printf '#!/bin/bash\nexport SAL_SET=%s\nunset SAL_NET\nexec %s "$@"\n' $OSET $V/s13/salamence/target/release/salamence-engine > $G/s13.sh
 printf '#!/bin/bash\nexport MG_SET=belief=1:blind=0.3 MG_BOOK=%s\nexec %s "$@"\n' $BOOK $V/m02/metagross/target/release/metagross-engine > $G/m02.sh      # Metagross v0.2 with closed sheets, as in versus/results/metagross8
-for k in 0 1 2 4 8; do printf '#!/bin/bash\nexport SAL_SET=%s:hab=%s\nunset SAL_NET\nexec %s "$@"\n' $OLDER $k $V/s13h/salamence/target/release/salamence-engine > $G/hab$k.sh; done; chmod +x $G/*.sh
+for k in 0 1 2 4 8; do printf '#!/bin/bash\nexport SAL_SET=%s:hab=%s\nunset SAL_NET\nexec %s "$@"\n' $OSET $k $V/s13h/salamence/target/release/salamence-engine > $G/hab$k.sh; done; chmod +x $G/*.sh
 arm() { # ARM SHEETS -> folder|spec
   local m=0.9/8@0.8 c=":bk:tp=$BOOK" t=":tp=$BOOK"; [ $2 = ots ] && m=0.9/8/0.35@0.8 c= t=
   case $1 in cand) echo "$V/$CDIR/engine|eng:$MS:$2:pv=6800:ad:mem=MEM:mw=$m:own:op$c:again=700:path=$M/new.sh";; twin) echo "$V/$CDIR/engine|eng:$MS:$2:pv=6800$t:again=700:path=$M/new.sh";;
