@@ -15,10 +15,10 @@ Written Jan 2, 01:52 UTC, before the draw and before any game. Rule: [`STRENGTH_
 | helper 7 | 13, 14 | 61 to 70 |
 | helper 8 | 15, 16 | 71 to 80 |
 
-**Changed on Jan 2, 01:52 UTC, before any game.** The first version of this page (`edfbc2bea9`) also gave units to tracks 2 to 6. [`../tracks/README.md`](../tracks/README.md) forbids them Salamence v1.6 "in any game, fit or look" and the first try's 75 teams, which this match falls back on if fewer than 30 are fresh. Track 2 refused the trial and said why; the builder had overlooked it, for the second time. The same README says since Jan 1 that helpers stay away from the fixed opponents too, so **the manager's word is needed that `strength2try` and `strength2` are theirs.** Until it is here nothing is played. The tracks stay with the fault search, which needs them anyway.
+**Changed on Jan 2, 01:52 UTC, before any game.** The first version of this page (`edfbc2bea9`) also gave units to tracks 2 to 6. [`../tracks/README.md`](../tracks/README.md) forbids them Salamence v1.6 "in any game, fit or look" and the first try's 75 teams, which this match falls back on if fewer than 30 are fresh. Track 2 refused the trial and said why; the builder had overlooked it, for the second time. The same README says since Jan 1 that helpers stay away from the fixed opponents too, so the manager was asked: **yes for helpers 1 to 8** (01:55 UTC), for `strength2try` after the real test and, with a separate go after the draw, for `strength2`; written into that README. The tracks stay with the fault search, which needs them anyway.
 
 ## Trial: does it run? (four games a unit on development teams, no winner is kept)
-In the gap after the real test, with the manager's word. Nothing else may compute beside it. COMMIT is named in the order; `pairs.js`, `pairs.sh` and the clock in it are the match's own, only the teams follow with the draw.
+After the real test. No winner is looked at, nothing is chosen from it, only a failed part is repeated, and that is logged. Nothing else may compute beside it. COMMIT is named in the order; `pairs.js`, `pairs.sh` and the clock in it are the match's own, only the teams follow with the draw.
 
     git fetch -q origin claude/youthful-thompson-ap1qo2
     git worktree add --detach /root/st COMMIT

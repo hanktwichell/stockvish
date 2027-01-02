@@ -250,5 +250,6 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Jan 2, 01:54: how the fresh teams for `g4`'s strength test are drawn
 - **What:** known are the stores of the newest main at the draw, the training pools, the ladder's games and both files of the first draw; one draw, and a broken one goes on with the same commit of main. Fewer than 30 fresh teams: the first try's 75 with new seeds, said in the result's sentence. **Who:** the manager, on the builder's question, before any count.
-- **The go for the match needs,** in one commit: the draw with its record and sum, the list of pairs without a second meeting, every machine's trial, `match/madeup.py` with the new sum; then the manager tries the reader itself.
-- **Only helpers 1 to 8 play it** (the builder, 01:52): the tracks may not meet Salamence v1.6. The manager's word that the helpers may is asked for and not here yet.
+- **The go for the match needs,** in one commit: the draw with its record and sum, the list of pairs without a second meeting, all eight machines' trials, `match/madeup.py` with the new sum; then the manager tries the reader itself.
+- **Only helpers 1 to 8 play it** (the builder, 01:52): the tracks may not meet Salamence v1.6. **The manager, 01:55: yes** for the trials after the real test, and for the match in principle, with a separate go; v1.6 only. Its word about trials on tracks, 01:54, is withdrawn by itself.
+- **Hours:** about 7.2 on eight machines, so the match starts by Jan 4, 15:00 UTC (before: 16:00), or the reader is out. The deciding match uses the same eight and can have tracks 2 to 6 as well.
