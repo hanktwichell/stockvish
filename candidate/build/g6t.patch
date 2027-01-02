@@ -1,0 +1,1161 @@
+diff --git a/engine/harness/engine_player.js b/engine/harness/engine_player.js
+index 1b5f630fc8..e831d7deb8 100644
+--- a/engine/harness/engine_player.js
++++ b/engine/harness/engine_player.js
+@@ -38,6 +38,7 @@
+ //              data/teams_md.json), not from each Pokémon's usage alone
+ //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
+ //   fault=KIND@N   stub only: make decision N fail (crash, hang, illegal, garbage, slow), for testing
++//   again=MS   time for asking again after Showdown refused a choice for something hidden (default: the full time)
+ //   pv=MS      team preview's time    w=FILE / h=FILE / u=FILE   value network / human policy / usage priors
+ //   pick=mix|max|br   how the move is taken from the search; pvpick=mix|max the same for team preview
+ //   style=NAME   one of the six player archetypes (src/search/style.rs): greedy, lookahead, minimax, aggressive,
+@@ -83,6 +84,7 @@ const path = require('path');
+ const readline = require('readline');
+ const {StateBuilder} = require('./state');
+ const {perSlot, jointOk, hiddenRejection} = require('./lib/choices');
++const {Told} = require('./lib/told');
+ 
+ const REPO = path.join(__dirname, '..');
+ 
+@@ -492,7 +494,8 @@ function enginePlayer(o = {}) {
+     if (m.who) state.oppWho = m.who;
+     const json = JSON.stringify(state);
+     const pv = !!request.teamPreview;
+-    const budget = pv ? o.previewTime : o.movetime;
++    // a second asking for the same turn (again=MS): both together have to stay within the time of a move
++    const budget = pv ? o.previewTime : m.again ? Math.min(o.again, o.movetime) : o.movetime;
+     // the adaptive prior (ad): tell the engine what the opponent did on the turn it last chose for, per game
+     let adapt = '';
+     let pre = '';
+@@ -567,6 +570,14 @@ function enginePlayer(o = {}) {
+     // (the engine would answer the same).
+     const trapped = hiddenRejection(ctx.error);
+     if (trapped) stats.trapped = (stats.trapped || 0) + 1;
++    m.again = trapped && o.again !== undefined;
++    if (!m.random) {
++      // what Showdown has refused once, or must refuse by what we have seen, isn't tried again (lib/told.js)
++      const tr = m.sb.update(), foe = ctx.side === 'p1' ? 'p2' : 'p1';
++      m.told ||= new Told();
++      if (trapped) m.told.refused(request, tr, foe);
++      request = m.told.mark(request, tr, foe, m.mode === 'ots' ? ctx.oppSheet || [] : []);
++    }
+     if (ctx.error && !trapped) {
+       why = 'rejected by Showdown: ' + ctx.error;
+       stats.rejected++;
+@@ -735,6 +746,7 @@ function single(spec) {
+     else if (p.startsWith('ms=')) o.moverEnv = {SAL_SET: p.slice(3).replace(/,/g, ':')};
+     else if (p.startsWith('slack=')) o.slack = +p.slice(6);
+     else if (/^pv=\d+$/.test(p)) o.previewTime = +p.slice(3);
++    else if (/^again=\d+$/.test(p)) o.again = +p.slice(6);
+     else if (p === 'crn') o.env = {...(o.env || {}), VGC_CRN: '1'};   // common random numbers in the search's samples
+     else if (p === 'bring') o.env = {...(o.env || {}), VGC_BRING: '1'};   // the preview model's odds for unseen picks
+     else if (p === 'pn') o.env = {...(o.env || {}), VGC_PREVIEW_NET: '1'};   // the preview search reads the network
+diff --git a/engine/harness/lib/told.js b/engine/harness/lib/told.js
+new file mode 100644
+index 0000000000..8b9737d49e
+--- /dev/null
++++ b/engine/harness/lib/told.js
+@@ -0,0 +1,58 @@
++'use strict';
++// What Showdown keeps from our last active Pokémon although we can know it. A move sealed by Imprison, or a trap by an ability nobody has seen, is not shown in its request (sim/pokemon.ts: "Information should be restricted for the last active Pokémon"); the choice is refused instead, and the next turn's request is silent again. So we remember, and mark in our copy of the request what is certain, as Showdown marks it after a refusal:
++//   - a move the sealing Pokémon has: shown by itself, read on its open sheet, or learned from a refusal;
++//   - a switch refused for a trap, for the same Pokémon of ours as long as the same opponents stand there.
++// Only where Showdown's own request says that such a thing is in force (maybeDisabled, maybeTrapped). Nothing is marked if no move would be left: then it is Struggle, which Showdown takes as any move.
++const {toID} = require('./sd');
++
++const seals = m => m && m.slot !== null && !m.fainted && m.volatiles.imprison && !m.volatiles.transform;
++const here = (tracker, foe) => tracker.sides[foe].mons.filter(m => m.slot !== null && !m.fainted);
++
++class Told {
++  constructor() {
++    this.asked = [];    // per slot of the last request, as we had marked it: {mon, off: [move ids], trapped}
++    this.seals = [];    // {by: [their Pokémon], moves: [ids]}: one of `by` has these moves (with one in `by`: it has)
++    this.traps = [];    // {mon: ours, by: [their Pokémon]}
++  }
++
++  /** Showdown refused our last choice for something hidden, and `request` now says what: whatever is off now and wasn't before. */
++  refused(request, tracker, foe) {
++    (request.active || []).forEach((act, slot) => {
++      const was = this.asked[slot], mon = request.side.pokemon[slot];
++      if (!was || !act || !mon || was.mon !== mon.ident) return;
++      const off = act.moves.filter(m => m.disabled && !was.off.includes(toID(m.id))).map(m => toID(m.id));
++      const by = here(tracker, foe).filter(seals);
++      if (off.length && by.length) this.seals.push({by, moves: off});
++      if (act.trapped && !was.trapped) this.traps.push({mon: mon.ident, by: here(tracker, foe)});
++    });
++  }
++
++  /** `request`, or a copy of it with what we know marked. sheet: the opponent's open sheet, or []. */
++  mark(request, tracker, foe, sheet = []) {
++    if (!request.active || request.forceSwitch || request.teamPreview) return request;
++    const there = here(tracker, foe), by = there.filter(seals);
++    const has = new Set(by.flatMap(m => {
++      const set = sheet.find(x => (x.name || x.species) === m.name) || sheet.find(x => toID(x.species) === toID(m.baseSpecies));
++      return [...m.moves, ...(set && set.moves || [])].map(toID);
++    }));
++    for (const s of this.seals) if (s.by.every(m => by.includes(m))) s.moves.forEach(x => has.add(x));
++    let changed = false;
++    const active = request.active.map((act, slot) => {
++      if (!act) return act;
++      let out = act;
++      const mon = request.side.pokemon[slot];
++      if (act.maybeDisabled && act.moves.some(m => !m.disabled && !has.has(toID(m.id)))) {
++        const moves = act.moves.map(m => !m.disabled && has.has(toID(m.id)) ? {...m, disabled: true} : m);
++        if (moves.some((m, i) => m !== act.moves[i])) out = {...out, moves};
++      }
++      if (act.maybeTrapped && !act.trapped && this.traps.some(t => t.mon === mon.ident && t.by.length === there.length && t.by.every(m => there.includes(m)))) out = {...out, trapped: true};
++      if (out !== act) changed = true;
++      return out;
++    });
++    const r = changed ? {...request, active} : request;
++    this.asked = r.active.map((act, slot) => act && {mon: request.side.pokemon[slot].ident, off: act.moves.filter(m => m.disabled).map(m => toID(m.id)), trapped: !!act.trapped});
++    return r;
++  }
++}
++
++module.exports = {Told};
+diff --git a/engine/harness/state.js b/engine/harness/state.js
+index 87a35fa25e..718bb69fbf 100644
+--- a/engine/harness/state.js
++++ b/engine/harness/state.js
+@@ -227,6 +227,8 @@ function oppSide(tracker, sideId, mode, sheet, inference, pickedSize) {
+       revealed: !!(mon && mon.revealed),
+       brought: mon && mon.revealed ? 1 : (nUnrevealed ? unrevealedBrought / nUnrevealed : 0),
+     };
++    // Showdown marks a shown 50% or 20% that is exactly that (or less): "50/100y", "20/100r"
++    if (mon && !mon.exact && ((mon.hpTag === 'y' && mon.hp === 50) || (mon.hpTag === 'r' && mon.hp === 20))) out.hpExact = true;
+     if (sh && sh.nature) out.nature = toID(sh.nature);
+     if (tracker.midTurn && mon && mon.slot !== null) out.acted = !!mon.actedThisTurn;
+     const tf = transformOf(mon);
+diff --git a/engine/harness/test/engine_player.test.js b/engine/harness/test/engine_player.test.js
+index 8cca6e6c14..8f2d128886 100644
+--- a/engine/harness/test/engine_player.test.js
++++ b/engine/harness/test/engine_player.test.js
+@@ -258,7 +258,7 @@ test('a move Imprison seals is asked of the engine again, not left to the fallba
+     return act && !act.trapped && act.moves.some(m => m.id === 'imprison' && !m.disabled) && !ctx.memo.used &&
+       request.side.pokemon[0].ident.includes(user.species) ? (ctx.memo.used = true, c.replace(/^[^,]+/, 'move imprison')) : c;
+   };
+-  const A = makePlayer('stub:20:ots');
++  const A = makePlayer('stub:20:cts');
+   // on the right: Showdown shows a sealed move as disabled on the left, and hides it on the last active Pokemon
+   const lead = {...A, stats: A.stats, choose: (request, ctx) => request.teamPreview ? 'team 2134' : A.choose(request, ctx)};
+   let sealed = 0;
+@@ -274,6 +274,55 @@ test('a move Imprison seals is asked of the engine again, not left to the fallba
+   assert.strictEqual(st.rejected + st.fallbacks, 0, JSON.stringify(st));
+ });
+ 
++test('what Showdown refused once, or must refuse by the open sheet, is not tried again', async () => {
++  const sets = teams.flatMap(t => t.sets), base = s => s.species.split('-')[0];
++  const users = sets.filter(s => s.moves.includes('Imprison'));
++  const imprison = (request, ctx) => {
++    if (request.teamPreview) return 'team 1234';
++    const c = randomChoice(request, ctx.rng), act = request.active && request.active[0];
++    return act && !act.trapped && act.moves.some(m => m.id === 'imprison' && !m.disabled) && !ctx.memo.used ? (ctx.memo.used = true, c.replace(/^[^,]+/, 'move imprison')) : c;
++  };
++  for (const mode of ['ots', 'cts']) {
++    const A = makePlayer('stub:20:' + mode);
++    const right = {...A, stats: A.stats, choose: (request, ctx) => request.teamPreview ? 'team 2134' : A.choose(request, ctx)};
++    let first = 0, again = 0;
++    for (let g = 0; g < 16; g++) {
++      const user = users[g % users.length], rest = teams.find(t => !t.sets.some(s => base(s) === base(user))).sets.slice(0, 5);
++      const ours = {...user, moves: [...new Set([...user.moves.filter(m => m !== 'Imprison').slice(0, 2), 'Trick Room', 'Psychic', 'Protect'])].slice(0, 4)};
++      const res = await runBattle({seed: 'told' + g, p1: {name: 'A', team: [ours, ...rest], player: right}, p2: {name: 'B', team: [user, ...rest], player: imprison}});
++      const seen = new Set();
++      for (const e of res.errors.filter(e => e.side === 'p1')) { assert.ok(/is disabled/.test(e.error), e.error); if (seen.has(e.error)) again++; else first++; seen.add(e.error); }
++    }
++    const st = A.stats;
++    if (A.close) await A.close();
++    assert.strictEqual(st.rejected + st.fallbacks + st.illegal + st.corrected, 0, JSON.stringify(st));
++    assert.strictEqual(again, 0, mode);
++    if (mode === 'ots') assert.strictEqual(first, 0); else assert.ok(first > 0, 'no sealed move came up');
++  }
++});
++
++test('a hidden trap is remembered while the same Pokemon stand there; nothing is marked where Showdown says nothing is hidden', () => {
++  const {Told} = require('../lib/told');
++  const foe = (name, x = {}) => ({name, species: name, baseSpecies: name, slot: 0, fainted: false, moves: [], volatiles: {}, ...x});
++  const a = foe('Gothitelle'), b = foe('Farigiraf', {slot: 1}), c = foe('Incineroar', {slot: null});
++  const tr = {sides: {p2: {mons: [a, b, c]}}}, t = new Told();
++  const req = (x = {}) => ({side: sideOf(['100/100', '100/100', '100/100', '100/100']), active: [free(), {...free(), ...x}]});
++  const q = req({maybeTrapped: true});
++  assert.strictEqual(t.mark(q, tr, 'p2'), q);
++  t.refused(req({trapped: true}), tr, 'p2');
++  assert.strictEqual(t.mark(req({maybeTrapped: true}), tr, 'p2').active[1].trapped, true);
++  assert.strictEqual(t.mark(req({maybeTrapped: true}), tr, 'p2').active[0].trapped, undefined);
++  assert.strictEqual(t.mark(req(), tr, 'p2').active[1].trapped, undefined);      // Showdown says: no trap
++  a.slot = null; c.slot = 0;
++  assert.strictEqual(t.mark(req({maybeTrapped: true}), tr, 'p2').active[1].trapped, undefined);
++  // a seal: shown moves only, and never the last one
++  b.moves = ['m2']; b.volatiles.imprison = {};
++  assert.deepStrictEqual(t.mark(req({maybeDisabled: true}), tr, 'p2').active[1].moves.map(m => m.disabled), [false, true, false, false]);
++  assert.deepStrictEqual(t.mark(req(), tr, 'p2').active[1].moves.map(m => m.disabled), [false, false, false, false]);
++  b.moves = ['m1', 'm2', 'm3', 'm4'];
++  assert.deepStrictEqual(t.mark(req({maybeDisabled: true}), tr, 'p2').active[1].moves.map(m => m.disabled), [false, false, false, false]);
++});
++
+ const enginePath = defaultEnginePath();
+ test('real engine smoke match (skipped unless target/release/engine is built)',
+   {skip: !fs.existsSync(enginePath) && `no engine binary at ${enginePath}`}, async () => {
+diff --git a/engine/harness/test/state.test.js b/engine/harness/test/state.test.js
+index 2f77fba31c..ae3a4ada4a 100644
+--- a/engine/harness/test/state.test.js
++++ b/engine/harness/test/state.test.js
+@@ -94,3 +94,18 @@ test('state JSON: schema, OTS and CTS views', async () => {
+     }
+   }
+ });
++
++test('a shown 50% or 20% that Showdown marks as no more than that is passed on as exact', () => {
++  const team = Teams.import('Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\n- Fake Out\n- Flare Blitz\n');
++  const of = hp => {
++    const t = makeTracker('p1', {team, mode: 'cts'});
++    t.feedAll(['|switch|p1a: Incineroar|Incineroar, L50, F|100/100', `|switch|p2a: Garchomp|Garchomp, L50, F|${hp}`]);
++    const me = {ident: 'p1: Incineroar', details: 'Incineroar, L50, F', condition: '202/202', active: true, stats: {atk: 1, def: 1, spa: 1, spd: 1, spe: 1},
++      moves: ['fakeout', 'flareblitz'], baseAbility: 'intimidate', ability: 'intimidate', item: 'sitrusberry'};
++    const request = {side: {id: 'p1', pokemon: [me]}, active: [{moves: [{id: 'fakeout', move: 'Fake Out', pp: 16, maxpp: 16, target: 'normal'}]}]};
++    const p = buildState({request, tracker: t, side: 'p1', mode: 'cts', team}).sides[1].pokemon.find(x => x.active === 0);
++    return [p.hpPercent, !!p.hpExact];
++  };
++  assert.deepStrictEqual(['50/100y', '50/100g', '20/100r', '20/100y', '49/100y'].map(of),
++    [[50, true], [50, false], [20, true], [20, false], [49, false]]);
++});
+diff --git a/engine/harness/test/tracker.test.js b/engine/harness/test/tracker.test.js
+index 24e0480791..32df7ba1cb 100644
+--- a/engine/harness/test/tracker.test.js
++++ b/engine/harness/test/tracker.test.js
+@@ -70,6 +70,16 @@ function compare(battle, tracker, sideId) {
+       // (Showdown drops the lock of an item given away only at the next turn's start)
+       if (p.volatiles.choicelock && side.id === sideId && /^choice/.test(p.item)) eq(`${who} choicelock`, m.choiceLock, p.volatiles.choicelock.move);
+       if (/^choice/.test(p.item) && !p.volatiles.choicelock && m.lastMove && m.itemKnown) eq(`${who} new item`, m.itemIsNew, true);
++      const ls = p.volatiles.leechseed, src = ls && ls.sourceSlot;   // 'p2a'
++      eq(`${who} leechseed`, tracker.volatileStrings(m).find(x => x.startsWith('leechseed')),
++        ls ? `leechseed:${src.charCodeAt(2) - 97}${src.slice(0, 2) === side.id ? ':ally' : ''}` : undefined);
++      for (const k of ['glaiverush', 'destinybond', 'curse']) eq(`${who} ${k}`, !!m.volatiles[k], !!p.volatiles[k]);
++      const pt = p.volatiles.partiallytrapped, mt = m.volatiles.partiallytrapped;
++      eq(`${who} bound`, !!mt, !!pt);
++      if (pt && mt) {
++        if (![mt.turns, mt.turns + 1].includes(pt.duration)) errs.push(`t${turn} ${who} bound turns: ${mt.turns} vs ${pt.duration}`);
++        if (pt.source.isActive && pt.source.side !== side) eq(`${who} bound by`, mt.slot, pt.source.position);
++      }
+       if (p.volatiles.perishsong) {
+         eq(`${who} perish`, m.volatiles.perishsong ? m.volatiles.perishsong.turns : 0, p.volatiles.perishsong.duration);
+       }
+@@ -395,3 +405,103 @@ test('a disguised Zoroark and the Pokémon it looks like stay apart when both ar
+     assert.deepStrictEqual([t.sides.p2.active[0], a.lastMove, t.sides.p2.mons.length], [a, 'bittermalice', 3], who);
+   }
+ });
++
++const SEED_TEAM = `Whimsicott @ Leftovers
++Ability: Prankster
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Leech Seed
++- U-turn
++- Substitute
++- Protect
++
++Venusaur @ Sitrus Berry
++Ability: Overgrow
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Leech Seed
++- Sludge Bomb
++- Protect
++- Amnesia
++
++Espeon @ Lum Berry
++Ability: Magic Bounce
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Baton Pass
++- Substitute
++- Psychic
++- Protect
++
++Hatterene @ Focus Sash
++Ability: Magic Bounce
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Psychic
++- Protect
++- Calm Mind
++- Dazzling Gleam
++
++Trevenant @ Mental Herb
++Ability: Natural Cure
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Leech Seed
++- Protect
++- Will-O-Wisp
++- Horn Leech
++
++Meganium @ White Herb
++Ability: Overgrow
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Leech Seed
++- Protect
++- Light Screen
++- Petal Dance`;
++
++test('Leech Seed and the slot it was planted from (U-turn, Baton Pass, Magic Bounce)', async () => {
++  const errs = await check(24, randomPlayer, randomPlayer, 4000, () => [SDTeams.import(SEED_TEAM), SDTeams.import(SEED_TEAM)]);
++  assert.deepStrictEqual(errs.slice(0, 20), []);
++});
++
++const BIND_TEAM = `Baxcalibur @ Leftovers
++Ability: Thermal Exchange
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Glaive Rush
++- Protect
++- Ice Shard
++- Substitute
++
++Gengar @ Focus Sash
++Ability: Cursed Body
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Destiny Bond
++- Curse
++- Protect
++- Shadow Ball
++
++Politoed @ Sitrus Berry
++Ability: Drizzle
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Whirlpool
++- Protect
++- Perish Song
++- Ice Beam
++
++Houndoom @ Lum Berry
++Ability: Flash Fire
++EVs: 32 HP / 32 Def / 2 SpD
++Bold Nature
++- Fire Spin
++- Destiny Bond
++- Protect
++- Snarl`;
++
++test('Glaive Rush, Destiny Bond, Curse and binding moves', async () => {
++  const errs = await check(40, randomPlayer, randomPlayer, 4500, () => [SDTeams.import(BIND_TEAM), SDTeams.import(BIND_TEAM)]);
++  assert.deepStrictEqual(errs.slice(0, 20), []);
++});
+diff --git a/engine/harness/tracker.js b/engine/harness/tracker.js
+index e204230cce..75657abbff 100644
+--- a/engine/harness/tracker.js
++++ b/engine/harness/tracker.js
+@@ -29,7 +29,7 @@ const SIDE_DURATION = {tailwind: 4, reflect: 5, lightscreen: 5, auroraveil: 5, s
+ const FIELD_DURATION = {trickroom: 5, gravity: 5, magicroom: 5, wonderroom: 5, mudsport: 5, watersport: 5};
+ // volatiles with fixed durations (Showdown condition.duration); others are tracked as present/absent
+ const VOLATILE_DURATION = {taunt: 3, encore: 3, yawn: 2, healblock: 5, throatchop: 2, magnetrise: 5,
+-  telekinesis: 3, embargo: 5, laserfocus: 2, charge: 2, slowstart: 5, tarshot: 0, disable: 4, torment: 0};
++  telekinesis: 3, embargo: 5, laserfocus: 2, charge: 2, partiallytrapped: 5, slowstart: 5, tarshot: 0, disable: 4, torment: 0};
+ // moves that lock the user in for 2-3 turns (Showdown's 'lockedmove' volatile)
+ const RAMPAGE_MOVES = new Set(['outrage', 'petaldance', 'ragingfury', 'thrash']);
+ 
+@@ -38,9 +38,13 @@ const SINGLE_TURN = new Set(['protect', 'detect', 'spikyshield', 'kingsshield',
+   'roost', 'focuspunch', 'beakblast', 'shelltrap', 'magiccoat', 'snatch', 'quickguard', 'wideguard',
+   'craftyshield', 'matblock', 'flinch', 'electrify', 'powder', 'instruct', 'shelltrapcharge']);
+ 
++// moves that bind their target for 4-5 turns ('partiallytrapped')
++const BINDING_MOVES = new Set(['bind', 'clamp', 'firespin', 'infestation', 'magmastorm', 'sandtomb', 'snaptrap', 'thundercage',
++  'whirlpool', 'wrap']);
++
+ const BATON_PASSED = ['substitute', 'confusion', 'leechseed', 'perishsong', 'focusenergy', 'magnetrise', 'aquaring',
+   'ingrain', 'curse', 'embargo', 'gastroacid', 'healblock', 'laserfocus', 'lockon', 'powertrick', 'telekinesis',
+-  'powershift'];
++  'powershift', 'partiallytrapped'];
+ 
+ function parseIdent(s) {
+   // "p2a: Garchomp" | "p2: Garchomp" | "p2a" (empty slot)
+@@ -351,6 +355,7 @@ class Tracker {
+         if (!m || m.fainted) continue;
+         for (const [k, v] of Object.entries(m.volatiles)) {
+           if (k === 'confusion') v.turns++; // elapsed, the real duration is random (2-5)
++          else if (k === 'partiallytrapped') v.turns = Math.max(1, v.turns - 1); // 5 or 6, hidden: still on after five, it ends next
+           else if (typeof v.turns === 'number' && v.turns > 0 && VOLATILE_DURATION[k]) v.turns--;
+         }
+         if (m.status === 'tox') m.statusTurns++;
+@@ -429,7 +434,7 @@ class Tracker {
+     const from = kw.from ? String(kw.from) : '';
+     let passed = null;
+     if (prev && prev !== m && /Baton Pass/i.test(from)) {
+-      passed = {boosts: {...prev.boosts}, volatiles: {}};
++      passed = {boosts: {...prev.boosts}, volatiles: {}, protectCount: prev.protectCount};
+       for (const k of BATON_PASSED) if (prev.volatiles[k]) passed.volatiles[k] = {...prev.volatiles[k]};
+     } else if (prev && prev !== m && /Shed Tail/i.test(from) && prev.volatiles.substitute) {
+       passed = {boosts: {}, volatiles: {substitute: {...prev.volatiles.substitute}}};
+@@ -453,7 +458,7 @@ class Tracker {
+     if (m.status === 'tox') m.statusTurns = 0;
+     m.illusionStart = {hp: m.hp, maxhp: m.maxhp, exact: m.exact, movesKnown: m.moves.length};
+     m.shownAs = own ? parseIdent(shown).name : null;
+-    if (passed) { m.boosts = passed.boosts; Object.assign(m.volatiles, passed.volatiles); }
++    if (passed) { m.boosts = passed.boosts; Object.assign(m.volatiles, passed.volatiles); m.protectCount = passed.protectCount || 0; }
+     this.setHP(m, args[2]);
+     this.events.push({type: isDrag ? 'drag' : 'switch', turn: this.turn, side: id.side, slot: id.slot,
+       mon: m.name, species: m.species, index: this.moveIndex++});
+@@ -657,6 +662,8 @@ class Tracker {
+     const rid = effectId(reason);
+     if (rid === 'slp' || rid === 'frz') m.statusTurns++;   // both have a last turn (Champions: freeze thaws by the third)
+     delete m.volatiles.twoturnmove;   // Showdown's onMoveAborted
++    delete m.volatiles.glaiverush;
++    delete m.volatiles.destinybond;
+     if (rid === 'recharge') delete m.volatiles.mustrecharge;
+     m.moveActions++;
+     m.actedThisTurn = true;
+@@ -678,6 +685,8 @@ class Tracker {
+     const action = !from || locked || /Dancer|Instruct/i.test(from);
+     if (own) this.revealMove(m, move, true);
+     if (action) {
++      delete m.volatiles.glaiverush;   // both last until the user's next move
++      delete m.volatiles.destinybond;
+       m.moveActions++;
+       m.itemIsNew = false;
+       m.lastMove = move;
+@@ -835,6 +844,11 @@ class Tracker {
+     if (id === 'encore') v.move = m.lastMove;
+     if (id === 'disable' && args[2]) v.move = toID(args[2]);
+     if (id === 'substitute') v.hp = m.exact ? Math.floor(m.maxhp / 4) : null;
++    if (id === 'leechseed') {
++      // whoever stands in the planter's slot gets the HP: that slot, and whether it is on the seeded one's own side
++      const by = this.lastMoveEvent, src = by && this.sides[by.side].mons.find(x => x.name === by.mon);
++      if (src && src.slot !== null) { v.slot = src.slot; v.ally = by.side === m.side; }
++    }
+     m.volatiles[id] = v;
+   }
+   on__end(args, kw) {
+@@ -845,9 +859,14 @@ class Tracker {
+     // a move that breaks a Substitute prints -end with no -activate|[damage]; it still counts as hitting
+     const mv = this.lastMoveEvent;
+     if (id === 'substitute' && mv && (mv.side !== m.side || mv.mon !== m.name)) mv.subHit = true;
+-    delete m.volatiles[id];
++    delete m.volatiles[kw.partiallytrapped && id !== 'octolock' ? 'partiallytrapped' : id];
+     if (kw.from) this.revealFrom(kw.from, kw.of ? this.mon(kw.of) : m);
+   }
++  on__singlemove(args) {
++    // Glaive Rush (hit for double, never missed) and Destiny Bond
++    const m = this.mon(args[0]), id = effectId(args[1]);
++    if (m && (id === 'glaiverush' || id === 'destinybond')) m.volatiles[id] = {};
++  }
+   on__singleturn(args, kw) {
+     const m = this.mon(args[0]);
+     if (!m) return;
+@@ -870,6 +889,10 @@ class Tracker {
+       const o = this.mon(kw.of);
+       this.swapped = o ? new Map([[m, o], [o, m]].map(([to, giver]) => [to, giver.itemKnown ? null : giver])) : null;
+     }
++    if (m && BINDING_MOVES.has(effectId(eff)) && kw.of) {
++      const o = this.mon(kw.of);
++      m.volatiles.partiallytrapped = {turns: o && this.itemOf(o) === 'gripclaw' ? 8 : 5, slot: o ? o.slot : null};
++    }
+     if (m && effectId(eff) === 'commander' && kw.of) {
+       // Commander: the Tatsugiri is inside its Dondozo until the Dondozo faints or switches out
+       const ally = this.mon(kw.of);
+@@ -1097,6 +1120,8 @@ class Tracker {
+       else if (k === 'confusion') out.push(`confusion:${v.turns}`);
+       else if (k === 'typechange') out.push(`typechange:${toID(v.value || '')}`);
+       else if (k === 'twoturnmove') out.push(`twoturnmove:${v.move}`);
++      else if (k === 'leechseed') out.push(v.slot === undefined ? k : `leechseed:${v.slot}${v.ally ? ':ally' : ''}`);
++      else if (k === 'partiallytrapped') out.push(`${k}:${v.turns}${v.slot === null ? '' : `:${v.slot}`}`);
+       else if (k === 'lockedmove') out.push(`lockedmove:${v.move}:${v.uses}`);
+       else if (typeof v.turns === 'number') out.push(`${k}:${v.turns}`);
+       else out.push(k);
+diff --git a/engine/src/position.rs b/engine/src/position.rs
+index 0b52c8fb5a..b84eb81a90 100644
+--- a/engine/src/position.rs
++++ b/engine/src/position.rs
+@@ -345,10 +345,18 @@ fn apply_volatile(m: &mut Mon, v: &str) {
+         "throatchop" => m.vol.throat_chop = num(a).max(1) as u8,
+         "healblock" => m.vol.heal_block = num(a).max(1) as u8,
+         "saltcure" => m.vol.salt_cure = true,
+-        "leechseed" => m.vol.leech_seed = None,
++        // "leechseed:SLOT", the slot it was planted from (":ally": on its own side). The sides are filled in by `link_sources`:
++        // here 0 = the other side, 1 = its own; an unknown slot is u8::MAX
++        "leechseed" => m.vol.leech_seed = Some(((b == Some("ally")) as u8, a.and_then(|x| x.parse().ok()).filter(|&x| x < 2).unwrap_or(u8::MAX))),
+         "focusenergy" => m.vol.focus_energy = true,
+         "substitute_hp" => m.vol.substitute = num(a) as u16,
+-        "partiallytrapped" => m.vol.partial_trap = num(a).max(1) as u8,
++        // "partiallytrapped:TURNS:SLOT", the slot of the one that bound it (`link_sources` fills in who that is)
++        "partiallytrapped" => {
++            m.vol.partial_trap = num(a).max(1) as u8;
++            m.vol.ptrap_source = Some((0, b.and_then(|x| x.parse().ok()).filter(|&x| x < 2).unwrap_or(u8::MAX)));
++        }
++        "curse" => m.vol.curse = true,
++        "destinybond" => m.vol.destiny_bond = true,
+         "aquaring" => m.vol.aqua_ring = true,
+         "ingrain" => m.vol.ingrain = true,
+         "torment" => m.vol.torment = true,
+@@ -453,6 +461,39 @@ fn link_commander(b: &mut Battle) {
+     }
+ }
+ 
++/// The HP behind a percentage. Showdown (Champions) shows floor(100 * hp / maxhp): the middle of the HPs shown as `pct`.
++/// The lowest of them ate a Sitrus Berry at a "50%" above half. `exact`: Showdown marked it as no more than `pct`.
++fn hp_shown_as(pct: f64, maxhp: u16, exact: bool) -> u16 {
++    let max = maxhp as f64;
++    if exact || pct.fract() != 0.0 {
++        return (pct * max / 100.0).round() as u16;
++    }
++    // (whole numbers throughout: 7 * 100 / 100 in floating point can land a hair above 7)
++    let (p, m) = (pct.clamp(0.0, 100.0) as u32, maxhp as u32);
++    // (1% also stands for anything under it)
++    let lo = if p <= 1 { p } else { (p * m).div_ceil(100) };
++    let hi = (((p + 1) * m).div_ceil(100).max(1) - 1).min(m);
++    ((lo + hi.max(lo) + 1) / 2) as u16
++}
++
++/// Who planted a Leech Seed or bound a Pokémon (Whirlpool...), once both sides are built: a slot the state's sender
++/// doesn't know is the first one with a living Pokémon in it.
++fn link_sources(b: &mut Battle) {
++    for s in 0..2 {
++        for i in 0..b.sides[s].n as usize {
++            let at = |from: usize, slot: u8| if slot < 2 { slot } else { (0..2).find(|&k| b.is_active_alive(Pos::new(from, k))).unwrap_or(0) as u8 };
++            let vol = &b.sides[s].mons[i].vol;
++            let seed = vol.leech_seed.map(|(own, slot)| {
++                let from = if own == 1 { s } else { 1 - s };
++                (from as u8, at(from, slot))
++            });
++            let bound = vol.ptrap_source.map(|(_, slot)| (1 - s as u8, b.sides[1 - s].active[at(1 - s, slot) as usize])).filter(|x| x.1 != NONE);
++            let vol = &mut b.sides[s].mons[i].vol;
++            (vol.leech_seed, vol.ptrap_source) = (seed, bound);
++        }
++    }
++}
++
+ /// Weather, terrain and screens set by a Pokémon whose item isn't known (`setters`: {effect: [side, index in its list]}):
+ /// 3 turns more where this guess gives it the item that makes them last 8 turns.
+ fn longer_effects(b: &mut Battle, v: &Value, src: &[Vec<usize>; 2]) {
+@@ -591,15 +632,17 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
+             if let Some(cid) = d.species_id(cur) {
+                 if cid != m.species && d.sp(cid).is_mega {
+                     let sp = d.sp(cid);
++                    let before = d.sp(m.species);
+                     m.species = cid;
+                     m.types = sp.types;
+                     let st = calc_stats_at(sp, &m.sp, &d.natures[m.nature as usize], m.level);
+                     m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
+                     // the Mega's own ability: the state's may be the one revealed before it Mega Evolved (an
+-                    // Intimidate on switch-in, then Mega Salamence's Aerilate)
++                    // Intimidate on switch-in, then Mega Salamence's Aerilate). One with Trace keeps what it copied.
++                    let trace = sp.abilities.first().is_some_and(|&a| d.ability(a).name == "Trace");
+                     let ab = d
+                         .ability_id(s(p, "ability"))
+-                        .filter(|a| sp.abilities.contains(a))
++                        .filter(|a| sp.abilities.contains(a) || (trace && !before.abilities.contains(a)))
+                         .or(sp.abilities.first().copied());
+                     if let Some(ab) = ab {
+                         m.ability = ab;
+@@ -607,7 +650,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
+                     }
+                     m.weight_hg = sp.weight_hg;
+                     m.can_mega = None;
+-                } else if cid != m.species && !d.sp(cid).is_mega && d.sp(cid).base_species == d.sp(m.species).name {
++                } else if cid != m.species && !d.sp(cid).is_mega && d.sp(cid).base_species == to_id(&d.sp(m.species).name) {
+                     // an in-battle forme of this Pokémon (Palafin-Hero, Mimikyu-Busted, Aegislash-Blade,
+                     // Morpeko-Hangry, Castform's weathers): the set is built from the out-of-battle species
+                     let sp = d.sp(cid);
+@@ -634,7 +677,8 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
+             if let Some(hp) = p.get("hp").and_then(|x| x.as_i64()).filter(|_| p.get("hpPercent").is_none()) {
+                 m.hp = hp.clamp(0, m.maxhp as i64) as u16;
+             } else if let Some(pct) = p.get("hpPercent").and_then(|x| x.as_f64()) {
+-                let hp = (pct / 100.0 * m.maxhp as f64).round() as i64;
++                let exact = p.get("hpExact").and_then(|x| x.as_bool()).unwrap_or(false);
++                let hp = hp_shown_as(pct, m.maxhp, exact) as i64;
+                 m.hp = if pct > 0.0 { hp.clamp(1, m.maxhp as i64) as u16 } else { 0 };
+             }
+             m.fainted = p.get("fainted").and_then(|x| x.as_bool()).unwrap_or(false) || m.hp == 0;
+@@ -711,6 +755,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
+         side_ref.order = [0, 1, 2, 3, 4, 5];
+     }
+     link_commander(&mut b);
++    link_sources(&mut b);
+     longer_effects(&mut b, v, &src);
+     b.request = match request {
+         "teampreview" => RequestKind::TeamPreview,
+@@ -950,6 +995,32 @@ mod tests {
+         v
+     }
+ 
++    /// A seeded Pokémon stays seeded, by the slot the log names, on either side.
++    #[test]
++    fn leech_seed_is_kept() {
++        let of = |vol: &str, foe0: u32| {
++            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
++                {"pokemon": [mon("Lopunny", "", &["protect"], Some(0), serde_json::json!({"volatiles": [vol]})), mon("Garchomp", "", &["protect"], Some(1), serde_json::json!({}))]},
++                {"pokemon": [mon("Whimsicott", "", &["leechseed"], Some(0), serde_json::json!({"hpPercent": foe0, "fainted": foe0 == 0})), mon("Kingambit", "", &["protect"], Some(1), serde_json::json!({"volatiles": [vol]}))]}]});
++            let b = from_json(&v).unwrap().battle;
++            [b.m(Pos::new(0, 0)).vol.leech_seed, b.m(Pos::new(1, 1)).vol.leech_seed]
++        };
++        assert_eq!(of("leechseed:1", 100), [Some((1, 1)), Some((0, 1))]);
++        assert_eq!(of("leechseed:0:ally", 100), [Some((0, 0)), Some((1, 0))]);
++        assert_eq!(of("leechseed", 100), [Some((1, 0)), Some((0, 0))]);
++        assert_eq!(of("leechseed", 0), [Some((1, 1)), Some((0, 0))]);
++        assert_eq!(of("yawn", 100), [None, None]);
++        // bound by the foe's second slot: stuck until that one leaves
++        let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
++            {"pokemon": [mon("Lopunny", "", &["protect"], Some(0), serde_json::json!({"volatiles": ["partiallytrapped:3:1", "curse"]})), mon("Garchomp", "", &["protect"], Some(1), serde_json::json!({})), mon("Sneasler", "", &["protect"], None, serde_json::json!({}))]},
++            {"pokemon": [mon("Whimsicott", "", &["leechseed"], Some(0), serde_json::json!({"volatiles": ["glaiverush", "destinybond"]})), mon("Kingambit", "", &["protect"], Some(1), serde_json::json!({}))]}]});
++        let b = from_json(&v).unwrap().battle;
++        let (l, w) = (&b.m(Pos::new(0, 0)).vol, &b.m(Pos::new(1, 0)).vol);
++        assert_eq!((l.partial_trap, l.ptrap_source, l.curse, w.glaive_rush, w.destiny_bond), (3, Some((1, b.sides[1].active[1])), true, 1, true));
++        assert!(!b.slot_options(0, 0, false).iter().any(|o| matches!(o, crate::sim::choice::SlotChoice::Switch(_))));
++        assert!(b.slot_options(0, 1, false).iter().any(|o| matches!(o, crate::sim::choice::SlotChoice::Switch(_))));
++    }
++
+     /// Last Resort can be chosen once the log has shown every other move used since switching in.
+     #[test]
+     fn last_resort_after_the_others() {
+@@ -1045,4 +1116,61 @@ mod tests {
+         let (moves, hit, rain) = after(&state(None, true));
+         assert!(moves.iter().all(|&n| n == 0) && hit == 0 && rain.iter().all(|&t| t == 3));
+     }
++    fn one(mine: Value) -> Battle {
++        let foe = serde_json::json!({"species": "Kingambit", "active": 0, "hpPercent": 100, "moves": ["protect"]});
++        from_json(&serde_json::json!({"request": "move", "side": 0, "turn": 3, "sides": [{"pokemon": [mine]}, {"pokemon": [foe]}]})).unwrap().battle
++    }
++
++    /// The dex keeps `base_species` as an id: comparing it with a name lost every in-battle forme.
++    #[test]
++    fn an_in_battle_forme_is_kept() {
++        for (base, now) in [("Palafin", "Palafin-Hero"), ("Mimikyu", "Mimikyu-Busted"), ("Aegislash", "Aegislash-Blade")] {
++            let b = one(serde_json::json!({"species": to_id(now), "baseSpecies": to_id(base), "active": 0, "hpPercent": 100, "moves": ["protect"]}));
++            assert_eq!(dex().sp(b.sides[0].mons[0].species).name, now);
++        }
++    }
++
++
++    /// Every percentage comes back as an HP shown as that percentage, and above half unless marked as exactly half.
++    #[test]
++    fn a_percentage_is_the_middle_of_its_range() {
++        for max in 60..=260u32 {
++            for hp in 1..=max {
++                let pct = (100 * hp / max).max(1);
++                let got = hp_shown_as(pct as f64, max as u16, false) as u32;
++                assert!((100 * got / max).max(1) == pct || max < 100, "{hp}/{max} {pct}% -> {got}");
++                assert!(got.abs_diff(hp) <= 2, "{hp}/{max} -> {got}");
++                assert_eq!(got == max, hp == max || max < 100 && got == max);
++            }
++            if max > 100 {
++                assert!(hp_shown_as(50.0, max as u16, false) as u32 * 2 > max);
++            }
++            assert_eq!(hp_shown_as(50.0, max as u16, true) as u32, (max + 1) / 2);
++        }
++    }
++
++    /// Mega Alakazam's Trace copies an ability; the rebuild keeps the copy, not the one it had before Mega Evolving.
++    #[test]
++    fn a_traced_ability_stays_on_a_mega() {
++        let of = |ab: &str| {
++            let me = mon("alakazammega", "", &["protect"], Some(0), serde_json::json!({"baseSpecies": "alakazam", "ability": ab}));
++            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [{"pokemon": [me]}, {"pokemon": [mon("Kingambit", "", &["protect"], Some(0), serde_json::json!({}))]}]});
++            dex().ability(from_json(&v).unwrap().battle.sides[0].mons[0].ability).name.clone()
++        };
++        assert_eq!(of("psychicsurge"), "Psychic Surge");
++        assert_eq!(of("magicguard"), "Trace");
++    }
++
++    /// Incineroar's 170 HP: a shown "50%" is more than half (no Sitrus Berry eaten yet), unless marked as exactly half.
++    #[test]
++    fn a_shown_half_is_more_than_half() {
++        let of = |exact: bool| {
++            let foe = mon("Incineroar", "", &["protect"], Some(0), serde_json::json!({"hpPercent": 50, "hpExact": exact}));
++            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [{"pokemon": [mon("Kingambit", "", &["protect"], Some(0), serde_json::json!({}))]}, {"pokemon": [foe]}]});
++            let m = from_json(&v).unwrap().battle.sides[1].mons[0];
++            (m.hp as u32 * 2).cmp(&(m.stats[HP] as u32))
++        };
++        assert_eq!(of(false), std::cmp::Ordering::Greater);
++        assert_eq!(of(true), std::cmp::Ordering::Equal);
++    }
+ }
+diff --git a/salamence/src/big.rs b/salamence/src/big.rs
+index e5b4e77837..290b147a18 100644
+--- a/salamence/src/big.rs
++++ b/salamence/src/big.rs
+@@ -4,7 +4,7 @@ use crate::enc::*;
+ use crate::net::Mat;
+ 
+ /// A weight matrix cut into strips of 32 outputs, so that all tokens go through it at once.
+-pub struct Pack { pub i: usize, pub o: usize, w: Vec<f32>, pub b: Vec<f32>, t: Vec<Row> }
++pub struct Pack { pub i: usize, pub o: usize, w: Vec<f32>, pub b: Vec<f32>, t: Vec<Row>, e: Option<Eight> }
+ /// A row of a tile of 16-bit weights: two inputs' weights for each of sixteen outputs.
+ #[derive(Copy, Clone)]
+ #[repr(C, align(64))]
+@@ -38,12 +38,13 @@ impl Pack {
+         assert!(m.o % 32 == 0 && (b.is_empty() || b.len() == m.o), "width {} is not a multiple of 32", m.o);
+         let mut w = vec![0.0; m.i * m.o];
+         for p in 0..m.o / 32 { for j in 0..m.i { let at = (p * m.i + j) * 32; w[at..at + 32].copy_from_slice(&m.w[j * m.o + p * 32..j * m.o + p * 32 + 32]) } }
++        let e = if eight() && m.i % 64 == 0 && m.o % 64 == 0 { Some(Eight::new(m)) } else { None };
+         let mut t = vec![];
+-        if tiles() && m.i % 32 == 0 && m.o % 64 == 0 {
++        if e.is_none() && tiles() && m.i % 32 == 0 && m.o % 64 == 0 {
+             // groups of 64 outputs, 32 inputs at a time, four tiles of sixteen outputs
+             for g in 0..m.o / 64 { for k in 0..m.i / 32 { for q in 0..4 { for j in 0..16 { let mut r = [0u16; 32]; for a in 0..16 { let o = g * 64 + q * 16 + a; let i = k * 32 + j * 2; r[a * 2] = half(m.w[i * m.o + o]); r[a * 2 + 1] = half(m.w[(i + 1) * m.o + o]); } t.push(Row(r)); } } } }
+         }
+-        Pack { i: m.i, o: m.o, w, b, t }
++        Pack { i: m.i, o: m.o, w, b, t, e }
+     }
+     #[cfg(target_arch = "x86_64")]
+     unsafe fn amx(&self, n: usize, x: &[f32], out: &mut [f32]) {
+@@ -77,6 +78,8 @@ impl Pack {
+     /// out = x·W + b for `n` rows.
+     pub fn run(&self, n: usize, x: &[f32], out: &mut [f32]) {
+         assert!(x.len() >= n * self.i && out.len() >= n * self.o);
++        #[cfg(target_arch = "x86_64")]
++        if let Some(e) = &self.e { return unsafe { e.run(self, n, x, out) }; }
+         for t in 0..n { if self.b.is_empty() { out[t * self.o..(t + 1) * self.o].fill(0.0) } else { out[t * self.o..(t + 1) * self.o].copy_from_slice(&self.b) } }
+         #[cfg(target_arch = "x86_64")]
+         if !self.t.is_empty() { return unsafe { self.amx(n, x, out) }; }
+@@ -128,6 +131,88 @@ impl Pack {
+     }
+ }
+ 
++/// 8-bit weights: each output's weights share a scale, each row of inputs gets its own as it comes. The sums are whole
++/// numbers; four inputs' products go into one 32-bit sum (VPDPBUSD: inputs without a sign,
++/// weights with one). For these small matrices that is faster than the tiles, with 16-bit floats or with bytes.
++struct Eight { w: Vec<Row>, scale: Vec<f32>, sum: Vec<i32> }
++thread_local! { /// Whether networks loaded from here on get 8-bit weights (the player's `w8=1`; $SAL_EIGHT for the tools).
++pub static EIGHT: std::cell::Cell<bool> = std::cell::Cell::new(std::env::var("SAL_EIGHT").map_or(false, |x| x != "0")); }
++/// 8-bit weights are wanted, and the processor can do them.
++pub fn eight() -> bool {
++    #[cfg(target_arch = "x86_64")]
++    return EIGHT.get() && std::is_x86_feature_detected!("avx512vnni") && std::is_x86_feature_detected!("avx512bw");
++    #[allow(unreachable_code)]
++    false
++}
++#[derive(Clone, Copy)]
++#[repr(C, align(64))]
++struct Sums([i32; 16]);
++thread_local! { static BYTES: std::cell::RefCell<(Vec<Row>, Vec<Sums>, Vec<(f32, bool)>)> = const { std::cell::RefCell::new((vec![], vec![], vec![])) }; }
++impl Eight {
++    fn new(m: &Mat) -> Eight {
++        let scale: Vec<f32> = (0..m.o).map(|o| ((0..m.i).map(|i| m.w[i * m.o + o].abs()).fold(0.0, f32::max) / 127.0).max(1e-12)).collect();
++        let q = |i: usize, o: usize| (m.w[i * m.o + o] / scale[o]).round() as i8;
++        let sum = (0..m.o).map(|o| (0..m.i).map(|i| q(i, o) as i32).sum()).collect();
++        // one line of cache: four inputs' weights for each of sixteen outputs
++        let line = |i: usize, o: usize| { let mut r = [0u16; 32]; for a in 0..16 { for h in 0..2 { r[a * 2 + h] = u16::from_le_bytes([q(i + h * 2, o + a) as u8, q(i + h * 2 + 1, o + a) as u8]) } } Row(r) };
++        let mut w = Vec::with_capacity(m.i * m.o / 64);
++        for g in 0..m.o / 32 { for j in 0..m.i / 4 { for t in 0..2 { w.push(line(j * 4, g * 32 + t * 16)) } } }
++        Eight { w, scale, sum }
++    }
++    #[cfg(target_arch = "x86_64")]
++    #[target_feature(enable = "avx512f,avx512bw,avx512vnni")]
++    unsafe fn run(&self, p: &Pack, n: usize, x: &[f32], out: &mut [f32]) {
++        use std::arch::x86_64::*;
++        let (i, o) = (p.i, p.o);
++        BYTES.with(|r| {
++            let mut r = r.borrow_mut(); let (h, s, c) = &mut *r;
++            if h.len() < n * i / 64 { h.resize(n * i / 64, Row([0; 32])) } if s.len() < n * o / 16 { s.resize(n * o / 16, Sums([0; 16])) } c.clear();
++            for t in 0..n {
++                let x = x.as_ptr().add(t * i); let (mut lo, mut hi) = (_mm512_setzero_ps(), _mm512_setzero_ps());
++                for k in 0..i / 16 { let v = _mm512_loadu_ps(x.add(k * 16)); lo = _mm512_min_ps(lo, v); hi = _mm512_max_ps(hi, v); }
++                let (lo, hi) = (_mm512_reduce_min_ps(lo), _mm512_reduce_max_ps(hi));
++                // after a ReLU nothing is negative: all 255 steps go up
++                let signed = lo < 0.0; let (m, z) = if signed { (hi.max(-lo) / 127.0, 128) } else { (hi / 255.0, 0) }; let m = m.max(1e-12);
++                let (k1, z) = (_mm512_set1_ps(1.0 / m), _mm512_set1_epi32(z)); let to = (h.as_mut_ptr() as *mut u8).add(t * i);
++                for k in 0..i / 16 { _mm_storeu_si128(to.add(k * 16) as *mut __m128i, _mm512_cvtusepi32_epi8(_mm512_add_epi32(_mm512_cvtps_epi32(_mm512_mul_ps(_mm512_loadu_ps(x.add(k * 16)), k1)), z))) }
++                c.push((m, signed));
++            }
++            let (hp, sp) = (h.as_ptr() as *const u8, s.as_mut_ptr() as *mut i32);
++            let mut t = 0;
++            while t < n {
++                let k = (n - t).min(12); let (x, s) = (hp.add(t * i), sp.add(t * o));
++                match k { 1 => self.vnni::<1>(i, o, x, s), 2 => self.vnni::<2>(i, o, x, s), 3 => self.vnni::<3>(i, o, x, s), 4 => self.vnni::<4>(i, o, x, s), 5 => self.vnni::<5>(i, o, x, s), 6 => self.vnni::<6>(i, o, x, s),
++                    7 => self.vnni::<7>(i, o, x, s), 8 => self.vnni::<8>(i, o, x, s), 9 => self.vnni::<9>(i, o, x, s), 10 => self.vnni::<10>(i, o, x, s), 11 => self.vnni::<11>(i, o, x, s), _ => self.vnni::<12>(i, o, x, s) }
++                t += k;
++            }
++            for t in 0..n {
++                let (m, signed) = c[t]; let m = _mm512_set1_ps(m);
++                for a in (0..o).step_by(16) {
++                    let mut v = _mm512_loadu_si512(sp.add(t * o + a) as *const _);
++                    if signed { v = _mm512_sub_epi32(v, _mm512_slli_epi32::<7>(_mm512_loadu_si512(self.sum.as_ptr().add(a) as *const _))) }
++                    let b = if p.b.is_empty() { _mm512_setzero_ps() } else { _mm512_loadu_ps(p.b.as_ptr().add(a)) };
++                    _mm512_storeu_ps(out.as_mut_ptr().add(t * o + a), _mm512_fmadd_ps(_mm512_cvtepi32_ps(v), _mm512_mul_ps(m, _mm512_loadu_ps(self.scale.as_ptr().add(a))), b));
++                }
++            }
++        })
++    }
++    #[cfg(target_arch = "x86_64")]
++    #[target_feature(enable = "avx512f,avx512bw,avx512vnni")]
++    #[inline]
++    unsafe fn vnni<const N: usize>(&self, i: usize, o: usize, x: *const u8, s: *mut i32) {
++        use std::arch::x86_64::*;
++        for g in 0..o / 32 {
++            let mut a = [[_mm512_setzero_si512(); 2]; N]; let mut w = self.w.as_ptr().add(g * i / 2) as *const __m512i;
++            for j in 0..i / 4 {
++                let (w0, w1) = (_mm512_load_si512(w), _mm512_load_si512(w.add(1)));
++                for t in 0..N { let v = _mm512_set1_epi32((x.add(t * i + j * 4) as *const i32).read_unaligned()); a[t][0] = _mm512_dpbusd_epi32(a[t][0], v, w0); a[t][1] = _mm512_dpbusd_epi32(a[t][1], v, w1); }
++                w = w.add(2);
++            }
++            for t in 0..N { for q in 0..2 { _mm512_storeu_si512(s.add(t * o + g * 32 + q * 16) as *mut _, a[t][q]) } }
++        }
++    }
++}
++
+ pub struct Norm { pub w: Vec<f32>, pub b: Vec<f32> }
+ #[inline(always)]
+ fn fold(s: [f32; 16]) -> f32 { let mut a = [0f32; 8]; for i in 0..8 { a[i] = s[i] + s[i + 8] } let mut b = [0f32; 4]; for i in 0..4 { b[i] = a[i] + a[i + 4] } (b[0] + b[2]) + (b[1] + b[3]) }
+@@ -346,3 +431,24 @@ fn exps(p: &mut [f32; 16], m: f32) {
+         *v = e * f32::from_bits(((unsafe { i.to_int_unchecked::<i32>() } + 127) << 23) as u32);
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    /// 8-bit sums agree with the exact product of the rounded numbers' values, for signed and unsigned rows and any number of rows.
++    #[test]
++    fn eight_bits_are_close() {
++        EIGHT.set(true); if !eight() { return; }
++        for (i, o) in [(64, 64), (128, 384), (256, 128)] { for n in [1, 5, 12, 13, 16, 17, 60] {
++            let mut r = 12345u32; let mut f = || { r = r.wrapping_mul(1664525).wrapping_add(1013904223); (r >> 8) as f32 / 8388608.0 - 1.0 };
++            let m = Mat { i, o, w: (0..i * o).map(|_| f() * 0.2).collect() }; let b: Vec<f32> = (0..o).map(|_| f()).collect();
++            let x: Vec<f32> = (0..n * i).map(|k| { let v = f() * (1.0 + (k / i) as f32); if k / i % 2 == 1 { v.max(0.0) } else { v } }).collect();
++            let p = Pack::new(&m, b.clone()); assert!(p.e.is_some()); let mut y = vec![0f32; n * o]; p.run(n, &x, &mut y);
++            for t in 0..n { let big = x[t * i..(t + 1) * i].iter().fold(0f32, |a, b| a.max(b.abs())); for q in 0..o {
++                let want: f32 = b[q] + (0..i).map(|j| x[t * i + j] * m.w[j * o + q]).sum::<f32>();
++                // half a step of each input and weight at the worst, much less by chance
++                assert!((y[t * o + q] - want).abs() < 6.0 * big * 0.2 * (i as f32).sqrt() / 127.0, "{i} {o} {n}: {} {want}", y[t * o + q]);
++            } }
++        } }
++    }
++}
+diff --git a/salamence/src/main.rs b/salamence/src/main.rs
+index 77515bdbd6..7c026086da 100644
+--- a/salamence/src/main.rs
++++ b/salamence/src/main.rs
+@@ -125,9 +125,17 @@ impl Table {
+         let mended = fitting(&v[0].1.battle, me, &opts).is_empty();
+         // (first a seal: a guessed set of theirs with Imprison may close moves that the request leaves open)
+         if mended {
++            let was: Vec<Battle> = v.iter().map(|q| q.1.battle).collect();
+             let mut s = v[0].1.battle; unseal(&mut s, me);
+             if fitting(&s, me, &opts).is_empty() { for q in &mut v { relock(&mut q.1.battle, me, &opts) } }
+             if fitting(&v[0].1.battle, me, &opts).is_empty() { for q in &mut v { unseal(&mut q.1.battle, me) } }
++            // (last, only where all that left nothing: a Struggle we didn't expect, a move we thought barred for being the last one used, or one of each)
++            if fitting(&v[0].1.battle, me, &opts).is_empty() {
++                let fix = |mut b: Battle, bar: bool, none: bool| { if bar { unbar(&mut b, me, &opts) } if none { starve(&mut b, me, &opts) } b };
++                let fits = |b: Battle| !fitting(&b, me, &opts).is_empty();
++                if fits(fix(was[0], false, true)) { for (q, b) in v.iter_mut().zip(was) { q.1.battle = fix(b, false, true) } }
++                else if let Some(none) = [false, true].into_iter().find(|&n| fits(fix(v[0].1.battle, true, n))) { for q in &mut v { q.1.battle = fix(q.1.battle, true, none) } }
++            }
+         }
+         let b = v[0].1.battle;
+         let text = |c: &Choice| b.choice_string(me, c);
+@@ -145,6 +153,7 @@ impl Table {
+         let g = self.games.entry(game.into()).or_insert(new); p.types = g.belief.types();
+         let mut z = Search::new(self.s.net, &mut self.s.st, p, self.r.next_u64());
+         if let Some((n, st)) = self.s.people.as_mut() { z.people = Some((*n, st)) }
++        if let Some((n, st)) = self.s.top.as_mut() { z.top = Some((*n, st)) }
+         let past = self.state.get("oppOpenings").filter(|_| self.past).map(Openings::from_json); z.past = past.as_ref();
+         let f = z.run(&w, me, Some(&ok));
+         // only a turn's own choice is reported back
+@@ -174,6 +183,19 @@ fn relock(b: &mut Battle, me: usize, opts: &[Vec<String>]) {
+         if let [i] = open[..] { if i < m.nmoves as usize { if choice { m.vol.choice_lock = Some(m.moves[i]) } else { m.vol.encore_turns = 1; m.vol.encore_move = i as u8 } } }
+     }
+ }
++/// A move that can't be used twice in a row and that the request leaves open wasn't the last one used: `vgc::position` takes an encored move for it, even after a turn of Struggle.
++fn unbar(b: &mut Battle, me: usize, opts: &[Vec<String>]) {
++    for (slot, l) in opts.iter().enumerate().take(2) {
++        let Some(m) = b.mon_mut(Pos::new(me, slot)) else { continue };
++        let Some(id) = m.last_move else { continue };
++        let Some(i) = m.moves[..m.nmoves as usize].iter().position(|&x| x == id) else { continue };
++        if vgc::dex::dex().mv(id).has(vgc::dex::flags::CANTUSETWICE) && l.iter().any(|x| x.split(' ').nth(1) == Some(&(i + 1).to_string()) && x.starts_with("move ")) { m.last_move = None }
++    }
++}
++/// A slot whose only choice is a move without a target, when nothing else explains it, has to Struggle: none of its moves is left (our count of uses leaves out what a foe's Pressure took).
++fn starve(b: &mut Battle, me: usize, opts: &[Vec<String>]) {
++    for (slot, l) in opts.iter().enumerate().take(2) { if l.len() == 1 && l[0] == "move 1" { if let Some(m) = b.mon_mut(Pos::new(me, slot)) { m.pp = [0; 4] } } }
++}
+ /// Takes Imprison's seal off our moves. Showdown hides a true seal from our last active Pokémon: it then refuses the move and asks again.
+ fn unseal(b: &mut Battle, me: usize) { for slot in 0..2 { if let Some(m) = b.mon_mut(Pos::new(1 - me, slot)) { m.vol.imprison = false } } }
+ fn main() {
+@@ -208,6 +230,18 @@ fn main() {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    /// The second opinion changes nothing but what it is asked for: without a share and without menus the play is the same (Salamence's test, here because the build runs these).
++    #[test]
++    fn a_second_opinion_without_a_share_changes_nothing() {
++        let n = |x: &str| format!("{}/nets/{x}.bin", env!("CARGO_MANIFEST_DIR"));
++        let teams = vgc::team::parse_team_file(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/teams/dev.txt")).unwrap()).unwrap();
++        let mut b = Battle::new([&teams[0].1, &teams[1].1]);
++        let o = preview::options(6); b.team_preview(&mut vgc::sim::Ctx::new(&mut Xoshiro::new(3)), [o[0], o[1]]);
++        let run = |w: &str| { let mut s = Sal::new(&format!("sal:{}:steps=60{w}", n("v15-battle")), 1); let p = s.p.clone();
++            let mut z = Search::new(s.net, &mut s.st, p, 5); if let Some((n, st)) = s.top.as_mut() { z.top = Some((*n, st)) } let f = z.run(&[(1.0, b)], 0, None); (f.value, f.mix.iter().map(|x| x.1).collect::<Vec<_>>()) };
++        let plain = run(""); assert_eq!(run(":top=own:tw=0:tm=0"), plain);
++        let with = run(":top=own:tw=0.25"); assert_ne!(with, plain); assert!(with.0 > 0.0 && with.0 < 1.0);
++    }
+     /// The worlds' share with one turn of sleep less is a third, whether or not `vgc::position` draws the length too.
+     #[test]
+     fn a_third_of_the_worlds_wake_a_turn_early() {
+@@ -237,6 +271,20 @@ mod tests {
+             assert!(t.state["options"][0].as_array().unwrap().iter().any(|x| x == best), "{say}"); assert!(say.contains(" mended"), "{say}");
+         }
+     }
++    /// The same with an ally beside: the sealed slot has one move left, which our guess at theirs seals too, and the ally's choice must be allowed as well.
++    #[test]
++    fn the_request_overrules_a_seal_beside_an_ally() {
++        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
++        let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 70, "status": "", "item": item, "moves": moves, "volatiles": vol});
++        let options = [vec!["move 4 -2"], vec!["move 1", "move 2"]];
++        t.state = serde_json::json!({"side": 0, "request": "move", "turn": 7, "options": options, "sides": [
++            {"pokemon": [mon("Farigiraf", 0, "sitrusberry", ["Psychic", "Trick Room", "Protect", "Helping Hand"], &[]), mon("Sinistcha", 1, "colburberry", ["Rage Powder", "Matcha Gotcha", "Protect", "Trick Room"], &[])]},
++            {"pokemon": [mon("Farigiraf", 0, "sitrusberry", ["Psychic", "Helping Hand", "Protect", "Imprison"], &["imprison"]), mon("Rillaboom", 1, "assaultvest", ["Fake Out", "Grassy Glide", "Wood Hammer", "High Horsepower"], &[])]}]});
++        for _ in 0..10 {
++            let say = t.go(100, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap();
++            let (a, b) = best.split_once(", ").unwrap(); assert!(options[0].contains(&a) && options[1].contains(&b), "{say}"); assert!(say.contains(" mended"), "{say}");
++        }
++    }
+     /// A lock remembered wrongly must not lead to a choice Showdown refuses: its request decides.
+     #[test]
+     fn the_request_overrules_a_wrong_lock() {
+@@ -253,4 +301,38 @@ mod tests {
+         }
+         fn right_has(v: &Value, b: &str) -> bool { v["options"][1].as_array().unwrap().iter().any(|x| x == b) }
+     }
++    /// The request lists nothing but Struggle while we count one use left (a foe's Pressure took it): Struggle it is, and the partner chooses beside it.
++    #[test]
++    fn a_struggle_we_did_not_expect() {
++        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
++        let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], pp: [u8; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 100, "status": "", "item": item, "moves": moves, "pp": pp, "volatiles": vol});
++        let pult = |pp: [u8; 4]| mon("Dragapult", 1, "choicescarf", ["Shadow Ball", "Draco Meteor", "Flamethrower", "U-turn"], pp, &["lastmove:dracometeor", "choicelock:dracometeor"]);
++        let cat = mon("Incineroar", 0, "sitrusberry", ["Flare Blitz", "Knock Off", "Parting Shot", "Protect"], [16, 20, 20, 8], &[]);
++        for (pp, alone) in [([16, 1, 16, 20], true), ([16, 1, 16, 20], false), ([16, 0, 16, 20], false)] {
++            let beside: Vec<&str> = if alone { vec!["pass"] } else { vec!["move 1 1", "move 1 2", "move 2 1", "move 2 2", "move 3 1", "move 3 2", "move 4"] };
++            let mut gone = cat.clone(); if alone { gone["fainted"] = true.into(); gone["hpPercent"] = 0.into(); }
++            t.state = serde_json::json!({"side": 0, "request": "move", "turn": 10, "options": [beside, ["move 1"]], "sides": [
++                {"pokemon": [gone, pult(pp)]},
++                {"pokemon": [{"species": "Farigiraf", "active": 0, "hpPercent": 60, "status": "", "item": "sitrusberry", "moves": ["Twin Beam", "Trick Room", "Protect", "Helping Hand"], "volatiles": []}, {"species": "Garchomp", "active": 1, "hpPercent": 60, "status": "", "item": "lifeorb", "moves": ["Earth Power", "Draco Meteor", "Power Gem", "Protect"], "volatiles": []}]}]});
++            let say = t.go(200, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap();
++            let last = best.split(", ").last().unwrap(); assert_eq!(last, "move 1", "{say}"); assert!(!say.contains(" odd"), "{say}");
++            if !alone { let first = best.split(", ").next().unwrap(); assert!(t.state["options"][0].as_array().unwrap().iter().any(|x| x == first), "{say}"); }
++        }
++    }
++    /// Encore on Gigaton Hammer: a turn of Struggle, then the Hammer is open again and the only choice.
++    #[test]
++    fn an_encored_hammer_after_a_struggle() {
++        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
++        let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], pp: [u8; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 60, "status": "", "item": item, "moves": moves, "pp": pp, "volatiles": vol});
++        t.state = serde_json::json!({"side": 0, "request": "move", "turn": 10, "options": [["move 2 1", "move 2 2", "move 2 -2"], ["move 1", "move 2 1", "move 2 2", "move 2 -1", "move 3 1", "move 3 2", "move 3 -1", "move 4"]], "sides": [
++            {"pokemon": [mon("Tinkaton", 0, "assaultvest", ["Fake Out", "Gigaton Hammer", "Play Rough", "Knock Off"], [12, 5, 12, 20], &["fakeoutused", "lastmove:struggle", "movesused:fakeout,gigatonhammer,playrough", "encore:1:gigatonhammer"]), mon("Charizard", 1, "charizarditey", ["Heat Wave", "Weather Ball", "Scorching Sands", "Protect"], [10, 11, 12, 7], &["lastmove:protect", "protect_count:1"])]},
++            {"pokemon": [{"species": "Salamence", "active": 0, "hpPercent": 24, "status": "", "item": "salamencite", "moves": ["Hyper Voice", "Draco Meteor", "Tailwind", "Protect"], "volatiles": []}]}]});
++        let say = t.go(200, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap(); let (a, b) = best.split_once(", ").unwrap();
++        for (i, x) in [a, b].iter().enumerate() { assert!(t.state["options"][i].as_array().unwrap().iter().any(|y| y == x), "{say}"); }
++        assert!(say.contains(" mended") && !say.contains(" odd"), "{say}");
++        // with a Struggle beside it that we didn't expect either
++        t.state["options"][1] = serde_json::json!(["move 1"]);
++        let say = t.go(200, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap(); let (a, b) = best.split_once(", ").unwrap();
++        assert!(a.starts_with("move 2 ") && b == "move 1" && !say.contains(" odd"), "{say}");
++    }
+ }
+diff --git a/salamence/src/player.rs b/salamence/src/player.rs
+index 12d1587717..5d0cd01c3d 100644
+--- a/salamence/src/player.rs
++++ b/salamence/src/player.rs
+@@ -15,20 +15,24 @@ use vgc::state::*;
+ pub fn net(path: &str) -> &'static Net {
+     static N: OnceLock<Mutex<HashMap<String, &'static Net>>> = OnceLock::new();
+     let mut m = N.get_or_init(Default::default).lock().unwrap();
+-    m.entry(path.to_string()).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
++    m.entry(format!("{} {path}", crate::big::eight())).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
+ }
+ 
+-pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub grid: bool, pub wide: Option<(&'static Net, Store)>, pub belief: Belief, pub habit: Option<Habit>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
++/// The second opinion's network, with 8-bit weights or not whatever the others have.
++fn top_net(eight: bool, path: &str) -> &'static Net { let was = crate::big::EIGHT.get(); crate::big::EIGHT.set(eight); let n = net(path); crate::big::EIGHT.set(was); n }
++
++pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub grid: bool, pub wide: Option<(&'static Net, Store)>, pub top: Option<(&'static Net, Store)>, pub belief: Belief, pub habit: Option<Habit>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
+ impl Sal {
+     pub fn new(spec: &str, seed: u64) -> Sal {
+         let mut it = spec.split(':'); it.next();
+-        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, grid: false, wide: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
++        crate::big::EIGHT.set(spec.split(':').any(|x| x == "w8=1") || std::env::var("SAL_EIGHT").map_or(false, |x| x != "0"));
++        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, grid: false, wide: None, top: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
+         s.p.time = Duration::from_millis(100);
+         for kv in it {
+             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
+             let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
+             match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
+-                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "pn" => s.p.pn = f() as usize, "pvgrid" => s.grid = f() > 0.0, "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
++                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "top" => s.top = Some((top_net(spec.split(':').any(|x| x == "t8=1"), if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "tw" => s.p.tw = f(), "tc" => s.p.tc = f() > 0.0, "tk" => s.p.tk = f(), "td" => s.p.td = f() as usize, "tm" => s.p.tm = f() > 0.0, "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "pn" => s.p.pn = f() as usize, "pvgrid" => s.grid = f() > 0.0, "w8" => (), "t8" => (), "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
+         }
+         s.belief.odds[3] = (1.0 - s.belief.odds[0] - s.belief.odds[1] - s.belief.odds[2]).max(0.0);
+         s
+@@ -45,6 +49,7 @@ impl Player for Sal {
+         let mut z = Search::new(self.net, &mut self.st, p, self.r.next_u64());
+         if self.judge > 0 { z.judge = Some(&mut j) }
+         if let Some((n, st)) = self.people.as_mut() { z.people = Some((*n, st)) }
++        if let Some((n, st)) = self.top.as_mut() { z.top = Some((*n, st)) }
+         let f = z.run(&[(1.0, *b)], side, None);
+         self.last = Some(f.value); self.seen = f.types;
+         take(&f.mix, self.floor, &mut self.r)
+diff --git a/salamence/src/search.rs b/salamence/src/search.rs
+index 06ebfd391e..821222ed4c 100644
+--- a/salamence/src/search.rs
++++ b/salamence/src/search.rs
+@@ -53,9 +53,18 @@ pub struct Params {
+     pub pmost: f32,
+     /// Team preview: at most this many searches (0: until the time is up), to test at another machine's speed.
+     pub pn: usize,
++    /// The second opinion (`Search::top`): its share in a position's value (0: none), whether it corrects what the battle
++    /// network thought of the position instead (then the share is of the correction), after how many visits the share is
++    /// halved (0: never), and down to which depth it is asked.
++    pub tw: f32,
++    pub tc: bool,
++    pub tk: f32,
++    pub td: usize,
++    /// Whether it also writes the menus where it is asked.
++    pub tm: bool,
+ }
+ impl Default for Params {
+-    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false, wont: 0.0, pgames: 12.0, pmost: 0.75, pn: 0 } }
++    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false, wont: 0.0, pgames: 12.0, pmost: 0.75, pn: 0, tw: 0.0, tc: false, tk: 0.0, td: 8, tm: true } }
+ }
+ 
+ const LEAF: u32 = u32::MAX;
+@@ -65,7 +74,7 @@ struct Sample { v: f32, node: u32, seed: u64, n: u32 }
+ pub struct Game { pub n: [usize; 2], pub m: Vec<f32>, pub reg: [Vec<f32>; 2], pub mix: [Vec<f32>; 2] }
+ impl Game { pub fn new(n: [usize; 2]) -> Game { Game { n, m: vec![0.0; n[0] * n[1]], reg: [vec![0.0; n[0]], vec![0.0; n[1]]], mix: [vec![1.0 / n[0] as f32; n[0]], vec![1.0 / n[1] as f32; n[1]]] } } }
+ 
+-struct Node { b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], g: Game, cells: Vec<Vec<Sample>>, visits: Vec<u32>, v: f32, best: Vec<f32> }
++struct Node { b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], g: Game, cells: Vec<Vec<Sample>>, visits: Vec<u32>, v: f32, best: Vec<f32>, top: Option<(f32, f32)>, n: u32 }
+ 
+ /// Regret matching (the "plus" kind, later rounds weighing more) on a game side 0 wants high; warm-started from the
+ /// regrets in `g`. Returns the value under the average strategies, which it leaves in `g.mix`.
+@@ -184,6 +193,29 @@ thread_local! {
+     pub static HINT: std::cell::Cell<Option<Choice>> = const { std::cell::Cell::new(None) };
+ }
+ 
++impl Params {
++    /// A grown position's value with the second opinion in it: `top` is the better network's and the battle network's view.
++    fn opinion(&self, v: f32, top: Option<(f32, f32)>, n: u32) -> f32 {
++        let Some((t, was)) = top else { return v };
++        let w = if self.tk > 0.0 { self.tw * self.tk / (self.tk + n as f32) } else { self.tw };
++        if self.tc { (v + w * (t - was)).clamp(0.0, 1.0) } else { v + w * (t - v) }
++    }
++}
++/// Both sides' likeliest choices by a network that has looked at the position, with their chances.
++fn menus(net: &Net, st: &Store, z: &Seen, b: &Battle, k: [usize; 2], extra: usize, r: &mut Xoshiro) -> ([Vec<Choice>; 2], [Vec<f32>; 2]) {
++    let mut a: [Vec<Choice>; 2] = Default::default(); let mut pr: [Vec<f32>; 2] = Default::default();
++    for s in 0..2 {
++        let ch = b.legal_choices(s, false);
++        let p = net.policy(b, z, st, s, &ch);
++        let mut ix: Vec<usize> = (0..ch.len()).collect();
++        if ch.len() > k[s] { ix.select_nth_unstable_by(k[s] - 1, |&x, &y| p[y].total_cmp(&p[x])); }
++        let mut rest = ix.split_off(k[s].min(ch.len()));
++        for _ in 0..extra { if rest.is_empty() { break; } let j = r.random(rest.len() as u32) as usize; ix.push(rest.swap_remove(j)); }
++        a[s] = ix.iter().map(|&i| ch[i]).collect(); pr[s] = ix.iter().map(|&i| p[i]).collect();
++    }
++    (a, pr)
++}
++
+ pub struct Search<'a> {
+     pub net: &'a Net,
+     pub st: &'a mut Store,
+@@ -199,6 +231,9 @@ pub struct Search<'a> {
+     pub past: Option<&'a Openings>,
+     /// Choices of ours to look at in any case (the app's wish to know what a play is worth).
+     pub want: Vec<Choice>,
++    /// A slower, better network for a second opinion on the positions the tree grows from, one look at each; the many
++    /// outcomes below them stay with `net`.
++    pub top: Option<(&'a Net, &'a mut Store)>,
+ }
+ 
+ pub struct Found {
+@@ -219,7 +254,7 @@ pub struct Found {
+ }
+ 
+ impl<'a> Search<'a> {
+-    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None, want: vec![] } }
++    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None, want: vec![], top: None } }
+ 
+     fn leaf(&mut self, b: &Battle) -> f32 {
+         if b.ended { return match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 }; }
+@@ -235,17 +270,7 @@ impl<'a> Search<'a> {
+     }
+     fn menus(&mut self, b: &Battle, k: [usize; 2], extra: usize) -> ([Vec<Choice>; 2], [Vec<f32>; 2]) {
+         let z = self.net.see(b, self.st);
+-        let mut a: [Vec<Choice>; 2] = Default::default(); let mut pr: [Vec<f32>; 2] = Default::default();
+-        for s in 0..2 {
+-            let ch = b.legal_choices(s, false);
+-            let p = self.net.policy(b, &z, self.st, s, &ch);
+-            let mut ix: Vec<usize> = (0..ch.len()).collect();
+-            if ch.len() > k[s] { ix.select_nth_unstable_by(k[s] - 1, |&x, &y| p[y].total_cmp(&p[x])); }
+-            let mut rest = ix.split_off(k[s].min(ch.len()));
+-            for _ in 0..extra { if rest.is_empty() { break; } let j = self.r.random(rest.len() as u32) as usize; ix.push(rest.swap_remove(j)); }
+-            a[s] = ix.iter().map(|&i| ch[i]).collect(); pr[s] = ix.iter().map(|&i| p[i]).collect();
+-        }
+-        (a, pr)
++        menus(self.net, self.st, &z, b, k, extra, &mut self.r)
+     }
+     fn fill(&mut self, b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], base: usize) -> Node {
+         let n = [a[0].len(), a[1].len()];
+@@ -269,13 +294,24 @@ impl<'a> Search<'a> {
+         // start from the policy, so that ties and noise fall its way
+         for s in 0..2 { for (r, p) in g.reg[s].iter_mut().zip(&prior[s]) { *r = p * 0.1 } }
+         let visits = vec![0; n[0] * n[1]];
+-        Node { b, a, prior, g, cells, visits, v: 0.5, best: vec![] }
++        Node { b, a, prior, g, cells, visits, v: 0.5, best: vec![], top: None, n: 0 }
+     }
+-    fn expand(&mut self, b: Battle) -> u32 {
++    /// `was`: what the battle network thought of the position.
++    fn expand(&mut self, b: Battle, was: f32, depth: usize) -> u32 {
+         let k = self.p.inner;
+-        let (a, pr) = self.menus(&b, [k, k], 0);
++        let mut second = None;
++        let (a, pr) = if self.top.is_some() && depth < self.p.td {
++            let (net, st) = self.top.take().unwrap();
++            if st.full() { *st = Store::new() }
++            let z = net.see(&b, st);
++            second = Some((1.0 / (1.0 + (-net.logit(&b, &z, 0)).exp()), was));
++            let m = if self.p.tm { menus(net, st, &z, &b, [k, k], 0, &mut self.r) } else { self.menus(&b, [k, k], 0) };
++            self.top = Some((net, st)); m
++        } else { self.menus(&b, [k, k], 0) };
+         let mut n = self.fill(b, a, pr, 1);
++        n.top = second;
+         n.v = solve(&mut n.g, self.p.iters[0]);
++        n.v = self.p.opinion(n.v, n.top, 0);
+         self.nodes.push(n);
+         self.nodes.len() as u32 - 1
+     }
+@@ -303,7 +339,7 @@ impl<'a> Search<'a> {
+             if cell[i].node == LEAF {
+                 let mut t = *b; let mut g = Xoshiro::new(cell[i].seed);
+                 t.choose(&mut Ctx::new(&mut g), c);
+-                if !t.ended && depth < self.p.depth { let n = self.expand(t); cell[i].node = n; cell[i].v = self.nodes[n as usize].v; deep = 1; }
++                if !t.ended && depth < self.p.depth { let n = self.expand(t, cell[i].v, depth); cell[i].node = n; cell[i].v = self.nodes[n as usize].v; deep = 1; }
+             } else { deep = 1 + self.grow(cell[i].node, depth + 1); cell[i].v = self.nodes[cell[i].node as usize].v; }
+         }
+         (cell.iter().map(|s| s.v).sum::<f32>() / cell.len() as f32, deep)
+@@ -320,7 +356,9 @@ impl<'a> Search<'a> {
+         let nd = &mut self.nodes[n];
+         nd.cells[q] = cell; nd.visits[q] = vis; nd.g.m[q] = v;
+         for s in 0..2 { for r in nd.g.reg[s].iter_mut() { *r *= 0.5 } }
+-        nd.v = solve(&mut nd.g, it);
++        nd.n += 1;
++        let v = solve(&mut nd.g, it);
++        nd.v = self.p.opinion(v, nd.top, nd.n);
+         d
+     }
+ 
+@@ -341,10 +379,12 @@ impl<'a> Search<'a> {
+         let tys = ty[0] + ty[1] + ty[2];
+         let lean = if met > 0 { (0.9 * met as f32 / (met as f32 + 8.0)).max(tys) } else { tys };
+         for (w, b) in worlds {
+-            let z = self.net.see(b, self.st);
+-            for (x, y) in pm.iter_mut().zip(self.net.policy(b, &z, self.st, me, &mine)) { *x += w / tot * y }
+             let ch = b.legal_choices(1 - me, false);
+-            let mut p = self.net.policy(b, &z, self.st, 1 - me, &ch);
++            let (q, mut p) = match self.top.as_mut().filter(|_| self.p.tm) {
++                Some((net, st)) => { if st.full() { **st = Store::new() } let z = net.see(b, st); (net.policy(b, &z, st, me, &mine), net.policy(b, &z, st, 1 - me, &ch)) }
++                None => { let z = self.net.see(b, self.st); (self.net.policy(b, &z, self.st, me, &mine), self.net.policy(b, &z, self.st, 1 - me, &ch)) }
++            };
++            for (x, y) in pm.iter_mut().zip(q) { *x += w / tot * y }
+             if let Some((net, st)) = self.people.as_mut() {
+                 if st.full() { **st = Store::new() }
+                 let z = net.see(b, st); let q = net.policy(b, &z, st, 1 - me, &ch);
