@@ -35,7 +35,7 @@ impl Saw {
 static LOUD: LazyLock<Battle> = LazyLock::new(|| Battle::new(Format::gen9_random_battle(), [1, 2].map(|s| pikapro_teams::random_battle::to_team(&crate::deal(s))), BattleOptions::new(Seed::fast(3))).unwrap());
 const TIMES: u64 = 12;
 /// What a side chose, in this world: `row` tells a Pokemon of the world by its place in the log.
-fn chose(b: &Battle, s: SideId, d: &Did, row: impl Fn(u8) -> Option<u8>) -> Option<SlotAction> {
+pub fn chose(b: &Battle, s: SideId, d: &Did, row: impl Fn(u8) -> Option<u8>) -> Option<SlotAction> {
     let l = *b.legal_actions(s); if l.is_waiting() { return None } let t = &b.state().side(s).team;
     l.slot(0).iter().copied().find(|a| match (d.to, *a) { (Some(y), SlotAction::Switch(i)) => row(t[i as usize].id) == Some(y), (None, SlotAction::Move { index, gimmick, .. }) => d.mv.is_some_and(|m| t[0].moves.get(index as usize).is_some_and(|x| x.id == m.0) && gimmick.is_some() == m.1), _ => false })
 }
