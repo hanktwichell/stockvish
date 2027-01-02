@@ -1647,3 +1647,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **The reader on `g6`:** finished gates stand as measured on `g4`'s search; if it wins the deciding match on `g6`, both fooling tests are repeated on `g6`, read by Jan 7, 24:00, or it is out.
 - **Go for the match** only after I have read the patch and the checks.
 - **04:45, answer:** Salamence's session keeps `final5.txt` off main and asks the integrator too; v1.8 can be released without it. **Owed by me:** tell both as soon as our draw is done. Its own match of v1.8 is due 15:00 to 17:00 UTC today.
+
+## 2027-01-02 06:28: `g6` checked, conditional go for its match
+- **Read and tried (up to `a93f7112f7`):** the patch applied by me on `8b0896f8a`: `search.rs`, `big.rs`, `net.rs` byte for byte Salamence's of `1a6589c981`; the rest differs only by the repair of forgotten turns (left out on purpose), Dragonite's look and a name. Without the second opinion it plays as `g4` on 15,130 recorded turns; with it all 228 recordings differ. 32 trial games, no fault. Steps lost 5 to 7% by turns (limit 20%), slowest turn 2,001 ms. The results' reader asks for the page's settings, networks and programs; 48 of 48 made-up cases right (builder's run, code read by me).
+- **Decision:** go for `second1` (16,000 games, tracks 2 to 5) as soon as the last check, 240 whole simulator games without the second opinion, ends as the same games. Expected end about 21:00 to 23:00 UTC.
+- **For Jan 3:** the match program changed since the trial on helpers 1 to 8, so a short trial comes again before the strength test.
+- `copy` (fooling test) runs on all ten machines, hourly copies arrive, no failure seen; about 11:00 to 11:30 UTC.
