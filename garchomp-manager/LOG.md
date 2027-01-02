@@ -1633,3 +1633,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence:** read in its log on `claude/determined-brown-qly6k4` (`fea4330f45`): rule written before the games, one look, new seeds 9911 to 9918, lots 50.7 to 53.8. `v18-wide.bin` is byte for byte our `cb68851a`; v1.7 uses our `r8` in battle, so it is nearly the same engine as `g4`. Not recounted: raw lots asked for.
 - **Decision:** yes, first lever beside the fooling tests. Build `g6` = `g4` + this, settings taken over untuned. Proposed rule: 8,000 games on real Showdown against `g4`, lower 95% end above 50, tracks 2 to 5. The strength test waits for it (last start Jan 4, 15:00 unchanged), so that the one draw of fresh teams goes to the better build; `g6` late or dropped: `g4` plays as written. To be written down before the draw and before any score.
 - **Would prove it wrong:** the gain shrinks at our number of steps, or the wide look costs more time with four games at once. **Open:** what the reader's tests are worth on a changed base; asked the builder.
+
+## 2027-01-02 04:40: the second opinion's eight lots added up
+- **Evidence:** `salamence/results/v18-second-opinion/deciding.txt`: eight printed lines of 2,000 games. Their mean is 51.99; ± 0.66 from the lots' own intervals, ± 0.93 from the spread of the eight lots [51.1, 52.9]. Settings and seeds as the rule says; time a turn equal (within 4 ms). **Limit:** single games aren't kept, so only the printed lines could be added up.
+- **Decision:** the lead for `g6` stands. Code to port: `1a6589c98`.
