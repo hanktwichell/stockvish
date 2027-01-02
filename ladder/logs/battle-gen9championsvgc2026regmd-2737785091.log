@@ -1,0 +1,219 @@
+|t:|1798883306
+|gametype|doubles
+|player|p1|Opponent|266|1953
+|player|p2|StockvishMetagross|170|2128
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798883314
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798883319
+|switch|p1b: Ceruledge|Ceruledge, L50, F|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Ceruledge|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|81/100
+|-status|p1b: Ceruledge|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798883324
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Staraptor|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p2a: Ninetales|Blizzard|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Basculegion|78/100
+|-damage|p1b: Ceruledge|63/100 frz
+|cant|p1b: Ceruledge|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798883333
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Ninetales|Freeze-Dry|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|1/100
+|move|p1a: Basculegion|Liquidation|p2b: Kingambit
+|-damage|p2b: Kingambit|125/207
+|cant|p1b: Ceruledge|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798883335
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|189/189
+|-curestatus|p1b: Ceruledge|frz|[msg]
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Ceruledge|[spread] p1a
+|-activate|p1b: Ceruledge|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|82/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798883342
+|switch|p2a: Kingambit|Kingambit, L50, M|125/207
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-heal|p1b: Ceruledge|97/100|[from] drain|[of] p2a: Kingambit
+|faint|p2a: Kingambit
+|
+|-weather|none
+|upkeep
+|
+|t:|1798883342
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|6
+|
+|t:|1798883346
+|switch|p1a: Basculegion|Basculegion, L50, M|1/100
+|move|p2b: Staraptor|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p2a: Glimmora|Power Gem|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Ceruledge|Bitter Blade|p2b: Staraptor
+|-damage|p2b: Staraptor|96/189
+|-heal|p1b: Ceruledge|100/100|[from] drain|[of] p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798883348
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-boost|p2b: Staraptor|atk|1
+|turn|7
+|
+|t:|1798883352
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Staraptor
+|-damage|p2b: Staraptor|60/189
+|move|p1a: Staraptor|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|57/160
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Staraptor|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|1/100
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|move|p2a: Glimmora|Power Gem|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|upkeep
+|
+|t:|1798883352
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1a: Kingambit|Kingambit, L50, F|82/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|8
+|
+|t:|1798883355
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Ninetales|Encore|p1b: Ceruledge
+|-start|p1b: Ceruledge|Encore
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Ninetales
+|-damage|p2b: Ninetales|116/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798883358
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Glimmora
+|-damage|p2a: Glimmora|17/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p1a: Kingambit|Sucker Punch|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p2b: Ninetales|Blizzard|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Kingambit|65/100
+|-damage|p1b: Ceruledge|83/100
+|-status|p1a: Kingambit|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798883360
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Ninetales
+|-damage|p2b: Ninetales|80/150
+|move|p2b: Ninetales|Blizzard|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Kingambit|47/100 frz
+|-damage|p1b: Ceruledge|67/100
+|-curestatus|p1a: Kingambit|frz|[msg]
+|move|p1a: Kingambit|Iron Head|p2b: Ninetales
+|-supereffective|p2b: Ninetales|2
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|win|Opponent
