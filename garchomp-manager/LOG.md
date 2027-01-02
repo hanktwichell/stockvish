@@ -1734,3 +1734,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 - Pushed in `de1584805e`: student 0 points (-3 to +3.5), holds 82 in 100; deciding match +3.0 points (0 to +6), passes 68 in 100; **the reader gets into the build of Jan 8 about 16 in 100** (if g6 plays, copy must be repeated on it; the builder gives that 65 in 100). My recount and the builder's look at copy agree.
 - student is ordered from `76e4c0fb3b`; helper 6 first ends its clean unit and its trial of the strength test.
+
+## 2027-01-02 14:56: condition A for the repair holds for g4t; the deciding match is played without the repair
+
+- **cleanu, recounted by me from `45043c9ae0` with own code:** 800 games with tiles, each once, files equal the eight helpers' branches, no trouble on either side, slowest move 2,365 ms, preview 7,032 ms. **Holds.** Bad news in it: no choice was refused in any game, so it shows no harm and not that the repair helps; only faults in more than about 1 game in 270 are excluded.
+- **State of the repair for the frozen build:** A holds for g4t (asked again for g6t if g6 holds), B holds, C (the unseen trial) open.
+- **Decision (builder's proposal):** the reader's deciding match is played without the repair on both sides, as the strength test. Harness sums go into its rule before the first game. If the frozen build has reader and repair together, that exact build needs its own 600 clean games with tiles, and the final report says the match had no repair.
+- student plays on nine of ten machines since 14:38-14:49; helper 6 follows.

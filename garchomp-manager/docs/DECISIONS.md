@@ -143,3 +143,6 @@ The perfect-judge check gave -0.87 ± 4.76 points a game and needed 7.2 (2,000 g
 
 ### 2027-01-02 14:32: the reader passes the first test against fooling
 - **What:** copy +1.875 ± 1.426, limit +2: kept; student may start. **Why:** the rule written on Jan 1. **With it, always:** an opponent with an exact copy gains 1.9 ± 1.4 points more. **Who:** the manager, by the rule.
+
+### 2027-01-02 14:56: the reader's deciding match without the repair
+- **What:** both sides without told.patch. **Why:** the same build as in the strength test. **Limit:** reader and repair together in the frozen build need 600 clean games of their own. **Who:** the manager, on the builder's proposal.
