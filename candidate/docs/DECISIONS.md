@@ -297,3 +297,10 @@ Asked at 12:07, after the second form failed by its rule (two previews over 8 s 
 - **The strength test, its trials and `pairs.py`: without the repair.** No third sealing test.
 - **The build frozen on Jan 8 is decided separately.** The repair is in it only if: **A.** `cleanu`, 800 games, holds by its own rule, read once, today (again for `g6t` if `g6` holds); **B.** by Jan 4, 24:00 UTC, the cause of the slow previews is shown with the old harness: the first preview after a cold start at least 1 s slower than the same program's next warm one, with the list of every start looked at; **C.** the one trial against the four fixed opponents is played with exactly the frozen build, without a fault, nothing over 3 s or 8 s; **D.** the final report names both sealing tests with their outcomes and says that the strength test was played without the repair.
 - If A, B or C fails, it stays out and bar 6 is reported as it then is.
+
+## Jan 2, 13:33: condition B holds (the manager)
+Asked at 13:33, after the list of all 1,912 recorded starts of the old harness and one fresh cold start.
+- **B holds by unit 1401 of the fault search** (helper 8, 73 s after its container's run had started): first previews 1,301 and 1,282 ms slower than the next, up to 8,155 ms, with the old harness, before the repair existed. The condition named two ways joined by "or", and this is the first. No second cold start.
+- **Said openly beside it:** the fresh cold start stays not met by its own rule (915 and 925 ms, needed 1,000); the boot before unit 1401 is inferred, not recorded; it isn't shown that this is what happened on helper 4 in the sealing test.
+- **For the final test:** every start of a program goes through the warm-up, and its previews are never counted. Checked; two holes closed (`a8a40684f4`): the switch `WARM=no` is dropped by the runners, and `read.py` refuses a counted game whose programs show no warm-up.
+- Still open for the repair in the frozen build: A and C.
