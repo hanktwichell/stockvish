@@ -509,3 +509,10 @@ The same with `habit=0.5`: the foe answers like a person in half of the lines, a
 - **`mf2` read** (02:40 UTC Jan 2): 49.2% ±3.5 (630 games) and 49.5% ±3.6 (626); together **49.3% ±2.5 (1,256 games)**: at 49.0% or more, 50% inside the range: step 1 passed. No gain against 1.6, and a cost of up to 3 points in the hundred not ruled out. Step 2, people's replies at 2100+, decides.
   Step 2 is asked of Zoroark (02:45 UTC Jan 2), which holds the games: its `strong.sh` with `habit=0.5` and seed 42 (fresh choices), 5,400 s after its own run ends about 03:20 UTC. One run, whole printed 95% range above nothing, no extension.
 - **Local server run at half strength is clean** (`sd22.sh`, 02:51 UTC Jan 2): 18 games, 1,425 choices, none refused, none left to chance, an engine killed six times and replaced; median 2.02 s a move, 99% within 2.08, longest 3.7 s. Only step 2 is left.
+- **Step 2 passed** (Zoroark's run, 05:01 UTC Jan 2): 13,065 fresh choices of 2,428 games `p3` never saw, both players 2100+: `habit=0.5` less 1.6 **+0.112 ±0.079** points a choice (foe 2000-2200 +0.08 ±0.11, 2200+ +0.14 ±0.11). The same games as the run at full strength, so no independent second proof.
+
+### Singles 1.7 (Jan 2, 2027)
+1.6 and `mates=1:folk=ditto/singles/data/folk.net:habit=0.5:rated=2300`; `data/net.bin` is unchanged, `data/folk.net` (sha256 3d8a0cf9...) is new. `cargo test` passes.
+What is shown: better choices against strong people's replies, as `h9` judges them, by some 10 rating points if that scales evenly. **Not** shown: that it wins more. Against 1.6 it is level (49.3% ±2.5), and a small loss is not ruled out.
+On the ladder: at 500 games, if its performance range lies wholly below 1.6's last figure, 1.6 goes back.
+Zoroark's `room`, for the next step: 1.6's errors about its own moves are worth +3.0 points a choice (2.5 to 3.5), 27 times what 1.7 brings. That is where the next work lies; Zoroark tests it in games, read about 13:15 UTC.
