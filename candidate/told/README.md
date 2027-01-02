@@ -34,7 +34,7 @@ Only where Showdown's own request says that something is hidden. Never the last 
 What these checks can't show: real time with tiles, and rare things in many games. So it needs 600 clean games on a machine with AMX before it counts.
 
 ## Proposed to the manager
-1. **The repair goes into the build that plays the strength test** (`g6t`, or `g4t` if `g6` fails), before its trial games on Jan 3. Then the tested build is the one that may be frozen. 600 clean games first, about four and a half hours on one machine or half an hour on eight.
+1. **The repair goes into the build that plays the strength test** (`g6t`, or `g4t` if `g6` fails), before its trial games on Jan 3. Then the tested build is the one that may be frozen. 600 clean games first (100 take about 20 minutes on a machine: two hours on one, a quarter of an hour on eight).
 2. **`second1` goes on as it is.** Both its sides have the same harness, and the repair touches a turn only after a refusal.
 3. **`final/read.py` becomes stricter:** more than one refusal on our side in a game is shown by name, and bar 6 isn't called clean before somebody has read the game. That is the accepted wording, not a change of it.
 4. The fault search's 43,100 games stay good for the program; for the harness the 600 new ones are added.
