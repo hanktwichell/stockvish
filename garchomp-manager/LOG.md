@@ -1722,3 +1722,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **What:** Salamence's session released `1a6589c98` as v1.8 (v1.7 with the second opinion of our network wr1 and the repair of the forgotten turn). Real Showdown, 1 s a move, 2,400 games a side on the same draws: 1,286 wins against v1.7's 1,227, +2.46 points, its interval just touches zero. Recounted by me from the raw files by pairs of games: same middle, same teams and seats in both arms.
 - **Meaning for us:** it points the same way as the idea behind g6 but decides nothing for it: second1 keeps its rule, and the difference includes a repair g6 doesn't have. The final test's opponent stays Salamence v1.6. Against the newest Salamence, Garchomp is **not shown** to be better; g6 would probably be about level.
 - **Owed:** tell Salamence's session and the integrator when our draw is done.
+
+## 2027-01-02 14:32: first test against fooling (copy): HOLDS, narrowly; go for student
+
+- **Question:** does an exact copy of our engine gain more against the reader than against its twin? Rule of Jan 1: at most +2 in the middle.
+- **Result (recounted by me from `d44fc504c4`, own counter written before the files were there):** **+1.875 ± 1.426 [+0.45, +3.30]**, 40 pairs of runs, 8,000 games a side; the copy scores 71.78 against the twin and 73.65 against the reader. 20 files equal the ten machines' branches; nothing missing or double; the builder's program gives the same. Expected was +0.5.
+- **Decision:** holds by the rule, the reader goes on; `student` released (split `76e4c0fb3b`).
+- **Bad news in it:** the whole interval is above 0, so this is a real loss of about 1.9 points to somebody who owns an exact copy, and it nearly missed. It must stand beside the reader's gain wherever that is claimed. Most of it is in games 1 to 25 (described only; nothing may be tuned on it).

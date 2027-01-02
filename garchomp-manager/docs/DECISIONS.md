@@ -140,3 +140,6 @@ The perfect-judge check gave -0.87 ± 4.76 points a game and needed 7.2 (2,000 g
 
 ### 2027-01-02 12:08: strength test without the repair; the freeze separately
 - **What:** the sealing test failed by its rule (two previews over 8 s on one machine; no repeated refusal in 242). The strength test is played without told.patch. Whether the frozen build has it depends on four conditions (LOG.md, same time): clean games, the cause shown with the old harness, the unseen trial, open reporting. **Why:** the rule spoke only of the strength test, and the failed line probably has nothing to do with the repair, which has to be shown first. **Who:** the manager; the owner was told.
+
+### 2027-01-02 14:32: the reader passes the first test against fooling
+- **What:** copy +1.875 ± 1.426, limit +2: kept; student may start. **Why:** the rule written on Jan 1. **With it, always:** an opponent with an exact copy gains 1.9 ± 1.4 points more. **Who:** the manager, by the rule.
