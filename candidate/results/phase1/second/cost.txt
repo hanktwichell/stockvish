@@ -1,0 +1,18 @@
+What the second opinion costs at full time: second/cost.py on 24 whole recorded games (277 decisions, ../../../second/rec), g6 against g4, each turn 2 s, previews 6.8 s, both programs searching at the same moments, nothing else on the machine. Jan 2, 2027, commit 6be9ac1777.
+"lost ... %" compares the sums of steps, which a few turns with very many steps rule; "by turns" is the mean of each turn's own share and the fairer figure.
+
+Track 4, 05:30 to 05:46 UTC, programs g4 a8a2a077, g6 28bbadaf
+2 searches at once: 220 turns; steps g4 22651, g6 23221, lost -2.5% (by turns 6.6%)
+  g4: slowest turn 2007 ms, preview 6799 ms, memory 140 MB
+  g6: slowest turn 2001 ms, preview 6826 ms, memory 136 MB
+4 searches at once: 220 turns; steps g4 21362, g6 21817, lost -2.1% (by turns 5.3%)
+  g4: slowest turn 2002 ms, preview 6813 ms, memory 141 MB
+  g6: slowest turn 1999 ms, preview 6802 ms, memory 137 MB
+
+Track 3, 05:29 to 05:46 UTC, programs g4 5b0040e4, g6 fd2de769
+2 searches at once: 220 turns; steps g4 18818, g6 18042, lost 4.1% (by turns 6.5%)
+  g4: slowest turn 1996 ms, preview 6807 ms, memory 132 MB
+  g6: slowest turn 1994 ms, preview 6803 ms, memory 126 MB
+4 searches at once: 220 turns; steps g4 17401, g6 17030, lost 2.1% (by turns 6.3%)
+  g4: slowest turn 1995 ms, preview 6803 ms, memory 125 MB
+  g6: slowest turn 1993 ms, preview 6842 ms, memory 121 MB

@@ -1,0 +1,175 @@
+g6's engine files (candidate/build/g6.patch on Salamence v1.6, 8b0896f8a) against Salamence's own at 1a6589c981, its v1.8 candidate. Left side and '-' are theirs, '+' ours.
+search.rs, big.rs and net.rs: the same files, byte for byte (b02809cf 7d25d60c 794bc941).
+What is different is meant: ours has not their look share (look, lshare), not their repair of forgotten turns, and takes the network's file by its path instead of the word 'wide'; their default network is v17's, ours v15's (every match names its network). The test of the second opinion stands in main.rs in ours, in player.rs in theirs.
+--- theirs/player.rs
++++ g6/player.rs
+@@ -21,22 +21,18 @@
+ /// The second opinion's network, with 8-bit weights or not whatever the others have.
+ fn top_net(eight: bool, path: &str) -> &'static Net { let was = crate::big::EIGHT.get(); crate::big::EIGHT.set(eight); let n = net(path); crate::big::EIGHT.set(was); n }
+ 
+-pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub grid: bool, pub wide: Option<(&'static Net, Store)>, pub look: Option<(&'static Net, Store)>, pub lshare: f32, pub top: Option<(&'static Net, Store)>, pub belief: Belief, pub habit: Option<Habit>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
++pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub grid: bool, pub wide: Option<(&'static Net, Store)>, pub top: Option<(&'static Net, Store)>, pub belief: Belief, pub habit: Option<Habit>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
+ impl Sal {
+     pub fn new(spec: &str, seed: u64) -> Sal {
+         let mut it = spec.split(':'); it.next();
+-        // w8=1: 8-bit weights for every network; w8=battle: for the battle network only
+-        let all = spec.split(':').any(|x| x == "w8=1") || std::env::var("SAL_EIGHT").map_or(false, |x| x != "0");
+-        crate::big::EIGHT.set(all || spec.split(':').any(|x| x == "w8=battle"));
+-        let battle = net(it.next().expect("a network"));
+-        crate::big::EIGHT.set(all);
+-        let mut s = Sal { net: battle, p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, grid: false, wide: None, look: None, lshare: 0.3, top: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
++        crate::big::EIGHT.set(spec.split(':').any(|x| x == "w8=1") || std::env::var("SAL_EIGHT").map_or(false, |x| x != "0"));
++        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, grid: false, wide: None, top: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
+         s.p.time = Duration::from_millis(100);
+         for kv in it {
+             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
+             let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
+             match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
+-                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "look" => s.look = Some((net(v), Store::new())), "lshare" => s.lshare = f(), "top" => s.top = Some((top_net(spec.split(':').any(|x| x == "t8=1"), match v { "own" => concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin"), "wide" => concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v18-wide.bin"), _ => v }), Store::new())), "tw" => s.p.tw = f(), "tc" => s.p.tc = f() > 0.0, "tk" => s.p.tk = f(), "td" => s.p.td = f() as usize, "tm" => s.p.tm = f() > 0.0, "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "pn" => s.p.pn = f() as usize, "pvgrid" => s.grid = f() > 0.0, "w8" => (), "t8" => (), "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
++                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "top" => s.top = Some((top_net(spec.split(':').any(|x| x == "t8=1"), if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "tw" => s.p.tw = f(), "tc" => s.p.tc = f() > 0.0, "tk" => s.p.tk = f(), "td" => s.p.td = f() as usize, "tm" => s.p.tm = f() > 0.0, "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "pn" => s.p.pn = f() as usize, "pvgrid" => s.grid = f() > 0.0, "w8" => (), "t8" => (), "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
+         }
+         s.belief.odds[3] = (1.0 - s.belief.odds[0] - s.belief.odds[1] - s.belief.odds[2]).max(0.0);
+         s
+@@ -61,7 +57,7 @@
+     fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+         let mut p = self.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12; p.time = Duration::from_millis(200);
+         let (n, st, w) = match self.wide.as_mut() { Some((n, st)) if !self.grid => (*n, st, None), w => (self.net, &mut self.st, w.map(|(n, st)| (*n, st))) };
+-        let f = crate::preview::preview(n, st, &[(1.0, *b)], side, Duration::from_millis(self.pv), &p, self.psub, self.r.next_u64(), None, self.habit.as_ref(), w, self.look.as_mut().map(|(n, st)| (self.lshare, &**n, st)));
++        let f = crate::preview::preview(n, st, &[(1.0, *b)], side, Duration::from_millis(self.pv), &p, self.psub, self.r.next_u64(), None, self.habit.as_ref(), w);
+         crate::preview::take(&f.mix, self.pfloor, &mut self.r)
+     }
+     fn observe(&mut self, _: &Battle, _: usize, c: Choice) { for m in std::mem::take(&mut self.seen) { self.belief.saw(&[(1.0, &m)], |x| *x == c) } }
+@@ -69,30 +65,3 @@
+     fn last_value(&self) -> Option<f32> { self.last }
+ }
+ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> { if spec.starts_with("sal:") { Box::new(Sal::new(spec, seed)) } else { vgc::search::player::from_spec(spec, seed) } }
+-
+-#[cfg(test)]
+-mod tests {
+-    /// The second opinion changes nothing but what it is asked for: without a share and without menus the play is the same.
+-    #[test]
+-    fn a_second_opinion_without_a_share_changes_nothing() {
+-        use super::*; use crate::search::Search;
+-        let n = |x: &str| format!("{}/nets/{x}.bin", env!("CARGO_MANIFEST_DIR"));
+-        let teams = vgc::team::parse_team_file(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/teams/dev.txt")).unwrap()).unwrap();
+-        let mut b = Battle::new([&teams[0].1, &teams[1].1]);
+-        let o = crate::preview::options(6); b.team_preview(&mut vgc::sim::Ctx::new(&mut Xoshiro::new(3)), [o[0], o[1]]);
+-        let run = |w: &str| { let mut s = Sal::new(&format!("sal:{}:steps=60:top=own{w}", n("v17-battle")), 1); let mut p = s.p.clone(); p.types = [0.0; 3];
+-            let mut z = Search::new(s.net, &mut s.st, p, 5); let (n, st) = s.top.as_mut().unwrap(); z.top = Some((*n, st)); let f = z.run(&[(1.0, b)], 0, None); (f.value, f.mix.iter().map(|x| x.1).collect::<Vec<_>>()) };
+-        let plain = { let mut s = Sal::new(&format!("sal:{}:steps=60", n("v17-battle")), 1); let p = s.p.clone(); let f = Search::new(s.net, &mut s.st, p, 5).run(&[(1.0, b)], 0, None); (f.value, f.mix.iter().map(|x| x.1).collect::<Vec<_>>()) };
+-        assert_eq!(run(":tw=0:tm=0"), plain);
+-        let with = run(":tw=0.5"); assert_ne!(with, plain); assert!(with.0 > 0.0 && with.0 < 1.0);
+-    }
+-    /// `w8=battle` rounds the battle network alone: the same file is a different network from `w8=1`'s only for the others.
+-    #[test]
+-    fn eight_bits_for_the_battle_network_only() {
+-        let n = |x: &str| format!("{}/nets/{x}.bin", env!("CARGO_MANIFEST_DIR"));
+-        let of = |w: &str| { let s = super::Sal::new(&format!("sal:{}:pvnet={}{w}", n("v17-battle"), n("v17-battle")), 1); (s.net as *const _ as usize, s.wide.unwrap().0 as *const _ as usize) };
+-        let (none, battle, all) = (of(""), of(":w8=battle"), of(":w8=1"));
+-        assert_eq!(none.0, none.1); assert_eq!(battle.1, none.1); assert_eq!(all.0, all.1); assert_eq!(battle.0, all.0);
+-        if std::is_x86_feature_detected!("avx512vnni") && std::is_x86_feature_detected!("avx512bw") { assert_ne!(battle.0, battle.1); }
+-    }
+-}
+--- theirs/main.rs
++++ g6/main.rs
+@@ -2,7 +2,7 @@
+ //! it: `harness/engine_player.js` with `path=.../salamence`. The harness follows the battle; `vgc::position` turns its
+ //! state into full positions with the hidden sets drawn from what is known; Salamence decides.
+ //!
+-//! $SAL_NET: the network (default: `nets/v17-battle.bin` by the binary's crate). $SAL_SET: `key=value:...` as in `player.rs`.
++//! $SAL_NET: the network (default: `nets/v15-battle.bin` by the binary's crate). $SAL_SET: `key=value:...` as in `player.rs`.
+ use salamence::{past::{self, Past}, player::Sal, preview, search::*};
+ use serde_json::Value;
+ use std::collections::HashMap;
+@@ -105,7 +105,7 @@
+         let wide = self.s.wide.as_mut().map_or(false, |(n, st)| preview::quick(n, st, if self.s.grid { &w[..1] } else { &w }, left));
+         let (n, st, x) = match self.s.wide.as_mut() { Some((n, st)) if wide && !self.s.grid => (*n, st, None), x => (self.s.net, &mut self.s.st, x.filter(|_| wide).map(|(n, st)| (*n, st))) };
+         let left = Duration::from_millis(ms.saturating_sub(60)).saturating_sub(t0.elapsed());
+-        let f = preview::preview(n, st, &w, me, left, &p, 0, self.r.next_u64(), past.as_ref(), self.s.habit.as_ref(), x, self.s.look.as_mut().map(|(n, st)| (self.s.lshare, &**n, st)));
++        let f = preview::preview(n, st, &w, me, left, &p, 0, self.r.next_u64(), past.as_ref(), self.s.habit.as_ref(), x);
+         let c = preview::take(&f.mix, self.s.pfloor, &mut self.r);
+         let ix = &v[0].1.source_index[1 - me]; let six = list(&self.state, 1 - me).iter().map(name).collect();
+         if self.theirs.len() > 40 { self.theirs.remove(0); }
+@@ -142,8 +142,6 @@
+         let open = fitting(&b, me, &opts);
+         let odd = open.is_empty();
+         let open = if odd { b.legal_choices(me, false) } else { open };
+-        // a new turn: what was expected of an earlier one has been reported back by now, or never will be
+-        if b.request == RequestKind::Move { if let Some(g) = self.games.get_mut(game) { g.last = None } }
+         if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), text))); }
+         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
+         let mut p = self.s.p.clone(); p.steps = 0;
+@@ -158,8 +156,8 @@
+         if let Some((n, st)) = self.s.top.as_mut() { z.top = Some((*n, st)) }
+         let past = self.state.get("oppOpenings").filter(|_| self.past).map(Openings::from_json); z.past = past.as_ref();
+         let f = z.run(&w, me, Some(&ok));
+-        // only a turn's own choice is reported back, when the next turn begins: a replacement in between must not wipe it
+-        if b.request == RequestKind::Move && !f.types.is_empty() { g.last = Some((1 - me, w.clone(), f.types.clone())) }
++        // only a turn's own choice is reported back
++        g.last = if b.request == RequestKind::Move && !f.types.is_empty() { Some((1 - me, w.clone(), f.types.clone())) } else { None };
+         let c = take(&f.mix, self.s.floor, &mut self.r);
+         let mut l: Vec<_> = f.mix.iter().zip(&f.each).filter(|x| x.0 .1 > 0.005).collect(); l.sort_by(|a, b| b.0 .1.total_cmp(&a.0 .1));
+         let pol: Vec<String> = l.iter().map(|((c, p), v)| format!("{{\"choice\":\"{}\",\"p\":{p:.3},\"v\":{v:.3}}}", text(c))).collect();
+@@ -201,7 +199,7 @@
+ /// Takes Imprison's seal off our moves. Showdown hides a true seal from our last active Pokémon: it then refuses the move and asks again.
+ fn unseal(b: &mut Battle, me: usize) { for slot in 0..2 { if let Some(m) = b.mon_mut(Pos::new(1 - me, slot)) { m.vol.imprison = false } } }
+ fn main() {
+-    let path = std::env::var("SAL_NET").unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v17-battle.bin").into());
++    let path = std::env::var("SAL_NET").unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin").into());
+     let set = std::env::var("SAL_SET").unwrap_or_default();
+     let seed = std::env::var("SAL_SEED").ok().and_then(|x| x.parse().ok()).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
+     let num = |k: &str, d: usize| set.split(':').find_map(|x| x.strip_prefix(k)).map_or(d, |x| x.parse().unwrap());
+@@ -232,6 +230,18 @@
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    /// The second opinion changes nothing but what it is asked for: without a share and without menus the play is the same (Salamence's test, here because the build runs these).
++    #[test]
++    fn a_second_opinion_without_a_share_changes_nothing() {
++        let n = |x: &str| format!("{}/nets/{x}.bin", env!("CARGO_MANIFEST_DIR"));
++        let teams = vgc::team::parse_team_file(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/teams/dev.txt")).unwrap()).unwrap();
++        let mut b = Battle::new([&teams[0].1, &teams[1].1]);
++        let o = preview::options(6); b.team_preview(&mut vgc::sim::Ctx::new(&mut Xoshiro::new(3)), [o[0], o[1]]);
++        let run = |w: &str| { let mut s = Sal::new(&format!("sal:{}:steps=60{w}", n("v15-battle")), 1); let p = s.p.clone();
++            let mut z = Search::new(s.net, &mut s.st, p, 5); if let Some((n, st)) = s.top.as_mut() { z.top = Some((*n, st)) } let f = z.run(&[(1.0, b)], 0, None); (f.value, f.mix.iter().map(|x| x.1).collect::<Vec<_>>()) };
++        let plain = run(""); assert_eq!(run(":top=own:tw=0:tm=0"), plain);
++        let with = run(":top=own:tw=0.25"); assert_ne!(with, plain); assert!(with.0 > 0.0 && with.0 < 1.0);
++    }
+     /// The worlds' share with one turn of sleep less is a third, whether or not `vgc::position` draws the length too.
+     #[test]
+     fn a_third_of_the_worlds_wake_a_turn_early() {
+@@ -261,7 +271,7 @@
+             assert!(t.state["options"][0].as_array().unwrap().iter().any(|x| x == best), "{say}"); assert!(say.contains(" mended"), "{say}");
+         }
+     }
+-    /// The same with an ally beside: the sealed slot has one move left, which our guess at theirs seals too, and the ally's choice must be allowed as well. (Garchomp's test.)
++    /// The same with an ally beside: the sealed slot has one move left, which our guess at theirs seals too, and the ally's choice must be allowed as well.
+     #[test]
+     fn the_request_overrules_a_seal_beside_an_ally() {
+         let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
+@@ -275,25 +285,6 @@
+             let (a, b) = best.split_once(", ").unwrap(); assert!(options[0].contains(&a) && options[1].contains(&b), "{say}"); assert!(say.contains(" mended"), "{say}");
+         }
+     }
+-    /// A replacement between two turns (one of ours fell or left) must not wipe what was expected of the turn: the belief still learns from it.
+-    #[test]
+-    fn a_replacement_does_not_forget_the_turn() {
+-        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin:learn=1:people=ladder:ph=0.6:cap=0.5")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
+-        let mon = |sp: &str, slot: Option<u8>, hp: u8, item: &str, moves: [&str; 4]| serde_json::json!({"species": sp, "active": slot, "hpPercent": hp, "fainted": hp == 0, "status": "", "item": item, "moves": moves, "volatiles": []});
+-        let state = |request: &str, hp: u8, options: Value| serde_json::json!({"side": 0, "request": request, "turn": 3, "options": options, "sides": [
+-            {"pokemon": [mon("Incineroar", Some(0), hp, "sitrusberry", ["Flare Blitz", "Knock Off", "Parting Shot", "Protect"]), mon("Garchomp", Some(1), 100, "lifeorb", ["Dragon Claw", "Earthquake", "Poison Jab", "Protect"]),
+-                mon("Rillaboom", None, 100, "assaultvest", ["Fake Out", "Grassy Glide", "Wood Hammer", "High Horsepower"]), mon("Farigiraf", None, 100, "colburberry", ["Psychic", "Helping Hand", "Protect", "Trick Room"])]},
+-            {"pokemon": [mon("Sneasler", Some(0), 100, "whiteherb", ["Fake Out", "Close Combat", "Dire Claw", "Protect"]), mon("Kingambit", Some(1), 100, "blackglasses", ["Kowtow Cleave", "Iron Head", "Sucker Punch", "Protect"])]}]});
+-        t.state = state("move", 100, serde_json::json!([["move 1 1", "move 1 2", "move 4"], ["move 1 1", "move 1 2", "move 4"]]));
+-        t.go(200, "x").unwrap();
+-        let n = t.games["x"].last.as_ref().expect("a turn is remembered").1.len();
+-        t.state = state("switch", 0, serde_json::json!([["switch 3", "switch 4"], ["pass"]]));
+-        t.state["forceSwitch"] = serde_json::json!([true, false]);
+-        let say = t.go(200, "x").unwrap(); assert!(say.contains("bestmove switch "), "{say}"); assert!(say.contains("info sims"), "{say}");
+-        assert_eq!(t.games["x"].last.as_ref().expect("still remembered after the replacement").1.len(), n);
+-        let was = t.games["x"].belief.odds; t.saw("x", &["move:closecombat", "move:kowtowcleave"]);
+-        assert!(t.games["x"].belief.odds != was, "the turn taught nothing"); assert!(t.games["x"].last.is_none());
+-    }
+     /// A lock remembered wrongly must not lead to a choice Showdown refuses: its request decides.
+     #[test]
+     fn the_request_overrules_a_wrong_lock() {
