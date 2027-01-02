@@ -1653,3 +1653,4 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision:** go for `second1` (16,000 games, tracks 2 to 5) as soon as the last check, 240 whole simulator games without the second opinion, ends as the same games. Expected end about 21:00 to 23:00 UTC.
 - **For Jan 3:** the match program changed since the trial on helpers 1 to 8, so a short trial comes again before the strength test.
 - `copy` (fooling test) runs on all ten machines, hourly copies arrive, no failure seen; about 11:00 to 11:30 UTC.
+- **06:33:** the last check ended as the same 240 games (`e5ba9b92c0`); the builder ordered `second1` on tracks 2 to 5 from that commit at 06:33.
