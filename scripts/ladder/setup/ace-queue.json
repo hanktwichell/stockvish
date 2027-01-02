@@ -194,7 +194,49 @@
     "style": "its own",
     "why": "v0.3 went 136-114 with it"
    }
-  ]
+  ],
+  "next": {
+   "version": "metagross-0.6",
+   "from": "Metagross v0.6 takes over from v0.5.1. ",
+   "notes": "Takes over from v0.5.1 on the normal ladder; best of three stays on v0.2, because this version was not tested on open sheets. It goes on with v0.5.1’s memory of opponents.",
+   "queue": [
+    {
+     "file": "team-00.txt",
+     "style": "its own",
+     "why": "v0.5.1, v0.5 and v0.4 all played 250 games with this team, so the versions can be compared"
+    },
+    {
+     "file": "team-01.txt",
+     "style": "its own",
+     "why": "v0.5 went 128-122 and v0.4 110-140 with it"
+    },
+    {
+     "file": "team-10.txt",
+     "style": "its own",
+     "why": "v0.5 went 57-39 with it before v0.5.1 took over"
+    },
+    {
+     "file": "x-forge-floette-kingambit.txt",
+     "style": "its own",
+     "why": "v0.4 went 138-113 with it"
+    },
+    {
+     "file": "x-garchompz-floette.txt",
+     "style": "its own",
+     "why": "v0.4 went 135-116 with it"
+    },
+    {
+     "file": "x-team-a-fake-out.txt",
+     "style": "its own",
+     "why": "v0.3 went 130-120 with it, and Salamence v1.7 162-90"
+    },
+    {
+     "file": "team-08.txt",
+     "style": "its own",
+     "why": "v0.3 went 136-114 with it"
+    }
+   ]
+  }
  },
  "stockvishbot": {
   "account": "Stockvish Bot",
