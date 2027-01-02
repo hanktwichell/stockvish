@@ -27,7 +27,8 @@
 - **Expected:** 50.8 (50.0 to 51.6), interval ± 0.9; 40% that it passes.
 
 **It starts on Jan 3,** before everything of the reader's (manager, Jan 1, 05:56 UTC), when these are there:
-- [ ] teams counted and drawn once; their sha256 in `pairs.py`
+- [ ] teams counted and drawn once; their sha256 in `pairs.py` (`lab/draw2.sh`, tried on Jan 2 with a date that has no event: nothing counted)
+- [x] who plays what, every command: [`STRENGTH_G4_WHO.md`](STRENGTH_G4_WHO.md)
 - [ ] the list of all 8,000 pairs: none comes back within a memory
 - [ ] a trial on every machine (`strength2try`, development teams, no score)
 - [x] every machine's `g4` program among those of the clean games: `pairs.sh` asks before every unit's first game (`../final/programs.txt`; Jan 1, 23:22)
