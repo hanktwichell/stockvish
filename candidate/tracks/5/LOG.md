@@ -16,3 +16,4 @@
 - Jan 1 18:19 UTC: hourly copies of the unfinished runs started (builder's `hourly.sh`). 18:20: PAGE.md now starts with a handover. Bad news noted there: my commit messages so far name an AI model, against the rules.
 
 - Jan 1 22:30 UTC: the four spare jobs of `switcher2` are all pushed; the fault search runs again from unit 2418.
+- Jan 2 01:41 UTC: the machine restarted. No unit was lost (2426 had just finished). Fault search started again with the same command; units up to 2426 pushed.
