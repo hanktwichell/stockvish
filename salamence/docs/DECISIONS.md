@@ -451,3 +451,12 @@ entry that overturns one names it.
 - Why: by D95's rule: 1,286 wins of 2,400 against v1.7's 1,227 on the same games (+2.46 [-0.00, +4.92]), no fault. With the simulator's 52.0% ± 0.7 it is better in two separate tests; part of the Showdown difference may be the repair. Release note in HANDOFF.md.
 - What: handed to the integrator for the normal ladder (D58); start not yet confirmed. Best of three stays with v1.7 until v1.8 is tested there. `teams/final5.txt` and `results/v18-final5` stay off main until Garchomp's draw is done (about 02:00 UTC Jan 3).
 - Decided: session, by the rule and the owner's standing instruction.
+
+## D97. The rule for v1.8 on best of three (Jan 2, 14:09, before any of its games)
+- What: v1.8 against v1.7, 2,000 sets, open sheets, `teams/final5.txt`, seed `bo3e`, one look. At least half of the sets and no fault of its own: v1.8 takes best of three over; otherwise v1.7 stays.
+- Why: as for v1.7 (D78).
+- Decided: session.
+
+## D98. v1.8 is on the normal ladder (Jan 2, 15:00). Completes D96 and D93
+- What: the integrator started v1.8 in v1.7's place after 16 practice games without a fault; merged on main as `a1ada2bc33` without `final5.txt` and `results/v18-final5`.
+- Decided: done by the integrator, under D58.
