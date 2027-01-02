@@ -1695,3 +1695,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision 2:** decided separately, because the rule spoke only of the strength test. Conditions, written before cleanu was complete or read: (A) cleanu's 800 games hold by their own rule; (B) the slow first preview after a boot is shown with the old harness too, by Jan 4, 24:00 UTC; (C) the unseen trial with the frozen build has no fault and nothing too slow; (D) the final report names both sealing tests and that the strength test had no repair. If A, B or C fails, the repair stays out.
 - **Likely cause, not proven:** the machine had just booted and this script has no warm-up; the match scripts have one.
 - **Corrected:** the builder's "acts only after a refusal" is wrong. told.js also marks moves already shown or on the open sheet; 3 of the 5 games that differ in 1,500 stub games had no refusal. That the strength result carries over is an argument (same program file, rare cases), not a measurement.
+
+## 2027-01-02 13:33: condition B for the repair in the frozen build holds
+
+- **Question (builder):** is it shown that the old harness too has slow first previews after a cold start? Its fresh cold start missed its line (915 and 925 ms slower, 1,000 needed).
+- **Evidence (checked by me, builder's `76a5fc8a56`):** starts.csv recounted: 1,912 starts of the old harness, 1,906 with a next game, middle 62 ms slower, 99% at most 529, six starts at least 1,000 ms slower (units 827, 831, 1401), slowest first counted preview 7,039 ms. Raw file of unit 1401 opened: warm-up previews 8,146 and 8,155 ms; it was played before told.patch existed (Jan 2, 07:27).
+- **Decision:** B holds by unit 1401, because the condition named a warm-up line on disk OR a fresh cold start. No second try.
+- **Weak sides:** the fresh start is not met and stays so in the record; the boot before unit 1401 is inferred (73 s); that this was the cause on helper 4 in the sealing test is not shown.
+- **Still open for the repair in the frozen build:** A (800 clean games with tiles, 7 of 8 units in) and C (the unseen trial). Asked: proof that every start in the final test goes through the warm-up.
+- **Else:** 1,200 clean games without tiles hold (no harm; no refusal came up). copy: nine of ten parts done, unread.

@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2027-01-02 12:08 UTC (strength test without the repair, old harness; the freeze has four conditions; copy ends about 13:00; second1 about 21:00-21:30)
+Updated: 2027-01-02 13:33 UTC (condition B for the repair holds; copy waits for helper 6; second1 about 21:00-21:30)
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 **Since then (Jan 2, 12:15 UTC):** running: `second1` (`g6` = `g4` with a second opinion, against `g4`, 16,000 games, to about 21:00-21:30) and the last two parts of `copy` (to about 13:00); the manager recounts both. If `g6` holds and is recounted in time it plays the one strength test, otherwise `g4`; old harness either way, because the repair for repeated refusals (told.patch) failed its sealing test on preview time. Whether the frozen build gets the repair has four conditions (LOG.md, Jan 2, about 12:10). Right after the draw on Jan 3: tell Salamence's session and the integrator.
