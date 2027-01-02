@@ -1,0 +1,224 @@
+|t:|1798873483
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2392
+|player|p2|Opponent|backersf|2118
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798873492
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798873494
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Gholdengo
+|-immune|p1b: Gholdengo
+|move|p2a: Sylveon|Hyper Beam|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798873497
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Gholdengo|Make It Rain|p2a: Sylveon|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Sylveon|1
+|-damage|p2a: Sylveon|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Sylveon
+|-damage|p1b: Gholdengo|148/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798873498
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|3
+|
+|t:|1798873501
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Sneasler|Close Combat|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798873504
+|switch|p1a: Gholdengo|Gholdengo, L50|148/164
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|-heal|p1a: Gholdengo|158/164|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798873507
+|move|p2a: Salamence|Hyper Voice|p1a: Gholdengo|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Gholdengo|128/164
+|-damage|p1b: Rillaboom|45/207
+|move|p2b: Sneasler|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Rillaboom
+|move|p1a: Gholdengo|Make It Rain|p2a: Salamence|[spread] p2a,p2b
+|-damage|p2a: Salamence|48/100
+|-enditem|p2b: Sneasler|Focus Sash
+|-damage|p2b: Sneasler|1/100
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|112/164|[from] item: Life Orb
+|
+|-heal|p2b: Sneasler|6/100|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|122/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798873507
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|turn|6
+|
+|t:|1798873512
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Raichu|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|138/172
+|
+|-heal|p1a: Arcanine|148/172|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798873515
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Arcanine|Head Smash|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|-heal|p1a: Arcanine|158/172|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798873517
+|switch|p2a: Sneasler|Sneasler, L50, F|6/100
+|turn|8
+|
+|t:|1798873520
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Sneasler|Fake Out|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798873523
+|switch|p1b: Gholdengo|Gholdengo, L50|122/164
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Arcanine|Extreme Speed|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|upkeep
+|
+|t:|1798873523
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|turn|10
+|
+|t:|1798873525
+|move|p2a: Sneasler|Protect||[still]
+|-fail|p2a: Sneasler
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798873528
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Arcanine|Extreme Speed|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Raichu|Zap Cannon|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798873530
+|move|p1a: Arcanine|Extreme Speed|p2b: Basculegion
+|-immune|p2b: Basculegion
+|move|p1b: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|StockvishSalamence
