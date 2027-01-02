@@ -5,7 +5,7 @@ broke = []; kinds = collections.Counter()      # cleanh: units with the developm
 for u in US:
     with tarfile.open(f'{D}/{J}.{u}.txz') as z:
         m = json.load(z.extractfile(f'{u}/match.json')); rd = lambda k: [json.loads(l) for x in z.getnames() if x.startswith(f'{u}/{k}.') and x.endswith('.jsonl') for l in z.extractfile(x).read().decode().splitlines()]; g, b = rd('games'), rd('begun'); err = [z.extractfile(x).read().decode() for x in z.getnames() if x.startswith(f'{u}/err.')]
-    assert (m['job'], m['unit'], m['sheets']) == (J, u, 'cts' if u % 2 else 'ots') and m['seed'] not in seeds and m['new'] == m['old'], u; seeds.add(m['seed']); same.add(json.dumps([m['new'][0], m['new'][2], m['ms'], m['again'], m['pairs'], m['teams'] if J not in ('cleanh', 'cleanq') else 'by unit'])); prog[m['new'][1]][m['sheets']].append(u); run[m.get('runner', 'before Dec 29, 10:18')] += 1
+    assert (m['job'], m['unit'], m['sheets']) == (J, u, 'cts' if u % 2 else 'ots') and m['seed'] not in seeds and m['new'] == m['old'], u; seeds.add(m['seed']); same.add(json.dumps([m['new'][0], m['new'][2], m['ms'], m['again'], m['pairs'], m['teams'] if J not in ('cleanh', 'cleanq', 'cleant') else 'by unit'])); prog[m['new'][1]][m['sheets']].append(u); run[m.get('runner', 'before Dec 29, 10:18')] += 1
     kinds[m['teams'] + (' (dev)' if u % 4 in (1, 2) else ' (wide)')] += 1
     assert sorted((x['pair'], x['g']) for x in g) == [(a, c) for a in range(m['pairs']) for c in (0, 1)], (u, len(g))
     warm = sum(e.count('warm-up:') for e in err); told = collections.Counter(w for e in err for l in e.splitlines() if l.startswith('info sims') for w in ('mended', 'odd') if l.endswith(' ' + w)); other = sum(1 for e in err for l in e.splitlines() if l.strip() and not l.startswith(('warm-up:', 'info sims', 'bestmove ', 'policy '))); s = collections.Counter((x['pair'], x['g']) for x in b if 'died' not in x); broke += [(u, x) for x in b if 'died' in x]
@@ -16,6 +16,6 @@ for u in US:
         top['move'] = max(top['move'], *x['slow']); top['preview'] = max(top['preview'], *x['slowPv'])
         if max(x['slow']) > 3000 or max(x['slowPv']) > 8000: over.append((u, x['pair'], x['g'], x['slow'], x['slowPv']))
 assert len(same) == 1, same
-if J in ('cleanh', 'cleanq'): print(len(US), 'units; teams', dict(kinds))
+if J in ('cleanh', 'cleanq', 'cleant'): print(len(US), 'units; teams', dict(kinds))
 print(same.pop()); print(dict(n)); print('trouble:', dict(t) or 'none'); print('slowest ms:', dict(top), '| over 3 s a move or 8 s a preview:', over or 'none'); print('the runner broke by itself (a fault):', broke or 'never'); print('runner:', dict(run))
 for p, v in prog.items(): print('program', p, {k: f'{len(l)} units {l}' for k, l in v.items()})
