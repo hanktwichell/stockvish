@@ -55,6 +55,8 @@ Running since January 2, 2027: Metagross v0.6 (`5a9042b7`) against Dragonite v1.
 
 Metagross v0.6 is v0.5.1 with a new network: the same design and size, trained from scratch on 900,000 of its own games instead of 600,000. In its own tests that network won 51.2% (± 0.9) against the old one at equal steps, so expect a small difference.
 
+- **Dragonite v1.17 beat Metagross v0.6 1,292-958 (Metagross 42.6% ± 2.1) with closed sheets.** v0.5.1 had won 41.8%, so the gain is within chance. See `results/metagross31/RESULTS.md`.
+
 ## Metagross v0.5.1 against the newest versions, closed sheets, without AMX
 
 Played January 1 and 2, 2027: Metagross v0.5.1 (`8b60c72b`) against Dragonite v1.17 (`9b7b26e7`), Salamence v1.7 (`a8775b4b`) and Tyranitar v1.14 (`fa6ba893`), 2,250 games with closed sheets each, played like the rounds below.
