@@ -6,7 +6,7 @@ W=$1; ME=$2; JOB=$3; FROM=$4; TO=$5; H=$(cd "$(dirname "$0")" && pwd); . $H/ours
 hub() { [ "$ME" = none ] && { echo "$*"; return; }; python3 $H/../lab/swarm/hub.py $W $ROOT $ME $ME "$@"; }; die() { hub status "final $JOB: FAILED, $*"; exit 1; }
 if [ "$FINAL_TEST" = 1 ]; then SEED=final-1-$JOB; echo "f781c77b46fae4e9361f2d1cfe0abd7d212da9b1ab7115939b19fb541df81ee1  $TEAMS" | sha256sum -c - > /dev/null 2>&1 || die "not the locked teams"; [ $P = 100 ] || die "a unit has 100 pairs"; G=$W/final1/$JOB; T=; else SEED=trial-$JOB; TEAMS=${TEAMS:-$V/m02/metagross/teams/dev.txt}; G=$W/final1.trial/$JOB; T=trial.; fi
 mkdir -p $G $W/logs $W/keep; exec 9> $W/lock; flock -w 30 9 || { echo "already running"; exit 1; }; rm -f $W/hub.index.lock
-grep -q amx_tile /proc/cpuinfo && grep -q avx512_vnni /proc/cpuinfo || die "another processor: no AMX or no VNNI"
+{ grep -q amx_tile /proc/cpuinfo || [ "$OLDER" = 1 ]; } && grep -q avx512_vnni /proc/cpuinfo || die "another processor: no AMX or no VNNI"
 BASIC=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own; BOOK=$V/book/book.json; N=data/candidates; TYR=${TYR:-t113}
 MOVER=${BASIC//:/,},pvgrid=1
 echo "f96b90e93154e84b85842cfc282e4ac9c28a0ea5cabfdb1397f9bf851f0d752e  $BOOK" | sha256sum -c - > /dev/null 2>&1 || die "book is another one"
@@ -28,10 +28,11 @@ case $JOB in
   met-closed) D=m03; B_SPEC=eng:$MS:cts:pv=8000:ad:mem=MEM:bk:own:tp=$BOOK:path=$G/metagross.sh; printf '#!/bin/bash\nexport MG_SET=belief=1:blind=0.3:past=1:own=1:recall=1 MG_BOOK=%s\nexec %s "$@"\n' $BOOK $V/m03/metagross/target/release/metagross-engine > $G/metagross.sh; chmod +x $G/metagross.sh;;
   met-open) D=m03; B_SPEC=eng:$MS:ots:pv=8000:ad:path=$V/m03/metagross/target/release/metagross-engine;;
   *) die "no job";; esac
-unset SAL_NET SAL_SET SAL_NOTILES MG_NOTILES MG_SET MG_NET MG_BOOK TYR_TURN TYR_LADDER; c64=$V/v16/salamence/nets/v15-battle.bin; [ "$(sha256sum $c64 | cut -c1-8)" = 46a47ab6 ] || die "Salamence's network"
+unset SAL_NET SAL_SET SAL_NOTILES MG_NOTILES MG_SET MG_NET MG_BOOK TYR_TURN TYR_LADDER; c64=$V/v16/salamence/nets/v15-battle.bin; [ "$OLDER" = 1 ] || [ "$(sha256sum $c64 | cut -c1-8)" = 46a47ab6 ] || die "Salamence's network"
 export OLD_NET=$c64 OLD_SET=$BASIC OLD_BIN=$V/v16/salamence/target/release/salamence-engine
+[ "$OLDER" != 1 ] || { . $H/older.sh; older ${JOB%-*} $s; }      # a rehearsal without the four (older.sh)
 export A=$V/$CDIR/engine CAND B=$V/$D/engine REF=$V/m02/engine A_KEY=new B_KEY=old A_SPEC B_SPEC SHOWDOWN_DIR=$V/sd/pokemon-showdown TEAMS PAIRS=$P BLOCK=50 LOGS=1 ENGINE_DEBUG=1 ENGINE_STDERR=1
-case $D in v16) bins="$OLD_BIN";; d1141|d115) bins="$V/$D/engine/target/release/engine $V/$([ $D = d115 ] && echo s16e || echo s16d)/salamence/target/release/salamence-engine";; t1*) bins=$V/$D/tyranitar/ladder/target/release/tyranitar-engine;; m03) bins=$V/m03/metagross/target/release/metagross-engine;; esac
+case $D in s13|d112|t19|m02) ;; v16) bins="$OLD_BIN";; d1141|d115) bins="$V/$D/engine/target/release/engine $V/$([ $D = d115 ] && echo s16e || echo s16d)/salamence/target/release/salamence-engine";; t1*) bins=$V/$D/tyranitar/ladder/target/release/tyranitar-engine;; m03) bins=$V/m03/metagross/target/release/metagross-engine;; esac
 for f in $NEW_BIN $bins; do [ -x $f ] || die "not built: $f"; done; whole "$A_SPEC" $V/$CDIR; whole "$B_SPEC" $V/$D; sum() { sha256sum "$@" | cut -c1-8 | tr '\n' ' ' | sed 's/ $//'; }
 harness() { python3 $M/harness.py "$@" | tr '\n' ' ' | sed 's/ $//'; }; head=$(git -C $V/$D rev-parse HEAD); hub status "final $T$JOB: starts, units $FROM to $TO, ours $(sum $NEW_BIN), $D ${head:0:9} $(sum $bins)"
 export CLOCK=$G/clock.$FROM.jsonl; python3 $M/clock.py $CLOCK 9>&- & CW=$!; trap "kill $CW 2>/dev/null" EXIT; sleep 1      # notes when the machine stands still, knowing no score; such a pair is void and played again (../match/pairs.js)
@@ -41,7 +42,7 @@ import sys, json, os
 f, job, u, k, seed, p, net, prog, st, head, bins, teams, run, me, hs = sys.argv[1:]; V = os.environ['A'].rsplit('/', 2)[0]
 json.dump(dict(job=job, unit=int(u), build=os.environ['CAND'], sheets=k, seed=seed, pairs=int(p), net=net, program=prog, set=st, opponent=head, opponent_programs=bins, teams=teams, runner=run, harness=hs.split(), machine=me.split('/')[-1], a_spec=os.environ['A_SPEC'].replace(V, 'V'), b_spec=os.environ['B_SPEC'].replace(V, 'V'), old_set=os.environ['OLD_SET'], tyr_trust=os.environ.get('TYR_TRUST')), open(f, 'w'))
 P
-  ask=$(python3 $H/read.py $o/match.json check $([ "$FINAL_TEST" = 1 ] || echo trial) 2>&1) || die "unit $u: the reader wouldn't take it, nothing played: $(echo "$ask" | tail -1)"; case $ask in *"real test would end here") hub status "$ask";; esac
+  ask=$(python3 $H/read.py $o/match.json check $([ "$FINAL_TEST" = 1 ] || { [ "$OLDER" = 1 ] && echo older || echo trial; }) 2>&1) || die "unit $u: the reader wouldn't take it, nothing played: $(echo "$ask" | tail -1)"; case $ask in *"real test would end here") hub status "$ask";; esac
   for t in 1 2 3; do [ "$(cat $o/games.*.jsonl 2>/dev/null | wc -l)" -ge $((2 * P)) ] && break; seq 0 1 | OUT=$o SEED=$SEED-$u xargs -P 2 -I{} sh -c "b='$o/begun.{}.jsonl'; while n=\$(cat \$b 2>/dev/null | wc -l); node '$M/pairs.js' {} 2 2>> '$o/err.{}.log'; r=\$?; [ \$r = 75 ]; do :; done; [ \$r = 0 ] || python3 '$M/died.py' \$b \$n \$r; exit \$r" > $W/logs/f1.$JOB.$u.txt 2>&1 9>&-; done
   [ "$(cat $o/games.*.jsonl | wc -l)" = $((2 * P)) ] || die "unit $u: $(tail -c 300 $W/logs/f1.$JOB.$u.txt $o/err.*.log | tr '\n' ' ')"
   cp $CLOCK $o/clock.jsonl; python3 $M/hunt.py unit $o $s > $W/logs/f1.$JOB.unit.txt 2>&1 || die "unit $u: $(tail -1 $W/logs/f1.$JOB.unit.txt)"

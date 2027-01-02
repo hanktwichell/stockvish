@@ -7,11 +7,12 @@ Verdicts: pass, fail or not shown. Intervals are 95%; where games are linked, th
 read.py MATCH.JSON check [trial]: only asks whether the reader will take this unit; play.sh and meet.sh call it before the first game of every unit, so that nothing is played that is refused at the end. In a trial a program file nobody knows is named, not refused.
 """
 import sys, os, json, math, glob, re, tarfile, collections
-D, BAR, TRY = sys.argv[1], sys.argv[2], sys.argv[3:] == ['trial']
+D, BAR, TRY = sys.argv[1], sys.argv[2], sys.argv[3:] in (['trial'], ['older']); OLDER = sys.argv[3:] == ['older']      # older: a trial against older engines in the four's place (older.sh)
 BASIC = 'floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own'
 HERE = os.path.dirname(os.path.abspath(__file__)); OURS = collections.defaultdict(set); [OURS[l.split()[0]].add(l.split()[1]) for l in open(HERE + '/programs.txt') if l.strip() and l[0] != '#']      # the program files of each build
 CAND = re.search(r'^CAND=\$\{CAND:-(\w+)\}$', open(HERE + '/ours.sh').read(), re.M).group(1); builds = set()      # the build set at the freeze
 HARNESS = {l.split()[0]: l.split()[1] for l in open(HERE + '/../match/harness.txt') if l.strip() and l[0] != '#'}; FOES = dict(sal='v16', dra_open='d1141', dra_closed='d115', tyr='t113', met='m03', hab1='s13', hab2='s13', hab4='s13', hab8='s13', hab0='s13', human='m02', rules='m02')      # whose harness an opponent plays through
+if OLDER: FROZEN = dict(sal='c281c101944afd7d0ad973a315e079b50c87b5c4', dra_open='c4dcef458b26f68b84c15c54fca088e4c74f5567', dra_closed='c4dcef458b26f68b84c15c54fca088e4c74f5567', tyr='a47ea9f045a007ec1902784da81d9dc81350bfe3', met='7c52c5f27a45ffd695d1154cf33d42232298de5c'); FOES.update(sal='s13', dra_open='d112', dra_closed='d112', tyr='t19', met='m02')
 PROGRAM = lambda b: OURS[b[:-1] if b and b[-1] == 't' else b]; SECOND = lambda b: ':top=cb68851a:t8=1:tw=0.25' if b and b.startswith('g6') else ''      # g4t is g4's program with another harness; g6 has a second opinion
 FROZEN = dict(sal='8b0896f8ad117529aa256e08ba48906280168b40', dra_open='669ed34fa3804d9d5fa88f9a904460c2aae04f43', dra_closed='30ceec1c2c858c2c729b51198ab9971f480eed33', tyr='b259b8a74de990c1cee66cba4e1f930a700ec943', met='54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c')
 RUN = collections.defaultdict(list); [RUN[l.split()[0]].append(l.split()[1]) for l in open(HERE + '/runners.txt') if l.strip() and l[0] != '#']      # the sums of play.sh's and meet.sh's files, written at the freeze
@@ -50,7 +51,7 @@ def check(job, u, m):
     b = m.get('build'); builds.add(b); assert len(builds) == 1 and (TRY or b == CAND), (job, u, 'another build than the one frozen', builds, CAND); assert m['net'] == 'dcc70495' and m['set'] == BASIC + ':w8=1' + SECOND(b), (job, u, 'not our network or settings')
     x = m['program'] if 'program' in m else m['programs'].split()[0]; assert x in PROGRAM(b) or TRY and x not in {y for k in OURS for y in OURS[k]}, (job, u, 'not a program file of this build (programs.txt)', x); x in PROGRAM(b) or strange.add(x)
     assert TRY or (m['teams'] == TEAMS and m['seed'] == f'final-1-{job}-{u}'), (job, u, 'teams or seed')
-    e, _, s = job.partition('-'); h = [HARNESS.get(b), HARNESS[FOES.get(e) or FOES[f'{e}_{s}']]] if job in UNITS1 else [HARNESS.get(b), HARNESS['v16'] if job == 'nor' else HARNESS.get(b), HARNESS[FOES.get(m['foe'], m['foe'])]]; assert m.get('harness') == h, (job, u, 'another harness (../match/harness.txt)', m.get('harness'), 'not', h)
+    e, _, s = job.partition('-'); h = [HARNESS.get(b), HARNESS[FOES.get(e) or FOES[f'{e}_{s}']]] if job in UNITS1 else [HARNESS.get(b), HARNESS[FOES['sal']] if job == 'nor' else HARNESS.get(b), HARNESS[FOES.get(m['foe'], m['foe'])]]; assert m.get('harness') == h, (job, u, 'another harness (../match/harness.txt)', m.get('harness'), 'not', h)
     if job in UNITS1: assert m['sheets'] == s and m['opponent'] == (FROZEN.get(e) or FROZEN.get(f'{e}_{s}')), (job, u, 'not the frozen opponent', m['sheets'], m['opponent']); assert u <= UNITS1[job] and (TRY or m['pairs'] == 100), (job, u, 'size')
     else: assert set(m['arms']) == {'cand', 'best' if job == 'nor' else 'twin'}, (job, u, 'arms'); assert u <= UNITS2[job] and (TRY or m['games'] == GAMES2[job]), (job, u, 'size'); assert job != 'hab' or m['foe'] == ['hab1', 'hab2', 'hab4', 'hab8', 'hab0', 'hab0', 'hab0', 'hab0'][(u - 1) // 51], (job, u, 'another habit')
 def clean(job, u, x, z, k):
