@@ -291,3 +291,9 @@ Asked at 07:26 to 07:30 ([`../told/README.md`](../told/README.md)).
 Asked at 11:47, because the first form (90 games at full time, helper 7) never met a refusal: the program's own book knew every sealed set ([`../told/WHO.md`](../told/WHO.md)).
 - **Yes, the new form counts as the third condition of 07:29,** from commit `10903eb726`: 450 games on helpers 1, 3, 4, 5 and 7, read once and together, whole outputs pushed. No games added, under 100 first refusals is no pass, one failure means the strength test without the repair, no third form.
 - The log and the final report say that the first form showed nothing. "About 15 repeats with the old harness" is a projection from quick games, not a measurement at full time.
+
+## Jan 2, 12:08: the sealing test has failed; the repair and the frozen build (the manager)
+Asked at 12:07, after the second form failed by its rule (two previews over 8 s on helper 4, 8,218 and 8,233 ms; 242 first refusals, none repeated).
+- **The strength test, its trials and `pairs.py`: without the repair.** No third sealing test.
+- **The build frozen on Jan 8 is decided separately.** The repair is in it only if: **A.** `cleanu`, 800 games, holds by its own rule, read once, today (again for `g6t` if `g6` holds); **B.** by Jan 4, 24:00 UTC, the cause of the slow previews is shown with the old harness: the first preview after a cold start at least 1 s slower than the same program's next warm one, with the list of every start looked at; **C.** the one trial against the four fixed opponents is played with exactly the frozen build, without a fault, nothing over 3 s or 8 s; **D.** the final report names both sealing tests with their outcomes and says that the strength test was played without the repair.
+- If A, B or C fails, it stays out and bar 6 is reported as it then is.

@@ -40,3 +40,6 @@ Report: the line "starts ... programs", the unit's last line, and from helper 7 
     cd /root/st && setsid nohup bash candidate/told/tiles.sh /root/swarm /root/seal2 90 FROM > /root/seal2.txt 2>&1 < /dev/null &
 
 Report: the whole of `/root/seal2/seal.txt` and the last line of `/root/seal2.txt`.
+
+## Result of the second form: FAILS (read once, Jan 2, 12:06 UTC)
+450 games, 724 decisions under a seal, 242 first refusals, **the same move again never**, nothing else refused, no stand-in, illegal move, crash or timeout, slowest move 2,301 ms. **But two previews over 8 s on helper 4** (8,218 and 8,233 ms). By the rule the strength test is played without the repair. Likely the program's start on a machine that had booted 28 seconds before: `seal.js` has no warm-up. Not proven. What has to hold for the repair to be in the frozen build all the same: [`../docs/DECISIONS.md`](../docs/DECISIONS.md), Jan 2, 12:08. Raw and output: `../results/phase1/told/seal2/`.

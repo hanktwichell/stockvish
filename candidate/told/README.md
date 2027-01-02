@@ -1,5 +1,5 @@
 # Refused twice: a hole in bar 6, and its repair (Jan 2)
-**The manager said yes on Jan 2, 07:29, with conditions** ([`../docs/DECISIONS.md`](../docs/DECISIONS.md)): the repair goes into the build of the strength test once 600 clean games with tiles and the sealing test at full time have held ([`WHO.md`](WHO.md)). Until then it is in no build that counts.
+**State, Jan 2, 12:10 UTC: not in the strength test.** The manager's yes of 07:29 had conditions; the sealing test at full time first showed nothing and then failed by its rule, over two previews of 8.2 s on one machine ([`WHO.md`](WHO.md)). Whether the repair is in the build frozen on Jan 8 hangs on three new conditions ([`../docs/DECISIONS.md`](../docs/DECISIONS.md), 12:08).
 
 ## What we found
 The fault search was read again on Jan 2: 431 units, 43,100 games of `g4`, **no fault by our count of then; by the accepted words two games with a fault of ours** (units 621 and 2437). Beside it stand 8 choices that Showdown refused "for something hidden", in 3 games. I read all three by hand:
@@ -35,6 +35,6 @@ What these checks can't show: real time with tiles, and rare things in many game
 
 ## Proposed to the manager (07:30; the answer is stricter, see `DECISIONS.md`)
 1. **The repair goes into the build that plays the strength test** (`g6t`, or `g4t` if `g6` fails), before its trial games on Jan 3. Then the tested build is the one that may be frozen. 600 clean games first (100 take about 20 minutes on a machine: two hours on one, a quarter of an hour on eight).
-2. **`second1` goes on as it is.** Both its sides have the same harness, and the repair touches a turn only after a refusal.
+2. **`second1` goes on as it is.** Both its sides have the same harness, and the repair touches a turn only while Showdown says that a seal or a hidden trap may be in force (corrected on Jan 2, 12:10: I had written "only after a refusal").
 3. **`final/read.py` becomes stricter:** more than one refusal on our side in a game is shown by name, and bar 6 isn't called clean before somebody has read the game. That is the accepted wording, not a change of it.
 4. The fault search's 43,100 games stay good for the program; for the harness the 600 new ones are added.
