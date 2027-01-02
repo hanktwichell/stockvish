@@ -286,3 +286,8 @@ Asked at 07:26 to 07:30 ([`../told/README.md`](../told/README.md)).
 - **Until then the same small form against older engines** (Salamence v1.3, Dragonite v1.12, Tyranitar v1.10, Metagross v0.2): no permission needed (`OLDER=1`, `final/older.sh`).
 - **Refused choices in the final test:** the builder fills in `refused.txt` before any score, the manager checks every line against the game's log before the reader is run.
 - Three refusals in a row after which the referee moves count as written (a stand-in move). 800 clean games and the sealing test as in [`../told/WHO.md`](../told/WHO.md): yes.
+
+## Jan 2, 11:48: a second form of the sealing test (the manager)
+Asked at 11:47, because the first form (90 games at full time, helper 7) never met a refusal: the program's own book knew every sealed set ([`../told/WHO.md`](../told/WHO.md)).
+- **Yes, the new form counts as the third condition of 07:29,** from commit `10903eb726`: 450 games on helpers 1, 3, 4, 5 and 7, read once and together, whole outputs pushed. No games added, under 100 first refusals is no pass, one failure means the strength test without the repair, no third form.
+- The log and the final report say that the first form showed nothing. "About 15 repeats with the old harness" is a projection from quick games, not a measurement at full time.
