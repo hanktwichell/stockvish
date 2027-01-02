@@ -1,12 +1,16 @@
-# Track 4: where things stand (Jan 1, 2027, 22:35 UTC)
+# Track 4: where things stand (Jan 2, 2027, 05:50 UTC)
 
 **My own idea is finished: no.** No cause of points given away by the search reaches 1.0 a game (largest +0.42 ± 0.46), so nothing is built. Result in [`LOG.md`](LOG.md), plan below. Nothing of it is open; seeds 945000 up stay unused. Since then this machine plays jobs the builder sends. **No score of them is read here, ever; raw files are pushed unopened.**
 
 ## Now: the fault search `cleanh`
-`g4` against itself in Showdown, units 2201 to 2400 of 100 games. **When this was written 31 units were done (2201 to 2231), 3,100 games, none with a fault; slowest move 2,207 ms (limit 3,000), slowest preview 6,911 ms (limit 8,000).** Status lines: `raw/status.txt`; files: `raw/cleanh/`.
-- Runs since 22:32 UTC, from unit 2232 on, detached, from `/root/g4search` at 19d07a6ae; "programs a8a2a077 and a8a2a077" must stand in its start line. Output `/root/swarm/out.txt`. Nothing else may compute beside it. Pause: `touch /root/swarm/stop`, wait for STOPPED. **After a pause or a restart of this machine:** `bash now/start_search.sh` (removes the stop file, skips finished units). Keep the word `none` in the command: with a branch's name there the script would replace the whole branch.
+`g4` against itself in Showdown, units 2201 to 2400 of 100 games. **When this was written 51 units were done (2201 to 2251), 5,100 games, none with a fault; slowest move 2,288 ms (limit 3,000), slowest preview 6,913 ms (limit 8,000).** Status lines: `raw/status.txt`; files: `raw/cleanh/`.
+- Runs since Jan 2, 05:47 UTC, from unit 2252 on, detached, from `/root/g4search` at 19d07a6ae; "programs a8a2a077 and a8a2a077" must stand in its start line. Output `/root/swarm/out.txt`. Nothing else may compute beside it. Pause: `touch /root/swarm/stop`, wait for STOPPED. **After a pause or a restart of this machine:** `bash now/start_search.sh` (removes the stop file, skips finished units). Keep the word `none` in the command: with a branch's name there the script would replace the whole branch.
 - About every two hours `bash now/save.sh search`. Write to the builder only if a unit isn't "0 with a fault, 0 only ...", at FAILED or STOPPED (with the last 30 lines of `/root/swarm/out.txt`). A fault is no reason to stop; repair nothing.
 - Ends when the builder says so, otherwise Jan 3, about 22:00 UTC: `touch /root/swarm/stop`, wait for STOPPED, save, report.
+
+## Next, only on the builder's word: the match `second1`
+`g6` (`g4` and a second opinion of the wide network) against `g4`, both our own builds. Plan: `candidate/second/WHO.md` at 6be9ac177 on `claude/youthful-thompson-ap1qo2`, step 2; this machine would play units 41 to 60. **Waits for the manager's go; commit and command come with it.** Worktree `/root/second` stands at 6be9ac177. Step 1 (trial and speed) is done and reported, numbers in the log. Nobody looks at who won.
+- **Not for this machine:** `g4`'s strength test (`strength2`), because its opponent is Salamence v1.6.
 
 ## Done: spare runs of `switcher2`, for slower machines
 Plan: `candidate/tracks/port/SWITCHER2.md` and, for the last three, `candidate/docs/LOG.md` (Jan 1, 19:2x, 8eda3d959), on `claude/youthful-thompson-ap1qo2`.
