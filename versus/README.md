@@ -49,11 +49,11 @@ Commit messages from before that day use other numbers for some versions; the li
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
 games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
 
-## Salamence v1.8 against the newest versions, closed sheets, without AMX
+## Salamence v1.8 against the newest versions, without AMX
 
-Running since January 2, 2027: Salamence v1.8 (`1a6589c9`) against Dragonite v1.17 (`9b7b26e7`), Tyranitar v1.14 (`fa6ba893`) and Metagross v0.6 (`5a9042b7`), 2,250 games with closed sheets each, played like the rounds below.
+Running since January 2, 2027: Salamence v1.8 (`1a6589c9`) against Dragonite v1.17 (`9b7b26e7`), Tyranitar v1.14 (`fa6ba893`) and Metagross v0.6 (`5a9042b7`), 2,250 games with closed sheets each, and against Dragonite v1.16 (`176bfa58`), Tyranitar v1.14 and Metagross v0.3 (`54f7c92e`), 675 sets of three with open sheets each. Played like the rounds below.
 
-Salamence v1.8 is v1.7 with a second opinion: each time its search adds a position, a larger network judges that one too, and a quarter of the position's value comes from it. It also no longer forgets a turn when a Pokémon has to be replaced, so it learns from that turn about its opponent. In its own test at shorter thinking times it won 2.5 points more than v1.7 on the same games (between 0 and 4.9). It is made for closed sheets; with open sheets v1.7 stays the newest version.
+Salamence v1.8 is v1.7 with a second opinion: each time its search adds a position, a larger network judges that one too, and a quarter of the position's value comes from it. It also no longer forgets a turn when a Pokémon has to be replaced, so it learns from that turn about its opponent. In its own test at shorter thinking times it won 2.5 points more than v1.7 on the same games (between 0 and 4.9). With open sheets its own test put it level with v1.7: 1,013 of 2,000 sets of three (50.6% ± 1.8).
 
 ## Metagross v0.6 against the newest versions, closed sheets, without AMX
 
