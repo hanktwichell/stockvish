@@ -1,16 +1,21 @@
-# Track 4: where things stand (Jan 2, 2027, 05:50 UTC)
+# Track 4: where things stand (Jan 2, 2027, 06:40 UTC)
 
 **My own idea is finished: no.** No cause of points given away by the search reaches 1.0 a game (largest +0.42 ± 0.46), so nothing is built. Result in [`LOG.md`](LOG.md), plan below. Nothing of it is open; seeds 945000 up stay unused. Since then this machine plays jobs the builder sends. **No score of them is read here, ever; raw files are pushed unopened.**
 
-## Now: the fault search `cleanh`
-`g4` against itself in Showdown, units 2201 to 2400 of 100 games. **When this was written 51 units were done (2201 to 2251), 5,100 games, none with a fault; slowest move 2,288 ms (limit 3,000), slowest preview 6,913 ms (limit 8,000).** Status lines: `raw/status.txt`; files: `raw/cleanh/`.
-- Runs since Jan 2, 05:47 UTC, from unit 2252 on, detached, from `/root/g4search` at 19d07a6ae; "programs a8a2a077 and a8a2a077" must stand in its start line. Output `/root/swarm/out.txt`. Nothing else may compute beside it. Pause: `touch /root/swarm/stop`, wait for STOPPED. **After a pause or a restart of this machine:** `bash now/start_search.sh` (removes the stop file, skips finished units). Keep the word `none` in the command: with a branch's name there the script would replace the whole branch.
+## Now: the match `second1`, units 41 to 60
+`g6` (`g4` and a second opinion of the wide network) against `g4`, both our own builds. Plan: `candidate/second/WHO.md`, step 2, rule `candidate/docs/SECOND_OPINION.md`, on `claude/youthful-thompson-ap1qo2`. The builder's word came Jan 2, 06:32 UTC (manager's go 06:28). **Nobody looks at who won.**
+- Runs since 06:32 UTC from `/root/second` at e5ba9b92c, programs 28bbadaf and a8a2a077; about 45 minutes a unit, so until about 22:00. Nothing else may compute beside it.
+- Command, the same after a restart (finished pairs are kept): `cd /root/second && setsid nohup bash candidate/match/pairs.sh /root/swarm none second1 41 60 >> /root/swarm/second1.txt 2>&1 < /dev/null &`
+- Always one watcher waiting: `bash now/watch_match.sh DONE` (DONE = units finished). Every two hours and at the end `bash now/save.sh match` (files unopened to `raw/second1/`).
+- Write to the builder at once for FAILED or a unit that isn't "0 with a fault", and at ALL DONE. A fault doesn't stop the match.
+- **On a new machine:** worktree at e5ba9b92c, same command, FROM = the first unit missing in `raw/second1/`; tell the builder, since a unit cut off is played again from its start there.
+- **Not for this machine:** `g4`'s strength test (`strength2`), because its opponent is Salamence v1.6.
+
+## Paused: the fault search `cleanh`, on again after the match if the builder wants it
+`g4` against itself in Showdown, units 2201 to 2400 of 100 games. **When this was written 53 units were done (2201 to 2253), 5,300 games, none with a fault; slowest move 2,288 ms (limit 3,000), slowest preview 6,913 ms (limit 8,000).** Status lines: `raw/status.txt`; files: `raw/cleanh/`.
+- Stopped Jan 2, 06:28 UTC, before unit 2254. Runs detached from `/root/g4search` at 19d07a6ae; "programs a8a2a077 and a8a2a077" must stand in its start line. Output `/root/swarm/out.txt`. Nothing else may compute beside it. Pause: `touch /root/swarm/stop`, wait for STOPPED. **After a pause or a restart of this machine:** `bash now/start_search.sh` (removes the stop file, skips finished units). Keep the word `none` in the command: with a branch's name there the script would replace the whole branch.
 - About every two hours `bash now/save.sh search`. Write to the builder only if a unit isn't "0 with a fault, 0 only ...", at FAILED or STOPPED (with the last 30 lines of `/root/swarm/out.txt`). A fault is no reason to stop; repair nothing.
 - Ends when the builder says so, otherwise Jan 3, about 22:00 UTC: `touch /root/swarm/stop`, wait for STOPPED, save, report.
-
-## Next, only on the builder's word: the match `second1`
-`g6` (`g4` and a second opinion of the wide network) against `g4`, both our own builds. Plan: `candidate/second/WHO.md` at 6be9ac177 on `claude/youthful-thompson-ap1qo2`, step 2; this machine would play units 41 to 60. **Waits for the manager's go; commit and command come with it.** Worktree `/root/second` stands at 6be9ac177. Step 1 (trial and speed) is done and reported, numbers in the log. Nobody looks at who won.
-- **Not for this machine:** `g4`'s strength test (`strength2`), because its opponent is Salamence v1.6.
 
 ## Done: spare runs of `switcher2`, for slower machines
 Plan: `candidate/tracks/port/SWITCHER2.md` and, for the last three, `candidate/docs/LOG.md` (Jan 1, 19:2x, 8eda3d959), on `claude/youthful-thompson-ap1qo2`.
