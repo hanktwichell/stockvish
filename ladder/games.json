@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T12:12:44.671Z",
+ "updated": "2027-01-02T12:22:43.421Z",
  "versions": [
   {
    "version": "1.0",
@@ -2101,6 +2101,85 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2737820417",
+   "date": "2027-01-02T12:16:10.000Z",
+   "result": "loss",
+   "turns": 4,
+   "version": "metagross-0.6",
+   "arm": "ace1",
+   "bot": "StockvishMetagross",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 2155,
+   "ratingAfter": 2138,
+   "oppRating": 2210,
+   "opp": "22b3cbbcee",
+   "oppBot": null,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Raichu",
+    "Ceruledge",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Raichu",
+    "Sylveon",
+    "Basculegion",
+    "Kingambit",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Raichu",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737820417-1x6khxa3d2i1h8f2mccf5k8sdc098ixpw",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737820417.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737820417.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2737819704",
+   "date": "2027-01-02T12:13:33.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "tyranitar-1.14",
+   "arm": "ace5",
+   "bot": "StockvishTyranitar",
+   "team": "Mega Floette Goodstuff (Kingambit); Tyranitar spreads",
+   "teamId": null,
+   "rating": 2133,
+   "ratingAfter": 2139,
+   "oppRating": 1853,
+   "opp": "5d65afa2f5",
+   "oppBot": null,
+   "ourBrought": [
+    "Rillaboom",
+    "Kingambit",
+    "Sneasler",
+    "Floette-Eternal"
+   ],
+   "oppTeam": [
+    "Ninetales-Alola",
+    "Basculegion",
+    "Regidrago",
+    "Kingambit",
+    "Ceruledge",
+    "Staraptor"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Ceruledge",
+    "Staraptor",
+    "Basculegion"
+   ],
+   "archetype": "Mega Staraptor / Basculegion / Farigiraf / Heatran",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2737819704",
+   "file": "replays/battle-gen9championsvgc2026regmd-2737819704.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2737819704.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2737817856",
    "date": "2027-01-02T12:06:15.000Z",
