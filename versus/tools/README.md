@@ -9,6 +9,7 @@ Copies of the scripts the Versus session runs from a scratch folder. They contai
 - `done.sh NAME NOTES TITLE open|closed`: RESULTS.md (`putin.py`), README line, links (`relink.py`), commit, push, page check (`chk6.js`)
 - `mean3.py NEW:OLD... KEY`: the mean change of one side's share over several matches, pairing by pairing (run it from `versus/`)
 - `relink.py`: the list of current matches (`CUR`) that every page links to
+- `gen30.py`: made the run.sh and match.json of Salamence v1.8's open-sheet round
 - `gen29.py`: made the run.sh and match.json of Salamence v1.8's closed-sheet round
 - `gen28.py`: made the run.sh and match.json of Metagross v0.6's round
 - `gen27.py`: made the run.sh and match.json of Metagross v0.5.1's round

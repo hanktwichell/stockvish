@@ -1,7 +1,7 @@
 # the list of current matches into every match.json and page
 import json,re,glob
 O,C=', open sheets',', closed sheets'
-CUR=[('salamence33','Dragonite v1.16 against Salamence v1.7'+O),('tyranitar39','Dragonite v1.16 against Tyranitar v1.14'+O),('tyranitar40','Salamence v1.7 against Tyranitar v1.14'+O),('metagross21','Dragonite v1.16 against Metagross v0.3'+O),('metagross22','Salamence v1.7 against Metagross v0.3'+O),('metagross18','Metagross v0.3 against Tyranitar v1.14'+O),
+CUR=[('salamence36','Dragonite v1.16 against Salamence v1.8'+O),('tyranitar39','Dragonite v1.16 against Tyranitar v1.14'+O),('tyranitar44','Salamence v1.8 against Tyranitar v1.14'+O),('metagross21','Dragonite v1.16 against Metagross v0.3'+O),('metagross35','Salamence v1.8 against Metagross v0.3'+O),('metagross18','Metagross v0.3 against Tyranitar v1.14'+O),
      ('salamence35','Dragonite v1.17 against Salamence v1.8'+C),('tyranitar42','Dragonite v1.17 against Tyranitar v1.14'+C),('tyranitar43','Salamence v1.8 against Tyranitar v1.14'+C),('metagross31','Dragonite v1.17 against Metagross v0.6'+C),('metagross34','Salamence v1.8 against Metagross v0.6'+C),('metagross33','Metagross v0.6 against Tyranitar v1.14'+C)]
 import os
 for p in sorted(glob.glob('results/*/match.json')+['results/match.json']):

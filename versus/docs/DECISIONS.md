@@ -146,3 +146,9 @@ and the day it was decided is not. Where no reason is written, none was given.
 | No. | Date | Decision | Why, evidence | Rejected |
 |---|---|---|---|---|
 | 59 | Jan 2 | Metagross v0.6 (`5a9042b7`: v0.5.1's code with network `q900.bin`) is matched with closed sheets only, against Dragonite v1.17, Salamence v1.7 and Tyranitar v1.14, 2,250 games each, without AMX (`metagross31` to `33`; set up in `c523448316`, started about 04:26 UTC). Compared pairing by pairing with `metagross28` to `30`; a difference within its ± is "no clear change". Started by the Versus session under the owner's standing order | It is the newest Metagross (passed the integrator's checks at 04:13 UTC); the owner's standing order to match each newest version (4) | |
+
+## Session, the round with Salamence v1.8
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 60 | Jan 2 | Salamence v1.8 (`1a6589c9`) is matched with closed sheets only, against Dragonite v1.17, Tyranitar v1.14 and Metagross v0.6, 2,250 games each, without AMX (`salamence35`, `tyranitar43`, `metagross34`; set up in `c4ce2e7416`, started about 14:15 UTC), with v1.7's `SAL_SET` plus `top=wide:t8=1:tw=0.25` and `pn=35`. v1.7 stays our open-sheet Salamence. Compared pairing by pairing with `salamence34`, `tyranitar41`, `metagross32`; a change within its margin is within chance | v1.8 became final for closed sheets, best of one: its own Showdown test gave +2.5 points [-0.0, +4.9] over v1.7. It is not tested with open sheets. The owner's standing order to match each newest version (4) | Open-sheet matches of v1.8 before its project has tested it there |
