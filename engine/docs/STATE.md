@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-02 08:56 UTC
+Updated: 2027-01-02 12:12 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,13 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- **The test match ranks d-00 and the new Team S the other way round from the ladder (2027-01-02 12:12 UTC).** d-00 on the Golisopod match's games: 486 of 1,200 (new Team S 548, with Golisopod 772; no faults). On the ladder with v1.16 and v1.17 d-00 has 238-97 and the new Team S 294-208;
+  against the same opponents with the same lists d-00 is 16.2 ±7.2 points ahead. Largest reversal: list f02, test 78 v 116 of 188, ladder 76 of 114 v 35 of 82. (With v1.14.1 and v1.15 the ladder didn't have d-00 ahead: -2.8 ±10.6, -10.9 ±10.4.)
+  So the size of the Golisopod result isn't to be trusted, perhaps not its sign; only a ladder round decides, and the owner's question stands. Suspects: the opponents' four (v1.17 picks them in the match) and how they play. **Running:** `/home/user/cache/v14/f6/cmp/go.sh`,
+  the three teams with the real search, opponents bringing the fours they really brought, 1,200 games each (done file `cmp/done`, resumes by seed). If d-00 comes out ahead of the new Team S there, the picks are the reason.
+
+- **`spreadtune` repaired (2027-01-02 12:12 UTC, 5946596d8d):** `races=8` preview races per team and opponent instead of one. On 6,000 games the interval against ladder regulars goes from ±1.42 to ±3.31 and the time from 84 s to 258 s: the earlier retunes' intervals were far too narrow.
 
 - **Golisopod passed by far (2027-01-02 08:56 UTC): 772 of 1,200 against 548 for the new Team S as it plays** (+18.7 ±3.9 points, rule was +2; no faults). Team: `engine/data/team_s_golisopod.txt`. Against the most-met list 194 of 397 against 80, against the others 578 of 803 against 468. These games are harsher than the ladder: the old team takes 20% from the most-met list here, 54% on the ladder (100 of 186, v1.16 and v1.17), so the size won't carry over. Waiting for the owner's yes for a ladder round. Running since now: d-00 on the same 1,200 games (`ma/go2.sh`, about 2.7 h, done file `ma/done_d00`), to see which of the two is the lead team. d-00's v1.17 round stands at 61-17.
 
