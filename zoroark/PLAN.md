@@ -145,6 +145,21 @@ Reading, by the 95% ranges:
 4. a not above nothing: `room`'s figure itself does not repeat, and is searched for a fault.
 5. None of these: no cause found; choices by played-out games are given up.
 
+**Read (14:42 UTC, Jan 2): case 1, the guesses.** 747 choices of 136 games, 300 made otherwise. Points a changed choice: a) as believed **+2.96** (1.44 to 4.55); b) the true game **-2.04** (-4.04 to -0.09); c) guesses, 1.6 replies +0.95 (-0.61 to 2.48); d) true game, 1.6 replies -0.88 (-2.59 to 0.84); e) 1.6 to the end -0.08 (-2.64 to 2.54).
+b less a **-5.00** (-7.26 to -2.60): what is gained in guessed games is lost in the true one. The quick foe's replies may take some as well: c less a -2.01 (-4.07 to +0.01), just not told from nothing.
+
+**What is wrong with the guesses** (`calib`, 516 games, 10,831 positions; a look, no rule):
+- What they say of moves, items, abilities and Tera types comes true nearly as often as they say; a little too sure (said 56, true 53). 1.6's reading of the foe's turns (`read=0.3:again=1`), **left out in `room`, `deep` and `why`**, makes them clearly sharper: loss for moves not shown 0.623 to 0.582, for items 0.603 to 0.490. (The foe here is the very network that reads it, so people are read less well.)
+- **A fault in rebuilding, in Ditto as well**: a foe's benched Pokemon with Regenerator stood at the HP it had when it left; it has a third more. With the true sets, the network's win chance less that of the game itself: +0.23 points on average, rms 1.77; mended (`rested` in `src/world.rs`) +0.06 and 1.23. What is left is mostly sleep turns, which nobody can know. Ditto's session has been told.
+Neither looks large enough for five points a choice; that is why it is measured again and not assumed.
+
+### Once more, with 1.6's whole guessing (`why2`, `tools/why2.sh`; rule before its run, 15:00 UTC, Jan 2)
+As `why`, the chooser now reading the foe's turns as 1.6 does and Regenerator mended. Three conditions, the quick player replying and playing on: a) guessed sets; r) the true sets in a game rebuilt as for a guess; b) the true game. 16 games each, seed 72, four hours. (A trial of a minute was seen, too small to say anything.)
+1. b wholly above nothing: the gain is real now. `deep` is played again with both, against 1.6 with the same reading and mending, rule first.
+2. Else, b less r wholly below nothing: rebuilding still misleads, and the fault is looked for.
+3. Else, r less a wholly below nothing: the guesses still mislead. How much a better guesser could bring is put beside its cost before anything is built.
+4. Else: no cause to work on. Choices by played-out games are given up, and the owner gets the overall advice.
+
 ### Bet 2: a network that learns to play from what a player knows
 Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.
 

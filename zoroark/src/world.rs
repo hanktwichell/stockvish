@@ -96,6 +96,8 @@ fn foe_mon(f: &Format, set: &RandomSet, id: u8, m: Option<&MonView>, r: &mut Bat
     for s in p.moves.iter_mut() { if let Some(u) = m.revealed(s.id) { s.pp = s.max_pp.saturating_sub(u.pp_spent) } }
     status(&mut p, m, r); p
 }
+/// Who left the field with Regenerator got a third back as it left, which the log does not show until it returns.
+fn rested(p: &mut PokemonState) { if p.ability == ab::REGENERATOR && p.hp > 0 { let x = p.stats[Stat::Hp]; p.hp = (p.hp + x / 3).min(x) } }
 /// What the log shows of either side's Pokémon alike.
 fn shown(p: &mut PokemonState, f: &Format, m: &MonView) {
     if m.flags.has(MonFlags::TERASTALLIZED) { p.terastallized = true; if let Some(t) = m.tera_type { p.tera_type = t } }
@@ -218,7 +220,7 @@ pub fn both(k: &Known, mine: &[RandomSet], foe: &[RandomSet], reply: Option<Slot
     // own side, in the order of the request
     let me = k.me.index(); let (pm, pf) = (k.mine(), k.foe());
     for o in k.own.mons.iter() { st.sides[me].team.push(own_mon(k, f, o, &mut r)) }
-    let list = |sets: &[RandomSet], side: &PublicSide, r: &mut BattleRng| -> Vec<PokemonState> { let mut o: Vec<usize> = (0..sets.len()).collect(); if let Some(a) = side.slots[0].row { o.swap(0, a as usize) } o.into_iter().map(|i| foe_mon(f, &sets[i], i as u8, side.mon(i as u8), r)).collect() };
+    let list = |sets: &[RandomSet], side: &PublicSide, r: &mut BattleRng| -> Vec<PokemonState> { let mut o: Vec<usize> = (0..sets.len()).collect(); if let Some(a) = side.slots[0].row { o.swap(0, a as usize) } o.into_iter().map(|i| { let mut p = foe_mon(f, &sets[i], i as u8, side.mon(i as u8), r); if side.slots[0].row != Some(i as u8) { rested(&mut p) } p }).collect() };
     if k.watch { for p in list(mine, pm, &mut r) { st.sides[me].team.push(p) } }
     // the foe's: who is out stands first
     for p in list(foe, pf, &mut r) { st.sides[1 - me].team.push(p) }
