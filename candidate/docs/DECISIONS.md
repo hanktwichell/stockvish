@@ -263,3 +263,12 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 - **The strength test is played once, by `g6` if it has held by then, otherwise by `g4`** ([`STRENGTH_G4.md`](STRENGTH_G4.md)). If the one that plays fails, `g3` stays.
 - **The reader:** tests passed on `g4` stand "as measured on `g4`'s search". Deciding match on `g6`; if won, both tests against fooling again on `g6` from Jan 5, read by Jan 7, 24:00 UTC, otherwise `g6` goes without it.
 - **Not in it:** the repair of forgotten turns (after Jan 8). **Said with every report:** it doesn't make Garchomp better than Salamence's newest, which has the same change.
+
+## Jan 2, 06:28: the go for `second1`, with conditions (the manager)
+- **Go** for the match of `g6` against `g4`, after the patch, the checks and the cost had been read. All four tracks play from one commit, `e5ba9b92c0`.
+- **No look before all 80 units are committed unread.** The manager recounts from that commit.
+- A track that falls behind may hand units to another of the four, or to track 1 or 6 once the tests against fooling don't need them, as long as nobody has seen a score and the program's sum there had a trial. It is logged.
+- **The strength test needs new trials on Jan 3:** `pairs.sh` has changed since `strength2try`, so helpers 1 to 8 play two units of four games again with the final runner (`strength2btry` if `g6` has held, otherwise `strength2try`).
+
+## Jan 2, 07:30: asked, not decided yet
+Three questions to the manager about refused moves ([`../told/README.md`](../told/README.md)): the harness's repair into the build of the strength test after 600 clean games with tiles; a stricter reading of bar 6 in `final/read.py`; `second1` goes on unchanged. Nothing of it is in use.
