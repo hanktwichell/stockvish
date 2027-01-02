@@ -7,6 +7,7 @@ Copies of the scripts the Versus session runs from a scratch folder. They contai
 - `fin2.py` (closed sheets), `fin3.py` (open sheets): score, error, teams drawn afresh; a second games.jsonl gives the pairing-by-pairing difference
 - `chk_all.sh NAME 2025|2250 [OLD]`: `take.sh`, the figures (compared with match OLD), the report and the preview checks in one go
 - `done.sh NAME NOTES TITLE open|closed`: RESULTS.md (`putin.py`), README line, links (`relink.py`), commit, push, page check (`chk6.js`)
+- `mean3.py NEW:OLD... KEY`: the mean change of one side's share over several matches, pairing by pairing (run it from `versus/`)
 - `relink.py`: the list of current matches (`CUR`) that every page links to
 - `gen28.py`: made the run.sh and match.json of Metagross v0.6's round
 - `gen27.py`: made the run.sh and match.json of Metagross v0.5.1's round

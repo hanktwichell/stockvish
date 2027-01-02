@@ -57,6 +57,7 @@ Metagross v0.6 is v0.5.1 with a new network: the same design and size, trained f
 
 - **Dragonite v1.17 beat Metagross v0.6 1,292-958 (Metagross 42.6% ± 2.1) with closed sheets.** v0.5.1 had won 41.8%, so the gain is within chance. See `results/metagross31/RESULTS.md`.
 - **Salamence v1.7 beat Metagross v0.6 1,362-888 (Metagross 39.5% ± 2.3) with closed sheets.** v0.5.1 had won 38.5%, so the gain is within chance. See `results/metagross32/RESULTS.md`.
+- **Tyranitar v1.14 beat Metagross v0.6 1,242-1,008 (Metagross 44.8% ± 2.2) with closed sheets.** v0.5.1 had won 44.6%. Over its three matches v0.6 gained 0.7 points (± 1.7) on v0.5.1, within chance, and 5.7 (± 1.6) on v0.4. See `results/metagross33/RESULTS.md`.
 
 ## Metagross v0.5.1 against the newest versions, closed sheets, without AMX
 
