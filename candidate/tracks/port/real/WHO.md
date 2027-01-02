@@ -58,4 +58,5 @@ Four runs of 100 games in both arms: 800 games a machine, about 3.5 hours with t
 | 4 | helper 4 | the same | the same | the same | 2c2552c8 | 3b2f5ba4 |
 | 5 | helper 5 | the same | the same | the same | 2c2552c8 | ef523eb8 |
 | 6 | helper 6 | the same | the same | the same | cc272384 | ef523eb8 |
+| 8 | helper 8 | the same | the same | the same | 2c2552c8 | 3b2f5ba4 (processor model 207) |
 | 9 | track 6 | the same | the same | the same | cc272384 | 3b2f5ba4 (processor model 207) |
