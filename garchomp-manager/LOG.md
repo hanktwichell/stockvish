@@ -1758,3 +1758,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Evidence: raw `f36c3e6192`, opened by me: 600 games, no fault, no refused choice, slowest move 2,549 ms, slowest preview 7,016 ms (limits 3,000 and 8,000).
 - Decision: clean-games condition met. It excludes only faults in more than about one game in 200 and says nothing about strength. It goes to the ladder only if g6 holds second1 and I have recounted that; the integrator's timing check on the ladder's machine is still needed.
 - second1: 51 of 80 units at 17:10 by the builder; 51 on the four tracks' branches at 17:20. End about 21:30 UTC. student runs on all ten machines.
+
+## 2027-01-02 18:17: Round
+- second1: 60 of 80 units on the four tracks' branches, 15 each, no score seen. End about 21:30 UTC or a little later.
+- student: track 6 had sent no copy of unfinished games since 14:50; its copy of 17:50 holds 400 games, so it was only slow to show its first runs. Nothing to do.
