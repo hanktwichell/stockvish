@@ -166,3 +166,5 @@ the same design and size from nothing on all 900,000, 36,000 steps, so that ever
 **Step 2, `eq1` (Jan 1, 21:56 UTC): passed, barely.** 50.6% ± 1.3 over 4,000 games at 100 steps (limit 50.5%); no gain shown by it. `eq2` started.
 
 **Step 3, `eq2` (Jan 1, 23:08 UTC): passed.** 51.2% ± 0.9 over 8,000 games at 200 steps. `full` started; its limit is on the measured difference (-3 or better), as in v0.4's and v0.5's tests, not on the low end of the range.
+
+**Step 4, `full` (Jan 2, 03:44 UTC): passed.** +5.2 [+0.4, +9.9] points on the same pairs, no faults. All passed: offered as v0.6 (`../../results/v06/README.md`).
