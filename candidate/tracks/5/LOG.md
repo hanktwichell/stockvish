@@ -22,3 +22,4 @@
 - Jan 2 05:12 UTC: trial of `g6` against `g4` (`secondtry` 1, 2) ran without a fault; fault search started again. The match waits for the builder.
 - Jan 2 05:35 UTC: fault search unit 2437: 0 with a fault, 1 only a hidden trap or seal ({'trapped': 2}). Pushed with its recording and told the builder. A `same.sh` check was ordered at 05:42 and withdrawn at 05:43; nothing of it ran.
 - Jan 2 06:37 UTC: fault search stopped (to unit 2440); match `second1` units 61 to 80 started from e5ba9b92c0 on the builder's go.
+- Jan 2 21:14 UTC: `second1` units 61 to 80 all done, no fault (unit 79: {'trapped': 3} in 2 games), pushed unread. Fault search still paused; asked the builder.
