@@ -16,7 +16,7 @@ Written Jan 1, 2027, 21:00 UTC, while `switcher2` plays and before any score of 
 
 `WHO` is `helper:K` or `track:N`, `HUBW` a helper's work folder (`-` on a track). Pairs 0 to 39 are Dragonite's, 40 to 79 Tyranitar's, even ones open, odd ones closed; a pair is two runs in both arms, 400 games. `VS=DIR` uses what the real test has already built. A slower machine gives a pair away with `touch WORKDIR/skip.P` before it has begun it; `touch WORKDIR/stop` stops before the next pair. Trial: `TRY=1`.
 
-Who plays what is fixed in the log before the first game: with ten machines eight pairs each, one half against either engine. Every hour a copy of the unfinished games goes to the machine's own branch ([`../hourly.sh`](../hourly.sh), files `WORKDIR/decide/*/*.jsonl`).
+Who plays what is fixed in the log before the first game: [`WHO.md`](WHO.md), 13 machines, six or seven pairs each, half of them against either engine. Every hour a copy of the unfinished games goes to the machine's own branch ([`../hourly.sh`](../hourly.sh), files `WORKDIR/decide/*/*.jsonl`).
 
 | File | Use |
 |---|---|
