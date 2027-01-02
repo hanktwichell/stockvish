@@ -4,22 +4,9 @@
 //! How far the two halves agree beyond SPEC's own figures is what SPEC does not know and a better judge could (`train/room.py`): luck and what nobody can know drop out.
 //! A line: game, turn, choices played; for each SPEC's share and win chance, wins in the first and in the second half. With TRUE=1, a check: the foe's true sets, the first choice only, and as second "choice" the same from the game itself, not rebuilt.
 use pikapro::*;
-use pikapro_teams::random_battle::RandomSet;
-use pikapro_view::OwnOverlay;
-use singles::{game::*, guess, guess::Guess, player::*, search::key, world::{world, Known}, *};
+use singles::{game::*, guess, guess::Guess, played::*, player::*, search::key, *};
 use std::sync::{atomic::{AtomicU64, Ordering::Relaxed}, Mutex};
 const TOP: usize = 3;
-fn hides(s: &[RandomSet]) -> bool { s.iter().any(|x| x.ability == pikapro_data::gen9::abilities::ILLUSION) }
-/// The game as `me` may take it to be, the foe having these sets: both sides know what they have seen.
-fn rebuilt(x: &Game, me: SideId, sets: &[RandomSet], base: &Battle, seed: u64) -> Game {
-    let foe = me.foe(); let mut b = world(&x.known[me.index()], sets, None, base, seed); b.drain_events().count(); let met = x.known[me.index()].foe().mons.len();
-    let mut known = x.known.clone(); let plain = |k: &mut Known| { k.story = None; k.read = Default::default(); for (i, r) in k.log.sides[foe.index()].row_of_id.iter_mut().enumerate() { *r = if i < met { i as u8 } else { u8::MAX } } }; for k in &mut known { plain(k) }
-    let k = &mut known[foe.index()]; k.team = Default::default(); k.request(OwnOverlay::from_battle(&b, foe)); let mut all = x.sets.clone(); all[foe.index()] = sets.to_vec(); Game { b, known, sets: all }
-}
-fn end(pl: &Player, mut x: Game, me: SideId, base: &Battle, z: u64) -> f32 { let mut step = 0u64; loop {
-    if x.b.is_over() { return match x.b.result().unwrap().winner { Some(s) => (s == me) as u8 as f32, None => 0.5 } } step += 1;
-    let c = SideId::BOTH.map(|s| x.asked(s).then(|| pl.choose(&x.known[s.index()], &|| x.truth(s), &x.b, base, mix(z ^ step << 8 ^ (s.index() as u64) << 4)))); x.play(c)
-} }
 fn main() {
     let a: Vec<String> = std::env::args().collect(); let n = |i: usize| a[i].parse::<u64>().unwrap(); let (most, th, seed, each, times) = (n(1), n(2), n(3), n(4), n(5) as usize); let play = Player::new(&a[6]); let spec = Player::new(&a[7]); let check = std::env::var("TRUE").is_ok();
     guess::pool(); let t0 = std::time::Instant::now(); let next = AtomicU64::new(0); let bad = AtomicU64::new(0); let out = Mutex::new(());

@@ -22,7 +22,7 @@ pub mod game;
 pub mod guess;
 pub mod net;
 pub mod pair;
-pub mod player;
+pub mod played; pub mod player;
 pub mod replay;
 pub mod roll;
 pub mod search;

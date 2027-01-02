@@ -113,6 +113,22 @@ Yardstick: knowing every reply is +2.36 points a choice and won 79% (230 points)
 3. Otherwise: no build on this alone; the owner gets the figure and what learning it would cost.
 Weakness: the games played on are a quick player's, so what only a strong player can use is missed; choices the engine gave under 2% are not tried. First a check on other seeds: rebuilt games with the true sets must win as often as the games themselves (range holding zero), else the run does not start.
 
+**Read (03:17 UTC, Jan 2): above 2.3.** The check had passed (682 positions, rebuilt 50.8%, the games themselves 50.3%, difference +0.48 +-3.04). 1,629 choices of 500 games, 2,299 other choices played out 32 times each, none broke off:
+a player with the same choices and no error would gain **+3.03 points a choice, range 2.50 to 3.47**. The engine's error about the difference between two moves is some 7.4 points (variance 55, 41 to 69); a point of difference in its own figures is worth 0.38 (0.15 to 0.59).
+With no model at all, 16 games a move choosing and the other 16 judging: **+1.21 (0.78 to 1.68)** by the program's figure, which gives those games a quarter of the weight; about what 100 rating points ask for by the yardstick above.
+By the rule (case 2) bet 2 is to be built on played-out choices.
+
+**A trap, found in Ditto's record after the run.** Ditto's `deeds` (moves played out by the bare policy) promised +0.31 a choice as well, and the player made from it lost: 40.4% +-3.3. Played-out games may reward what works only against the player they are played with.
+Here both sides search and sets stay hidden, which may cure it, but the foe's habits are still the quick player's. So one step comes before days of learning: a match. This is stricter than the rule above, not looser.
+
+### Played out: does the gain win games? (`deep`, `tools/deep.sh`; rule before its games, 03:25 UTC, Jan 2)
+1.6 at 800 lines; between turns its first choice and up to two others with 2% of its lines are played out 16 times each, as in `room`, and the choice is made by a quarter of their result and three quarters of `room`'s fit of its own figures. Foe: 1.6 at 800 lines. No clock: some 25 s of one core a choice, so this is a test of the idea, not a version.
+Two parts of four hours on four cores (seeds 61, 62), some 200 games in all; the second only if the first is not below 50%; read together, no games added.
+1. Whole range above 50%: the gain is real in games. Bet 2 learns from such choices, and the owner is told what that costs in machine time.
+2. Anything else: played-out choices are not shown to win; nothing is learnt from them on this alone, and the owner is told so. (100 points would be 64%, and the range some +-7.)
+Weakness: the foe is the player whose games were played on, at more lines; people are a further test. Teams with Illusion are left out.
+Cost if it passes, rough: 27 s of a core a choice; 100,000 choices to learn from are some 8 days on these four cores.
+
 ### Bet 2: a network that learns to play from what a player knows
 Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.
 
