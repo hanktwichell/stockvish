@@ -516,3 +516,4 @@ The same with `habit=0.5`: the foe answers like a person in half of the lines, a
 What is shown: better choices against strong people's replies, as `h9` judges them, by some 10 rating points if that scales evenly. **Not** shown: that it wins more. Against 1.6 it is level (49.3% ±2.5), and a small loss is not ruled out.
 On the ladder: at 500 games, if its performance range lies wholly below 1.6's last figure, 1.6 goes back.
 Zoroark's `room`, for the next step: 1.6's errors about its own moves are worth +3.0 points a choice (2.5 to 3.5), 27 times what 1.7 brings. That is where the next work lies; Zoroark tests it in games, read about 13:15 UTC.
+- **On the ladder since 05:18 UTC Jan 2** (main 430854e15). 1.6's last figures: 838 games, 592-246, performance **2337 ±28**, peak 2496, mean opponent 2167. So at 500 games 1.6 goes back if the top of 1.7's performance range is below 2337.
