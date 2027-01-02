@@ -125,3 +125,6 @@ The perfect-judge check gave -0.87 ± 4.76 points a game and needed 7.2 (2,000 g
 
 ## 2027-01-02 01:52: helpers 1 to 8 may meet Salamence v1.6 for g4's strength test
 - **What:** the trial of its runner now, the match after a separate go; the tracks stay out. **Why:** somebody has to play it, the helpers build and tune nothing. **Limits:** no winner of the trial is kept, no other fixed opponent.
+
+## 2027-01-02 04:30: the reader goes on to the tests against fooling
+- **What:** the real test holds by its rule (+4.625 ± 2.892, needed a middle of +1; recounted by me); `copy` may start. **Why:** the rule was written first. **Limits:** it is a gain against engines that repeat themselves, not against strangers or people; nothing in the build changes until the deciding match.

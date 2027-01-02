@@ -11,3 +11,4 @@ Small programs I use to recount the builder's results from raw files. Kept here 
 - `fake_real.py DIR CASE`: made-up results for the builder's `read_real.py` (cases: none, foe, gapedge, gapin, back, deadclock, voidgame) and my own sum beside it. Works with the form of `9d062907fe`, which wants a clock record.
 - `fake_decide.py DIR CASE`: the same for the deciding match's `read_decide.py` (cases: none, null, thin, foe, foeonly, died, killed, missing, swap).
 - `odds_decide.py DIR`: my own sum of the gain in odds from those files (the line "FOR THE BUILD").
+- `real_recount.py DIR`: my own recount of the reader's real test (DIR = `candidate/results/phase1/real` at the builder's `09d78fa389`): +4.625 ± 2.892.

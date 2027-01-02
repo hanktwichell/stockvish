@@ -1620,3 +1620,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Real test of the reader: all ten parts have two or more of four runs on their branches, no FAILED line; about 04:30 UTC for the last. No score opened.
 - g4's strength test corrected on the builder's pages (`e207169666`): helpers 1 to 8, about 7.2 hours, last start Jan 4, 15:00 UTC. A broken draw goes on with the same commit, list and cache; the resumed draw was tried without events (`1eb33bb4de`, builder's word).
 - Fault search on machine 0: 5,400 games, no fault (builder). Ladder: `g4` 1934 ± 59 (354 games), `g3` 1944 ± 63; level.
+
+## 2027-01-02 04:30: the reader's real test holds
+- **Question:** does the reader gain at least +1 point (middle) over its twin in 8,000 games on real Showdown?
+- **Answer:** yes: +4.625 ± 2.892 [+1.73, +7.52], 20 pairs of teams. My own code on the raw files of `09d78fa389`; the builder's page gives me the same output as its `look.txt`. All 180 files equal those on the ten machines' branches; no game missing or double, no two series alike, no trouble on either side, no reply read wrongly, no void game. One machine restart, two games begun again. Slowest move 2,405 ms, preview 6,999 ms.
+- **Weak spots:** same teams 100 times against engines that never change; games 51 to 100 alone +3.15 ± 3.96 (not shown); Salamence's search alone +5.15 ± 5.41 and open sheets +5.10 ± 5.10 (not shown); without the best pair of teams +3.76 ± 2.39; `switcher2`'s loss of 0.56 ± 0.25 stays beside it. In odds +0.19 and +0.23; says nothing yet about the deciding match's +0.076.
+- **Decision:** holds; go given for the counted games of `copy` (fooling test, middle at most +2), about 5.5 hours; `student` only after that.
+- The eight trials of the strength test's runner are reported clean (64 games); I check their files with the draw on Jan 3.
