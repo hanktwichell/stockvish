@@ -1,11 +1,11 @@
 # Salamence: state
 
-Updated: 2027-01-01 10:45 UTC
+Updated: 2027-01-02 04:39 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. **v1.7 (`a8775b4bb`, built for a ladder machine without AMX, `pvgrid=1`) is on the normal ladder since 15:11 Dec 31** in v1.6's place. **The ladder machine has had AMX since 19:56 Dec 31** (can change back at any restart); v1.7's settings stay.
-**v1.7 also plays best of three since 18:15 Dec 31,** in v1.6's place: it now plays both ladders. Head to head it beat v1.6 with either sheets, 54.5% ± 1.9 of sets open and 53.85% ± 1.9 closed (the true gain is probably smaller, Open questions). **v1.8 is being tested here** (a second opinion from a wide network in the battle search).
+**v1.7 also plays best of three since 18:15 Dec 31,** in v1.6's place: it now plays both ladders. Head to head it beat v1.6 with either sheets, 54.5% ± 1.9 of sets open and 53.85% ± 1.9 closed (the true gain is probably smaller, Open questions). **v1.8's candidate (`1a6589c98`, a second opinion from a wide network) passed its deciding test and goes to its Showdown match;** no number yet.
 Against other engines in closed sheets v1.7 is level with v1.6 (chance alone could explain the difference from head to head). The side-by-side ladder test found v1.4 and v1.6 level. The owner, about 03:26 Dec 31: "keep going until v1.7 is on the ladder" (it is).
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
@@ -25,6 +25,7 @@ stays if they fail. One that is only better with AMX isn't a new version for the
 ## Versions
 | Version | State | Build from | Settings, network files (sha256 start) | Evidence |
 |---|---|---|---|---|
+| v1.8 candidate | **no number**; before its match | `1a6589c98` | v1.7's + `top=wide:t8=1:tw=0.25`; `nets/v18-wide.bin` (Garchomp's `wr1`, `cb68851a`); repair `59f7311d1` | 52.0% ± 0.7 v v1.7's search (simulator) |
 | v1.7 | final, numbered; **on the normal ladder** since 15:11 Dec 31; **plays best of three** since 18:15 | `a8775b4bb` | v1.6's + `:w8=battle`; battle network `nets/v17-battle.bin` (dcc70495, Garchomp's `r8`); [HANDOFF.md](HANDOFF.md) | simulator 51.5% ± 0.65 v v1.6's battle network; Showdown 1,345 v 1,339 of 2,400, +0.25 [-2.4, +2.9] (level); best of three v v1.6 1,091 of 2,000 sets, 54.5% ± 1.9 |
 | v1.6 | final, numbered; off both ladders: normal since 15:11, best of three since 18:15 Dec 31 (v1.7) | `8b0896f8a` | `SAL_SET` below `+pvnet=own:pvgrid=1`; `$SAL_NET` not set; `v15-battle.bin`, `v15-preview.bin` | without AMX, v v1.4: 52.9% ± 1.5 and 55.5% ± 1.4 (simulator); Showdown 698 v 679 of 1,200, +1.6 ± 3.7 (not shown stronger) |
 | v1.5 | not on the ladder: too slow at preview there | `79534031b` | v1.4's + `pvnet=own`; `nets/v15-battle.bin` 46a47ab6, `nets/v15-preview.bin` aff47bdc | 53.4% ± 1.5 v v1.4 (simulator, with AMX); 733 of 1,200; one illegal answer. Without `pvnet=own`: 51.1% ± 1.5, failed |
@@ -39,22 +40,19 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-### v1.8's deciding test (`S/v18.test.sh wr1 tw=0.25 1667 1822`, detached; since about 10:46 Jan 1, about 16 hours, to about 03:00 Jan 2; **nothing heavy beside it**)
-The wide network looks only at the position being grown: it writes the menus and its win chance is mixed into the searched value; outcomes stay with v1.7's narrow one. Settings `top=FILE:t8=1`, `tw` share, `tc` correction,
-`tk` visits to half share, `td` depth, `tm` menus; off by default (`f328b9094`, build `S/bin/arena-v18a`). Networks: Garchomp's `w4` (`6d5bda3a`) and `wr1` (`cb68851a`, `claude/garchomp-helper-8`), with their manager's leave, credited; copies in `S/w/v18/`.
-- Rounds: screen (seed 9901) picked (f) `tw=0.25` and (a) `tw=0.5`; second round (10:26, seed 9902, 4,800 each, about ± 1.2): f 52.0, a 51.2, (g) `tw=0.25` with `wr1` **52.3**, which goes on by the rule (not shown better than f; best of three, so a little high if anything).
-- **The test:** v1.7's battle network with `top=wr1:t8=1:tw=0.25` at 1,667 steps against without at 1,822 (the cost measured as 0.915 of the steps); given leads, dev teams, 16,000 games, seeds 9911-9918. 1,822 is the ladder machine's 2 s move as it was until Dec 31
-  (now about 2,920, can change back): taken so the test lasts 16 hours, not 27. Lots in `S/w/v18/test/`, marker `done`; rerun the same, detached, to carry on. **No lot's score is read before all are in.** Lower end above 50 passes.
-- **After a pass:** freshly drawn locked teams (`final5`); the Showdown match's rule written beforehand (v1.8's candidate and v1.7 each against the newest Dragonite and Tyranitar, with the replacement repair); then the number, `wr1` into `nets/` with credit to Garchomp, and to the integrator. **After a fail:** log it, tell the owner, next idea.
-- **Waiting for:** v1.7's Fake Out round on the ladder. Garchomp's "perfect judge" was dropped (-0.87 ± 4.76), so there is no case for renting machines for self-play now.
+### v1.8's Showdown match (`S/v18.final5.sh 12`, detached; a short trial on development teams runs first, at 04:39 Jan 2; about 10 hours; **nothing heavy beside it**)
+Candidate `1a6589c98` (worktree `S/w/v18cand`) and v1.7 (`a8775b4bb`), ladder settings, each v Dragonite v1.17 (`9b7b26e77`) and Tyranitar v1.14 (`fa6ba893b`) with Versus's settings: 600 pairs each (2,400 games a version), same teams and seeds,
+locked `teams/final5.txt` (228 teams), real Showdown, closed, no tiles, `pn=35`, main's book at `3238afb67`, 1 s a move, 4 s preview, 50 pairs of each in turn. Opponents built (`d117`, `s17e`, `t114` in `S/w/`).
+- Results `S/w/v18/final5/`, marker `done`; rerun to carry on; stop file `S/v18.stop`. Not pushed. One look, at the end.
+- **Rule, set 04:38 Jan 2, before any game:** the trial without a fault first; **at least as many wins as v1.7 and no fault of its own** (refused answer the request shows, crash, time-out). Report the difference with its interval (about ± 2.6; "at least as many" alone doesn't show it is stronger).
+- **If it passes:** number 1.8, HANDOFF.md, to the integrator for the ladder (standing approval). **If it fails:** log, tell the owner, next idea; the replacement repair still goes into the next version.
+- The integrator is asked to time the candidate, not to play it yet.
 
 ### Finished (LOG.md has each)
-- **v1.7 v v1.6 with closed sheets** (ended 22:12 Dec 31, same 2,000 sets): 1,077 sets, 53.85% ± 1.9 (games 52.4%); no refused choice, crash or time-out. Open minus closed, paired by set, +0.7 ± 2.7: sheets aren't shown to matter.
-  Both runs, one line a set: `match/results/bo3_v17_v16.tsv` (`ffc0d4363`). Garchomp's manager has been told and recounted the same numbers.
-- **Best of three, v1.7 against v1.6: passed, and stronger head to head** (17:35 Dec 31, seed `bo3c`, all 2,000 sets read once): 1,091 sets, 54.5% ± 1.9; games one to three 53.9, 53.7, 51.9%. No refused choice, crash or time-out; slowest move 1.05 s,
-  preview 3.6 s (v1.6 4.7 s). Open sheets, against v1.6 only; it says nothing of other opponents. `S/bo3c.sh 2000`, `S/w/bo3/v17/`, score `python3 -I S/bo3c.score.py S/w/bo3/v17`.
-- **v1.7's match: passed, level with v1.6** (13:25 Dec 31, all 4,800 games read once): 1,345 v 1,339 of 2,400, +0.25 [-2.4, +2.9] points; v Dragonite v1.15 58.6% (v1.6 59.4%), v Tyranitar v1.13 53.5% (52.2%). No refused answer, crash or time-out;
-  slowest move 1.4 s, preview 4.3 s. Run by `S/v17.final4.sh 12`, `S/w/v17/final4/`. **In time on the ladder machine** (integrator, 03:54): previews at most 7.35 s, median 72.5 searches (v1.6 60.5); steps at least about v1.6's.
+- **The second opinion passed its deciding test** (04:33 Jan 2, one look): 52.0% ± 0.7 over 16,000 games, `top=wr1:t8=1:tw=0.25` at 1,667 steps v v1.7's search at 1,822; time a turn equal. The wide network looks only at the position being grown (menus and win chance).
+  `wr1` is `nets/v18-wide.bin`, used with Garchomp's leave, credited. `S/v18.test.sh wr1 tw=0.25 1667 1822`, lots in `S/w/v18/test/`; screen and second round in `S/w/v18/screen/`.
+- **v1.7 v v1.6, best of three** (Dec 31): open 1,091 of 2,000 sets, 54.5% ± 1.9; closed 1,077, 53.85% ± 1.9; open minus closed +0.7 ± 2.7; no fault. Every set: `match/results/bo3_v17_v16.tsv`.
+- **v1.7's match: passed, level with v1.6** (Dec 31): 1,345 v 1,339 of 2,400, +0.25 [-2.4, +2.9]; no fault; in time on the ladder machine.
 - **`r8`'s test passed** (03:23 Dec 31, all 8 lots read once): 8 bits, 1,822 steps, against v1.6's battle network at 1,623: 51.5% ± 0.65 over 16,000 games (lower end 50.9). `S/r8.sh` ran it, logs `S/w/r8/`.
 - **Best of three, v1.6 against v1.2** (Dec 29): first match not passed (seed `bo3a`, 52.4% ± 3.0, 419 of 800 sets; stays reported so), second passed by itself (seed `bo3b`, 52.8% ± 1.9, 1,057 of 2,000; lower end 50.9);
   no engine fault. A small gain, at the second try. Sets in `S/w/bo3/main/` and `second/`, score with `python3 -I S/bo3.score.py DIR`.
@@ -67,7 +65,8 @@ The wide network looks only at the position being grown: it writes the menus and
 - **v1.7's first normal-ladder round is done: 171-78 (68.7%)** with Team S Snow (249 of 250 games, 15:12 Dec 31 to 01:29 Jan 1), **7 opponents** (two are 182 of the games; 131 against known bots), mean opponent 2140, performance 2286 ± 48.
   65-31 before the machine change, 106-47 after (67.7%, 69.3%: no sign the faster machine changed results). Ladder fit +56 ± 64 against v1.6 (170-80, 175-75), +17 ± 66 against v1.4 (158-92, 168-82): **no difference shown**
   (the intervals cover games, not the choice of opponents). Peak 2453, the highest of any of our bots. No time-out or crash. Best of three at 22:13: 33-6 against 2 opponents.
-- **Next: Team A Fake Out, 250 games** (v1.4 has 250 with it).
+- **v1.7's second round: 162-90 (64.3%)** with Team A Fake Out (13:18 Jan 1), 10 opponents (two in two thirds of games), performance 2186 ± 47; v1.4 had 146-105 with it. Fit +112 ± 100 over v1.4 (games only, different days and speeds, so wider). No faults.
+  **Third round** (Mega Raichu-Y and Mega Staraptor Tailwind) still to be reported.
 - **The ladder machine changed at 19:56 Dec 31** (restart): 2.8 GHz Xeon without AMX to 2.1 GHz Xeon with AMX, at about v1.7's game 97. Same build and settings, no fault; preview searches median about 146 (64 before), move steps about 2,920 (1,752). `pvgrid=1` stays (with AMX 49.3% ± 1.5 against leaving it out, and the machine can change back).
   Against v1.6's and v1.4's rounds the Snow round isn't at equal speed.
   Before that: one 7 s time-out in a low-priority practice beside the live bots (starvation likely, not proven); a normal-priority run was clean, 16-0, no time-outs.
@@ -86,7 +85,7 @@ The wide network looks only at the position being grown: it writes the menus and
 - Told of v1.7: Versus, Dragonite, Garchomp's builder. Dragonite v1.16 plays its moves with `a8775b4bb` (their report: 619 of 1,200 against v1.14.1).
 - **Versus, v1.7** (complete 23:20 Dec 31; their pages, not recounted; no AMX, 225 pairings), closed / open: Dragonite v1.16 (plays v1.7's moves) 52.6 ± 2.0 / 49.7 ± 2.1; Tyranitar v1.14 54.6 ± 2.0 / 53.4 ± 2.2; Metagross v0.4 closed 67.1 ± 2.0; v0.3 open 57.0 ± 1.9.
   Against v1.6 on the same pairings each difference is within chance; the four together +1.8 ± 1.3 (our own unplanned sum, same 15 teams). Elo 1950 ± 23. The brief's 65% isn't met against Dragonite or Tyranitar.
-- Versus (05:09 Jan 1, not recounted): v1.7 beats Dragonite v1.17, closed, 1,232-1,018, 54.8% ± 1.8 (v1.16: 52.6).
+- Versus (Jan 1, not recounted): v1.7 beats Dragonite v1.17, closed, 1,232-1,018, 54.8% ± 1.8 (v1.16: 52.6); Metagross v0.5, closed, 1,456-794, 64.7% ± 2.0 (v0.4: 67.1, within chance).
 - Versus, v1.6 (without AMX; not recounted here), closed / open: Dragonite v1.15 61.6% ± 2.2 closed; v1.14.1 (built on v1.6's play) 52.8 ± 1.7 / 50.3 (level); Tyranitar v1.13 52.2 ± 2.1 / 51.2 ± 2.3; Metagross v0.3 63.3 ± 2.0 / 55.9 ± 2.0.
   v1.5 against Dragonite v1.14: closed 52.0% ± 1.8, open 49.8%. Their Elo shows no order among our last four versions.
 - **Garchomp passed its strength test against v1.6** (their report, 08:22 Dec 30; not recounted here): 50.78% ± 0.68 over 16,000 Showdown games, 75 fresh teams, open and closed together, 2 s, with AMX; closed alone not shown; at the
@@ -98,7 +97,7 @@ The wide network looks only at the position being grown: it writes the menus and
 ## Next steps
 1. Watch v1.7's ladder results and report them to the owner, with the number of opponents.
 2. Measure every ladder candidate also with `SAL_NOTILES=1` (the ladder machine's CPU changes).
-3. **v1.8:** read the deciding test (Running now) by its rule, and go on until it is on the ladder (owner). Ruled out, don't repeat: a wide battle network in 8 bits in place of the narrow one (seeds 9704, 9707); what Garchomp did (self-play from `r8`, retrained wide preview; LOG.md).
+3. **v1.8:** the Showdown match (Running now), then as its rule says, until it is on the ladder (owner). Ruled out, don't repeat: a wide battle network in 8 bits in place of the narrow one (seeds 9704, 9707); what Garchomp did (self-play from `r8`, retrained wide preview; LOG.md).
 
 ## Open questions and known faults
 - **How much v1.7 gained over v1.6:** better with open sheets, but probably about 2 points a game and 2 to 3 a set, not 4.5. Garchomp's matches (neither side had the repairs in the first; the second: repairs against none, 50.29% ± 0.69, no gain shown) put network, 8 bits and repairs together at about 51.75% ± 1.3 a game; our first games (53.9% ± 2.2) lie 2.2 ± 2.6 above that, within chance.
@@ -106,7 +105,7 @@ The wide network looks only at the position being grown: it writes the menus and
   the Protect counter through Baton Pass, formes changed in battle and a Mega's Trace lost when a position is rebuilt; two rare illegal answers (Struggle after Pressure; Encore on Gigaton Hammer after Struggle). Pressure's extra
   use still isn't counted for benched Pokémon or theirs. The first are Dragonite's repairs (`c9e44f272`, `87560e141`), the illegal answers Garchomp's `open_moves.patch`. Worktree `S/w/v17dev`, local branch `sal-v17`, target
   `S/target-v17`. Tests pass. The simulator doesn't use this code, so only real Showdown can show what it is worth (probably little).
-- **v1.6 and v1.7 (on both ladders):** a replacement in mid-turn wipes what was expected of the turn, so the belief doesn't learn from it on Showdown (not in the simulator). Repaired at `59f7311d1` (unit test, not measured in games); goes into the next version.
+- **v1.6 and v1.7 (on both ladders):** a replacement in mid-turn wipes what was expected of the turn, so the belief doesn't learn from it on Showdown (not in the simulator). Repaired at `59f7311d1` (unit test, not measured in games); in v1.8's candidate, and goes into the next version either way.
 - v1.4 (off the ladder since 07:07 Dec 29) can answer `move 1` illegally when Imprison seals what is left (costs nothing) and, with a Zoroark on our team, after its disguise; both repaired in v1.6. It also answers illegally when the one move Showdown leaves open is one our guess at the Imprison seals, beside a choosing ally (v1.6 doesn't).
 - Target (65% against each) not met; v1.4 about 62% on the first locked teams, v1.5 61.1% on `final2` against the newest two.
 - `ladder.bin`, `habit.json` were judged partly by our own network and picked on data they were measured on (LOG).

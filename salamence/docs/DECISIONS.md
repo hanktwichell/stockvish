@@ -437,3 +437,12 @@ entry that overturns one names it.
 ## D93. The owner: "keep going until v1.8 is on the ladder" (Jan 1, about 08:05)
 - What: after a pass: locked teams `final5`, the Showdown match's rule written beforehand, then the number, `wr1` into `nets/` with credit to Garchomp, and the integrator. After a fail: log, tell the owner, next idea.
 - Decided: owner (keep going); session (the steps).
+
+## D94. The second opinion passed; `wr1` is its network (Jan 2, 04:33). Settles D92
+- What: 52.0% ± 0.7 over 16,000 games. `wr1` goes into `nets/v18-wide.bin`, setting `top=wide:t8=1:tw=0.25`. v1.8's candidate is `1a6589c98`, with the repair `59f7311d1`; no number until it passes its match.
+- Why: by D92's rule (lower end above 50). The network is Garchomp's, used with their manager's leave, credited.
+- Decided: session, by the rule.
+
+## D95. The rule for v1.8's match (Jan 2, 04:38, before any of its games)
+- What: candidate and v1.7 each play 600 pairs against Dragonite v1.17 and Tyranitar v1.14 on `teams/final5.txt` (228 teams), closed sheets, 1 s a move and 4 s preview, one look. After a faultless trial; passes with at least as many wins as v1.7 and no fault of its own. Pass: number 1.8, HANDOFF.md, integrator. Fail: log, tell the owner, next idea; the repair still goes into the next version.
+- Decided: session.
