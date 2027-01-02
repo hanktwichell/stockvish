@@ -131,3 +131,6 @@ The perfect-judge check gave -0.87 ± 4.76 points a game and needed 7.2 (2,000 g
 
 ## 2027-01-02 04:39: a second opinion from our wide network goes in test as `g6`
 - **What:** the builder ports Salamence's change onto `g4`; the strength test waits for its result until Jan 4, 15:00 UTC at the latest. **Why:** +2.0 ± 0.7 in Salamence's simulator test on nearly our engine, more than anything we have kept. **Limits:** not recounted, simulator only; no tuning; `g3` stays the candidate; the rule is written before any game.
+
+## 2027-01-02 07:29: refused moves are counted by the accepted words
+- **What:** every move of ours that Showdown refuses in the final test is read by hand; if a player could have known, it is a fault. The harness is repaired so that it doesn't try a refused move again. **Why:** the reader program forgave more than the owner's wording. **Limits:** no change of the final test, only stricter counting; the repair counts after 600 clean games.
