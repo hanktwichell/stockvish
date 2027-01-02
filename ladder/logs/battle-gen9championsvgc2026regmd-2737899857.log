@@ -1,0 +1,138 @@
+|t:|1798907382
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1947
+|player|p2|Opponent|266|1941
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798907390
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|201/201
+|switch|p1b: Dragonite|Dragonite, L50, F|174/174
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798907397
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Regidrago|Dragon Energy|p1b: Dragonite|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Milotic|84/201
+|-damage|p1b: Dragonite|65/174
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|134/201|[from] item: Sitrus Berry
+|move|p2a: Ninetales|Blizzard|p1b: Dragonite|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Milotic|107/201
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Milotic|Icy Wind|p2b: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Ninetales|1
+|-supereffective|p2b: Regidrago|1
+|-damage|p2a: Ninetales|91/100
+|-damage|p2b: Regidrago|71/100
+|-unboost|p2a: Ninetales|spe|1
+|-unboost|p2b: Regidrago|spe|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798907400
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|2
+|
+|t:|1798907410
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Milotic|Ice Beam|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|82/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798907412
+|switch|p2a: Regidrago|Regidrago, L50|71/100
+|turn|3
+|
+|t:|1798907420
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Regidrago|Draco Meteor|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Milotic
+|move|p2b: Basculegion|Liquidation|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798907420
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|4
+|
+|t:|1798907425
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|60/100
+|-status|p2b: Basculegion|par
+|-damage|p1b: Sneasler|125/155|[from] item: Life Orb
+|move|p2b: Basculegion|Liquidation|p1a: Indeedee
+|-damage|p1a: Indeedee|79/177
+|-damage|p2b: Basculegion|44/100 par|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798907428
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|62/100
+|-damage|p1b: Sneasler|110/155|[from] item: Life Orb
+|move|p2a: Staraptor|Close Combat|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|46/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|move|p2b: Basculegion|Liquidation|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Opponent
