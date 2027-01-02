@@ -1762,3 +1762,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2027-01-02 18:17: Round
 - second1: 60 of 80 units on the four tracks' branches, 15 each, no score seen. End about 21:30 UTC or a little later.
 - student: track 6 had sent no copy of unfinished games since 14:50; its copy of 17:50 holds 400 games, so it was only slow to show its first runs. Nothing to do.
+
+## 2027-01-02 20:20: student ends later; where the strength test may start
+- Builder: student ends about 05:00 to 10:00 UTC on Jan 3 (planned 03:00 to 04:00): a block of four runs takes 3.7 hours, not 2.6. Counted from line counts, no score seen. second1: 72 of 80 units at 20:17, end about 21:30.
+- Question: may the strength test start on helpers 2, 6 and 8 before the others are free? Decision: yes, as the plan already let helpers start one by one; the build is fixed for all 80 units first. My go stays separate (second1 recounted, draw, list, 8 trials, made-up results). Moving units not yet begun to a free helper only by a rule written before the first unit.
+- No half of student is read early.
