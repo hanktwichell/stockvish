@@ -4,7 +4,7 @@ Written Jan 2, 04:43 UTC, on the manager's word (04:39), before the program exis
 
 **What it is.** A step of our search judges about 25 outcomes with the small network and then grows the tree from one position. `g6` asks the wide network `wr1` (`cb68851a`, ours, one round of self-play after `w4`) about that one position only: it writes the menus there, and its win chance counts a quarter in the position's value. It writes the menus at the root too. Salamence's session built and tested it (commits `f328b9094a`, `d0748da467`, `1a6589c981`, settings `top=wr1:t8=1:tw=0.25`).
 
-**What is known:** 52.0 ± 0.7 over 16,000 simulator games against v1.7's own search at equal time, 1,667 steps against 1,822, leads given, development teams, both sides seeing the true position. The setting was the best of six and then of three, the 16,000 on new seeds. v1.7 is `g4`'s engine but for rounding. Not yet recounted by us.
+**What is known:** 52.0 ± 0.7 over 16,000 simulator games against v1.7's own search at equal time, 1,667 steps against 1,822, leads given, development teams, both sides seeing the true position. The setting was the best of six and then of three, the 16,000 on new seeds. v1.7 is `g4`'s engine but for rounding. By the spread between its eight lots the interval is ± 0.93, not ± 0.66 (the manager, 04:40). Only printed lines are kept there, so single games can't be recounted; in our match every game is kept.
 
 ## Bad news first
 1. **Our machines search three times as deep as that test.** With AMX a 2 s move has 5,500 to 6,000 steps, not 1,822. With more steps the tree finds out by itself what the second look adds, so the gain can shrink. Nobody has measured it there.
@@ -46,7 +46,7 @@ Written Jan 2, 04:43 UTC, on the manager's word (04:39), before the program exis
 | +1.5 | 86% | 99% |
 | +2.0 | 98% | 100% |
 
-With what I expect, 8,000 would throw a true gain away about two times in five, 16,000 about one in five.
+With what I expect, and how unsure I am of it, `g6` passes about 75 times in 100 with 16,000 games and about 60 with 8,000.
 
 **If it holds:** 600 clean games against itself on each kind of machine it is to play on (their program sums go into `final/programs.txt`), then the strength test, and a fault search of its own until the freeze. Its 16,000 games in the match are the first part of that.
 
