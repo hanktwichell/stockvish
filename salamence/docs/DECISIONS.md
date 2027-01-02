@@ -470,3 +470,7 @@ entry that overturns one names it.
 - What: the battle network's error seen in grown outcomes of a position is fitted and taken off the outcomes not grown (`sib`, `sk`; off by default). Screen of four settings (2,400 games each, seed 10001); the two best 4,800 more (seed 10002); the better on that round alone goes on if above 50; then 16,000 games at equal time with the lower end above 50, and a Showdown match on fresh teams. If v1.9 happens it also takes Garchomp's harness repair for Imprison.
 - Why: errors of outcomes of one position are likely alike, and the correction costs no network time.
 - Decided: session.
+
+## D101. v1.8 is on best of three (Jan 2, 18:28). Completes D99
+- What: the integrator confirmed the switch after 6 open-sheet sets without a fault. v1.7's final record there: 174-80 sets against 12 opponents.
+- Decided: done by the integrator, under D58 and D99.
