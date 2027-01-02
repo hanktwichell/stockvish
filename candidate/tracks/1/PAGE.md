@@ -1,4 +1,4 @@
-# Track 1: where it stands (kept up to date; last change Jan 1, 20:50 UTC)
+# Track 1: where it stands (kept up to date; last change Jan 2, 00:08 UTC)
 
 **For a new session: this part is enough to go on from; the plan written before the first game follows below it unchanged.** Rules: `candidate/tracks/README.md` and `../1.md`. Reports go to the builder only. What happened when: `LOG.md`.
 
@@ -15,7 +15,7 @@
 
 **In every report beside the numbers:** no gain shown against n76 (+1.30 ± 2.25); closed sheets not quite shown (+2.48 ± 2.62); a true gain under +3 quite possible; the drawer was held by the old form only. `copy2`: nothing gained in the first 20 games of a run (-0.28 ± 0.52). All of it is the simulator at 1,800 steps; nothing of it says anything about people or the clock.
 
-**Runs now: `switcher2`, part 0 (runs 0 to 471 of 4,720, 20 games each, both arms, seed 910043).** Rule and sizes: `../port/README.md`, `../port/size.txt`. Split over the machines: `candidate/tracks/port/SWITCHER2.md` on the builder's branch `claude/youthful-thompson-ap1qo2` (`bdad724950`).
+**`switcher2`, part 0, is over since 00:05 UTC on Jan 2, its files are on this branch; parts 2 and 7 still play, then comes "At ALL DONE", step 2. How it ran: part 0 (runs 0 to 471 of 4,720, 20 games each, both arms, seed 910043).** Rule and sizes: `../port/README.md`, `../port/size.txt`. Split over the machines: `candidate/tracks/port/SWITCHER2.md` on the builder's branch `claude/youthful-thompson-ap1qo2` (`bdad724950`).
 - In the checkout on `claude/garchomp-track-1` (here `/home/user/vgc-engine`), nothing else computing beside it. Program sources as at `f78fcbf9c`:
   `setsid nohup env -u NETS -u PV bash candidate/tracks/port/run.sh switcher2 0 /root/t1port >> /root/switcher2.log 2>&1 < /dev/null &`
   (here the log is `w.switcher2.log` in the session's scratch folder). After any stop the same command again: finished games are kept.
