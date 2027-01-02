@@ -33,7 +33,7 @@ impl Sw {
         for (p, x) in g.worlds(b, foe, k, self.lv.n, &mut self.r) { match w.iter_mut().find(|y| same(&y.1, &x)) { Some(y) => y.0 += p, None => w.push((p, x)) } }
         let t0 = std::time::Instant::now();
         let mut p = self.s.p.clone(); p.types = self.s.belief.types();
-        if b.request != RequestKind::Move { p.steps = p.steps.div_ceil(4) }
+        if b.request != RequestKind::Move { if p.steps > 0 { p.steps = p.steps.div_ceil(4) } else { p.time /= 4 } }
         if b.request == RequestKind::Move && w.len() > 1 { if let Some((f, one_in)) = keep() { if self.r.random(*one_in) == 0 { let mut o = vec![]; put(&w, side, p.types, &mut o); std::io::Write::write_all(&mut *f.lock().unwrap(), &o).unwrap() } } }
         let mut z = Search::new(self.s.net, &mut self.s.st, p, self.r.next_u64());
         if let Some((n, st)) = self.s.people.as_mut() { z.people = Some((*n, st)) }
