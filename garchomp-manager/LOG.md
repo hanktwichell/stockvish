@@ -1646,3 +1646,4 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Fresh teams:** Salamence drew from the same tournaments (`final5.txt`). Asked its session and the integrator to keep the file off main until our draw (Jan 3, about 02:00); it is to be said openly in the draw's record. Otherwise the first try's 75 teams.
 - **The reader on `g6`:** finished gates stand as measured on `g4`'s search; if it wins the deciding match on `g6`, both fooling tests are repeated on `g6`, read by Jan 7, 24:00, or it is out.
 - **Go for the match** only after I have read the patch and the checks.
+- **04:45, answer:** Salamence's session keeps `final5.txt` off main and asks the integrator too; v1.8 can be released without it. **Owed by me:** tell both as soon as our draw is done. Its own match of v1.8 is due 15:00 to 17:00 UTC today.
