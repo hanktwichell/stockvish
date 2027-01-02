@@ -122,3 +122,6 @@ The perfect-judge check gave -0.87 ± 4.76 points a game and needed 7.2 (2,000 g
 
 ## 2027-01-02 00:29: the reader goes on to the real test, with a shown loss beside it
 - **What:** `switcher2` holds by its rule (-0.562 ± 0.248, lower end -0.811, needed -1; recounted by me). The real test may start (8,000 games, middle below +1 drops the reader). **Why:** the rule was written first and is kept. **Limits:** the loss stands beside every later claim, with the win rate of 92 in 100 at which it was measured; the reader isn't changed; a version that lets go faster is a new one and waits until after January 8.
+
+## 2027-01-02 01:52: helpers 1 to 8 may meet Salamence v1.6 for g4's strength test
+- **What:** the trial of its runner now, the match after a separate go; the tracks stay out. **Why:** somebody has to play it, the helpers build and tune nothing. **Limits:** no winner of the trial is kept, no other fixed opponent.

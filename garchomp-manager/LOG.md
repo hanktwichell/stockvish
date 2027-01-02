@@ -1610,3 +1610,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence:** `STRENGTH_G4_WHO.md`, `lab/draw2.sh` and the `strength2` parts of `pairs.py` (`edfbc2bea9`) read. Since v1.6's commit only two team lists have grown: Salamence's `final4` (out anyway) and the ladder's games. I looked at no team and no count.
 - **Decision:** the newest main, the stricter reading; fixed before the count. Fewer than 30 fresh teams: the first try's 75 with new seeds, said openly. A draw that breaks halfway goes on with the same commit, not a newer one. Trials on 13 machines allowed. No go for the match yet.
 - **Real test of the reader:** all ten parts have finished one of four runs, no score opened (builder's word).
+
+## 2027-01-02 01:52: correction: g4's strength test goes to the eight helpers, not to 13 machines
+- **Mistake, the builder's and mine:** the plan gave units to tracks 2 to 6, which by our own rule never meet the fixed opponents; at 01:54 I had allowed trials there. All three tracks held back by themselves, no game was begun (their word, passed on by the builder). My permission is withdrawn.
+- **Decision:** helpers 1 to 8 may play the trial (`strength2try`, 64 games, development teams, no winner kept) after the real test; the match itself (ten units each, about 7 hours) only on my separate go. Only Salamence v1.6 is covered.
+- **Later:** who plays the final test against the fixed opponents is settled at the freeze.
