@@ -20,3 +20,4 @@
 - Jan 2 01:55 UTC: builder ordered a trial of `g4`'s strength test (`strength2try` units 23, 24). Not run: it plays Salamence v1.6, which the tracks' rules forbid this session, and no exception for track 5 is written. Asked the builder. The fault search runs on.
 - Jan 2: the builder withdrew the trial order. No game of it was begun.
 - Jan 2 05:12 UTC: trial of `g6` against `g4` (`secondtry` 1, 2) ran without a fault; fault search started again. The match waits for the builder.
+- Jan 2 05:35 UTC: fault search unit 2437: 0 with a fault, 1 only a hidden trap or seal ({'trapped': 2}). Pushed with its recording and told the builder. A `same.sh` check was ordered at 05:42 and withdrawn at 05:43; nothing of it ran.
