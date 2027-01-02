@@ -1,0 +1,176 @@
+|t:|1798899640
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2208
+|player|p2|Opponent|170|2293
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798899647
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|198/198
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798899649
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|157/207
+|move|p1b: Kingambit|Iron Head|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|41/100
+|-damage|p1b: Kingambit|137/207|[from] item: Life Orb
+|
+|-heal|p2a: Kingambit|47/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|149/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798899652
+|move|p2b: Salamence|Hyper Voice|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Rillaboom|88/198
+|-damage|p1b: Kingambit|110/207
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|5/100
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|65/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-damage|p2b: Salamence|16/100
+|-damage|p1b: Kingambit|45/207|[from] item: Life Orb
+|
+|-heal|p1a: Rillaboom|100/198|[from] Grassy Terrain
+|-heal|p2a: Kingambit|11/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|57/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798899654
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|9/207
+|
+|-heal|p2a: Kingambit|18/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|21/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798899656
+|move|p2a: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2b: Salamence|Hyper Voice|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p2a: Kingambit|24/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798899659
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/198
+|switch|p1b: Incineroar|Incineroar, L50, F|201/201
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Salamence|atk|1
+|turn|5
+|
+|t:|1798899661
+|move|p1a: Rillaboom|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|4/100
+|move|p1b: Incineroar|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|18/100
+|cant|p2b: Salamence|flinch
+|cant|p2a: Kingambit|flinch
+|
+|-heal|p2a: Kingambit|24/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|112/198|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798899663
+|move|p2b: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|4/198
+|-damage|p1b: Incineroar|132/201
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Incineroar|Parting Shot|p2b: Salamence
+|-unboost|p2b: Salamence|atk|1
+|-unboost|p2b: Salamence|spa|1
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798899665
+|move|p2b: Salamence|Hyper Voice|p1b: Incineroar
+|-damage|p1b: Incineroar|72/201
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|122/201|[from] item: Sitrus Berry
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|30/201
+|move|p1b: Incineroar|Parting Shot|p2b: Salamence
+|-unboost|p2b: Salamence|atk|1
+|-unboost|p2b: Salamence|spa|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798899667
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Salamence|Hyper Voice|p1b: Incineroar
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Opponent

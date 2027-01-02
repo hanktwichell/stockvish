@@ -1,15 +1,15 @@
 # Ditto: state
 
-Updated: 2027-01-02 02:41 UTC
+Updated: 2027-01-02 15:02 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
 Ditto is Stockvish's pair of players for Showdown's random formats, developed side by side: doubles (`gen9championsrandomdoublesbattle`, `ditto/`) and
-singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.6, both on the account StockvishDitto.
-Singles 1.6 (`m67`, the average of `h6`'s and `h7`'s weights) has played on the ladder since 09:02 UTC Dec 31 (main `29e0938c9`); at 550 games performance 2353 +-35, at most slightly above 1.3 to 1.5.
+singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.7, both on the account StockvishDitto.
+Singles 1.7 has played on the ladder since 05:18 UTC Jan 2 (main `430854e15`), two games at a time. 1.6's last figures: performance 2337 +-28.
 Doubles development is on hold until Jan 3, 2027 (owner).
 A rebuild of the singles engine, **Stockvish Zoroark** (goal 2800, owner, Jan 1), has its own session ("Stockvish Engine - Zoroark", branch `claude/stockvish-zoroark`, folder `zoroark/`), started by this one. Ditto singles goes on here.
-Better judgement is worth little against ourselves (`eq9`), and more lines are worth nothing against people's replies (`rep3`). Zoroark's model of people at half strength passed its match step; its check on 2100+ people's replies is with Zoroark. Here: the local server run at half strength (`sd22.sh`). 1.6 stays on the ladder, `VERSION` 1.6.
+1.7 is 1.6 + `mates=1` + the model of people at half strength. Running: a match for a mended fault (a benched foe's Regenerator was forgotten), to become 1.7.1. `VERSION` is still 1.7.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -24,32 +24,38 @@ Better judgement is worth little against ourselves (`eq9`), and more lines are w
 | Singles 1.5 | ended on the ladder | `37f5c79c8`; on main at `53015ebe4` | 1.4's spec; `ditto/singles/data/net.bin` (`h5`) `6f706e675f4fff6fdf363f296c89e93ca8dc47cf5eb0b5686e6244ec7a3f0d11` | against 1.4 at 0.3 s: 52.2% +-2.6 and 51.6% +-2.6, together 51.9% +-1.84 (2,336 games, [50.06, 53.74]): passed, narrowly; local server: 18 games, 1,217 choices, none refused or left to chance, six engines killed and replaced; `cargo test` passes; ladder, final: 475-320 in 795 games, performance 2324 +-27, mean opponent 2242, peak 2493, level with 1.3 (2332 +-28) and 1.4 (2330 +-34) |
 | `h6` (would have been 1.6) | failed its match; not released, not to be played again | engine as at `e2afe66f9` | `h6.keep.bin` `dc059779fc8507b769aa282c5c75ea88fc50fb61b9ca692b0e86ac2a98f6182f`, not in the repository | passed the judge: against `h5`, held-out result loss -0.0056 +-0.0028, policy +0.0003 +-0.0004, squared distance from the truth 268.7 against 289.9 (-21.2 +-6.9); engine as the trainer on 10,000 of 10,000 positions; against 1.5 at 0.3 s: 49.2% +-2.7 over 1,188 games |
 | `roll` (would have been 1.6) | failed its match; out | `74d2724c0` | 1.5's spec with `roll=1:short=0.3` | against 1.5 at 0.6 s: 40.4% +-3.3 over 676 games |
-| Singles 1.6 | in play since 09:02 UTC Dec 31 | `f31f1b824`; on main at `29e0938c9` | 1.5's spec; `ditto/singles/data/net.bin` (`m67`, average of `h6` and `h7`) `2724e4c00684bdd19436779ba67d6e8efc6e2147373fe65d1022f5634a6e7907` | against 1.5 at 0.3 s: 51.1% +-2.7 (1,144) and 52.7% +-2.5 (1,192), together 51.9% +-1.84 (2,336 games, [50.08, 53.75]): passed, narrowly, and third network tried against 1.5 in two days, so the true gain is likelier below the 13 rating points than above; local server: 18 games, 1,245 choices, none refused or left to chance; `cargo test` passes ; ladder at 550 games (13:34 UTC Jan 1): 374-176, performance 2353 +-35, mean opponent 2204, peak 2496: at most slightly above 1.5 (2324 +-27); at 291 games it was 2382 +-47 (its machine changed twice then); next figures at about 1,000 |
+| Singles 1.6 | ended on the ladder | `f31f1b824`; on main at `29e0938c9` | 1.5's spec; `ditto/singles/data/net.bin` (`m67`, average of `h6` and `h7`) `2724e4c00684bdd19436779ba67d6e8efc6e2147373fe65d1022f5634a6e7907` | against 1.5 at 0.3 s: 51.1% +-2.7 (1,144) and 52.7% +-2.5 (1,192), together 51.9% +-1.84 (2,336 games, [50.08, 53.75]): passed, narrowly, and third network tried against 1.5 in two days, so the true gain is likelier below the 13 rating points than above; local server: 18 games, 1,245 choices, none refused or left to chance; `cargo test` passes ; ladder, final: 592-246 in 838 games, performance 2337 +-28, mean opponent 2167, peak 2496; level with 1.3 to 1.5 |
 | `h9` (would have been 1.7) | failed its match; not released | engine as at `3b30656ee` | 128 wide, 3 layers; `data/seed/h9.bin` (= `n17.keep.bin`) `abc93fb7e7e9c2b250247d5c2db3b2e93d2b674eeea0097452649374b6c5819e` | against `m67`: result loss -0.0048 +-0.0020, policy -0.0134 +-0.0009, distance from the truth -21.0 +-6.4; engine as the trainer on 10,000 of 10,000 positions; against 1.6 at 0.6 s: 51.7% +-3.3 (590), 49.7% +-3.9 (596), 48.3% +-3.5 (604), together 49.9% +-2.1 (1,790 games); at 800 lines each (`eq9`): 51.0% +-1.8 (2,670 games, [49.2, 52.8]) |
 | `own.5` (would have been 1.7) | failed its match; not released | `1907f609a` | 1.6's spec and network `m67` with `foe=` the same network`:habit=0.5` added (no training) | against people's replies, points a choice over 1.6: +0.112 +-0.074 (games rated 1800+) and +0.097 +-0.061 (1500-1799); against 1.6 at 0.6 s: 49.0% +-3.6 (624), 51.8% +-3.8 (604), 46.9% +-3.4 (652), together 49.2% +-2.1 (1,880 games) |
 | `habit=1` (1.7 as first planned) | failed its match; not released | `ece055497` | 1.6's spec and `m67` with `mates=1:folk=ditto/singles/data/folk.net:habit=1:rated=2300`; `folk.net` (Zoroark's `p3`) `3d8a0cf989cb4c1f86690251bdf017cadd2bb964c1e8da54bce9665812ea5360` | by Zoroark's account `p3` as the foe brings +0.256 points a choice over 1.6 against people's replies (15,412 choices); not shown to win more; local server run (19:13 UTC Jan 1): 18 games, 1,054 choices, none refused or left to chance, six engines killed and replaced, median 2.02 s, longest 3.3 s; `cargo test` passes (as reported); Zoroark's run on players 2100+: +0.176 +-0.090 points a choice (12,874 choices); against 1.6 at 0.6 s: 46.2% +-3.8 (604) and 47.6% +-3.5 (628), together 46.9% +-2.6 (1,232 games, whole range below 50%) |
-| Singles 1.7 | candidate; step 2 open | `952007299` | 1.6's spec with `:mates=1:folk=ditto/singles/data/folk.net:habit=0.5:rated=2300` | `mf2` against 1.6 at 0.6 s: 49.2% +-3.5 (630) and 49.5% +-3.6 (626), together 49.3% +-2.5 (1,256 games): step 1 passed, no gain against 1.6 and a small cost not ruled out; local server run at `habit=0.5` (`sd22.sh`) under way |
+| Singles 1.7 | in play since 05:18 UTC Jan 2 | `d309d69de`; on main at `430854e15` | `mcts:steer=0.25:even=1:read=0.3:again=1:net=ditto/singles/data/net.bin:mates=1:folk=ditto/singles/data/folk.net:habit=0.5:rated=2300:ms=2000`; `net.bin` (`m67`, as 1.6) `2724e4c00684bdd19436779ba67d6e8efc6e2147373fe65d1022f5634a6e7907`; `folk.net` `3d8a0cf989cb4c1f86690251bdf017cadd2bb964c1e8da54bce9665812ea5360` | against people rated 2100+: +0.112 +-0.079 points a choice over 1.6 (13,065 choices; same games as the full-strength run, so not a second proof); against 1.6 at 0.6 s: 49.3% +-2.5 (1,256 games), level, a small loss not ruled out; local server: 18 games, 1,425 choices, none refused; `cargo test` passes. **A gain in games is not shown** |
+| Singles 1.7.1 | candidate; match running | `3e76b48fc` | 1.7's spec and networks; the Regenerator fault mended in `world.rs` | `check_world`, 12,282 positions: wrong HP 480 before, 158 after; no gain claimed |
 
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-Here: `bash ditto/singles/train/scripts/sd22.sh` ([sd22.sh](../singles/train/scripts/sd22.sh): `sd21.sh` with `habit=0.5`, 18 local games, some 15 minutes), started 02:41 UTC Jan 2, output `sp/sd22.out` in the lab folder, not pushed; if cut off, run it again.
+### 1. Singles: the Regenerator fault's match (`rg1.sh`)
+- **Why**: a fault Zoroark found, mended in [world.rs](../singles/src/world.rs) (`rested`): a foe's benched Regenerator Pokemon (13 of the 509) was rebuilt without the third of HP it gets back.
+- **Command**: `bash ditto/singles/train/scripts/rg1.sh` ([rg1.sh](../singles/train/scripts/rg1.sh)): 1.7 with and without the fix, 800 lines each, only games with such a Pokemon, seeds 20001-20004, one run of 6,600 s. It uses a test build `arena23` in the lab folder, made with the uncommitted patch `/home/user/cache/sin/arena23.patch` (`OLD=1` keeps the fault in the second player, `ONLY=1` skips other games).
+- **Where and when**: this machine, four cores (nothing heavy beside it); started 15:01 UTC Jan 2, over about 17:00.
+- **Output**: `sp/rg1.out` (ends "stopped: match over") in the lab folder, not pushed. **If cut off**: build `arena` again with the patch, run from the start.
+- **Rule, before its games** ([PLAN](../singles/PLAN.md), last section): the fix is taken unless the whole 95% range is below 50%; no gain is claimed unless the whole range is above it. Then `cargo test` and a clean local server run: **1.7.1**, to the integrator.
 
-### 1. Singles: 1.7's step 2, in Zoroark's session
-- **Why**: `mf2` (`habit=0.5`) passed step 1 of its rule (49.0% asked, 50% inside the range). Step 2 decides.
-- **What**: Zoroark ("Stockvish Engine - Zoroark", which holds the games) runs its `strong.sh` with `habit=0.5` and seed 42 (fresh choices), 5,400 s on players rated 2100+ and games `p3` never saw, after a run of its own ends about 03:20 UTC Jan 2. Asked 02:45; answer expected about 05:30.
-- **Rule** ([PLAN](../singles/PLAN.md), "One more try"): `habit=0.5` less 1.6 wholly above nothing on the printed 95% range, one run, no extension; else the model is out of Ditto in every strength.
-- **If it passes**: a clean local server run with `habit=0.5` (`sd22.sh`; `sd21.sh` ran with `habit=1`) and `cargo test`, then `VERSION` 1.7 and the message to the integrator. On the ladder, at 500 games, if 1.7's performance range lies wholly below 1.6's figure, 1.6 goes back.
+- **Ladder rule for 1.7**, set before: at 500 games 1.6 goes back if the top of 1.7's performance range is below 2337 (1.6's last figure). 1.7's games count on through 1.7.1 (the difference is far too small for the ladder to see). The integrator sends the figures at about 500 games.
+- **Next lever: none chosen.** Zoroark's `why`: where played-out choices differ from 1.6's they gain +2.96 points with guessed sets and lose 2.04 in the true game, so wrong guesses of the foe's sets mislead them; it measures again with `read=`/`again=` and this fix. Ditto's next lever waits for that.
+  (`room`'s +3.03 is not to be used: its player scored 35.1% +-11.3 over 74 games against 1.6.)
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: take Zoroark's step 2 answer**, record it in PLAN; read `sd22`; if step 2 passes and it is clean, 1.7 to the integrator; `mates=1` goes into the next version either way; follow 1.6's ladder figures (next at about 1,000 games).
-2. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
-3. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
+1. **Singles: apply the ladder rule** when the integrator sends 1.7's figures at about 500 games.
+2. **Singles: read `rg1`** by its rule, then `cargo test` and the local server run, 1.7.1 to the integrator; then Zoroark's second `why` before choosing a new lever.
+3. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
+4. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27); may resume that day**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
    1,000 games; a new version only if the whole 95% interval is above 50% and there is no fault ([LOG](LOG.md)).
-4. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
+5. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
+6. **Doubles, when it resumes (Jan 3): check whether its engine has the same Regenerator fault** in the positions it rebuilds.
 
 ## Open questions and known faults
 - `h5` closed only an eighth of the gap to the search (103 squared points): on positions of `around` it is 7.2 points off the 100-line figures (`h3` 8.1). On `truth`'s positions 400 lines are 2.6 from 4,000, yet the search is some 13 off the truth ([PLAN](../singles/PLAN.md)).
@@ -97,7 +103,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 | What | Size | How to make it again |
 |---|---|---|
 | (Not only here: `m67.pt`, `h9.pt`, `h9.bin` are pushed to `ditto/singles/data/seed/`, for Zoroark to start from) | 16 MB | |
-| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/rep2.*`, `games15.jsonl`, `sp/eq9*.out`, `sp/mo1.out`, `sp/ma1.out`, `arena20`, `sp/rep*.kinds`, `sp/kinds.out`, `sp/rep3*`, `replies3`, `sp/sd21.out`, `sp/mf1.out`, `sp/mf2.out`, `play21`, `arena22`, `kinds1` | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `rep2`: three, `eq9`: two runs of 1 h 50 min |
+| `/home/user/cache/sin`: `games.jsonl` and the people's policy `sp/people-h1.bin` (used by `replies`); `sp/rep1.*`, `sp/rep2.*`, `games15.jsonl`, `sp/eq9*.out`, `sp/mo1.out`, `sp/ma1.out`, `arena20`, `sp/rep*.kinds`, `sp/kinds.out`, `sp/rep3*`, `replies3`, `sp/sd21.out`, `sp/mf1.out`, `sp/mf2.out`, `sp/sd22.out`, `arena23`, `arena23.patch`, `sp/rg1.out` (being made), `play21`, `arena22`, `kinds1` | not measured | replays are public; [PLAN](../singles/PLAN.md); `rep1`: two hours on 4 cores, `rep2`: three, `eq9`: two runs of 1 h 50 min |
 | `/home/user/cache/sin/sp/f2.pt` (`f2.bin` is `net.bin` as of `1149bb506`, same weights) | 7 MB | training command in [PLAN](../singles/PLAN.md), "How `f1` and `f2` were made"; needs the games below |
 | Same folder: other networks (r0-r3, k1, k2, f0, f1, s1, w1, b0-b2) | in the 8 GB | r3 and f2 are in the repository's history; the rest only by training again |
 | Same folder: `f3a` to `f3d`, `f4` (none passed) | 7 MB each | [tr5.sh](../singles/train/scripts/tr5.sh), [tr5b.sh](../singles/train/scripts/tr5b.sh), [tr6.sh](../singles/train/scripts/tr6.sh); needs the games below |

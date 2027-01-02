@@ -1,0 +1,103 @@
+|t:|1798908062
+|gametype|doubles
+|player|p1|Opponent|101|1683
+|player|p2|StockvishTyranitar|265|1907
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798908070
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|174/174
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798908079
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Sneasler|Dire Claw|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-status|p1a: Whimsicott|psn
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|-damage|p1a: Whimsicott|0 fnt|[from] psn
+|faint|p1a: Whimsicott
+|upkeep
+|
+|t:|1798908089
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|2
+|
+|t:|1798908097
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Close Combat|p1a: Indeedee
+|-damage|p1a: Indeedee|16/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|115/155|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|-damage|p2b: Sneasler|100/155|[from] item: Life Orb
+|move|p2a: Dragonite|Heat Wave|p1a: Indeedee|[spread] p1a,p1b
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Regidrago|83/100
+|faint|p1a: Indeedee
+|move|p1b: Regidrago|Dragon Energy|p2a: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|52/174
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Regidrago|73/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798908106
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|switch|p1a: Metagross|Metagross, L50|100/100
+|turn|3
+|
+|t:|1798908115
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1a: Metagross|Psychic Fangs|p2b: Basculegion
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/195
+|move|p2a: Dragonite|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2b: Basculegion|Last Respects|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|
+|win|StockvishTyranitar

@@ -1,0 +1,142 @@
+|t:|1798909306
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2050
+|player|p2|Opponent|266|1966
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798909314
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|201/201
+|switch|p1b: Dragonite|Dragonite, L50, F|174/174
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Milotic|atk|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|-fail|p1b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1b: Dragonite
+|turn|1
+|
+|t:|1798909328
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|60/201
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|110/201|[from] item: Sitrus Berry
+|move|p1b: Dragonite|Dragon Pulse|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1a: Milotic|Icy Wind|p2a: Salamence|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-damage|p2b: Sneasler|42/100
+|-unboost|p2b: Sneasler|spe|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798909337
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Sneasler|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Milotic
+|move|p1b: Dragonite|Dragon Pulse|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|upkeep
+|
+|t:|1798909347
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, M|189/189
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798909355
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|
+|upkeep
+|turn|4
+|
+|t:|1798909363
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Dragonite|Heat Wave|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|21/100
+|move|p2b: Kingambit|Iron Head|p1b: Dragonite
+|-damage|p1b: Dragonite|137/174
+|
+|-heal|p2b: Kingambit|27/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798909368
+|switch|p2a: Sneasler|Sneasler, L50, M|42/100
+|turn|5
+|
+|t:|1798909375
+|move|p2b: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|113/189
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Dragonite|Heat Wave|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Sneasler|3/100
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-heal|p2a: Sneasler|8/100|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798909376
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|6
+|
+|t:|1798909379
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Dragonite|Heat Wave|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|StockvishTyranitar

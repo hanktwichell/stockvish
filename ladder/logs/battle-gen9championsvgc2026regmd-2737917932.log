@@ -1,0 +1,327 @@
+|t:|1798910328
+|gametype|doubles
+|player|p1|Opponent|101|1791
+|player|p2|StockvishTyranitar|265|2033
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798910354
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|174/174
+|switch|p2b: Rillaboom|Rillaboom, L50, M|189/189
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798910359
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-fail|p2a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2a: Dragonite
+|-unboost|p2b: Rillaboom|atk|1
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Dragonite|Heat Wave|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1a: Staraptor|57/100
+|-damage|p1b: Gholdengo|46/100
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p2b: Rillaboom|Wood Hammer|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|14/100
+|-damage|p2b: Rillaboom|170/189|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|51/100|[from] Sandstorm
+|-damage|p2a: Dragonite|164/174|[from] Sandstorm
+|-damage|p2b: Rillaboom|159/189|[from] Sandstorm
+|-heal|p1b: Gholdengo|20/100y|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|170/189|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798910369
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gholdengo|Make It Rain|p2a: Dragonite|[spread] p2b
+|-activate|p2a: Dragonite|move: Protect
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|91/195
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|11/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|45/100|[from] Sandstorm
+|-damage|p2a: Dragonite|154/174|[from] Sandstorm
+|-damage|p2b: Basculegion|79/195|[from] Sandstorm
+|-heal|p1b: Gholdengo|16/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|91/195|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798910379
+|move|p2b: Basculegion|Aqua Jet|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Staraptor|Brave Bird|p2a: Dragonite
+|-damage|p2a: Dragonite|73/174
+|-damage|p1a: Staraptor|31/100|[from] Recoil
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|25/100|[from] Sandstorm
+|-damage|p2a: Dragonite|63/174|[from] Sandstorm
+|-damage|p2b: Basculegion|79/195|[from] Sandstorm
+|-heal|p2b: Basculegion|91/195|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798910384
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|turn|4
+|
+|t:|1798910393
+|switch|p2a: Milotic|Milotic, L50, F|201/201
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1a: Staraptor|50/100g|[from] ability: Hospitality|[of] p1b: Sinistcha
+|move|p1a: Staraptor|Brave Bird|p2a: Milotic
+|-damage|p2a: Milotic|102/201
+|-damage|p1a: Staraptor|32/100|[from] Recoil
+|move|p2b: Basculegion|Liquidation|p1b: Sinistcha
+|-resisted|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|78/100
+|-damage|p2b: Basculegion|59/195|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|26/100|[from] Sandstorm
+|-damage|p2b: Basculegion|47/195|[from] Sandstorm
+|-damage|p2a: Milotic|90/201|[from] Sandstorm
+|-damage|p1b: Sinistcha|72/100|[from] Sandstorm
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|140/201|[from] item: Sitrus Berry
+|-heal|p2b: Basculegion|59/195|[from] Grassy Terrain
+|-heal|p2a: Milotic|152/201|[from] Grassy Terrain
+|-heal|p1b: Sinistcha|78/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798910406
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|44/201
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2b: Basculegion|Last Respects|p1b: Tyranitar
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|84/100
+|move|p2a: Milotic|Ice Beam|p1b: Tyranitar
+|-damage|p1b: Tyranitar|66/100
+|
+|-weather|none
+|-heal|p1b: Tyranitar|73/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|71/195|[from] Grassy Terrain
+|-heal|p2a: Milotic|56/201|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798910416
+|switch|p2b: Rillaboom|Rillaboom, L50, M|170/189
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|switch|p1b: Sinistcha|Sinistcha, L50|78/100
+|-heal|p1a: Staraptor|51/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Milotic|Ice Beam|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-heal|p2b: Rillaboom|181/189|[from] Grassy Terrain
+|-heal|p2a: Milotic|68/201|[from] Grassy Terrain
+|-heal|p1b: Sinistcha|84/100|[from] Grassy Terrain
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798910431
+|move|p2b: Rillaboom|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|42/100
+|cant|p1a: Staraptor|flinch
+|move|p2a: Milotic|Ice Beam|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|1/100
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Milotic|1
+|-resisted|p2b: Rillaboom|1
+|-damage|p2a: Milotic|0 fnt
+|-heal|p1b: Sinistcha|100/100|[from] drain|[of] p2a: Milotic
+|-damage|p2b: Rillaboom|151/189
+|-status|p2b: Rillaboom|brn
+|faint|p2a: Milotic
+|
+|-heal|p2b: Rillaboom|162/189 brn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|151/189 brn|[from] brn
+|upkeep
+|
+|t:|1798910434
+|switch|p2a: Dragonite|Dragonite-Mega, L50, F|63/174
+|turn|8
+|
+|t:|1798910441
+|switch|p1b: Tyranitar|Tyranitar, L50, F|73/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2b: Rillaboom|Grassy Glide|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2a: Dragonite|Dragon Pulse|p1b: Tyranitar
+|-damage|p1b: Tyranitar|43/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragonite|53/174|[from] Sandstorm
+|-damage|p2b: Rillaboom|140/189 brn|[from] Sandstorm
+|-heal|p1b: Tyranitar|49/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|151/189 brn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|140/189 brn|[from] brn
+|upkeep
+|
+|t:|1798910447
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Tyranitar|74/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|turn|9
+|
+|t:|1798910451
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2b: Rillaboom|Wood Hammer|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|move|p1a: Sinistcha|Strength Sap|p2b: Rillaboom
+|-unboost|p2b: Rillaboom|atk|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragonite|43/174|[from] Sandstorm
+|-damage|p2b: Rillaboom|129/189 brn|[from] Sandstorm
+|-damage|p1a: Sinistcha|94/100|[from] Sandstorm
+|-heal|p2b: Rillaboom|140/189 brn|[from] Grassy Terrain
+|-heal|p1b: Tyranitar|80/100|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|100/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|129/189 brn|[from] brn
+|upkeep
+|turn|10
+|
+|t:|1798910464
+|move|p1b: Tyranitar|Protect||[still]
+|-fail|p1b: Tyranitar
+|move|p2a: Dragonite|Dragon Pulse|p1b: Tyranitar
+|-damage|p1b: Tyranitar|45/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|-damage|p2b: Rillaboom|100/189 brn|[from] Recoil
+|move|p1a: Sinistcha|Strength Sap|p2b: Rillaboom
+|-unboost|p2b: Rillaboom|atk|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragonite|33/174|[from] Sandstorm
+|-damage|p2b: Rillaboom|89/189 brn|[from] Sandstorm
+|-damage|p1a: Sinistcha|94/100|[from] Sandstorm
+|-heal|p2b: Rillaboom|100/189 brn|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|100/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|89/189 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798910469
+|move|p2a: Dragonite|Heat Wave|p1a: Sinistcha|[miss]
+|-miss|p2a: Dragonite|p1a: Sinistcha
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|92/100
+|-damage|p2b: Rillaboom|58/189 brn|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|-damage|p2b: Rillaboom|54/189 brn|[from] Recoil
+|move|p1a: Sinistcha|Matcha Gotcha|p2b: Rillaboom|[spread] p2b
+|-miss|p1a: Sinistcha|p2a: Dragonite
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|30/189 brn
+|-heal|p1a: Sinistcha|99/100|[from] drain|[of] p2b: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Dragonite|23/174|[from] Sandstorm
+|-damage|p2b: Rillaboom|19/189 brn|[from] Sandstorm
+|-damage|p1a: Sinistcha|93/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|8/189 brn|[from] brn
+|upkeep
+|turn|12
+|
+|t:|1798910474
+|move|p2a: Dragonite|Heat Wave|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|14/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|6/100
+|-damage|p2b: Rillaboom|0 fnt|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|faint|p2b: Rillaboom
+|move|p1a: Sinistcha|Matcha Gotcha|p2a: Dragonite
+|-resisted|p2a: Dragonite|2
+|-damage|p2a: Dragonite|11/174
+|-heal|p1a: Sinistcha|10/100|[from] drain|[of] p2a: Dragonite
+|
+|-weather|none
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798910474
+|switch|p2b: Basculegion|Basculegion, L50, M|71/195
+|turn|13
+|
+|t:|1798910476
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2b: Basculegion|Last Respects|p1a: Sinistcha
+|-activate|p1a: Sinistcha|move: Protect
+|
+|upkeep
+|turn|14
+|
+|t:|1798910478
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|
+|win|StockvishTyranitar

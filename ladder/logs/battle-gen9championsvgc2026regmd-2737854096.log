@@ -1,0 +1,232 @@
+|t:|1798899340
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2280
+|player|p2|Opponent|170|2278
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798899348
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|turn|1
+|
+|t:|1798899350
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Sneasler|Fake Out|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p1a: Arcanine|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Sylveon|Yawn|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|upkeep
+|
+|t:|1798899351
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798899353
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Arcanine|Head Smash|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Milotic|Muddy Water|p2b: Sylveon|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-damage|p2b: Sylveon|81/100
+|-unboost|p2b: Sylveon|accuracy|1
+|move|p2b: Sylveon|Yawn|p1b: Milotic
+|-start|p1b: Milotic|move: Yawn|[of] p2b: Sylveon
+|
+|upkeep
+|turn|3
+|
+|t:|1798899356
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|move|p1a: Arcanine|Head Smash|p2a: Basculegion
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|move|p2a: Basculegion|Last Respects|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-crit|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p2b: Sylveon|Hyper Voice|p1a: Arcanine
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|102/172
+|
+|upkeep
+|
+|t:|1798899356
+|switch|p1b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sylveon|atk|1
+|turn|4
+|
+|t:|1798899358
+|switch|p1a: Milotic|Milotic, L50, F|202/202
+|move|p1b: Staraptor|Brave Bird|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Staraptor|161/162|[from] Recoil
+|move|p2b: Sylveon|Hyper Voice|p1a: Milotic|[spread] p1a,p1b
+|-crit|p1b: Staraptor
+|-damage|p1a: Milotic|151/202
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-heal|p1a: Milotic|163/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798899359
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|102/172
+|switch|p2a: Delphox|Delphox, L50, F|100/100
+|turn|5
+|
+|t:|1798899361
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Milotic|Hypnosis|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|
+|-heal|p1a: Milotic|175/202|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798899363
+|move|p1b: Arcanine|Extreme Speed|p2a: Delphox
+|-damage|p2a: Delphox|61/100
+|move|p2a: Delphox|Psychic|p1b: Arcanine
+|-damage|p1b: Arcanine|5/172
+|move|p1a: Milotic|Muddy Water|p2a: Delphox|[spread] p2a
+|-miss|p1a: Milotic|p2b: Sylveon
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|18/100
+|-unboost|p2a: Delphox|accuracy|1
+|move|p2b: Sylveon|Hyper Voice|p1a: Milotic|[spread] p1b
+|-miss|p2b: Sylveon|p1a: Milotic
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-heal|p1a: Milotic|187/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798899365
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1a: Milotic|Muddy Water|p2a: Delphox|[spread] p2b
+|-activate|p2a: Delphox|move: Protect
+|-damage|p2b: Sylveon|63/100
+|move|p2b: Sylveon|Yawn|p1a: Milotic
+|-start|p1a: Milotic|move: Yawn|[of] p2b: Sylveon
+|
+|-heal|p1a: Milotic|199/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798899368
+|move|p2a: Delphox|Psychic|p1a: Milotic|[miss]
+|-miss|p2a: Delphox|p1a: Milotic
+|move|p1a: Milotic|Muddy Water|p2b: Sylveon|[spread] p2a,p2b
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|-damage|p2b: Sylveon|45/100
+|faint|p2a: Delphox
+|move|p2b: Sylveon|Hyper Voice|p1a: Milotic
+|-damage|p1a: Milotic|133/202
+|
+|-heal|p1a: Milotic|145/202|[from] item: Leftovers
+|-end|p1a: Milotic|move: Yawn|[silent]
+|-status|p1a: Milotic|slp
+|upkeep
+|turn|9
+|
+|t:|1798899370
+|cant|p1a: Milotic|slp
+|move|p2b: Sylveon|Hyper Voice|p1a: Milotic
+|-damage|p1a: Milotic|76/202 slp
+|
+|-heal|p1a: Milotic|88/202 slp|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798899372
+|cant|p1a: Milotic|slp
+|move|p2b: Sylveon|Hyper Voice|p1a: Milotic
+|-damage|p1a: Milotic|24/202 slp
+|
+|-heal|p1a: Milotic|36/202 slp|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798899374
+|-curestatus|p1a: Milotic|slp|[msg]
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|-heal|p1a: Milotic|48/202|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798899376
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Milotic|Hypnosis|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|-heal|p1a: Milotic|60/202|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798899378
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|-heal|p1a: Milotic|72/202|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798899380
+|move|p1a: Milotic|Hypnosis|p2b: Sylveon|[miss]
+|-miss|p1a: Milotic|p2b: Sylveon
+|move|p2b: Sylveon|Hyper Voice|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|win|Opponent

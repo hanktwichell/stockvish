@@ -210,6 +210,8 @@ fn hazards(c: &mut SideConditions, s: &PublicSide, turn: u16, clay: impl Fn(u8) 
     if let Some(n) = w.wish { o.order.push(SlotCondition::Wish); o.wish = Wish { starting_turn: turn.saturating_sub(n as u16 + 1), hp: 0, wisher: SpeciesId(0), wisher_id: 0 } }
     if w.healing_wish { o.order.push(SlotCondition::HealingWish) } if w.lunar_dance { o.order.push(SlotCondition::LunarDance) }
 }
+/// A Pokémon on the bench as the log last saw it, when it left: Regenerator has given it a third of its HP since, which the log shows only on its return.
+fn rested(p: &mut PokemonState) { let x = p.stats[Stat::Hp]; if p.hp > 0 && p.base_ability == ab::REGENERATOR { p.hp = (p.hp + x / 3).min(x) } }
 /// A full battle that agrees with what the player knows. `foe`: the sets of the foe's Pokémon in the order they appeared, then of
 /// those not seen yet. `reply`: in the middle of a turn, the foe's move still to come. `base`: any battle of the format.
 pub fn world(k: &Known, foe: &[RandomSet], reply: Option<SlotAction>, base: &Battle, seed: u64) -> Battle { both(k, &[], foe, reply, base, seed) }
@@ -219,7 +221,7 @@ pub fn both(k: &Known, mine: &[RandomSet], foe: &[RandomSet], reply: Option<Slot
     // own side, in the order of the request
     let me = k.me.index(); let (pm, pf) = (k.mine(), k.foe());
     for o in k.own.mons.iter() { st.sides[me].team.push(own_mon(k, f, o, &mut r)) }
-    let list = |sets: &[RandomSet], side: &PublicSide, r: &mut BattleRng| -> Vec<PokemonState> { let mut o: Vec<usize> = (0..sets.len()).collect(); if let Some(a) = side.slots[0].row { o.swap(0, a as usize) } o.into_iter().map(|i| foe_mon(f, &sets[i], i as u8, side.mon(i as u8), r)).collect() };
+    let list = |sets: &[RandomSet], side: &PublicSide, r: &mut BattleRng| -> Vec<PokemonState> { let mut o: Vec<usize> = (0..sets.len()).collect(); if let Some(a) = side.slots[0].row { o.swap(0, a as usize) } o.into_iter().map(|i| { let mut p = foe_mon(f, &sets[i], i as u8, side.mon(i as u8), r); if side.slots[0].row != Some(i as u8) { rested(&mut p) } p }).collect() };
     if k.watch { for p in list(mine, pm, &mut r) { st.sides[me].team.push(p) } }
     // the foe's: who is out stands first
     for p in list(foe, pf, &mut r) { st.sides[1 - me].team.push(p) }

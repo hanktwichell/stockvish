@@ -53,9 +53,18 @@ pub struct Params {
     pub pmost: f32,
     /// Team preview: at most this many searches (0: until the time is up), to test at another machine's speed.
     pub pn: usize,
+    /// The second opinion (`Search::top`): its share in a position's value (0: none), whether it corrects what the battle
+    /// network thought of the position instead (then the share is of the correction), after how many visits the share is
+    /// halved (0: never), and down to which depth it is asked.
+    pub tw: f32,
+    pub tc: bool,
+    pub tk: f32,
+    pub td: usize,
+    /// Whether it also writes the menus where it is asked.
+    pub tm: bool,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false, wont: 0.0, pgames: 12.0, pmost: 0.75, pn: 0 } }
+    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false, wont: 0.0, pgames: 12.0, pmost: 0.75, pn: 0, tw: 0.0, tc: false, tk: 0.0, td: 8, tm: true } }
 }
 
 const LEAF: u32 = u32::MAX;
@@ -65,7 +74,7 @@ struct Sample { v: f32, node: u32, seed: u64, n: u32 }
 pub struct Game { pub n: [usize; 2], pub m: Vec<f32>, pub reg: [Vec<f32>; 2], pub mix: [Vec<f32>; 2] }
 impl Game { pub fn new(n: [usize; 2]) -> Game { Game { n, m: vec![0.0; n[0] * n[1]], reg: [vec![0.0; n[0]], vec![0.0; n[1]]], mix: [vec![1.0 / n[0] as f32; n[0]], vec![1.0 / n[1] as f32; n[1]]] } } }
 
-struct Node { b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], g: Game, cells: Vec<Vec<Sample>>, visits: Vec<u32>, v: f32, best: Vec<f32> }
+struct Node { b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], g: Game, cells: Vec<Vec<Sample>>, visits: Vec<u32>, v: f32, best: Vec<f32>, top: Option<(f32, f32)>, n: u32 }
 
 /// Regret matching (the "plus" kind, later rounds weighing more) on a game side 0 wants high; warm-started from the
 /// regrets in `g`. Returns the value under the average strategies, which it leaves in `g.mix`.
@@ -184,6 +193,29 @@ thread_local! {
     pub static HINT: std::cell::Cell<Option<Choice>> = const { std::cell::Cell::new(None) };
 }
 
+impl Params {
+    /// A grown position's value with the second opinion in it: `top` is the better network's and the battle network's view.
+    fn opinion(&self, v: f32, top: Option<(f32, f32)>, n: u32) -> f32 {
+        let Some((t, was)) = top else { return v };
+        let w = if self.tk > 0.0 { self.tw * self.tk / (self.tk + n as f32) } else { self.tw };
+        if self.tc { (v + w * (t - was)).clamp(0.0, 1.0) } else { v + w * (t - v) }
+    }
+}
+/// Both sides' likeliest choices by a network that has looked at the position, with their chances.
+fn menus(net: &Net, st: &Store, z: &Seen, b: &Battle, k: [usize; 2], extra: usize, r: &mut Xoshiro) -> ([Vec<Choice>; 2], [Vec<f32>; 2]) {
+    let mut a: [Vec<Choice>; 2] = Default::default(); let mut pr: [Vec<f32>; 2] = Default::default();
+    for s in 0..2 {
+        let ch = b.legal_choices(s, false);
+        let p = net.policy(b, z, st, s, &ch);
+        let mut ix: Vec<usize> = (0..ch.len()).collect();
+        if ch.len() > k[s] { ix.select_nth_unstable_by(k[s] - 1, |&x, &y| p[y].total_cmp(&p[x])); }
+        let mut rest = ix.split_off(k[s].min(ch.len()));
+        for _ in 0..extra { if rest.is_empty() { break; } let j = r.random(rest.len() as u32) as usize; ix.push(rest.swap_remove(j)); }
+        a[s] = ix.iter().map(|&i| ch[i]).collect(); pr[s] = ix.iter().map(|&i| p[i]).collect();
+    }
+    (a, pr)
+}
+
 pub struct Search<'a> {
     pub net: &'a Net,
     pub st: &'a mut Store,
@@ -199,6 +231,9 @@ pub struct Search<'a> {
     pub past: Option<&'a Openings>,
     /// Choices of ours to look at in any case (the app's wish to know what a play is worth).
     pub want: Vec<Choice>,
+    /// A slower, better network for a second opinion on the positions the tree grows from, one look at each; the many
+    /// outcomes below them stay with `net`.
+    pub top: Option<(&'a Net, &'a mut Store)>,
 }
 
 pub struct Found {
@@ -219,7 +254,7 @@ pub struct Found {
 }
 
 impl<'a> Search<'a> {
-    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None, want: vec![] } }
+    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None, want: vec![], top: None } }
 
     fn leaf(&mut self, b: &Battle) -> f32 {
         if b.ended { return match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 }; }
@@ -235,17 +270,7 @@ impl<'a> Search<'a> {
     }
     fn menus(&mut self, b: &Battle, k: [usize; 2], extra: usize) -> ([Vec<Choice>; 2], [Vec<f32>; 2]) {
         let z = self.net.see(b, self.st);
-        let mut a: [Vec<Choice>; 2] = Default::default(); let mut pr: [Vec<f32>; 2] = Default::default();
-        for s in 0..2 {
-            let ch = b.legal_choices(s, false);
-            let p = self.net.policy(b, &z, self.st, s, &ch);
-            let mut ix: Vec<usize> = (0..ch.len()).collect();
-            if ch.len() > k[s] { ix.select_nth_unstable_by(k[s] - 1, |&x, &y| p[y].total_cmp(&p[x])); }
-            let mut rest = ix.split_off(k[s].min(ch.len()));
-            for _ in 0..extra { if rest.is_empty() { break; } let j = self.r.random(rest.len() as u32) as usize; ix.push(rest.swap_remove(j)); }
-            a[s] = ix.iter().map(|&i| ch[i]).collect(); pr[s] = ix.iter().map(|&i| p[i]).collect();
-        }
-        (a, pr)
+        menus(self.net, self.st, &z, b, k, extra, &mut self.r)
     }
     fn fill(&mut self, b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], base: usize) -> Node {
         let n = [a[0].len(), a[1].len()];
@@ -269,13 +294,24 @@ impl<'a> Search<'a> {
         // start from the policy, so that ties and noise fall its way
         for s in 0..2 { for (r, p) in g.reg[s].iter_mut().zip(&prior[s]) { *r = p * 0.1 } }
         let visits = vec![0; n[0] * n[1]];
-        Node { b, a, prior, g, cells, visits, v: 0.5, best: vec![] }
+        Node { b, a, prior, g, cells, visits, v: 0.5, best: vec![], top: None, n: 0 }
     }
-    fn expand(&mut self, b: Battle) -> u32 {
+    /// `was`: what the battle network thought of the position.
+    fn expand(&mut self, b: Battle, was: f32, depth: usize) -> u32 {
         let k = self.p.inner;
-        let (a, pr) = self.menus(&b, [k, k], 0);
+        let mut second = None;
+        let (a, pr) = if self.top.is_some() && depth < self.p.td {
+            let (net, st) = self.top.take().unwrap();
+            if st.full() { *st = Store::new() }
+            let z = net.see(&b, st);
+            second = Some((1.0 / (1.0 + (-net.logit(&b, &z, 0)).exp()), was));
+            let m = if self.p.tm { menus(net, st, &z, &b, [k, k], 0, &mut self.r) } else { self.menus(&b, [k, k], 0) };
+            self.top = Some((net, st)); m
+        } else { self.menus(&b, [k, k], 0) };
         let mut n = self.fill(b, a, pr, 1);
+        n.top = second;
         n.v = solve(&mut n.g, self.p.iters[0]);
+        n.v = self.p.opinion(n.v, n.top, 0);
         self.nodes.push(n);
         self.nodes.len() as u32 - 1
     }
@@ -303,7 +339,7 @@ impl<'a> Search<'a> {
             if cell[i].node == LEAF {
                 let mut t = *b; let mut g = Xoshiro::new(cell[i].seed);
                 t.choose(&mut Ctx::new(&mut g), c);
-                if !t.ended && depth < self.p.depth { let n = self.expand(t); cell[i].node = n; cell[i].v = self.nodes[n as usize].v; deep = 1; }
+                if !t.ended && depth < self.p.depth { let n = self.expand(t, cell[i].v, depth); cell[i].node = n; cell[i].v = self.nodes[n as usize].v; deep = 1; }
             } else { deep = 1 + self.grow(cell[i].node, depth + 1); cell[i].v = self.nodes[cell[i].node as usize].v; }
         }
         (cell.iter().map(|s| s.v).sum::<f32>() / cell.len() as f32, deep)
@@ -320,7 +356,9 @@ impl<'a> Search<'a> {
         let nd = &mut self.nodes[n];
         nd.cells[q] = cell; nd.visits[q] = vis; nd.g.m[q] = v;
         for s in 0..2 { for r in nd.g.reg[s].iter_mut() { *r *= 0.5 } }
-        nd.v = solve(&mut nd.g, it);
+        nd.n += 1;
+        let v = solve(&mut nd.g, it);
+        nd.v = self.p.opinion(v, nd.top, nd.n);
         d
     }
 
@@ -341,10 +379,12 @@ impl<'a> Search<'a> {
         let tys = ty[0] + ty[1] + ty[2];
         let lean = if met > 0 { (0.9 * met as f32 / (met as f32 + 8.0)).max(tys) } else { tys };
         for (w, b) in worlds {
-            let z = self.net.see(b, self.st);
-            for (x, y) in pm.iter_mut().zip(self.net.policy(b, &z, self.st, me, &mine)) { *x += w / tot * y }
             let ch = b.legal_choices(1 - me, false);
-            let mut p = self.net.policy(b, &z, self.st, 1 - me, &ch);
+            let (q, mut p) = match self.top.as_mut().filter(|_| self.p.tm) {
+                Some((net, st)) => { if st.full() { **st = Store::new() } let z = net.see(b, st); (net.policy(b, &z, st, me, &mine), net.policy(b, &z, st, 1 - me, &ch)) }
+                None => { let z = self.net.see(b, self.st); (self.net.policy(b, &z, self.st, me, &mine), self.net.policy(b, &z, self.st, 1 - me, &ch)) }
+            };
+            for (x, y) in pm.iter_mut().zip(q) { *x += w / tot * y }
             if let Some((net, st)) = self.people.as_mut() {
                 if st.full() { **st = Store::new() }
                 let z = net.see(b, st); let q = net.policy(b, &z, st, 1 - me, &ch);

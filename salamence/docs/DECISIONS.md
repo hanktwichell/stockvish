@@ -355,3 +355,85 @@ entry that overturns one names it.
 ## D75. The owner: "keep going until v1.7 is on the ladder" (Dec 31, about 03:26)
 - What: if v1.7 passes its match it gets the number 1.7, HANDOFF.md is written, the integrator is asked to replace v1.6 on both ladders, and Versus, Dragonite and Garchomp are told.
 - Decided: owner (keep going); the steps follow D58 and D73.
+
+## D76. `a8775b4bb` is Salamence v1.7 (Dec 31, 13:25). Settles D73 and D74
+- Why: by D73's rule it passed: 1,345 of 2,400 against v1.6's 1,339 on the same games (+0.25 [-2.4, +2.9] points), no fault of its own. It is level in Showdown, not shown stronger; the case for that is the simulator's 51.5% ± 0.65. Release note in HANDOFF.md.
+- Decided: session, by the rule.
+
+## D77. v1.7 goes on the normal ladder when the side-by-side test ends, not before (Dec 31, after the match)
+- What: the integrator is asked to prepare v1.7 and put it in v1.6's place when the test of D66 ends (about 01:30-06:30 UTC Jan 1). Open: the owner is being asked whether to end that test early; the session recommends letting it finish. No answer yet.
+- Decided: session (D58, D75); the early end is the owner's to decide.
+
+## D78. Best of three stays with v1.6 until v1.7 passes its own open-sheet test (Dec 31, about 13:30, set before any game)
+- What: 2,000 sets against v1.6, seed `bo3c`. At least half of the sets and no fault of its own, one look at the end: v1.7 takes best of three over.
+- Why: v1.7 has not been tried with open sheets in sets; the same rule as for the normal ladder.
+- Decided: session.
+
+## D79. The side-by-side test is read: v1.6 stood; v1.7 is on the normal ladder (Dec 31, 15:08 and 15:11). Settles D66; completes D77
+- What: v1.6 175-75, v1.4 168-82, difference +23 ± 66 points of rating: level. By D66's rule v1.6 stood. The test ran to its end, so D77's question of ending it early lapsed. v1.7 plays the normal ladder since 15:11 in v1.6's place, first with Team S Snow, 250 games; v1.6's Fake Out round was cut short at 22-16.
+- Decided: by the rule; the switch under D58 and D77.
+
+## D80. The preview lead for v1.8 is withdrawn (Dec 31, 13:56)
+- What: the drop reported at 10:28 wasn't real (Dragonite's tool left out part of the opponent's plans). Mixing the look into our preview adds next to nothing and isn't built as a version by itself.
+- Decided: session, on Dragonite's session's correction.
+
+## D81. v1.7 passed for best of three; the integrator is asked to switch (Dec 31, 17:35). Settles D78
+- Why: by D78's rule: 1,091 of 2,000 sets against v1.6 (54.5% ± 1.9), no fault. Stronger than v1.6 head to head with open sheets; level with it in closed sheets against other engines.
+- What: the integrator is asked to put v1.7 in v1.6's place there (Mega Tyranitar Sand, own memory file) after practice sets. Not yet confirmed.
+- Decided: session, by the rule and the owner's standing instruction (D58).
+
+## D82. Ladder results are reported with the number of opponents (Dec 31)
+- Why: over 90% of normal-ladder games are against bots, few of them; v1.4 and v1.6 side by side met the same 14 opponents, so that comparison speaks for those only.
+- Decided: session.
+
+## D83. Proposed direction for v1.8, not started: more self-play from `r8` (Dec 31, about 17:40)
+- What: more self-play from `r8`, with the wide preview network retrained on its play. Garchomp's builder and manager are asked first whether they are training on from `r8`, for its data, and whether a split suits them (they the narrow battle network, we the wide preview). No answer yet.
+- Why: `r8` is the one thing that gave a shown gain. A wide battle network in 8 bits was already tried and failed (seeds 9704 and 9707) and isn't repeated.
+- Decided: proposed by the session; not decided until they answer.
+
+## D84. No self-play from `r8` and no retrained wide preview for v1.8 (Dec 31, about 17:40). Overtakes D83
+- Why: Garchomp's builder and manager did both already: self-play flat by round 8; their `w4` at preview 50.43% ± 0.69. They declined the split and don't train on from `r8`.
+- As it stands: v1.8's direction is open; their check on whether about 20 times more games is worth it is due January 1.
+- Decided: session, on their results.
+
+## D85. The best-of-three sets again with closed sheets (Dec 31, 17:41, how it is read set before any score was seen)
+- What: v1.7 against v1.6, the same 2,000 sets (seed `bo3c`), closed sheets the only change; one look; open minus closed paired by set. No release hangs on it.
+- Why: Garchomp's question: is 54.5% ± 1.9 due to open sheets, half time, or playing v1.6 itself?
+- Decided: session.
+
+## D86. v1.7 is on best of three (Dec 31, 18:15). Completes D81
+- What: the integrator put v1.7 in v1.6's place after practice sets without a fault (Mega Tyranitar Sand, new memory file). v1.6's final record there: 360-198 matches against 25 opponents.
+- Decided: done by the integrator, under D58 and D81.
+
+## D87. v1.7's settings stay on the ladder machine with AMX; its round is reported in two parts (Dec 31, after 19:56)
+- What: the ladder machine changed to one with AMX at about v1.7's normal-ladder game 97 and can change back at any restart. Settings stay, `pvgrid=1` included. The 250-game Team S Snow round is reported as before and after 19:56 UTC, with the number of opponents.
+- Why: `pvgrid=1` with AMX showed no loss against leaving it out (49.3% ± 1.5); the two parts were played at different speeds.
+- Decided: session.
+
+## D88. v1.8's direction: a second opinion from a wide network in the battle search (Jan 1, 04:40, rules set before the games)
+- What: a wide network judges only the position being grown (menus and value); the narrow one keeps the outcomes. Off by default. Screen of six settings (2,400 games each, seed 9901); the two best 4,800 more (seed 9902) with `w4`, plus `wr1` with the better setting; the best on that round alone goes on if above 50; then 16,000 games on seeds 9911-9918, and a Showdown match if the lower end is above 50.
+- Why: at equal steps the wide network plays better in battles (52.4 ± 1.3) but is too slow in the narrow one's place; looking at one position per step costs about 8% of the steps. The owner: "keep going until v1.8 is built and tested". The networks are Garchomp's, used with their manager's leave.
+- Decided: session (direction and rules); owner (keep going).
+
+## D89. v1.8's second round: (a), (f) and (f)'s setting with `wr1` (Jan 1, 07:34, before its games). Follows D88
+- What: seed 9902, 4,800 games each: `tw=0.25` and `tw=0.5` with `w4`, `tw=0.25` with `wr1`. The best over this round alone goes on if above 50, otherwise the idea is closed.
+- Why: screen (seed 9901): f 52.0, a 51.0, e 51.0 (each about ± 1.6). (a) and (e) were equal as printed and the rule had no tie-break; (a) is the simpler one.
+- Decided: session.
+
+## D90. Dragonite's look is dropped as a lead for v1.8 (Jan 1)
+- Why: Versus has v1.7 over Dragonite v1.17 (look at 0.6; both with v1.7's moves) 54.8% ± 1.8, against 52.6% ± 2.0 over v1.16 (0.3): between engines more of the look doesn't help, as in our own trial (48.5% ± 1.5).
+- Decided: session.
+
+## D91. The replacement repair goes into the next version (Jan 1, about 07:50)
+- What: `59f7311d1` (a replacement no longer wipes what was expected of the turn) goes in as a plain repair whether or not the second opinion passes, and that version's Showdown match plays with it.
+- Why: found by Garchomp's builder and a reviewer; v1.6 and v1.7 have the fault on Showdown, the simulator doesn't. Tested by a unit test, not measured in games.
+- Decided: session.
+
+## D92. The second opinion with `wr1` goes to the deciding test; its steps (Jan 1, 10:46, before its games). Follows D89
+- What: `top=wr1:t8=1:tw=0.25` at 1,667 steps against none at 1,822, 16,000 games (seeds 9911-9918), read once; passes with the lower end above 50.
+- Why: second round (seed 9902): g 52.3, f 52.0, a 51.2 (each about ± 1.2), so g by D89. Cost measured as 0.915 of the steps. 1,822 rather than the ladder machine's present 2,920 steps: 16 hours instead of 27, and it can change back.
+- Decided: session.
+
+## D93. The owner: "keep going until v1.8 is on the ladder" (Jan 1, about 08:05)
+- What: after a pass: locked teams `final5`, the Showdown match's rule written beforehand, then the number, `wr1` into `nets/` with credit to Garchomp, and the integrator. After a fail: log, tell the owner, next idea.
+- Decided: owner (keep going); session (the steps).

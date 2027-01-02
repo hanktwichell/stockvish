@@ -1,0 +1,138 @@
+|t:|1798906093
+|gametype|doubles
+|player|p1|Opponent|266|1988
+|player|p2|StockvishTyranitar|265|1895
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798906101
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, F|201/201
+|switch|p2b: Dragonite|Dragonite, L50, M|174/174
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-fail|p2b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2b: Dragonite
+|turn|1
+|
+|t:|1798906108
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Regidrago|Dragon Energy|p2a: Milotic|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Milotic|99/201
+|-damage|p2b: Dragonite|59/174
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|149/201|[from] item: Sitrus Berry
+|move|p1b: Staraptor|Brave Bird|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-damage|p1b: Staraptor|89/100|[from] Recoil
+|move|p2a: Milotic|Ice Beam|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|upkeep
+|
+|t:|1798906111
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798906119
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Milotic|Ice Beam|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798906123
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-damage|p1a: Basculegion|68/100
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Basculegion|Liquidation|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Milotic|Icy Wind|p1a: Basculegion|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|54/100
+|-unboost|p1a: Basculegion|spe|1
+|
+|upkeep
+|
+|t:|1798906123
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|4
+|
+|t:|1798906129
+|move|p1b: Staraptor|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|32/201
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Indeedee|Psychic|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|34/100
+|move|p2a: Milotic|Scald|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Basculegion|Last Respects|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|upkeep
+|
+|t:|1798906133
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798906135
+|move|p2b: Indeedee|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|10/100
+|move|p1a: Basculegion|Liquidation|p2b: Indeedee
+|-damage|p2b: Indeedee|69/177
+|-damage|p1a: Basculegion|0 fnt|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p1a: Basculegion
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Kingambit|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|-damage|p1b: Kingambit|73/100|[from] item: Life Orb
+|
+|win|Opponent

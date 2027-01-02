@@ -16,7 +16,7 @@ const read = f => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), '
 let labels = null; for (const f of ['..', '../..']) try { labels ||= JSON.parse(fs.readFileSync(path.join(dir, f, 'opp-labels.json'), 'utf8')); } catch {}
 
 /** Which version played: in doubles the folder of the program that ran, ditto-vX.Y/; in singles the player's name, ditto-singles-X.Y (v1.0, the first, was plain ditto-singles). */
-const version = p => { const s = /^ditto-singles(?:-(\d+\.\d+))?$/.exec(p || ''); if (s) return 'ditto-singles-' + (s[1] || '1.0');
+const version = p => { const s = /^ditto-singles(?:-(\d+(?:\.\d+)+))?$/.exec(p || ''); if (s) return 'ditto-singles-' + (s[1] || '1.0');
   const m = /:path=[^:]*\/ditto-v(\d+\.\d+)\//.exec(p || ''); return m ? 'ditto-' + m[1] : null; };
 /** A room's name without the code that lets people into a private one; private games get no replay link either. */
 const open = room => room.replace(/^(battle-[a-z0-9]+-\d+)-.*/, '$1');

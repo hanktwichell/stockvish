@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 'use strict';
 // Best of three with open team sheets, as on the ladder: node bo3.js PART PARTS. Two Salamences (or any two specs), one harness.
-//   ENGINE (engine/ folder whose harness plays)  A_SPEC B_SPEC (engine_player.js; MEM = a memory file of its own)  A_KEY B_KEY  TEAMS  SETS  SEED  OUT  SHOWDOWN_DIR
+//   ENGINE (engine/ folder whose harness plays; A_ENGINE, B_ENGINE: that player's own)  A_SPEC B_SPEC (engine_player.js; MEM = a memory file of its own)  A_KEY B_KEY  TEAMS  SETS  SEED  OUT  SHOWDOWN_DIR
 //   Settings that go by environment (SAL_SET ...) belong in a small script that the spec's path= names, one for each engine.
 // Sets come in pairs: teams (i, j), then (j, i), and the other side first. A set is up to three games, first to two, sides kept; every set
 // has new names, so the memory only spans a set. (After engine/tools/logs/bo3_match.js.) Carries on with the next unfinished set.
 const fs = require('fs'), path = require('path'), E = process.env, [part, parts] = process.argv.slice(2).map(Number);
-const at = f => require(path.join(path.resolve(E.ENGINE), 'harness', f));
+const at = (f, e = E.ENGINE) => require(path.join(path.resolve(e), 'harness', f));
 const {runBattle} = at('battle.js'), {loadTeams} = at('lib/teams'), {rng, hashSeed} = at('lib/stats');
 const T = loadTeams(E.TEAMS), K = [E.A_KEY, E.B_KEY], file = path.join(E.OUT, `sets.${part}.jsonl`);
 fs.mkdirSync(path.join(E.OUT, 'mem'), {recursive: true});
 const done = new Set(fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l).s) : []);
 const STATS = ['fallbacks', 'rejected', 'trapped', 'illegal', 'errors', 'timeouts', 'crashes', 'restarts'];
 (async () => {
-  const P = ['A', 'B'].map((x, z) => at('engine_player.js').fromSpec(E[`${x}_SPEC`].replace('MEM', path.resolve(E.OUT, 'mem', `${K[z]}.${part}.${Date.now()}.json`))));
+  const P = ['A', 'B'].map((x, z) => at('engine_player.js', E[`${x}_ENGINE`] || E.ENGINE).fromSpec(E[`${x}_SPEC`].replace('MEM', path.resolve(E.OUT, 'mem', `${K[z]}.${part}.${Date.now()}.json`))));
   for (let s = part; s < +E.SETS; s += parts) {
     if (done.has(s)) continue;
     const r = rng(hashSeed(`${E.SEED}:${s >> 1}`)), i = r.int(T.length); let j = r.int(T.length - 1); if (j >= i) j++;

@@ -1,0 +1,143 @@
+|t:|1798905680
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1931
+|player|p2|Opponent|backersf|2131
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798905687
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|201/201
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798905694
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|138/195
+|-status|p1b: Basculegion|slp
+|cant|p1b: Basculegion|slp
+|move|p2a: Sylveon|Hyper Voice|p1a: Milotic|[spread] p1b
+|-activate|p1a: Milotic|move: Protect
+|-damage|p1b: Basculegion|57/195 slp
+|
+|upkeep
+|turn|2
+|
+|t:|1798905702
+|move|p2b: Sneasler|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|59/201
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|109/201|[from] item: Sitrus Berry
+|cant|p1b: Basculegion|slp
+|move|p1a: Milotic|Scald|p2a: Sylveon
+|-damage|p2a: Sylveon|69/100
+|move|p2a: Sylveon|Hyper Voice|p1b: Basculegion|[spread] p1a,p1b
+|-crit|p1b: Basculegion
+|-damage|p1a: Milotic|34/201
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798905704
+|switch|p1b: Rillaboom|Rillaboom, L50, M|189/189
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798905712
+|switch|p1a: Dragonite|Dragonite, L50, M|174/174
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Sylveon|Quick Attack|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|130/174
+|move|p1b: Rillaboom|Wood Hammer|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|-damage|p1b: Rillaboom|145/189|[from] Recoil
+|
+|-heal|p1b: Rillaboom|156/189|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798905717
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Rillaboom|atk|1
+|turn|4
+|
+|t:|1798905723
+|switch|p1b: Milotic|Milotic, L50, F|34/201
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Salamence|Double-Edge|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2a: Salamence|94/100|[from] Recoil
+|move|p2b: Sneasler|Dire Claw|p1a: Dragonite
+|-damage|p1a: Dragonite|58/174
+|-status|p1a: Dragonite|psn|[from] ability: Poison Touch|[of] p2b: Sneasler
+|move|p1a: Dragonite|Dragon Pulse|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|5/100
+|
+|-damage|p1a: Dragonite|37/174 psn|[from] psn
+|upkeep
+|
+|t:|1798905723
+|switch|p1b: Rillaboom|Rillaboom, L50, M|156/189
+|turn|5
+|
+|t:|1798905727
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|60/100
+|move|p2a: Salamence|Hyper Voice|p1a: Dragonite|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Dragonite|0 fnt
+|-damage|p1b: Rillaboom|28/189
+|faint|p1a: Dragonite
+|cant|p2b: Sneasler|flinch
+|
+|-heal|p2b: Sneasler|66/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|39/189|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798905730
+|move|p2a: Salamence|Double-Edge|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Salamence|0 fnt|[from] Recoil
+|faint|p2a: Salamence
+|
+|win|Opponent

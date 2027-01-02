@@ -1,0 +1,146 @@
+|t:|1798904189
+|gametype|doubles
+|player|p1|Opponent|backersf|2210
+|player|p2|StockvishTyranitar|265|2125
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798904196
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, M|201/201
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|1
+|
+|t:|1798904202
+|switch|p2b: Rillaboom|Rillaboom, L50, M|189/189
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|25/189
+|-status|p2b: Rillaboom|psn|[from] ability: Poison Touch|[of] p1b: Sneasler
+|move|p1a: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Milotic|Scald|p1b: Sneasler
+|-damage|p1b: Sneasler|41/100
+|-status|p1b: Sneasler|brn
+|
+|-heal|p1b: Sneasler|47/100 brn|[from] Grassy Terrain
+|-damage|p1b: Sneasler|41/100 brn|[from] brn
+|upkeep
+|
+|t:|1798904205
+|switch|p2b: Dragonite|Dragonite, L50, M|174/174
+|turn|2
+|
+|t:|1798904211
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Dragonite
+|-damage|p2b: Dragonite|155/174
+|-status|p2b: Dragonite|slp
+|cant|p2b: Dragonite|slp
+|move|p2a: Milotic|Scald|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798904213
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|turn|3
+|
+|t:|1798904220
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|cant|p2b: Dragonite|slp
+|move|p1a: Basculegion|Last Respects|p2b: Dragonite
+|-damage|p2b: Dragonite|59/174 slp
+|move|p1b: Sylveon|Hyper Voice|p2a: Milotic|[spread] p2b
+|-activate|p2a: Milotic|move: Protect
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|upkeep
+|
+|t:|1798904220
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798904226
+|move|p2b: Basculegion|Last Respects|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|move|p1a: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/195
+|move|p2a: Milotic|Scald|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|79/100
+|
+|-heal|p2b: Basculegion|13/195|[from] Grassy Terrain
+|-heal|p1a: Basculegion|85/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798904229
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798904233
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Basculegion|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-damage|p2a: Milotic|152/201
+|move|p1a: Basculegion|Last Respects|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|-heal|p2b: Basculegion|25/195|[from] Grassy Terrain
+|-heal|p1a: Basculegion|91/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798904236
+|move|p2b: Basculegion|Aqua Jet|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|91/100
+|move|p1b: Salamence|Double-Edge|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Salamence|87/100|[from] Recoil
+|
+|win|Opponent

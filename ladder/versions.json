@@ -1358,8 +1358,16 @@
       "team": "Mega Floette Goodstuff (Kingambit); Tyranitar spreads",
       "style": "mixed",
       "start": "2027-01-01T20:42:41Z",
-      "end": null,
+      "end": "2027-01-02T14:54:13Z",
       "why": "86% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
+     },
+     {
+      "arm": "ace6",
+      "team": "Team B (run3 built-02); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2027-01-02T14:54:13Z",
+      "end": null,
+      "why": "81% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
      }
     ]
    }
@@ -1660,8 +1668,38 @@
       "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
       "style": "its own",
       "start": "2027-01-01T13:16:02Z",
-      "end": null,
+      "end": "2027-01-02T15:00:27Z",
       "why": "59% of v1.1’s 300 closed-sheet games with it against Dragonite v1.8 and Tyranitar v1.9"
+     }
+    ]
+   }
+  },
+  {
+   "version": "salamence-1.8",
+   "kind": "salamence",
+   "label": "Stockvish Salamence v1.8",
+   "start": "2027-01-02T15:00:27Z",
+   "end": null,
+   "accounts": [
+    "StockvishSalamence"
+   ],
+   "engine": "1a6589c",
+   "player": "v1.7 with a second opinion: a wider network also judges the position each step of the search looks at, and counts for a quarter of its value; the turn before a replacement is no longer forgotten when it learns about the opponent",
+   "team": "normal ladder: one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s.",
+   "evidence": "The second opinion won 52.0 ± 0.7% of 16,000 simulated games against v1.7’s search at equal time. In 2,400 Showdown games against Dragonite v1.17 and Tyranitar v1.14 it won 1,286 and v1.7 won 1,227 of the same games: 2.5 points more (95% range 0.0 to 4.9), so probably a little stronger.",
+   "notes": "Takes v1.7’s place on the normal ladder, by the owner’s rule that each new version replaces the one before. Best of three stays with v1.7, because this version was not tested on open sheets. It uses the shared memory of opponents, as v1.7 does.",
+   "aces": {
+    "account": "StockvishSalamence",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Recommended S (ladder Snow)",
+      "style": "its own",
+      "start": "2027-01-02T15:00:27Z",
+      "end": null,
+      "why": "v1.7 went 172-78 with this team, v1.6 170-80 and v1.4 158-92, so the versions can be compared"
      }
     ]
    }
@@ -2775,6 +2813,16 @@
    "date": "2027-01-02T08:36:32Z",
    "takes_effect": "now",
    "change": "Metagross v0.6 takes over from v0.5.1. StockvishMetagross, round 1: Recommended S (ladder Snow), its own, for 250 games (v0.5.1, v0.5 and v0.4 all played 250 games with this team, so the versions can be compared)."
+  },
+  {
+   "date": "2027-01-02T14:54:13Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 6: Team B (run3 built-02); Tyranitar spreads, mixed, for 250 games (81% of 800 games against simulated ladder opponents, with Tyranitar’s spreads)."
+  },
+  {
+   "date": "2027-01-02T15:00:27Z",
+   "takes_effect": "now",
+   "change": "Salamence v1.8 takes v1.7’s place on the normal ladder. StockvishSalamence, round 1: Recommended S (ladder Snow), its own, for 250 games (v1.7 went 172-78 with this team, v1.6 170-80 and v1.4 158-92, so the versions can be compared)."
   }
  ]
 }

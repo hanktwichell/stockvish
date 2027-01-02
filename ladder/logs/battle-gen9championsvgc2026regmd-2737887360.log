@@ -1,0 +1,185 @@
+|t:|1798905292
+|gametype|doubles
+|player|p1|Opponent|backersf|2082
+|player|p2|StockvishTyranitar|265|2045
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798905299
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, M|201/201
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|1
+|
+|t:|1798905305
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p2b: Basculegion|Liquidation|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/195
+|
+|upkeep
+|turn|2
+|
+|t:|1798905314
+|move|p1b: Sneasler|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|50/201
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-status|p2a: Milotic|psn|[from] ability: Poison Touch|[of] p1b: Sneasler
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|100/201 psn|[from] item: Sitrus Berry
+|move|p2b: Basculegion|Liquidation|p1b: Sneasler
+|-enditem|p1b: Sneasler|Focus Sash
+|-damage|p1b: Sneasler|1/100
+|move|p2a: Milotic|Scald|p1a: Kingambit
+|-damage|p1a: Kingambit|67/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Milotic
+|-damage|p2a: Milotic|4/201 psn
+|
+|-damage|p2a: Milotic|0 fnt|[from] psn
+|faint|p2a: Milotic
+|upkeep
+|
+|t:|1798905316
+|switch|p2a: Dragonite|Dragonite, L50, F|174/174
+|turn|3
+|
+|t:|1798905322
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Basculegion|Aqua Jet|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|87/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|upkeep
+|turn|4
+|
+|t:|1798905326
+|switch|p2b: Rillaboom|Rillaboom, L50, F|189/189
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|163/189
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-heal|p2b: Rillaboom|174/189|[from] Grassy Terrain
+|-heal|p1b: Basculegion|93/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|73/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798905332
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|68/100
+|cant|p1a: Kingambit|flinch
+|move|p2a: Dragonite|Heat Wave|p1b: Basculegion|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|14/100
+|
+|-heal|p2b: Rillaboom|185/189|[from] Grassy Terrain
+|-heal|p1b: Basculegion|99/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|20/100y|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798905336
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|15/100
+|move|p1b: Basculegion|Aqua Jet|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|164/174
+|move|p1a: Kingambit|Sucker Punch|p2a: Dragonite
+|-damage|p2a: Dragonite|109/174
+|move|p2a: Dragonite|Dragon Pulse|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-heal|p2b: Rillaboom|189/189|[from] Grassy Terrain
+|-heal|p1a: Kingambit|26/100|[from] Grassy Terrain
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798905338
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|7
+|
+|t:|1798905342
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Kingambit|Sucker Punch|p2a: Dragonite
+|-damage|p2a: Dragonite|46/174
+|move|p1b: Salamence|Double-Edge|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|-damage|p1b: Salamence|91/100|[from] Recoil
+|move|p2b: Rillaboom|Wood Hammer|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|1/100
+|-damage|p2b: Rillaboom|172/189|[from] Recoil
+|
+|-heal|p2b: Rillaboom|183/189|[from] Grassy Terrain
+|-heal|p1a: Kingambit|7/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798905342
+|switch|p2a: Basculegion|Basculegion, L50, M|1/195
+|turn|8
+|
+|t:|1798905346
+|move|p2b: Rillaboom|Grassy Glide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Salamence|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-crit|p2b: Rillaboom
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Basculegion
+|faint|p2b: Rillaboom
+|
+|win|Opponent
