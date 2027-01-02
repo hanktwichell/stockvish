@@ -1,6 +1,8 @@
 """read.py DIR BAR [trial]: the one look at bars 1, 3 and 4 of the final test. DIR holds f1.JOB.U.txz from play.sh and meet.sh. BAR: 1, 3 or 4. Written before any game of the test; every rule below is that of ../docs/FINAL_TEST_DETAILS.md.
 It refuses when a unit or game is missing or double, a seed comes twice, or a unit isn't what the rules say (engine commit, networks, settings, teams, runner). With `trial` it takes the units that are there, prints no score, only faults, clocks and whether everything can be read.
 Also (accepted by the owner on Jan 1, 20:25 UTC): a game during which the machine stood still is void by the record of ../match/clock.py alone and was played again; every counted and every void game is held against that record here. Void games are listed by opponent and machine; more than 1 in 100 of the bar's games: no score until explained (the manager, Jan 1: our own program could starve a machine). A crash, timeout, restart or stand-in move of the OTHER side, and a break of the program that plays the games (../match/died.py; the game was played again), are listed first, and no score is shown until they are explained in writing (EXPLAINED=page); then a line passes only if it also passes without these games (bar 1: without the pair; bars 3 and 4: without the game in both arms).
+Refused choices of ours (the manager, Jan 2, 2027; the owner's words of Dec 31: listed, not counted, is a choice refused "for something no player could have known"): EVERY one is listed by unit, pair, game and turn, and bar 6 is NOT DECIDED, and no score shown, until refused.txt says of each whether a player could have known it. One that a player could have known is a fault. Whoever judges reads the game with refused.py, which doesn't say who won.
+Both sides' harness (../match/harness.py) must be that of the frozen build and of the opponent: the program's own sum doesn't show a changed harness.
 Verdicts: pass, fail or not shown. Intervals are 95%; where games are linked, the wider of two ways of counting decides.
 read.py MATCH.JSON check [trial]: only asks whether the reader will take this unit; play.sh and meet.sh call it before the first game of every unit, so that nothing is played that is refused at the end. In a trial a program file nobody knows is named, not refused.
 """
@@ -9,12 +11,14 @@ D, BAR, TRY = sys.argv[1], sys.argv[2], sys.argv[3:] == ['trial']
 BASIC = 'floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own'
 HERE = os.path.dirname(os.path.abspath(__file__)); OURS = collections.defaultdict(set); [OURS[l.split()[0]].add(l.split()[1]) for l in open(HERE + '/programs.txt') if l.strip() and l[0] != '#']      # the program files of each build
 CAND = re.search(r'^CAND=\$\{CAND:-(\w+)\}$', open(HERE + '/ours.sh').read(), re.M).group(1); builds = set()      # the build set at the freeze
+HARNESS = {l.split()[0]: l.split()[1] for l in open(HERE + '/../match/harness.txt') if l.strip() and l[0] != '#'}; FOES = dict(sal='v16', dra_open='d1141', dra_closed='d115', tyr='t113', met='m03', hab1='s13', hab2='s13', hab4='s13', hab8='s13', hab0='s13', human='m02', rules='m02')      # whose harness an opponent plays through
+PROGRAM = lambda b: OURS[b[:-1] if b and b[-1] == 't' else b]; SECOND = lambda b: ':top=cb68851a:t8=1:tw=0.25' if b and b.startswith('g6') else ''      # g4t is g4's program with another harness; g6 has a second opinion
 FROZEN = dict(sal='8b0896f8ad117529aa256e08ba48906280168b40', dra_open='669ed34fa3804d9d5fa88f9a904460c2aae04f43', dra_closed='30ceec1c2c858c2c729b51198ab9971f480eed33', tyr='b259b8a74de990c1cee66cba4e1f930a700ec943', met='54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c')
 RUN = collections.defaultdict(list); [RUN[l.split()[0]].append(l.split()[1]) for l in open(HERE + '/runners.txt') if l.strip() and l[0] != '#']      # the sums of play.sh's and meet.sh's files, written at the freeze
 UNITS1 = {'sal-open': 100, 'sal-closed': 100, 'dra-open': 100, 'dra-closed': 10, 'tyr-open': 40, 'tyr-closed': 40, 'met-open': 10, 'met-closed': 10}      # of 200 games
 UNITS2 = {'ret': 6, 'hab': 408, 'str': 120, 'nor': 60}
 GAMES2 = {'ret': 200, 'hab': 50, 'str': 100, 'nor': 50}
-TEAMS = 'f781c77b'; bad = collections.defaultdict(collections.Counter); slow = collections.Counter(); late = []; seeds = set(); runners = set(); moves = quick = 0; strange = set(); again = []; theirs = []; broke = []; void = collections.Counter(); played = 0
+TEAMS = 'f781c77b'; bad = collections.defaultdict(collections.Counter); slow = collections.Counter(); late = []; seeds = set(); runners = set(); moves = quick = 0; strange = set(); again = []; theirs = []; broke = []; void = collections.Counter(); played = 0; refused = []; known = []      # refused: our refused choices, as refused.txt names them
 def ci(x): n = len(x); m = sum(x) / n; return 100 * m, 196 * math.sqrt(sum((a - m) ** 2 for a in x) / (n - 1) / n)
 def show(name, m, e): print(f'{name}: {m:+.2f} ± {e:.2f} [{m - e:.2f}, {m + e:.2f}]' if BAR != '1' else f'{name}: {m:.2f} ± {e:.2f} [{m - e:.2f}, {m + e:.2f}]')
 def unit(job, u):
@@ -25,8 +29,12 @@ def watch(job, u, g, b, C, V, on):
     """holds every game against the clock's record; returns what the second score leaves out: pairs (bar 1) or games (bars 3 and 4) in which the other side had a fault or the runner broke"""
     out = set(); gaps = lambda a, z: [x for x in C if x.get('gap', 0) > 1000 and min(x['from'], x['to']) <= z and max(x['from'], x['to']) >= a]; key = (lambda x: x.get('pair')) if BAR == '1' else (lambda x: x.get('g')); them = 'old' if BAR == '1' else 'them'
     for x in g:
+        mine = [y for y in x.get('refused', ()) if y['who'] == ('new' if BAR == '1' else 'us')] if BAR == '1' or x['arm'] == 'cand' else []; assert 'refused' in x, (job, u, 'refusals not written down'); n = collections.Counter()
+        for y in mine: n[y['turn']] += 1; refused.append(((job.split()[0], u, str(x['pair']), x['g'], y['turn'], n[y['turn']]), y['choice'], y['why']))
+        t = x['trouble']['new' if BAR == '1' else 'us']; odd = t.get('trapped', 0) + t.get('rejected', 0) + t.get('referee', 0) - len(mine)
+        if odd and (BAR == '1' or x['arm'] == 'cand'): bad['new' if BAR == '1' else 'us']['refusals that do not add up'] += abs(odd)
         assert any('start' in c and c['start'] <= x['at'][0] for c in C), (job, u, 'a game that clock.py did not watch'); assert not gaps(*x['at']), (job, u, x['pair'], x['g'], 'counted although the machine stood still')
-        f = {k: n for s in [them] + (['us'] if BAR != '1' and x['arm'] != 'cand' else []) for k, n in x['trouble'][s].items() if k in ('crashes', 'timeouts', 'restarts', 'fallbacks')}      # bars 3 and 4: the player beside ours too
+        f = {k: n for s in [them] + (['us'] if BAR != '1' and x['arm'] != 'cand' else []) for k, n in x['trouble'][s].items() if k in ('crashes', 'timeouts', 'restarts', 'fallbacks', 'referee')}      # bars 3 and 4: the player beside ours too
         if f: theirs.append((job, u, x['pair'], x['g'], f)); out.add(key(x))
     for x in V: assert gaps(x['at'], x['until']), (job, u, x['pair'], x['g'], "void, but the machine didn't stand still"); void[job, on] += 1
     for x in b:
@@ -39,10 +47,11 @@ def watch(job, u, g, b, C, V, on):
 def check(job, u, m):
     """everything a unit's match.json must say; play.sh and meet.sh ask the same before the unit's first game"""
     assert (m['job'], m['unit']) == (job, u) and m['seed'] not in seeds, (job, u); seeds.add(m['seed']); k = 'play.sh' if job in UNITS1 else 'meet.sh'; runners.add((k, m['runner'])); assert TRY or m['runner'] in RUN[k], (job, u, f'another runner than the one written down at the freeze (runners.txt): {m["runner"]}, not {RUN[k] or "written down yet"}')
-    b = m.get('build'); builds.add(b); assert len(builds) == 1 and (TRY or b == CAND), (job, u, 'another build than the one frozen', builds, CAND); assert m['net'] == 'dcc70495' and m['set'] == BASIC + ':w8=1', (job, u, 'not our network or settings')
-    x = m['program'] if 'program' in m else m['programs'].split()[0]; assert x in OURS[b] or TRY and x not in {y for k in OURS for y in OURS[k]}, (job, u, 'not a program file of this build (programs.txt)', x); x in OURS[b] or strange.add(x)
+    b = m.get('build'); builds.add(b); assert len(builds) == 1 and (TRY or b == CAND), (job, u, 'another build than the one frozen', builds, CAND); assert m['net'] == 'dcc70495' and m['set'] == BASIC + ':w8=1' + SECOND(b), (job, u, 'not our network or settings')
+    x = m['program'] if 'program' in m else m['programs'].split()[0]; assert x in PROGRAM(b) or TRY and x not in {y for k in OURS for y in OURS[k]}, (job, u, 'not a program file of this build (programs.txt)', x); x in PROGRAM(b) or strange.add(x)
     assert TRY or (m['teams'] == TEAMS and m['seed'] == f'final-1-{job}-{u}'), (job, u, 'teams or seed')
-    if job in UNITS1: e, s = job.split('-'); assert m['sheets'] == s and m['opponent'] == (FROZEN.get(e) or FROZEN.get(f'{e}_{s}')), (job, u, 'not the frozen opponent', m['sheets'], m['opponent']); assert u <= UNITS1[job] and (TRY or m['pairs'] == 100), (job, u, 'size')
+    e, _, s = job.partition('-'); h = [HARNESS.get(b), HARNESS[FOES.get(e) or FOES[f'{e}_{s}']]] if job in UNITS1 else [HARNESS.get(b), HARNESS['v16'] if job == 'nor' else HARNESS.get(b), HARNESS[FOES.get(m['foe'], m['foe'])]]; assert m.get('harness') == h, (job, u, 'another harness (../match/harness.txt)', m.get('harness'), 'not', h)
+    if job in UNITS1: assert m['sheets'] == s and m['opponent'] == (FROZEN.get(e) or FROZEN.get(f'{e}_{s}')), (job, u, 'not the frozen opponent', m['sheets'], m['opponent']); assert u <= UNITS1[job] and (TRY or m['pairs'] == 100), (job, u, 'size')
     else: assert set(m['arms']) == {'cand', 'best' if job == 'nor' else 'twin'}, (job, u, 'arms'); assert u <= UNITS2[job] and (TRY or m['games'] == GAMES2[job]), (job, u, 'size'); assert job != 'hab' or m['foe'] == ['hab1', 'hab2', 'hab4', 'hab8', 'hab0', 'hab0', 'hab0', 'hab0'][(u - 1) // 51], (job, u, 'another habit')
 def clean(job, u, x, z, k):
     """our side only: z its index in the pairs of numbers, k its name in trouble"""
@@ -53,13 +62,22 @@ def explained():
     """before any score: the other side's faults and the runner's breaks"""
     n = sum(void.values()); print(f"void, the machine stood still (played again): {n} beside {played:,} counted games" + ''.join(f'\n   {j}, on {on}: {k}' for (j, on), k in sorted(void.items(), key=str))); print(f'faults of the other side: {len(theirs)} games'); [print('  ', *x) for x in theirs[:50]]; print(f'the runner broke by itself (the game was played again): {len(broke)}'); [print('  ', *x) for x in broke[:50]]
     if (theirs or broke or 100 * n > played) and not TRY and not os.environ.get('EXPLAINED'): sys.exit('STOPPED: no score until these are explained in writing (EXPLAINED=page)' + ('; void games are more than 1 in 100: why did the machines stand still, was it our own program?' if 100 * n > played else ''))
+def judged():
+    """refused.txt: one line for each refused choice of ours, its name as listed here, known or unknown, and why"""
+    J = {}
+    for l in open(HERE + '/refused.txt') if os.path.exists(HERE + '/refused.txt') else []:
+        if not l.strip() or l[0] == '#': continue
+        w = l.split(None, 7); k = (w[0], int(w[1]), w[2], int(w[3]), int(w[4]), int(w[5])); assert k not in J and w[6] in ('known', 'unknown') and len(w) == 8, ('refused.txt', l); J[k] = w[6], w[7].strip()
+    open_ = [k for k, *_ in refused if k not in J]; known.extend(k for k, *_ in refused if k in J and J[k][0] == 'known'); print(f'our refused choices: {len(refused)}, {len(known)} of them for something a player could have known, {len(open_)} not judged yet')
+    for k, c, w in refused: print('  ', *k, '|', c, '|', w, '|', ': '.join(J.get(k, ('NOT JUDGED',))))
+    if open_ and not TRY: sys.exit('STOPPED: BAR 6 IS NOT DECIDED and no score is shown until refused.txt says of each refused choice whether a player could have known it (read the games with refused.py)')
 def both(v, w): return v if v != 'PASS' or w == 'PASS' else 'NOT SHOWN'      # a line passes only if it also passes without those games
 def verdict(lo, hi, line=0.0): return 'PASS' if lo > line else 'FAIL' if hi < line else 'NOT SHOWN'
 out = []
 if BAR == 'check':
     m = json.load(open(D)); check(m['job'], m['unit'], m); print(f"the reader takes {m['job']} {m['unit']}" + (f', but not its program {strange}: the real test would end here' if strange else '')); sys.exit()
 if BAR == '1':
-    DATA = {job: [(u, *unit(job, u)) for u in have(job, n)] for job, n in UNITS1.items()}; explained()
+    DATA = {job: [(u, *unit(job, u)) for u in have(job, n)] for job, n in UNITS1.items()}; judged(); explained()
     for job, n in UNITS1.items():
         P, B, P2, T = [], [], [], collections.defaultdict(list); us = DATA[job]
         for u, m, g, out2 in us:
@@ -76,7 +94,7 @@ if BAR == '1':
         h = 196 * math.sqrt(max((sum(x * x for x in at.values()) - sum(x * x for x in r.values())) / N ** 2, (e / 196) ** 2)); low = [n for n, x in (('memories', c - f), ('teams', a - h)) if x <= 50]
         print(f'   by memories ± {f:.2f}, by teams ± {h:.2f}; {v}' + (f' BY PAIRS, BUT NOT SHOWN BY {" OR ".join(low).upper()}: never to be called a plain pass' if v == 'PASS' and low else '') + ('; reaches the goal of 60' if a >= 60 else '')); out.append(v + (f' by pairs, not by {" or ".join(low)}' if v == 'PASS' and low else ''))
 else:
-    DATA = {job: [(u, *unit(job, u)) for u in have(job, UNITS2[job])] for job in (('ret', 'hab', 'str') if BAR == '3' else ('nor',))}; explained()
+    DATA = {job: [(u, *unit(job, u)) for u in have(job, UNITS2[job])] for job in (('ret', 'hab', 'str') if BAR == '3' else ('nor',))}; judged(); explained()
     def arms(job, one, two):
         """[(unit's match.json, [one arm's result minus the other's, game by game])]"""
         r = []
@@ -115,8 +133,8 @@ else:
             for k in ('rules', 'human'): x = [y for y in R if y[0]['foe'] == k]; print(f'   {k}: {ci(flat(x))[0]:+.2f} ± {ci(blocks(x, 50))[1]:.2f}; ours wins {100 * sum(sum(y[2]) for y in x) / sum(len(y[2]) for y in x):.1f}')
 if len(runners) > 1: print('the runner was repaired during the test, units by', *sorted(f'{k} {r}' for k, r in runners), '(runners.txt says why)') if not TRY else print('units differ in the runner:', *sorted(runners))
 if strange: print('NOT A PROGRAM FILE WE KNOW (programs.txt), the real test would have refused before its first game:', *sorted(strange))
-F = {k: v for s in bad.values() for k, v in s.items() if v}; hidden = F.get('trapped', 0); ours = [x for x in broke if x[4] not in ('old', 'them') and x[2] not in ('twin', 'best')]; hard = sum(v for k, v in F.items() if k != 'trapped') + len(ours)
-print(f'bar 6, our side: {moves:,} moves; faults {hard}; beside them {hidden} choices refused for something no player could have known (listed, not counted); {F or "no trouble"}; breaks of the runner in our player or in neither, counted as faults: {len(ours)}')
+F = {k: v for s in bad.values() for k, v in s.items() if v}; hidden = len(refused) - len(known); ours = [x for x in broke if x[4] not in ('old', 'them') and x[2] not in ('twin', 'best')]; hard = sum(v for k, v in F.items() if k != 'trapped') + len(ours) + len(known)
+print(f'bar 6, our side: {moves:,} moves; faults {hard}, {len(known)} of them choices refused for something a player could have known; beside them {hidden} refused for something no player could have known (listed above, not counted); {F or "no trouble"}; breaks of the runner in our player or in neither, counted as faults: {len(ours)}')
 print(f'   slowest move {slow["move"]} ms, preview {slow["preview"]} ms; over 3 s or 8 s: {late or "none"}; answers under 1 s (fine): {quick:,} of {moves:,}')
 print(f'begun again after a stop from outside (listed, stops nothing): {sum(x[5] for x in again)} starts in {len(again)} {"pairs" if BAR == "1" else "games"}'); [print(f'   {j} unit {u}, {"pair" if BAR == "1" else "arm"} {a}{"" if BAR == "1" else f" game {c}"}, on {on}: {k} time{"s" if k > 1 else ""}{"; " + w if w else ""}') for j, u, a, c, on, k, w in again]
 print('   ' + ('NOT CLEAN' if hard or late else 'clean'))

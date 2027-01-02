@@ -17,7 +17,7 @@
 // A pair is two games: teams (i, j) and then (j, i), so each player has each team once, and p1 changes hands too.
 // Stopped, it carries on with the next unfinished pair. begun.PART.jsonl keeps every start of a game (at the second game with the first one's winner) and, if this program dies, where and in whose
 // answer: so a pair played again can be seen afterwards. (An engine that dies doesn't end up there: its harness starts it again, the game goes on, and it counts under trouble.)
-const fs = require('fs'), path = require('path'), {stood} = require('./clock');
+const fs = require('fs'), path = require('path'), {stood} = require('./clock'), {refusals, standIn} = require('./refused');
 const E = process.env, [part, parts] = process.argv.slice(2).map(Number), at = (d, f) => require(path.join(path.resolve(d), 'harness', f));
 const {runBattle} = at(E.REF || E.A, 'battle.js'), {loadTeams} = at(E.A, 'lib/teams'), {rng, hashSeed} = at(E.A, 'lib/stats');
 const K = [E.A_KEY, E.B_KEY], teams = loadTeams(E.TEAMS), PAIRS = +E.PAIRS, SEED = E.SEED || '1', BLOCK = +(E.BLOCK || 50);
@@ -72,18 +72,18 @@ async function warm(players) {
     const [i, j] = drawn(pair);
     const rows = [];
     for (const g of [0, 1]) {
-      const [ta, tb] = g ? [j, i] : [i, j], sides = (pair + g) % 2 ? [1, 0] : [0, 1], memo = [], slow = [0, 0], slowPv = [0, 0], took = [[], []], whole = [0, 0];      // slow: the longest time for one choice, asking again after a refusal included
+      const [ta, tb] = g ? [j, i] : [i, j], sides = (pair + g) % 2 ? [1, 0] : [0, 1], memo = [], slow = [0, 0], slowPv = [0, 0], took = [[], []], whole = [0, 0], told = [0, 0];      // told: how often a player was asked again; slow: the longest time for one choice, asking again after a refusal included
       now = {pair, g}; note(g ? {...now, first: rows[0].winner} : now);
       const before = players.map(p => ({...p.stats})), t0 = Date.now(); begun = t0;
       const spy = z => ({
-        choose: async (q, c) => { memo[z] = c.memo; const t = Date.now(), a = await players[z].choose(q, c).catch(e => { now.side = K[z]; throw e; }); let ms = Date.now() - t; if (q.teamPreview) { slowPv[z] = Math.max(slowPv[z], ms); return a; } took[z].push(ms); whole[z] = c.error ? whole[z] + ms : ms; slow[z] = Math.max(slow[z], whole[z]); return a; },
+        choose: async (q, c) => { memo[z] = c.memo; if (c.error) told[z]++; const t = Date.now(), a = await players[z].choose(q, c).catch(e => { now.side = K[z]; throw e; }); let ms = Date.now() - t; if (q.teamPreview) { slowPv[z] = Math.max(slowPv[z], ms); return a; } took[z].push(ms); whole[z] = c.error ? whole[z] + ms : ms; slow[z] = Math.max(slow[z], whole[z]); return a; },
         endGame: (c, w) => players[z].endGame && players[z].endGame(c, w)});
       const spec = sides.map(z => ({name: K[z], team: teams[z ? tb : ta].sets, player: spy(z)}));
       const res = await runBattle({seed: `${SEED}:${pair}:${g}`, p1: spec[0], p2: spec[1], keepLog: !!E.LOGS});
-      const w = {p1: K[sides[0]], p2: K[sides[1]]}[res.winner] || null;
+      const w = {p1: K[sides[0]], p2: K[sides[1]]}[res.winner] || null, refused = refusals(res, {p1: K[sides[0]], p2: K[sides[1]]});
       rows.push({pair, g, teams: [teams[ta].name, teams[tb].name], p1: K[sides[0]], winner: w, turns: res.turns, at: [t0, Date.now()], seconds: Math.round((Date.now() - t0) / 100) / 10,
         slow, slowPv, moves: took.map(x => x.length), quick: took.map(x => x.filter(t => t < 1000).length), mean: took.map(x => Math.round(x.reduce((s, y) => s + y, 0) / Math.max(1, x.length))),
-        trouble: Object.fromEntries(K.map((k, z) => [k, Object.fromEntries(['fallbacks', 'rejected', 'trapped', 'illegal', 'corrected', 'errors', 'timeouts', 'crashes', 'restarts'].map(s => [s, (players[z].stats[s] || 0) - (before[z][s] || 0)]).filter(y => y[1]))])),
+        trouble: Object.fromEntries(K.map((k, z) => [k, Object.fromEntries(['fallbacks', 'rejected', 'trapped', 'illegal', 'corrected', 'errors', 'timeouts', 'crashes', 'restarts'].map(s => [s, (players[z].stats[s] || 0) - (before[z][s] || 0)]).filter(y => y[1]).concat(standIn(refused, k, told[z])))])), refused,
         why: memo.flatMap((m, z) => ((m && m.thinking) || []).filter(t => t.why).map(t => `${K[z]} turn ${t.turn}: ${t.why}`))});
       await still(t0, rows); if (E.LOGS) fs.appendFileSync(path.join(E.OUT, `logs.${part}.jsonl`), JSON.stringify({pair, g, p1: K[sides[0]], log: res.log || res.logs || null}) + '\n');
     }

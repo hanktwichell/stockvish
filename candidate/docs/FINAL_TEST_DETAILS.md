@@ -64,7 +64,7 @@ The candidate against its twin, the same program and networks without memory and
 Needs its own yes, bot accounts and the integrator. As planned: at least 500 games each with the same team in random order over the same hours, then 250 best-of-three sets each; **pass** if the lower end of the difference is above 0. That leaves about ± 9 to 13 points, so an edge of one or two can't be shown there.
 
 ## 6. Clean
-Over every game of bars 1, 3 and 4, on the candidate's side: no illegal choice, fallback, timeout or crash, no move over 3 s, no preview of 8 s or more. The worst times are listed. A choice refused for something no player could have known is listed, not counted as a fault. Answers under 1 s are fine; their number is printed.
+Over every game of bars 1, 3 and 4, on the candidate's side: no illegal choice, fallback, timeout or crash, no move over 3 s, no preview of 8 s or more. The worst times are listed. A choice refused for something no player could have known is listed, not counted as a fault; **every refused choice is judged by hand before any score is shown** ("Refused choices" below). Answers under 1 s are fine; their number is printed.
 
 ## Who plays what
 With *n* machines, machine *k* plays units ⌊(k-1)·U/n⌋+1 to ⌊k·U/n⌋ of every job with U units, in this order: `sal-open`, `sal-closed`, `dra-open`, `dra-closed`, `tyr-open`, `tyr-closed`, `met-open`, `met-closed`, `nor`, `str`, `hab`, `ret`; then bar 2, whose runs are dealt out the same way. Bar 1 is read when bar 1 is complete, and so on; no bar waits for another, and no result changes what is played after it.
@@ -76,6 +76,24 @@ Proposed by the builder, agreed by the manager, accepted by the owner ("yes, i a
 1. **The machine stands still.** A small program beside the match that knows no score (`../match/clock.py`) notes it. A game with a gap of more than one second in it is void by that record alone, whoever won, and is played again from the memories before it. Without this, a machine that sleeps for four seconds looks like a slow move of ours and bar 6 fails through nobody's fault. The number of void games, by opponent and machine, stands beside the result; if they are more than 1 in 100 of a bar's games, no score is shown until they are explained in writing, because a gap could also come from our own program starving the machine. *This one can only help us, in bar 6.*
 2. **The other side breaks.** A crash, timeout, restart or stand-in move of an opponent (or of the player beside ours in bars 3 and 4) is listed, and no score is shown until all are explained in writing. Then a line passes only if it also passes without those games. *This one can only make a pass harder.*
 3. **The program that plays the games breaks.** The game is played again and listed in the same way; in our player or in neither it also counts as a fault in bar 6. *Harder too.*
+
+## Refused choices: the old count and the new one (Jan 2, 2027; the manager, 07:29 UTC)
+The owner's words, accepted on Dec 31: a move refused *for something no player could have known* is listed, not counted. Our reader had been kinder than that.
+
+| | Until Jan 2 | Since Jan 2 |
+|---|---|---|
+| A choice refused for something hidden, the first time | listed as a number, forgiven | listed by unit, pair, game and turn; **judged by hand** |
+| The same move refused again on a later turn, though Showdown had named it | forgiven | **a fault** |
+| A first refusal for something already shown: a move used or on the open sheet, a trap already named | forgiven | **a fault** |
+| A refusal for something nobody could have known | forgiven | listed, not counted |
+| While one refusal isn't judged | nobody noticed | **bar 6 "not decided", no score of any bar shown** |
+| Three refusals in a row, after which the referee moves in the player's place | counted nowhere | a stand-in move: a fault of ours; with the other side as in "Three additions" |
+
+It keeps to the accepted words and only makes a pass harder, so it needed no new yes; the manager told the owner.
+**Why:** the fault search's third look found 8 refusals in 3 games of 43,100. Unit 621 pair 42: five, one a turn in turns 9 to 13, of which Showdown had named the later ones. Unit 2437 pair 16: two, in turns 9 and 10. Unit 424 pair 34: one, against a team of our wide pool that can't exist (a Gengar with Shadow Tag in its base form). So the 43,100 games had no fault by the old count and **two games with a fault of ours by the accepted words**. What we do about the cause: [`../told/README.md`](../told/README.md).
+**How:** `read.py` names every refused choice of ours. Somebody who doesn't know who won reads the game with `final/refused.py`, which stops at the last refusal, and writes *known* or *unknown* and why into `final/refused.txt`. The manager checks the page before `read.py` runs again.
+
+**Which harness played** (the same day): the repair changes the harness and not the program, so a program's sum no longer says it all. Every unit's `match.json` holds a second sum for each side, over everything its player can load from its own folder (`match/harness.py`); the expected ones stand, written by hand, in `match/harness.txt`. `play.sh` and `meet.sh` ask before the first game of every unit, `read.py` again. The same in the strength test and the reader's deciding match.
 
 ## A repair during the test, and stops from outside (written Jan 1, 23:25 UTC, asked for by the manager)
 **One runner.** Before the first game of every unit `play.sh` and `meet.sh` ask the reader whether it takes the unit; since the freeze that includes their own sum in `runners.txt`. So a machine on another commit plays nothing.

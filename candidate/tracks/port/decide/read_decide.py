@@ -4,8 +4,17 @@ Rule (README.md): the reader's share of points less its twin's, run by run; the 
 Faults, games that broke off and games during which the machine stood still: as in ../real/read_real.py, of which this is a copy with other opponents, sizes and the other rule. No number while a fault of either side or of the runner isn't explained in writing (EXPLAINED=page); then the verdict must also hold without those games and their partners (same run, same game) in the other arm: if the two disagree, DROPPED.
 It refuses to look if a game is missing, double, of another seed or on other teams than its run, if nobody watched it, or if the reader didn't learn from every game of its run (or its twin did).
 FOR THE BUILD (Jan 2, 2027): a second line, apart from the verdict: the reader only goes into the build if its gain in odds, ln(p / (1 - p)) of each engine, mean of the two, is 0.076 or more in the middle, with and without the faulty games.
+Every game keeps which build of ours played it, its program's sum and the harness of both sides (PLAYED, decide.sh); they must be what stands here in WANT, written by hand before the first game, and the opponents' of ../../../match/harness.txt.
+read_decide.py check dra|tyr BUILD PROGRAM HARNESS HARNESS [trial]: only asks whether the look will take them; decide.sh does before every pair.
 GAMES=N RUNS=N: for a trial (RUNS: runs against each engine); then there is no verdict."""
 import sys, os, json, lzma, math, collections, statistics as st
+WANT = 'NOT YET', ()      # the build of both arms (g7t, g5t, ...) and its program files, from the trials; before the first game
+HARNESS = {l.split()[0]: l.split()[1] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../match/harness.txt')) if l.strip() and l[0] != '#'}
+def taken(e, played, trial):
+    b, x, *h = (played or '? ?').split()
+    if (b != WANT[0] or x not in WANT[1]) and not trial: return f'build {b}, program {x}: not what the rule names, {WANT[0]} {" ".join(WANT[1])}'
+    w = [HARNESS.get(b), HARNESS[{'dra': 'd112', 'tyr': 't19'}[e]]]; return None if h == w else f'harness {" ".join(h) or "not written down"}, not {w}: ../../../match/harness.txt'
+if sys.argv[1] == 'check': sys.exit(taken(sys.argv[2], ' '.join(sys.argv[3:7]), sys.argv[7:] == ['trial']))
 D = sys.argv[1]; GAMES, RUNS = int(os.environ.get('GAMES', 100)), int(os.environ.get('RUNS', 80)); TRIAL = (GAMES, RUNS) != (100, 80); SEED = {'dra': '940101', 'tyr': '940102'}; NEED = 0.076
 def t99(n):   # the factor of a 99% interval with n degrees of freedom (to 0.002 from 9 on)
     z = st.NormalDist().inv_cdf(.995); return z + (z**3 + z) / (4 * n) + (5 * z**5 + 16 * z**3 + 3 * z) / (96 * n**2) + (3 * z**7 + 19 * z**5 + 17 * z**3 - 15 * z) / (384 * n**3)
@@ -37,13 +46,14 @@ bad = []; theirs = []; wrong = 0
 for (e, r, a), x in R.items():
     if [(y['run'], y['g'], y['arm']) for y in x] != [(r, g, a) for g in range(GAMES)]: no(e, r, a, 'games missing or double')
     if {y['seed'] for y in x} != {'940100' if TRIAL else SEED[e]}: no(e, r, a, 'another seed', {y['seed'] for y in x})
+    if t := {taken(e, y.get('played'), TRIAL) for y in x} - {None}: no(e, r, a, *t)
     if len({tuple(y['teams']) for y in x}) != 1 or {y['sheets'] for y in x} != {'ots' if r % 4 < 2 else 'cts'} or [y['me'] for y in x] != [f'p{g % 2 + 1}' for g in range(GAMES)]: no(e, r, a, 'teams, sheets or seats change within the run')
     if x[0]['teams'] != R[e, r, 'twin'][0]['teams'] or x[0]['teams'] != R[e, r ^ 1, a][0]['teams'][::-1]: no(e, r, a, "not the teams of its twin, or of its run's other half")
     if [int((y.get('learned') or ' learned 0 ').split(' learned ')[1].split()[0]) for y in x] != [(g + 1) * (a == 'read') for g in range(GAMES)]: no(e, r, a, 'learned from', next(g for g in range(GAMES) if (x[g].get('learned') or '').find(f" learned {g + 1} ") < 0), 'games, then not' if a == 'read' else 'something')
     for y in x:
         if not watched(e, r, y['at'][0]): no(e, r, a, 'game', y['g'], "wasn't watched by clock.py")
         if gaps(e, r, *y['at']): no(e, r, a, 'game', y['g'], 'counts although the machine stood still in it')
-        t = {k: n for k, n in y['trouble'][1].items() if k in ('crashes', 'timeouts', 'restarts', 'fallbacks')}
+        t = {k: n for k, n in y['trouble'][1].items() if k in ('crashes', 'timeouts', 'restarts', 'fallbacks', 'referee')}
         if t: theirs.append((e, r, a, y['g'], t))
         if set(y['trouble'][0]) - {'trapped'} or y['slow'][0] > 3000 or y['slowPv'][0] > 8000: bad.append((e, r, a, y['g'], y['trouble'][0], y['slow'][0], y['slowPv'][0]))
         if a == 'read': wrong += sum(y['wrong'].values())
@@ -58,6 +68,7 @@ def gap(use, which=lambda y: True):
         d.append(st.mean(v))
     n = len(d); return st.mean(d), (t99(n - 1) * st.stdev(d) / n ** .5) if n > 1 else float('nan'), n
 print(f'Faults of ours: {len(bad)} games {bad[:20]}; replies read wrongly: {wrong}')
+q = [(e, r, a, y['g'], z['turn'], z['choice'], z['why']) for (e, r, a), x in R.items() for y in x for z in y.get('refused') or [] if z['who'] == 'ours']; print(f'Our choices that Showdown refused (listed, stop nothing here): {len(q)}' + ''.join(f'\n  {x}' for x in q[:50]))
 print('Faults of the other engine: ' + '; '.join(f"{a} {len(l)} games {l[:20] or ''}".rstrip() for a in ('twin', 'read') for l in [[x for x in theirs if x[2] == a]]))
 print('Void, the machine stood still (played again): ' + ', '.join(f"{a} {sum(len([y for y in v if y['g'] != 'warm-up']) for k, v in V.items() if k[2] == a)} games" for a in ('twin', 'read')))
 print(f'The runner broke by itself (the game was played again): {len(died)}' + ''.join(f'\n  {e} {a} run {r} game {g}, {s}: {w}' for e, r, a, g, s, w in died[:20]))

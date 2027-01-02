@@ -1,8 +1,8 @@
 # Refused twice: a hole in bar 6, and its repair (Jan 2)
-**Not in use. Whether it goes into the build, and how the final test counts such refusals, is the manager's decision.**
+**The manager said yes on Jan 2, 07:29, with conditions** ([`../docs/DECISIONS.md`](../docs/DECISIONS.md)): the repair goes into the build of the strength test once 600 clean games with tiles and the sealing test at full time have held ([`WHO.md`](WHO.md)). Until then it is in no build that counts.
 
 ## What we found
-The fault search was read again on Jan 2: 431 units, 43,100 games of `g4`, **no fault by our count**. Beside it stand 8 choices that Showdown refused "for something hidden", in 3 games. I read all three by hand:
+The fault search was read again on Jan 2: 431 units, 43,100 games of `g4`, **no fault by our count of then; by the accepted words two games with a fault of ours** (units 621 and 2437). Beside it stand 8 choices that Showdown refused "for something hidden", in 3 games. I read all three by hand:
 
 | Unit, pair | What was hidden | Refusals |
 |---|---|---|
@@ -33,7 +33,7 @@ Only where Showdown's own request says that something is hidden. Never the last 
 
 What these checks can't show: real time with tiles, and rare things in many games. So it needs 600 clean games on a machine with AMX before it counts.
 
-## Proposed to the manager
+## Proposed to the manager (07:30; the answer is stricter, see `DECISIONS.md`)
 1. **The repair goes into the build that plays the strength test** (`g6t`, or `g4t` if `g6` fails), before its trial games on Jan 3. Then the tested build is the one that may be frozen. 600 clean games first (100 take about 20 minutes on a machine: two hours on one, a quarter of an hour on eight).
 2. **`second1` goes on as it is.** Both its sides have the same harness, and the repair touches a turn only after a refusal.
 3. **`final/read.py` becomes stricter:** more than one refusal on our side in a game is shown by name, and bar 6 isn't called clean before somebody has read the game. That is the accepted wording, not a change of it.

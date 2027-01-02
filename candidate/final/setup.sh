@@ -1,6 +1,6 @@
 #!/bin/bash
 # setup.sh W: the engines of the final test in the folder W (made or added to by versus/setup.sh of origin/main 4f2a78ff5, which knows patches), each at its frozen commit, built for this machine's processor.
-# d1141 + s16d: Dragonite v1.14.1 and its mover; d115 + s16e: Dragonite v1.15 and its mover; t113 (or t112, see TYR): Tyranitar; m03: Metagross v0.3; v16: Salamence v1.6 as it is; g3 or g4: our candidate (ours.sh, ../build/build.sh).
+# d1141 + s16d: Dragonite v1.14.1 and its mover; d115 + s16e: Dragonite v1.15 and its mover; t113 (or t112, see TYR): Tyranitar; m03: Metagross v0.3; v16: Salamence v1.6 as it is; g3, g4 or g6: our candidate (ours.sh, ../build/build.sh), with told.patch if ours.sh says g4t or g6t.
 # OLD=1 also builds the older engines of bars 3 and 4: d18, t18, s13, m02, and the players of metagross/panel2. Run it again after a stop; done steps are skipped.
 set -e; W=$1; H=$(cd "$(dirname "$0")" && pwd); R=$(git -C "$H" rev-parse --show-toplevel); VS=4f2a78ff51dd751952f5756660249712ab318d86; mkdir -p "$W"
 S16=8b0896f8ad117529aa256e08ba48906280168b40 D1141=669ed34fa3804d9d5fa88f9a904460c2aae04f43 D115=30ceec1c2c858c2c729b51198ab9971f480eed33 M03=54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c
@@ -11,7 +11,7 @@ for c in $VS $S16 $D1141 $D115 $M03 $T; do git -C "$R" cat-file -e $c^{commit} 2
 # setup.sh works in a checkout: it calls git worktree from its own folder
 sed "s|^set -e; cd \"\$(dirname \"\$0\")\"; here=\$PWD;|set -e; here=$W/versus.src/versus; cd $R;|" "$W/versus.src/versus/setup.sh" > "$W/versus.src/run.sh"; grep -q "here=$W/versus.src/versus; cd $R" "$W/versus.src/run.sh"
 bash "$W/versus.src/run.sh" "$W" d1141=$D1141 "s16d=$S16+$D1141:engine/patches/salamence_v16_look.patch" d115=$D115 "s16e=$S16+$D115:engine/patches/salamence_v16_look.patch+$D115:engine/patches/salamence_v16_preview_time.patch" $TYR=$T m03=$M03 m02=$M02
-PLAIN=1 bash "$H/../build/build.sh" "$W/v16" > "$W/v16.build.txt" 2>&1; . "$H/ours.sh"; PLAIN=0 PATCH=$CAND_PATCH bash "$H/../build/build.sh" "$W/$CAND" > "$W/$CAND.build.txt" 2>&1
+PLAIN=1 bash "$H/../build/build.sh" "$W/v16" > "$W/v16.build.txt" 2>&1; . "$H/ours.sh"; PLAIN=0 PATCH=$CAND_PATCH bash "$H/../build/build.sh" "$W/$CDIR" > "$W/$CAND.build.txt" 2>&1
 ! cat "$W/v16.build.txt" "$W/$CAND.build.txt" | grep -E '^test result' | grep -qv ' 0 failed'
 [ "$OLD" = 1 ] || { echo "ready: the frozen engines"; exit 0; }
 # bars 3 and 4: older engines, the strong player with a habit (Salamence v1.3 with ../habit/habit.patch and showdown.patch), the human-like player of metagross/panel2 (in m02)

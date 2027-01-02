@@ -270,5 +270,13 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 - A track that falls behind may hand units to another of the four, or to track 1 or 6 once the tests against fooling don't need them, as long as nobody has seen a score and the program's sum there had a trial. It is logged.
 - **The strength test needs new trials on Jan 3:** `pairs.sh` has changed since `strength2try`, so helpers 1 to 8 play two units of four games again with the final runner (`strength2btry` if `g6` has held, otherwise `strength2try`).
 
-## Jan 2, 07:30: asked, not decided yet
-Three questions to the manager about refused moves ([`../told/README.md`](../told/README.md)): the harness's repair into the build of the strength test after 600 clean games with tiles; a stricter reading of bar 6 in `final/read.py`; `second1` goes on unchanged. Nothing of it is in use.
+## Jan 2, 07:29: refused moves: yes to the repair, with conditions, and a stricter bar 6 (the manager)
+Asked at 07:26 to 07:30 ([`../told/README.md`](../told/README.md)).
+- **The repair (`told.patch`) goes into the build of the strength test:** `g6t`, or `g4t` if `g6` fails. Conditions:
+  1. Before any counted game, a sum over the harness a build plays with stands in every unit's `match.json` for both sides, the expected sums stand in the reader by hand, and it is asked before the first game of every unit in `pairs.sh`, `play.sh`, `meet.sh` and `decide.sh`, with a made-up case "right program, old harness: refused". `second1` stays as it is.
+  2. 600 clean games with tiles and no refusal repeated, on helpers in the gap between `copy` and `student`. If `g6` holds, its own 600 clean games are played as `g6t`.
+  3. The sealing test once more with tiles at 2 s: 90 closed games, the same move again 0 times, no stand-in or illegal move, no timeout.
+  4. If any of these fails, the strength test is played without the repair and bar 6 is reported as it then is.
+- **Bar 6 is read more strictly than proposed:** every refused choice of ours is listed and judged by somebody who doesn't know who won; one that a player could have known is a fault; until all are judged bar 6 is "not decided" and no score is shown ([`FINAL_TEST_DETAILS.md`](FINAL_TEST_DETAILS.md), "Refused choices"). No new yes of the owner needed: it keeps to the accepted words and makes a pass harder. The manager tells the owner.
+- **`second1` goes on unchanged:** both sides have the same harness.
+- "43,100 games, no fault" was by the old count; by the accepted words two of them have a fault of ours. Salamence's session gets the finding and the patch; what it does with it is its own decision.

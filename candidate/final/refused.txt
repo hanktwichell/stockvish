@@ -1,0 +1,4 @@
+# Every choice of ours that Showdown refused in a counted game of the final test, judged by hand before any score is shown: could a player have known it?
+# JOB UNIT PAIR|ARM GAME TURN N known|unknown WHY      (the first six as read.py lists them; N: the how-manieth refusal of that turn)
+# unknown: only if nothing the player had seen said so: no open sheet, no move shown, no earlier refusal in this game, no ability that had shown itself. Then it is listed and not counted. known: a fault of ours, bar 6 isn't clean.
+# Read the game with refused.py, which stops at the last refusal and doesn't say who won.

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """madeup.py: tries pairs.py on invented results of the jobs strength2 and second1: what must be counted, stopped and refused. No real game in it."""
 import json, os, random, re, shutil, subprocess, sys, tempfile, copy, tarfile, io
-H = os.path.dirname(os.path.abspath(__file__)); rnd = random.Random(5); src = open(f'{H}/pairs.py').read(); TEAMS = re.search(r"'strength2': dict\(.*?teams='([^']*)'\)", src).group(1); BASIC = re.search(r"BASIC = '([^']*)'", src).group(1)
+H = os.path.dirname(os.path.abspath(__file__)); rnd = random.Random(5); src = open(f'{H}/pairs.py').read(); TEAMS = re.search(r"'strength2': dict\(.*?teams='([^']*)'", src).group(1); BASIC = re.search(r"BASIC = '([^']*)'", src).group(1)
 PROG = next(l.split()[1] for l in open(f'{H}/../final/programs.txt') if l.startswith('g4 '))
+HARNESS = {l.split()[0]: l.split()[1] for l in open(f'{H}/harness.txt') if l.strip() and l[0] != '#'}
 def make():
     U = {}
     for u in range(1, 81):
-        m = dict(job='strength2', unit=u, sheets='cts' if u % 2 else 'ots', ms=2000, again=700, seed=f'strength2{u}', pairs=100, notiles='', new=['dcc70495', PROG, BASIC + ':w8=1'], old=['46a47ab6', 'bbbbbbbb', BASIC], teams=TEAMS, runner='r')
+        m = dict(job='strength2', unit=u, sheets='cts' if u % 2 else 'ots', ms=2000, again=700, seed=f'strength2{u}', pairs=100, notiles='', new=['dcc70495', PROG, BASIC + ':w8=1'], old=['46a47ab6', 'bbbbbbbb', BASIC], teams=TEAMS, runner='r', harness=[HARNESS['g4t'], HARNESS['g3']])
         U[u] = {'match.json': m, 'clock.jsonl': [{'start': 1000}, {'from': 5000, 'to': 5600, 'gap': 600, 'forward': 600}], 'begun.0.jsonl': [dict(pair=p, g=g, **({'first': 'new'} if g else {})) for p in range(100) for g in (0, 1)],
-            'games.0.jsonl': [dict(pair=p, g=g, teams=[f'a{p}', f'b{p}'][::1 - 2 * g], p1='new', winner='new' if rnd.random() < .53 else 'old', turns=8, at=[2000 + 100000 * (2 * p + g), 90000 + 100000 * (2 * p + g)], seconds=88, slow=[2100, 2200], slowPv=[6900, 6900], moves=[9, 9], trouble={'new': {}, 'old': {}}) for p in range(100) for g in (0, 1)]}
+            'games.0.jsonl': [dict(pair=p, g=g, teams=[f'a{p}', f'b{p}'][::1 - 2 * g], p1='new', winner='new' if rnd.random() < .53 else 'old', turns=8, at=[2000 + 100000 * (2 * p + g), 90000 + 100000 * (2 * p + g)], seconds=88, slow=[2100, 2200], slowPv=[6900, 6900], moves=[9, 9], trouble={'new': {}, 'old': {}}, refused=[]) for p in range(100) for g in (0, 1)]}
     return U
 JOB, READER = 'strength2', f'{H}/pairs.py'
 def look(U, **env):
@@ -39,15 +40,18 @@ case('the runner breaks in a player: no score', lambda U: died(U, side='old'), [
 case('the same, explained: a score, and one without this pair', lambda U: died(U, side='new'), [NUM, 'without the 1 pairs'], ['STOPPED'], EXPLAINED='page.md')
 case('a pair stopped from outside: shown, no stop', lambda U: U[7]['begun.0.jsonl'].insert(8, dict(pair=4, g=0)), [NUM, 'unit 7 pair 4: begun 2 times, stopped from outside', 'or the runner: 0'], ['STOPPED'])
 case('a program file that played no clean games', lambda U: U[7]['match.json']['new'].__setitem__(1, '71dc3f79'), ['no program file of g4'], [NUM]); case('other teams in one unit', lambda U: U[7]['match.json'].update(teams='b99b4aa1'), ['not what the rule says'], [NUM]); case('two units, one seed', lambda U: U[7]['match.json'].update(seed='strength29'), ['another match'], [NUM])
+case('a refused choice: listed with its turn, no stop', lambda U: (T(U, 'new', {'trapped': 1}), U[7]['games.0.jsonl'][31].update(refused=[dict(who='new', turn=4, choice='move 1, move 2', why='made up')])), [NUM, 'both sides (listed, stop nothing here): 1', 'unit 7 pair 15 game 1 turn 4, new: made up'], ['STOPPED'])
+case('the referee moved for Salamence: no score', lambda U: T(U, 'old', {'referee': 1}), ['STOPPED: no score'], [NUM]); case('refusals not written down', lambda U: U[7]['games.0.jsonl'][31].pop('refused'), ['refusals not written down'], [NUM])
+case('the right program, the old harness: refused', lambda U: U[7]['match.json'].update(harness=[HARNESS['g4'], HARNESS['g3']]), ['not that of'], [NUM]); case('no harness written down', lambda U: U[7]['match.json'].pop('harness'), ['not that of'], [NUM])
 def ask(name, want, **change):      # what pairs.sh asks before the first game of a unit
     global ok, n; m = {**B[7]['match.json'], **change}
     with tempfile.NamedTemporaryFile('w', suffix='.json') as f: json.dump(m, f); f.flush(); p = subprocess.run([sys.executable, READER, f.name, JOB, 'check'], capture_output=True, text=True)
     good = (p.returncode == 0) == want; ok += good; n += 1; print('right' if good else 'WRONG', '| before the first game:', name)
-new = B[7]['match.json']['new']; ask('as the rule says', True); ask('a program nobody knows', False, new=[new[0], '71dc3f79', new[2]]); ask("g3's program", False, new=[new[0], 'f1a46446', new[2]]); ask('another network', False, new=['46a47ab6', *new[1:]]); ask('other teams', False, teams='b99b4aa1'); ask('a unit too many', False, unit=81, seed='strength281'); ask('open for closed', False, sheets='ots'); ask('another seed', False, seed='strength28')
+new = B[7]['match.json']['new']; ask('as the rule says', True); ask('the right program, the old harness', False, harness=[HARNESS['g4'], HARNESS['g3']]); ask("Salamence through ours", False, harness=[HARNESS['g4t']] * 2); ask("Salamence through its own, without `again`", False, harness=[HARNESS['g4t'], HARNESS['v16']]); ask('a program nobody knows', False, new=[new[0], '71dc3f79', new[2]]); ask("g3's program", False, new=[new[0], 'f1a46446', new[2]]); ask('another network', False, new=['46a47ab6', *new[1:]]); ask('other teams', False, teams='b99b4aa1'); ask('a unit too many', False, unit=81, seed='strength281'); ask('open for closed', False, sheets='ots'); ask('another seed', False, seed='strength28')
 # second1: g6 against g4. Until the trials' programs stand in pairs.py a copy with an invented one is tried
-JOB = 'second1'; top = tempfile.TemporaryDirectory(); [os.mkdir(f'{top.name}/{x}') for x in ('match', 'final')]; shutil.copy(f'{H}/../final/programs.txt', f'{top.name}/final/'); READER = f'{top.name}/match/pairs.py'; known = re.search(r"'second1': .*programs=\((.*?)\)", src).group(1)
+JOB = 'second1'; top = tempfile.TemporaryDirectory(); [os.mkdir(f'{top.name}/{x}') for x in ('match', 'final')]; shutil.copy(f'{H}/../final/programs.txt', f'{top.name}/final/'); shutil.copy(f'{H}/harness.txt', f'{top.name}/match/'); READER = f'{top.name}/match/pairs.py'; known = re.search(r"'second1': .*programs=\((.*?)\)", src).group(1)
 open(READER, 'w').write(src if known else src.replace('programs=()', "programs=('66666666',)")); G6 = (re.findall(r"'(\w{8})'", known) or ['66666666'])[0]; WITH = BASIC + ':w8=1:top=cb68851a:t8=1:tw=0.25'
-for u, F in B.items(): F['match.json'].update(job=JOB, seed=f'{JOB}{u}', new=['dcc70495', G6, WITH], old=['dcc70495', PROG, BASIC + ':w8=1'], teams='b99b4aa1')
+for u, F in B.items(): F['match.json'].update(job=JOB, seed=f'{JOB}{u}', new=['dcc70495', G6, WITH], old=['dcc70495', PROG, BASIC + ':w8=1'], teams='b99b4aa1'); F['match.json'].pop('harness'); [x.pop('refused') for x in F['games.0.jsonl']]     # played before both were written down
 for x in B[7]['games.0.jsonl'][:4]: x['teams'] = ['a0', 'b0'][::1 - 2 * x['g']]     # two teams that meet twice: allowed here
 def even(U): [x.update(winner='new' if x['g'] else 'old') for F in U.values() for x in F['games.0.jsonl']]
 case('second1: a lead at 95%', lambda U: None, [NUM, 'SHOWN: lower end above 50'], ['intervals: 99%', 'NOT SHOWN', 'STOPPED']); case('second1: no lead', even, [NUM + ': 50.00', 'NOT SHOWN'], ['SHOWN: lower end'])
@@ -58,7 +62,7 @@ case('second1: another second network', lambda U: U[7]['match.json']['new'].__se
 ask('second1, as the rule says', True); ask('second1 on other teams', False, teams='eaba6b1f'); ask('second1 without the second opinion', False, new=['dcc70495', G6, BASIC + ':w8=1']); ask('second1, a unit too many', False, unit=81, seed='second181')
 # strength2b: the strength test played by g6
 JOB = 'strength2b'; open(f'{top.name}/final/programs.txt', 'a').write('g6 66666666 invented\n'); B = make()
-for u, F in B.items(): F['match.json'].update(job=JOB, seed=f'{JOB}{u}', new=['dcc70495', '66666666', WITH])
+for u, F in B.items(): F['match.json'].update(job=JOB, seed=f'{JOB}{u}', new=['dcc70495', '66666666', WITH], harness=[HARNESS['g6t'], HARNESS['g3']])
 case('strength2b: a score at 99%', lambda U: None, [NUM, 'intervals: 99%'], ['STOPPED']); case('strength2b: Salamence crashes, no score', lambda U: T(U, 'old', {'crashes': 1}), ['STOPPED: no score'], [NUM]); case('strength2b: two teams meet twice within a memory', lambda U: [x.update(teams=['a0', 'b0'][::1 - 2 * x['g']]) for x in U[7]['games.0.jsonl'] if x['pair'] in (0, 2)], ['two teams met twice within a memory'], [NUM])
 ask('strength2b, as the rule says', True); ask("strength2b with g4's program", False, new=['dcc70495', PROG, WITH]); ask('strength2b without the second opinion', False, new=['dcc70495', '66666666', BASIC + ':w8=1']); ask("strength2b on strength2's seed", False, seed='strength27')
 print(ok, 'of', n, 'right'); sys.exit(ok != n)

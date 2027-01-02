@@ -5,7 +5,7 @@
 set -e; W=${1:?}; [[ $W = /* ]]; H=$(cd "$(dirname "$0")" && pwd); mkdir -p $W/nets $W/keep; L=$W/tryall.txt; export CAND=${CAND:-g4} PAIRS=2 GAMES=2; say() { echo "$(date -u '+%d %H:%M:%S') $*" | tee -a $L; }; unset FINAL_TEST TEAMS VS
 [ $(df --output=avail -BG $W | tail -1 | tr -dc 0-9) -ge ${ROOM:-16} ] || [ -s $W/vs/$CAND.build.txt ] || { echo "less than ${ROOM:-16} GB free"; df -h $W; exit 1; }
 [ "$(sha256sum $W/nets/r8.bin 2>/dev/null | cut -c1-8)" = dcc70495 ] || gh api "repos/hanktwichell/vgc-engine/contents/swarm/r8.bin?ref=claude/garchomp-helper-1" -H "Accept: application/vnd.github.raw" > $W/nets/r8.bin; [ "$(sha256sum $W/nets/r8.bin | cut -c1-8)" = dcc70495 ]
-say "setup, build $CAND"; OLD=1 bash $H/setup.sh $W/vs > $W/setup.txt 2>&1 || { say "SETUP FAILED: $(tail -3 $W/setup.txt | tr '\n' ' ')"; exit 1; }; say "$(tail -1 $W/setup.txt), ours $(sha256sum $W/vs/$CAND/salamence/target/release/salamence-engine | cut -c1-8)"
+say "setup, build $CAND"; OLD=1 bash $H/setup.sh $W/vs > $W/setup.txt 2>&1 || { say "SETUP FAILED: $(tail -3 $W/setup.txt | tr '\n' ' ')"; exit 1; }; say "$(tail -1 $W/setup.txt), ours $(sha256sum $W/vs/${CAND%t}/salamence/target/release/salamence-engine | cut -c1-8)"
 # run BLOW SCRIPT JOB FROM TO: BLOW none, still or kill, 15 s after the first game of the first unit has begun (60 s until Jan 1, 22:32 UTC: with two pairs everything was over by then, and nothing stood still)
 run() { local b=$1 s=$2 j=$3 f=$4 t=$5 o=$W/final1.trial/$3/$4 p; go() { setsid bash $H/$s $W none $j $f $t >> $W/run.txt 2>&1 & p=$!; }
   [ ! -s $W/keep/f1.trial.$j.$f.txz ] || { [ $f = $t ] || b=none; [ $f != $t ] || { say "$j $f is there"; return 0; }; }

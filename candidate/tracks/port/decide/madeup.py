@@ -2,6 +2,8 @@
 """madeup.py: tries read_decide.py on invented results: what must be counted, stopped and refused. No real game in it."""
 import json, os, random, subprocess, sys, tempfile, copy
 H = os.path.dirname(os.path.abspath(__file__)); G, N = 100, 80; rnd = random.Random(7)
+src = open(f'{H}/read_decide.py').read(); HARNESS = {l.split()[0]: l.split()[1] for l in open(f'{H}/../../../match/harness.txt') if l.strip() and l[0] != '#'}; PLAYED = {e: f'g7t 66666666 {HARNESS["g7t"]} {HARNESS[x]}' for e, x in (('dra', 'd112'), ('tyr', 't19'))}
+READ = f'{H}/.try.read_decide.py'; open(READ, 'w').write(__import__('re').sub(r"(?m)^WANT = .*$", "WANT = 'g7t', ('66666666',)", src)); __import__('atexit').register(os.remove, READ)      # the reader as if an invented program had had its trials
 def make():
     F = {}
     for e, seed in (('dra', '940101'), ('tyr', '940102')):
@@ -9,14 +11,14 @@ def make():
         for r in range(N):
             t = ['A', 'B'] if r % 2 == 0 else ['B', 'A']
             for a in ('twin', 'read'):
-                F[f'{e}.{a}.{r}.jsonl'] = [dict(run=r, g=g, arm=a, seed=seed, sheets='ots' if r % 4 < 2 else 'cts', teams=[x + str(r >> 1) for x in t], me=f'p{g % 2 + 1}', won=float(rnd.random() < .6), turns=8, at=[2000 + g * 100000, 90000 + g * 100000], seconds=88, slow=[2100, 2100], slowPv=[6900, 7000], moves=[9, 9], after=3, trouble=[{}, {}],
+                F[f'{e}.{a}.{r}.jsonl'] = [dict(run=r, g=g, arm=a, seed=seed, sheets='ots' if r % 4 < 2 else 'cts', teams=[x + str(r >> 1) for x in t], me=f'p{g % 2 + 1}', won=float(rnd.random() < .6), turns=8, at=[2000 + g * 100000, 90000 + g * 100000], seconds=88, slow=[2100, 2100], slowPv=[6900, 7000], moves=[9, 9], after=3, trouble=[{}, {}], played=PLAYED[e], refused=[],
                     **(dict(other=1, us=40, log=[9, 5, 3, 1], wrong={}, show=[], learned=f'info read learned {g + 1} ms 2 replies [1,2,3,4,0]') if a == 'read' else {})) for g in range(G)]
                 F[f'{e}.begun.{a}.{r}.jsonl'] = [dict(run=r, g='warm-up', arm=a, at=1500)] + [dict(run=r, g=g, arm=a, at=2000 + g * 100000) for g in range(G)]
     return F
 def look(F, **env):
     with tempfile.TemporaryDirectory() as d:
         for f, x in F.items(): open(f'{d}/{f}', 'w').write(''.join(json.dumps(y) + '\n' for y in x))
-        p = subprocess.run([sys.executable, f'{H}/read_decide.py', d], capture_output=True, text=True, env={**os.environ, **env}); return p.stdout + p.stderr
+        p = subprocess.run([sys.executable, READ, d], capture_output=True, text=True, env={**os.environ, **env}); return p.stdout + p.stderr
 B = make(); ok = 0
 def case(name, change, want, never=(), **env):
     global ok; F = copy.deepcopy(B); change(F); o = look(F, **env); good = all(w in o for w in want) and not any(n in o for n in never); ok += good; print('right' if good else 'WRONG', '|', name); good or print(o)
@@ -87,4 +89,10 @@ case('two points better: enough', exact(2, 2), ['RULE: PASSED', B_ + '+0.084 (',
 case('much against one, a little less than nothing against the other: the mean counts', exact(8, -2), ['RULE: PASSED', B_ + '+0.13', 'Dragonite +0.348, Tyranitar -0.083', ': met'], ['NOT MET'])
 case('the match is lost: said there too', exact(-1, -1), ['RULE: DROPPED', 'NOT MET, and the match itself is lost'])
 case('enough only with the games they crashed in', exact(1, 1, 2), ['RULE: PASSED', B_ + '+0.127 (', 'without the faulty games +0.0', 'NOT MET'], [': met'], EXPLAINED='page.md')
-print(ok, 'right'); sys.exit(ok != 35)
+played = lambda v, f='dra.read.3.jsonl': lambda F: [y.update(played=v) if v else y.pop('played') for y in F[f]]
+case('the right program through the old harness in one run', played(f'g7t 66666666 {HARNESS["g7"]} {HARNESS["d112"]}'), ['not [', 'no look'], [NUM]); case('another program', played(f'g7t 77777777 {HARNESS["g7t"]} {HARNESS["d112"]}'), ['not what the rule names', 'no look'], [NUM]); case('not written down which', played(None), ['no look'], [NUM]); case("Tyranitar's harness for Dragonite", played(PLAYED['tyr']), ['harness.txt: no look'], [NUM])
+case('a refused choice of ours: listed, no stop', lambda F: F['dra.read.3.jsonl'][5].update(refused=[dict(who='ours', turn=4, choice='move 1', why='made up')], trouble=[{'trapped': 1}, {}]), [NUM, 'refused (listed, stop nothing here): 1', "('dra', 3, 'read', 5, 4, 'move 1', 'made up')"], ['STOPPED']); case('the referee moved for us: no number', lambda F: F['dra.read.3.jsonl'][5]['trouble'][0].update(referee=1), ['Faults of ours: 1', 'STOPPED: no number'], [NUM]); case('the referee moved for them: no number', lambda F: F['dra.read.3.jsonl'][5]['trouble'][1].update(referee=1), ['read 1 games', 'STOPPED: no number'], [NUM])
+def ask(name, want, *a, f=READ):      # what decide.sh asks before every pair
+    global ok; p = subprocess.run([sys.executable, f, 'check', *a], capture_output=True, text=True); good = (p.returncode == 0) == want; ok += good; print('right' if good else 'WRONG', '| before a pair:', name, '|', p.stderr.strip()[:150])
+ask('as the rule says', True, 'dra', *PLAYED['dra'].split()); ask('the old harness', False, 'dra', 'g7t', '66666666', HARNESS['g7'], HARNESS['d112']); ask('the same in a trial', False, 'dra', 'g7t', '66666666', HARNESS['g7'], HARNESS['d112'], 'trial'); ask('another program', False, 'dra', 'g7t', '77777777', HARNESS['g7t'], HARNESS['d112']); ask('another program in a trial', True, 'tyr', 'g7t', '77777777', HARNESS['g7t'], HARNESS['t19'], 'trial'); ask('the build without the second opinion', False, 'dra', 'g5t', '66666666', HARNESS['g5t'], HARNESS['d112'])
+print(ok, 'right'); sys.exit(ok != 48)
