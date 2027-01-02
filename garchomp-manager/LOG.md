@@ -1592,3 +1592,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Weak spot of the rule, seen too late:** both win 92 in 100 here. Half a point there is as much in odds as about 1.9 points at 50 in 100, and 1.6 as much as about 5. So "-1" was a softer line than it sounds. The rule stays as written, but the win rate must stand beside the number.
 - **Builder expected** "zero or slightly below"; it says that was too kind.
 - **Decision: holds, goes on to the real test** (rule: middle below +1 drops it; 8,000 games). The reader isn't changed. The loss is named beside every later claim. Odds of the whole road: 15 in 100 (builder).
+
+## 2027-01-02 00:35: the reader's real test starts; part 0 moves to track 3; one more condition for the build
+- **Part 0:** track 1's session may not fetch Showdown and stopped by itself. Track 3 plays it instead. `git diff c89866a7a3 92e811bccd` of `real.sh` read by me: only the branch differs, no game of it had been played. **Decision:** allowed.
+- **Parts 1 to 9** are ordered and use the Showdown folder their machine already has. `real.sh` doesn't check that folder's Showdown or Metagross program. It is the same for both arms, so it can't favour the reader; still every machine must send the commits and sums before anyone looks.
+- **New condition, before any score** (READER_MATCH section 7): in the deciding match the reader must gain at least 0.076 in odds in the middle, as much as `switcher2` showed it loses. I get the same number. It can only make the build harder to reach. **Decision:** accepted.
+- **Next:** ten parts in one commit, one look by the rule (middle below +1 = dropped), my recount.
