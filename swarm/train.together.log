@@ -1,0 +1,10 @@
+[W1227 11:20:35.076313616 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29531 (errno: 97 - Address family not supported by protocol).
+[W1227 11:20:35.080925196 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29531 (errno: 97 - Address family not supported by protocol).
+[W1227 11:20:35.311367830 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29531 (errno: 97 - Address family not supported by protocol).
+[W1227 11:20:35.318760802 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29531 (errno: 97 - Address family not supported by protocol).
+11:20:35 1 parts, 12000 steps each, 4 exchanges, 248481 weights; part 0: 3317445 positions
+11:28:33 exchange 1 of 4: 1 parts, 478 s of steps, 0 s of travel; loss of the last part 0.3642, size of the change 19.171
+11:36:10 exchange 2 of 4: 1 parts, 457 s of steps, 0 s of travel; loss of the last part 0.3608, size of the change 12.296
+11:43:44 exchange 3 of 4: 1 parts, 454 s of steps, 0 s of travel; loss of the last part 0.3593, size of the change 6.311
+11:51:06 exchange 4 of 4: 1 parts, 442 s of steps, 0 s of travel; loss of the last part 0.3573, size of the change 2.117
+11:51:06 done /root/swarm/nets/together
