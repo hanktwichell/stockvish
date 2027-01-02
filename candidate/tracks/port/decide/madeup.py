@@ -73,4 +73,18 @@ def gain(x):   # about x points more for the reader, by chance game by game
                 for y in F[f'{e}.twin.{r}.jsonl']: y['won'] = float(rnd.random() < .6)
     return f
 case('about four points better: passed', gain(4), [NUM, 'RULE: PASSED', 'no fault'], ['DROPPED']); case('half a point better: dropped', gain(.5), [NUM, 'RULE: DROPPED'], ['PASSED'])
-print(ok, 'right'); sys.exit(ok != 30)
+def exact(dra, tyr, crashed=0):   # so many games in 100 more for the reader in every run, not by chance; then `crashed` more that it won by a crash of the other engine
+    def f(F):
+        for e, x in (('dra', dra), ('tyr', tyr)):
+            for r in range(N):
+                for a, n in (('twin', 60), ('read', 60 + x)):
+                    for g, y in enumerate(F[f'{e}.{a}.{r}.jsonl']): y['won'] = float(g < n)
+                for y in F[f'{e}.read.{r}.jsonl'][90:90 + crashed]: y['won'] = 1.0; y['trouble'][1] = {'crashes': 1}
+    return f
+B_ = 'FOR THE BUILD, in odds: '
+case('one point better everywhere: the match is won, not enough for the build', exact(1, 1), [NUM + ': +1.00 ± 0.00', 'RULE: PASSED', B_ + '+0.042 (Dragonite +0.042, Tyranitar +0.042), needed +0.076 in the middle: NOT MET'], [': met'])
+case('two points better: enough', exact(2, 2), ['RULE: PASSED', B_ + '+0.084 (', ': met'], ['NOT MET'])
+case('much against one, a little less than nothing against the other: the mean counts', exact(8, -2), ['RULE: PASSED', B_ + '+0.13', 'Dragonite +0.348, Tyranitar -0.083', ': met'], ['NOT MET'])
+case('the match is lost: said there too', exact(-1, -1), ['RULE: DROPPED', 'NOT MET, and the match itself is lost'])
+case('enough only with the games they crashed in', exact(1, 1, 2), ['RULE: PASSED', B_ + '+0.127 (', 'without the faulty games +0.0', 'NOT MET'], [': met'], EXPLAINED='page.md')
+print(ok, 'right'); sys.exit(ok != 35)

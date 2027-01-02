@@ -3,9 +3,10 @@
 Rule (README.md): the reader's share of points less its twin's, run by run; the two runs on the same teams count as one, 80 in all, both engines together. PASSED only if the lower end of the 99% interval is above 0, else DROPPED. One look, nothing is added near the line.
 Faults, games that broke off and games during which the machine stood still: as in ../real/read_real.py, of which this is a copy with other opponents, sizes and the other rule. No number while a fault of either side or of the runner isn't explained in writing (EXPLAINED=page); then the verdict must also hold without those games and their partners (same run, same game) in the other arm: if the two disagree, DROPPED.
 It refuses to look if a game is missing, double, of another seed or on other teams than its run, if nobody watched it, or if the reader didn't learn from every game of its run (or its twin did).
+FOR THE BUILD (Jan 2, 2027): a second line, apart from the verdict: the reader only goes into the build if its gain in odds, ln(p / (1 - p)) of each engine, mean of the two, is 0.076 or more in the middle, with and without the faulty games.
 GAMES=N RUNS=N: for a trial (RUNS: runs against each engine); then there is no verdict."""
-import sys, os, json, lzma, collections, statistics as st
-D = sys.argv[1]; GAMES, RUNS = int(os.environ.get('GAMES', 100)), int(os.environ.get('RUNS', 80)); TRIAL = (GAMES, RUNS) != (100, 80); SEED = {'dra': '940101', 'tyr': '940102'}
+import sys, os, json, lzma, math, collections, statistics as st
+D = sys.argv[1]; GAMES, RUNS = int(os.environ.get('GAMES', 100)), int(os.environ.get('RUNS', 80)); TRIAL = (GAMES, RUNS) != (100, 80); SEED = {'dra': '940101', 'tyr': '940102'}; NEED = 0.076
 def t99(n):   # the factor of a 99% interval with n degrees of freedom (to 0.002 from 9 on)
     z = st.NormalDist().inv_cdf(.995); return z + (z**3 + z) / (4 * n) + (5 * z**5 + 16 * z**3 + 3 * z) / (96 * n**2) + (3 * z**7 + 19 * z**5 + 17 * z**3 - 15 * z) / (384 * n**3)
 def rows(f, must=True):
@@ -71,6 +72,13 @@ if out:
         for y in x: y['left'] = (e, r, y['g']) in out
     m2, w2, n2 = gap(every, lambda y: not y['left']); low = min(m - w, m2 - w2); print(f"Without {len(out)} games with a fault of the other engine, or played again because the runner broke, and their {len(out)} partners: {m2:+.2f} ± {w2:.2f} [{m2 - w2:+.2f}, {m2 + w2:+.2f}]")
 print('RULE:', 'A TRIAL, no verdict' if TRIAL else 'DROPPED (the lower 99% end is not above 0' + (' without the faulty games: the two disagree)' if m - w > 0 else ')') if not low > 0 else 'PASSED (the lower 99% end is above 0' + (', faults explained in ' + os.environ['EXPLAINED'] if bad or wrong or theirs or died else ', no fault') + ')' + ('; a fault of OURS stands: the road stays stopped until the manager has accepted its explanation' if bad or wrong or mine else ''))
+# for the build alone (README.md; READER_MATCH.md, section 7): the gain in odds, each engine, mean of the two, at least as large as the loss of switcher2
+def odds(which=lambda y: True):
+    s = {(e, a): [y['won'] for (d, r, b), x in R.items() if (d, b) == (e, a) for y in x if which(y)] for e in ('dra', 'tyr') for a in ('twin', 'read')}; s = {k: st.mean(v) for k, v in s.items()}
+    return [math.log(s[e, 'read'] / (1 - s[e, 'read'])) - math.log(s[e, 'twin'] / (1 - s[e, 'twin'])) for e in ('dra', 'tyr')]
+if not TRIAL:
+    o = [odds()] + ([odds(lambda y: not y['left'])] if out else []); x = min(st.mean(y) for y in o)
+    print('FOR THE BUILD, in odds: ' + '; without the faulty games '.join(f'{st.mean(y):+.3f} (Dragonite {y[0]:+.3f}, Tyranitar {y[1]:+.3f})' for y in o) + f', needed {NEED:+.3f} in the middle: ' + ('met' if x >= NEED else 'NOT MET') + ('' if low > 0 else ', and the match itself is lost'))
 print('\nDecides nothing (99%):')
 parts = [('Dragonite v1.12', [x for x in every if x[0] == 'dra'], None), ('Tyranitar v1.10', [x for x in every if x[0] == 'tyr'], None), ('open sheets', [x for x in every if x[1] % 2 == 0], None), ('closed sheets', [x for x in every if x[1] % 2], None)]
 parts += [(f'games {a + 1} to {b}', every, lambda y, a=a, b=b: a <= y['g'] < b) for a, b in ((0, 10), (0, 25), (25, 50), (50, 100)) if b <= GAMES]

@@ -51,5 +51,9 @@ Four runs of 100 games in both arms: 800 games a machine, about 3.5 hours with t
 ## With which Showdown and engines (asked for by the manager, Jan 2, 00:38; filled in before the look)
 `VS=` skips the setup that checks out Showdown and Metagross's engine, and the runner itself checks only the book, the networks and our build. Both arms of a run meet the same ones, so this can't favour the reader, but ten machines must be one test. So every machine sends the line of [`../watch/fingerprint.sh`](../watch/fingerprint.sh). Showdown's commit and built files, m02's commit, the teams and the book must be the same everywhere, nothing changed in the two trees; the programs' sums may differ by folder and processor. **Another Showdown anywhere: the manager hears it before anyone reads a score.** Here on machine 0, which doesn't play: `sd 6b6a5c7b17 changed 0`, `m02 7c52c5f27a changed 0`, teams `b99b4aa1`, book `f96b90e9`.
 
-| Part | Machine | Line |
-|---|---|---|
+| Part | Machine | Showdown, changed, built files | m02, changed | teams, book | metagross-engine | our g5 |
+|---|---|---|---|---|---|---|
+| 2 | helper 2 | 6b6a5c7b17, 0, f6cf092d | 7c52c5f27a, 0 | b99b4aa1, f96b90e9 | cda8300f | 7822c57b |
+| 4 | helper 4 | the same | the same | the same | 2c2552c8 | 3b2f5ba4 |
+| 5 | helper 5 | the same | the same | the same | 2c2552c8 | ef523eb8 |
+| 6 | helper 6 | the same | the same | the same | cc272384 | ef523eb8 |
