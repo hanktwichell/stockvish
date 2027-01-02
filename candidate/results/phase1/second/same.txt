@@ -1,0 +1,12 @@
+second/same.sh on machine 0, Jan 2, 2027, commit 7b1b1d71c9 (g6.patch unchanged since 6be9ac1777): g4 and g6 in 240 whole simulator games, fixed steps. off: g6 without top; none: top given, tw=0:tm=0; on: the real setting.
+Files g4/candidate/final/bar2/src/reader.rs and g6/candidate/final/bar2/src/reader.rs differ
+Files g4/candidate/lab/w/mg/salamence/src/player.rs and g6/candidate/lab/w/mg/salamence/src/player.rs differ
+Files g4/candidate/lab/w/mg/salamence/src/search.rs and g6/candidate/lab/w/mg/salamence/src/search.rs differ
+g4: ALL 240 games, 2817 choices, a4c64ecc7b6680ca (in 9 games a Leech Seed, binding move, Curse or Destiny Bond was in place)
+off: ALL 240 games, 2817 choices, a4c64ecc7b6680ca (in 9 games a Leech Seed, binding move, Curse or Destiny Bond was in place)
+none: ALL 240 games, 2817 choices, a4c64ecc7b6680ca (in 9 games a Leech Seed, binding move, Curse or Destiny Bond was in place)
+on: ALL 240 games, 2748 choices, 7ea135f5af40ce70 (in 7 games a Leech Seed, binding move, Curse or Destiny Bond was in place)
+SAME GAMES, and the real setting plays others
+Sat Jan  2 06:31:59 UTC 2027
+
+[exited with code 0]
