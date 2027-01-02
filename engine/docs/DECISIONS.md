@@ -145,3 +145,20 @@ earlier 4,933 games showed no difference, so expect a small gain, if any. The co
 - 2027-01-01 02:05 UTC: **The look stays in v1.16 and v1.17.** v1.16 without it scored 624-576 against v1.16, under the 634 of 1,200 set before the
   match. The result leans against the look without settling it (52.0 ±2.8%), while v1.17, with twice as much of it, scored 618-582 closed and
   595-605 open. Between engines its effect is too small for matches of this size; its case rests on ladder games.
+
+- 2027-01-01 11:14 UTC: **No better judge of positions for now.** Garchomp's check (2,000 games) showed no gain from picking by 2,000 quick games a move (-0.87 ±4.76
+  points a game). The next idea studied is reading the opponents our bots keep meeting, turn by turn, because they are most of the
+  ladder's games. It becomes a version only if it beats v1.17 by a rule written before the test.
+
+- 2027-01-01 11:16 UTC: **Repeat opponents turn by turn: dropped, and it had already been dropped on Dec 26** (ENGINE.md); opening it again was an oversight. Next
+  comes the team: Team S tuned against the ten lists that are 75% of our recent ladder games, above all the two we beat least. A
+  changed team needs the owner's yes before it plays.
+
+- 2027-01-01 14:16 UTC: **The preview book gets a confirmation run before it goes or stays.** Without it v1.17 scored 358-242, with it 339-261 (3.2 ±5.6 points),
+  over the 3 set beforehand but inside the error. 1,200 new games decide alone: the next candidate drops the book if playing without it
+  is at least 1.5 points ahead in them.
+
+- 2027-01-01 17:24 UTC: **The next candidate plays without the preview book.** 1,200 new games decided by the rule set before them: 386-214 without, 365-235 with
+  (3.5 points, 1.5 needed). Over both runs 3.3 ±3.9. The book was worked out with v1.9-v1.12's own moves; the searched preview since v1.14 does at least as well.
+- 2027-01-01 22:43 UTC: **Closed matches keep `mw=0.9/4`.** The ladder's setting scored 1,022-1,003 against it over rounds 2-10 (needed 52.2%), with round 1 further ahead by itself. Memory weights aren't tuned further.
+- 2027-01-02 00:32 UTC: **Golisopod for Ninetales-Alola on the new Team S plays 1,200 games a side before anything else.** It passed the quick check's rule (+1.66 ±0.85 on new games); new items and moves for the same team did not (+1.25 ±1.17, under 1.5). Rule for the match: 24 games ahead and no faults, then the owner decides.
