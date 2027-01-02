@@ -128,3 +128,6 @@ The perfect-judge check gave -0.87 ± 4.76 points a game and needed 7.2 (2,000 g
 
 ## 2027-01-02 04:30: the reader goes on to the tests against fooling
 - **What:** the real test holds by its rule (+4.625 ± 2.892, needed a middle of +1; recounted by me); `copy` may start. **Why:** the rule was written first. **Limits:** it is a gain against engines that repeat themselves, not against strangers or people; nothing in the build changes until the deciding match.
+
+## 2027-01-02 04:39: a second opinion from our wide network goes in test as `g6`
+- **What:** the builder ports Salamence's change onto `g4`; the strength test waits for its result until Jan 4, 15:00 UTC at the latest. **Why:** +2.0 ± 0.7 in Salamence's simulator test on nearly our engine, more than anything we have kept. **Limits:** not recounted, simulator only; no tuning; `g3` stays the candidate; the rule is written before any game.
