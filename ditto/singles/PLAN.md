@@ -527,7 +527,7 @@ Found by Zoroark, checked here. A foe's Pokemon with Regenerator gets a third of
 Passed, and after `cargo test` and a clean local server run, it becomes **1.7.1**. 1.7's 500 ladder games then count on through 1.7.1: the difference is far too small for the ladder to see.
 **Result** (16:52 UTC): 50.5% +-2.9 over 912 games. Passed; no gain claimed. `cargo test --release`: all passed. Local server run (`sd23.sh`, a build of this source, ladder settings): 18 games, 1,258 choices, 0 refused, 0 default, 6 killed engines recovered, median 2.02 s, longest 3.9 s. **Singles 1.7.1**: 1.7's settings and data files, new build.
 
-### Our rules against Showdown's: 316,000 real turns (Jan 2, 18:00 UTC)
+### Our rules against Showdown's: 316,000 real turns (Jan 2, 17:20 UTC)
 Regenerator showed that a fault in the rebuilt positions can go unseen for weeks. `src/bin/real.rs` looks for the rest: each turn of 23,211 ladder replays is played again, both sides choosing what they chose, from 8 hands of sets that agree with all the game showed by its end, 16 times each. Where the next turn of the real game (HP, status, stages, volatiles, field, forme ...) is like none of them, it is written down with who and what was there; a pile for one Pokemon or move is a fault, a thin spread is rare luck. Four minutes on four cores. `games*.jsonl` hold players' names: outside the repository.
 98% of the 316,039 turns played again agreed in everything. The rules themselves (the simulator) showed no fault beyond rare corners; **the rebuilt positions had these**, all mended in `world.rs`, each pile gone in the next run:
 - **Future Sight** landed a turn late, so never where it should: 151 turns, all of them.
