@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""fool.py DIR STAGE: the one look at a test against fooling (README.md here), once all ten parts say ALL DONE and the raw files are committed. DIR holds fool.STAGE.PART.ARM.txt.xz (or unpacked), STAGE is copy or student.
+"""fool.py DIR STAGE: the one look at a test against fooling (README.md here), once all ten parts say ALL DONE and the raw files are committed. DIR holds fool.STAGE.PART.ARM.txt.xz (or unpacked), STAGE is copy or student; a part named in halves.txt comes as two files, PARTa (its first four runs) and PARTb.
 THE EXPLOITER'S points against the reader less those against its twin, on the same teams, seats and first dice. Two runs on the same two teams count as one.
 Rule: HOLDS if the middle is at most +2, else DROPPED. Everything else printed decides nothing."""
 import sys, os, lzma
 H = os.path.dirname(os.path.abspath(__file__)); d, s = sys.argv[1:3]; R, G, first, _ = [[int(x) for x in l.split()[1:]] for l in open(f'{H}/size.txt') if l.startswith(s + ' ')][0]
 T = lambda n: {5: 2.571, 29: 2.045, 59: 2.001}.get(n, 1.96 + 2.4 / max(n, 1))
+HALF = [l.split()[1] for l in open(f'{H}/halves.txt') if l.startswith(s + ' ')]; PART = {n: (lo, lo + R // 10 // len(ns)) for k in range(10) for ns in [[f'{k}a', f'{k}b'] if str(k) in HALF else [str(k)]] for i, n in enumerate(ns) for lo in [k * R // 10 + i * (R // 10 // len(ns))]}      # which runs a file may hold
+extra = {f.split('.')[2] for f in os.listdir(d) if f.startswith(f'fool.{s}.')} - set(PART); assert not extra, ('files of parts that do not exist', extra)
 def load(a):
     g = {}
-    for k in range(10):
+    for k in PART:
         f = f'{d}/fool.{s}.{k}.{a}.txt'
         for l in (open(f) if os.path.exists(f) else lzma.open(f + '.xz', 'rt')):
-            v = l.split(); c = int(v[0]), int(v[1]); assert v[-1] == '.' and c not in g and k * R // 10 <= c[0] < (k + 1) * R // 10, (f, c); g[c] = dict(w=float(v[2]), moves=int(v[9]), tell=[float(x) for x in v[14:20]], games=int(v[21]), way=int(v[22]), other=int(v[23]))
+            v = l.split(); c = int(v[0]), int(v[1]); assert v[-1] == '.' and c not in g and PART[k][0] <= c[0] < PART[k][1], (f, c); g[c] = dict(w=float(v[2]), moves=int(v[9]), tell=[float(x) for x in v[14:20]], games=int(v[21]), way=int(v[22]), other=int(v[23]))
     assert len(g) == R * G and all((r, i) in g for r in range(R) for i in range(G)), 'games missing: no look'; return g
 t, l = load('twin'), load('read')
 def show(name, lo, hi, runs):
