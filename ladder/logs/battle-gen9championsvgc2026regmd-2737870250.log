@@ -1,0 +1,141 @@
+|t:|1798902344
+|gametype|doubles
+|player|p1|Opponent|170|2365
+|player|p2|StockvishTyranitar|265|2092
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798902352
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, M|201/201
+|switch|p2b: Dragonite|Dragonite, L50, M|174/174
+|turn|1
+|
+|t:|1798902354
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Sneasler|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|48/201
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|98/201|[from] item: Sitrus Berry
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2b: Dragonite|Dragon Pulse|p1a: Sneasler
+|-damage|p1a: Sneasler|32/100
+|move|p2a: Milotic|Scald|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Sylveon|Hyper Voice|p2a: Milotic|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Milotic|32/201
+|-damage|p2b: Dragonite|111/174
+|
+|upkeep
+|
+|t:|1798902354
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798902357
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|move|p1b: Sylveon|Hyper Voice|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|
+|upkeep
+|
+|t:|1798902360
+|switch|p2a: Rillaboom|Rillaboom, L50, F|189/189
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798902362
+|move|p1b: Sylveon|Quick Attack|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|69/174
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Rillaboom|Wood Hammer|p1b: Sylveon
+|-damage|p1b: Sylveon|2/100
+|-damage|p2a: Rillaboom|130/189|[from] Recoil
+|move|p1a: Basculegion|Last Respects|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-heal|p2a: Rillaboom|141/189|[from] Grassy Terrain
+|-heal|p1b: Sylveon|8/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798902362
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798902365
+|move|p2b: Basculegion|Last Respects|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|move|p2a: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-damage|p2a: Rillaboom|76/189|[from] Recoil
+|move|p1a: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/195
+|
+|-heal|p2b: Basculegion|13/195|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|87/189|[from] Grassy Terrain
+|-heal|p1a: Basculegion|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798902365
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798902367
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Salamence
+|-damage|p1b: Salamence|39/100
+|move|p1b: Salamence|Hyper Voice|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Rillaboom
+|faint|p2b: Basculegion
+|
+|win|Opponent
