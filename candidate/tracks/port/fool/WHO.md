@@ -13,7 +13,7 @@ Written Jan 2, 00:58 UTC, before any score of the real test. Rule: [`README.md`]
 ## Each machine (STAGE is `copy`, then `student`; K its part)
 1. Nothing else may compute beside it; the runner refuses a busy machine. Stop the hourly copy of the stage before (`touch /root/hourly.stop`, remove the file when it has ended).
 2. **Helper K** (the worktree of the real test): `cd /root/rt && setsid nohup bash candidate/tracks/port/fool/run.sh STAGE K /root/foolrun /root/swarm > /root/foolrun.txt 2>&1 < /dev/null &`
-   **Tracks 1 and 6**, in their checkout on their own branch with the files of `c89866a7a3`: `setsid nohup bash candidate/tracks/port/fool/run.sh STAGE PART /root/foolrun > /root/foolrun.txt 2>&1 < /dev/null &`
+   **Tracks 1 and 6**, in their checkout on their own branch with the files of `c89866a7a3` (`git checkout c89866a7a3 -- candidate/tracks/port candidate/match candidate/build candidate/lab candidate/final/bar2 versus`; the real test's list lacked `candidate/lab` and `candidate/final/bar2`, found by track 1 on Jan 2, 04:30, before any game): `setsid nohup bash candidate/tracks/port/fool/run.sh STAGE PART /root/foolrun > /root/foolrun.txt 2>&1 < /dev/null &`
 3. It builds, plays a small fixed set and stops with PLAYS DIFFERENTLY if that comes out otherwise than in `same.sum`: then write to the builder. Else `/root/foolrun.txt` says "starts, runs A to B".
 4. Every hour a copy of the unfinished games: `ME=claude/garchomp-helper-K setsid nohup bash /root/hourly.sh hub:/root/swarm "/root/foolrun/fool/STAGE/STAGE.K.*" > /root/hourly.txt 2>&1 < /dev/null &`; tracks 1 and 6 with `track:N` and without `ME`.
 5. After a restart the same command again, finished games are kept. Message at FAILED, at a stop, at ALL DONE; nobody opens a file.
