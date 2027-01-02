@@ -4185,7 +4185,7 @@ Somebody who plays like Metagross's search for three games and from then on copi
 | games 1 to 3 (decides nothing) | -0.33 ± 0.76 |
 | open, closed sheets | -0.67 ± 0.35, -0.46 ± 0.35 |
 
-- **Bad news first:** the whole interval lies below 0, on all ten machines. The reader loses about one game in 180 to somebody who changes their play, most of it in the five games after the change. Its trust in itself hardly falls when that happens (3.5 of 7 before, 3.4 after), so noticing doesn't protect it.
+- **Bad news first:** the whole interval lies below 0, and so does the middle on each of the ten machines. The reader loses about one game in 180 to somebody who changes their play, most of it in the five games after the change. Its trust in itself hardly falls when that happens (3.5 of 7 before, 3.4 after), so noticing doesn't protect it.
 - **Against what I expected:** -0.8 when the rule was written, "zero or slightly below, a middle of -0.3 changes nothing" last evening. It came out between the two, and worse than my last word.
 - **To be quoted** (proposal, the manager decides): "Within the line set beforehand, but a real loss: about half a point over games 4 to 20 against somebody who changes their play after three games, 1.6 points in the five games after the change."
 - **The three strangers together:** the drawer +0.21 ± 0.32 (old form), who copies people +0.36 ± 0.26, who changes -0.56 ± 0.25. Against them stands +3.71 ± 1.80 over 100 games against returning engines that never change.
