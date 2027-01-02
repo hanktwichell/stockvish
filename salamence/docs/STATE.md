@@ -1,6 +1,6 @@
 # Salamence: state
 
-Updated: 2027-01-02 18:29 UTC
+Updated: 2027-01-02 21:03 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
@@ -40,10 +40,11 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-### v1.9's screen (`S/v19.screen.sh 10001 1200 a=sib=0.5 b=sib=1 c=sib=1:sk=6 d=sib=0.5:sk=0.5`, detached; started by 18:27 Jan 2, about 3 hours)
+### v1.9's second round (`S/v19.screen.sh 10002 2400 c=sib=1:sk=6 b=sib=1`, detached; since 21:00 Jan 2, due about 23:00-23:30)
 The idea: the network's error seen in the grown outcomes of a position corrects the ones not grown; costs no network time. Settings `sib` (share, 0 off), `sk` (weight of "no error", 2) in `src/search.rs`, off by default (off plays as v1.8).
-v1.8's search with it against without, 300 steps each, dev teams, given leads, 2,400 games each. Program `S/bin/arena-v19a`; logs and `.ok` marks in `S/w/v19/screen/`, done mark `done.10001`; rerun to carry on.
-- **Rules, set before the games (LOG.md, "v1.9"):** the two best play 4,800 more (seed 10002, 2400 pairs; ties to the earlier letter); the better of that round alone goes on if above 50, else the idea is closed. Then 16,000 games on new seeds at equal time (1,667 steps without), lower end above 50, then a Showdown match on fresh teams. The screen proves nothing.
+v1.8's search with it against without, 300 steps each, dev teams, given leads. First screen (21:00, seed 10001, 2,400 each, ± 1.7): (a) `sib=0.5` 50.4, (b) `sib=1` 50.5, (c) `sib=1:sk=6` **51.8**, (d) `sib=0.5:sk=0.5` 49.9; (c)'s interval just leaves out 50, as best of four: no proof.
+Now (c) and (b), 4,800 games each. Program `S/bin/arena-v19a`; logs and `.ok` marks in `S/w/v19/screen/`, done mark `done.10002`; rerun to carry on.
+- **Rules, set before the games (LOG.md, "v1.9"):** the better of this round alone goes on if above 50, else the idea is closed. Then 16,000 games on new seeds at equal time (1,667 steps without), lower end above 50, then a Showdown match on fresh teams.
 - **Waiting for:** v1.8's ladder rounds; Versus's matches of v1.8, closed (about 23:15 Jan 2) and open (675 sets each v Dragonite v1.16, Tyranitar v1.14, Metagross v0.3); Garchomp's word on `final5` (about 02:00 UTC Jan 3): until then `teams/final5.txt` and `results/v18-final5` (on our branch) **stay off main** (v1.8 was merged without them, `a1ada2bc33`).
 
 ### Finished (LOG.md has each)
