@@ -137,3 +137,6 @@ The perfect-judge check gave -0.87 ± 4.76 points a game and needed 7.2 (2,000 g
 
 ### 2027-01-02 11:48: a second form of the sealing test counts
 - **What:** the repaired harness's sealing test is played again with moves our book of teams doesn't know, 450 games, rule in `candidate/told/WHO.md` at `10903eb726`. **Why:** the first form never reached the case it was to test (no refusal in 90 games). **Limits:** once only; any failure or fewer than 100 first refusals means the strength test is played without the repair. **Who:** the manager.
+
+### 2027-01-02 12:08: strength test without the repair; the freeze separately
+- **What:** the sealing test failed by its rule (two previews over 8 s on one machine; no repeated refusal in 242). The strength test is played without told.patch. Whether the frozen build has it depends on four conditions (LOG.md, same time): clean games, the cause shown with the old harness, the unseen trial, open reporting. **Why:** the rule spoke only of the strength test, and the failed line probably has nothing to do with the repair, which has to be shown first. **Who:** the manager; the owner was told.

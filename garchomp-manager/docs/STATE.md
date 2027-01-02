@@ -1,7 +1,9 @@
 # Garchomp manager: state
 
-Updated: 2027-01-02 11:48 UTC (second sealing test allowed; copy ends about 13:00; second1 about 21:00-21:30)
+Updated: 2027-01-02 12:08 UTC (strength test without the repair, old harness; the freeze has four conditions; copy ends about 13:00; second1 about 21:00-21:30)
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
+
+**Since then (Jan 2, 12:15 UTC):** running: `second1` (`g6` = `g4` with a second opinion, against `g4`, 16,000 games, to about 21:00-21:30) and the last two parts of `copy` (to about 13:00); the manager recounts both. If `g6` holds and is recounted in time it plays the one strength test, otherwise `g4`; old harness either way, because the repair for repeated refusals (told.patch) failed its sealing test on preview time. Whether the frozen build gets the repair has four conditions (LOG.md, Jan 2, about 12:10). Right after the draw on Jan 3: tell Salamence's session and the integrator.
 
 **Newest (Jan 2, 04:35 UTC):** the reader's real Showdown test holds: +4.62 ± 2.89 over 8,000 games against engines that repeat themselves (recounted); beside it `switcher2`'s real loss of 0.56 ± 0.25. Released now: the fooling test `copy` (to about 11:00), then `student` (to about 22:00). Jan 3: the draw and the manager's check, `g4`'s strength test (last start Jan 4, 15:00), the deciding match (last start Jan 4, 24:00). **New lever `g6`** = `g4` + our wide network's second opinion (Salamence's idea, +2.0 ± 0.7 in its simulator test): built and checked, its match against `g4` (16,000 games, tracks 2 to 5, lower end above 50) runs since 06:32, read about 21:00 to 23:00 on Jan 2; the strength test waits for it until Jan 4, 15:00. The harness tried refused moves again (Imprison): repaired in `told.patch`, goes into the strength test's build after its checks; bar 6 now counts such repeats as faults. Open with the owner: may the manager decide on repairs of the match program during the final test (until a yes, the owner decides).
 
