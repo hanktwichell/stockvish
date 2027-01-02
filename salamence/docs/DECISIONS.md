@@ -446,3 +446,8 @@ entry that overturns one names it.
 ## D95. The rule for v1.8's match (Jan 2, 04:38, before any of its games)
 - What: candidate and v1.7 each play 600 pairs against Dragonite v1.17 and Tyranitar v1.14 on `teams/final5.txt` (228 teams), closed sheets, 1 s a move and 4 s preview, one look. After a faultless trial; passes with at least as many wins as v1.7 and no fault of its own. Pass: number 1.8, HANDOFF.md, integrator. Fail: log, tell the owner, next idea; the repair still goes into the next version.
 - Decided: session.
+
+## D96. `1a6589c98` is Salamence v1.8 (Jan 2, 14:05). Settles D95
+- Why: by D95's rule: 1,286 wins of 2,400 against v1.7's 1,227 on the same games (+2.46 [-0.00, +4.92]), no fault. With the simulator's 52.0% ± 0.7 it is better in two separate tests; part of the Showdown difference may be the repair. Release note in HANDOFF.md.
+- What: handed to the integrator for the normal ladder (D58); start not yet confirmed. Best of three stays with v1.7 until v1.8 is tested there. `teams/final5.txt` and `results/v18-final5` stay off main until Garchomp's draw is done (about 02:00 UTC Jan 3).
+- Decided: session, by the rule and the owner's standing instruction.
