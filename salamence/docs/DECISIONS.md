@@ -465,3 +465,8 @@ entry that overturns one names it.
 - What: the integrator is asked; not confirmed yet. v1.7 stays if their checks fail.
 - Why: by D97's rule it passed: 1,013 of 2,000 sets (50.6% ± 1.8), no fault. No gain over v1.7 is shown there. The owner's standing instruction (D58) sends a newer version to the ladder.
 - Decided: session, by the rule and the owner's standing instruction.
+
+## D100. v1.9's idea: what was grown corrects the rest (Jan 2, about 18:30, rules set before the games)
+- What: the battle network's error seen in grown outcomes of a position is fitted and taken off the outcomes not grown (`sib`, `sk`; off by default). Screen of four settings (2,400 games each, seed 10001); the two best 4,800 more (seed 10002); the better on that round alone goes on if above 50; then 16,000 games at equal time with the lower end above 50, and a Showdown match on fresh teams. If v1.9 happens it also takes Garchomp's harness repair for Imprison.
+- Why: errors of outcomes of one position are likely alike, and the correction costs no network time.
+- Decided: session.

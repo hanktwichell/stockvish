@@ -1,11 +1,11 @@
 # Salamence: state
 
-Updated: 2027-01-02 18:22 UTC
+Updated: 2027-01-02 18:27 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. **v1.8 (`1a6589c98`) is on the normal ladder since 15:00 Jan 2** in v1.7's place (the owner's "keep going until v1.8 is on the ladder" is met). **The ladder machine has had AMX since 19:56 Dec 31** (can change back at any restart).
-**v1.7 also plays best of three since 18:15 Dec 31,** in v1.6's place. Head to head it beat v1.6 with either sheets, 54.5% ± 1.9 of sets open and 53.85% ± 1.9 closed (the true gain is probably smaller, Open questions). **v1.8 is `1a6589c98`, numbered Jan 2** (v1.7 with a second opinion from a wide network). For best of three v1.8 passed its rule against v1.7 but level (50.6% ± 1.8, no gain shown); the integrator is asked to switch (not confirmed). **No test is running here.**
+**v1.7 also plays best of three since 18:15 Dec 31,** in v1.6's place. Head to head it beat v1.6 with either sheets, 54.5% ± 1.9 of sets open and 53.85% ± 1.9 closed (the true gain is probably smaller, Open questions). **v1.8 is `1a6589c98`, numbered Jan 2** (v1.7 with a second opinion from a wide network). For best of three v1.8 passed its rule against v1.7 but level (50.6% ± 1.8, no gain shown); the integrator is asked to switch (not confirmed). **v1.9's first screen is running here.**
 Against other engines in closed sheets v1.7 is level with v1.6 (chance alone could explain the difference from head to head). The side-by-side ladder test found v1.4 and v1.6 level. The owner, about 03:26 Dec 31: "keep going until v1.7 is on the ladder" (it is).
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
@@ -40,8 +40,12 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-No test on this machine (18:22 Jan 2). **Waiting for:** the integrator on best of three and on the ladder round (below); v1.8's ladder rounds; Versus's matches of v1.8, closed, v Dragonite v1.17, Tyranitar v1.14, Metagross v0.6 (2,250 each, about 23:15);
-Garchomp's word on `final5` (about 02:00 UTC Jan 3): until then `teams/final5.txt` and `results/v18-final5` (on our branch) **stay off main** (v1.8 was merged without them, `a1ada2bc33`).
+### v1.9's screen (`S/v19.screen.sh 10001 1200 a=sib=0.5 b=sib=1 c=sib=1:sk=6 d=sib=0.5:sk=0.5`, detached; started by 18:27 Jan 2, about 3 hours)
+The idea: the network's error seen in the grown outcomes of a position corrects the ones not grown; costs no network time. Settings `sib` (share, 0 off), `sk` (weight of "no error", 2) in `src/search.rs`, off by default (off plays as v1.8).
+v1.8's search with it against without, 300 steps each, dev teams, given leads, 2,400 games each. Program `S/bin/arena-v19a`; logs and `.ok` marks in `S/w/v19/screen/`, done mark `done.10001`; rerun to carry on.
+- **Rules, set before the games (LOG.md, "v1.9"):** the two best play 4,800 more (seed 10002, 2400 pairs; ties to the earlier letter); the better of that round alone goes on if above 50, else the idea is closed. Then 16,000 games on new seeds at equal time (1,667 steps without), lower end above 50, then a Showdown match on fresh teams. The screen proves nothing.
+- **Waiting for:** the integrator on best of three and on the ladder round (below); v1.8's ladder rounds; Versus's matches of v1.8, closed (about 23:15 Jan 2); Garchomp's word on `final5` (about 02:00 UTC Jan 3): until then `teams/final5.txt`
+  and `results/v18-final5` (on our branch) **stay off main** (v1.8 was merged without them, `a1ada2bc33`).
 
 ### Finished (LOG.md has each)
 - **Best of three, v1.8 v v1.7: passed by the rule, level** (18:20 Jan 2, seed `bo3e`, one look): 1,013 of 2,000 sets, 50.6% ± 1.8; games one to three 51.6, 52.1, 47.1. No fault; slowest move 1.20 s, preview 4.3 s. No gain shown (v1.7 had 54.5% over v1.6). `S/bo3e.sh`, `S/w/bo3/v18/`, `S/bo3e.score.py`.
@@ -96,7 +100,7 @@ Garchomp's word on `final5` (about 02:00 UTC Jan 3): until then `teams/final5.tx
 ## Next steps
 1. Report v1.7's ladder totals and v1.8's rounds to the owner, with the number of opponents.
 2. Measure every ladder candidate also with `SAL_NOTILES=1` (the ladder machine's CPU changes).
-3. **v1.9:** choose the idea; it includes the harness repair for Imprison. Ruled out, don't repeat: a wide battle network in 8 bits in place of the narrow one (seeds 9704, 9707); what Garchomp did (self-play from `r8`, retrained wide preview; LOG.md).
+3. **v1.9:** carry the screen (Running now) through by its rules; if v1.9 happens it also takes Garchomp's harness repair for Imprison. Ruled out, don't repeat: a wide battle network in 8 bits in place of the narrow one (seeds 9704, 9707); what Garchomp did (self-play from `r8`, retrained wide preview; LOG.md).
 
 ## Open questions and known faults
 - **How much v1.7 gained over v1.6:** better with open sheets, but probably about 2 points a game and 2 to 3 a set, not 4.5. Garchomp's matches (neither side had the repairs in the first; the second: repairs against none, 50.29% ± 0.69, no gain shown) put network, 8 bits and repairs together at about 51.75% ± 1.3 a game; our first games (53.9% ± 2.2) lie 2.2 ± 2.6 above that, within chance.
