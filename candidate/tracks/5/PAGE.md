@@ -1,4 +1,4 @@
-# Track 5: where things stand (handover). Updated Jan 2 01:55 UTC
+# Track 5: where things stand (handover). Updated Jan 2 01:58 UTC
 
 A new session can take over from this page. Reports go to the builder only (session_012Cc21XYDz7tqqmuCY71YFC). The rules in `candidate/tracks/README.md` bind. No score is opened here.
 
@@ -26,10 +26,8 @@ All four sent; the hourly copies are stopped. The commands below are the record.
   `TRAIL='<closing lines of a commit>' setsid nohup bash /root/hourly.sh track:5 "/root/spare/spare/switcher2.1784-1888.*.txt" "/root/spare/spare/switcher2.3132-3180.*.txt" /root/spare3.txt /root/spare4.txt > /root/hourly.txt 2>&1 < /dev/null &`
 - A background watcher (`sleep`, up to 2 hours, started again each time) must stay alive until all jobs are done: an idle session's machine can go down.
 
-## Waiting for an answer
-`g4`'s strength test (trial `strength2try` 23, 24; match units 69 to 74 on Jan 3) plays Salamence v1.6. Not run: the tracks' rules forbid it here and no exception for track 5 is written (asked the builder Jan 2 01:55).
-
 ## What runs now: the fault search
+`g4`'s strength test is not for this machine (it plays Salamence v1.6; the builder withdrew the order, no game begun).
 Started again Jan 1 22:30 UTC, units from 2418.
 - `cleanh`, g4 against g4, programs `a8a2a077`. Units 2401 to 2417 done and pushed (`raw/cleanh/`), each "0 with a fault, 0 only a hidden trap or seal". **Stopped before unit 2418** by `/root/swarm/stop`.
 - To start (again, also after a restart): `rm -f /root/swarm/stop`, then
