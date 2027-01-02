@@ -1637,3 +1637,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2027-01-02 04:40: the second opinion's eight lots added up
 - **Evidence:** `salamence/results/v18-second-opinion/deciding.txt`: eight printed lines of 2,000 games. Their mean is 51.99; ± 0.66 from the lots' own intervals, ± 0.93 from the spread of the eight lots [51.1, 52.9]. Settings and seeds as the rule says; time a turn equal (within 4 ms). **Limit:** single games aren't kept, so only the printed lines could be added up.
 - **Decision:** the lead for `g6` stands. Code to port: `1a6589c98`.
+
+## 2027-01-02 04:45: the plan for `g6` accepted
+- **Read:** `candidate/docs/SECOND_OPINION.md` and the addition to `STRENGTH_G4.md` (`af1a107633`), written before the program and any game.
+- **Rule:** `g6` against `g4`, real Showdown, 2 s, 16,000 games (80 units of 100 pairs, development teams, tracks 2 to 5), one look, goes on with the lower 95% end above 50. The builder asked for 16,000 instead of my 8,000: a true +1 passes 82 instead of 53 times in 100, and no day is lost. Agreed. Its expectation +1.2 (-0.2 to +2.3), odds of a pass about 75 in 100.
+- **Main doubts:** our machines make 5,500 to 6,000 steps a move, Salamence's test had 1,822; simulator gains shrank in Showdown before. And `g6` is no more than level with Salamence's v1.8 candidate, which is the same engine with one more repair.
+- **My error:** I wrote that `g4` has its own version of the repair of forgotten turns; it has none (put off on Jan 1, 08:15). It stays out of `g6`: one change at a time.
+- **Fresh teams:** Salamence drew from the same tournaments (`final5.txt`). Asked its session and the integrator to keep the file off main until our draw (Jan 3, about 02:00); it is to be said openly in the draw's record. Otherwise the first try's 75 teams.
+- **The reader on `g6`:** finished gates stand as measured on `g4`'s search; if it wins the deciding match on `g6`, both fooling tests are repeated on `g6`, read by Jan 7, 24:00, or it is out.
+- **Go for the match** only after I have read the patch and the checks.
