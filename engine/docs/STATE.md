@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-02 14:02 UTC
+Updated: 2027-01-02 16:30 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,19 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- **Explained: the reversal is the opponents' picks (2027-01-02 16:30 UTC).** Real search, 1,200 games a team, the same opponents and dice:
+
+  | Team | picks pooled over all our teams | picks made against this very team | ladder, v1.16 and v1.17 |
+  |---|---|---|---|
+  | new Team S with Golisopod | 73.8 ±2.5 | not known, never played | - |
+  | new Team S | 66.9 ±2.7 | 60.3 ±2.8 | 294-208 (58.6%) |
+  | d-00 | 57.4 ±2.8 | 65.2 ±2.7 | 260-105 (71.2%) |
+
+  With their own picks d-00 is 4.9 ±3.8 points ahead of the new Team S, as on the ladder in sign. Regulars answer the new Team S well (-6.6 for it) and d-00 badly (+7.8 for it). So a team nobody has met has an unknown of about 7 points either way: Golisopod's 73.8% is before anyone answers it.
+  The engine itself already counts games against our present six eight times at preview; only our offline comparisons pooled them.
+  **Running:** `/home/user/cache/v14/f6/t2/go.sh`: d-00's members with the repaired `spreadtune` (`races=4`) and the picks made against d-00; rule +1.5 points with the interval above 0, then a full match (done file `t2/done`; not resumable, a few hours).
+- v1.17 with d-00 on the ladder: 110-32.
 
 - **Opponents' picks differ by our team, and every list's `previews.json` pools them (2027-01-02 14:02 UTC).** Interim of `cmp/go.sh` (800 of 1,200 games a team, the fours they really brought, pooled over all our teams): Golisopod 74.1%, new Team S 67.0%, d-00 57.0%: d-00 is still last (-10.0 ±4.7), Golisopod still ahead (+7.1 ±4.3, far less than the match's 18.7).
   But on the ladder (v1.16, v1.17) f01's player brings Sylveon in nearly every game against the new Team S and hardly ever against d-00. **Next, queued:** `cmp/go3.sh` (after `cmp/done`; done file `cmp/done3`, about 2 h): each team against the picks made against that very team (`cmp/mk.py`; lists with 30 or more such games), same seeds and weights.
