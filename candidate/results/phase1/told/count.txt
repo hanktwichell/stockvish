@@ -1,0 +1,31 @@
+clean:cleanr 4100 games; {}
+clean16:cleanf 16000 games; {}
+clean3:cleanf 4100 games; {}
+cleang:cleang 4000 games; {}
+cleanh:cleanh 43100 games; {'sides': 3, 'refusals': 8, 'repeat': 2}
+cleann:cleann 600 games; {}
+cleanp:cleanp 600 games; {}
+cleanq:cleanq 6100 games; {}
+faults_show:again 18 games; {'sides': 10, 'refusals': 43, 'repeat': 9}
+ladderref:ladder-ref 200 games; {}
+repair1:repair1 16000 games; {'sides': 2, 'refusals': 4, 'repeat': 2}
+show:show 8000 games; {'sides': 3, 'refusals': 9, 'repeat': 1}
+still:still2 5 games; {}
+strength1:strength1 16000 games; {'sides': 4, 'refusals': 4}
+real 80 games; {}
+118903 games
+14 sides with more than one
+('cleanh:cleanh', 16, 0, 'old', {'trapped': 2})
+('cleanh:cleanh', 42, 1, 'new', {'trapped': 5})
+('faults_show:again', 71, 0, 'old', {'fallbacks': 1, 'trapped': 5, 'illegal': 1, 'corrected': 6})
+('faults_show:again', 71, 1, 'new', {'trapped': 5, 'corrected': 5})
+('faults_show:again', 71, 0, 'old', {'trapped': 10, 'corrected': 10})
+('faults_show:again', 71, 0, 'old', {'trapped': 3, 'corrected': 1})
+('faults_show:again', 71, 0, 'old', {'trapped': 2, 'corrected': 2})
+('faults_show:again', 71, 0, 'old', {'trapped': 4})
+('faults_show:again', 71, 0, 'old', {'trapped': 7})
+('faults_show:again', 71, 1, 'new', {'trapped': 2})
+('faults_show:again', 71, 1, 'new', {'trapped': 4})
+('repair1:repair1', 44, 0, 'new', {'trapped': 2})
+('repair1:repair1', 44, 1, 'old', {'trapped': 2})
+('show:show', 71, 0, 'old', {'fallbacks': 1, 'trapped': 7, 'illegal': 1, 'corrected': 7})

@@ -15,7 +15,7 @@ one() { local i=$1 m=$2 p s r=1 k; case $m in g5) p=g5 s=$B;; off) p=g7 s=$B;; b
   for k in 1 2; do [ $r = 1 ] && sed -E "s, read [^ ]+/([0-9a-f]+\.read)$, read $W/files/$i.$m.\1," $W/in/$i.txt > $W/in/$i.$m || sed -E 's/ read [^ ]+$//' $W/in/$i.txt | grep -v '^reply ' > $W/in/$i.$m
     SAL_SET=$s $W/target.$p/release/salamence-engine < $W/in/$i.$m > $W/out/$i.$m.$k 2> $W/out/$i.$m.$k.err; [ $r = 1 ] || break; done; }
 export -f one; export W B T; for m in g5 off g6 plain both; do seq 1 $n | xargs -P ${P:-4} -I{} bash -c "one {} $m"; done
-said() { sed -E '/^info read /s/ us [0-9]+$//' $1; }   # all but the microseconds the reading took
+said() { sed -E '/^info read /s/ (us|ms) [0-9]+( |$)/ /' $1; }   # all but the time the reading took
 bare() { grep -v '^info read ' $1 || true; }; d() { local i b=0; for i in $(seq 1 $n); do cmp -s <($3 $W/out/$i.$1) <($3 $W/out/$i.$2) || b=$((b + 1)); done; echo $b; }; fd() { local b=0 f; for f in $W/files/*.g5.*; do cmp -s $f ${f/.g5./.off.} || b=$((b + 1)); done; echo $b; }
 all() { cat $(seq -f "$W/out/%.0f.$1" 1 $n); }; echo "lines compared $(all g5.1 | wc -l) and $(all g5.2 | wc -l); files left $(ls $W/files/*.g5.* | wc -l); moves the reading looked at, first meeting $(all g5.1 | grep -c '^info read games'), second $(all g5.2 | grep -c '^info read games'), of these with a game behind them $(all g5.2 | grep '^info read games' | grep -vc 'games 0 ')"
 a=$(d g5.1 off.1 said) b=$(d g5.2 off.2 said) c=$(fd) e=$(d g6.1 plain.1 cat) f=$(d g6.1 both.1 bare) g=$(d g6.1 both.2 bare) h=$(d g5.2 both.2 bare) q=$(d g5.1 g5.2 bare)

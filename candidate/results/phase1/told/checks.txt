@@ -1,0 +1,18 @@
+seal.js, 90 games each, Jan 2, 2027, 07:21 UTC, program g4 (portable, r8); g4p: harness of g4, g4t: with told.patch
+g4p ots 90 games, 727 decisions, 191 with a seal in force on the right: refused first 0 , the same again 0 , trap 0 , other 0 | fallbacks 0 illegal 0 rejected 0 crashes 0 timeouts 0
+g4p cts 90 games, 773 decisions, 178 with a seal in force on the right: refused first 24 , the same again 8 , trap 0 , other 0 | fallbacks 0 illegal 0 rejected 0 crashes 0 timeouts 0
+g4t ots 90 games, 709 decisions, 171 with a seal in force on the right: refused first 0 , the same again 0 , trap 0 , other 0 | fallbacks 0 illegal 0 rejected 0 crashes 0 timeouts 0
+g4t cts 90 games, 762 decisions, 199 with a seal in force on the right: refused first 29 , the same again 0 , trap 0 , other 0 | fallbacks 0 illegal 0 rejected 0 crashes 0 timeouts 0
+
+same.js, 1,500 games with the stub engine, development teams: games that differ between the two harnesses (< g4, > with told.patch)
+< 848 ots 58f160f3799d 12 refused 1 imprison true
+> 848 ots edaa2b699588 11 refused 0 imprison true
+< 967 cts faef9f009cd5 11 refused 1 imprison false
+> 967 cts 1a4dc9c036a2 8 refused 1 imprison false
+< 1060 ots 55cfa091de8c 11 refused 0 imprison true
+> 1060 ots d36957ad4999 11 refused 0 imprison true
+< 1155 cts 55628f4d5167 15 refused 2 imprison true
+> 1155 cts a784c23a5dec 10 refused 1 imprison true
+< 1447 cts 9a1eb3c2dbf5 13 refused 0 imprison true
+> 1447 cts 9be2ba3f26e6 13 refused 0 imprison true
+harness tests: g4 # pass 80 # fail 0 # skipped 4 , g4t # pass 82 # fail 0 # skipped 4 , g7t # pass 88 # fail 0 # skipped 4 
