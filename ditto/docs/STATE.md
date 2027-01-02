@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2027-01-02 05:31 UTC
+Updated: 2027-01-02 09:37 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -36,15 +36,16 @@ The integrator's session plays the ladder games, not this one.
 Nothing of Ditto's runs on this machine (05:04 UTC Jan 2).
 
 - **Ladder rule for 1.7**, set before: at 500 games 1.6 goes back if the top of 1.7's performance range is below 2337 (1.6's last figure). The integrator had first noted 2309 and was asked to correct it. It sends 1.7's figures at about 500 games.
-- **Next lever**: by Zoroark's `room`, 1.6's errors about its own moves are worth +3.0 points a choice (2.5 to 3.5), 27 times what 1.7 brings. Its game test (`tools/deep.sh`, in Zoroark's session) is read about 13:15 UTC Jan 2; Ditto waits for it before building on it. Zoroark declined Ditto's offer to play half of it on this machine (more machines need the owner's yes).
+- **Next lever: none chosen.** Zoroark's `deep` failed (09:36 UTC Jan 2): 1.6 with its choices played out by searching players scored 35.1% +-11.3 over 74 games against 1.6. So `room`'s +3.03 points a choice is **not to be used** and "Ditto builds on it next" is withdrawn.
+  Three players that answer a supposed foe best have now lost to 1.6 (played-out choices twice, the model of people at full strength). Zoroark measures why (`tools/why.sh`, read about 14:45 UTC); nothing is chosen for Ditto before that.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
 1. **Singles: apply the ladder rule** when the integrator sends 1.7's figures at about 500 games.
-2. **Singles: read Zoroark's game test** (about 13:15 UTC) before building on `room`.
+2. **Singles: read Zoroark's `why`** (about 14:45 UTC) before choosing a new lever.
 3. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
-4. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
+4. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27); may resume that day**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
    1,000 games; a new version only if the whole 95% interval is above 50% and there is no fault ([LOG](LOG.md)).
 5. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
