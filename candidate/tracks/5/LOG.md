@@ -19,3 +19,4 @@
 - Jan 2 01:41 UTC: the machine restarted. No unit was lost (2426 had just finished). Fault search started again with the same command; units up to 2426 pushed.
 - Jan 2 01:55 UTC: builder ordered a trial of `g4`'s strength test (`strength2try` units 23, 24). Not run: it plays Salamence v1.6, which the tracks' rules forbid this session, and no exception for track 5 is written. Asked the builder. The fault search runs on.
 - Jan 2: the builder withdrew the trial order. No game of it was begun.
+- Jan 2 05:12 UTC: trial of `g6` against `g4` (`secondtry` 1, 2) ran without a fault; fault search started again. The match waits for the builder.

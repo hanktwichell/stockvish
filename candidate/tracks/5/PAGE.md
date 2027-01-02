@@ -1,4 +1,4 @@
-# Track 5: where things stand (handover). Updated Jan 2 01:58 UTC
+# Track 5: where things stand (handover). Updated Jan 2 05:15 UTC
 
 A new session can take over from this page. Reports go to the builder only (session_012Cc21XYDz7tqqmuCY71YFC). The rules in `candidate/tracks/README.md` bind. No score is opened here.
 
@@ -27,6 +27,7 @@ All four sent; the hourly copies are stopped. The commands below are the record.
 - A background watcher (`sleep`, up to 2 hours, started again each time) must stay alive until all jobs are done: an idle session's machine can go down.
 
 ## What runs now: the fault search
+Jan 2 05:09 to 05:12: paused for the trial `secondtry` units 1, 2 (`g6` against `g4`, from `/root/second` at `6be9ac1777`; no fault). The match `second1`, units 61 to 80 for this machine, waits for the builder's word (`candidate/second/WHO.md`).
 `g4`'s strength test is not for this machine (it plays Salamence v1.6; the builder withdrew the order, no game begun).
 Started again Jan 1 22:30 UTC, units from 2418.
 - `cleanh`, g4 against g4, programs `a8a2a077`. Units 2401 to 2417 done and pushed (`raw/cleanh/`), each "0 with a fault, 0 only a hidden trap or seal". **Stopped before unit 2418** by `/root/swarm/stop`.
