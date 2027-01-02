@@ -145,3 +145,17 @@
 - What: the run of "score `habit=0.5` on strong players" passed. The figure was sent to Ditto's session, which decides on a Ditto 1.7 and the ladder with the owner. Zoroark has no ladder approval.
 - Why: +0.112 +-0.079 points a choice over 1.6 (13,065 choices of 2,428 games, both rated 2100 and above), the whole range above nothing. Single choices, not games won, on the same games as the `habit=1` run.
 - Evidence: `../PLAN.md`, "Half strength", read 05:01 UTC.
+
+## 2027-01-02: `deep` failed; nothing is learnt from played-out choices on this alone (session, by the rule set beforehand)
+- What: part 2 of `deep` is not played; bet 2 (learning from played-out choices) is on hold; the owner is to be told. `room`'s +3.03 and +1.21 points a choice are not to be quoted as what better judgement would bring. Overturns "bet 2 is to be built on played-out choices".
+- Why: 35.1% +-11.3 over 74 games against 1.6, below 50%.
+- Evidence: `../PLAN.md`, "Played out", read 09:32 UTC.
+
+## 2027-01-02: find why the played-out choices lost before trusting such a measure again (session)
+- What: `tools/why.sh` (`edd2dd8a0`), its reading rule set before the run. Until the cause is known, no measure of choices by played-out games is trusted, nor a network taught by them.
+- Why: `room` and `deep` contradict each other by more than chance.
+- Evidence: `../PLAN.md`, "Why it lost".
+
+## 2027-01-02: Ditto's offer of four cores for part 2 of `deep` declined (session)
+- What: Zoroark did not have part 2 played on Ditto's machine.
+- Why: other machines or more cores need the owner's own yes.
