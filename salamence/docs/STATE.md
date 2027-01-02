@@ -44,8 +44,7 @@ Player spec, release notes and what to check on the ladder machine (preview info
 The idea: the network's error seen in the grown outcomes of a position corrects the ones not grown; costs no network time. Settings `sib` (share, 0 off), `sk` (weight of "no error", 2) in `src/search.rs`, off by default (off plays as v1.8).
 v1.8's search with it against without, 300 steps each, dev teams, given leads, 2,400 games each. Program `S/bin/arena-v19a`; logs and `.ok` marks in `S/w/v19/screen/`, done mark `done.10001`; rerun to carry on.
 - **Rules, set before the games (LOG.md, "v1.9"):** the two best play 4,800 more (seed 10002, 2400 pairs; ties to the earlier letter); the better of that round alone goes on if above 50, else the idea is closed. Then 16,000 games on new seeds at equal time (1,667 steps without), lower end above 50, then a Showdown match on fresh teams. The screen proves nothing.
-- **Waiting for:** the integrator on best of three and on the ladder round (below); v1.8's ladder rounds; Versus's matches of v1.8, closed (about 23:15 Jan 2); Garchomp's word on `final5` (about 02:00 UTC Jan 3): until then `teams/final5.txt`
-  and `results/v18-final5` (on our branch) **stay off main** (v1.8 was merged without them, `a1ada2bc33`).
+- **Waiting for:** the integrator on best of three and on the ladder round (below); v1.8's ladder rounds; Versus's matches of v1.8, closed (about 23:15 Jan 2); Garchomp's word on `final5` (about 02:00 UTC Jan 3): until then `teams/final5.txt` and `results/v18-final5` (on our branch) **stay off main** (v1.8 was merged without them, `a1ada2bc33`).
 
 ### Finished (LOG.md has each)
 - **Best of three, v1.8 v v1.7: passed by the rule, level** (18:20 Jan 2, seed `bo3e`, one look): 1,013 of 2,000 sets, 50.6% ± 1.8; games one to three 51.6, 52.1, 47.1. No fault; slowest move 1.20 s, preview 4.3 s. No gain shown (v1.7 had 54.5% over v1.6). `S/bo3e.sh`, `S/w/bo3/v18/`, `S/bo3e.score.py`.
@@ -55,10 +54,8 @@ v1.8's search with it against without, 300 steps each, dev teams, given leads, 2
   `wr1` is `nets/v18-wide.bin`, used with Garchomp's leave, credited. `S/v18.test.sh wr1 tw=0.25 1667 1822`, lots in `S/w/v18/test/`; screen and second round in `S/w/v18/screen/`.
 - **v1.7 v v1.6, best of three** (Dec 31): open 1,091 of 2,000 sets, 54.5% ± 1.9; closed 1,077, 53.85% ± 1.9; open minus closed +0.7 ± 2.7; no fault. Every set: `match/results/bo3_v17_v16.tsv`.
 - **v1.7's match: passed, level with v1.6** (Dec 31): 1,345 v 1,339 of 2,400, +0.25 [-2.4, +2.9]; no fault; in time on the ladder machine.
-- **`r8`'s test passed** (03:23 Dec 31, all 8 lots read once): 8 bits, 1,822 steps, against v1.6's battle network at 1,623: 51.5% ± 0.65 over 16,000 games (lower end 50.9). `S/r8.sh` ran it, logs `S/w/r8/`.
 - **Best of three, v1.6 against v1.2** (Dec 29): first match not passed (seed `bo3a`, 52.4% ± 3.0, 419 of 800 sets; stays reported so), second passed by itself (seed `bo3b`, 52.8% ± 1.9, 1,057 of 2,000; lower end 50.9);
   no engine fault. A small gain, at the second try. Sets in `S/w/bo3/main/` and `second/`, score with `python3 -I S/bo3.score.py DIR`.
-- **Dragonite's look in the preview: failed** (23:02 Dec 28, seed 9706): 48.5% ± 1.5 over 3,600 games, 0.3 of `look_v114` against without, 30 searches each. Not in v1.7; the settings (`look=FILE:lshare=0.3`, commit `5d674dca1`) stay in the program, off. Dragonite's session has been told. Whether it helps against people on the ladder this test can't say. `S/v17.look.sh` ran it.
 - **The 8-bit and wide-network tries for v1.7** (Dec 28-29) all failed or showed only no harm (seeds 9701-9707; LOG.md). 8 bits stay in the program (`src/big.rs`).
 - **v1.6's checks** (LOG.md has the commands): 400 games, no illegal answer or fallback; rule 1 52.9% ± 1.5 against v1.4; slowest counts 55.5% ± 1.4; rule 2 failed (49.3% ± 1.5 against v1.5), so `pvgrid=1` only without tiles;
   rule 3's Showdown match 698 v 679 of 1,200 (`match/results/v1.6/`). v1.5's final match: `match/results/v1.5/`.
@@ -77,7 +74,6 @@ v1.8's search with it against without, 300 steps each, dev teams, given leads, 2
 - **Report ladder results with the number of opponents:** 91-100% of our games on six sampled days were against bot-ranked accounts. A refit of `people=ladder` and `habit=ladder` on recent games would learn mainly those bots.
 - Read `ladder/games.json` from main with `gh api` (raw), not `git fetch`, which pulls the whole history (`S/side.read.sh` still does it the old way and isn't needed).
 - **v1.6's first round is over** (23:01 Dec 29): 170-80 (68.0%) with Team S Snow, mean opponent 1877; **no gain over v1.4 shown** (v1.4 158-92 at 2020, v1.3 155-96 at 2037, same team). `ladder_fit.py`: v1.6 against v1.4 -173 ± 106 (those intervals too narrow: few opponents, different days); within equal bands of opponents' ratings level, -0.0 ± 10.1 points of winning chance. **Neither weaker nor as strong is shown.** 2,827 decisions, no faults; previews 243 "judge both", 2 "judge battle", median 49 searches, lowest 20. It goes on with Team A Fake Out (v1.4 had 145-105).
-- v1.6 went on at 07:07 Dec 29 (owner's yes 00:03) after the integrator's checks on the ladder machine. Best of three at 13:39: 52-28 matches, not adjusted for opponents.
 - v1.4, off the ladder: Team S Snow 158 of 250 (63.2%); Team A Fake Out 145 of 250 (58.0%); Mega Raichu-Y and Mega Staraptor Tailwind team 170-80 (68.0%), mean opponent 1863, peak 2115, 17 distinct opponents. That third round
   had weaker opponents: by the ladder fit 214 ± 94 points **below** the Snow round (rough, few opponents).
 - **Best of three: v1.8 is to take v1.7's place** (asked about 18:25 Jan 2, not confirmed; v1.7 stays if the integrator's checks fail).
