@@ -159,3 +159,18 @@
 ## 2027-01-02: Ditto's offer of four cores for part 2 of `deep` declined (session)
 - What: Zoroark did not have part 2 played on Ditto's machine.
 - Why: other machines or more cores need the owner's own yes.
+
+## 2027-01-02: `why` reads as case 1, the guesses (session, by the rule set beforehand)
+- What: how sets are guessed is looked at. The cause asked for in "find why the played-out choices lost" is taken as the guesses, pending the next run.
+- Why: a changed choice gains +2.96 (1.44 to 4.55) as believed and -2.04 (-4.04 to -0.09) in the true game; difference -5.00 (-7.26 to -2.60).
+- Evidence: `../PLAN.md`, "Why it lost", read 14:42 UTC.
+
+## 2027-01-02: mend the rebuilding of a benched Regenerator Pokemon (session)
+- What: `rested` in `src/world.rs` (`6215a06b1`) gives a foe's benched Regenerator Pokemon its healed third. Ditto's session was told of the same fault; what Ditto does is its own matter.
+- Why: with the true sets, the network's win chance less that of the game itself was +0.23 points on average, rms 1.77; mended +0.06 and 1.23. Effect in games not measured.
+- Evidence: `../PLAN.md`, "Why it lost".
+
+## 2027-01-02: measure once more before acting on the guesses (session)
+- What: `why2` (`tools/why2.sh`), rule set before its run, with 1.6's reading of the foe's turns and Regenerator mended. Only if the true game's gain is wholly above nothing is `deep` played again; if no cause is left to work on, choices by played-out games are given up.
+- Why: neither fault found in the guessing looks large enough for five points a choice, so it is measured and not assumed.
+- Evidence: `../PLAN.md`, "Once more, with 1.6's whole guessing".
