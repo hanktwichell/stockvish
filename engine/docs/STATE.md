@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-02 12:12 UTC
+Updated: 2027-01-02 14:02 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,11 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- **Opponents' picks differ by our team, and every list's `previews.json` pools them (2027-01-02 14:02 UTC).** Interim of `cmp/go.sh` (800 of 1,200 games a team, the fours they really brought, pooled over all our teams): Golisopod 74.1%, new Team S 67.0%, d-00 57.0%: d-00 is still last (-10.0 ±4.7), Golisopod still ahead (+7.1 ±4.3, far less than the match's 18.7).
+  But on the ladder (v1.16, v1.17) f01's player brings Sylveon in nearly every game against the new Team S and hardly ever against d-00. **Next, queued:** `cmp/go3.sh` (after `cmp/done`; done file `cmp/done3`, about 2 h): each team against the picks made against that very team (`cmp/mk.py`; lists with 30 or more such games), same seeds and weights.
+  Set beforehand: if d-00 is no longer behind, the picks explain the reversal. For a team that hasn't played, such as Golisopod's, those picks can't be known: only the ladder tells.
+- **Versus: v1.17 v Metagross v0.6 1,292-958** (57.4 ±2.1%, closed), Elo 1910 ±21. Ladder: v1.17 with d-00 88-24.
 
 - **The test match ranks d-00 and the new Team S the other way round from the ladder (2027-01-02 12:12 UTC).** d-00 on the Golisopod match's games: 486 of 1,200 (new Team S 548, with Golisopod 772; no faults). On the ladder with v1.16 and v1.17 d-00 has 238-97 and the new Team S 294-208;
   against the same opponents with the same lists d-00 is 16.2 ±7.2 points ahead. Largest reversal: list f02, test 78 v 116 of 188, ladder 76 of 114 v 35 of 82. (With v1.14.1 and v1.15 the ladder didn't have d-00 ahead: -2.8 ±10.6, -10.9 ±10.4.)
