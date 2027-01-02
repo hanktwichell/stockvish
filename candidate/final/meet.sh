@@ -6,6 +6,7 @@
 #   nor  units 1 to 60: normal play. 50 games against the rule-based player (odd units) or the human-like one (even); units 1 to 30 closed, 31 to 60 open. Arms cand, best (Salamence v1.6).
 # cand: our candidate as in play.sh. twin: the same program and networks without its memory and adaptation (no ad, mem, mw, own, op, bk).
 # FINAL_TEST=1 and TEAMS as in play.sh, else a trial (GAMES may be smaller, seeds "trial-..."). A unit goes to the branch as f1.JOB.U.txz. The status never shows a score. Start it again after a stop.
+unset WARM      # no start of a program without the warm-up, whatever the machine has set
 W=$1; ME=$2; JOB=$3; FROM=$4; TO=$5; H=$(cd "$(dirname "$0")" && pwd); . $H/ours.sh; M=$H/../match; ROOT=${HUBREPO:-$(git -C "$H" rev-parse --show-toplevel)}; V=${VS:-$W/vs}; MS=2000
 hub() { [ "$ME" = none ] && { echo "$*"; return; }; python3 $H/../lab/swarm/hub.py $W $ROOT $ME $ME "$@"; }; die() { hub status "final $JOB: FAILED, $*"; exit 1; }
 case $JOB in ret) L=200 NAMES=200 FIX=1 ARMS="cand twin";; hab) L=50 NAMES=50 FIX=0 ARMS="cand twin";; str) L=100 NAMES=1 FIX=0 ARMS="cand twin";; nor) L=50 NAMES=50 FIX=0 ARMS="cand best";; *) die "no job";; esac

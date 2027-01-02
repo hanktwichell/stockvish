@@ -23,16 +23,16 @@ const note = x => fs.appendFileSync(path.join(E.OUT, `begun.${K}.jsonl`), JSON.s
 const cold = E.WARM === 'no' ? [] : loadTeams(E.WARM || path.join(__dirname, '../match/warm.txt'));
 const make = (d, spec, who) => { const s = spec.replace('MEM', path.resolve(E.OUT, 'mem', `${K}.${who}.json`)); return s.startsWith('eng:') ? at(d, 'engine_player.js').fromSpec(s) : at(d, 'players.js').makePlayer(s); };
 async function warm(players) {
-  const n = [0, 0], slow = [];
-  const quick = z => ({choose: async (q, c) => { if (n[z] >= 2 || (n[z] && q.forceSwitch)) return 'default'; n[z]++; const t = Date.now(), a = await players[z].choose(q, c); slow.push(Date.now() - t); return a; }});
+  const n = [0, 0], slow = [], own = [[], []];
+  const quick = z => ({choose: async (q, c) => { if (n[z] >= 2 || (n[z] && q.forceSwitch)) return 'default'; n[z]++; const t = Date.now(), a = await players[z].choose(q, c), ms = Date.now() - t; slow.push(ms); own[z].push(ms); return a; }});
   await runBattle({seed: `warm:${E.SEED}`, p1: {name: 'warm1', team: cold[0].sets, player: quick(0)}, p2: {name: 'warm2', team: cold[1].sets, player: quick(1)}});
   if (n.some(x => x < 2) || players.some(p => p.stats && (p.stats.fallbacks || p.stats.crashes || p.stats.timeouts))) throw new Error(`warm-up failed: ${JSON.stringify(players.map(p => p.stats))}`);
-  console.error(`warm-up: ${slow.join(', ')} ms`);
+  console.error(`warm-up: ${slow.join(', ')} ms`); warmed = own;
 }
 // the memories as they were before the game that is being played
 const keep = path.join(E.OUT, 'mem', `before.${K}.json`), mems = ['us', 'them'].map(w => path.resolve(E.OUT, 'mem', `${K}.${w}.json`)), put = (f, t) => { fs.writeFileSync(f + '.tmp', t); fs.renameSync(f + '.tmp', f); }, get = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
 function back(g) { let k = null; try { k = JSON.parse(get(keep)); } catch {} if (k && k.g === g) mems.forEach((f, z) => k.mem[z] === null ? fs.rmSync(f, {force: true}) : put(f, k.mem[z])); }
-let players = [], begun = 0;
+let players = [], begun = 0, warmed = null;      // warmed: as in ../match/pairs.js, in every counted game as `warm`
 async function still(t0, row) { if (!E.CLOCK) return; const jumps = await stood(E.CLOCK, t0, Date.now()); if (!jumps.length) return; const f = path.join(E.OUT, `void.${K}.jsonl`); fs.appendFileSync(f, JSON.stringify({...now, at: t0, until: Date.now(), void: jumps, row}) + '\n'); console.error(`${K} game ${now.g}: the machine stood still, played again`); for (const p of players) try { if (p.close) await p.close(); } catch {} process.exit(fs.readFileSync(f, 'utf8').split('\n').length > 50 ? 1 : 75); }
 const pick = s => { const r = rng(hashSeed(s)), i = r.int(teams.length); let j = r.int(teams.length - 1); if (j >= i) j++; return [i, j]; };
 
@@ -49,7 +49,7 @@ const pick = s => { const r = rng(hashSeed(s)), i = r.int(teams.length); let j =
     const side = z => ({name: name[z], team: teams[z ? them : us].sets, player: spy(z)}), o = first ? [1, 0] : [0, 1];
     const res = await runBattle({seed: `${E.SEED}:${g}`, p1: side(o[0]), p2: side(o[1]), keepLog: !!E.LOGS}), w = {p1: o[0], p2: o[1]}[res.winner], refused = refusals(res, {p1: o[0] ? 'them' : 'us', p2: o[1] ? 'them' : 'us'});
     const row = {arm: K, pair: K, g, names: s, teams: [teams[us].name, teams[them].name], p1: o[0] ? 'them' : 'us', winner: w === undefined ? null : w ? 'them' : 'us', turns: res.turns, at: [t0, Date.now()], seconds: Math.round((Date.now() - t0) / 100) / 10,
-      slow, slowPv, moves: took.map(x => x.length), quick: took.map(x => x.filter(t => t < 1000).length), mean: took.map(x => Math.round(x.reduce((a, y) => a + y, 0) / Math.max(1, x.length))),
+      warm: warmed, slow, slowPv, moves: took.map(x => x.length), quick: took.map(x => x.filter(t => t < 1000).length), mean: took.map(x => Math.round(x.reduce((a, y) => a + y, 0) / Math.max(1, x.length))),
       trouble: Object.fromEntries(['us', 'them'].map((k, z) => [k, Object.fromEntries(['fallbacks', 'rejected', 'trapped', 'illegal', 'corrected', 'errors', 'timeouts', 'crashes', 'restarts'].map(q => [q, ((players[z].stats || {})[q] || 0) - (before[z][q] || 0)]).filter(y => y[1]).concat(standIn(refused, k, told[z])))])), refused,
       why: memo.flatMap((m, z) => ((m && m.thinking) || []).filter(t => t.why).map(t => `${z ? 'them' : 'us'} turn ${t.turn}: ${t.why}`))};
     await still(t0, row); if (E.LOGS) fs.appendFileSync(path.join(E.OUT, `logs.${K}.jsonl`), JSON.stringify({pair: K, g, log: res.log || res.logs || null}) + '\n'); fs.appendFileSync(file, JSON.stringify(row) + '\n');

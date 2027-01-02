@@ -7,6 +7,7 @@
 # SECOND=1: both arms with g6's second opinion (../../../docs/SECOND_OPINION.md): the program is g7 (g6 and the reader) instead of g5, the network wr1. Set for the whole match or not at all.
 # TOLD=1: our harness doesn't try a refused move again (../../../told/README.md): g5t or g7t. Also for the whole match or not at all. The program's own sum doesn't show it, so every game keeps our program's sum and both sides' harness (../../../match/harness.py), and read_decide.py is asked before every pair whether it will take them.
 # TRY=1: GAMES (2) games a run, trial seed, WORKDIR/try, nothing is sent; SMALL=1 with it: on a machine without AMX.
+unset WARM      # no start of a program without the warm-up, whatever the machine has set
 set -e; cd "$(dirname "$0")"; H=$PWD; R=$H/../real; M=$H/../../../match; WHO=${1:?}; W=${2:?}; V=${3:?}; shift 3; [ $# -gt 0 ] && [[ $W = /* ]] || { echo "decide.sh WHO WORKDIR HUBW PAIRS..., full paths"; exit 1; }
 for p in "$@"; do [[ $p =~ ^[0-9]+$ ]] && [ $p -le 79 ] || { echo "no pair $p"; exit 1; }; done; mkdir -p "$W"; RO=$(git rev-parse --show-toplevel); [ $(nproc) -ge 4 ]; N=${WHO#*:}; [[ $N =~ ^[1-8]$ ]]
 case $WHO in track:*) ME=claude/garchomp-track-$N; V=; P=candidate/tracks/$N/raw/decide;; helper:*) ME=claude/garchomp-helper-$N; P=swarm;; *) echo "WHO: helper:K or track:N"; exit 1;; esac

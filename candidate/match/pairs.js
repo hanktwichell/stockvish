@@ -45,15 +45,15 @@ const keep = path.join(E.OUT, 'mem', `before.${part}.json`), put = (f, t) => { f
 function memories(pair, mem) { let k = null; try { k = JSON.parse(get(keep)); } catch {} if (k && k.pair === pair) mem.forEach((f, x) => k.mem[x] === null ? fs.rmSync(f, {force: true}) : put(f, k.mem[x])); else put(keep, JSON.stringify({pair, mem: mem.map(get)})); }
 /** The machine stood still between t0 and now: what was played of this pair doesn't count. */
 async function still(t0, rows) { if (!E.CLOCK) return; const jumps = await stood(E.CLOCK, t0, Date.now()); if (!jumps.length) return; const f = path.join(E.OUT, `void.${part}.jsonl`); fs.appendFileSync(f, JSON.stringify({...now, at: t0, until: Date.now(), void: jumps, rows}) + '\n'); console.error(`pair ${now.pair} game ${now.g}: the machine stood still, played again`); for (const p of players || []) try { await p.close(); } catch {} process.exit(fs.readFileSync(f, 'utf8').split('\n').length > 50 ? 1 : 75); }
-let players = null, begun = 0;
+let players = null, begun = 0, warmed = null;      // warmed: what the warm-up of the programs now playing took, by side, preview and move; stands in every counted game (`warm`), so that the reader sees that there was one
 const cold = E.WARM === 'no' ? [] : loadTeams(E.WARM || path.join(__dirname, 'warm.txt'));
 /** One invented game: each engine plans its preview and one turn, then Showdown's default choices end it. The memory file is only read. */
 async function warm(players) {
-  const t0 = Date.now(), n = [0, 0], slow = [];
-  const quick = z => ({choose: async (q, c) => { if (n[z] >= 2 || (n[z] && q.forceSwitch)) return 'default'; n[z]++; const t = Date.now(), a = await players[z].choose(q, c); slow.push(Date.now() - t); return a; }});
+  const t0 = Date.now(), n = [0, 0], slow = [], own = [[], []];
+  const quick = z => ({choose: async (q, c) => { if (n[z] >= 2 || (n[z] && q.forceSwitch)) return 'default'; n[z]++; const t = Date.now(), a = await players[z].choose(q, c), ms = Date.now() - t; slow.push(ms); own[z].push(ms); return a; }});
   await runBattle({seed: `warm:${SEED}`, p1: {name: 'warm1', team: cold[0].sets, player: quick(0)}, p2: {name: 'warm2', team: cold[1].sets, player: quick(1)}});
   if (n.some(x => x < 2) || players.some(p => p.stats.fallbacks || p.stats.crashes || p.stats.timeouts)) throw new Error(`warm-up failed: ${JSON.stringify(players.map(p => p.stats))}`);
-  console.error(`warm-up: ${slow.join(', ')} ms, ${Date.now() - t0} ms in all`);
+  console.error(`warm-up: ${slow.join(', ')} ms, ${Date.now() - t0} ms in all`); warmed = own;
 }
 
 (async () => {
@@ -66,7 +66,7 @@ async function warm(players) {
       if (players) for (const p of players) await p.close();
       mem = K.map(k => path.resolve(E.OUT, 'mem', `${k}.${part}.${b}.json`));
       begun = Date.now(); memories(pair, mem); players = [E.A, E.B].map((d, x) => at(d, 'engine_player.js').fromSpec(E[x ? 'B_SPEC' : 'A_SPEC'].replace('MEM', mem[x])));
-      block = b; now = {pair, g: 'warm-up'};
+      block = b; now = {pair, g: 'warm-up'}; warmed = null;
       if (E.WARM !== 'no') { await warm(players); await still(begun, []); }
     } else memories(pair, mem);
     const [i, j] = drawn(pair);
@@ -82,7 +82,7 @@ async function warm(players) {
       const res = await runBattle({seed: `${SEED}:${pair}:${g}`, p1: spec[0], p2: spec[1], keepLog: !!E.LOGS});
       const w = {p1: K[sides[0]], p2: K[sides[1]]}[res.winner] || null, refused = refusals(res, {p1: K[sides[0]], p2: K[sides[1]]});
       rows.push({pair, g, teams: [teams[ta].name, teams[tb].name], p1: K[sides[0]], winner: w, turns: res.turns, at: [t0, Date.now()], seconds: Math.round((Date.now() - t0) / 100) / 10,
-        slow, slowPv, moves: took.map(x => x.length), quick: took.map(x => x.filter(t => t < 1000).length), mean: took.map(x => Math.round(x.reduce((s, y) => s + y, 0) / Math.max(1, x.length))),
+        warm: warmed, slow, slowPv, moves: took.map(x => x.length), quick: took.map(x => x.filter(t => t < 1000).length), mean: took.map(x => Math.round(x.reduce((s, y) => s + y, 0) / Math.max(1, x.length))),
         trouble: Object.fromEntries(K.map((k, z) => [k, Object.fromEntries(['fallbacks', 'rejected', 'trapped', 'illegal', 'corrected', 'errors', 'timeouts', 'crashes', 'restarts'].map(s => [s, (players[z].stats[s] || 0) - (before[z][s] || 0)]).filter(y => y[1]).concat(standIn(refused, k, told[z])))])), refused,
         why: memo.flatMap((m, z) => ((m && m.thinking) || []).filter(t => t.why).map(t => `${K[z]} turn ${t.turn}: ${t.why}`))});
       await still(t0, rows); if (E.LOGS) fs.appendFileSync(path.join(E.OUT, `logs.${part}.jsonl`), JSON.stringify({pair, g, p1: K[sides[0]], log: res.log || res.logs || null}) + '\n');

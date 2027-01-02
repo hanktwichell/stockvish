@@ -14,7 +14,7 @@ def put(d, job, u, m, files):
         for n, s in [('match.json', json.dumps(m)), *files]: b = s.encode(); i = tarfile.TarInfo(f'{u}/{n}'); i.size = len(b); t.addfile(i, io.BytesIO(b))
 def lines(x): return ''.join(json.dumps(y) + '\n' for y in x)
 CLOCK = json.dumps({'start': 1000}) + '\n' + json.dumps({'from': 5000, 'to': 5600, 'gap': 600, 'forward': 600}) + '\n'
-def game(**k): return dict(refused=[], at=[2000 + 100000 * k['g'], 90000 + 100000 * k['g']], turns=8, slow=[2100, 2100], slowPv=[6900, 6900], moves=[9, 9], quick=[0, 0], mean=[1900, 1900], why=[], **k)
+def game(**k): return dict(refused=[], at=[2000 + 100000 * k['g'], 90000 + 100000 * k['g']], turns=8, slow=[2100, 2100], slowPv=[6900, 6900], warm=[[8200, 2000], [7000, 2000]], moves=[9, 9], quick=[0, 0], mean=[1900, 1900], why=[], **k)
 FOES = {'sal-open': 'v16', 'sal-closed': 'v16', 'dra-open': 'd1141', 'dra-closed': 'd115', 'tyr-open': 't113', 'tyr-closed': 't113', 'met-open': 'm03', 'met-closed': 'm03', 'human': 'm02', 'rules': 'm02', 'd18': 'd18', 's13': 's13', **{f'hab{i}': 's13' for i in (0, 1, 2, 4, 8)}}
 def base(job, u, **k): return dict(harness=[HARNESS[CAND], HARNESS[FOES[job]]] if job in UNITS1 else [HARNESS[CAND], HARNESS['v16' if job == 'nor' else CAND], HARNESS[FOES[k['foe']]]], job=job, unit=u, seed=f'final-1-{job}-{u}', build=CAND, net='dcc70495', set=SET, teams=TEAMS, runner=RUN['play.sh' if job in UNITS1 else 'meet.sh'], **k)
 def bar1(d, truth, luck=0.0, team=0.0, memory=0.0, seed=1):
@@ -88,6 +88,7 @@ hurt('the referee moved for us: a fault', E1, '1', 'sal-open', 3, lambda m, g: (
 OLDH = HARNESS[CAND[:-1] if CAND[-1] == 't' else 'g4t']; hurt('the right program, another harness', E1, '1', 'sal-open', 3, lambda m, g: m.update(harness=[OLDH, m['harness'][1]]), None); hurt("the opponent through ours", E1, '1', 'sal-open', 3, lambda m, g: m.update(harness=[m['harness'][0]] * 2), None); hurt('no harness written down', E1, '1', 'sal-open', 3, lambda m, g: m.pop('harness'), None)
 hurt('one move of 3.2 s', E1, '1', 'sal-open', 3, lambda m, g: g[0].update(slow=[3200, 0]), r'NOT CLEAN')
 hurt('one preview of 8.0 s', E1, '1', 'sal-open', 3, lambda m, g: g[0].update(slowPv=[8000, 0]), r'NOT CLEAN')
+hurt('a game without a warm-up before it', E1, '1', 'sal-open', 3, lambda m, g: g[0].update(warm=None), None); hurt('the warm-up not written down', E1, '1', 'tyr-closed', 2, lambda m, g: g[7].pop('warm'), None); hurt('a warm-up preview of 8.2 s is shown and not counted', E1, '1', 'sal-open', 3, lambda m, g: None, r'slowest preview 8200 ms(.|\n)*BAR 1: PASS')
 hurt('one quick answer', E1, '1', 'sal-open', 3, lambda m, g: g[0].update(quick=[1, 0]), r'under 1 s \(fine\): 1 of.*   clean\n')
 G = lambda a, z: json.dumps({'from': a, 'to': z, 'gap': z - a, 'forward': z - a}) + '\n'
 hurt('the opponent crashes once: no score', E1, '1', 'tyr-open', 3, lambda m, g: g[0]['trouble']['old'].update(crashes=1), None)

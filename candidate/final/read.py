@@ -30,7 +30,7 @@ def watch(job, u, g, b, C, V, on):
     """holds every game against the clock's record; returns what the second score leaves out: pairs (bar 1) or games (bars 3 and 4) in which the other side had a fault or the runner broke"""
     out = set(); gaps = lambda a, z: [x for x in C if x.get('gap', 0) > 1000 and min(x['from'], x['to']) <= z and max(x['from'], x['to']) >= a]; key = (lambda x: x.get('pair')) if BAR == '1' else (lambda x: x.get('g')); them = 'old' if BAR == '1' else 'them'
     for x in g:
-        mine = [y for y in x.get('refused', ()) if y['who'] == ('new' if BAR == '1' else 'us')] if BAR == '1' or x['arm'] == 'cand' else []; assert 'refused' in x, (job, u, 'refusals not written down'); n = collections.Counter()
+        mine = [y for y in x.get('refused', ()) if y['who'] == ('new' if BAR == '1' else 'us')] if BAR == '1' or x['arm'] == 'cand' else []; assert 'refused' in x, (job, u, 'refusals not written down'); assert x.get('warm') and all(len(w) == 2 for w in x['warm']), (job, u, x['pair'], x['g'], 'its programs had played no warm-up'); n = collections.Counter()
         for y in mine: n[y['turn']] += 1; refused.append(((job.split()[0], u, str(x['pair']), x['g'], y['turn'], n[y['turn']]), y['choice'], y['why']))
         t = x['trouble']['new' if BAR == '1' else 'us']; odd = t.get('trapped', 0) + t.get('rejected', 0) + t.get('referee', 0) - len(mine)
         if odd and (BAR == '1' or x['arm'] == 'cand'): bad['new' if BAR == '1' else 'us']['refusals that do not add up'] += abs(odd)
@@ -56,7 +56,7 @@ def check(job, u, m):
     else: assert set(m['arms']) == {'cand', 'best' if job == 'nor' else 'twin'}, (job, u, 'arms'); assert u <= UNITS2[job] and (TRY or m['games'] == GAMES2[job]), (job, u, 'size'); assert job != 'hab' or m['foe'] == ['hab1', 'hab2', 'hab4', 'hab8', 'hab0', 'hab0', 'hab0', 'hab0'][(u - 1) // 51], (job, u, 'another habit')
 def clean(job, u, x, z, k):
     """our side only: z its index in the pairs of numbers, k its name in trouble"""
-    global moves, quick; quick += x['quick'][z]; bad[k].update(x['trouble'][k]); moves += x['moves'][z]; slow['move'] = max(slow['move'], x['slow'][z]); slow['preview'] = max(slow['preview'], x['slowPv'][z])
+    global moves, quick; quick += x['quick'][z]; bad[k].update(x['trouble'][k]); moves += x['moves'][z]; slow['move'] = max(slow['move'], x['slow'][z]); slow['preview'] = max(slow['preview'], x['slowPv'][z]); slow['warm-up'] = max(slow['warm-up'], x['warm'][z][0])
     if x['slow'][z] > 3000 or x['slowPv'][z] >= 8000: late.append((job, u, x.get('pair'), x['g'], x['slow'][z], x['slowPv'][z]))
 def have(job, n): return sorted(int(re.search(r'\.(\d+)\.txz$', f).group(1)) for f in glob.glob(f'{D}/f1.trial.{job}.*.txz')) if TRY else range(1, n + 1)
 def explained():
@@ -136,7 +136,7 @@ if len(runners) > 1: print('the runner was repaired during the test, units by', 
 if strange: print('NOT A PROGRAM FILE WE KNOW (programs.txt), the real test would have refused before its first game:', *sorted(strange))
 F = {k: v for s in bad.values() for k, v in s.items() if v}; hidden = len(refused) - len(known); ours = [x for x in broke if x[4] not in ('old', 'them') and x[2] not in ('twin', 'best')]; hard = sum(v for k, v in F.items() if k != 'trapped') + len(ours) + len(known)
 print(f'bar 6, our side: {moves:,} moves; faults {hard}, {len(known)} of them choices refused for something a player could have known; beside them {hidden} refused for something no player could have known (listed above, not counted); {F or "no trouble"}; breaks of the runner in our player or in neither, counted as faults: {len(ours)}')
-print(f'   slowest move {slow["move"]} ms, preview {slow["preview"]} ms; over 3 s or 8 s: {late or "none"}; answers under 1 s (fine): {quick:,} of {moves:,}')
+print(f'   slowest move {slow["move"]} ms, preview {slow["preview"]} ms; over 3 s or 8 s: {late or "none"}; answers under 1 s (fine): {quick:,} of {moves:,}; not counted, in an invented game after every start of a program: slowest preview {slow["warm-up"]} ms')
 print(f'begun again after a stop from outside (listed, stops nothing): {sum(x[5] for x in again)} starts in {len(again)} {"pairs" if BAR == "1" else "games"}'); [print(f'   {j} unit {u}, {"pair" if BAR == "1" else "arm"} {a}{"" if BAR == "1" else f" game {c}"}, on {on}: {k} time{"s" if k > 1 else ""}{"; " + w if w else ""}') for j, u, a, c, on, k, w in again]
 print('   ' + ('NOT CLEAN' if hard or late else 'clean'))
 if not TRY: print(f'BAR {BAR}:', 'PASS' if out and all(v == 'PASS' for v in out) else 'FAIL' if 'FAIL' in out else 'NOT SHOWN' if 'NOT SHOWN' in out or not out else 'PASS WITH A RESERVATION', out)
