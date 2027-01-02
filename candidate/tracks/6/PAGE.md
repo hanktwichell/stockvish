@@ -27,11 +27,20 @@ A new session can take over from here. Rules: `candidate/tracks/README.md`, all 
 ## My own idea: ended, no
 400 steps a cell against 40: 50.30 ± 1.35 over 4,000 games, dropped by the rule above (`LOG.md`; result commit `f30b2b848`). The builder recounted and confirmed. Nothing is left to do on it.
 
-## What this machine does now (Jan 2, 03:18 UTC)
-**The fault search, below, running again since 03:15.** Part 9 of the reader's real test is done: `ALL DONE` 03:14, raw games unopened in `candidate/tracks/1/raw/real/` (`8d2babfdc`), no restart, no failure, reported to the builder. The hourly copy is stopped. Nobody opens a game file. Wait for the builder's next word.
+## What this machine does now (Jan 2, 04:50 UTC)
+**Part 9 of the test against fooling, stage `copy`** (`candidate/tracks/port/fool/WHO.md` on `claude/youthful-thompson-ap1qo2`; builder's GO 04:30), runs 72 to 79, about 5.5 hours or more, started 04:47. Simulator only. Files of `c89866a7a3` (with `candidate/final/bar2` and `candidate/lab`, commit `3f90ac890`). Nothing else may compute beside it; nobody opens a file.
 
-## The fault search (running)
-`g4` against itself; units 1601 to 1800; done and pushed unopened: **1601 to 1614**, all "0 with a fault, 0 only a hidden trap or seal". Next: 1615. Stop it with `touch /root/swarm/stop` ("cleanh: STOPPED before unit 1615"; the script removes the stop file when it starts). Worktree `/root/g4search`, detached at `79babcf769e4e315963d8720b8d3d0ac1a918449`:
+    setsid nohup bash candidate/tracks/port/fool/run.sh copy 9 /root/foolrun > /root/foolrun.txt 2>&1 < /dev/null &
+    rm -f /root/hourly.stop; setsid nohup bash /root/hourly.sh track:6 "/root/foolrun/fool/copy/copy.9.*" > /root/hourly.txt 2>&1 < /dev/null &
+
+- `/root/foolrun.txt` must say "fool copy part 9 starts, runs 72 to 79". Set `TRAIL` before the second command.
+- After a restart the same two commands; finished games are kept.
+- Message the builder at `FAILED`, at a stop, and at `ALL DONE`, never with a score.
+- The runner commits and pushes the raw games about hourly to `candidate/tracks/1/raw/fool/`.
+- The reader's real test, part 9, was done at 03:14 (`8d2babfdc`); it holds.
+
+## The fault search (stopped for the test against fooling)
+`g4` against itself; units 1601 to 1800; done and pushed unopened: **1601 to 1618**, all "0 with a fault, 0 only a hidden trap or seal". Next: 1619. Stopped with `touch /root/swarm/stop` ("cleanh: STOPPED before unit 1619"; the script removes the stop file when it starts). Worktree `/root/g4search`, detached at `79babcf769e4e315963d8720b8d3d0ac1a918449`:
 
     cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 1601 1800 >> /root/swarm/out.txt 2>&1 < /dev/null &
 
@@ -43,7 +52,7 @@ Results in `/root/swarm/keep/`. About every two hours: copy new `cleanh.*.txz` (
 - Everything else (`/root/t1port`, `/root/t1work`, `/root/spare`) is rebuilt by the scripts or already on a branch.
 
 ## Finished for the builder on this machine
-Fault search units 1601 to 1614; part 9 of the reader's real test (Jan 2, 03:14); part 9 of the drawer stage (Jan 1, 00:07), of `ceil1` (03:15), `ceil2` (04:42) `copy2` (12:51, with the spare runs 788 to 799 added at 09:16) and `switcher2` (22:30), and spare runs 2164 to 2187 for helper 4 (23:16). The old form's copy stage was stopped at the builder's order and is unread.
+Fault search units 1601 to 1618; part 9 of the reader's real test (Jan 2, 03:14); part 9 of the drawer stage (Jan 1, 00:07), of `ceil1` (03:15), `ceil2` (04:42) `copy2` (12:51, with the spare runs 788 to 799 added at 09:16) and `switcher2` (22:30), and spare runs 2164 to 2187 for helper 4 (23:16). The old form's copy stage was stopped at the builder's order and is unread.
 
 ## To know
 Some of my commits up to `680450fab` name an AI model in their closing line, and so do the commits `run.sh` makes itself; the rules forbid that. My own new commits don't. Nothing was rewritten.
