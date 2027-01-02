@@ -1,0 +1,135 @@
+|t:|1798896217
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2209
+|player|p2|Opponent|170|2272
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798896225
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|202/202
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798896228
+|move|p2b: Sneasler|Fake Out|p1a: Milotic
+|-crit|p1a: Milotic
+|-damage|p1a: Milotic|148/202
+|move|p1b: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|93/100
+|cant|p2a: Kingambit|flinch
+|cant|p1a: Milotic|flinch
+|
+|-heal|p2a: Kingambit|99/100|[from] Grassy Terrain
+|-heal|p1a: Milotic|160/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|172/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798896231
+|move|p2b: Sneasler|Gunk Shot|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Milotic
+|-damage|p1a: Milotic|36/202
+|move|p1a: Milotic|Hypnosis|p2a: Kingambit|[miss]
+|-miss|p1a: Milotic|p2a: Kingambit
+|
+|-heal|p2a: Kingambit|100/100|[from] Grassy Terrain
+|-heal|p1a: Milotic|48/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|60/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798896232
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|turn|3
+|
+|t:|1798896234
+|move|p1b: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|87/100
+|cant|p2b: Sneasler|flinch
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Milotic|Hypnosis|p2b: Sneasler
+|-status|p2b: Sneasler|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Sneasler|93/100 slp|[from] Grassy Terrain
+|-heal|p1a: Milotic|72/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|84/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798896234
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|4
+|
+|t:|1798896237
+|move|p1b: Arcanine|Extreme Speed|p2b: Sneasler
+|-damage|p2b: Sneasler|43/100 slp
+|cant|p2b: Sneasler|slp
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|-heal|p2b: Sneasler|49/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798896239
+|cant|p2b: Sneasler|slp
+|move|p1b: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-heal|p2b: Sneasler|55/100 slp|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798896239
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1b: Arcanine|atk|1
+|turn|6
+|
+|t:|1798896241
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Hyper Voice|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|119/172
+|-curestatus|p2b: Sneasler|slp|[msg]
+|move|p2b: Sneasler|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Arcanine
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|win|Opponent
