@@ -15,7 +15,7 @@
 | **Ours** | build `g4` (`PATCH=g4.patch`), networks `r8` and `aff47bdc`, settings `$BASIC:w8=1`, through its own harness |
 | **Salamence** | v1.6, `8b0896f8a` without any change, network `c64`, settings `$BASIC`, through the harness it had in the first test (v1.6's with the 0.7 s, which `g3` also has). `g4`'s repairs of the harness are ours alone |
 | **Teams** | fresh ones from tournaments since the draw of Dec 29: counted and drawn once on Jan 3 (`lab/fresh.py`). Out are the 100 locked teams, the first try's 75, Salamence's 210 of its version 1.7, and every team in any store. **30 or more: only those. Fewer: the first try's 75 with these new seeds, and the result's sentence says so** |
-| **Seeds** | `strength2` + unit number |
+| **Seeds** | `strength2` + unit number (played by `g6`: job `strength2b`, seeds `strength2b` + unit number; written Jan 2, before the draw) |
 | **Machines** | those with AMX and VNNI; about 57 machine-hours, 6 hours on ten |
 
 - **The draw, fixed with the manager on Jan 2, 01:54 UTC, before any count:** "any store" means the stores of the **newest main at the draw**, the training pools, the ladder's games and both files of the first draw. One draw means one: if `lab/draw2.sh` breaks halfway, it goes on with the same commit of main and the lists already fetched, never with a newer main. The commit in its record `draw2.json` is the one that counts.

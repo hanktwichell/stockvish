@@ -5,20 +5,21 @@ import sys, os, json, math, tarfile, collections
 BASIC = 'floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own'; OURS = {'81fa7564', '74a63fb6', '2b208792'}   # OURS: the program files the clean games were played with, helpers 3 and 6; helpers 1, 2, 4, 5, 7, 8; machine 0
 WANT = {'strength1': dict(new=['dcc70495', BASIC + ':w8=1'], old=['46a47ab6', BASIC], ms=2000, again=700, pairs=100, units=80, teams='eaba6b1f'),   # teams: the first 8 of try1.txt's sha256, written at the draw (Dec 29, 13:53 UTC)
         'strength2': dict(new=['dcc70495', BASIC + ':w8=1'], old=['46a47ab6', BASIC], ms=2000, again=700, pairs=100, units=80, teams='NOT YET'),   # g4 against Salamence v1.6, 99%: docs/STRENGTH_G4.md; the teams' sha256 is written at the draw, before the first game
+        'strength2b': dict(new=['dcc70495', BASIC + ':w8=1:top=cb68851a:t8=1:tw=0.25'], old=['46a47ab6', BASIC], ms=2000, again=700, pairs=100, units=80, teams='NOT YET'),   # the same test played by g6, if it has held second1 by then (one of the two, never both)
         'second1': dict(new=['dcc70495', BASIC + ':w8=1:top=cb68851a:t8=1:tw=0.25'], old=['dcc70495', BASIC + ':w8=1'], ms=2000, again=700, pairs=100, units=80, teams='b99b4aa1', programs=()),   # g6 against g4; programs: g6's files, written here from the trials of its machines, before the first game
         'repair1': dict(new=['dcc70495', BASIC + ':w8=1'], old=['dcc70495', BASIC + ':w8=1'], ms=1000, again=700, pairs=50, units=160, teams='b99b4aa1'),   # g4 (track 3's repairs) against g3: the programs differ, nothing else; line 49
         'cleanr': dict(new=['dcc70495', BASIC + ':w8=1'], old=['dcc70495', BASIC + ':w8=1'], ms=2000, again=700, pairs=50, units=None, teams='b99b4aa1')}
-STRICT = {'strength2': 'Salamence', 'second1': 'g4'}   # held to the clock's record, no score while a fault is unexplained; whose faults a verdict must not rest on
+STRICT = {'strength2': 'Salamence', 'strength2b': 'Salamence', 'second1': 'g4'}; STRONG = ('strength2', 'strength2b')   # held to the clock's record, no score while a fault is unexplained; whose faults a verdict must not rest on
 def take(m, u, J):
-    """everything a unit's match.json must say; pairs.sh asks the same before the first game of every unit of strength2 and second1"""
+    """everything a unit's match.json must say; pairs.sh asks the same before the first game of every unit of these matches"""
     W = WANT[J]; assert (m['job'], m['unit']) == (J, u) and m['sheets'] == ('cts' if u % 2 else 'ots') and (J not in STRICT or m['seed'] == f'{J}{u}'), f'unit {u}: another match'; assert W['units'] is None or 1 <= u <= W['units'], f'unit {u}: too many'
     assert [m['new'][0], m['new'][2]] == W['new'] and [m['old'][0], m['old'][2]] == W['old'] and m['teams'] == W['teams'] and all(m[k] == W[k] for k in ('ms', 'again', 'pairs')), f'unit {u}: not what the rule says: {m}'
     assert (m['new'][1] != m['old'][1] if J in ('repair1', *STRICT) else m['new'][1] in OURS and (W['new'] == W['old']) == (m['new'][1] == m['old'][1])), f'unit {u}: programs {m["new"][1]} and {m["old"][1]}'
-    if J in STRICT: g = m['new' if J == 'strength2' else 'old'][1]; assert ['g4', g] in [l.split()[:2] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../final/programs.txt'))], f'unit {u}: {g} is no program file of g4 that played clean games (final/programs.txt)'
+    if J in STRICT: g, name = m['new' if J in STRONG else 'old'][1], 'g6' if J == 'strength2b' else 'g4'; assert [name, g] in [l.split()[:2] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../final/programs.txt'))], f'unit {u}: {g} is no program file of {name} that played clean games (final/programs.txt)'
     assert 'programs' not in W or m['new'][1] in W['programs'], f'unit {u}: {m["new"][1]} is no program file of the trials'
 if sys.argv[3] == 'check': m = json.load(open(sys.argv[1])); take(m, m['unit'], sys.argv[2]); sys.exit()      # MATCH.JSON JOB check: will the one look take this unit?
 D, J, U = sys.argv[1], sys.argv[2], int(sys.argv[3]); R = {}; same = set(); seeds = set(); bad = {s: collections.Counter() for s in ('new', 'old')}; slow = collections.Counter(); moves = 0; cut = []; run = set(); faults = []; theirs = set(); broke = set(); void = []; W = WANT[J]; assert W['units'] in (None, U), 'another number of units'
-Z = 257.6 if J == 'strength2' else 196   # the second strength test counts at 99%
+Z = 257.6 if J in STRONG else 196   # the second strength test counts at 99%
 def ci(x): n = len(x); m = sum(x) / n; return 100 * m, Z * math.sqrt(sum((a - m) ** 2 for a in x) / (n - 1) / n)
 def say(name, x, k=2): m, e = ci(x); print(f'{name}: {m:.2f} ± {e:.2f} [{m - e:.2f}, {m + e:.2f}] over {k * len(x)}'); return m, e
 for u in range(1, U + 1):
@@ -47,12 +48,12 @@ for u in range(1, U + 1):
                 f = {k: v for k, v in x['trouble'][s].items() if k != 'trapped'}
                 if f or x['slow'][z] > 3000 or x['slowPv'][z] > 8000: theirs.update([(u, x['pair'])] if s == 'old' and set(f) & {'crashes', 'timeouts', 'restarts', 'fallbacks'} else []); faults.append(f"unit {u} pair {x['pair']} game {x['g']}, {s}: {f}, slowest {x['slow'][z]} and {x['slowPv'][z]} ms")
         for x in vd: assert gaps(x['at'], x['until']), f"unit {u} pair {x['pair']}: void, but the machine didn't stand still"; void.append(f"unit {u} pair {x['pair']} game {x['g']}")
-    if J == 'strength2':   # no two teams twice within a memory of 50 pairs
+    if J in STRONG:   # no two teams twice within a memory of 50 pairs
         q = collections.Counter((a % 2, a // 100, *sorted(x['teams'])) for x in g if x['g'] == 0 for a in [x['pair']]); assert max(q.values()) == 1, f'unit {u}: two teams met twice within a memory'
     R[u] = m, [(p[a, 0] + p[a, 1]) / 2 for a in range(m['pairs'])]
 assert len(same) == 1 and (J not in ('strength1', 'repair1', *STRICT) or len(run) == 1), 'units differ in networks, settings, teams or runner'
 print(f'{moves} moves; trouble new {dict(+bad["new"]) or "none"}, old {dict(+bad["old"]) or "none"}; slowest ms {dict(slow)}')
-if J == 'strength2': print('intervals: 99%; no two teams met twice within a memory')
+if J in STRONG: print('intervals: 99%; no two teams met twice within a memory')
 print(f'pairs begun again: {len(cut)}'); [print('  ' + c) for c in cut]
 if J in STRICT:
     print(f"void, the machine stood still (played again): {len(void)} {void or ''}"); print(f'faults of either side or the runner: {len(faults)}'); [print('  ' + f) for f in faults]

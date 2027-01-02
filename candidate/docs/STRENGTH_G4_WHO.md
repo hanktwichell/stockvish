@@ -44,3 +44,6 @@ The same with the commit of the draw (`git -C /root/st checkout -q COMMIT`), job
 
 ## Afterwards
 All 80 units committed unread to `candidate/results/phase1/strength2/`, then once `python3 candidate/match/pairs.py candidate/results/phase1/strength2 strength2 80`. The manager recounts.
+
+## If `g6` plays it (Jan 2, before the draw)
+Only if `g6` has held its match `second1`, been recounted, and played 600 clean games on each kind of machine (job `cleani`; its sums into [`../final/programs.txt`](../final/programs.txt)). Then the job is `strength2b` in `strength2`'s place, its trial `strength2btry`, the same units on the same machines, `python3 candidate/match/pairs.py DIR strength2b 80`; the teams' sha256 goes into `strength2b`, `teams=`. One of the two jobs is played, never both.

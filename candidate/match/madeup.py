@@ -56,4 +56,9 @@ case('second1: the machine stood still in a counted game', lambda U: gap(U, 2500
 case('second1: a program no trial had', lambda U: U[7]['match.json']['new'].__setitem__(1, '71dc3f79'), ['no program file of the trials'], [NUM]); case('second1: a g4 nobody knows', lambda U: U[7]['match.json']['old'].__setitem__(1, '71dc3f79'), ['no program file of g4'], [NUM])
 case('second1: another second network', lambda U: U[7]['match.json']['new'].__setitem__(2, WITH.replace('cb68851a', '6d5bda3a')), ['not what the rule says'], [NUM]); case('second1: another share', lambda U: U[7]['match.json']['new'].__setitem__(2, WITH.replace('0.25', '0.5')), ['not what the rule says'], [NUM])
 ask('second1, as the rule says', True); ask('second1 on other teams', False, teams='eaba6b1f'); ask('second1 without the second opinion', False, new=['dcc70495', G6, BASIC + ':w8=1']); ask('second1, a unit too many', False, unit=81, seed='second181')
+# strength2b: the strength test played by g6
+JOB = 'strength2b'; open(f'{top.name}/final/programs.txt', 'a').write('g6 66666666 invented\n'); B = make()
+for u, F in B.items(): F['match.json'].update(job=JOB, seed=f'{JOB}{u}', new=['dcc70495', '66666666', WITH])
+case('strength2b: a score at 99%', lambda U: None, [NUM, 'intervals: 99%'], ['STOPPED']); case('strength2b: Salamence crashes, no score', lambda U: T(U, 'old', {'crashes': 1}), ['STOPPED: no score'], [NUM]); case('strength2b: two teams meet twice within a memory', lambda U: [x.update(teams=['a0', 'b0'][::1 - 2 * x['g']]) for x in U[7]['games.0.jsonl'] if x['pair'] in (0, 2)], ['two teams met twice within a memory'], [NUM])
+ask('strength2b, as the rule says', True); ask("strength2b with g4's program", False, new=['dcc70495', PROG, WITH]); ask('strength2b without the second opinion', False, new=['dcc70495', '66666666', BASIC + ':w8=1']); ask("strength2b on strength2's seed", False, seed='strength27')
 print(ok, 'of', n, 'right'); sys.exit(ok != n)
