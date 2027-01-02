@@ -19,4 +19,5 @@ fn main() {
     } }); });
     let (v, t, n, ms) = out.into_inner().unwrap(); let k = v.len() as f64; let m = v.iter().sum::<f64>() / k; let sd = (v.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (k - 1.0).max(1.0)).sqrt();
     println!("{} vs {}: {:.1}% ± {:.1} over {} games, {:.1} turns, {:.1} / {:.1} ms a decision, {:.0} s (pool {:.1} s)", a[1], a[2], 100.0 * m, 196.0 * sd / k.sqrt(), 2 * v.len(), t as f64 / k / 2.0, ms[0] / n[0] as f64, ms[1] / n[1] as f64, t0.elapsed().as_secs_f64(), t1.as_secs_f64());
+    if ps.iter().any(|p| p.folk.is_some()) { eprintln!("model of people: could not be asked, asked: {FORESEEN:?}") }
 }
