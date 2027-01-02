@@ -1604,3 +1604,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - `read_decide.py` at `2f8137822d`: six made-up matches of mine, rule and build line right in all; odds equal to my own sum (`checks/odds_decide.py`). Not tried: a match that passes while the build line is not met; asked of the builder.
 - My container restarted at about 00:45; nothing lost.
 - **Decision:** nothing to change. Result expected about 04:30 UTC.
+
+## 2027-01-02 01:52: g4's strength test prepared; which teams count as used is fixed before the count
+- **Question from the builder:** known teams by the stores of v1.6's commit or of the newest main on Jan 3?
+- **Evidence:** `STRENGTH_G4_WHO.md`, `lab/draw2.sh` and the `strength2` parts of `pairs.py` (`edfbc2bea9`) read. Since v1.6's commit only two team lists have grown: Salamence's `final4` (out anyway) and the ladder's games. I looked at no team and no count.
+- **Decision:** the newest main, the stricter reading; fixed before the count. Fewer than 30 fresh teams: the first try's 75 with new seeds, said openly. A draw that breaks halfway goes on with the same commit, not a newer one. Trials on 13 machines allowed. No go for the match yet.
+- **Real test of the reader:** all ten parts have finished one of four runs, no score opened (builder's word).
