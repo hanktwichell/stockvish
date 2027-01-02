@@ -1,0 +1,284 @@
+12-27 09:18 start apart, up since 2026-12-27 09:17:03
+12-27 09:23 ready; 4 cores, 15 GB of memory,   57G free rustc 1.100.1 (20ddd0171 2026-11-25)  | tables a1c371caa90adc81 pools 11e45a6762d1994e games 2aca688dadfed54f ee9eb3ca34149473 49b8680bff72d3d1 6aa3a1230ae6f81c match 45.0% ± 17.6 over 20 games, 10.2 turns
+12-27 09:53 8 shards,   54G free, 
+12-27 10:23 20 shards,   51G free, 
+12-27 10:53 28 shards,   49G free, 
+12-27 11:16 games done after 6801 s, 9485M
+12-27 11:23 35 shards,   47G free, 11:20:04 exchange 1 of 6: 8 parts, 209 s of steps, 4 s of travel; loss of the last part 0.3641, size of the change 2.075
+12-27 11:40 trained
+12-27 11:53 35 shards,   47G free, 11:40:33 done /root/swarm/nets/apart
+12-27 12:06 ALL DONE
+12-27 12:07 fade: start apart
+12-27 12:18 fade: trained, 6602a1aec5aac0ec
+12-27 12:35 fade: ALL DONE
+12-27 12:36 worth: start apart
+12-27 12:59 worth: alone trained
+12-27 13:35 worth: ALL DONE
+12-27 13:39 make: start 5001 to 5600
+12-27 13:40 duel 7501: start together against a64, 76a7a4af 9f3730f8
+12-27 14:17 duel 7501: ALL DONE
+12-27 14:17 make: start 5001 to 5060
+12-27 14:36 make: 4 shards, last four 1082 s of games and 54 s of packing, 47G free
+12-27 15:08 make: 12 shards, last four 763 s of games and 52 s of packing, 47G free
+12-27 15:42 make: 20 shards, last four 926 s of games and 55 s of packing, 47G free
+12-27 16:17 make: 28 shards, last four 1065 s of games and 52 s of packing, 47G free
+12-27 16:51 make: 36 shards, last four 900 s of games and 52 s of packing, 47G free
+12-27 17:19 make: 44 shards, last four 777 s of games and 53 s of packing, 46G free
+12-27 17:52 make: 52 shards, last four 908 s of games and 55 s of packing, 46G free
+12-27 18:20 make: 60 shards, last four 787 s of games and 54 s of packing, 46G free
+12-27 18:21 make: ALL DONE
+12-27 18:28 copy: start
+12-27 18:32 copy: trial of 40 pairs done, 120 s
+12-28 00:45 copy: ALL DONE, 10000 pairs
+12-28 00:46 copy2: start 0 to 2059
+12-28 01:46 copy2: 444 of 2060 played
+12-28 02:46 copy2: 909 of 2060 played
+12-28 03:46 copy2: 1376 of 2060 played
+12-28 04:46 copy2: 1839 of 2060 played
+12-28 05:16 copy2: ALL DONE, 0 to 2059
+12-28 05:16 reply: start, seed 7703, 1666 and 833 pairs with and without
+12-28 06:16 reply: mg.1 133 mg.0 200 people.1 0 people.0 0 
+12-28 07:16 reply: mg.1 300 mg.0 366 people.1 0 people.0 0 
+12-28 08:16 reply: mg.1 500 mg.0 507 people.1 0 people.0 0 
+12-28 09:16 reply: mg.1 700 mg.0 637 people.1 0 people.0 0 
+12-28 10:17 reply: mg.1 874 mg.0 800 people.1 0 people.0 0 
+12-28 11:17 reply: mg.1 1010 mg.0 1000 people.1 0 people.0 0 
+12-28 12:17 reply: mg.1 1136 mg.0 1200 people.1 0 people.0 0 
+12-28 13:17 reply: mg.1 1300 mg.0 1363 people.1 0 people.0 0 
+12-28 14:17 reply: mg.1 1500 mg.0 1502 people.1 0 people.0 0 
+12-28 15:17 reply: mg.1 1656 mg.0 1666 people.1 0 people.0 0 
+12-28 16:17 reply: mg.1 1666 mg.0 1666 people.1 312 people.0 400 
+12-28 17:17 reply: mg.1 1666 mg.0 1666 people.1 700 people.0 750 
+12-28 17:34 reply: ALL DONE, seed 7703
+12-28 18:20 rehearse: start 1 to 12
+12-28 18:22 rehearse speed: 1530 a second in the slowest tenth, 1757 in the middle
+12-28 18:36 rehearse: start 1 to 200
+12-28 19:06 rehearse: 39 pairings
+12-28 19:37 rehearse: 92 pairings
+12-28 20:07 rehearse: 147 pairings
+12-28 20:37 rehearse: 198 pairings
+12-28 20:38 rehearse: ALL DONE, 1 to 200
+12-28 20:54 show: getting ready
+12-28 20:54 show: starts
+12-28 21:35 show: 1 of 6 units
+12-28 22:21 show: 2 of 6 units
+12-28 23:02 show: 3 of 6 units
+12-28 23:46 show: 4 of 6 units
+12-29 00:29 show: 5 of 6 units
+12-29 01:13 show: 6 of 6 units
+12-29 01:13 show: ALL DONE
+12-29 01:22 hunt: starts, program 51e6ac18
+12-29 01:39 hunt: unit 1, 80 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2247, preview 6989 ms
+12-29 01:57 hunt: unit 2, 80 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2003, preview 6858 ms
+12-29 02:16 hunt: unit 3, 80 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2191, preview 7016 ms
+12-29 02:33 hunt: unit 4, 80 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2011, preview 6852 ms
+12-29 02:50 hunt: unit 5, 80 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2212, preview 6962 ms
+12-29 03:08 hunt: unit 6, 80 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2010, preview 6846 ms
+12-29 03:27 hunt: unit 7, 80 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2201, preview 7049 ms
+12-29 03:46 hunt: unit 8, 80 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2011, preview 6862 ms
+12-29 04:05 hunt: unit 9, 80 games cts, 1 with a fault, 0 only a hidden trap or seal; {'trapped': 3, 'corrected': 3}; slowest 2193, preview 6990 ms
+12-29 04:22 hunt: unit 10, 80 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2008, preview 6848 ms
+12-29 04:40 hunt: unit 11, 80 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2233, preview 6976 ms
+12-29 04:57 hunt: unit 12, 80 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2007, preview 6848 ms
+12-29 05:15 hunt: unit 13, 80 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2212, preview 6974 ms
+12-29 05:33 hunt: unit 14, 80 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2007, preview 6850 ms
+12-29 05:33 hunt: ALL DONE, 14 units
+12-29 05:36 eight: getting ready
+12-29 05:37 eight: 6d5bdcc7 starts, 10 lots of 100 pairs, ms=1000:w8=1
+12-29 05:57 eight: 6d5bdcc7 1 of 10 lots
+12-29 06:16 eight: 6d5bdcc7 2 of 10 lots
+12-29 06:34 eight: 6d5bdcc7 3 of 10 lots
+12-29 06:53 eight: 6d5bdcc7 4 of 10 lots
+12-29 07:13 eight: 6d5bdcc7 5 of 10 lots
+12-29 07:33 eight: 6d5bdcc7 6 of 10 lots
+12-29 07:53 eight: 6d5bdcc7 7 of 10 lots
+12-29 08:11 eight: 6d5bdcc7 8 of 10 lots
+12-29 08:31 eight: 6d5bdcc7 9 of 10 lots
+12-29 08:50 eight: 6d5bdcc7 10 of 10 lots
+12-29 08:50 eight: 6d5bdcc7 ALL DONE
+12-29 08:54 eight: getting ready
+12-29 08:55 eight: 6d5baff4 starts, 9 lots of 100 pairs, ms=1000:w8=1:pv=6800:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9
+12-29 09:23 eight: 6d5baff4 1 of 9 lots
+12-29 09:51 eight: 6d5baff4 2 of 9 lots
+12-29 10:21 eight: 6d5baff4 3 of 9 lots
+12-29 10:49 eight: 6d5baff4 4 of 9 lots
+12-29 11:18 eight: 6d5baff4 5 of 9 lots
+12-29 11:47 eight: 6d5baff4 6 of 9 lots
+12-29 12:17 eight: 6d5baff4 7 of 9 lots
+12-29 12:46 eight: 6d5baff4 8 of 9 lots
+12-29 13:16 eight: 6d5baff4 9 of 9 lots
+12-29 13:16 eight: 6d5baff4 ALL DONE
+12-29 13:31 cleanr: builds g2
+12-29 13:32 cleanr: starts, units 34 to 35, programs 74a63fb6 and 74a63fb6
+12-29 13:54 cleanr: unit 34, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2010, preview 6853 ms
+12-29 14:17 cleanr: unit 35, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2230, preview 6949 ms
+12-29 14:17 cleanr: ALL DONE, units 34 to 35
+12-29 14:41 strength1: builds g2
+12-29 14:41 strength1: builds v16
+12-29 14:42 strength1: starts, units 19 to 27, programs 74a63fb6 and 6b259541
+12-29 15:23 strength1: unit 19, 200 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2227, preview 6964 ms
+12-29 16:05 strength1: unit 20, 200 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2014, preview 6847 ms
+12-29 16:48 strength1: unit 21, 200 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2309, preview 6935 ms
+12-29 17:31 strength1: unit 22, 200 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2013, preview 6848 ms
+12-29 18:14 strength1: unit 23, 200 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2243, preview 6923 ms
+12-29 18:58 strength1: unit 24, 200 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2009, preview 6845 ms
+12-29 19:42 strength1: unit 25, 200 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2211, preview 6948 ms
+12-29 20:24 strength1: unit 26, 200 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2014, preview 6850 ms
+12-29 21:05 strength1: unit 27, 200 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2170, preview 6914 ms
+12-29 21:05 strength1: ALL DONE, units 19 to 27
+12-29 21:11 slow: getting ready
+12-29 21:12 slow: starts, 9 lots of 100 pairs, new steps=1822:pn=30:w8=1, old steps=1623:pn=45:pvgrid=1
+12-29 21:27 slow: 1 of 9 lots
+12-29 21:42 slow: 2 of 9 lots
+12-29 21:57 slow: 3 of 9 lots
+12-29 22:11 slow: 4 of 9 lots
+12-29 22:26 slow: 5 of 9 lots
+12-29 22:41 slow: 6 of 9 lots
+12-29 22:56 slow: 7 of 9 lots
+12-29 23:11 slow: 8 of 9 lots
+12-29 23:27 slow: 9 of 9 lots
+12-29 23:27 slow: ALL DONE
+12-29 23:27 cleanf: builds g3
+12-29 23:28 cleanf: starts, units 6 to 10, programs f1a46446 and f1a46446
+12-29 23:51 cleanf: unit 6, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2016, preview 6852 ms
+12-30 00:13 cleanf: unit 7, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2221, preview 6951 ms
+12-30 00:33 cleanf: unit 8, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2013, preview 6850 ms
+12-30 00:56 cleanf: unit 9, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2188, preview 6918 ms
+12-30 01:17 cleanf: unit 10, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2004, preview 6845 ms
+12-30 01:17 cleanf: ALL DONE, units 6 to 10
+12-30 02:09 wide round 1: plays shards 21016 to 21030 with 6d5bda3a, 35G free
+12-30 03:44 wide round 1: 15 shards played in 5442 s and sent
+12-30 03:44 wide round 1: waits for the network
+12-30 05:05 wide round 1: match, cb68851a against 6d5bda3a
+12-30 05:11 wide round 1: ALL DONE
+12-30 05:15 wide round 2: plays shards 22016 to 22030 with cb68851a, 34G free
+12-30 06:50 wide round 2: 15 shards played in 5363 s and sent
+12-30 06:50 wide round 2: waits for the network
+12-30 08:07 wide round 2: match, 0edf09ba against 6d5bda3a
+12-30 08:13 wide round 2: ALL DONE
+12-30 08:22 cleanf: builds g3
+12-30 08:23 cleanf: starts, units 62 to 81, programs f1a46446 and f1a46446
+12-30 08:45 cleanf: unit 62, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2025, preview 6842 ms
+12-30 09:06 cleanf: unit 63, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2247, preview 6927 ms
+12-30 09:29 cleanf: unit 64, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2013, preview 6864 ms
+12-30 09:50 cleanf: unit 65, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2203, preview 6889 ms
+12-30 10:12 cleanf: unit 66, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2008, preview 6849 ms
+12-30 10:34 cleanf: unit 67, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2261, preview 6943 ms
+12-30 10:56 cleanf: unit 68, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2010, preview 6853 ms
+12-30 11:20 cleanf: unit 69, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2260, preview 6928 ms
+12-30 11:41 cleanf: unit 70, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2006, preview 6854 ms
+12-30 12:04 cleanf: unit 71, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2343, preview 6938 ms
+12-30 12:26 cleanf: unit 72, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2021, preview 6854 ms
+12-30 12:48 cleanf: unit 73, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2236, preview 6919 ms
+12-30 13:09 cleanf: unit 74, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2014, preview 6854 ms
+12-30 13:32 cleanf: unit 75, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2243, preview 6944 ms
+12-30 13:55 cleanf: unit 76, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2010, preview 6859 ms
+12-30 14:18 cleanf: unit 77, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2158, preview 6917 ms
+12-30 14:40 cleanf: unit 78, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2008, preview 6850 ms
+12-30 15:01 cleanf: unit 79, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2258, preview 6947 ms
+12-30 15:25 cleanf: unit 80, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2022, preview 6852 ms
+12-30 15:48 cleanf: unit 81, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2175, preview 6900 ms
+12-30 15:48 cleanf: ALL DONE, units 62 to 81
+12-30 15:49 repair1: builds g4
+12-30 15:50 repair1: builds g3
+12-30 15:50 repair1: starts, units 42 to 58, programs e86c0c89 and f1a46446
+12-30 16:04 repair1: unit 42, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 1008, preview 6837 ms
+12-30 16:18 repair1: unit 43, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 1293, preview 6965 ms
+12-30 16:32 repair1: unit 44, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 998, preview 6851 ms
+12-30 16:46 repair1: unit 45, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 1342, preview 6952 ms
+12-30 17:00 repair1: unit 46, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 1012, preview 6852 ms
+12-30 17:15 repair1: unit 47, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 1233, preview 6942 ms
+12-30 17:29 repair1: unit 48, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 998, preview 6851 ms
+12-30 17:43 repair1: unit 49, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 1236, preview 6928 ms
+12-30 17:57 repair1: unit 50, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 1001, preview 6844 ms
+12-30 18:11 repair1: unit 51, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 1284, preview 6925 ms
+12-30 18:25 repair1: unit 52, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 1001, preview 6850 ms
+12-30 18:41 repair1: unit 53, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 1417, preview 6945 ms
+12-30 18:55 repair1: unit 54, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 1000, preview 6843 ms
+12-30 19:09 repair1: unit 55, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 1306, preview 6943 ms
+12-30 19:23 repair1: unit 56, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 996, preview 6855 ms
+12-30 19:37 repair1: unit 57, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 1272, preview 6962 ms
+12-30 19:51 repair1: unit 58, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 998, preview 6851 ms
+12-30 19:51 repair1: ALL DONE, units 42 to 58
+12-30 19:52 bar2 student: FAILED, setup: warning: `metagross` (lib) generated 2 warnings (run `cargo fix --lib -p metagross` to apply 2 suggestions)
+12-30 19:56 bar2 student: starts, runs 4 to 7, program aad78ad6, student
+12-30 20:26 bar2 student: 0 of 800 games written
+12-30 20:56 bar2 student: 0 of 800 games written
+12-30 21:26 bar2 student: 0 of 800 games written
+12-30 21:56 bar2 student: 0 of 800 games written
+12-30 22:27 bar2 student: 0 of 800 games written
+12-30 22:57 bar2 student: 0 of 800 games written
+12-30 23:27 bar2 student: 0 of 800 games written
+12-30 23:57 bar2 student: 0 of 800 games written
+12-31 00:27 bar2 student: 0 of 800 games written
+12-31 00:57 bar2 student: 0 of 800 games written
+12-31 01:27 bar2 student: 0 of 800 games written
+12-31 01:57 bar2 student: 200 of 800 games written
+12-31 02:27 bar2 student: 400 of 800 games written
+12-31 02:57 bar2 student: 600 of 800 games written
+12-31 03:12 bar2 student: ALL DONE, runs 4 to 7; longest move: exploiter 10203 ms, victim 2111 ms; longest preview 8063, 8001; work between games 329 ms
+12-31 03:13 cleang: builds g4
+12-31 03:13 cleang: starts, units 34 to 34, programs e86c0c89 and e86c0c89
+12-31 03:37 cleang: unit 34, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2015, preview 6856 ms
+12-31 03:37 cleang: ALL DONE, units 34 to 34
+12-31 06:35 cleanh: builds g4
+12-31 06:35 cleanh: starts, units 201 to 400, programs e86c0c89 and e86c0c89
+12-31 06:58 cleanh: unit 201, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2252, preview 6932 ms
+12-31 07:22 cleanh: unit 202, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2005, preview 6839 ms
+12-31 07:41 cleanh: unit 203, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2272, preview 7031 ms
+12-31 08:01 cleanh: unit 204, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2012, preview 6841 ms
+12-31 08:23 cleanh: unit 205, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2244, preview 6923 ms
+12-31 08:46 cleanh: unit 206, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2007, preview 6844 ms
+12-31 09:05 cleanh: unit 207, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2285, preview 6928 ms
+12-31 09:26 cleanh: unit 208, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2010, preview 6854 ms
+12-31 09:48 cleanh: unit 209, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2242, preview 6920 ms
+12-31 10:12 cleanh: unit 210, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2021, preview 6854 ms
+12-31 10:31 cleanh: unit 211, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2233, preview 6938 ms
+12-31 10:50 cleanh: unit 212, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2024, preview 6854 ms
+12-31 11:13 cleanh: unit 213, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2235, preview 6916 ms
+12-31 11:35 cleanh: unit 214, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2011, preview 6853 ms
+12-31 11:56 cleanh: unit 215, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2282, preview 6975 ms
+12-31 12:15 cleanh: unit 216, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2024, preview 6839 ms
+12-31 12:37 cleanh: unit 217, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2231, preview 6930 ms
+12-31 13:00 cleanh: unit 218, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2020, preview 6849 ms
+12-31 13:20 cleanh: unit 219, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2346, preview 6924 ms
+12-31 13:40 cleanh: unit 220, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2018, preview 6844 ms
+12-31 13:40 cleanh: STOPPED before unit 221
+12-31 23:02 cleanh: builds g4
+12-31 23:03 cleanh: starts, units 201 to 400, programs e86c0c89 and e86c0c89
+12-31 23:26 cleanh: unit 221, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2161, preview 6919 ms
+12-31 23:49 cleanh: unit 222, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2011, preview 6856 ms
+01-01 00:09 cleanh: unit 223, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2257, preview 6904 ms
+01-01 00:29 cleanh: unit 224, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2011, preview 6853 ms
+01-01 00:29 cleanh: STOPPED before unit 225
+01-01 04:54 cleanh: builds g4
+01-01 04:54 cleanh: starts, units 201 to 400, programs e86c0c89 and e86c0c89
+01-01 05:16 cleanh: unit 225, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2236, preview 6938 ms
+01-01 05:17 cleanh: STOPPED before unit 226
+01-01 13:41 cleanh: builds g4
+01-01 13:41 cleanh: starts, units 201 to 400, programs e86c0c89 and e86c0c89
+01-01 14:03 cleanh: unit 226, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2027, preview 6841 ms
+01-01 14:03 cleanh: STOPPED before unit 227
+01-02 03:50 strength2try: builds g4
+01-02 03:51 strength2try: builds v16
+01-02 03:51 strength2try: builds g3
+01-02 03:51 strength2try: starts, units 3 to 4, programs e86c0c89 and 6b259541
+01-02 03:52 strength2try: unit 3, 4 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2129, preview 6884 ms
+01-02 03:54 strength2try: unit 4, 4 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2000, preview 6830 ms
+01-02 03:54 strength2try: ALL DONE, units 3 to 4
+01-02 03:55 cleanh: builds g4
+01-02 03:55 cleanh: starts, units 201 to 400, programs e86c0c89 and e86c0c89
+01-02 04:14 cleanh: unit 227, 100 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2298, preview 6942 ms
+01-02 04:33 cleanh: unit 228, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2016, preview 6844 ms
+01-02 04:33 cleanh: STOPPED before unit 229
+01-02 11:42 cleanu: builds g4
+01-02 11:43 cleanu: starts, units 2 to 2, programs e86c0c89 and e86c0c89
+01-02 12:05 cleanu: unit 2, 100 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2002, preview 6827 ms
+01-02 12:05 cleanu: ALL DONE, units 2 to 2
+01-02 14:12 strength2try: builds g4
+01-02 14:13 strength2try: builds v16
+01-02 14:13 strength2try: builds g3
+01-02 14:13 strength2try: starts, units 19 to 20, programs e86c0c89 and 6b259541
+01-02 14:15 strength2try: unit 19, 4 games cts, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 2305, preview 7008 ms
+01-02 14:16 strength2try: unit 20, 4 games ots, 0 with a fault, 0 only a hidden trap or seal; nothing; slowest 1998, preview 6840 ms
+01-02 14:16 strength2try: ALL DONE, units 19 to 20
