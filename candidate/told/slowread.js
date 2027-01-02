@@ -1,0 +1,5 @@
+// slowread.js: loaded before a runner (node -r), changes nothing it does: writes to stderr every file this process reads at once (fs.readFileSync, require) that took over 15 ms, and how long each started program needs for its first answer. For coldstart.sh.
+const fs = require('fs'), M = require('module'), cp = require('child_process'), t0 = Date.now(), say = (w, f, t) => process.stderr.write(`read: ${w} ${Math.round(t)} ms, at ${Date.now() - t0}, ${String(f).split('/').slice(-3).join('/')}\n`), now = () => performance.now();
+const r = fs.readFileSync; fs.readFileSync = function (f, ...a) { const t = now(), x = r.call(this, f, ...a), d = now() - t; if (d > 15) say('file', f, d); return x; };
+for (const k of ['.js', '.json']) { const o = M._extensions[k]; M._extensions[k] = function (m, f) { const t = now(); o(m, f); const d = now() - t; if (d > 15) say('module with all it loads', f, d); }; }
+const s = cp.spawn; cp.spawn = function (c, ...a) { const t = now(), p = s.call(this, c, ...a); if (p.stdout) p.stdout.once('data', () => say('program, start to first answer', c, now() - t)); return p; };
