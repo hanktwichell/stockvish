@@ -1,0 +1,268 @@
+|t:|1798875159
+|gametype|doubles
+|player|p1|Opponent|265|1839
+|player|p2|StockvishTyranitar|265|2116
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798875167
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Incineroar|Incineroar, L50, F|201/201
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798875172
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Pelipper|Protect|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Pelipper
+|-activate|p1a: Pelipper|move: Protect
+|move|p2a: Floette|Moonblast|p1a: Pelipper
+|-activate|p1a: Pelipper|move: Protect
+|move|p1b: Golisopod|Iron Head|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|49/181
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798875176
+|switch|p2b: Rillaboom|Rillaboom, L50, M|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Floette|Moonblast|p1a: Pelipper
+|-enditem|p1a: Pelipper|Focus Sash
+|-damage|p1a: Pelipper|1/100
+|move|p1a: Pelipper|Weather Ball|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|146/198
+|move|p1b: Golisopod|Iron Head|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|158/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798875178
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798875183
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|move|p1a: Pelipper|Protect|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|95/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Sneasler|Close Combat|p1a: Pelipper
+|-activate|p1a: Pelipper|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|170/198|[from] Grassy Terrain
+|-heal|p1b: Archaludon|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798875187
+|move|p2b: Rillaboom|Grassy Glide|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|move|p2a: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|38/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Sneasler
+|-damage|p2a: Sneasler|22/187
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Sneasler|33/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|182/198|[from] Grassy Terrain
+|-heal|p1b: Archaludon|44/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798875188
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|turn|5
+|
+|t:|1798875192
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2b: Rillaboom|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|22/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|none
+|-heal|p2a: Sneasler|44/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|194/198|[from] Grassy Terrain
+|-heal|p1b: Archaludon|28/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798875196
+|switch|p2b: Incineroar|Incineroar, L50, F|201/201
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Sneasler|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p1a: Golisopod|Leech Life|p2b: Incineroar
+|-damage|p2b: Incineroar|114/201
+|
+|-heal|p2a: Sneasler|55/187|[from] Grassy Terrain
+|-heal|p2b: Incineroar|126/201|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798875200
+|switch|p2b: Rillaboom|Rillaboom, L50, M|194/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|72/100
+|move|p1b: Basculegion|Wave Crash|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|125/198
+|-damage|p1b: Basculegion|60/100|[from] Recoil
+|move|p1a: Golisopod|Leech Life|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p2a: Sneasler|66/187|[from] Grassy Terrain
+|-heal|p1b: Basculegion|66/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798875200
+|switch|p2b: Incineroar|Incineroar, L50, F|126/201
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|8
+|
+|t:|1798875204
+|switch|p1b: Archaludon|Archaludon, L50, M|28/100
+|move|p1a: Golisopod|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|42/187
+|move|p2a: Sneasler|Dire Claw|p1b: Archaludon
+|-immune|p1b: Archaludon
+|move|p2b: Incineroar|Throat Chop|p1b: Archaludon
+|-damage|p1b: Archaludon|3/100
+|-start|p1b: Archaludon|Throat Chop|[silent]
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-heal|p2a: Sneasler|53/187|[from] Grassy Terrain
+|-heal|p1b: Archaludon|9/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|138/201|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798875208
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p1b: Archaludon|Flash Cannon|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Incineroar|Throat Chop|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-heal|p2a: Sneasler|64/187|[from] Grassy Terrain
+|-heal|p1b: Archaludon|15/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|150/201|[from] Grassy Terrain
+|-end|p1b: Archaludon|Throat Chop|[silent]
+|upkeep
+|turn|10
+|
+|t:|1798875211
+|switch|p1b: Basculegion|Basculegion, L50, M|66/100
+|move|p2a: Sneasler|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p2b: Incineroar|Flare Blitz|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|-damage|p2b: Incineroar|90/201|[from] Recoil
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|140/201|[from] item: Sitrus Berry
+|
+|-heal|p2a: Sneasler|75/187|[from] Grassy Terrain
+|-heal|p1b: Basculegion|72/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|152/201|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798875212
+|switch|p1a: Archaludon|Archaludon, L50, M|15/100
+|turn|11
+|
+|t:|1798875214
+|move|p2a: Sneasler|Rock Slide|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|8/100
+|-damage|p1b: Basculegion|46/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Basculegion|Wave Crash|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-crit|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1b: Basculegion|21/100|[from] Recoil
+|move|p1a: Archaludon|Dragon Pulse|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent
