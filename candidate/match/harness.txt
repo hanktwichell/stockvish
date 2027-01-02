@@ -1,0 +1,22 @@
+# The harness each build and opponent plays through (harness.py: first 8 of one sha256 over what its player can load from its own folder). Written by hand on Jan 2, 2027, computed twice: from the folders that played our games, and from the commits and patches alone. The same on every machine and in every folder.
+# A program's sum doesn't show a changed harness: g6 and g6t are one program file. Whoever plays or reads a counted game asks for both.
+g3 00070c1b v1.6 and garchomp.patch (g3p too)
+g4 5fc7ff68 g4.patch
+g6 5fc7ff68 g6.patch: the same harness as g4's
+g5 0deeb967 g5.patch: g4's and the reader's part
+g7 0deeb967 g7.patch: the same as g5's
+g4t c15b6b64 g4.patch and told.patch
+g6t c15b6b64 g6.patch and told.patch
+g5t a68b4db0 g5.patch and told.patch
+g7t a68b4db0 g7.patch and told.patch
+v16 1818fa42 Salamence v1.6, 8b0896f8a
+d1141 7f6a82f0 Dragonite v1.14.1, 669ed34fa
+d115 ca509c3f Dragonite v1.15, 30ceec1c2
+t113 ca509c3f Tyranitar v1.13, b259b8a74: the same harness as Dragonite v1.15's
+m03 969c45ad Metagross v0.3, 54f7c92e6
+m02 ff01fa73 Metagross v0.2, 7c52c5f27 (also the referee, and the harness of the human-like and the rule-based player)
+d18 72d81ab0 Dragonite v1.8, 47d7aeb9d
+t18 72d81ab0 Tyranitar v1.8, dd9890511
+t19 72d81ab0 Tyranitar v1.9, a47ea9f04 (Tyranitar v1.10 plays through it in the reader's deciding match)
+s13 10ad51cc Salamence v1.3, c281c1019 (the players with a habit too)
+d112 80d675e8 Dragonite v1.12, c4dcef458

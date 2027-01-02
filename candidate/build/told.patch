@@ -1,0 +1,159 @@
+diff --git a/engine/harness/engine_player.js b/engine/harness/engine_player.js
+index 3085b67..e831d7d 100644
+--- a/engine/harness/engine_player.js
++++ b/engine/harness/engine_player.js
+@@ -84,6 +84,7 @@ const path = require('path');
+ const readline = require('readline');
+ const {StateBuilder} = require('./state');
+ const {perSlot, jointOk, hiddenRejection} = require('./lib/choices');
++const {Told} = require('./lib/told');
+ 
+ const REPO = path.join(__dirname, '..');
+ 
+@@ -570,6 +571,13 @@ function enginePlayer(o = {}) {
+     const trapped = hiddenRejection(ctx.error);
+     if (trapped) stats.trapped = (stats.trapped || 0) + 1;
+     m.again = trapped && o.again !== undefined;
++    if (!m.random) {
++      // what Showdown has refused once, or must refuse by what we have seen, isn't tried again (lib/told.js)
++      const tr = m.sb.update(), foe = ctx.side === 'p1' ? 'p2' : 'p1';
++      m.told ||= new Told();
++      if (trapped) m.told.refused(request, tr, foe);
++      request = m.told.mark(request, tr, foe, m.mode === 'ots' ? ctx.oppSheet || [] : []);
++    }
+     if (ctx.error && !trapped) {
+       why = 'rejected by Showdown: ' + ctx.error;
+       stats.rejected++;
+diff --git a/engine/harness/lib/told.js b/engine/harness/lib/told.js
+new file mode 100644
+index 0000000..8b9737d
+--- /dev/null
++++ b/engine/harness/lib/told.js
+@@ -0,0 +1,58 @@
++'use strict';
++// What Showdown keeps from our last active Pokémon although we can know it. A move sealed by Imprison, or a trap by an ability nobody has seen, is not shown in its request (sim/pokemon.ts: "Information should be restricted for the last active Pokémon"); the choice is refused instead, and the next turn's request is silent again. So we remember, and mark in our copy of the request what is certain, as Showdown marks it after a refusal:
++//   - a move the sealing Pokémon has: shown by itself, read on its open sheet, or learned from a refusal;
++//   - a switch refused for a trap, for the same Pokémon of ours as long as the same opponents stand there.
++// Only where Showdown's own request says that such a thing is in force (maybeDisabled, maybeTrapped). Nothing is marked if no move would be left: then it is Struggle, which Showdown takes as any move.
++const {toID} = require('./sd');
++
++const seals = m => m && m.slot !== null && !m.fainted && m.volatiles.imprison && !m.volatiles.transform;
++const here = (tracker, foe) => tracker.sides[foe].mons.filter(m => m.slot !== null && !m.fainted);
++
++class Told {
++  constructor() {
++    this.asked = [];    // per slot of the last request, as we had marked it: {mon, off: [move ids], trapped}
++    this.seals = [];    // {by: [their Pokémon], moves: [ids]}: one of `by` has these moves (with one in `by`: it has)
++    this.traps = [];    // {mon: ours, by: [their Pokémon]}
++  }
++
++  /** Showdown refused our last choice for something hidden, and `request` now says what: whatever is off now and wasn't before. */
++  refused(request, tracker, foe) {
++    (request.active || []).forEach((act, slot) => {
++      const was = this.asked[slot], mon = request.side.pokemon[slot];
++      if (!was || !act || !mon || was.mon !== mon.ident) return;
++      const off = act.moves.filter(m => m.disabled && !was.off.includes(toID(m.id))).map(m => toID(m.id));
++      const by = here(tracker, foe).filter(seals);
++      if (off.length && by.length) this.seals.push({by, moves: off});
++      if (act.trapped && !was.trapped) this.traps.push({mon: mon.ident, by: here(tracker, foe)});
++    });
++  }
++
++  /** `request`, or a copy of it with what we know marked. sheet: the opponent's open sheet, or []. */
++  mark(request, tracker, foe, sheet = []) {
++    if (!request.active || request.forceSwitch || request.teamPreview) return request;
++    const there = here(tracker, foe), by = there.filter(seals);
++    const has = new Set(by.flatMap(m => {
++      const set = sheet.find(x => (x.name || x.species) === m.name) || sheet.find(x => toID(x.species) === toID(m.baseSpecies));
++      return [...m.moves, ...(set && set.moves || [])].map(toID);
++    }));
++    for (const s of this.seals) if (s.by.every(m => by.includes(m))) s.moves.forEach(x => has.add(x));
++    let changed = false;
++    const active = request.active.map((act, slot) => {
++      if (!act) return act;
++      let out = act;
++      const mon = request.side.pokemon[slot];
++      if (act.maybeDisabled && act.moves.some(m => !m.disabled && !has.has(toID(m.id)))) {
++        const moves = act.moves.map(m => !m.disabled && has.has(toID(m.id)) ? {...m, disabled: true} : m);
++        if (moves.some((m, i) => m !== act.moves[i])) out = {...out, moves};
++      }
++      if (act.maybeTrapped && !act.trapped && this.traps.some(t => t.mon === mon.ident && t.by.length === there.length && t.by.every(m => there.includes(m)))) out = {...out, trapped: true};
++      if (out !== act) changed = true;
++      return out;
++    });
++    const r = changed ? {...request, active} : request;
++    this.asked = r.active.map((act, slot) => act && {mon: request.side.pokemon[slot].ident, off: act.moves.filter(m => m.disabled).map(m => toID(m.id)), trapped: !!act.trapped});
++    return r;
++  }
++}
++
++module.exports = {Told};
+diff --git a/engine/harness/test/engine_player.test.js b/engine/harness/test/engine_player.test.js
+index 8cca6e6..8f2d128 100644
+--- a/engine/harness/test/engine_player.test.js
++++ b/engine/harness/test/engine_player.test.js
+@@ -258,7 +258,7 @@ test('a move Imprison seals is asked of the engine again, not left to the fallba
+     return act && !act.trapped && act.moves.some(m => m.id === 'imprison' && !m.disabled) && !ctx.memo.used &&
+       request.side.pokemon[0].ident.includes(user.species) ? (ctx.memo.used = true, c.replace(/^[^,]+/, 'move imprison')) : c;
+   };
+-  const A = makePlayer('stub:20:ots');
++  const A = makePlayer('stub:20:cts');
+   // on the right: Showdown shows a sealed move as disabled on the left, and hides it on the last active Pokemon
+   const lead = {...A, stats: A.stats, choose: (request, ctx) => request.teamPreview ? 'team 2134' : A.choose(request, ctx)};
+   let sealed = 0;
+@@ -274,6 +274,55 @@ test('a move Imprison seals is asked of the engine again, not left to the fallba
+   assert.strictEqual(st.rejected + st.fallbacks, 0, JSON.stringify(st));
+ });
+ 
++test('what Showdown refused once, or must refuse by the open sheet, is not tried again', async () => {
++  const sets = teams.flatMap(t => t.sets), base = s => s.species.split('-')[0];
++  const users = sets.filter(s => s.moves.includes('Imprison'));
++  const imprison = (request, ctx) => {
++    if (request.teamPreview) return 'team 1234';
++    const c = randomChoice(request, ctx.rng), act = request.active && request.active[0];
++    return act && !act.trapped && act.moves.some(m => m.id === 'imprison' && !m.disabled) && !ctx.memo.used ? (ctx.memo.used = true, c.replace(/^[^,]+/, 'move imprison')) : c;
++  };
++  for (const mode of ['ots', 'cts']) {
++    const A = makePlayer('stub:20:' + mode);
++    const right = {...A, stats: A.stats, choose: (request, ctx) => request.teamPreview ? 'team 2134' : A.choose(request, ctx)};
++    let first = 0, again = 0;
++    for (let g = 0; g < 16; g++) {
++      const user = users[g % users.length], rest = teams.find(t => !t.sets.some(s => base(s) === base(user))).sets.slice(0, 5);
++      const ours = {...user, moves: [...new Set([...user.moves.filter(m => m !== 'Imprison').slice(0, 2), 'Trick Room', 'Psychic', 'Protect'])].slice(0, 4)};
++      const res = await runBattle({seed: 'told' + g, p1: {name: 'A', team: [ours, ...rest], player: right}, p2: {name: 'B', team: [user, ...rest], player: imprison}});
++      const seen = new Set();
++      for (const e of res.errors.filter(e => e.side === 'p1')) { assert.ok(/is disabled/.test(e.error), e.error); if (seen.has(e.error)) again++; else first++; seen.add(e.error); }
++    }
++    const st = A.stats;
++    if (A.close) await A.close();
++    assert.strictEqual(st.rejected + st.fallbacks + st.illegal + st.corrected, 0, JSON.stringify(st));
++    assert.strictEqual(again, 0, mode);
++    if (mode === 'ots') assert.strictEqual(first, 0); else assert.ok(first > 0, 'no sealed move came up');
++  }
++});
++
++test('a hidden trap is remembered while the same Pokemon stand there; nothing is marked where Showdown says nothing is hidden', () => {
++  const {Told} = require('../lib/told');
++  const foe = (name, x = {}) => ({name, species: name, baseSpecies: name, slot: 0, fainted: false, moves: [], volatiles: {}, ...x});
++  const a = foe('Gothitelle'), b = foe('Farigiraf', {slot: 1}), c = foe('Incineroar', {slot: null});
++  const tr = {sides: {p2: {mons: [a, b, c]}}}, t = new Told();
++  const req = (x = {}) => ({side: sideOf(['100/100', '100/100', '100/100', '100/100']), active: [free(), {...free(), ...x}]});
++  const q = req({maybeTrapped: true});
++  assert.strictEqual(t.mark(q, tr, 'p2'), q);
++  t.refused(req({trapped: true}), tr, 'p2');
++  assert.strictEqual(t.mark(req({maybeTrapped: true}), tr, 'p2').active[1].trapped, true);
++  assert.strictEqual(t.mark(req({maybeTrapped: true}), tr, 'p2').active[0].trapped, undefined);
++  assert.strictEqual(t.mark(req(), tr, 'p2').active[1].trapped, undefined);      // Showdown says: no trap
++  a.slot = null; c.slot = 0;
++  assert.strictEqual(t.mark(req({maybeTrapped: true}), tr, 'p2').active[1].trapped, undefined);
++  // a seal: shown moves only, and never the last one
++  b.moves = ['m2']; b.volatiles.imprison = {};
++  assert.deepStrictEqual(t.mark(req({maybeDisabled: true}), tr, 'p2').active[1].moves.map(m => m.disabled), [false, true, false, false]);
++  assert.deepStrictEqual(t.mark(req(), tr, 'p2').active[1].moves.map(m => m.disabled), [false, false, false, false]);
++  b.moves = ['m1', 'm2', 'm3', 'm4'];
++  assert.deepStrictEqual(t.mark(req({maybeDisabled: true}), tr, 'p2').active[1].moves.map(m => m.disabled), [false, false, false, false]);
++});
++
+ const enginePath = defaultEnginePath();
+ test('real engine smoke match (skipped unless target/release/engine is built)',
+   {skip: !fs.existsSync(enginePath) && `no engine binary at ${enginePath}`}, async () => {
