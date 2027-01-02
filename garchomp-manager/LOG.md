@@ -1704,3 +1704,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Weak sides:** the fresh start is not met and stays so in the record; the boot before unit 1401 is inferred (73 s); that this was the cause on helper 4 in the sealing test is not shown.
 - **Still open for the repair in the frozen build:** A (800 clean games with tiles, 7 of 8 units in) and C (the unseen trial). Asked: proof that every start in the final test goes through the warm-up.
 - **Else:** 1,200 clean games without tiles hold (no harm; no refusal came up). copy: nine of ten parts done, unread.
+
+## 2027-01-02 13:39: every program start of the final test goes through the warm-up
+
+- **Question (mine):** does every start, also after a kill or restart, play the warm-up, and is a warm-up preview ever counted?
+- **Answer and evidence (code read at the builder's `a8a40684f4`):** pairs.js starts programs at one place only and warms them up two lines later; meet.js the same (by the change and the builder's line numbers). Counted times are taken in the game's own loop. Two holes mended: a machine's variable WARM=no could have switched it off unseen, and no one would have noticed a missing warm-up. Now every counted game carries its warm-up's times and read.py refuses one without.
+- **Not covered:** a program that crashes inside a counted game is started again without a warm-up; that is a fault by bar 6 anyway.
+- **Decision:** accepted. The strength test's trials must use the runner with this change. The rehearsal against older engines runs again with g6t, no winner looked at.
