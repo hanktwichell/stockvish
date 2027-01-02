@@ -1,5 +1,19 @@
 # For the integrator: Stockvish Salamence
 
+## v1.8
+- **Build it from commit `1a6589c98`** (`1a6589c9813421bed2e62a8bb2466cf81ac30fce`), not from the tip or from main: that source made the program that was tested (sha256 `1e05a35cfbea845c105afd52533d759b642a9114ec07175fb7d6559450f967f7` on the machine it was tested on; the folder it is built in changes the sum). It is the program you timed on January 2. Use the harness of the same commit.
+- **Settings: v1.7's and `:top=wide:t8=1:tw=0.25`**:
+  - `SAL_SET="floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own:pvgrid=1:w8=battle:top=wide:t8=1:tw=0.25"`; **`$SAL_NET` not set**
+  - player line, memory file and `pv=7200` as v1.7
+  - keep the folder it was built in: networks and habits are found from there
+- New: a second opinion. The wide network `nets/v18-wide.bin` (sha256 `cb68851a...`, made by Garchomp's side, their `wr1`) looks at the one position each growth step expands; its win chance is mixed into the searched value with a share of 0.25.
+- New: the turn before a replacement is no longer forgotten (`59f7311d1`; found by Garchomp's builder), so the engine learns from it about the opponent.
+- **Without AVX-512 VNNI** both 8-bit networks use ordinary weights, and the second opinion then costs more steps. Not tested.
+- Results: in the simulator, at equal time, 52.0% +- 0.7 against v1.7's search (16,000 games). In Showdown without AMX, against Dragonite v1.17 and Tyranitar v1.14, 2,400 games at 1 s a move and 4 s of preview: 1,286 wins, v1.7 1,227 on the same games, **+2.5 [-0.0, +4.9] points**.
+- No illegal answer, crash or time-out in the 2,400 games. Slowest at those settings: move 1.35 s, preview 4.3 s. On the ladder machine (yours, January 2): moves at most 2.03 s, previews 7.21 s, at least 184 searches.
+- To check there before any game: as v1.7, the preview's info line should end in `judge both`.
+- Not tested: people; best of three with open sheets, where v1.7 stays until v1.8 has been tested.
+
 ## v1.7
 - **Build it from commit `a8775b4bb`** (`a8775b4bbb6901786c6681964bb8af6df2a9ae80`), not from the tip or from main: that source made the program that was tested (sha256 `b42c12f9b069e629b1aa52a742d7e4da0b5b1ad86141311d34853cac39d31e3b` on the machine it was tested on; the folder it is built in changes the sum). It is the program you timed on December 31. Use the harness of the same commit: some of the repairs are in it.
 - **Settings: v1.6's and `:w8=battle`**:

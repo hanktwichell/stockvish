@@ -1004,3 +1004,14 @@ The owner, Jan 1: "keep going until v1.8 is built and tested". **The idea:** at 
 **v1.8's candidate timed on the ladder machine** (integrator, 04:50 UTC, Jan 2; one pass beside live games): 38 positions at 2 s, median 1.99 s, slowest 2.03 s (v1.7 1.98 and 2.00); six previews at `pv=7200`, slowest 7.21 s, at least 184 searches. Steps of a move 3,572 against v1.7's 3,996 with tiles (11% fewer), 3,572 against 4,136 without (14%); the deciding test allowed 8.5%.
 
 **An Imprison refusal that the harness forgets** (Garchomp's builder, 07:56 UTC, Jan 2; not checked here): a move sealed by Imprison isn't shown in the request of the right-hand Pokémon, Showdown refuses it, and `engine_player.js` can try it again next turn. 5 of 118,805 games, no strength lost that can be seen. Their repair, harness only: `candidate/build/told.patch` at `00a83acd8f`. For the next version, not v1.8: its match is running with the harness as it is. By the match's rule such a refusal is no fault of the candidate's own, as the request doesn't show the reason; v1.7 has the same harness.
+
+**v1.8's match: passed** (14:05 UTC, Jan 2; all 4,800 games, read once). The candidate `1a6589c98` won 1,286 of 2,400 and v1.7 1,227 on the same games: **+2.46 [-0.00, +4.92] points**, the interval just touching zero. By the rule (at least as many wins, no fault of its own) **`1a6589c98` is Salamence v1.8**.
+
+| Opponent | v1.8 | v1.7 | Difference |
+|---|---|---|---|
+| Dragonite v1.17 | 649-551, 54.1 [51.4, 56.8] | 602-598, 50.2 [47.6, 52.7] | +3.9 [+0.4, +7.5] |
+| Tyranitar v1.14 | 637-563, 53.1 [50.6, 55.5] | 625-575, 52.1 [49.6, 54.6] | +1.0 [-2.4, +4.4] |
+
+No trouble on either side in any of the 4,800 games. Slowest move 1.35 s, preview 4.3 s. With the simulator's 52.0 +- 0.7 it is the better engine in two separate tests; part of the Showdown difference may be the repair, which the simulator doesn't have. The brief's 65% stays far off against the newest versions.
+
+**Versus: v1.7 against Metagross v0.6, closed sheets** (14:01 UTC, Jan 2; `versus/results/metagross32`, not recounted): 1,362-888, 60.5 +- 2.3, without tiles, no fallback. Elo 1942 +- 21.

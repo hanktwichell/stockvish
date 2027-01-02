@@ -43,6 +43,16 @@ interval above 60%, over 2,000 games. Only Dragonite v1.5 reaches 65%, and over 
 the opponent didn't help v1.0 (736 of 1,200 against 738 of the same games without). Dragonite v1.7 and Tyranitar v1.6 played their
 ladder settings, with their memory of earlier games.
 
+On 228 more locked teams, drawn afresh for v1.8, same conditions, 1,200 games each:
+
+| Opponent | v1.7 won-lost | Score | v1.8 won-lost | Score | Interval |
+|---|---|---|---|---|---|
+| Dragonite v1.17 | 602-598 | 50.2% | 649-551 | **54.1%** | 51.4-56.8 |
+| Tyranitar v1.14 | 625-575 | 52.1% | 637-563 | **53.1%** | 50.6-55.5 |
+
+**v1.8** asks the wide network for a second opinion on the position each step of the search expands (`top=wide:t8=1:tw=0.25`; the network is from Garchomp's side), and no
+longer forgets the turn before a replacement. Against v1.7 on the same games +2.5 [-0.0, +4.9] points; in the simulator 52.0% +- 0.7.
+
 **v1.7** has a stronger battle network, eight more rounds of self-play from ours, trained by Garchomp's builder; it runs in 8 bits (`w8=battle`), which gives
 about an eighth more steps. In the simulator it beats v1.6's with 51.5% +- 0.65 (16,000 games). It also takes over Dragonite's repairs of the shared rules and of the
 reading of Showdown's state, and Garchomp's of two rare illegal answers. In the 2,400 Showdown games above it won 1,345 and v1.6 1,339: +0.3 +- 2.6 points,
@@ -100,7 +110,7 @@ expect less of it against someone met for the first time. Where the same two tea
 Build with the machine's own instructions, or it is several times slower: `RUSTFLAGS="-C target-cpu=native" cargo build --release`.
 `target/release/salamence-engine` speaks the command protocol of `engine/docs/ARCHITECTURE.md`, so the harness plays it with
 `eng:2000:cts:pv=8000:ad:mem=FILE:by=salamence:mw=0.9/8@0.8:own:op:bk:tp=TEAMS:path=.../salamence-engine` and
-`SAL_SET=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own` (v1.5, v1.6 on a machine with AMX; v1.6 without AMX adds `:pvgrid=1`; v1.7 adds `:pvgrid=1:w8=battle`). `$SAL_NET`: another network than `nets/v17-battle.bin`; `$SAL_SET`:
+`SAL_SET=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own` (v1.5, v1.6 on a machine with AMX; v1.6 without AMX adds `:pvgrid=1`; v1.7 adds `:pvgrid=1:w8=battle`; v1.8 adds `:pvgrid=1:w8=battle:top=wide:t8=1:tw=0.25`). `$SAL_NET`: another network than `nets/v17-battle.bin`; `$SAL_SET`:
 settings as `key=value:key=value` (`src/player.rs`; also `worlds=`, `pworlds=`). It uses one core.
 `mem=FILE:by=salamence:mw=0.9/8@0.8:own:op:bk` is the memory of opponents, one file for all of them, kept by the harness and shared with our other engines; `past=0` and `mend=0` in `$SAL_SET`
 turn off the engine's use of it and the mending of guesses. On the ladder the file holds names: never in the repository.
