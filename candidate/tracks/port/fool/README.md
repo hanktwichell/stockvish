@@ -22,6 +22,10 @@ Track 1's page named 20,000 games a side as a proposal. The exploiters search fi
 
 **Expected:** the copy +0.5 (-2 to +4), the student -1 (-4 to +3). Odds that both hold: 75%.
 
+**`copy`, read on Jan 2, 14:31:** +1.88 ± 1.42 [+0.45, +3.30], holds by 0.12; a real loss. Recounted by the manager. Always said together with the reader's gain: "An opponent who owns an exact copy of it gains 1.9 ± 1.4 points more; the limit set beforehand was 2."
+
+**Belief for `student`, written after `copy`'s score and before `student`'s first game (Jan 2, 14:38):** 0 (-3 to +3.5), up from -1, because `copy` came out 1.4 above its belief. Odds of holding: 82%. Why not worse: the student has no access to what the reader learned, its counted games are 101 to 200, and `copy`'s loss sat in games 1 to 25. Why not better: it is told its victim's exact choice after every turn, and the reader is a habit one can learn. Nothing in the reader is changed by what `copy` showed.
+
 **When:** after the real test, which costs a third as much and is likelier to end the road; before the deciding match.
 
 **What they can't show:** anything about an exploiter who knows how the reader learns and plans games ahead to mislead it. Neither of the two does that: the copy only uses what the reader would play *now*. And it is the simulator at fixed steps, not Showdown with a clock.

@@ -304,3 +304,8 @@ Asked at 13:33, after the list of all 1,912 recorded starts of the old harness a
 - **Said openly beside it:** the fresh cold start stays not met by its own rule (915 and 925 ms, needed 1,000); the boot before unit 1401 is inferred, not recorded; it isn't shown that this is what happened on helper 4 in the sealing test.
 - **For the final test:** every start of a program goes through the warm-up, and its previews are never counted. Checked; two holes closed (`a8a40684f4`): the switch `WARM=no` is dropped by the runners, and `read.py` refuses a counted game whose programs show no warm-up.
 - Still open for the repair in the frozen build: A and C.
+
+## Jan 2, 14:32: `copy` holds, narrowly; `student` goes (the manager)
+- **Evidence:** the exact copy's points against the reader less those against its twin: +1.88 ± 1.42 [+0.45, +3.30], needed at most +2 in the middle; raw `d44fc504c4`, read once at 14:31, recounted by the builder and the manager (all 20 files equal to the ten machines' branches, every game once).
+- **Not "no loss":** the whole interval is above zero. **Always said with the reader's gain:** "An opponent who owns an exact copy of it gains 1.9 ± 1.4 points more; the limit set beforehand was 2." The upper end is under 4, so the sentence with "may give away up to" isn't required.
+- **What:** `student` by the same rule, one look when all 80 runs are in, the manager's recount after it; parts 2, 6 and 8 in halves as in `76e4c0fb3b`; `second1` keeps tracks 3, 4 and 5 until it is done. Nothing in the reader is tuned on what `copy` showed (most of the loss in games 1 to 25). The builder's beliefs for `student` and the deciding match were written before `student`'s first game.
