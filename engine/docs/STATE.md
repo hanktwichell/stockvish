@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-02 16:30 UTC
+Updated: 2027-01-02 21:05 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -42,6 +42,10 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 
+- **d-00's member search is done (2027-01-02 21:05 UTC); its team goes to the real search.** `t2/` (races=4, picks made against d-00) took Regidrago @ Dragon Fang for Raichu (+2.5 ±1.3), Talonflame @ Sharp Beak for Glimmora (+2.4 ±1.2), Rillaboom @ Assault Vest for Ninetales-Alola (+1.6 ±1.1); round 4 found nothing. Check on 16,000 games each: 76.3 -> 85.3% (+9.0 ±0.8; people's lists +0.7 ±1.6, ladder regulars +11.2 ±0.9).
+  Two cautions: the fast search is not the ladder's, and the regulars' fours are those brought against d-00, which three new members would change; almost all the gain is there, next to none against people's lists.
+  **Running:** `/home/user/cache/v14/f6/t3/go.sh` (1,200 games each, seeds 7601-7606, resumes by seed, done file `t3/done`, about 3.5 h): the three-swap team, then Regidrago alone, each with the picks made against d-00 (d-00 itself 65.2 ±2.7) and with the pooled picks (d-00 57.4, new Team S 66.9, Golisopod 73.8).
+  Set beforehand: a team goes on to an engine match and the owner's question only if it beats d-00 with both sets of picks, intervals above 0.
 - **Explained: the reversal is the opponents' picks (2027-01-02 16:30 UTC).** Real search, 1,200 games a team, the same opponents and dice:
 
   | Team | picks pooled over all our teams | picks made against this very team | ladder, v1.16 and v1.17 |
