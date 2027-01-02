@@ -4227,3 +4227,6 @@ Somebody who plays like Metagross's search for three games and from then on copi
 - **01:55. The deciding match has its page too** (`decide/WHO.md`): helpers 1 to 8 and tracks 2 to 6, six or seven pairs each, half against either engine, every command. Nothing ordered; it still needs the real test, both tests against fooling, `g4`'s strength test and the manager's go.
 
 - **02:13. The resumed draw works** (machine 0's gap, 02:12, a date without events): broken on purpose after the stores were there, started again, the same commit of main (`58bc721625`) and 8,079 known sixes; a third start is refused. Nothing counted. Machine 0: unit 2058 clean, 5,400 games without a fault, goes on at 2059. `STATE.md` brought up to date.
+
+
+**03:17, real test and trial.** Track 6 (part 9) reported ALL DONE at 03:14: four runs in both arms, no restart, no void file, nothing opened; it is back at the fault search. At 03:16 the other nine were in their third of four runs, all copies fresh. The eight helpers have their order for the trial of `g4`'s strength test (`strength2try`, two units of four games each, commit `1eb33bb4de`, [STRENGTH_G4_WHO.md](STRENGTH_G4_WHO.md)): each begins only when its part of the real test is done and reported, checks the program's sum before it goes on, looks at no winner, then returns to the fault search.
