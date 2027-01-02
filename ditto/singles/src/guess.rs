@@ -69,7 +69,7 @@ fn unlike(s: SpeciesId, shown: SpeciesId) -> u32 {
     (x.types != y.types) as u32 * 4 + (x.base_stats != y.base_stats) as u32 * 2 + (x.abilities != y.abilities) as u32
 }
 /// How well a set agrees with what was shown: 0 is in full, each fact against it counts one or more.
-fn against(s: &RandomSet, m: &MonView, not: u8) -> u32 {
+pub fn against(s: &RandomSet, m: &MonView, not: u8) -> u32 {
     let mut n = 0; for u in m.moves.iter() { if !s.moves.contains(&u.id) { n += 4 } }
     if let Some(i) = m.own_item.of(m.item) { if s.item != Some(i) { n += 3 } } else if m.item == ItemState::NoItem && s.item.is_some() { n += 3 }
     if let Some(a) = m.base_ability.known() { if s.ability != a { n += 2 } } if let Some(t) = m.tera_type { if s.tera_type != t { n += 2 } }
