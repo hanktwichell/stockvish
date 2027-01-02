@@ -5,6 +5,7 @@ Written Jan 1, 23:38 UTC, before any score of `switcher2` and before its own fir
 | Part | Machine | Against | Runs |
 |---|---|---|---|
 | 0 | ~~track 1~~ **track 3**, with `ZERO=3` | Metagross's search, n76 | 0 to 3 |
+| 0 | track 3 | the same | the same | the same | cda8300f | 7822c57b (processor model 207) |
 | 1 | helper 1 | Salamence's search, a64 | 0 to 3 |
 | 2 | helper 2 | Metagross's | 4 to 7 |
 | 3 | helper 3 | Salamence's | 4 to 7 |
@@ -62,3 +63,5 @@ Four runs of 100 games in both arms: 800 games a machine, about 3.5 hours with t
 | 7 | helper 7 | the same | the same | the same | 2c2552c8 | ef523eb8 (processor model 167) |
 | 8 | helper 8 | the same | the same | the same | 2c2552c8 | 3b2f5ba4 (processor model 207) |
 | 9 | track 6 | the same | the same | the same | cc272384 | 3b2f5ba4 (processor model 207) |
+
+**All ten are one test** (complete Jan 2, 00:55, before the look): the same Showdown, the same Metagross commit, teams and book everywhere, nothing changed in either tree. Our `g5` has three sums, and they go with folder and processor: `/root/swarm/vs` on processor model 167 (helpers 1 and 7) `ef523eb8`, on model 207 (helpers 3 and 8, track 6) `3b2f5ba4`; `/root/realrun/vs` on model 207 (track 3, helper 2 by its sum) `7822c57b`. Helpers 4, 5 and 6 answered before the line named the processor; their sums are two of these three. Metagross's program was built on earlier days, sometimes on another processor, since these machines are moved now and then; it is the same commit and both arms of a run meet the same file.
