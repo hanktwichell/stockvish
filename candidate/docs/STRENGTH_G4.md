@@ -2,6 +2,8 @@
 
 **Why again.** The first test was won by `0afe0c6af` (50.78 ± 0.68) and carried over to `g3`. `g4` is `g3` with six repairs of what the search believes. They did no harm in 16,000 games (50.29 ± 0.69), and no gain is shown. `g4` takes `g3`'s place as the candidate only if it wins this test. It is the second try against Salamence v1.6, so it counts **at 99%**.
 
+**Who plays it, added on Jan 2 before the draw, before any game of `g6` and before any score of it** (the manager, 04:39 UTC): there is only one draw of fresh teams and only one test. **If `g6`** (`g4` with the second opinion, [`SECOND_OPINION.md`](SECOND_OPINION.md)) **has won its match against `g4` and been recounted in time for a start by Jan 4, 15:00 UTC, `g6` plays this test in `g4`'s place,** with everything else in this page unchanged: 16,000 games, 99%, Salamence v1.6, the same teams, the same seeds. **If `g6` is dropped, late, or stopped by a fault, `g4` plays it as written.** The test waits for that result; the draw doesn't (Jan 3, just after 00:00). Whichever plays, no second test follows with the other one. If `g6` plays and misses, `g3` stays the candidate as below.
+
 **Bad news first:** if `g4` is as strong as the first test says of `g3`, it passes only about 4 times in 10. Missing it wouldn't show that `g4` is worse; it would only keep `g3` the candidate.
 
 | | |
