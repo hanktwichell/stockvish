@@ -1670,3 +1670,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2027-01-02 08:24: round
 - `second1` and `copy` run on all their machines, no failure reported; the final test's reader tried by me on made-up results, all as it must. `final5.txt` isn't on main.
 - **Ladder:** the integrator notes that Garchomp had no game from 03:26 to at least 07:29 UTC: at quiet hours Showdown doesn't pair the same two players twice running and there is hardly a second opponent. Not a fault; nothing to do (best of three would end the wait, but that is the owner's to allow and not needed).
+
+## 2027-01-02 09:30: rehearsal of the final test against older engines
+
+- **Question:** do the final test's runners and its reader work from end to end, and did the two faults found touch the real test?
+- **Answer (builder):** everything ran against Salamence v1.3, Dragonite v1.12, Tyranitar v1.10 and Metagross v0.2, 112 counted games with g4t, no fault of ours, no refused choice. Two faults found, both only in the rehearsal's own switch.
+- **Evidence (read by me):** the change `3b9e2090c7`: in meet.sh the settings text was kept in the switch's own variable, in read.py the list of older engines was overwritten; with the switch off the old and new lines do the same, so the claim holds. Output `2664150d38`, rehearsal/pass2.txt: 347 + 314 + 58 = 719 moves of ours, 0 faults, slowest move 2.31 s, slowest preview 6.96 s, 4 void games, winners not shown.
+- **Not shown:** the four fixed opponents, a machine with tiles, the exact program files (the reader names this machine's file as unknown, as it must). That is for the one allowed trial, latest start Jan 5, 24:00 UTC.
+- **Decision:** rehearsal accepted. second1 (to about 21:00-22:00) and the fooling test copy (to about 11:30) go on.
