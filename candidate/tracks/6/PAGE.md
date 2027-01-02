@@ -27,11 +27,20 @@ A new session can take over from here. Rules: `candidate/tracks/README.md`, all 
 ## My own idea: ended, no
 400 steps a cell against 40: 50.30 ± 1.35 over 4,000 games, dropped by the rule above (`LOG.md`; result commit `f30b2b848`). The builder recounted and confirmed. Nothing is left to do on it.
 
-## What this machine does now (Jan 1, 23:20 UTC)
-**The fault search, below, running again since 23:17.** `switcher2` is over for this machine: part 9 `ALL DONE` at 22:30 (9,440 games an arm, in `candidate/tracks/1/raw/strangers/`; spare runs 4564 to 4719 included), and the 24 spare runs 2164 to 2187 for helper 4 done at 23:16 (`candidate/tracks/6/raw/spare/`, commit `e57b4b608`). Both reported to the builder; the hourly copy is stopped. Nothing of `switcher2` is left to run here. No score was opened.
+## What this machine does now (Jan 2, 00:45 UTC)
+**Part 9 of the reader's real test** (`candidate/tracks/port/real/WHO.md` on `claude/youthful-thompson-ap1qo2`; builder's start, 00:31), against Salamence's search, runs 16 to 19, 100 games each in both arms, about 3.5 hours, started 00:43. Runner brought in from `c89866a7a3` (commit `6166134c7`). Nothing else may compute beside it; nobody opens a game file.
 
-## The fault search (running)
-`g4` against itself; units 1601 to 1800; done and pushed unopened: **1601 to 1610**, all "0 with a fault, 0 only a hidden trap or seal". Next: 1611. Stop it with `touch /root/swarm/stop` ("cleanh: STOPPED before unit 1611"; the script removes the stop file when it starts). Worktree `/root/g4search`, detached at `79babcf769e4e315963d8720b8d3d0ac1a918449`:
+    VS=/root/swarm/vs setsid nohup bash candidate/tracks/port/real/real.sh 9 /root/realrun > /root/realrun.txt 2>&1 < /dev/null &
+    rm -f /root/hourly.stop; setsid nohup bash /root/hourly.sh track:6 "/root/realrun/real/sal/*.jsonl" "/root/realrun/real/sal/status.9.txt" > /root/hourly.txt 2>&1 < /dev/null &
+
+- `/root/realrun.txt` must say "sal part 9 starts, runs 16 to 19". `/root/hourly.sh` is `candidate/tracks/port/hourly.sh`; set `TRAIL` first.
+- After a restart the same two commands (finished games are kept). If `/root/swarm/vs` is gone, run without `VS=` and keep it so.
+- Message the builder at `FAILED`, at a stop, and at `ALL DONE`, never with a score. Then back to the fault search until the next word.
+- The runner commits and pushes the raw games after every run to `candidate/tracks/1/raw/real/`.
+- `switcher2` is over here (part 9 done Jan 1, 22:30, and 24 spare runs for helper 4, `e57b4b608`); the manager recounted it and it holds.
+
+## The fault search (stopped for the real test)
+`g4` against itself; units 1601 to 1800; done and pushed unopened: **1601 to 1614**, all "0 with a fault, 0 only a hidden trap or seal". Next: 1615. Stopped with `touch /root/swarm/stop` ("cleanh: STOPPED before unit 1615"; the script removes the stop file when it starts). Worktree `/root/g4search`, detached at `79babcf769e4e315963d8720b8d3d0ac1a918449`:
 
     cd /root/g4search && setsid nohup bash candidate/match/pairs.sh /root/swarm none cleanh 1601 1800 >> /root/swarm/out.txt 2>&1 < /dev/null &
 
@@ -43,7 +52,7 @@ Results in `/root/swarm/keep/`. About every two hours: copy new `cleanh.*.txz` (
 - Everything else (`/root/t1port`, `/root/t1work`, `/root/spare`) is rebuilt by the scripts or already on a branch.
 
 ## Finished for the builder on this machine
-Fault search units 1601 to 1610; part 9 of the drawer stage (Jan 1, 00:07), of `ceil1` (03:15), `ceil2` (04:42) `copy2` (12:51, with the spare runs 788 to 799 added at 09:16) and `switcher2` (22:30), and spare runs 2164 to 2187 for helper 4 (23:16). The old form's copy stage was stopped at the builder's order and is unread.
+Fault search units 1601 to 1614; part 9 of the drawer stage (Jan 1, 00:07), of `ceil1` (03:15), `ceil2` (04:42) `copy2` (12:51, with the spare runs 788 to 799 added at 09:16) and `switcher2` (22:30), and spare runs 2164 to 2187 for helper 4 (23:16). The old form's copy stage was stopped at the builder's order and is unread.
 
 ## To know
 Some of my commits up to `680450fab` name an AI model in their closing line, and so do the commits `run.sh` makes itself; the rules forbid that. My own new commits don't. Nothing was rewritten.
