@@ -51,7 +51,7 @@ On 228 more locked teams, drawn afresh for v1.8, same conditions, 1,200 games ea
 | Tyranitar v1.14 | 625-575 | 52.1% | 637-563 | **53.1%** | 50.6-55.5 |
 
 **v1.8** asks the wide network for a second opinion on the position each step of the search expands (`top=wide:t8=1:tw=0.25`; the network is from Garchomp's side), and no
-longer forgets the turn before a replacement. Against v1.7 on the same games +2.5 [-0.0, +4.9] points; in the simulator 52.0% +- 0.7.
+longer forgets the turn before a replacement. Against v1.7 on the same games +2.5 [-0.0, +4.9] points; in the simulator 52.0% +- 0.7. Head to head with open sheets, best of three, they are level: 1,013 of 2,000 sets, 50.6% +- 1.8.
 
 **v1.7** has a stronger battle network, eight more rounds of self-play from ours, trained by Garchomp's builder; it runs in 8 bits (`w8=battle`), which gives
 about an eighth more steps. In the simulator it beats v1.6's with 51.5% +- 0.65 (16,000 games). It also takes over Dragonite's repairs of the shared rules and of the
