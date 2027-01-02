@@ -2,40 +2,37 @@
 
 Written Jan 2, 01:52 UTC, before the draw and before any game. Rule: [`STRENGTH_G4.md`](STRENGTH_G4.md). **It starts only on the builder's word,** after the draw on Jan 3, the trial below and the manager's go.
 
-Track 1's session can't fetch Showdown, and machine 0 has no matrix tiles; the other 13 have both. 80 units of about 43 minutes, two games at a time: about 5 hours.
+**Helpers 1 to 8 alone, as in the first strength test.** 80 units of about 43 minutes, two games at a time: about 7 hours.
 
-| | Machine | Trial units (`strength2try`) | Units (`strength2`) |
-|---|---|---|---|
-| 1 | helper 1 | 1, 2 | 1 to 7 |
-| 2 | helper 2 | 3, 4 | 8 to 14 |
-| 3 | helper 3 | 5, 6 | 15 to 20 |
-| 4 | helper 4 | 7, 8 | 21 to 26 |
-| 5 | helper 5 | 9, 10 | 27 to 32 |
-| 6 | helper 6 | 11, 12 | 33 to 38 |
-| 7 | helper 7 | 13, 14 | 39 to 44 |
-| 8 | helper 8 | 15, 16 | 45 to 50 |
-| 9 | track 2 | 17, 18 | 51 to 56 |
-| 10 | track 3 | 19, 20 | 57 to 62 |
-| 11 | track 4 | 21, 22 | 63 to 68 |
-| 12 | track 5 | 23, 24 | 69 to 74 |
-| 13 | track 6 | 25, 26 | 75 to 80 |
+| Machine | Trial units (`strength2try`) | Units (`strength2`) |
+|---|---|---|
+| helper 1 | 1, 2 | 1 to 10 |
+| helper 2 | 3, 4 | 11 to 20 |
+| helper 3 | 5, 6 | 21 to 30 |
+| helper 4 | 7, 8 | 31 to 40 |
+| helper 5 | 9, 10 | 41 to 50 |
+| helper 6 | 11, 12 | 51 to 60 |
+| helper 7 | 13, 14 | 61 to 70 |
+| helper 8 | 15, 16 | 71 to 80 |
+
+**Changed on Jan 2, 01:52 UTC, before any game.** The first version of this page (`edfbc2bea9`) also gave units to tracks 2 to 6. [`../tracks/README.md`](../tracks/README.md) forbids them Salamence v1.6 "in any game, fit or look" and the first try's 75 teams, which this match falls back on if fewer than 30 are fresh. Track 2 refused the trial and said why; the builder had overlooked it, for the second time. The same README says since Jan 1 that helpers stay away from the fixed opponents too, so **the manager's word is needed that `strength2try` and `strength2` are theirs.** Until it is here nothing is played. The tracks stay with the fault search, which needs them anyway.
 
 ## Trial: does it run? (four games a unit on development teams, no winner is kept)
-In the gap after the real test on helpers 1 to 8 and tracks 3 and 6, between two units of the fault search on tracks 2, 4 and 5. Nothing else may compute beside it. COMMIT is named in the order; `pairs.js`, `pairs.sh` and the clock in it are the match's own, only the teams follow with the draw.
+In the gap after the real test, with the manager's word. Nothing else may compute beside it. COMMIT is named in the order; `pairs.js`, `pairs.sh` and the clock in it are the match's own, only the teams follow with the draw.
 
     git fetch -q origin claude/youthful-thompson-ap1qo2
     git worktree add --detach /root/st COMMIT
-    cd /root/st && bash candidate/match/pairs.sh /root/swarm WHERE strength2try FROM TO
+    cd /root/st && bash candidate/match/pairs.sh /root/swarm claude/garchomp-helper-K strength2try FROM TO
 
-`WHERE` is `claude/garchomp-helper-K` on a helper and `none` on a track. It builds `v16` and, where missing, `g3` and `g4` in `/root/swarm/vs`: always this folder, because the program's sum depends on it. The machine reports the line "starts, units ..., programs A and B" and the last line. **A must be one of the `g4` sums in [`../final/programs.txt`](../final/programs.txt)**; if it isn't, the builder hears it before anything is played (a machine may have moved to another processor). Any fault in these games is reported like one in the match.
+It builds `v16` and, where missing, `g3` and `g4` in `/root/swarm/vs`: always this folder, because the program's sum depends on it. The machine reports the line "starts, units ..., programs A and B" and the last line. **A must be one of the `g4` sums in [`../final/programs.txt`](../final/programs.txt)**; if it isn't, the builder hears it before anything is played (a machine may have moved to another processor). Any fault in these games is reported like one in the match.
 
 ## The match
 The same with the commit of the draw (`git -C /root/st checkout -q COMMIT`), job `strength2` and the machine's units, in the background:
 
-    cd /root/st && setsid nohup bash candidate/match/pairs.sh /root/swarm WHERE strength2 FROM TO > /root/strength2.txt 2>&1 < /dev/null &
+    cd /root/st && setsid nohup bash candidate/match/pairs.sh /root/swarm claude/garchomp-helper-K strength2 FROM TO > /root/strength2.txt 2>&1 < /dev/null &
 
 - After a restart the same command again: finished pairs are kept.
-- Helpers' units go to their branches by themselves. A track copies every finished `/root/swarm/keep/strength2.U.txz` unopened to `candidate/tracks/N/raw/strength2/` and pushes it, after every unit.
+- The units go to the helper's branch by themselves.
 - Message to the builder at FAILED, at a stop, at ALL DONE; nobody opens a file, nobody names a score.
 
 ## Before the go
