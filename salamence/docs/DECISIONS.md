@@ -460,3 +460,8 @@ entry that overturns one names it.
 ## D98. v1.8 is on the normal ladder (Jan 2, 15:00). Completes D96 and D93
 - What: the integrator started v1.8 in v1.7's place after 16 practice games without a fault; merged on main as `a1ada2bc33` without `final5.txt` and `results/v18-final5`.
 - Decided: done by the integrator, under D58.
+
+## D99. v1.8 takes v1.7's place on best of three, though level (Jan 2, about 18:25). Settles D97
+- What: the integrator is asked; not confirmed yet. v1.7 stays if their checks fail.
+- Why: by D97's rule it passed: 1,013 of 2,000 sets (50.6% ± 1.8), no fault. No gain over v1.7 is shown there. The owner's standing instruction (D58) sends a newer version to the ladder.
+- Decided: session, by the rule and the owner's standing instruction.
