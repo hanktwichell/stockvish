@@ -996,3 +996,7 @@ The owner, Jan 1: "keep going until v1.8 is built and tested". **The idea:** at 
 - Candidate and v1.7 (`a8775b4bb`), ladder settings, each against Dragonite v1.17 (`9b7b26e77`) and Tyranitar v1.14 (`fa6ba893b`), the newest of both, with Versus's settings for them: 600 pairs each, 2,400 games a version, on the same teams and seeds (`final5`), real Showdown, closed sheets, no tiles, `pn=35`, 1 s a move and 4 s for the preview, main's book as of `3238afb67` for all.
 - Fifty pairs of each in turn. One look, at the end.
 - **It passes, and is v1.8, with at least as many wins as v1.7 and no fault of its own** (an answer Showdown refuses for a reason the request shows, a crash or a time-out). The difference is reported with its interval, about +- 2.6 points; "at least as many" alone doesn't show that it is stronger.
+
+**v1.8's trial and match** (Jan 2): 32 trial games on the development teams without a fault, slowest move 1.2 s at 1 s. The match started at 04:43 UTC, due about 15:00 to 17:00. Garchomp's manager recounted the deciding test: 51.99, +- 0.66 pooled, +- 0.93 by the spread of the eight lots; it passes either way. `teams/final5.txt` stays off main until Garchomp's own draw is done (about 02:00 UTC, Jan 3).
+
+**Versus: v1.7 against Metagross v0.5.1, closed sheets** (04:42 UTC, Jan 2; `versus/results/metagross29`, not recounted): 1,384-866, 61.5 +- 1.9, without tiles, no fallback; 64.7 against v0.5. v0.5.1 partly expects a returning opponent to repeat its first turn from the same leads. Elo 1942 +- 21. Against v0.6 is running.
