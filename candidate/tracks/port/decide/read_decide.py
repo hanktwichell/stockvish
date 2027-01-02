@@ -9,10 +9,12 @@ read_decide.py check dra|tyr BUILD PROGRAM HARNESS HARNESS [trial]: only asks wh
 GAMES=N RUNS=N: for a trial (RUNS: runs against each engine); then there is no verdict."""
 import sys, os, json, lzma, math, collections, statistics as st
 WANT = 'NOT YET', ()      # the build of both arms (g7t, g5t, ...) and its program files, from the trials; before the first game
+OURS = '0deeb967'      # the harness of g5 and g7, in BOTH arms: the twin is the same program through the same harness, without `rd=`
 HARNESS = {l.split()[0]: l.split()[1] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../match/harness.txt')) if l.strip() and l[0] != '#'}
 def taken(e, played, trial):
     b, x, *h = (played or '? ?').split()
     if (b != WANT[0] or x not in WANT[1]) and not trial: return f'build {b}, program {x}: not what the rule names, {WANT[0]} {" ".join(WANT[1])}'
+    if not trial and h[:1] != [OURS]: return f'our side plays through harness {h[0] if h else "?"}, not {OURS}: both arms without told.patch (the manager, Jan 2)'
     w = [HARNESS.get(b), HARNESS[{'dra': 'd112', 'tyr': 't19'}[e]]]; return None if h == w else f'harness {" ".join(h) or "not written down"}, not {w}: ../../../match/harness.txt'
 if sys.argv[1] == 'check': sys.exit(taken(sys.argv[2], ' '.join(sys.argv[3:7]), sys.argv[7:] == ['trial']))
 D = sys.argv[1]; GAMES, RUNS = int(os.environ.get('GAMES', 100)), int(os.environ.get('RUNS', 80)); TRIAL = (GAMES, RUNS) != (100, 80); SEED = {'dra': '940101', 'tyr': '940102'}; NEED = 0.076
