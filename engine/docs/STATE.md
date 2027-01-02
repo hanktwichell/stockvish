@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2027-01-01 22:43 UTC
+Updated: 2027-01-02 00:30 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -41,6 +41,8 @@ MOVER_BINARY is Salamence's a8775b4bb with `engine/patches/salamence_v16_preview
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+
+- **Retune on today's field, interim (00:30 UTC, Jan 2 2027).** New Team S: members Golisopod (Golisopite) for Ninetales-Alola **+1.66 ±0.85** on the fast check's 12,000 new games each (ladder regulars +2.39 ±0.98, people's teams −1.25 ±1.70), which passes the rule set beforehand (1.5 points, interval above 0): it plays v1.17 against the real lists next. Sets +1.25 ±1.17: under 1.5, dropped. Spreads and all of d-00 still running (`/home/user/cache/v14/f6`, `tune.sh`, done file `tuned`).
 
 - **2027-01-01 22:43 UTC: the memory setting isn't the reason for the gap to Salamence.** v1.17 without the book, `mw=0.9/8@0.8` against `mw=0.9/4`, closed sheets, 2,250 games: 1,143-1,107 in all; round 1 121-104, when
   nobody remembers anything; rounds 2-10 **1,022-1,003 (50.5 ±2.2%)**. The rule asked for 52.2%, or for round 1 not to be ahead by as much: it is, so the setting for closed matches stays `0.9/4` and nobody is asked to change it.
