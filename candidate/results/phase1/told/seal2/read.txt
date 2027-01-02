@@ -1,0 +1,7 @@
+helper 1: holds | first refusals 50, again 0, trap 0
+helper 3: holds | first refusals 50, again 0, trap 0
+helper 4: FAILS: the script does not say SEAL HOLDS, slow [2237, 8233] | first refusals 50, again 0, trap 0
+helper 5: holds | first refusals 43, again 0, trap 0
+helper 7: holds | first refusals 49, again 0, trap 0
+450 games, 724 decisions under a seal, first refusals 242, the same again 0, slowest move 2301 ms, preview 8233 ms
+THE SEALING TEST FAILS: the strength test is played without the repair
