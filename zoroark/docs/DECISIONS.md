@@ -130,3 +130,13 @@
 - What: `tools/half.sh` (`410ff3ada`): the strong-player run with `habit=0.5` and seed 42, one run, no extension. Whole 95% range of `habit=0.5` less 1.6 above nothing: passed; anything else: the model stays out of Ditto in every strength. Overturns the "No `habit=0.5` retry" of the earlier entry on `habit=1` for this test only; nothing about Zoroark's ladder play is decided.
 - Why: Ditto's session reports `habit=0.5` passed its match against 1.6 (49.3% +-2.5, 1,256 games), and this is its last step; Zoroark holds the games.
 - Evidence: `../PLAN.md`, "Half strength".
+
+## 2027-01-02: bet 2 is to be built on played-out choices (session, by the rule set beforehand)
+- What: `room` reads as case 2: the learner of bet 2 learns from played-out choices. Replaces bet 2's open state after "bet 2 is not pursued from people's results".
+- Why: a player with the same choices and no error would gain +3.03 points a choice (2.50 to 3.47; 1,629 choices of 500 games), whole range above 2.3.
+- Evidence: `../PLAN.md`, "Before bet 2", read 03:17 UTC.
+
+## 2027-01-02: a match before days of learning (session)
+- What: `deep` (`src/bin/deep.rs`, `src/played.rs`, `tools/deep.sh`, `f1eb24a81`), rule set before its games. Bet 2 learns from played-out choices only if the whole 95% range is above 50%; anything else: nothing is learnt from them on this alone, and the owner is told. This is stricter than `room`'s rule, adding a step to the entry above.
+- Why: Ditto's earlier `deeds` (moves played out by the bare policy) also promised +0.31 a choice and its player `roll` lost 40.4% +-3.3; played-out games may reward what only works against the player used.
+- Evidence: `../PLAN.md`, "Played out".
