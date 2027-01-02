@@ -1,0 +1,4 @@
+#!/bin/bash
+# spare_check.sh TRACK COMMIT STAGE FIRST END GAMES DIR: the two files of a spare job from a track's commit: sha256, lines, no game missing, double or of another run. END is the last run plus one. Shows no score.
+set -e; t=${1:?}; c=${2:?}; g=${3:?}; a=${4:?}; e=${5:?}; n=${6:?}; D=${7:?}; mkdir -p $D; D=$(cd $D && pwd); cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"; git fetch -q origin claude/garchomp-track-$t 2>/dev/null
+for x in twin seen; do f=$D/$g.$a-$e.$x.txt.xz; git show $c:candidate/tracks/$t/raw/spare/$g.$a-$e.$x.txt.xz > $f; sha256sum $f; xz -dc $f | awk -v a=$a -v e=$e -v n=$n '{k[$1" "$2]++} $1<a||$1>=e||$2<0||$2>=n{x++} END{d=0; for(i in k) if(k[i]>1) d++; w=(e-a)*n; print NR, "lines, wanted", w; print (NR==w&&length(k)==w&&!d&&!x) ? "complete" : "WRONG: " d " double, " x+0 " of other runs"}'; done

@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""madeup.py: tries read_real.py on invented results: what must be counted, stopped and refused. No real game in it."""
+import json, os, random, subprocess, sys, tempfile, copy
+H = os.path.dirname(os.path.abspath(__file__)); G, N = 100, 20; rnd = random.Random(7)
+def make():
+    F = {}
+    for e, seed in (('mg', '920101'), ('sal', '920102')):
+        for k in range(N // 4): F[f'{e}.clock.{2 * k + (e == "sal")}.jsonl'] = [{'start': 1000}, {'from': 5000, 'to': 5700, 'gap': 700, 'forward': 700}]
+        for r in range(N):
+            t = ['A', 'B'] if r % 2 == 0 else ['B', 'A']
+            for a in ('twin', 'read'):
+                F[f'{e}.{a}.{r}.jsonl'] = [dict(run=r, g=g, arm=a, seed=seed, sheets='ots' if r % 4 < 2 else 'cts', teams=[x + str(r >> 1) for x in t], me=f'p{g % 2 + 1}', won=float(rnd.random() < .6), turns=8, at=[2000 + g * 100000, 90000 + g * 100000], seconds=88, slow=[2100, 2100], slowPv=[6900, 7000], moves=[9, 9], after=3, trouble=[{}, {}],
+                    **(dict(other=1, us=40, log=[9, 5, 3, 1], wrong={}, show=[], learned=f'info read learned {g + 1} ms 2 replies [1,2,3,4,0]') if a == 'read' else {})) for g in range(G)]
+                F[f'{e}.begun.{a}.{r}.jsonl'] = [dict(run=r, g='warm-up', arm=a, at=1500)] + [dict(run=r, g=g, arm=a, at=2000 + g * 100000) for g in range(G)]
+    return F
+def look(F, **env):
+    with tempfile.TemporaryDirectory() as d:
+        for f, x in F.items(): open(f'{d}/{f}', 'w').write(''.join(json.dumps(y) + '\n' for y in x))
+        p = subprocess.run([sys.executable, f'{H}/read_real.py', d], capture_output=True, text=True, env={**os.environ, **env}); return p.stdout + p.stderr
+B = make(); ok = 0
+def case(name, change, want, never=(), **env):
+    global ok; F = copy.deepcopy(B); change(F); o = look(F, **env); good = all(w in o for w in want) and not any(n in o for n in never); ok += good; print('right' if good else 'WRONG', '|', name); good or print(o)
+NUM = 'The reader less its twin'
+case('nothing special: a number and a verdict', lambda F: None, [NUM, 'RULE:', 'Faults of ours: 0', 'twin 0 games; read 0 games'])
+def crash(F):
+    for g in range(20): F['mg.read.3.jsonl'][g]['trouble'][1] = {'crashes': 1, 'restarts': 1}
+case('the other engine crashes 20 times in one arm: no number', crash, ['twin 0 games; read 20 games', 'STOPPED: no number'], [NUM]); case('the same, explained in writing: a number, and one without these games', crash, [NUM, 'read 20 games', 'Without 20 games'], ['STOPPED'], EXPLAINED='page.md')
+def lucky(F):   # the reader's lead comes from crashes alone
+    for r in range(N):
+        for e in ('mg', 'sal'):
+            for g in range(G):
+                a, b = F[f'{e}.twin.{r}.jsonl'][g], F[f'{e}.read.{r}.jsonl'][g]; b['won'] = a['won']
+                if g < 6: a['won'], b['won'] = 0.0, 1.0; b['trouble'][1] = {'crashes': 1}
+case('a lead that comes from their crashes alone: dropped', lucky, [NUM + ': +6.00', 'Without 240 games', ': +0.00 ±', 'RULE: DROPPED', 'the two disagree'], ['goes on'], EXPLAINED='page.md')
+def good(F):
+    lucky(F)
+    for r in range(N):
+        for e in ('mg', 'sal'):
+            for g in range(6, 12): F[f'{e}.twin.{r}.jsonl'][g]['won'], F[f'{e}.read.{r}.jsonl'][g]['won'] = 0.0, 1.0
+case('a lead that holds without them too: goes on', good, [NUM + ': +12.00', ': +6.38 ±', 'goes on', 'faults explained in page.md'], ['DROPPED', 'OURS stands'], EXPLAINED='page.md')
+for k in ('timeouts', 'fallbacks'): case(f'one of the other engine: {k}', lambda F: F['sal.twin.7.jsonl'][50]['trouble'].__setitem__(1, {k: 1}), ['twin 1 games', 'STOPPED: no number'], [NUM])
+case('the other engine is refused a move: shown, no stop', lambda F: F['sal.twin.7.jsonl'][50]['trouble'].__setitem__(1, {'rejected': 1, 'trapped': 1}), [NUM, "'rejected': 1"], ['STOPPED'])
+case('a move of ours takes 3,001 ms', lambda F: F['mg.read.0.jsonl'][5]['slow'].__setitem__(0, 3001), ['Faults of ours: 1', 'STOPPED'], [NUM])
+case('the same, explained: still says that ours stands', lambda F: (good(F), F['mg.read.0.jsonl'][50]['slow'].__setitem__(0, 3001)), [NUM, 'a fault of OURS stands'], EXPLAINED='page.md')
+case('a reply read wrongly', lambda F: F['mg.read.0.jsonl'][5]['wrong'].__setitem__('move', 1), ['replies read wrongly: 1', 'STOPPED'], [NUM])
+gap = lambda F, a, b: F['mg.clock.0.jsonl'].append({'from': a, 'to': b, 'gap': b - a, 'forward': b - a})
+case('the machine stood still in a counted game', lambda F: gap(F, 250000, 260000), ['counts although the machine stood still'], [NUM])
+case('the machine stood still between two games', lambda F: gap(F, 91000, 101000), [NUM], ['no look'])
+again = lambda F, f, g, end=None, at=190500: F[f].__setitem__(slice(g + 1, g + 1), [dict(run=1, g=g, at=at)] + ([dict(run=1, g=g, at=at, **end)] if end else []) + [dict(run=1, g='warm-up', at=at + 1000)])      # game g begun once more before the one that counts
+void = lambda F, **x: (F.__setitem__('mg.void.read.1.jsonl', [dict(run=1, g=2, arm='read', at=[190500, 199000], until=199500, void=[], won=1.0, **x)]), again(F, 'mg.begun.read.1.jsonl', 2))
+case('a void game with its gap in the record', lambda F: (void(F), gap(F, 191000, 198000)), [NUM, 'twin 0 games, read 1 games', 'Stopped from outside (went on or played again, no fault): 0', 'no fault)']); case('a void game without one', void, ["the machine didn't stand still"], [NUM])
+case('a game nobody watched', lambda F: F['mg.clock.2.jsonl'].__setitem__(0, {'start': 150000}), ["wasn't watched"], [NUM]); case("a machine's record is missing", lambda F: F.pop('sal.clock.3.jsonl'), ['is missing'], [NUM])
+case('a game is missing', lambda F: F['mg.twin.9.jsonl'].pop(), ['missing or double'], [NUM]); case('a game not learned from', lambda F: F['sal.read.2.jsonl'][9].__setitem__('learned', None), ['learned from'], [NUM]); case('another seed', lambda F: F['mg.twin.9.jsonl'][0].__setitem__('seed', '1'), ['another seed'], [NUM])
+broke = lambda side, g=2: lambda F: again(F, 'mg.begun.read.1.jsonl', g, dict(died='made up', **({'side': side} if side else {})))
+case('the runner breaks in a player of ours: no number', broke('ours'), ['broke by itself (the game was played again): 1', 'mg read run 1 game 2, ours: made up', 'STOPPED: no number'], [NUM])
+case('the same, explained: both numbers, and ours stands', lambda F: (good(F), broke('ours', 40)(F)), [NUM, 'Without 241 games', 'OURS stands'], ['STOPPED'], EXPLAINED='page.md')
+case('it breaks in the other engine, explained: both numbers, ours has no fault', lambda F: (good(F), broke('foe', 40)(F)), [NUM, 'Without 241 games', 'faults explained in page.md'], ['STOPPED', 'OURS stands'], EXPLAINED='page.md')
+case('it breaks in neither: no number', broke(None), ['neither side: made up', 'STOPPED: no number'], [NUM])
+case('stopped from outside in a game: shown, no stop', lambda F: again(F, 'mg.begun.read.1.jsonl', 2), [NUM, "no fault): 1 [('mg', 1, 'read', 2)]", 'broke by itself (the game was played again): 0'], ['STOPPED', 'Without'])
+def sly(F):   # whenever the reader is about to lose, the runner breaks, and the game played instead is won
+    for e in ('mg', 'sal'):
+        for r in range(N):
+            for g in range(G):
+                a, b = F[f'{e}.twin.{r}.jsonl'][g], F[f'{e}.read.{r}.jsonl'][g]; b['won'] = a['won']
+            for g in range(5, 0, -1): F[f'{e}.twin.{r}.jsonl'][g]['won'] = 0.0; F[f'{e}.read.{r}.jsonl'][g]['won'] = 1.0; again(F, f'{e}.begun.read.{r}.jsonl', g, dict(died='made up', side='foe'))
+case('a lead that comes from games played again: dropped', sly, [NUM + ': +5.00', 'Without 200 games', ': +0.00 ±', 'RULE: DROPPED', 'the two disagree'], ['goes on'], EXPLAINED='page.md')
+case('a counted game that was never begun', lambda F: F['sal.begun.twin.3.jsonl'].pop(7), ['never begun'], [NUM]); case('no record of the starts', lambda F: F.pop('sal.begun.twin.3.jsonl'), ['is missing'], [NUM])
+print(ok, 'right'); sys.exit(ok != 28)
