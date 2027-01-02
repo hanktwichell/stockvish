@@ -12,3 +12,5 @@ Small programs I use to recount the builder's results from raw files. Kept here 
 - `fake_decide.py DIR CASE`: the same for the deciding match's `read_decide.py` (cases: none, null, thin, foe, foeonly, died, killed, missing, swap).
 - `odds_decide.py DIR`: my own sum of the gain in odds from those files (the line "FOR THE BUILD").
 - `real_recount.py DIR`: my own recount of the reader's real test (DIR = `candidate/results/phase1/real` at the builder's `09d78fa389`): +4.625 ± 2.892.
+- `fool_recount.py DIR STAGE`: my own count of a test against fooling (written before its files were there; same numbers as the builder's `fool.py` on made-up games).
+- `pairs_recount.py DIR JOB UNITS [LEVEL]`: my own count of a match of `pairs.sh` by pairs, for `second1` (0.95) and the strength test (0.99); written before the score and tried on made-up winners.
