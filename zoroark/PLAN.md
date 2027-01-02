@@ -131,6 +131,20 @@ Two parts of four hours on four cores (seeds 61, 62), some 200 games in all; the
 Weakness: the foe is the player whose games were played on, at more lines; people are a further test. Teams with Illusion are left out.
 Cost if it passes, rough: 27 s of a core a choice; 100,000 choices to learn from are some 8 days on these four cores.
 
+**Read (09:32 UTC, Jan 2): failed.** **35.1% +-11.3** over 74 games (part 1; slower than reckoned), 32.4% of 2,729 choices made otherwise, 22 s a choice. Below 50%: part 2 is not played, and by the rule nothing is learnt from played-out choices on this alone.
+So `room`'s +3.03 (and the +1.21 taken by 16 games a move) does not hold in games: it is a figure from inside the measurement's own world. It is not to be quoted as what better judgement would bring. Ditto's `roll` fell into the same hole.
+
+### Why it lost (`why`, `tools/why.sh`; rule before its run, 09:40 UTC, Jan 2)
+Two measurements contradict each other by more than chance. Until the cause is known, no measure of choices by played-out games can be trusted, and neither can a network taught by them.
+Where the played-out choice differs from 1.6's first, both are played on, 16 games each, under five conditions: a) as the chooser believed: the foe's sets guessed, the quick player replying and playing on; b) the true game instead of guesses; c) guesses, 1.6 at 800 lines replying; d) the true game and 1.6 replying; e) as d, 1.6 playing on to the end (8 games). Seed 71, five hours, four cores.
+(A trial of two minutes at other settings, 24 changed choices, was seen: a +14, b -3, c +7, d -15, e 0, all very rough; not counted.)
+Reading, by the 95% ranges:
+1. a above nothing and b less a below nothing: the guesses are the cause (they are wrong in a way the chooser counts on). Then how sets are guessed is looked at: that touches every line Ditto searches, too.
+2. a above nothing and c less a below nothing: the quick foe's replies are the cause. Then the playing on may be repaired cheaply (1.6 replies), and that gets a match of its own, rule first.
+3. e above nothing: the program of the match is suspect, and is searched for a fault.
+4. a not above nothing: `room`'s figure itself does not repeat, and is searched for a fault.
+5. None of these: no cause found; choices by played-out games are given up.
+
 ### Bet 2: a network that learns to play from what a player knows
 Value and policy from the player's own view with history, in place of 32 guessed worlds with open sets. Written in detail only when bets 0 and 1 are read.
 
