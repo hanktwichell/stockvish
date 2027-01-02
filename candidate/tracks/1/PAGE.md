@@ -1,4 +1,4 @@
-# Track 1: where it stands (kept up to date; last change Jan 2, 00:30 UTC)
+# Track 1: where it stands (kept up to date; last change Jan 2, 04:35 UTC)
 
 **For a new session: this part is enough to go on from; the plan written before the first game follows below it unchanged.** Rules: `candidate/tracks/README.md` and `../1.md`. Reports go to the builder only. What happened when: `LOG.md`.
 
@@ -15,7 +15,13 @@
 
 **In every report beside the numbers:** no gain shown against n76 (+1.30 ± 2.25); closed sheets not quite shown (+2.48 ± 2.62); a true gain under +3 quite possible; the drawer was held by the old form only. `copy2`: nothing gained in the first 20 games of a run (-0.28 ± 0.52). `switcher2`: the learner loses to such a player, most in the five games after the change (-1.60 ± 0.45), and its trust hardly falls. All of it is the simulator at 1,800 steps; nothing of it says anything about people or the clock.
 
-**Now: nothing runs here.** The strangers' test is over and read once (raw files of the last stage: `236c7785a`), recounted by the builder and the manager. The real test on Showdown (`../port/real/README.md`) is played by nine other machines and track 3's, which took part 0 over from here because this session may not fetch Showdown's repository. **Start nothing of it here. Next: the two tests against fooling, part 0, simulator only (`../port/fool/`), on the builder's word.** What follows is how `switcher2` was run and read, all of it done.
+**Runs now: the first test against fooling, `copy`, part 0** (runs 0 to 7, seed 920201, simulator only). Rule: `../port/fool/README.md`; split: `fool/WHO.md` on the builder's branch. The real test was played on ten other machines and holds, by the builder's word; the strangers' test is over (raw files of its last stage: `236c7785a`).
+- In this checkout, nothing else computing beside it: `setsid nohup bash candidate/tracks/port/fool/run.sh copy 0 /root/foolrun > /root/foolrun.txt 2>&1 < /dev/null &`. After any stop the same command again (then `>>`), finished games are kept.
+- Hourly copy, closing lines of the commit in `TRAIL`: `setsid nohup bash /root/hourly.sh track:1 "/root/foolrun/fool/copy/copy.0.*" > /root/hourly.txt 2>&1 < /dev/null &` (`/root/hourly.sh` is `../port/hourly.sh`). Only on this machine: the games since the last copy.
+- A background command of at most 115 minutes, again and again, to look whether it runs. Nobody opens a game file.
+- To the builder: the starts line, FAILED or a stop, ALL DONE. **The one look is the builder's, not ours.** Then `student`, part 0, on the builder's word.
+
+What follows is how `switcher2` was run and read, all of it done.
 
 **`switcher2`, part 0, is over since 00:05 UTC on Jan 2, its files are on this branch; How it ran: part 0 (runs 0 to 471 of 4,720, 20 games each, both arms, seed 910043).** Rule and sizes: `../port/README.md`, `../port/size.txt`. Split over the machines: `candidate/tracks/port/SWITCHER2.md` on the builder's branch `claude/youthful-thompson-ap1qo2` (`bdad724950`).
 - In the checkout on `claude/garchomp-track-1` (here `/home/user/vgc-engine`), nothing else computing beside it. Program sources as at `f78fcbf9c`:
