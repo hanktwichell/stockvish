@@ -59,7 +59,15 @@ fn unpack(b: &[u8]) -> Option<Vec<Vec<RandomSet>>> {
     }
     Some(out)
 }
-#[cfg(test)] mod tests { use super::*; #[test] fn teams_come_back_as_they_were() { let t: Vec<_> = (0..3000).map(dealt).collect(); assert!(unpack(&pack(&t)).unwrap() == t); assert!(unpack(&pack(&t)[..70000]).is_none()) } }
+#[cfg(test)] mod tests { use super::*; #[test] fn formes_are_told_apart() { use pikapro_data::gen9::species as sp;
+        for (a, b) in [(sp::DUGTRIO, sp::DUGTRIO_ALOLA), (sp::DIALGA, sp::DIALGA_ORIGIN), (sp::THUNDURUS, sp::THUNDURUS_THERIAN), (sp::MEOWSTIC, sp::MEOWSTIC_F), (sp::OGERPON_WELLSPRING, sp::OGERPON_CORNERSTONE), (sp::TAUROS, sp::TAUROS_PALDEA_COMBAT)] { assert!(unlike(a, b) > 0 && unlike(a, a) == 0) }
+        assert_eq!(unlike(sp::GRENINJA_BOND, sp::GRENINJA), 0); assert_eq!(unlike(sp::ZARUDE_DADA, sp::ZARUDE), 0); assert!(unlike(sp::OGERPON_WELLSPRING, sp::OGERPON_WELLSPRING_TERA) < unlike(sp::OGERPON_CORNERSTONE, sp::OGERPON_WELLSPRING_TERA)) }
+    #[test] fn teams_come_back_as_they_were() { let t: Vec<_> = (0..3000).map(dealt).collect(); assert!(unpack(&pack(&t)).unwrap() == t); assert!(unpack(&pack(&t)[..70000]).is_none()) } }
+/// How far a dealt forme is from the one the log shows: types first (a Terastallized Ogerpon keeps its mask's), then stats, then abilities. Greninja's Battle Bond forme shows as plain Greninja.
+fn unlike(s: SpeciesId, shown: SpeciesId) -> u32 {
+    let s = pikapro_protocol::details_species(s); if s == shown { return 0 } let d = Format::gen9_random_battle().dex; let (x, y) = (d.species(s), d.species(shown));
+    (x.types != y.types) as u32 * 4 + (x.base_stats != y.base_stats) as u32 * 2 + (x.abilities != y.abilities) as u32
+}
 /// How well a set agrees with what was shown: 0 is in full, each fact against it counts one or more.
 fn against(s: &RandomSet, m: &MonView, not: u8) -> u32 {
     let mut n = 0; for u in m.moves.iter() { if !s.moves.contains(&u.id) { n += 4 } }
@@ -79,6 +87,10 @@ impl Guess {
         let p = pool(); let side = k.log.side(s); let f = s.index();
         let rows: Vec<Vec<(u32, u8)>> = side.mons.iter().enumerate().map(|(i, m)| {
             let b = base(m.details_species); let all = p.by.get(&(b, m.level)).or_else(|| p.base.get(&b)).expect("a species of the format");
+            let mut far: Vec<(SpeciesId, u32)> = vec![];
+            // formes dealt at one level share a list: only those like the one shown (looks do not matter)
+            for x in all { let y = p.teams[x.0 as usize][x.1 as usize].species; if !far.iter().any(|z| z.0 == y) { far.push((y, unlike(y, m.details_species))) } } let near = far.iter().map(|x| x.1).min().unwrap();
+            let all: Vec<(u32, u8)> = all.iter().copied().filter(|x| { let y = p.teams[x.0 as usize][x.1 as usize].species; far.iter().any(|z| z.0 == y && z.1 == near) }).collect();
             let s: Vec<u32> = all.iter().map(|x| against(&p.teams[x.0 as usize][x.1 as usize], m, k.not[f][i & 7])).collect(); let best = *s.iter().min().unwrap();
             all.iter().zip(&s).filter(|x| *x.1 == best).map(|x| *x.0).collect()
         }).collect();
