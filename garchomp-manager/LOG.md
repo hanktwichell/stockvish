@@ -1598,3 +1598,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Parts 1 to 9** are ordered and use the Showdown folder their machine already has. `real.sh` doesn't check that folder's Showdown or Metagross program. It is the same for both arms, so it can't favour the reader; still every machine must send the commits and sums before anyone looks.
 - **New condition, before any score** (READER_MATCH section 7): in the deciding match the reader must gain at least 0.076 in odds in the middle, as much as `switcher2` showed it loses. I get the same number. It can only make the build harder to reach. **Decision:** accepted.
 - **Next:** ten parts in one commit, one look by the rule (middle below +1 = dropped), my recount.
+
+## 2027-01-02 00:56: real test running on all ten machines; the build line of the deciding match checked
+- **Evidence:** the machines' table in `real/WHO.md` (`b7a2db7bb6`) read: same Showdown, Metagross commit, teams and book on all ten, nothing changed in the trees; program sums differ by folder and processor only (machines' own reports).
+- `read_decide.py` at `2f8137822d`: six made-up matches of mine, rule and build line right in all; odds equal to my own sum (`checks/odds_decide.py`). Not tried: a match that passes while the build line is not met; asked of the builder.
+- My container restarted at about 00:45; nothing lost.
+- **Decision:** nothing to change. Result expected about 04:30 UTC.
