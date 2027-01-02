@@ -1,4 +1,4 @@
-# Track 5: where things stand (handover). Updated Jan 1 22:32 UTC
+# Track 5: where things stand (handover). Updated Jan 2 01:55 UTC
 
 A new session can take over from this page. Reports go to the builder only (session_012Cc21XYDz7tqqmuCY71YFC). The rules in `candidate/tracks/README.md` bind. No score is opened here.
 
@@ -25,6 +25,9 @@ All four sent; the hourly copies are stopped. The commands below are the record.
   `git show 1d5d3fa2d89a848d946aab1a79e577b88e560e07:candidate/tracks/port/hourly.sh > /root/hourly.sh`, then from this checkout
   `TRAIL='<closing lines of a commit>' setsid nohup bash /root/hourly.sh track:5 "/root/spare/spare/switcher2.1784-1888.*.txt" "/root/spare/spare/switcher2.3132-3180.*.txt" /root/spare3.txt /root/spare4.txt > /root/hourly.txt 2>&1 < /dev/null &`
 - A background watcher (`sleep`, up to 2 hours, started again each time) must stay alive until all jobs are done: an idle session's machine can go down.
+
+## Waiting for an answer
+`g4`'s strength test (trial `strength2try` 23, 24; match units 69 to 74 on Jan 3) plays Salamence v1.6. Not run: the tracks' rules forbid it here and no exception for track 5 is written (asked the builder Jan 2 01:55).
 
 ## What runs now: the fault search
 Started again Jan 1 22:30 UTC, units from 2418.
