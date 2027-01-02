@@ -1,0 +1,15 @@
+343653 moves; trouble new {'trapped': 9}, old {'trapped': 3}; slowest ms {'new': 2696, 'new preview': 7005, 'old': 2706, 'old preview': 7014}
+pairs begun again: 2
+  unit 41 pair 90: begun 2 times, stopped from outside; first game had already been won by ['old'], counted now old
+  unit 41 pair 91: begun 2 times, stopped from outside; first game had already been won by ['new'], counted now new
+void, the machine stood still (played again): 0 
+faults of either side or the runner: 0
+ALL GAMES, the verdict: 51.54 ± 0.70 [50.84, 52.24] over 16000
+  closed sheets: 50.91 ± 1.00 [49.91, 51.91] over 8000
+  open sheets: 52.16 ± 0.98 [51.18, 53.14] over 8000
+  by memories: 51.54 ± 0.71 [50.82, 52.25] over 160
+SHOWN: lower end above 50
+  programs 28bbadaf and a8a2a077: 52.08 ± 1.00 [51.08, 53.07] over 8000
+  programs fd2de769 and 5b0040e4: 51.00 ± 0.98 [50.02, 51.98] over 8000
+
+Counted again by other code, from the same files (builder): all 51.538 ± 0.700 over 16000, closed 50.913 ± 0.999, open 52.163 ± 0.981; 8,000 pairs, each with both games; settings, teams, seeds and sheets of all 80 units as the rule says.

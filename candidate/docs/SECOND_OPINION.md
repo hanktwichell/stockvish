@@ -2,6 +2,15 @@
 
 Written Jan 2, 04:43 UTC, on the manager's word (04:39), before the program exists and before any game of it. **A lead, not a result of ours:** nothing here is kept until its match says so.
 
+## Result (Jan 2, 21:25 UTC, one look): it holds
+**`g6` against `g4`: 51.54 ± 0.70 [50.84, 52.24]** over 16,000 games of real Showdown at 2 s, no fault on either side. Raw: `../results/phase1/second1/`, committed unread in `f8ba32fd3c`; output: `../results/phase1/second/second1.read.txt`; counted again by other code: the same. The manager's recount decides whether it is built on.
+Always beside it:
+- Salamence's idea, and its candidate for v1.8 has the same change: **`g6` isn't better than the newest Salamence because of it.**
+- Development teams, machines with tiles, against our own `g4`. Closed sheets alone **not shown** (50.91 ± 1.00), open sheets 52.16 ± 0.98.
+- Nothing about people, or about the ladder's machine, which searches about a third as deep.
+
+What follows below was written before the match and stays as it was.
+
 **What it is.** A step of our search judges about 25 outcomes with the small network and then grows the tree from one position. `g6` asks the wide network `wr1` (`cb68851a`, ours, one round of self-play after `w4`) about that one position only: it writes the menus there, and its win chance counts a quarter in the position's value. It writes the menus at the root too. Salamence's session built and tested it (commits `f328b9094a`, `d0748da467`, `1a6589c981`, settings `top=wr1:t8=1:tw=0.25`).
 
 **What is known:** 52.0 ± 0.7 over 16,000 simulator games against v1.7's own search at equal time, 1,667 steps against 1,822, leads given, development teams, both sides seeing the true position. The setting was the best of six and then of three, the 16,000 on new seeds. v1.7 is `g4`'s engine but for rounding. By the spread between its eight lots the interval is ± 0.93, not ± 0.66 (the manager, 04:40). Only printed lines are kept there, so single games can't be recounted; in our match every game is kept.
